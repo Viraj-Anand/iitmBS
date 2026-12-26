@@ -29,8 +29,11 @@ function courseBar(course) {
     ...(course.tips?.length ? [["Common problems", `${home}#problems`]] : []),
   ];
   const icon = (d, size) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true"><path d="${d}"/></svg>`;
-  return `<header class="cbar"><div><a class="back" href="${home}" aria-label="Back">${icon("M12 19l-7-7 7-7M19 12H5", 16)}<span>Back</span></a>`
-    + `<span class="code">${course.code}</span><a class="name" href="${home}" title="${text(course.title)}">${text(course.title)}</a>`
+  // Every level above this page is one click away: links in a row, on a phone behind one button. %UP% is the way to all chapters.
+  const house = "M3 11l9-8 9 8M5 9.5V21h5v-6h4v6h5V9.5";
+  return `<header class="cbar"><div><nav class="crumbs" aria-label="Back to"><a href="${site}" aria-label="Home" title="Home">${icon(house, 17)}</a><i>/</i><a href="${site}courses/" title="All courses">Courses</a><i>/</i>`
+    + `<a class="here" href="${home}" title="${text(course.title)}, course dashboard"><span class="code">${course.code}</span><span class="name">${text(course.title)}</span></a></nav>`
+    + `<details class="up"><summary aria-label="Back to">${icon("M12 19l-7-7 7-7M19 12H5", 16)}</summary><div>%UP%<a href="${home}">Course dashboard</a><a href="${site}courses/">All courses</a><a href="${site}">Home</a></div></details>`
     + `<nav class="tabs" aria-label="Course">${tabs.map(([label, href]) => `<a href="${href}"${label === "Notes" ? ' aria-current="true"' : ""}>${text(label)}</a>`).join("")}</nav>`
     + `<select aria-label="Course section">${tabs.map(([label, href]) => `<option value="${href}"${label === "Notes" ? " selected" : ""}>${text(label)}</option>`).join("")}</select>`
     + `<button type="button" id="theme"></button></div></header>`;
@@ -77,7 +80,16 @@ for (const { slug, code } of sets) {
   }
   // Notes that put their chapters under weeks have these pages for the whole course.
   const pages = Object.entries({ "cheat-all": "Cheat sheet", interview: "Interview", advanced: "Advanced" }).flatMap(([slug, title]) => (require(path.join(work, "src", "site.js")).weeks && fs.existsSync(path.join(out, slug)) ? [{ slug, title }] : []));
-  fs.writeFileSync(path.join(out, "chapters.json"), JSON.stringify({ key: require(path.join(work, "src", "site.js")).key, chapters, pages }));
+  // Week of the lectures to the chapters that belong to it, for the rows of the course page.
+  const inWeeks = require(path.join(work, "src", "site.js")).weeks;
+  const cheat = (s) => chapters.find((c) => c.slug === s)?.cheat;
+  const weeks = inWeeks
+    ? Object.fromEntries(inWeeks.map(([week, list]) => [week, list.map((entry) => {
+      const [at, name] = entry.split("|"), [chapter, place] = at.split(":");
+      return { slug: chapter, title: name || chapters.find((c) => c.slug === chapter).title, ...(place ? { place } : {}), cheat: cheat(chapter) };
+    })]))
+    : Object.fromEntries(chapters.flatMap((c) => { const week = /^week-(\d+)$/.exec(c.slug)?.[1]; return week ? [[week, [{ slug: c.slug, title: c.title, cheat: c.cheat }]]] : []; }));
+  fs.writeFileSync(path.join(out, "chapters.json"), JSON.stringify({ key: require(path.join(work, "src", "site.js")).key, chapters, pages, weeks }));
   fs.mkdirSync(path.dirname(stamp), { recursive: true });
   fs.writeFileSync(stamp, key);
   fs.rmSync(work, { recursive: true, force: true });

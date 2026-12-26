@@ -221,7 +221,8 @@ a.btn{display:inline-flex;align-items:center;justify-content:center}
 /* the bar of the course page, only inside a larger site */
 .cbar{--cb:#fff;position:sticky;top:0;z-index:6;background:var(--cb);border-bottom:2px solid color-mix(in srgb,var(--a) 40%,transparent);font:400 14px/20px "Plex Sans","Segoe UI",sans-serif}:root[data-theme=dark] .cbar{--cb:#0e0f13}:root[data-theme=pink] .cbar{--cb:#fffafb}
 .cbar>div{display:flex;align-items:center;gap:12px;height:48px;max-width:1280px;margin:0 auto;padding:0 calc(24px + env(safe-area-inset-right,0px)) 0 calc(24px + env(safe-area-inset-left,0px))}.cbar a{color:var(--mut);text-decoration:none}
-.cbar .back{display:flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border:1px solid var(--rule);border-radius:99px;color:var(--ink);font-weight:400;font-size:14px;flex:none}.cbar .back::before{content:none}.cbar .back:hover,.cbar .tabs a:hover,.cbar #theme:hover{background:var(--pane);color:var(--ink)}.cbar .back svg,.cbar #theme svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cbar .crumbs{display:flex;align-items:center;gap:2px;flex:none}.cbar .crumbs a{display:flex;align-items:center;min-height:36px;padding:0 7px;border-radius:99px}.cbar .crumbs i{color:var(--rule);font-style:normal}.cbar .crumbs .here{gap:10px}.cbar .up{display:none;position:relative;flex:none}.cbar .up summary{display:flex;align-items:center;justify-content:center;width:40px;height:38px;border:1px solid var(--rule);border-radius:99px;color:var(--ink);cursor:pointer;list-style:none}.cbar .up summary::-webkit-details-marker{display:none}.cbar .up summary::before,.cbar .up summary::after{content:none}.cbar .up>div{position:absolute;top:44px;left:0;z-index:9;min-width:190px;padding:6px;border:1px solid var(--rule);border-radius:14px;background:var(--cb);box-shadow:0 10px 30px rgba(0,0,0,.18)}.cbar .up>div a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:9px;color:var(--ink);font-size:15px}
+.cbar .crumbs a:hover,.cbar .up a:hover,.cbar .up summary:hover,.cbar .tabs a:hover,.cbar #theme:hover{background:var(--pane);color:var(--ink)}.cbar .crumbs svg,.cbar .up svg,.cbar #theme svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
 .cbar .code{flex:none;font:400 12px/1 "Plex Mono",ui-monospace,monospace;color:var(--a)}.cbar .name{flex:none;max-width:224px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 16px/24px Spectral,Georgia,serif;color:var(--a)}
 .cbar .tabs{display:flex;flex:1;min-width:0;gap:4px;overflow-x:auto;scrollbar-width:none}.cbar .tabs::-webkit-scrollbar{display:none}.cbar .tabs a{flex:none;padding:4px 10px;border-radius:99px}.cbar .tabs a[aria-current]{background:var(--at);color:var(--a)}
@@ -231,7 +232,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center}
 @media (max-width:1279px){.cbar .name{display:none}}
 @media (max-width:1079px){.cbar{position:relative}.cbar~.bar{position:sticky}.cbar~main{padding-top:0}.cbar~.top+main{padding-top:0}.nav .cbar{display:none}}
 @media (max-width:1023px){.cbar .tabs{display:none}.cbar select{display:block}}
-@media (max-width:640px){.cbar>div{gap:8px;padding-left:calc(12px + env(safe-area-inset-left,0px));padding-right:calc(12px + env(safe-area-inset-right,0px))}.cbar .back{padding:0 9px}.cbar .back span,.cbar .code{display:none}}
+@media (max-width:640px){.cbar>div{gap:8px;padding-left:calc(12px + env(safe-area-inset-left,0px));padding-right:calc(12px + env(safe-area-inset-right,0px))}.cbar .crumbs{display:none}.cbar .up{display:block}}
 @media print{.cbar{display:none}}
 
 /* two languages: one is shown */

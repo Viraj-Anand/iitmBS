@@ -4,6 +4,7 @@ import { ResourceStatusProvider } from "@/components/resource-status";
 import { termAssessments } from "@/lib/assessments";
 import { courseByStem, loadCourses, loadDates, loadGrading, loadTerm } from "@/lib/content";
 import { notesByCode } from "@/lib/notes";
+import { questionWeeks } from "@/lib/pyq/course-weeks";
 import { StructuredData, courseData, courseSeo } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -39,7 +40,7 @@ export default async function CoursePage({ params }: { params: Promise<{ stem: s
   return (
     <ResourceStatusProvider urls={resourceUrls}>
       <StructuredData data={courseData(course)} />
-      <CourseHub course={course} notes={notesByCode(course.code)} calendar={term.courses[course.code] || null} termName={term.term} examDates={exams} oppes={oppes} examSource={dates.source} hasGrading={hasGrading} gradingDoc={gradingDoc} />
+      <CourseHub course={course} questions={questionWeeks(course.code)} notes={notesByCode(course.code)} calendar={term.courses[course.code] || null} termName={term.term} examDates={exams} oppes={oppes} examSource={dates.source} hasGrading={hasGrading} gradingDoc={gradingDoc} />
     </ResourceStatusProvider>
   );
 }

@@ -4,8 +4,7 @@ import Link from "next/link";
 import { SiteLink } from "./site-link";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { ArrowLeft, BookOpen, ChevronDown, Flower2, Menu, Moon, Search, Sun, X } from "lucide-react";
-import { goBack } from "@/lib/go-back";
+import { ArrowLeft, BookOpen, ChevronDown, Flower2, House, Menu, Moon, Search, Sun, X } from "lucide-react";
 import { THEMES, useTheme, type Theme } from "./theme-provider";
 import { useCompanion } from "./companion-provider";
 import { FestiveFooter } from "./festive-footer";
@@ -29,6 +28,45 @@ const ICONS = { paper: BookOpen, light: Sun, dark: Moon, pink: Flower2 } as cons
 
 function current(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+/** Course pages: home, all courses and (from course-hub.tsx) the dashboard, each one click away. On a phone they are behind one button. */
+function CourseCrumbs() {
+  const menu = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    const close = (event: Event) => {
+      const box = menu.current;
+      if (!box?.open) return;
+      if (event instanceof KeyboardEvent) {
+        if (event.key !== "Escape") return;
+        box.querySelector("summary")?.focus();
+      } else if (box.contains(event.target as Node) && !(event.target as Element).closest("a")) return;
+      box.open = false;
+    };
+    document.addEventListener("click", close);
+    document.addEventListener("keydown", close);
+    return () => { document.removeEventListener("click", close); document.removeEventListener("keydown", close); };
+  }, []);
+  const crumb = "flex min-h-9 items-center rounded-full px-[7px] text-sm text-muted hover:bg-hover hover:text-ink";
+  const row = "flex min-h-11 items-center rounded-lg px-3 text-[15px] text-ink hover:bg-hover";
+  return (
+    <>
+      <nav aria-label="Back to" className="hidden shrink-0 items-center gap-0.5 sm:-mr-2.5 sm:flex">
+        <Link href="/" aria-label="Home" title="Home" className={crumb}><House aria-hidden="true" className="size-[17px]" /></Link>
+        <span aria-hidden="true" className="text-line">/</span>
+        <Link href="/courses/" title="All courses" className={crumb}>Courses</Link>
+        <span aria-hidden="true" className="text-line">/</span>
+      </nav>
+      <details ref={menu} className="relative shrink-0 sm:hidden">
+        <summary aria-label="Back to" className="flex h-[38px] w-10 cursor-pointer list-none items-center justify-center rounded-full border border-line bg-surface text-ink hover:bg-hover [&::-webkit-details-marker]:hidden"><ArrowLeft aria-hidden="true" className="size-4" /></summary>
+        <div className="absolute left-0 top-11 z-50 min-w-[12rem] rounded-2xl border border-line bg-bar p-1.5 shadow-lg">
+          <a href="#overview" className={row}>Course dashboard</a>
+          <Link href="/courses/" className={row}>All courses</Link>
+          <Link href="/" className={row}>Home</Link>
+        </div>
+      </details>
+    </>
+  );
 }
 
 function ThemeSwitch({ compact }: { compact: boolean }) {
@@ -215,9 +253,7 @@ export function Navbar({ courseSections, linkSections }: { courseSections: NavSe
     <header className="sticky top-0 z-40 border-b-2 border-accent/40 bg-bar shadow-sm">
       <div className={`mx-auto flex items-center gap-1 sm:gap-3 ${compact ? "h-12 max-w-6xl px-3 sm:px-6 xl:max-w-[80rem]" : homeWide ? "h-[4.25rem] max-w-[1680px] px-2 sm:px-8 xl:px-12" : "h-[4.25rem] max-w-[84rem] px-2 sm:px-6"}`}>
         {compact ? (
-          <Link href="/courses/" onClick={goBack} aria-label="Back" className="flex min-h-10 min-w-10 shrink-0 items-center justify-center gap-1.5 rounded-full border border-line bg-surface px-2 text-sm text-ink hover:bg-hover sm:px-3.5">
-            <ArrowLeft aria-hidden="true" className="size-4" /><span className="hidden sm:inline">Back</span>
-          </Link>
+          <CourseCrumbs />
         ) : null}
         {compact && <div id="nav-course-slot" className="flex min-w-0 flex-1 items-center" />}
         {compact ? null : (

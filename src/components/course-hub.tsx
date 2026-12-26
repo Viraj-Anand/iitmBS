@@ -10,11 +10,10 @@ import { FileText, Folder, Globe, Search, Video } from "lucide-react";
 import { Footer } from "./site-chrome";
 import { CourseReviews } from "./course-reviews";
 import { AiExplain } from "./ai-explain";
-import { CourseNotesCard } from "./notes/course-notes";
+import { CourseOverview } from "./course-overview";
 import { noteUrl } from "./notes/use-last-read";
-import { assessmentToday, shortDate, shortRange } from "@/lib/assessments";
+import { assessmentToday } from "@/lib/assessments";
 import { groupTabs, isPyq, resourceKind } from "@/lib/badges";
-import { TermSource } from "./page-heading";
 import { ResourceStatus } from "./resource-status";
 import { lectureRecords } from "@/lib/lectures";
 import { browserClient } from "@/lib/supabase";
@@ -79,7 +78,7 @@ function ResourceCard({ resource, signedIn, mine, avg, count, onRate }: {
   );
 }
 
-export function CourseHub({ course, calendar, termName, examDates, oppes = [], examSource, hasGrading, gradingDoc = "", notes = null }: {
+export function CourseHub({ course, calendar, termName, examDates, oppes = [], examSource, hasGrading, gradingDoc = "", notes = null, questions }: {
   course: Course;
   calendar: { quiz1?: Cal; quiz2?: Cal; endterm?: Cal } | null;
   termName: string;
@@ -89,6 +88,7 @@ export function CourseHub({ course, calendar, termName, examDates, oppes = [], e
   hasGrading: boolean;
   gradingDoc?: string;
   notes?: NoteSet | null;
+  questions: { topics: Record<string, string>; weeks: string[] };
 }) {
   const flat = useMemo(() => lectureRecords(course.weeks_data), [course]);
   const { isDone, toggle, setMany, watchedCount, remember, lastKey, user, signIn, enabled, enrollments, setEnrollments, ready } = useCompanion();
@@ -123,6 +123,8 @@ export function CourseHub({ course, calendar, termName, examDates, oppes = [], e
     const apply = () => {
       setWatching(false);
       const hash = decodeURIComponent(window.location.hash.slice(1));
+      // A link to a section, such as the course name in the bar, also closes an open lecture.
+      if (!flat.some((row) => row.slug === hash)) setWatching(false);
       if (!hash || hash === "overview") { setTab("overview"); return; }
       if (hash === "resources") { setTab("resources"); return; }
       if (hash === "syllabus") { setTab("syllabus"); return; }
@@ -272,6 +274,9 @@ export function CourseHub({ course, calendar, termName, examDates, oppes = [], e
     setMsg("Sign in to send this.");
   }
 
+  // On wide screens the list of lectures stands beside a lecture, and beside a search for one.
+  const showList = watching || Boolean(lectureQuery);
+
   const sections = current ? ["lecture", ...tabs] : tabs;
   const currentSection = watching ? "lecture" : tab;
 
@@ -326,11 +331,13 @@ export function CourseHub({ course, calendar, termName, examDates, oppes = [], e
 
   return (
     <div className="xl:-mx-16">
-      <h1 className="sr-only">{course.code} {decodeText(course.title)}</h1>
+      {(watching || tab !== "overview") && <h1 className="sr-only">{course.code} {decodeText(course.title)}</h1>}
       {navSlot && createPortal(
         <div className="flex min-w-0 flex-1 items-center gap-1 lg:gap-3">
-          <span className="mono hidden shrink-0 text-xs text-accent sm:inline">{course.code}</span>
-          <span className="hidden min-w-[4.5rem] max-w-[14rem] shrink-[9999] truncate font-serif text-base text-heading xl:inline" title={decodeText(course.title)}>{decodeText(course.title)}</span>
+          <a href="#overview" title={`${decodeText(course.title)}, course dashboard`} className="hidden min-h-9 min-w-[4.5rem] shrink-[9999] items-center gap-2.5 rounded-full px-[7px] hover:bg-hover sm:flex">
+            <span className="mono shrink-0 text-xs text-accent">{course.code}</span>
+            <span className="hidden min-w-0 max-w-[14rem] truncate font-serif text-base text-heading xl:inline">{decodeText(course.title)}</span>
+          </a>
           <select aria-label="Course section" value={currentSection} onChange={(event) => showSection(event.target.value)} className="h-9 min-w-0 flex-1 rounded-lg border border-line bg-surface px-1 text-sm text-ink lg:hidden">
             {sections.map((id) => <option key={id} value={id}>{id === "lecture" ? "Lecture" : labels[id]}</option>)}
           </select>
@@ -352,8 +359,8 @@ export function CourseHub({ course, calendar, termName, examDates, oppes = [], e
         navSlot,
       )}
 
-      <div ref={bodyRef} className="grid gap-6 lg:grid-cols-[280px_1fr] lg:items-start">
-        <aside id="course-lecture-list" ref={lectureListRef} className={`panel order-first max-h-[min(45dvh,28rem)] scroll-mt-14 overflow-auto ${lectureListOpen ? "" : "hidden"} lg:sticky lg:top-[3.5rem] lg:block lg:h-[calc(100vh-6rem)] lg:max-h-none`}>
+      <div ref={bodyRef} className={`grid gap-6 lg:items-start ${showList ? "lg:grid-cols-[280px_minmax(0,1fr)]" : ""}`}>
+        <aside id="course-lecture-list" ref={lectureListRef} className={`panel order-first max-h-[min(45dvh,28rem)] scroll-mt-14 overflow-auto ${lectureListOpen ? "" : "hidden"} lg:sticky lg:top-[3.5rem] ${showList ? "lg:block" : "lg:hidden"} lg:h-[calc(100vh-6rem)] lg:max-h-none`}>
           <div className="space-y-2 border-b border-line p-3">
             <input aria-label="Find a lecture" value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Find a lecture" className="h-9 w-full rounded-full border border-line bg-canvas px-3 text-base outline-none lg:hidden" />
             <label className="flex items-center gap-2 text-xs text-muted"><input type="checkbox" checked={unwatched} onChange={(e) => setUnwatched(e.target.checked)} /> Unwatched only</label>
@@ -412,19 +419,6 @@ export function CourseHub({ course, calendar, termName, examDates, oppes = [], e
         </aside>
 
         <section className="min-w-0">
-          {!watching && (
-            <div className="mb-3 flex flex-wrap items-center gap-2">
-              {isEnrolled ? (
-                <SiteLink href="/tools/my-term" className="rounded-full border border-line px-3 py-1.5 text-sm text-good hover:bg-hover">Added · My Courses</SiteLink>
-              ) : (
-                <button type="button" disabled={!ready} onClick={() => setEnrollments([...enrollments, course.code])}
-                  className="rounded-full border border-line px-3 py-1.5 text-sm hover:bg-hover">Add to My Courses</button>
-              )}
-              {hasGrading && (
-                <Link href={`/tools/calculator#${course.code.toLowerCase()}`} className="rounded-full border border-line px-3 py-1.5 text-sm hover:bg-hover">Calculate grade</Link>
-              )}
-            </div>
-          )}
           {watching && current && currentItem && (() => {
             const seen = isDone(course.code, current.key);
             const btn = "rounded-full border border-line px-4 py-1 text-sm hover:bg-hover disabled:opacity-40 disabled:hover:bg-transparent";
@@ -463,108 +457,26 @@ export function CourseHub({ course, calendar, termName, examDates, oppes = [], e
             </div>
           )}
 
-          {!watching && tab === "overview" && (() => {
-            const pctDone = keys.length ? Math.round((done / keys.length) * 100) : 0;
-            const examRows = [
-              ...([["quiz1", "Quiz 1"], ["quiz2", "Quiz 2"], ["endterm", "End term exam"]] as const).map(([key, label]) => {
-                const part = calendar?.[key], date = examDates?.[key] || "";
-                return { key: key as string, label, date, last: part?.held ? date : "", weeks: part?.held ? part.weeks : "", when: part?.held ? (date ? shortDate(date) : part.mode) : "Not held" };
-              }),
-              ...oppes.map((item) => ({ key: `oppe-${item.date}`, label: item.label, date: item.date, last: item.end || item.date, weeks: "", when: shortRange(item) })),
-            ].sort((a, b) => a.date.localeCompare(b.date));
-            const nextExam = today ? examRows.find((row) => row.last >= today) : undefined;
-            const started = done > 0 || lastOpened >= 0;
-            return (
-            <div className="space-y-8">
-              <div className="panel grid gap-5 p-5 sm:grid-cols-[1fr_auto] sm:items-center sm:p-6">
-                <div className="min-w-0">
-                  <p className="text-[11px] uppercase tracking-wide text-muted">{!keys.length ? "Lectures" : next ? (started ? "Continue where you left off" : "Start here") : "All done"}</p>
-                  <h2 className="mt-1 text-xl">{!keys.length ? "No lecture videos are listed for this course yet." : next ? decodeText(next.t) : "You have watched every lecture in this course."}</h2>
-                  {next && <p className="mono mt-1 text-xs text-muted">{next.week} · {next.n}</p>}
-                  {keys.length > 0 && (
-                  <div className="mt-4 max-w-md">
-                    <div className="bar-track"><div className="bar-fill" style={{ width: `${pctDone}%` }} /></div>
-                    <p className="mono mt-1.5 text-xs text-muted">{done} of {keys.length} lectures watched · {pctDone}%</p>
-                  </div>
-                  )}
-                </div>
-                {next && <button type="button" className="justify-self-start rounded-full bg-accent px-5 py-2 text-sm text-on-accent sm:justify-self-end" onClick={() => select(flat.indexOf(next))}>{started ? "Continue" : "Start lectures"}</button>}
-              </div>
-
-              {notes && <CourseNotesCard set={notes} />}
-
-              {course.weeks_data.length > 1 && (
-                <div>
-                  <h2 className="text-2xl">Weeks</h2>
-                  <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
-                    {course.weeks_data.map((week, wi) => {
-                      const rows = flat.filter((row) => row.wi === wi);
-                      if (!rows.length) return null;
-                      const n = watchedCount(course.code, rows.map((row) => row.key));
-                      const full = n === rows.length;
-                      const target = rows.find((row) => !isDone(course.code, row.key)) || rows[0];
-                      const num = /\d+/.exec(week.w)?.[0];
-                      const chapter = notes && num ? notes.chapters.find((c) => c.slug === `week-${num}`) : undefined;
-                      return (
-                        <div key={week.w + wi} className={`rounded-xl border bg-surface ${full ? "border-good/50" : "border-line"}`}>
-                          <button type="button" onClick={() => select(flat.indexOf(target))} className={`block w-full px-3 py-2.5 text-left hover:bg-hover ${chapter ? "rounded-t-xl" : "rounded-xl"}`}>
-                            <span className="block text-sm">{week.w}</span>
-                            <span className={`mono block text-[11px] ${full ? "text-good" : "text-muted"}`}>{n}/{rows.length} lectures{full ? " ✓" : ""}</span>
-                            <span className="mt-1.5 block h-1 overflow-hidden rounded-full bg-line"><span className="block h-full rounded-full bg-accent" style={{ width: `${Math.round((n / rows.length) * 100)}%` }} /></span>
-                          </button>
-                          {notes && chapter && (
-                            <div className="flex flex-wrap gap-x-1 border-t border-line px-1.5 py-1 text-xs">
-                              <a href={noteUrl(notes.slug, chapter.slug)} className="inline-flex min-h-9 items-center rounded-full px-2.5 text-accent hover:bg-hover">Notes</a>
-                              {chapter.cheat && <a href={noteUrl(notes.slug, `${chapter.slug}-cheat`)} className="inline-flex min-h-9 items-center rounded-full px-2.5 text-accent hover:bg-hover">Cheat sheet</a>}
-                            </div>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
-
-              <div className="grid gap-4 md:grid-cols-2">
-                <div className="panel p-5">
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
-                    <h2 className="text-lg">Exams</h2>
-                    <TermSource term={termName} href={examSource} label="IITM academic calendar" />
-                  </div>
-                  {calendar ? (
-                    <ul className="mt-2 text-sm">
-                      {examRows.map((row) => (
-                        <li key={row.key} className={`flex justify-between gap-4 border-b border-line py-2 last:border-0 ${nextExam?.key === row.key ? "font-medium text-ink" : ""}`}>
-                          <span>{row.label}{row.weeks ? <span className="text-muted"> · {row.weeks}</span> : null}</span>
-                          <span className="shrink-0 text-muted">{row.when}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : <p className="mt-2 text-sm text-muted">This course is not in the {termName} exam circular.</p>}
-                  {nextExam && <p className="mt-3 text-xs text-muted">Next up: {nextExam.label}, {nextExam.when}.{nextExam.key.startsWith("oppe-") && " Check your slot."}</p>}
-                  {gradingDoc && calendar && <p className="mt-2 text-xs"><a href={gradingDoc} target="_blank" rel="noreferrer" className="text-accent underline underline-offset-2">Grading rules in the {termName} grading document</a></p>}
-                </div>
-                <div className="panel p-5">
-                  <h2 className="text-lg">About this course</h2>
-                  <dl className="mt-2 grid grid-cols-[6.5rem_1fr] gap-y-2 text-sm">
-                    <dt className="text-muted">Instructor</dt><dd>{decodeText(course.instructor) || "-"}</dd>
-                    <dt className="text-muted">Level</dt><dd>{course.program}</dd>
-                    <dt className="text-muted">Credits</dt><dd>{course.credits}</dd>
-                    <dt className="text-muted">Prerequisite</dt><dd>{course.prereq ? decodeText(course.prereq) : "None listed"}</dd>
-                  </dl>
-                  <div className="mt-3 flex flex-wrap items-center gap-3 border-t border-line pt-3">
-                    <Stars value={courseStars.mine || 0} label="Rate this course from 1 to 5" onRate={rateCourse} />
-                    <span className="text-xs text-muted">{courseStars.count ? `${courseStars.avg} from ${courseStars.count} ${courseStars.count === 1 ? "rating" : "ratings"}` : (user ? "Be the first to rate" : "Sign in to rate")}</span>
-                    <button type="button" className="-my-1.5 ml-auto py-1.5 text-sm text-accent" onClick={() => showSection("syllabus")}>Syllabus</button>
-                  </div>
-                </div>
-              </div>
-
-              <AiExplain course={{ code: course.code, title: course.title, program: course.program }} />
-
-            </div>
-            );
-          })()}
+          {!watching && tab === "overview" && (
+            <CourseOverview
+              course={course} flat={flat} notes={notes} topics={questions.topics} questionWeeks={questions.weeks} hasPapers={pyqs.length > 0 || questions.weeks.length > 0}
+              calendar={calendar} examDates={examDates} oppes={oppes} termName={termName} examSource={examSource} gradingDoc={gradingDoc} today={today}
+              next={next} started={done > 0 || lastOpened >= 0} onLecture={select} onSection={showSection}
+              actions={<>
+                {isEnrolled ? (
+                  <SiteLink href="/tools/my-term" className="inline-flex min-h-10 items-center rounded-full border border-line px-4 text-sm text-good hover:bg-hover">Added to My Courses</SiteLink>
+                ) : (
+                  <button type="button" disabled={!ready} onClick={() => setEnrollments([...enrollments, course.code])}
+                    className="min-h-10 rounded-full border border-line px-4 text-sm hover:bg-hover">Add to My Courses</button>
+                )}
+                {hasGrading && <Link href={`/tools/calculator#${course.code.toLowerCase()}`} className="inline-flex min-h-10 items-center rounded-full border border-line px-4 text-sm hover:bg-hover">Calculate grade</Link>}
+              </>}
+              rating={<div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <Stars value={courseStars.mine || 0} label="Rate this course from 1 to 5" onRate={rateCourse} />
+                <span className="text-xs text-muted">{courseStars.count ? `${courseStars.avg} from ${courseStars.count} ${courseStars.count === 1 ? "rating" : "ratings"}` : (user ? "Be the first to rate" : "Sign in to rate")}</span>
+              </div>}
+            />
+          )}
 
           {!watching && tab === "pyq" && (
             <div>

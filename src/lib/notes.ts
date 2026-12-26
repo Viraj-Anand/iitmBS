@@ -3,7 +3,7 @@ import path from "path";
 
 export type NoteChapter = { slug: string; title: string; line: string; part: string; cheat?: boolean };
 /** key: prefix the pages use in localStorage, e.g. `rl-last`. */
-export type NoteSet = { slug: string; code: string; title: string; line: string; key: string; chapters: NoteChapter[]; pages?: { slug: string; title: string }[] };
+export type NoteSet = { slug: string; code: string; title: string; line: string; key: string; chapters: NoteChapter[]; pages?: { slug: string; title: string }[]; weeks?: Record<string, { slug: string; title: string; place?: string; cheat?: boolean }[]> };
 
 let sets: NoteSet[] | null = null;
 
@@ -11,7 +11,7 @@ let sets: NoteSet[] | null = null;
 export function loadNotes(): NoteSet[] {
   if (!sets) {
     const root = process.cwd();
-    const list = JSON.parse(fs.readFileSync(path.join(root, "data", "notes.json"), "utf8")) as Omit<NoteSet, "key" | "chapters" | "pages">[];
+    const list = JSON.parse(fs.readFileSync(path.join(root, "data", "notes.json"), "utf8")) as Omit<NoteSet, "key" | "chapters" | "pages" | "weeks">[];
     sets = list.map((set) => ({ ...set, ...JSON.parse(fs.readFileSync(path.join(root, "public", "notes", set.slug, "chapters.json"), "utf8")) }));
   }
   return sets;

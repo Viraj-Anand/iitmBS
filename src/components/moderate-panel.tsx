@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useCompanion } from "./companion-provider";
 import { config } from "@/lib/config";
 import { PageHeading } from "./page-heading";
@@ -37,7 +37,7 @@ const isWebLink = (url?: string) => Boolean(url && /^https?:\/\//i.test(url));
 const isVerdict = (status: string): status is LinkVerdict => status === "confirmed_broken" || status === "working";
 const verdictLabels = { confirmed_broken: "Confirmed broken", working: "Link works" };
 
-export function ModeratePanel({ courseNames }: { courseNames: Record<string, string> }) {
+export function ModeratePanel({ courseNames, feedback }: { courseNames: Record<string, string>; feedback?: ReactNode }) {
   const { enabled, user, profile, signIn, ready, client } = useCompanion();
   const canModerate = profile?.id === user?.id && (profile?.role === "moderator" || profile?.role === "admin");
   const [results, setResults] = useState<{
@@ -175,7 +175,11 @@ export function ModeratePanel({ courseNames }: { courseNames: Record<string, str
 
   return (
     <div>
-      <PageHeading title="Moderation" actions={<div className="flex flex-wrap gap-2">
+      <PageHeading title="Moderation" />
+      <div className="grid items-start gap-5 md:grid-cols-2">
+      <section className="panel min-w-0 p-5" aria-labelledby="reports">
+      <h2 id="reports" className="text-xl">Reports and link checks</h2>
+      <div className="mt-3 flex flex-wrap gap-2">
         <select aria-label="Source" value={source} onChange={(e) => setSource(e.target.value)} className={field}>
           <option value="all">All sources</option><option value="student">Student reports</option><option value="automated">Automated checks</option>
         </select>
@@ -190,7 +194,7 @@ export function ModeratePanel({ courseNames }: { courseNames: Record<string, str
           <option value="working">Working links</option>
         </select>
         <input value={course} onChange={(e) => setCourse(e.target.value)} placeholder="Course code or Important links" aria-label="Filter by course code or Important links" className={field} />
-      </div>} />
+      </div>
       {current?.error && <p className="mt-2 text-sm text-muted" role="status">{current.error}</p>}
       {note && <p className="mt-2 text-sm text-muted" role="status">{note}</p>}
       <ul className="mt-4 divide-y divide-line border-y border-line" aria-label="Review queue" aria-busy={current?.loading}>
@@ -246,6 +250,9 @@ export function ModeratePanel({ courseNames }: { courseNames: Record<string, str
       </ul>
       {current?.loading ? <p className="mt-3 text-sm text-muted">Loading the queue…</p>
         : current && rows.length === 0 && !current.error && <p className="mt-3 text-sm text-muted">Nothing in this queue.</p>}
+      </section>
+      {feedback}
+      </div>
     </div>
   );
 }

@@ -22,8 +22,9 @@ type CatalogPaper = { code: string; parseStatus: string };
 
 const field = "min-w-0 max-w-full rounded-lg border border-line bg-canvas px-2.5 py-1.5 text-sm";
 const button = "rounded-lg border border-line px-3 py-1.5 text-sm hover:bg-hover disabled:opacity-50";
-const PAGE_SIZE = 25;
-const FIRST_COURSES = 10;
+const PAGE_SIZE = 6;
+const FIRST_COURSES = 12;
+const FIRST_PEOPLE = 5;
 
 function fmtDate(iso: string) {
   try { return new Date(iso).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }); }
@@ -44,6 +45,7 @@ export function AdminPanel() {
   const [search, setSearch] = useState("");
   const [roleFilter, setRoleFilter] = useState("");
   const [page, setPage] = useState(0);
+  const [allPeople, setAllPeople] = useState(false);
   const [allCourses, setAllCourses] = useState(false);
   const [working, setWorking] = useState<string | null>(null);
 
@@ -149,27 +151,28 @@ export function AdminPanel() {
   if (!profile) return <p className="text-sm text-muted">Loading…</p>;
   if (!isAdmin) return <p>Your account does not have admin access.</p>;
 
-  const h2 = "font-sans text-lg font-semibold text-heading";
+  const h2 = "text-xl";
   const th = "py-1.5 pr-3 font-medium";
   const td = "py-1.5 pr-3";
   const failed = (key: string) => errors[key] ? <p className="mt-2 text-sm text-red-500" role="alert">Could not load: {errors[key]}</p> : null;
   const waiting = (key: string, value: unknown) => value === null && !errors[key] ? <p className="mt-2 text-sm text-muted">Loading…</p> : null;
-  const newFeedback = feedback?.filter((row) => row.status === "new").length ?? 0;
   const backlog = [
-    { key: "reports", label: "Student reports", count: suggestions?.length },
-    { key: "links", label: "Broken links found by the weekly check", count: findings?.length },
-    { key: "feedback", label: "Site feedback", count: feedback ? newFeedback : undefined },
+    { key: "reports", label: "Student reports to check", count: suggestions?.length },
+    { key: "links", label: "Broken links to check", count: findings?.length },
+    { key: "feedback", label: "Site feedback to check", count: feedback?.filter((row) => row.status === "new").length },
+    { key: "feedback", label: "Site feedback on the home page", count: feedback?.filter((row) => row.status === "approved").length },
   ];
 
   return (
     <div>
-      <PageHeading title="Admin" description="What needs attention, how the site is used, and who has an account." />
-
-      <section className="mt-6" aria-labelledby="admin-mod">
-        <h2 id="admin-mod" className={h2}>Waiting for a moderator</h2>
-        <ul className="mt-2 max-w-md divide-y divide-line border-y border-line text-sm">
+      <PageHeading title="Admin" />
+      <div className="grid items-start gap-5 md:grid-cols-2">
+      <div className="grid min-w-0 gap-5">
+      <section className="panel min-w-0 p-5" aria-labelledby="admin-mod">
+        <h2 id="admin-mod" className={h2}>Moderation</h2>
+        <ul className="mt-2 divide-y divide-line border-y border-line text-sm">
           {backlog.map((item) => (
-            <li key={item.key} className="flex justify-between gap-3 py-2">
+            <li key={item.label} className="flex justify-between gap-3 py-2">
               <span>{item.label}</span>
               <span className={errors[item.key] ? "text-red-500" : item.count ? "font-semibold text-heading" : "text-muted"}>
                 {errors[item.key] ? "Could not load" : item.count === undefined ? "Loading…" : item.count || "None"}
@@ -183,33 +186,13 @@ export function AdminPanel() {
         <a href="/moderate/" className="mt-2 inline-block text-sm text-accent hover:underline">Open the moderator page</a>
       </section>
 
-      <section className="mt-8" aria-labelledby="admin-ai">
-        <h2 id="admin-ai" className={h2}>Ask AI, last 30 days</h2>
-        <p className="mt-1 text-sm text-muted">Questions per person. A new day starts at 5:30 am India time.</p>
-        {failed("ai")}{waiting("ai", aiUsage)}
-        {aiUsage && (aiUsageByUser.length ? (
-          <table className="mt-2 w-full max-w-2xl text-left text-sm">
-            <thead><tr className="border-b border-line text-muted"><th className={th}>Name</th><th className={th}>Today</th><th className={th}>30 days</th></tr></thead>
-            <tbody>
-              {aiUsageByUser.map((row) => (
-                <tr key={row.id} className="border-b border-line">
-                  <td className={td}>{row.name || "—"}<span className="block text-xs text-muted [overflow-wrap:anywhere]">{row.email}</span></td>
-                  <td className={td}>{row.today}</td>
-                  <td className={td}>{row.total}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        ) : <p className="mt-2 text-sm text-muted">No questions in the last 30 days.</p>)}
-      </section>
-
-      <section className="mt-8" aria-labelledby="admin-pyq">
+      <section className="panel min-w-0 p-5" aria-labelledby="admin-pyq">
         <h2 id="admin-pyq" className={h2}>Past papers by course</h2>
         <p className="mt-1 text-sm text-muted">Courses with the most papers that open only as a PDF come first.</p>
         {failed("pyq")}{waiting("pyq", catalog)}
         {catalog && (
           <>
-            <table className="mt-2 w-full max-w-2xl text-left text-sm">
+            <table className="mt-2 w-full text-left text-sm">
               <thead><tr className="border-b border-line text-muted"><th className={th}>Course</th><th className={th}>Practice ready</th><th className={th}>PDF only</th><th className={th}>All papers</th></tr></thead>
               <tbody>
                 {(allCourses ? pyqCoverage : pyqCoverage.slice(0, FIRST_COURSES)).map((row) => (
@@ -227,11 +210,40 @@ export function AdminPanel() {
           </>
         )}
       </section>
+      </div>
 
-      <section className="mt-8" aria-labelledby="admin-users">
+      <div className="grid min-w-0 gap-5">
+      <section className="panel min-w-0 p-5" aria-labelledby="admin-ai">
+        <h2 id="admin-ai" className={h2}>Ask AI, last 30 days</h2>
+        <p className="mt-1 text-sm text-muted">Questions per person. A new day starts at 5:30 am India time.</p>
+        {failed("ai")}{waiting("ai", aiUsage)}
+        {aiUsage && (aiUsageByUser.length ? (
+          <>
+          <table className="mt-2 w-full text-left text-sm">
+            <thead><tr className="border-b border-line text-muted"><th className={th}>Name</th><th className={th}>Today</th><th className={th}>30 days</th></tr></thead>
+            <tbody>
+              {(allPeople ? aiUsageByUser : aiUsageByUser.slice(0, FIRST_PEOPLE)).map((row) => (
+                <tr key={row.id} className="border-b border-line">
+                  <td className={td}>{row.name || "—"}<span className="block text-xs text-muted [overflow-wrap:anywhere]">{row.email}</span></td>
+                  <td className={td}>{row.today}</td>
+                  <td className={td}>{row.total}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {aiUsageByUser.length > FIRST_PEOPLE && (
+            <button type="button" aria-expanded={allPeople} className={`${button} mt-3`} onClick={() => setAllPeople(!allPeople)}>
+              {allPeople ? "Show fewer people" : "Show everyone"}
+            </button>
+          )}
+          </>
+        ) : <p className="mt-2 text-sm text-muted">No questions in the last 30 days.</p>)}
+      </section>
+
+      <section className="panel min-w-0 p-5" aria-labelledby="admin-users">
         <h2 id="admin-users" className={h2}>Users</h2>
         <div className="mt-2 flex flex-wrap gap-2">
-          <input value={search} onChange={(e) => { setSearch(e.target.value); setPage(0); }} placeholder="Search by name or email" aria-label="Search users" className={`${field} w-full sm:w-72`} />
+          <input value={search} onChange={(e) => { setSearch(e.target.value); setPage(0); }} placeholder="Search by name or email" aria-label="Search users" className={`${field} w-full lg:w-64`} />
           <select value={roleFilter} onChange={(e) => { setRoleFilter(e.target.value); setPage(0); }} aria-label="Role" className={field}>
             <option value="">All roles</option>
             <option value="student">Students</option>
@@ -247,7 +259,6 @@ export function AdminPanel() {
               <thead>
                 <tr className="border-b border-line text-muted">
                   <th className={th}>Name</th><th className={th}>Role</th>
-                  <th className={`${th} hidden md:table-cell`}>IITM</th><th className={`${th} hidden md:table-cell`}>Courses</th><th className={`${th} hidden md:table-cell`}>Joined</th>
                 </tr>
               </thead>
               <tbody>
@@ -256,7 +267,7 @@ export function AdminPanel() {
                     <td className={td}>
                       {row.name || "—"}
                       <span className="block text-xs text-muted [overflow-wrap:anywhere]">{row.email || "—"}</span>
-                      <span className="block text-xs text-muted md:hidden">
+                      <span className="block text-xs text-muted">
                         {row.is_iitm && "IITM · "}{row.enrollment_count} {row.enrollment_count === 1 ? "course" : "courses"} · {fmtDate(row.created_at)}
                       </span>
                     </td>
@@ -268,9 +279,6 @@ export function AdminPanel() {
                         <option value="admin">admin</option>
                       </select>
                     </td>
-                    <td className={`${td} hidden md:table-cell`}>{row.is_iitm ? "Yes" : "—"}</td>
-                    <td className={`${td} hidden md:table-cell`}>{row.enrollment_count}</td>
-                    <td className={`${td} hidden whitespace-nowrap md:table-cell`}>{fmtDate(row.created_at)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -283,6 +291,8 @@ export function AdminPanel() {
           </>
         ) : <p className="mt-2 text-sm text-muted">No users match.</p>)}
       </section>
+      </div>
+      </div>
     </div>
   );
 }

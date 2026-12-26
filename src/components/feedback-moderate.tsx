@@ -6,10 +6,13 @@ import { useCompanion } from "./companion-provider";
 type Kind = "praise" | "problem" | "suggestion";
 type Status = "new" | "approved" | "done";
 type Row = { id: string; name: string; body: string; kind: Kind; page: string | null; status: Status; created_at: string };
-type View = "todo" | "home" | "done";
+type View = "all" | "todo" | "home" | "done";
 
 const KIND: Record<Kind, string> = { praise: "Praise", problem: "Problem", suggestion: "Suggestion" };
-const VIEWS: { id: View; label: string; status: Status; empty: string }[] = [
+const STATE: Record<Status, string> = { new: "To check", approved: "On the home page", done: "Done" };
+const ORDER: Record<Status, number> = { new: 0, approved: 1, done: 2 };
+const VIEWS: { id: View; label: string; status?: Status; empty: string }[] = [
+  { id: "all", label: "All", empty: "No feedback yet." },
   { id: "todo", label: "To check", status: "new", empty: "Nothing to check." },
   { id: "home", label: "On the home page", status: "approved", empty: "No feedback is on the home page." },
   { id: "done", label: "Done", status: "done", empty: "Nothing here yet." },
@@ -24,7 +27,7 @@ export function FeedbackModerate() {
   const { client, user, profile } = useCompanion();
   const canModerate = profile?.id === user?.id && (profile?.role === "moderator" || profile?.role === "admin");
   const [rows, setRows] = useState<Row[] | null>(null);
-  const [view, setView] = useState<View>("todo");
+  const [view, setView] = useState<View>("all");
   const [edit, setEdit] = useState<{ id: string; name: string; body: string } | null>(null);
   const [working, setWorking] = useState(false);
   const [error, setError] = useState("");
@@ -50,10 +53,11 @@ export function FeedbackModerate() {
 
   if (!canModerate) return null;
   const current = VIEWS.find((v) => v.id === view)!;
-  const shown = (rows ?? []).filter((row) => row.status === current.status);
+  const shown = (rows ?? []).filter((row) => !current.status || row.status === current.status)
+    .sort((a, b) => ORDER[a.status] - ORDER[b.status]);
 
   return (
-    <section className="mt-10" aria-labelledby="site-feedback">
+    <section className="panel min-w-0 p-5" aria-labelledby="site-feedback">
       <h2 id="site-feedback" className="text-xl">Site feedback</h2>
       <div role="group" aria-label="Show feedback" className="mt-3 flex flex-wrap gap-2">
         {VIEWS.map((v) => (
@@ -69,6 +73,7 @@ export function FeedbackModerate() {
       <ul className="mt-3 space-y-2">
         {shown.map((row) => (
           <li key={row.id} className="rounded-xl border border-line p-3">
+            {view === "all" && <p className={`mb-1 text-xs font-medium ${row.status === "new" ? "text-accent" : "text-muted"}`}>{STATE[row.status]}</p>}
             <p className="text-xs text-muted">
               {KIND[row.kind]} · {row.name} · {new Date(row.created_at).toLocaleDateString()}
               {row.page && row.kind !== "praise" && <> · <a href={row.page} className="text-accent hover:underline [overflow-wrap:anywhere]">{row.page}</a></>}

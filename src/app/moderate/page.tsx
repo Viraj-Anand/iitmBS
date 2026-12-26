@@ -7,8 +7,5 @@ export const metadata = { title: "Moderation", robots: { index: false } };
 
 export default function ModeratePage() {
   const courseNames = Object.fromEntries(loadCourses().map(({ code, title }) => [code, decodeText(title)]));
-  return (<>
-    <ModeratePanel courseNames={courseNames} />
-    <FeedbackModerate />
-  </>);
+  return <ModeratePanel courseNames={courseNames} feedback={<FeedbackModerate />} />;
 }

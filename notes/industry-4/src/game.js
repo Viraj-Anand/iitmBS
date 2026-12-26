@@ -1,5 +1,5 @@
 /* continue where you stopped, progress of each chapter and of the whole course */
-(()=>{let any=0;$$('.pg').forEach(p=>{let k=0;try{k=JSON.parse(localStorage.getItem('rl-solved-'+p.dataset.slug)||'[]').length}catch(e){}const n=+p.dataset.n;if(!k)return;k=Math.min(k,n);any+=k;p.hidden=false;if(k===n){p.classList.add('full');p.textContent=`All ${n} questions solved`}else p.append(el('i',{'aria-hidden':'true',style:`--p:${k/n}`}),`${k} of ${n} questions solved`)});
+(()=>{let any=0;$$('.wk .pg').forEach(p=>{let k=0;try{k=JSON.parse(localStorage.getItem('rl-solved-'+p.dataset.slug)||'[]').length}catch(e){}const n=+p.dataset.n;if(!k)return;k=Math.min(k,n);any+=k;p.hidden=false;if(k===n){p.classList.add('full');p.textContent=`All ${n} questions solved`}else p.append(el('i',{'aria-hidden':'true',style:`--p:${k/n}`}),`${k} of ${n} questions solved`)});
   const a=$('#all'),n=+a.dataset.n;if(any){a.hidden=false;a.append(el('i',{'aria-hidden':'true',style:`--p:${any/n}`}),`${any} of ${n} questions solved in the whole course`)}
   try{const l=JSON.parse(localStorage.getItem('rl-last'));if(l){const g=$('#go');g.href=l[0]+'.html#'+l[2];g.textContent='Continue reading';const s=$('#stop');s.hidden=false;s.textContent=`You stopped in ${l[1]}${l[3]&&l[3]!==l[1]?', at “'+l[3]+'”':''}.`}}catch(e){}})();
 /* search over all chapters */
@@ -19,7 +19,7 @@
   const view=()=>{const w=pl.parentNode.clientWidth;if(w>=940){pl.setAttribute('viewBox',`0 0 ${W} ${HT}`);return}const v=Math.max(300,Math.min(W,w*.86)),l=Math.max(0,Math.min(W-v,x-v/2));pl.setAttribute('viewBox',`${l.toFixed(1)} ${(y-134).toFixed(1)} ${v} 192`)};
   const put=()=>{bot.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(.84)`);view()};
   const part=n=>$$('.q',bot).forEach(q=>{const k=+q.classList[1].slice(1);q.style.display=k===1?(n<3?'':'none'):k<=n?'':'none'});
-  const text=()=>{const a=A[at],c=TOPICS.find(z=>z[0]===a.dataset.s);A.forEach(z=>z.classList.toggle('now',z===a));cap.replaceChildren(el('p',{},a.dataset.q),el('a',{href:a.dataset.s+'.html',text:`${at+1}. ${c?c[1]:''}`}));part(at+1);$('#prev').disabled=at===0;$('#nxt').disabled=at===A.length-1};
+  const text=()=>{const a=A[at],c=TOPICS.find(z=>z[0]===a.dataset.s);A.forEach(z=>z.classList.toggle('now',z===a));cap.replaceChildren(el('p',{},a.dataset.q),el('a',{href:a.dataset.s+'.html',text:c?c[1]:''}));part(at+1);$('#prev').disabled=at===0;$('#nxt').disabled=at===A.length-1};
   /* only after a click: scroll if the robot is hidden */
   const see=()=>{const b=A[at].getBoundingClientRect(),d=b.bottom+12-(innerHeight-$('#street').offsetHeight);if(d>0)scrollBy({top:d,behavior:still.matches?'auto':'smooth'});else if(b.top<60)scrollBy({top:b.top-80,behavior:still.matches?'auto':'smooth'})};
   /* the way from here to machine n: along the belt, and through the lift if it is on another storey */

@@ -70,6 +70,35 @@ GST: CRISIL Research, 21 December 2017 (consumer durables 25-30 to 10-12, FMCG 4
 {{Q:costq}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-cover2">As few as possible for everybody</h3>
+<p>Every district must have a fire station within reach. How many stations are needed?</p><div class="scroll"><table class="nums"><thead><tr><th>Place</th><th>Reaches the districts</th></tr></thead><tbody><tr><th>a</th><td>1, 2</td></tr><tr><th>b</th><td>2, 3, 4</td></tr><tr><th>c</th><td>4, 5</td></tr><tr><th>d</th><td>1, 5</td></tr></tbody></table></div>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>One place is not enough. The largest one reaches only three districts.</li><li>District $3$ is reached only by b. So b is necessary.</li><li>Left are $1$ and $5$. d reaches both.</li><li>Answer: b and d, two stations.</li><li>As a model: $\min\,y_a+y_b+y_c+y_d$, and for district $1$: $y_a+y_d\ge1$, and so on.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Look first for districts that only one place can reach. This place is certain, and the rest becomes small.</p></div>
+{{Q:p_cover2}}
+
+<h3 id="p-goals2">Which model fits?</h3>
+<ul><li>(a) Money for $3$ ambulance stations. As many people as possible should be reached within $8$ minutes.</li><li>(b) Every village must be reached, at the lowest cost.</li><li>(c) $4$ warehouses. The total number of kilometres should be small.</li><li>(d) Each warehouse costs something else, and so does each way. The number is open.</li></ul>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>(a) Maximal covering: a fixed number, and not everybody is reached.</li><li>(b) Set covering: everybody, as few as possible.</li><li>(c) $p$-median: the weighted sum of the ways, with $p=4$.</li><li>(d) Location with fixed costs: opening and ways together.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Set covering does not care how far somebody is, as long as he is within the limit. The $p$-median counts every kilometre.</p></div>
+{{Q:p_goals2}}
+
+<h3 id="p-pmed2">Keep the ways short</h3>
+<p>Kilometres from three customers to three possible sites. The customers need $10$, $20$ and $5$ trips. Which site is best if only one is opened, and which two?</p><div class="scroll"><table class="nums"><thead><tr><th>Customer (trips)</th><th>Site 1</th><th>Site 2</th><th>Site 3</th></tr></thead><tbody><tr><th>A (10)</th><td>2</td><td>8</td><td>9</td></tr><tr><th>B (20)</th><td>7</td><td>3</td><td>6</td></tr><tr><th>C (5)</th><td>9</td><td>6</td><td>1</td></tr></tbody></table></div>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Site 1: $20+140+45=205$. Site 2: $80+60+30=170$. Site 3: $90+120+5=215$. One site: site 2.</li><li>Sites 1 and 2: each customer goes to the nearer one: $20+60+30=110$.</li><li>Sites 1 and 3: $20+120+5=145$. Sites 2 and 3: $80+60+5=145$.</li><li>Two sites: 1 and 2 with $110$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>With several sites, take the shortest way for each customer first, then multiply by the trips and add up.</p></div>
+{{Q:p_pmed2}}
+
+<h3 id="p-fixed2">One more warehouse?</h3>
+<p>With $2$ warehouses, transport costs $900000$ a year, with $3$ it is $650000$, and with $4$ it is $560000$. A warehouse costs $150000$ a year. How many are best? What changes if the diesel price doubles?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$2$: $900+300=1200$ thousand. $3$: $650+450=1100$. $4$: $560+600=1160$. Best: $3$.</li><li>Each further warehouse saves less than the one before.</li><li>With double transport costs: $1800+300=2100$, $1300+450=1750$, $1120+600=1720$. Now $4$ are best.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Compare the saving of the next warehouse with its cost: from $3$ to $4$ it saves $90$ and costs $150$. More stock in more places is still missing in this calculation.</p></div>
+{{Q:p_fixed2}}
+</section>
+
 <section id="cases">
 <h2>Ambulances in Dhaka, warehouses in India</h2>
 <h3 id="dhaka">Small ambulances for a full city</h3>

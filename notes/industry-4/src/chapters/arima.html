@@ -77,6 +77,35 @@ M competitions: Makridakis and Hibon 1979; Makridakis et al. 1982 and 2000 (simp
 {{Q:mapeq}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-ar2">A pull back to the average</h3>
+<p>A series has the average $50$, and each value keeps $0.6$ of the distance of the one before. Now it is at $70$. What do you expect for the next two steps, and in the long run? What if the factor were $1$?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Distance: $20$. Next: $50+0.6\cdot20=62$.</li><li>Then: $50+0.6\cdot12=57.2$.</li><li>In the long run $50$. After ten steps, $0.6^{10}\cdot20=0.12$ is left.</li><li>With the factor $1$ nothing pulls back. This is a random walk, and the best forecast is always the last value.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The forecast goes back to the average, but reality does not become calm. The uncertainty grows with each step.</p></div>
+{{Q:p_ar2}}
+
+<h3 id="p-diff2">Take differences</h3>
+<p>Sales: $10,\ 14,\ 19,\ 25,\ 32$. Take differences until the series is level. What are $d$ and the forecast for the next value? What does $\text{ARIMA}(2,1,1)$ mean?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>First differences: $4,\ 5,\ 6,\ 7$. They still rise.</li><li>Second differences: $1,\ 1,\ 1$. Level, so $d=2$.</li><li>Next first difference: $8$. Next value: $32+8=40$.</li><li>$(2,1,1)$: two own past values, one difference, one past error.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>One difference too many adds noise. Stop as soon as the series no longer wanders.</p></div>
+{{Q:p_diff2}}
+
+<h3 id="p-errors2">How good was the forecast?</h3>
+<p>Compute MAE, RMSE and MAPE.</p><div class="scroll"><table class="nums"><thead><tr><th>Month</th><th>1</th><th>2</th><th>3</th></tr></thead><tbody><tr><th>Sold</th><td>100</td><td>200</td><td>50</td></tr><tr><th>Forecast</th><td>110</td><td>180</td><td>60</td></tr></tbody></table></div>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Errors: $-10,\ 20,\ -10$.</li><li>MAE: $(10+20+10)/3=13.33$.</li><li>RMSE: $\sqrt{(100+400+100)/3}=14.14$.</li><li>MAPE: $(10\%+10\%+20\%)/3=13.3\%$.</li><li>RMSE punishes the large error more. MAPE makes the small month as important as the large one.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Do not average the errors with their signs: $-10+20-10=0$ would look perfect.</p></div>
+{{Q:p_errors2}}
+
+<h3 id="p-honest2">A fair test</h3>
+<p>You have sales of $36$ months. A colleague mixes all months, trains on $30$ of them and tests on the other $6$. The error is tiny. What is wrong, and how should it be done? Against what do you compare?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>The model knew the months before and after each test month. In real life, the future is unknown.</li><li>Right: train on months $1$ to $30$, test on $31$ to $36$.</li><li>Better: move on step by step. Train up to $30$, forecast $31$; train up to $31$, forecast $32$, and so on.</li><li>Compare with the simplest forecast: “as last month” or “as in the same month last year”. If the model does not beat it, it is not worth using.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>A small error on the training data says nothing. A model with enough parameters can learn $30$ months by heart.</p></div>
+{{Q:p_honest2}}
+</section>
+
 <section id="cases">
 <h2>Influenza from search words, and an angry audience</h2>
 <h3 id="flu">Google Flu Trends</h3>

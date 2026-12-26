@@ -46,7 +46,7 @@ P&G and Pampers: Lee, Padmanabhan, Whang, Sloan Management Review, spring 1997; 
 {{Q:rootq}}
 </section>
 
-<section id="whip">
+<adv><section id="whip">
 <h2>A small wave becomes a flood</h2>
 <h3 id="bullwhip">The bullwhip effect</h3>
 <p>Customers buy nearly the same every day. The shop orders a little more after a good week, to be safe. The wholesaler sees a jump and orders even more. At the factory, it looks as if the world had changed.</p>
@@ -60,7 +60,7 @@ P&G and Pampers: Lee, Padmanabhan, Whang, Sloan Management Review, spring 1997; 
 <p>Short delivery times make the wave smaller too, as the demo shows.</p>
 {{M:whip}}
 {{Q:whipq}}
-</section>
+</section></adv>
 
 <section id="place">
 <h2>Where should it lie?</h2>
@@ -79,6 +79,35 @@ P&G and Pampers: Lee, Padmanabhan, Whang, Sloan Management Review, spring 1997; 
 {{M:place}}
 {{Q:poolq}}
 {{Q:serviceq}}
+</section>
+
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-rop2">Safety stock and order point</h3>
+<p>A shop sells $100$ a week, standard deviation $20$. Delivery takes $4$ weeks. In $95\%$ of the cases the stock should last until the delivery ($z=1.645$). What are the safety stock and the order point? What if delivery takes only one week?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Uncertainty over $4$ weeks: $20\cdot\sqrt4=40$.</li><li>Safety stock: $1.645\cdot40=65.8$, so $66$.</li><li>Order point: $4\cdot100+66=466$.</li><li>With one week: $1.645\cdot20=32.9$, so $33$, and the order point is $133$. Shorter delivery halves the safety stock.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The standard deviation grows with the root of the time, not with the time. $20\cdot4=80$ would be twice too much.</p></div>
+{{Q:p_rop2}}
+
+<h3 id="p-upto">Order up to a level</h3>
+<p>Every week the stock is checked. Forecast for the time until the next delivery can arrive: $500$. Safety stock $80$. On the shelf are $210$, and $150$ are on the way. How much do you order? What do you need to know for this?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Level: $500+80=580$.</li><li>What is already there or coming: $210+150=360$.</li><li>Order: $580-360=220$.</li><li>You need the forecast, the delivery time, the safety stock and the stock with the open orders.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Who forgets the goods on the way orders them twice. A week later the store is overfull.</p></div>
+{{Q:p_upto}}
+
+<h3 id="p-pool2">One store instead of four</h3>
+<p>Four shops each have a weekly demand with standard deviation $30$, independent of each other. How much safety stock do they need in total ($z=1.645$), and how much would one common store need? What if the demands always move together?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Each: $1.645\cdot30=49.4$. All four: $197$.</li><li>Common: $30\cdot\sqrt4=60$, so $1.645\cdot60=98.7$. Half.</li><li>A high demand here is balanced by a low one there.</li><li>If all move together, the standard deviation is $4\cdot30=120$ and nothing is saved.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>With $n$ independent shops of equal size, the saving is $1-1/\sqrt n$. It says nothing about the way to the customer, which gets longer.</p></div>
+{{Q:p_pool2}}
+
+<h3 id="p-mile">First, middle or last mile?</h3>
+<ul><li>(a) From the weaver to the distribution centre.</li><li>(b) From the distribution centre to the shops.</li><li>(c) From the shop to the door of the customer.</li></ul><p>Why is the last one so expensive? What is omni-channel?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>(a) First mile. (b) Middle mile. (c) Last mile.</li><li>On the last mile, each stop has only one parcel, and often nobody is at home. The lorry of the middle mile carries thousands.</li><li>Omni-channel: shop, website and app share one stock. One can order online and collect in the shop.</li><li>With multi-channel there are several ways to buy, but each has its own stock.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>“Several channels” is not enough for omni-channel. Ask: does the website know what is on the shelf of the shop?</p></div>
+{{Q:p_mile}}
 </section>
 
 <section id="cases">

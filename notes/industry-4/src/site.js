@@ -3,7 +3,8 @@ module.exports={
  name:'Industry 4.0',key:'i4',
  desc:'Interactive notes on Industry 4.0: factories, locations, suppliers, stock, forecasting, maintenance, routes and prices, with demos, real cases and interview questions.',
  intro:'Learn how factories and supply chains decide with data. Change the numbers, make a guess before each demo, and answer questions as you read.',
- links:[['Chapters','#chapters'],['Problems','#problems']],
+ weeks:[[1,['eras']],[2,['layout','balance']],[3,['onesite','sites']],[4,['sourcing','apriori']],[5,['eoq','newsvendor','dp']],[6,['mdp']],[7,['network']],[8,['smoothing','arima','maintenance']],[9,['transport','routes']],[10,['twin']],[11,['revenue']],[12,['factory-ai']]],
+ links:[['Weeks','#chapters'],['Problems','#problems']],
  play:null,
  /* text and place; the causes to choose from stand in src/game.js in the same order */
  problems:[

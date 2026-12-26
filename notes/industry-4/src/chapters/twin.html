@@ -83,6 +83,35 @@ Line of two machines with exponential times and b places: (b+2)/(b+3), checked h
 {{Q:tierq}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-three-words">Digitise, digitalise or transform?</h3>
+<ul><li>(a) Paper drawings are scanned.</li><li>(b) A report on sales is made every evening by itself from the data of all shops.</li><li>(c) A maker of compressors no longer sells machines, but compressed air by the cubic metre.</li><li>(d) A car wash moves, washes and dries a car without people.</li></ul>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>(a) Digitisation: from paper to bits. The process stays the same.</li><li>(b) Digitalisation: the data change how the work is done.</li><li>(c) Digital transformation: the business itself changes.</li><li>(d) Automation: a machine does the work of people. This needs no data at all.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Turning an analogue signal into numbers is digitisation too. Test: is only the form new (a), the process (b), or the business (c)?</p></div>
+{{Q:p_three_words}}
+
+<h3 id="p-mrp2">What do we have to order?</h3>
+<p>A customer orders $100$ bicycles. $20$ finished ones are in stock. Each needs $2$ wheels, and $50$ wheels are in stock. Each wheel needs $32$ spokes, and $1000$ spokes are there. How many of each must be made or bought?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Bicycles: $100-20=80$.</li><li>Wheels: $80\cdot2-50=110$.</li><li>Spokes: $110\cdot32-1000=2520$.</li><li>This is what MRP does: from the order down through the parts list, and at each level the stock is subtracted.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Subtract at each level before you go down. Starting with $100$ bicycles for the wheels would order $40$ too many.</p></div>
+{{Q:p_mrp2}}
+
+<h3 id="p-system">Which system is it?</h3>
+<ul><li>(a) Where is the newest version of the drawing?</li><li>(b) How many screws are in stock, and what did they cost?</li><li>(c) Which machines does the part visit, and in which order?</li><li>(d) A simulation shows how parts pile up in front of a machine.</li></ul>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>(a) PDM, or PLM, which follows the product through its whole life.</li><li>(b) ERP. It holds stock, orders and money.</li><li>(c) CAPP, computer-aided process planning.</li><li>(d) A process simulation of the plant. A simulation of one part under load would be CAE.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>CAD makes the shape, CAM the commands for the machine, and CAPP the way in between. PLM asks “what is the product”, ERP “how many and how much”.</p></div>
+{{Q:p_system}}
+
+<h3 id="p-levels">Model, shadow or twin?</h3>
+<ul><li>(a) A 3D picture of a pump, made in 2020.</li><li>(b) A model of the pump that receives its pressure and temperature every second.</li><li>(c) The same, and the model also sets the speed of the pump.</li></ul><p>What does a twin need besides the shape?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>(a) Digital model: data are carried by hand.</li><li>(b) Digital shadow: data flow by themselves from the machine to the model.</li><li>(c) Digital twin: data flow in both directions.</li><li>It needs sensors, a connection, a model that behaves like the machine, and rules for what it may change.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Many products are called “twin” and are shadows. Ask: does anything flow back to the machine?</p></div>
+{{Q:p_levels}}
+</section>
+
 <section id="cases">
 <h2>Thirty per cent and too many robots</h2>
 <h3 id="bmw">BMW's virtual factories</h3>

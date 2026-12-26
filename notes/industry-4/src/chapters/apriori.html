@@ -68,6 +68,35 @@ Beer and nappies: Forbes, April 1998 (Thomas Blischok, study for Osco Drug, 1992
 {{Q:diceq}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-count2">How many sets?</h3>
+<p>A table has the features price, quality and service, each with the marks $1$, $2$ or $3$. How many single items such as “price $=3$” are there? How many sets with two, and with three items are possible?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Single items: $3\cdot3=9$.</li><li>Two items must come from different features. Three pairs of features, each with $3\cdot3$ marks: $27$.</li><li>Three items: one mark for each feature: $3^3=27$.</li><li>If any items could be combined, it would be $\binom92=36$ pairs. But “price $=1$ and price $=3$” never occurs.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Read what the items are. For shopping baskets every combination is possible: with $n$ goods there are $\binom n3$ sets of three.</p></div>
+{{Q:p_count2}}
+
+<h3 id="p-three-numbers">Support, confidence and lift</h3>
+<p>Compute the three numbers for the rule “if tea, then milk”. Is the rule useful?</p><div class="scroll"><table class="nums"><thead><tr><th>Basket</th><th>Goods</th></tr></thead><tbody><tr><th>1</th><td>tea, milk, sugar</td></tr><tr><th>2</th><td>tea, milk</td></tr><tr><th>3</th><td>tea, bread</td></tr><tr><th>4</th><td>milk, sugar, bread</td></tr><tr><th>5</th><td>tea, milk, sugar, bread</td></tr></tbody></table></div>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Tea is in $4$ of $5$ baskets, milk in $4$, both in $3$.</li><li>Support of the set: $3/5=0.6$.</li><li>Confidence: $3/4=0.75$.</li><li>Lift: $0.75/0.8=0.94$. Below $1$.</li><li>Not useful: tea buyers take milk a little less often than all customers.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>A confidence of $75\%$ sounds good. But $80\%$ of all customers buy milk anyway. This is why you need the lift.</p></div>
+{{Q:p_three_numbers}}
+
+<h3 id="p-steps2">Apriori step by step</h3>
+<p>Find all frequent sets with a support of at least $0.6$.</p><div class="scroll"><table class="nums"><thead><tr><th>Basket</th><th>Goods</th></tr></thead><tbody><tr><th>1</th><td>tea, milk, sugar</td></tr><tr><th>2</th><td>tea, milk</td></tr><tr><th>3</th><td>tea, bread</td></tr><tr><th>4</th><td>milk, sugar, bread</td></tr><tr><th>5</th><td>tea, milk, sugar, bread</td></tr></tbody></table></div>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$0.6\cdot5=3$ baskets are needed.</li><li>Single goods: tea $4$, milk $4$, sugar $3$, bread $3$. All are frequent.</li><li>Pairs: tea-milk $3$, tea-sugar $2$, tea-bread $2$, milk-sugar $3$, milk-bread $2$, sugar-bread $2$. Frequent: tea-milk and milk-sugar.</li><li>Three goods: tea-milk-sugar would need tea-sugar, and that is not frequent. So it need not be counted.</li><li>Finished.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The idea works in one direction only: if a part is rare, the whole is rare. If all parts are frequent, the whole can still be rare and has to be counted.</p></div>
+{{Q:p_steps2}}
+
+<h3 id="p-suppliers2">Patterns among suppliers</h3>
+<p>$20$ suppliers were rated. $8$ have a high price, $10$ a high quality, $7$ both. What are the support and the confidence of “high price, then high quality”, and the lift? What may you conclude?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Support: $7/20=0.35$. Confidence: $7/8=0.875$.</li><li>Lift: $0.875/0.5=1.75$.</li><li>Expensive suppliers are good ones $1.75$ times as often as all.</li><li>This does not say that a higher price creates quality. Perhaps good suppliers can ask for more.</li><li>With only $20$ suppliers, chance plays a part. Check with new data.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The other direction has the same lift but another confidence: $7/10=0.7$.</p></div>
+{{Q:p_suppliers2}}
+</section>
+
 <section id="cases">
 <h2>A famous legend and a real discovery</h2>
 <h3 id="beer">Beer and nappies</h3>

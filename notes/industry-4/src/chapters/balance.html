@@ -71,6 +71,41 @@ Ford: 12.5 hours before, 93 minutes of labour per chassis after; in April 1914 t
 {{Q:rankq}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-beat">Cycle time and number of stations</h3>
+<p>A day has $480$ minutes, and $48$ pieces are needed. Which cycle time is allowed, and how many stations are needed at least?</p><div class="scroll"><table class="nums"><thead><tr><th>Task</th><th>Minutes</th><th>After</th></tr></thead><tbody><tr><th>A</th><td>4</td><td></td></tr><tr><th>B</th><td>6</td><td>A</td></tr><tr><th>C</th><td>3</td><td>A</td></tr><tr><th>D</th><td>5</td><td>B, C</td></tr><tr><th>E</th><td>7</td><td>D</td></tr><tr><th>F</th><td>2</td><td>E</td></tr><tr><th>G</th><td>5</td><td>E</td></tr><tr><th>H</th><td>4</td><td>F, G</td></tr></tbody></table></div>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Cycle time: $480/48=10$ minutes.</li><li>Sum of all tasks: $4+6+3+5+7+2+5+4=36$ minutes.</li><li>Lower limit: $36/10=3.6$, so at least $4$ stations.</li><li>The longest task has $7$ minutes. This is below $10$, so no task has to be doubled.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Always round the number of stations up. And it is only a lower limit: the order of the tasks may require one more.</p></div>
+{{Q:p_beat}}
+
+<h3 id="p-group">Which grouping is allowed?</h3>
+<p>The same tasks, cycle time $10$. Check: (1) (A,B) (C,D) (E,F) (G,H). (2) (A,C) (D,B) (E) (F,G) (H). (3) (A,B,C) (D) (E,F) (G,H).</p><div class="scroll"><table class="nums"><thead><tr><th>Task</th><th>Minutes</th><th>After</th></tr></thead><tbody><tr><th>A</th><td>4</td><td></td></tr><tr><th>B</th><td>6</td><td>A</td></tr><tr><th>C</th><td>3</td><td>A</td></tr><tr><th>D</th><td>5</td><td>B, C</td></tr><tr><th>E</th><td>7</td><td>D</td></tr><tr><th>F</th><td>2</td><td>E</td></tr><tr><th>G</th><td>5</td><td>E</td></tr><tr><th>H</th><td>4</td><td>F, G</td></tr></tbody></table></div>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>(1) Times $10,\ 8,\ 9,\ 9$. Each task comes after the ones it needs. Allowed, with $4$ stations.</li><li>(2) D stands before B in the same station. B must be finished first. With (B,D) it would be allowed: $7,\ 11$, but $11>10$. So not allowed.</li><li>(3) First station: $4+6+3=13>10$. Not allowed.</li><li>(1) reaches the lower limit of $4$, so it cannot be done with fewer.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Two checks for each station: is the sum within the cycle time, and are all predecessors in earlier stations or before it in the same one?</p></div>
+{{Q:p_group}}
+
+<h3 id="p-effic">Efficiency and balance delay</h3>
+<p>The four stations have $10,\ 8,\ 9$ and $9$ minutes, the cycle time is $10$. What are efficiency and balance delay? Before, each of the $8$ tasks had its own station. How good was that?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Efficiency: work divided by paid time: $\dfrac{36}{4\cdot10}=90\%$.</li><li>Balance delay: $100\%-90\%=10\%$. This is the waiting.</li><li>Before: the slowest station had $7$ minutes, so $\dfrac{36}{8\cdot7}=64.3\%$.</li><li>But that line could deliver a piece every $7$ minutes, more than the new one. Efficiency is not everything.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Divide by stations times cycle time. The cycle time here is that of the slowest station, if the line runs as fast as it can.</p></div>
+{{Q:p_effic}}
+
+<h3 id="p-maxout">As much as possible</h3>
+<p>The same eight tasks, $480$ minutes. What is the largest possible output, if no task can be divided? How many stations are needed at least? What would two equal stations for E change?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>E takes $7$ minutes. No line can be faster than its longest task.</li><li>$480/7=68.6$, so $68$ whole pieces.</li><li>Stations: $36/7=5.14$, so at least $6$.</li><li>With two stations for E, each has to take only every second piece: $3.5$ minutes. Now B with $6$ minutes sets the pace: $80$ pieces.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Not the average task, but the longest one decides. Faster workers at the other stations bring nothing.</p></div>
+{{Q:p_maxout}}
+
+<h3 id="p-rpw">Ranked positional weight</h3>
+<p>Plan the line with the rule of positional weights, cycle time $10$.</p><div class="scroll"><table class="nums"><thead><tr><th>Task</th><th>Minutes</th><th>After</th></tr></thead><tbody><tr><th>A</th><td>4</td><td></td></tr><tr><th>B</th><td>6</td><td>A</td></tr><tr><th>C</th><td>3</td><td>A</td></tr><tr><th>D</th><td>5</td><td>B, C</td></tr><tr><th>E</th><td>7</td><td>D</td></tr><tr><th>F</th><td>2</td><td>E</td></tr><tr><th>G</th><td>5</td><td>E</td></tr><tr><th>H</th><td>4</td><td>F, G</td></tr></tbody></table></div>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Weight: own time plus all tasks that come later. H $4$, F $2+4=6$, G $5+4=9$, E $7+2+5+4=18$, D $23$, C $26$, B $29$, A $36$.</li><li>Order: A, B, C, D, E, G, F, H.</li><li>Station 1: A, B ($10$). Station 2: C, D ($8$). Station 3: E, then G does not fit, but F does ($9$).</li><li>Station 4: G, H ($9$). Four stations, the lower limit.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>If the next task in the list does not fit, look further down for one that fits and whose predecessors are done.</p></div>
+{{Q:p_rpw}}
+</section>
+
 <section id="cases">
 <h2>Ford's chain and a line that was too clever</h2>
 <h3 id="ford">93 minutes, but not one car every 93 minutes</h3>

@@ -63,6 +63,35 @@ Project case: Microsoft Azure predictive maintenance data (synthetic, 100 machin
 {{Q:tourq}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-limit2">Repair now or wait?</h3>
+<p>A planned visit costs $2000$, a breakdown $20000$. From which risk on does the visit pay? A machine has a risk of $6\%$ for the coming week. Another one stands beside it, and the way of the technician makes up $800$ of the $2000$.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Visit if $p\cdot20000>2000$, so from $p=10\%$.</li><li>$6\%$ is below: expected loss $1200$. Wait.</li><li>If the technician is there anyway, the visit costs only $1200$. The limit falls to $6\%$. Now it just pays off.</li><li>So plan visits together.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>A model that only says “fails” or “does not fail” is not enough. You need the probability.</p></div>
+{{Q:p_limit2}}
+
+<h3 id="p-rare2">$99\%$ right and worthless</h3>
+<p>$1000$ machines, $10$ of them fail in a month. A model warns for $40$ machines, among them $8$ of the $10$. How many percent of its answers are right? Which share of the failures does it find, and how many warnings are justified? A visit costs $1000$, a breakdown $30000$. Is it worth it?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Wrong: $32$ false warnings and $2$ missed: $34$. Right: $96.6\%$. “Never fails” would have $99\%$.</li><li>Found (recall): $8/10=80\%$. Justified (precision): $8/40=20\%$.</li><li>Without the model: $10\cdot30000=300000$. With it: $40\cdot1000+2\cdot30000=100000$.</li><li>It saves $200000$, although four of five warnings are false.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The share of right answers says nothing when failures are rare. Count money instead.</p></div>
+{{Q:p_rare2}}
+
+<h3 id="p-kinds3">Which kind of maintenance?</h3>
+<ul><li>(a) A light bulb in the corridor.</li><li>(b) The oil of a car every $15000$ km.</li><li>(c) A bearing is changed when its vibration rises.</li><li>(d) A model says from data of a hundred pumps: this one will probably fail within $10$ days.</li></ul>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>(a) After the failure. It costs little and nobody is hurt.</li><li>(b) By plan. Oil ages with use.</li><li>(c) By condition. A measured value passes a limit.</li><li>(d) Predictive. The date of the failure is estimated.</li><li>A fixed plan helps only if the risk grows with age. If parts fail by chance, a new one is no better than the old one.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Predictive maintenance is not always the best. For the light bulb it would be a waste.</p></div>
+{{Q:p_kinds3}}
+
+<h3 id="p-queue">Many warnings, few hands</h3>
+<p>Two visits are possible today, each costs $1000$. Which machines do you choose?</p><div class="scroll"><table class="nums"><thead><tr><th>Machine</th><th>Risk</th><th>Cost of a breakdown</th></tr></thead><tbody><tr><th>A</th><td>40%</td><td>5000</td></tr><tr><th>B</th><td>10%</td><td>60000</td></tr><tr><th>C</th><td>25%</td><td>12000</td></tr><tr><th>D</th><td>5%</td><td>15000</td></tr></tbody></table></div>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Expected loss: A $2000$, B $6000$, C $3000$, D $750$.</li><li>Minus the visit: A $1000$, B $5000$, C $2000$, D $-250$.</li><li>Choose B and C. A has the highest risk, but a breakdown there is cheap.</li><li>D is not worth a visit, even with free hands.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Do not sort by risk. Sort by risk times damage, minus the cost of the visit.</p></div>
+{{Q:p_queue}}
+</section>
+
 <section id="cases">
 <h2>Aircraft, and a project with a hundred machines</h2>
 <h3 id="airline">What airlines learnt</h3>

@@ -48,12 +48,13 @@ Littlewood 1972, reprinted J. Revenue and Pricing Management 4(2) 2005. Belobaba
 <p>Real flights have ten or more prices. For the exact answer one needs <a href="dp.html">dynamic programming</a>. A simple way comes from 1987, and refined forms of it are still in use: compare the class that is asking with each better class, one after the other, and add up the seats.</p>
 <div class="ex"><h4>Example: 300, 200 and 100</h4><p>About 20 customers would pay 300 (usual deviation 6) and about 35 would pay 200. Against 200, about 17 seats are kept for the 300 class. Against 100, it is 23 for the 300 class and 35 for the 200 class, together 58. Of 100 seats, at most 42 are sold for 100.</p></div>
 <p>It is a rule of thumb. It treats each pair alone and keeps back slightly too much or too little.</p>
-<h3 id="overbooking">Selling more than there is</h3>
+<adv><h3 id="overbooking">Selling more than there is</h3>
 <p>Some people book and do not come. So airlines sell more tickets than there are seats. If too many come, somebody has to stay behind, and this is expensive: money, hotel, anger.</p>
 <div class="demo" id="d-over"><h4>How many too many?</h4><p class="hint">Each traveller who comes pays 100. What happens if staying behind becomes more expensive, or if more people come?</p><div class="body"></div></div>
 <p>Again the same thought: one more booking, two possible mistakes. And the calculation knows nothing of the video of the angry passenger.</p>
-{{M:more}}
 {{Q:overq}}
+</adv>
+{{M:more}}
 </section>
 
 <section id="price">
@@ -68,6 +69,41 @@ Littlewood 1972, reprinted J. Revenue and Pricing Management 4(2) 2005. Belobaba
 <p>A higher price for water after a flood would follow the formula, and nobody would forgive it. Customers accept that early is cheaper. They do not accept that they pay more because of who they are, or because they are in need. In many countries some of this is also forbidden.</p>
 {{M:price}}
 {{Q:priceq}}
+</section>
+
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-uniform3">How many seats do you keep?</h3>
+<p>A plane has $100$ seats. A cheap ticket brings $2500$, an expensive one $7500$. Between $20$ and $60$ people want an expensive ticket, all numbers equally likely. How many seats are kept for them? How many cheap tickets are sold at most?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Keep one more seat as long as $7500\cdot P(D>y)\ge2500$, so $P(D>y)=\frac13$.</li><li>On an even distribution, the upper third begins at $60-\frac13\cdot40=46.7$.</li><li>Protection level: $47$ (rounded up).</li><li>Booking limit for cheap tickets: $100-47=53$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Protection level and booking limit add up to all seats. Read which one is asked for.</p></div>
+{{Q:p_uniform3}}
+
+<h3 id="p-normal3">Demand around a mean</h3>
+<p>Cheap $2000$, expensive $5000$. The demand for expensive seats has the mean $30$ and the standard deviation $10$. How many seats of $80$ are kept? (The normal value for $0.6$ is $0.253$.)</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$P(D>y)=2000/5000=0.4$, so $P(D\le y)=0.6$.</li><li>$y=30+0.253\cdot10=32.5$.</li><li>Keep $33$ seats. The booking limit is $47$.</li><li>If both prices were nearly equal, the ratio would be close to $1$, and hardly any seats would be kept.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Look up $1$ minus the ratio in the table, not the ratio. With $0.4$ you would get $27.5$, too few.</p></div>
+{{Q:p_normal3}}
+
+<h3 id="p-one-seat">Sell this seat now?</h3>
+<p>It is the last but one seat. A customer offers $3000$. The chance that at least two customers will still pay $8000$ is $30\%$, that at least one will is $65\%$. Do you sell? What about the very last seat?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>If two seats are left, this one is needed only if two expensive customers come: $0.30\cdot8000=2400$.</li><li>$3000>2400$: sell.</li><li>For the last seat: $0.65\cdot8000=5200>3000$. Do not sell it cheaply.</li><li>The fewer seats are left, the more each one is worth.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>It is not the average number of customers that counts, but the probability that this very seat will be needed.</p></div>
+{{Q:p_one_seat}}
+
+<h3 id="p-classes2">Three classes</h3>
+<p>Prices $600$, $400$ and $150$. The demand for $600$ lies evenly between $10$ and $40$, for $400$ evenly between $20$ and $60$. How many seats are kept back from the $400$ class, and how many from the $150$ class, if each pair is treated alone?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Against $400$: $P(D_1>y)=400/600=0.667$. $y=40-0.667\cdot30=20$.</li><li>Against $150$, first for the class $600$: $0.25$. $y=40-0.25\cdot30=32.5$.</li><li>For the class $400$: $150/400=0.375$. $y=60-0.375\cdot40=45$.</li><li>Together $32.5+45=77.5$, so $78$ seats are kept back from the cheapest class.</li><li>This is a rule of thumb (EMSR-a). It does not see that high and low demands balance out.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The most expensive class is never limited. Whoever pays most always gets a seat, as long as there is one.</p></div>
+{{Q:p_classes2}}
+
+<h3 id="p-price2">Which price?</h3>
+<p>At the price $p$, $500-2p$ people buy. A piece costs $50$. Which price brings the largest profit? What if only $100$ pieces are there?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Profit: $(p-50)(500-2p)$. It is $0$ at $50$ and at $250$, so it is largest in the middle: $150$.</li><li>Then $200$ people buy, and the profit is $100\cdot200=20000$.</li><li>With only $100$ pieces: raise the price until exactly $100$ buy: $500-2p=100$, so $p=200$.</li><li>Profit $150\cdot100=15000$. At $150$ it would be only $10000$, and $100$ people would go away empty-handed.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The price with the most customers is not the best one, and neither is the highest.</p></div>
+{{Q:p_price2}}
 </section>
 
 <section id="cases">

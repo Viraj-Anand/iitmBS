@@ -20,7 +20,7 @@ UPS ORION: Interfaces 47(1) 2017: 55,000 drivers, 100 million miles, 300 to 400 
 {{Q:countq}}
 </section>
 
-<section id="better">
+<adv><section id="better">
 <h2>Good is often enough</h2>
 <h3 id="exchange">2-opt: untangle the round</h3>
 <p>Take any round. Choose two roads, cut them, and join the ends the other way. If this is shorter, keep it. Repeat until nothing helps. This is called 2-opt.</p>
@@ -30,7 +30,7 @@ UPS ORION: Interfaces 47(1) 2017: 55,000 drivers, 100 million miles, 300 to 400 
 <p>On 300 random maps with twelve places, "always the nearest" was on average 13 % too long. After the exchanges it was less than 1 %. On maps with thousands of places it is rather 25 % and 5 %. For most deliveries this is fine, because traffic changes more than that.</p>
 {{M:better}}
 {{Q:swapq}}
-</section>
+</section></adv>
 
 <section id="exact">
 <h2>The exact answer</h2>
@@ -64,6 +64,41 @@ UPS ORION: Interfaces 47(1) 2017: 55,000 drivers, 100 million miles, 300 to 400 
 <p>In reality more is added: the shop opens at ten, the driver needs a break, the bridge carries only 7 tonnes. Each rule can be written into the program. What nobody wrote down cannot.</p>
 {{M:fleet}}
 {{Q:fleetq}}
+</section>
+
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-rounds">How many rounds are there?</h3>
+<p>A salesman visits $5$ places and comes back. How many different rounds are there, if the direction does not matter? How many with $10$ places? What does the variable $x_{ij}$ mean, and what is a subtour?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>The start does not matter: $4!=24$ orders. Each round can be driven in two directions: $12$.</li><li>With $10$: $9!/2=181440$.</li><li>$x_{ij}=1$ if he drives from $i$ directly to $j$, otherwise $0$. “Some time later” is not enough.</li><li>A subtour is a closed round that does not visit all places. Without a rule against it, the model would choose two small rounds.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The condition “into each place once and out once” also allows two separate rounds. This is why the rule against subtours is needed.</p></div>
+{{Q:p_rounds}}
+
+<h3 id="p-compare">Which round is the shortest?</h3>
+<p>Depot D and four customers. Compare D-A-B-E-C-D with D-C-B-E-A-D. What does “always to the nearest” give?</p><div class="scroll"><table class="nums"><thead><tr><th>km</th><th>D</th><th>A</th><th>B</th><th>C</th><th>E</th></tr></thead><tbody><tr><th>D</th><td></td><td>4</td><td>7</td><td>3</td><td>6</td></tr><tr><th>A</th><td>4</td><td></td><td>5</td><td>6</td><td>8</td></tr><tr><th>B</th><td>7</td><td>5</td><td></td><td>4</td><td>3</td></tr><tr><th>C</th><td>3</td><td>6</td><td>4</td><td></td><td>5</td></tr><tr><th>E</th><td>6</td><td>8</td><td>3</td><td>5</td><td></td></tr></tbody></table></div>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>D-A-B-E-C-D: $4+5+3+5+3=20$.</li><li>D-C-B-E-A-D: $3+4+3+8+4=22$.</li><li>Nearest from D: C ($3$). From C: B ($4$). From B: E ($3$). Then only A is left ($8$), and back $4$: $22$.</li><li>The rule is quick, but its last ways are often long. Here it misses the best by $10\%$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Do not forget the way back to the depot. And check that every place stands exactly once in the round.</p></div>
+{{Q:p_compare}}
+
+<h3 id="p-split">How many drivers?</h3>
+<p>Nobody may drive more than $16$ km a day. Each customer must be visited from the depot. How many drivers are needed?</p><div class="scroll"><table class="nums"><thead><tr><th>km</th><th>D</th><th>A</th><th>B</th><th>C</th><th>E</th></tr></thead><tbody><tr><th>D</th><td></td><td>4</td><td>7</td><td>3</td><td>6</td></tr><tr><th>A</th><td>4</td><td></td><td>5</td><td>6</td><td>8</td></tr><tr><th>B</th><td>7</td><td>5</td><td></td><td>4</td><td>3</td></tr><tr><th>C</th><td>3</td><td>6</td><td>4</td><td></td><td>5</td></tr><tr><th>E</th><td>6</td><td>8</td><td>3</td><td>5</td><td></td></tr></tbody></table></div>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Alone, there and back: A $8$, B $14$, C $6$, E $12$. Each one is possible.</li><li>The shortest round for all has $20$ km. Too long for one driver.</li><li>Try two: D-A-B-C-D: $4+5+4+3=16$, and D-E-D: $12$. Both are allowed.</li><li>So two drivers.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Dividing $20$ by $16$ gives only a lower limit. Each driver also has to go out and come back, so the sum grows: here $28$ km.</p></div>
+{{Q:p_split}}
+
+<h3 id="p-saving2">Joining rounds</h3>
+<p>At first, each customer gets a round of his own. How much does joining A and B save, and B and E? Which pair do you join first?</p><div class="scroll"><table class="nums"><thead><tr><th>km</th><th>D</th><th>A</th><th>B</th><th>C</th><th>E</th></tr></thead><tbody><tr><th>D</th><td></td><td>4</td><td>7</td><td>3</td><td>6</td></tr><tr><th>A</th><td>4</td><td></td><td>5</td><td>6</td><td>8</td></tr><tr><th>B</th><td>7</td><td>5</td><td></td><td>4</td><td>3</td></tr><tr><th>C</th><td>3</td><td>6</td><td>4</td><td></td><td>5</td></tr><tr><th>E</th><td>6</td><td>8</td><td>3</td><td>5</td><td></td></tr></tbody></table></div>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Saving: to the depot from both, minus the way between them.</li><li>A and B: $4+7-5=6$. B and E: $7+6-3=10$.</li><li>Others: A-C $1$, A-E $2$, B-C $6$, C-E $4$.</li><li>Begin with B and E. Then go on down the list, as long as the van is not too full.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The largest saving comes from customers who are far from the depot and near to each other. Two customers near the depot save almost nothing.</p></div>
+{{Q:p_saving2}}
+
+<h3 id="p-vrp">One round or a fleet?</h3>
+<p>What is new when a salesman becomes a fleet of vans? What stays the same?</p><ul><li>(a) Every place is visited.</li><li>(b) Each van has a limited space.</li><li>(c) All vans start at a depot.</li><li>(d) No small rounds without the depot.</li></ul>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>The same: (a) and (d). Every place is visited, and subtours are forbidden in both.</li><li>New: (b) the space, and often a limit for time or kilometres.</li><li>New: (c) a fixed start. For the salesman, it does not matter where the round begins.</li><li>New too: how many vans, and who visits whom. Often there are times at which a customer can be visited.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>With one van that is large enough, both problems are the same.</p></div>
+{{Q:p_vrp}}
 </section>
 
 <section id="cases">

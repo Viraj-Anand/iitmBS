@@ -76,6 +76,35 @@ Arizona: Golabi, Kulkarni, Way, Interfaces 1982, doi 10.1287/inte.12.6.5 (7400 m
 {{Q:tdq}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-chance">Where are we tomorrow?</h3>
+<p>A shop holds at most $2$ drills. Demand is $0,1,2$ with the probabilities $0.3,\ 0.5,\ 0.2$. There is $1$ in the evening, and $1$ is ordered, which arrives before opening. What stock is there tomorrow evening, and with what probabilities?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Morning stock: $1+1=2$.</li><li>Demand $0$: $2$ are left ($0.3$). Demand $1$: $1$ ($0.5$). Demand $2$: $0$ ($0.2$).</li><li>The row of the transition table: to $0$: $0.2$, to $1$: $0.5$, to $2$: $0.3$. Sum $1$.</li><li>Without an order: morning stock $1$. To $1$: $0.3$, to $0$: $0.5+0.2=0.7$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>If demand is larger than the stock, the stock is $0$ and not negative. All these cases go into one cell.</p></div>
+{{Q:p_chance}}
+
+<h3 id="p-reward2">What does the day bring?</h3>
+<p>The same shop. A drill earns $10$ at its sale. One left in the evening costs $1$. An order costs $3$, however large. What do you expect with a morning stock of $2$, after an order?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Expected sales: $0\cdot0.3+1\cdot0.5+2\cdot0.2=0.9$. Income: $9$.</li><li>Expected left over: $2-0.9=1.1$. Cost $1.1$.</li><li>Order: $3$.</li><li>Expected reward: $9-1.1-3=4.9$.</li><li>Without an order, with $1$: sales $0.7$, income $7$, left $0.3$: $6.7$. Better today, but tomorrow the shelf is emptier.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>You cannot sell more than you have. With a stock of $1$, a demand of $2$ counts as one sale.</p></div>
+{{Q:p_reward2}}
+
+<h3 id="p-sweep">One step of value iteration</h3>
+<p>Continue: the values so far are $V(0)=20$, $V(1)=26$, $V(2)=30$, and $\gamma=0.9$. In state $1$: is it better to order one or none?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Order: reward $4.9$. Tomorrow: $0.2\cdot20+0.5\cdot26+0.3\cdot30=26$. Together $4.9+0.9\cdot26=28.3$.</li><li>No order: reward $6.7$. Tomorrow: $0.7\cdot20+0.3\cdot26=21.8$. Together $6.7+0.9\cdot21.8=26.32$.</li><li>Ordering is better: $V(1)\leftarrow28.3$.</li><li>Today it brings less, but the better start tomorrow is worth more.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Use the old values on the right side for all states of this round, or say clearly that you replace them at once.</p></div>
+{{Q:p_sweep}}
+
+<h3 id="p-policies">A rule instead of a plan</h3>
+<p>A solution says: in the states $0$ and $1$ fill up to $3$, in the states $2$ and $3$ order nothing. How is this written as an $(s,S)$ rule? How do value iteration and policy iteration find such a rule?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$s=1$, $S=3$: if the stock is at most $1$, order up to $3$.</li><li>Value iteration improves the values again and again, and reads the best action at the end.</li><li>Policy iteration begins with a rule, computes its exact values, improves the rule, and repeats until nothing changes.</li><li>Policy iteration needs fewer rounds, but each one is more work: a system of equations.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The rule is not a plan for the week. It gives an answer for each stock, whatever demand comes.</p></div>
+{{Q:p_policies}}
+</section>
+
 <section id="cases">
 <h2>Roads in Arizona and shelves at Amazon</h2>
 <h3 id="arizona">Which road is repaired first?</h3>

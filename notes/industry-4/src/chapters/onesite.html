@@ -65,6 +65,29 @@ US Census Bureau 2020: mean centre of population near Hartville, Missouri; media
 {{Q:halfq}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-metrics2">Two ways to measure</h3>
+<p>Two machines stand at $A(5,10)$ and $B(2,6)$. How far apart are they as the crow flies, and around the corner? When do you use which? What is the distance in space between $(2,-1,5)$ and $(-3,4,2)$?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Differences: $3$ and $4$.</li><li>Straight (Euclidean): $\sqrt{3^2+4^2}=5$.</li><li>Around the corner (metropolitan): $3+4=7$.</li><li>In streets or aisles, use the second. For a pipe or a flight, use the first.</li><li>In space: $\sqrt{5^2+5^2+3^2}=\sqrt{59}=7.68$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Take the size of each difference, without its sign. $-3+4=1$ is a typical mistake.</p></div>
+{{Q:p_metrics2}}
+
+<h3 id="p-cross2">Cross-median by hand</h3>
+<p>Where should the depot stand, if the vans drive around the corner?</p><div class="scroll"><table class="nums"><thead><tr><th>Customer</th><th>Place</th><th>Weight</th></tr></thead><tbody><tr><th>A</th><td>(2, 8)</td><td>6</td></tr><tr><th>B</th><td>(5, 3)</td><td>2</td></tr><tr><th>C</th><td>(6, 6)</td><td>3</td></tr><tr><th>D</th><td>(9, 1)</td><td>5</td></tr></tbody></table></div>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Sum of the weights: $16$, half is $8$.</li><li>Sort by $x$: $2$ (sum $6$), $5$ (sum $8$). Exactly half is reached, so every $x$ from $5$ to $6$ is equally good.</li><li>Sort by $y$: $1$ (sum $5$), $3$ (sum $7$), $6$ (sum $10$). Half is passed at $y=6$.</li><li>Best: all points from $(5,6)$ to $(6,6)$.</li><li>Cost at $(5,6)$: $6\cdot5+2\cdot3+3\cdot1+5\cdot9=84$. At $(6,6)$ also $84$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The sorted values with their weights count, not the middle of the list. And $x$ and $y$ are found separately, so the best point need not be a customer.</p></div>
+{{Q:p_cross2}}
+
+<h3 id="p-gravity2">The centre of gravity</h3>
+<p>Compute the centre of gravity for the same customers. What is it good for, and when is it the best place?</p><div class="scroll"><table class="nums"><thead><tr><th>Customer</th><th>Place</th><th>Weight</th></tr></thead><tbody><tr><th>A</th><td>(2, 8)</td><td>6</td></tr><tr><th>B</th><td>(5, 3)</td><td>2</td></tr><tr><th>C</th><td>(6, 6)</td><td>3</td></tr><tr><th>D</th><td>(9, 1)</td><td>5</td></tr></tbody></table></div>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$x=\dfrac{6\cdot2+2\cdot5+3\cdot6+5\cdot9}{16}=\dfrac{85}{16}=5.31$.</li><li>$y=\dfrac{6\cdot8+2\cdot3+3\cdot6+5\cdot1}{16}=\dfrac{77}{16}=4.81$.</li><li>It is the best place if the squares of the distances are to be small.</li><li>For straight distances it is only a good start. The best place is usually a little elsewhere, and there is exactly one if the customers do not lie on one line.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>“The centre of gravity is the optimum” is wrong for both ways of measuring. One far customer pulls it away.</p></div>
+{{Q:p_gravity2}}
+</section>
+
 <section id="cases">
 <h2>The middle of America, and a hub for parcels</h2>
 <h3 id="census">Two middles of one country</h3>

@@ -66,6 +66,35 @@
 {{Q:flowq}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-which">Which layout?</h3>
+<ul><li>(a) $30000$ equal bulbs a day.</li><li>(b) A hospital with X-ray, laboratory and wards.</li><li>(c) A bridge.</li><li>(d) $15$ kinds of headphones that share most of their parts.</li></ul>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>(a) Product layout: a line, machines in the order of the work.</li><li>(b) Process layout: departments, each patient takes another way. Also called functional layout.</li><li>(c) Fixed position: the product stays, people and tools come.</li><li>(d) Group layout: families of similar parts, a cell for each.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Order by quantity and variety: few kinds in large numbers need a line, many kinds in small numbers need departments. Cells lie in between.</p></div>
+{{Q:p_which}}
+
+<h3 id="p-pros">Advantages and disadvantages</h3>
+<p>Line or departments? Assign: few unfinished parts; high variety possible; one broken machine stops everything; much walking and waiting; simple training; machines are well used by many products.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Line: few unfinished parts, simple training, short time in the plant.</li><li>Line, disadvantage: one broken machine stops everything, and a new product needs a new line.</li><li>Departments: high variety, general machines, and another machine can step in.</li><li>Departments, disadvantage: much walking and waiting, many unfinished parts, difficult planning.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>“The line is always cheaper” is wrong. It is cheap for each piece only if there are many pieces.</p></div>
+{{Q:p_pros}}
+
+<h3 id="p-chain2">All or nothing</h3>
+<p>Five machines stand in a line. Each one works $95\%$ of the time, independently. How often does the line work? What if the third machine only reaches $80\%$? What does a second machine beside it bring?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$0.95^5=0.774$.</li><li>With $0.80$ in one place: $0.95^4\cdot0.80=0.652$.</li><li>Two machines side by side, one is enough: $1-0.2^2=0.96$.</li><li>The line: $0.95^4\cdot0.96=0.782$. The weak spot is gone.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The line is always worse than its weakest machine. Improve the weakest one first, not the best.</p></div>
+{{Q:p_chain2}}
+
+<h3 id="p-trips">Count the ways</h3>
+<p>Trips for each day between departments: A and B $50$, A and C $10$, B and C $40$. Three rooms lie in a row, neighbours are $10$ m apart, the outer ones $20$ m. Which department goes into the middle?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>B in the middle: $50\cdot10+40\cdot10+10\cdot20=1100$ m.</li><li>A in the middle: $50\cdot10+10\cdot10+40\cdot20=1400$ m.</li><li>C in the middle: $10\cdot10+40\cdot10+50\cdot20=1500$ m.</li><li>B belongs in the middle. It has the most trips to the others.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>With $10$ departments there are $10!=3628800$ arrangements. You cannot try them all by hand, so one starts with a good one and swaps.</p></div>
+{{Q:p_trips}}
+</section>
+
 <section id="cases">
 <h2>A plane that rolls, and cells that do not always win</h2>
 <h3 id="boeing">Boeing 737: from bays to a line</h3>

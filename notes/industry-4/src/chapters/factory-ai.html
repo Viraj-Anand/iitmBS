@@ -71,8 +71,9 @@ Spare parts: guest lecture by a software provider; 67 crore, 46 overstock, 13 wi
 
 <section id="pilots">
 <h2>Why the trial works and the factory does not</h2>
-<h3 id="embedded">How widely have manufacturers adopted AI?</h3>
+<adv><h3 id="embedded">How widely have manufacturers adopted AI?</h3>
 <p>In the summer of 2025 McKinsey asked 101 heads of operations of large manufacturers. Two thirds were still trying things out or using AI in a few places. One third had begun to spread it. And 2 % said that it was fully part of all operations. Half named the culture as an obstacle, almost half their data and systems.</p>
+</adv>
 <h3 id="scale">One line is not twenty</h3>
 <p>On the trial line the light is right, the best engineer stands next to it, and the faults are the ones from the training. On line 7 the machine is older, the data have other names, and at night nobody feels responsible. So each line costs money again.</p>
 <div class="demo" id="d-scale"><h4>From one line to twenty</h4><p class="hint">The system costs 100, each new line costs more and saves something. What must fall before it is worth it?</p><div class="body"></div></div>
@@ -88,6 +89,35 @@ Spare parts: guest lecture by a software provider; 67 crore, 46 overstock, 13 wi
 <p>Small firms do not have to do this alone. In India four SAMARTH centres, in Pune, Delhi and Bengaluru, show machines in use, train people and help with the first steps.</p>
 {{M:pilots}}
 {{Q:scaleq}}
+</section>
+
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-camera2">The camera that looks for faults</h3>
+<p>$2000$ parts a day, $1\%$ are faulty. The camera finds $90\%$ of the faults and rejects $2\%$ of the good parts. How many parts does it sort out, and how many of them are really faulty? A missed fault costs $500$, checking a rejected part by hand $5$.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Faulty: $20$. Found: $18$, missed: $2$.</li><li>Good: $1980$. Rejected by mistake: $39.6$, about $40$.</li><li>Sorted out: $58$, of which $18$ are faulty: $31\%$.</li><li>Cost: $2\cdot500+58\cdot5=1290$ a day. Without the camera: $20\cdot500=10000$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>“$90\%$ found” does not mean that $90\%$ of the rejected parts are faulty. As faults are rare, most alarms are false.</p></div>
+{{Q:p_camera2}}
+
+<h3 id="p-rungs2">Four steps</h3>
+<ul><li>(a) “Yesterday line 2 stood still for $3$ hours.”</li><li>(b) “It stood still because the bearing was hot.”</li><li>(c) “The bearing will probably fail within $5$ days.”</li><li>(d) “Change it on Sunday, then only $20$ minutes are lost.”</li></ul><p>Which question does each answer?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>(a) What has happened? Descriptive.</li><li>(b) Why? Diagnostic.</li><li>(c) What will happen? Predictive.</li><li>(d) What should we do? Prescriptive.</li><li>Each step needs the ones before. Whoever does not record the stops cannot predict them.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>A forecast alone changes nothing. The value comes with (d), and only if somebody acts.</p></div>
+{{Q:p_rungs2}}
+
+<h3 id="p-service2">Buy it or use it?</h3>
+<ul><li>(a) A ready program in the browser, paid by the month.</li><li>(b) Rented computers on which you install everything yourself.</li><li>(c) A place to run your own program, without caring about servers.</li></ul><p>What are the names? A server costs $6000$ and lasts $3$ years, renting costs $250$ a month. What is cheaper?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>(a) SaaS, software as a service. (b) IaaS, infrastructure. (c) PaaS, platform.</li><li>Buying: $6000/36=167$ a month, plus electricity, space and care.</li><li>Renting: $250$, everything included, and you can stop at any time.</li><li>If it runs day and night for years, buying is often cheaper. If you need it only now and then, rent.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>“As a service” means that somebody else cares for it. The responsibility for your data stays with you.</p></div>
+{{Q:p_service2}}
+
+<h3 id="p-start">What do you begin with?</h3>
+<p>Three ideas. Which one first?</p><div class="scroll"><table class="nums"><thead><tr><th>Idea</th><th>Saving a year</th><th>Cost</th><th>Are the data there?</th></tr></thead><tbody><tr><th>Camera at line 2</th><td>80000</td><td>40000</td><td>yes</td></tr><tr><th>Forecast for spare parts</th><td>150000</td><td>60000</td><td>only on paper</td></tr><tr><th>A twin of the whole plant</th><td>500000</td><td>900000</td><td>no</td></tr></tbody></table></div>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Camera: paid back after half a year, and the data are there. Begin here.</li><li>Spare parts: the saving is larger, but first the lists must be digitised. Start with that now, so that it can follow.</li><li>Twin: paid back after almost two years, if everything goes well, and without data it cannot begin.</li><li>A small success brings trust and money for the next step.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The largest number in the table is not the best start. Many trials never get out of the trial phase, because data or people were missing.</p></div>
+{{Q:p_start}}
 </section>
 
 <section id="cases">

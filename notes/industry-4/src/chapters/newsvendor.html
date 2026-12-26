@@ -69,6 +69,41 @@ Sport Obermeyer: Fisher, Hammond, Obermeyer, Raman, Harvard Business Review May 
 {{Q:poolq}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-uniform2">Even demand between two limits</h3>
+<p>Lamps cost $2$ and sell for $4$. What is left goes for $0.50$. The demand lies evenly between $800$ and $1000$. How many do you order? What if the demand lies between $500$ and $700$?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>One too few: $4-2=2$ lost. One too many: $2-0.5=1.5$ lost.</li><li>Critical ratio: $\dfrac{2}{2+1.5}=0.571$.</li><li>$Q=800+0.571\cdot200=914.3$, so about $914$.</li><li>Other limits, same ratio: $500+114.3=614$. This is $33\%$ less.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The ratio is above $\frac12$, so the order lies above the middle. Check this quickly at the end: cheap mistakes “too many” mean a larger order.</p></div>
+{{Q:p_uniform2}}
+
+<h3 id="p-normal2">Demand around a mean</h3>
+<p>Jackets cost $1500$ and sell for $3000$. What is left goes for $900$. Demand: mean $300$, standard deviation $50$. How many do you order? (The normal value for $0.714$ is $0.566$.)</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Too few: $1500$. Too many: $600$.</li><li>Ratio: $\dfrac{1500}{2100}=0.714$.</li><li>$Q=300+0.566\cdot50=328.3$, so $328$.</li><li>With this order, demand is higher in $1-0.714=28.6\%$ of the years.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The ratio is the probability that the stock is enough, not the share of customers that are served.</p></div>
+{{Q:p_normal2}}
+
+<h3 id="p-steps3">Demand in whole pieces</h3>
+<p>A newspaper costs $0.30$ and sells for $0.75$. Old ones are worth $0.05$. How many copies are ordered?</p><div class="scroll"><table class="nums"><thead><tr><th>Demand</th><th>200</th><th>220</th><th>300</th><th>320</th><th>340</th></tr></thead><tbody><tr><th>Probability</th><td>0.10</td><td>0.20</td><td>0.40</td><td>0.20</td><td>0.10</td></tr></tbody></table></div>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Too few: $0.45$. Too many: $0.25$. Ratio: $0.45/0.70=0.643$.</li><li>Add the probabilities: $0.10,\ 0.30,\ 0.70,\ 0.90,\ 1$.</li><li>Take the first demand whose sum reaches $0.643$: $300$ copies.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Do not round between two values. The smallest quantity whose sum reaches the ratio is right.</p></div>
+{{Q:p_steps3}}
+
+<h3 id="p-stockout">Sold out: how likely?</h3>
+<p>Demand: mean $300$, standard deviation $50$. A shop orders $350$. How likely is it to be sold out? And with $300$? (The normal distribution up to $1$ is $0.8413$.)</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$z=(350-300)/50=1$.</li><li>Enough with probability $0.8413$, sold out with $1-0.8413=0.1587$.</li><li>With $300$: $z=0$, so $50\%$.</li><li>For the order itself you need the costs. A small risk of being sold out is not always the goal.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The table gives the probability up to $z$. “Sold out” is the rest.</p></div>
+{{Q:p_stockout}}
+
+<h3 id="p-trap">What if nothing can be lost?</h3>
+<p>Coats cost $50$ and sell for $110$. At the end of the winter they go for $55$. Demand lies between $21$ and $30$. How many do you order? What is suspicious?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Too few: $60$ lost. Too many: $50-55=-5$. Even a coat that is left brings $5$.</li><li>So order for the highest demand: $30$. The formula would give a ratio above $1$.</li><li>Suspicious: if this were really true, one would buy without limit. In truth nobody takes a hundred coats at $55$, and storage costs something.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Always look at both costs before you put them into the formula. It only makes sense if both are positive.</p></div>
+{{Q:p_trap}}
+</section>
+
 <section id="cases">
 <h2>Ski jackets and a mountain of clothes</h2>
 <h3 id="obermeyer">Sport Obermeyer</h3>

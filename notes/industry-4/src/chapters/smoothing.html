@@ -86,6 +86,41 @@ M5: Kolassa, International Journal of Forecasting 2022 and Makridakis et al. 202
 {{Q:factorq}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-ses2">A new level</h3>
+<p>The forecast for May was $100$, and $120$ were sold. $\alpha=0.3$. What is the forecast for June? In June $90$ are sold. And for July? What would $\alpha=0$ and $\alpha=1$ do?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>June: $0.3\cdot120+0.7\cdot100=106$.</li><li>July: $0.3\cdot90+0.7\cdot106=101.2$.</li><li>$\alpha=0$: always $100$, nothing is learned. $\alpha=1$: always the last value.</li><li>The same in another form: old forecast plus $\alpha$ times the error: $100+0.3\cdot20$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The forecast for June uses the forecast for May, not the sales of April. Go through the months one after the other.</p></div>
+{{Q:p_ses2}}
+
+<h3 id="p-holt2">Level and slope</h3>
+<p>Level $100$, slope $5$. Now $110$ is observed. $\alpha=0.5$ and $\beta=0.2$. Update both, and forecast three months ahead.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Expected was $100+5=105$.</li><li>Level: $0.5\cdot110+0.5\cdot105=107.5$.</li><li>Slope: $0.2\cdot(107.5-100)+0.8\cdot5=5.5$.</li><li>Three months ahead: $107.5+3\cdot5.5=124$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>In the level, the old value plus the slope counts ($105$), not the old level alone. Simple smoothing would always run behind a trend.</p></div>
+{{Q:p_holt2}}
+
+<h3 id="p-pattern">Trend, season or cycle?</h3>
+<ul><li>(a) Every summer, more fans are sold.</li><li>(b) The number of smartphones rises year after year.</li><li>(c) A recession lowers all sales, and nobody knows when the next one comes.</li><li>(d) On a Tuesday, a whole bus of tourists enters the shop.</li></ul>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>(a) Season: a fixed distance in time.</li><li>(b) Trend.</li><li>(c) Cycle: up and down without a fixed length.</li><li>(d) Chance.</li><li>Which method: (a) Winters, (b) Holt, a series without trend and season: simple smoothing.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Season and cycle differ in one point: the season has a known length, such as $12$ months.</p></div>
+{{Q:p_pattern}}
+
+<h3 id="p-season2">Take the season out</h3>
+<p>The average month sells $200$. December sells $300$ on average, February $150$. What are the factors? This December, $330$ were sold. Was it a good one? What do you expect for February at the same level?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Factors: December $300/200=1.5$, February $150/200=0.75$.</li><li>December without the season: $330/1.5=220$. That is above $200$, so a good month.</li><li>February: $220\cdot0.75=165$.</li><li>From December to February the sales fall by half, although business goes well.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Never compare December with February directly. Divide by the factor first.</p></div>
+{{Q:p_season2}}
+
+<h3 id="p-iot2">What does the internet of things bring?</h3>
+<p>Which of these are uses of connected machines in a factory: quality control, maintenance before a failure, safety of workers, less energy? Which principle is broken here: “The sensor measures $1000$ times a second and sends everything to a cloud on another continent, and the alarm must come within $10$ milliseconds”?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>All four are uses.</li><li>Quality: a camera and force sensors find faults while the part is made. Safety: a gate stops when a person enters.</li><li>Broken: compute close to the machine (edge) if the answer must come quickly.</li><li>Send only the summary to the cloud. This also saves network and money.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>More data are not more knowledge. Begin with the question, then choose the sensor.</p></div>
+{{Q:p_iot2}}
+</section>
+
 <section id="cases">
 <h2>Five thousand teams, and an old report</h2>
 <h3 id="m5">Walmart asks the world</h3>

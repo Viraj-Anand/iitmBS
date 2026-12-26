@@ -29,8 +29,11 @@ const tex=(s,d)=>{const o={display:d,em:18,ex:8.1,containerWidth:1e6};const m=mm
 const nums=h=>h.replace(/<(p|li|dd)>([\s\S]*?)<\/\1>/g,(a,t,x)=>/<(p|li|details)/.test(x)?a:`<${t}>`+x.split(/(\$[^$]+\$|<[^>]+>)/).map((y,i)=>i%2?y:y.replace(/(?<![\w.,(])(−?\d+\.\d+|−\d+)(?![\w%]|\.\d)/g,(_,n)=>`$${n.replace('−','-')}$`)).join('')+`</${t}>`);
 const math=h=>h.replace(/\(\$([^$\n]+?)\$\)[.,;:]?/g,s=>`<span class="nb">${s}</span>`).replace(/\$\$([\s\S]+?)\$\$/g,(_,s)=>tex(s,true)).replace(/\$([^$\n]+?)\$([.,;:]?)/g,(_,s,p)=>p?`<span class="nb">${tex(s,false)}${p}</span>`:tex(s,false));
 const tidy=h=>h.replace(/<th><\/th>/g,'<td></td>');
-const chapters=require('./src/chapters.js');chapters.filter(c=>c.slug).forEach((c,i)=>c.n=i+1);
-const ready=chapters.filter(c=>c.ready);
+const chapters=require('./src/chapters.js'),byWeek=SPLIT?[...new Set(site.weeks.flatMap(w=>w[1].map(x=>x.split(/[:|]/)[0])))]:[];
+// with weeks, chapters are numbered and turned over in the order of the lectures
+const place=c=>!SPLIT?0:byWeek.includes(c.slug)?byWeek.indexOf(c.slug):BEYOND.includes(c.slug)?999:998;
+chapters.filter(c=>c.slug).map((c,i)=>[place(c),i,c]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).forEach((x,i)=>x[2].n=i+1);
+const ready=chapters.filter(c=>c.ready).sort((a,b)=>a.n-b.n);
 const face=(n,f,w,s)=>`@font-face{font-family:${n};font-weight:${w};font-style:${s};font-display:swap;src:url(data:font/woff2;base64,${b64(path.join(__dirname,'fonts',f))}) format("woff2")}`;
 const css=[['Spectral','spectral',400,'normal'],['Spectral','spectral',600,'normal'],['Plex Sans','ibm-plex-sans',400,'normal'],['Plex Sans','ibm-plex-sans',600,'normal'],['Plex Mono','ibm-plex-mono',400,'normal'],['Plex Mono','ibm-plex-mono',600,'normal']].map(([n,f,w,s])=>face(`"${n}"`,`${f}-latin-${w}-${s}.woff2`,w,s)).join('')+src('style.css')+(fs.existsSync(path.join(__dirname,'src','site.css'))?src('site.css'):'')+(site.cheat?`body{--cheat:${site.cheat}}`:'');
 // optional: src/site.css holds styles that only this site needs, on every page (above, after style.css)

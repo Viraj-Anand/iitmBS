@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { pyqCatalogUrl } from "@/lib/pyq/assets";
 import { examDate } from "@/lib/pyq/exam-dates";
 import { PYQ_SYNC_EVENT } from "@/lib/pyq/sync";
-import { attemptKey, bestKey, examLabel, slotLabel, type CatalogPaper, type ResponseValue } from "@/lib/pyq/types";
+import { attemptKey, bestKey, examLabel, pdfHref, slotLabel, type CatalogPaper, type ResponseValue } from "@/lib/pyq/types";
 
 type Best = { earned: number; max: number };
 
@@ -101,14 +101,14 @@ export function PaperList({ papers }: { papers: CatalogPaper[] }) {
         const ready = paper.parseStatus === "ok";
         const { best, resume } = progress[paper.id] || {};
         const slot = paper.slot && paper.slot !== "NA" ? slotLabel(paper.slot) : "";
-        const status = !ready ? "Not ready yet" : resume ? "Resume" : best ? `Best ${best.earned}/${best.max}` : "Start";
+        const status = !ready ? "PDF only" : resume ? "Resume" : best ? `Best ${best.earned}/${best.max}` : "Start";
         const title = `${paper.term}${slot ? ` ${slot}` : ""}, ${status}`;
         const sessionHref = `/practice/session/?paper=${encodeURIComponent(paper.id)}`;
         const startFresh = resume === false && !best;
         const when = examDate(paper.term, paper.examType, paper.date) || termMonths(paper.term);
         const total = paper.questionCount || 0, solved = paper.solutionCount || 0;
         const facts = [total > 0 && `${total} questions`, !!paper.totalMarks && `${paper.totalMarks} marks`, total > 0 && solved > 0 && (solved >= total ? "solutions" : `${solved} solutions`)].filter(Boolean).join(" · ");
-        const tile = `relative flex min-w-0 items-center gap-2 rounded-2xl border py-2.5 pl-3.5 pr-1.5 ${resume ? "border-accent" : "border-line"} bg-surface ${ready ? "hover:border-accent hover:bg-hover" : "opacity-70"}`;
+        const tile = `relative flex min-w-0 items-center gap-2 rounded-2xl border py-2.5 pl-3.5 pr-1.5 ${resume ? "border-accent" : "border-line"} bg-surface hover:border-accent hover:bg-hover`;
         return (
           <li key={paper.id} className={tile}>
             <div className="min-w-0 flex-1">
@@ -121,7 +121,7 @@ export function PaperList({ papers }: { papers: CatalogPaper[] }) {
                 {(resume || best) && <Link href={`${sessionHref}&fresh=1`} aria-label={`Start again, ${paper.term}${slot ? ` ${slot}` : ""}`} className="relative z-10 -mx-1 rounded px-1 py-1 text-xs text-muted hover:bg-surface hover:text-ink">Start again</Link>}
               </div>
             ) : (
-              <span className="mr-2 text-sm text-muted">{status}</span>
+              <a href={pdfHref(paper.driveFileId)} target="_blank" rel="noreferrer" aria-label={title} className="mr-2 text-sm font-medium text-muted after:absolute after:inset-0 after:rounded-2xl after:content-['']">{status}</a>
             )}
           </li>
         );

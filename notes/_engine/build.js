@@ -15,7 +15,7 @@ if(SPLIT)for(const c of require('./src/chapters.js').filter(c=>c.ready)){const m
 const trim=h=>SPLIT?h.replace(/<section id="(?:cases|interview|cheat)">[\s\S]*?<\/section>\s*/g,'').replace(/<adv>[\s\S]*?<\/adv>\s*/g,''):h;
 const src=f=>/^chapters\/[^/]+\.html$/.test(f)?trim(src0(f)):src0(f);
 // a link to something that has left its chapter goes to its new page
-const follow=(h,own)=>!SPLIT?h:h.replace(/(\bhref=")(?:([\w-]+)\.html)?#([\w-]+)"/g,(a,p,f,i)=>{const to=(MOVED[f||own]||{})[i];return to?p+to+'"':a});
+const follow=(h,own)=>!SPLIT?h:h.replace(/(\bhref=")(?:([\w-]+)\.html)?#([\w-]+)"/g,(a,p,f,i)=>{const to=(MOVED[f||own]||{})[i];return to?p+to+'"':a}).replace(/(\bdata-link=")(?:([\w-]+):)?([\w-]+)"/g,(a,p,f,i)=>{const to=(MOVED[f||own]||{})[i];return to?p+to.replace('.html#',':')+'"':a});
 const dec=s=>s.replace(/,\\ -/g,',\\ {-}').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
 // two languages, only for a site with langs: [[English ~~ Hinglish]] in texts and questions; the page shows one of them
 const two=/\[\[((?:(?!\[\[|\]\])[\s\S])*?)\s*~~\s*((?:(?!\[\[|\]\])[\s\S])*?)\]\]/g;

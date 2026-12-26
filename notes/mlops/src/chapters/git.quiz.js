@@ -43,21 +43,21 @@ multiq('Turn a project into Git-flow','model','A team works directly on main. Ev
  'Can you open a pull request for a branch that is not on the server?','Main holds releases with tags, develop collects features, and hotfixes are the exception. A branch has to be pushed first, otherwise there is nothing to review.');
 mcq('Large files','ml','A colleague wants to commit a model file of 800 megabytes. What do you advise?',[
  ['Track it with DVC or Git LFS and commit only the pointer',1,'Right. Git stays small, and the version is still fixed.'],
- ['Commit it and delete it later',0,'It stays in the history, and every clone downloads it.'],
+ ['Commit it and delete it later, when the project is finished',0,'It stays in the history, and every clone downloads it.'],
  ['Compress it and commit it',0,'It is still large, and each new version adds the same again.'],
  ['Send it by e-mail',0,'Then no version belongs to the code.']],
  'What does a clone download?','A clone brings the whole history. Large files go to a separate storage, and a small pointer goes into Git.');
 mcq('Same work, new hash','merge','After a rebase your commits have new hashes, although the changes are the same. Why?',[
  ['The hash also covers the parent commit, and that is now a different one',1,'Right. A new place in the history gives a new identity.'],
  ['Git chooses hashes at random',0,'The same content always gives the same hash.'],
- ['The files were changed by the rebase',0,'The changes are applied again. The new hash would come anyway.'],
+ ['The files were changed by the rebase without a message',0,'The changes are applied again. The new hash would come anyway.'],
  ['The author was replaced',0,'The author stays the same.']],
  'What is part of a commit besides the files?','A commit contains its content, message, author and parent. Rebasing gives it a new parent, so it is a new commit.');
 
 group('Real situations');
 mcq('Repair in production','model','Production runs v1.4 from main. Develop already has a half-finished v2. A serious bug appears in v1.4. What is the right way in Git-flow?',[
  ['Branch from main, repair, merge into main with the tag v1.4.1 and into develop',1,'Right. Only the repair goes live, and it survives the next release.'],
- ['Repair it on develop and release develop',0,'You would publish the half-finished v2.'],
+ ['Repair it on develop and release develop with everything that is in it',0,'You would publish the half-finished v2.'],
  ['Edit the file directly on the server',0,'Then nobody can trace what is running.'],
  ['Wait for the release of v2',0,'The bug is serious now.']],
  'Which branch looks exactly like production?','A hotfix starts from main, because main is what runs. It returns to develop as well, or the bug comes back.');
@@ -90,7 +90,7 @@ nm('conflict',[[50,5,4],[20,2,3],[100,10,8]],(N,a,b)=>({
  h:'Go through the colleague\'s functions one after the other. How likely is it that each one misses yours?',s:`<p>All ${b} functions of the colleague must miss your ${a}. The chance is $${Array.from({length:Math.min(b,3)},(_,i)=>`\\frac{${N-a-i}}{${N-i}}`).join('\\cdot')}${b>3?'\\cdots':''}\\approx${r(1-P(N,a,b))}$. So the chance of a collision is about ${r(P(N,a,b))}.</p>`}));
 mc('secret','You committed an access key by mistake and pushed it. What do you do first?',[
  ['Make the key invalid and create a new one',1,'Right. After that the copy in the history is harmless.'],
- ['Delete the file and commit again',0,'The key is still in the history, where anybody can find it.'],
+ ['Delete the file and commit again as fast as possible',0,'The key is still in the history, where anybody can find it.'],
  ['Make the repository private',0,'Clones and scanners may already have it.'],
  ['Rewrite the history first',0,'Useful later. While you do that, the key still works.']],
  'Which step stops a thief who already has the key?','Only a revoked key is safe. Checking the logs and cleaning the history come afterwards.');
@@ -100,4 +100,12 @@ mc('first','An interviewer asks: "How do you use Git in a machine learning proje
  ['"I keep a copy of each notebook with the date in its name."',0,'That is what Git replaces.'],
  ['"I use git add, git commit and git push."',0,'True, but it does not say how a team works or what is special about models.']],
  'Which answer says something about models?','The strong answer names a habit for people, one for large files and one for traceability.');
+// worked problems: the same kind with a twist
+const pz=(q,a,w,h,s,tol)=>({q:`<p>${q}</p>`,a,w,h,s:`<p>${s}</p>`,...(tol?{tol}:{})});
+const par=x=>x<0?`(${r(x)})`:r(x);
+const f3=x=>(+x).toFixed(3);
+mc('p_areas2','A commit has gone to GitHub, and it is wrong. Others have already pulled it. What is the clean way back?',[['git reset --hard and git push --force, so that it disappears',0,'The others would have a different history.'],['git revert, which makes a new commit with the opposite change',1,'The history stays the same for all.'],['Delete the repository and make a new one from the laptop',0,'All other work would be lost.'],['git stash, so that the commit is put aside on the server',0,'Stash only concerns the working folder.']],'Do others already have the commit?','For shared commits, add a new one that undoes the change. Do not rewrite the history.');
+mc('p_conflict2','Branch A changes line 10 of train.py, and branch B changes line 200 of the same file. What does Git do when they are merged?',[['It reports a conflict, because it is the same file',0,'The place matters, not the file.'],['It takes both changes',1,'They do not touch each other.'],['It keeps only the newer change',0,'Git does not choose by date.'],['It asks for a new branch',0,'It merges by itself here.']],'Do the changes touch the same lines?','Changes in distant lines are joined without a question.');
+mc('p_flow2','Version v1.4.2 is live. The API gets a new optional field, and all old requests still work. What is the next version?',[['v1.4.3',0,'That would be for a repair only.'],['v1.5.0',1,'Something new, nothing broken: the middle number.'],['v2.0.0',0,'That would mean that old requests break.'],['v1.4.2-new',0,'A release gets a number of its own.']],'Does something old stop working?','Repair: last number. New without breaking: middle number. Breaking: first number.');
+multi('p_leaked2','What belongs into .gitignore of an ML project?',[['The file .env with passwords',1,''],['The folder with the virtual environment',1,''],['requirements.txt',0,'Others need it.'],['Large data files that DVC manages',1,'DVC adds them by itself.'],['The pointer files ending in .dvc',0,'They must go into Git.']],'What is secret, large or can be made again?','Secrets, large data and generated folders stay out. Lists of packages and pointers go in.');
 };

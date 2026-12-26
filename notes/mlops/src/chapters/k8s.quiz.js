@@ -28,7 +28,7 @@ mcq('Reach it from the internet','yaml','A web page on the internet must reach y
  'Which type asks the cloud provider for something?','ClusterIP is for traffic inside the cluster. LoadBalancer adds an external address.');
 mcq('Only machines with a graphics card','requests','A Pod needs a graphics card, and only some machines have one. How do you make sure that it lands there?',[
  ['With a nodeSelector or a request for the graphics card in the Pod',1,'Right. The Pod is placed only where the condition is met.'],
- ['With more replicas, until one lands there by chance',0,'The others would fail.'],
+ ['With more replicas, until one lands there by chance on the right machine',0,'The others would fail.'],
  ['With a LoadBalancer Service',0,'It spreads requests, not Pods.'],
  ['With a larger image',0,'The size does not choose a machine.']],
  'Who chooses the machine, and by which information?','The scheduler reads requests and selectors. Often such machines also carry a mark that keeps ordinary Pods away, which the Pod must explicitly tolerate.');
@@ -48,7 +48,7 @@ multiq('Not recommended','nine','Which steps should a pipeline for models NOT co
 group('Real situations');
 mcq('Killed again and again','probes','A language model needs four minutes to load. Its liveness probe starts after 30 seconds and allows three failures, ten seconds apart. The Pod restarts for ever. What do you change?',[
  ['Add a startup probe or let the liveness probe begin later',1,'Right. The model must be able to finish loading first.'],
- ['Remove the readiness probe',0,'Then users would get requests sent to a model that is still loading.'],
+ ['Remove the readiness probe from the description',0,'Then users would get requests sent to a model that is still loading.'],
  ['Raise the number of copies',0,'Then more Pods would restart for ever.'],
  ['Lower the memory limit',0,'That adds a second reason to be killed.']],
  'How long does the probe wait, and how long does the model need?','After about a minute the probe gives up and the container is restarted, so the loading begins again. A startup probe holds the others back until the start is finished.');
@@ -56,17 +56,17 @@ mcq('OOMKilled','requests','After an update to a larger model, the Pods end with
  ['The model needs more memory than the limit allows',1,'Right. Raise the limit or make the model smaller.'],
  ['The image was not found',0,'That would be ImagePullBackOff.'],
  ['The CPU was too slow',0,'A lack of CPU slows a Pod down, but does not kill it.'],
- ['The Service has the wrong label',0,'Then the Pods would run, but get no requests.']],
+ ['The Service has the wrong label in its selector',0,'Then the Pods would run, but get no requests.']],
  'What does OOM stand for?','Out of memory. During an update, old and new Pods run side by side, so the machines need room for both.');
 mcq('Fraud within five minutes','where','A platform has one new listing per second and checks them each night with a notebook. Now fraud must be found within five minutes. Which change fits?',[
  ['Send each listing as an event through a stream, which calls the model in a container service',1,'Right. Each listing is judged when it arrives, and the service can grow.'],
  ['Run the notebook on the web server',0,'A notebook is not a service, and it would disturb the web server.'],
  ['Buy a graphics card for the nightly job',0,'It would still run only at night.'],
- ['Run the nightly job twice',0,'The delay would still be many hours.']],
+ ['Run the nightly job twice, once at noon and once at midnight',0,'The delay would still be many hours.']],
  'Is the problem the speed of the model or the moment when it runs?','One listing per second is little work. What is missing is a path that brings each event to the model at once.');
 mcq('The registry is down','requests','The image registry cannot be reached for an hour. What happens in the cluster?',[
  ['Running Pods go on, but new Pods on machines without the image cannot start',1,'Right. They show ImagePullBackOff.'],
- ['All Pods stop at once',0,'The image is already on their machines.'],
+ ['All Pods stop at once, because they check the registry all the time',0,'The image is already on their machines.'],
  ['Kubernetes builds the image itself',0,'It only runs images.'],
  ['Nothing at all can go wrong',0,'Scaling up or replacing a machine would fail.']],
  'When is an image needed?','The image is loaded when a Pod starts on a machine that does not have it yet. So the service lives, but it cannot grow or be repaired everywhere.');
@@ -80,7 +80,7 @@ mc('service','A Pod was replaced after a crash. Do the clients have to learn its
  'What stays the same?','The Service has a constant name and address and keeps a list of all ready Pods with the right label.');
 mc('probe','A Pod is overloaded for a moment and cannot take more requests. Which probe should fail?',[
  ['Only readiness, so that it gets no new requests and can recover',1,'Right. Nothing is lost.'],
- ['Only liveness, so that it is restarted',0,'All requests in progress would be lost, and the others would get the load.'],
+ ['Only liveness, so that it is restarted and begins with empty queues',0,'All requests in progress would be lost, and the others would get the load.'],
  ['Both',0,'A restart does not help against too much work.'],
  ['None, because overload is normal',0,'Then it would get even more requests.']],
  'Does a restart help here?','Liveness is for programs that are stuck and will not recover. Readiness is for a pause.');
@@ -100,7 +100,7 @@ mc('cluster','A team of two has one model with a few hundred requests a day. Whe
  'Who would update the cluster?','Choose the simplest place that is good enough. A container can move to a cluster later without any change in the code.');
 mc('staging','A change worked in staging and brought production down. The effect grew with the number of machines. What would have helped most?',[
  ['Releasing to one production cluster first and watching it for longer than the hidden delay',1,'Right. The damage would have stayed in one place.'],
- ['Testing twice in the same small staging cluster',0,'The effect does not appear there.'],
+ ['Testing twice in the same small staging cluster before the release',0,'The effect does not appear there.'],
  ['Releasing at night',0,'Fewer users, but the same failure.'],
  ['Writing a longer change request',0,'Words do not show what happens at full size.']],
  'What was different between staging and production?','Some errors exist only at full size. Then the first real test is production, so it has to be small and slow, with a way back.');
@@ -110,4 +110,13 @@ mc('first','An interviewer asks: "Why would you use Kubernetes for a model?" Whi
  ['"Because containers cannot run without it."',0,'They run with Docker alone.'],
  ['"Because it makes the model more accurate."',0,'It changes nothing in the predictions.']],
  'Which answer also says when not to use it?','A good engineer knows the price of a tool. Naming the limit makes the benefit believable.');
+// worked problems: the same kind with a twist
+const pz=(q,a,w,h,s,tol)=>({q:`<p>${q}</p>`,a,w,h,s:`<p>${s}</p>`,...(tol?{tol}:{})});
+const par=x=>x<0?`(${r(x)})`:r(x);
+const f3=x=>(+x).toFixed(3);
+nm('p_scale2',[[3,80,50],[10,30,70],[5,100,75]],(n,m,t)=>pz(`$${n}$ copies at $${m}\\%$, target $${t}\\%$. How many copies does the autoscaler want?`,Math.ceil(n*m/t),[[Math.floor(n*m/t),'Round up.'],[n*m/t,'Copies are whole numbers.']],'Copies × measured / target, rounded up.',`$\\lceil ${n}\\cdot${m}/${t}\\rceil=\\lceil ${r(n*m/t,2)}\\rceil=${Math.ceil(n*m/t)}$`,.004));
+nm('p_rolling2',[[4,25],[7,30],[12,25]],(n,p)=>pz(`$${n}$ copies, <code>maxUnavailable: ${p}%</code>. How many copies answer at least during the update?`,n-Math.floor(n*p/100),[[n-Math.ceil(n*p/100),'This value is rounded down.'],[n+Math.ceil(n*p/100),'That is the upper limit from the surge.']].filter(q=>q[0]!==n-Math.floor(n*p/100)),'Round the missing ones down.',`$${n}-\\lfloor ${r(n*p/100)}\\rfloor=${n-Math.floor(n*p/100)}$`,.4));
+nm('p_fit',[[8,32,1,3],[16,64,2,10],[4,8,.25,1.5]],(c,m,a,b)=>pz(`A machine has $${c}$ CPU and $${m}$ GB free. Each Pod requests $${a}$ CPU and $${b}$ GB. How many Pods fit?`,Math.min(Math.floor(c/a),Math.floor(m/b)),[[Math.max(Math.floor(c/a),Math.floor(m/b)),'The scarcer resource decides.'],[Math.floor(c/a)+Math.floor(m/b),'Each Pod needs both.']],'Divide both and take the smaller number.',`CPU: $${Math.floor(c/a)}$. Memory: $${Math.floor(m/b)}$. The smaller one counts.`,.4));
+nm('p_probe2',[[120,10],[45,5],[200,15]],(t,p)=>pz(`A model loads for $${t}$ seconds. A startup probe asks every $${p}$ seconds. How many failures must be allowed at least, so that the time is enough?`,Math.ceil(t/p),[[Math.floor(t/p),'Round up.'],[t,'Divide by the time between two questions.']].filter(q=>q[0]!==Math.ceil(t/p)),'Failures × period must cover the loading time.',`$\\lceil ${t}/${p}\\rceil=${Math.ceil(t/p)}$`,.4));
+nm('p_ways2',[[20,1],[50,3],[8,2]],(n,k)=>pz(`A canary is made simply with copies behind one Service: $${n-k}$ old and $${k}$ new, all with equal share of the traffic. Which percentage of the requests does the new version get?`,100*k/n,[[100*k/(n-k),'Divide by all copies.'],[k,'That is the number of copies.']].filter(q=>q[0]!==100*k/n),'New copies divided by all copies.',`$${k}/${n}=${r(100*k/n)}\\%$`));
 };

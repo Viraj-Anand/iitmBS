@@ -107,6 +107,35 @@ Project example: own week 9 results (iris, petal length plus 1.5, petal width pl
 {{Q:broken}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-psi2">PSI by hand</h3>
+<p>In training, the shares of three groups were $0.5,\ 0.3,\ 0.2$. This week they are $0.4,\ 0.3,\ 0.3$. What is the PSI, and how do you read it?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Group 1: $(0.4-0.5)\ln\frac{0.4}{0.5}=-0.1\cdot(-0.2231)=0.0223$.</li><li>Group 2: $0$. Nothing has changed.</li><li>Group 3: $(0.3-0.2)\ln\frac{0.3}{0.2}=0.1\cdot0.4055=0.0405$.</li><li>PSI $=0.063$. Below $0.1$, so usually read as “stable”.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Every term is positive or zero, because difference and logarithm have the same sign. If one is negative, you have made a mistake. An empty group gives infinity, so join small groups.</p></div>
+{{Q:p_psi2}}
+
+<h3 id="p-three2">What has moved?</h3>
+<p>Inputs, results or the relation between them?</p><ul><li>(a) A shop opens in a new city. The customers there are younger. Young customers buy as before.</li><li>(b) After a change in the law, the same income leads to a refusal more often.</li><li>(c) In a wave of flu, many more patients have flu. Each illness shows the same signs as always.</li></ul>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>(a) The inputs have moved: covariate shift. The rule from input to result is the same.</li><li>(b) The relation has moved: concept drift. Same input, other result.</li><li>(c) The share of the results has moved: label shift.</li><li>(b) always needs new labels. (a) may need nothing, if the model has seen enough young customers.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>A PSI of the inputs finds (a) but not (b). In (b) all inputs can look exactly as before.</p></div>
+{{Q:p_three2}}
+
+<h3 id="p-many2">A hundred features, a hundred tests</h3>
+<p>Each night, $100$ features are tested at the level $5\%$. Nothing has really changed. How many alarms ring on average? How likely is a night without an alarm? What do you do?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$100\cdot0.05=5$ false alarms each night.</li><li>No alarm: $0.95^{100}=0.006$. Practically never.</li><li>Test at a stricter level, for example $0.05/100=0.0005$.</li><li>Better: watch the few important features and the size of the change. With a million rows, every tiny difference is “significant”.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>A small p-value says that something has changed. It does not say that it is large, or that it hurts the model.</p></div>
+{{Q:p_many2}}
+
+<h3 id="p-act">Retrain at once?</h3>
+<p>The drift monitor is red. Decide for each case.</p><ul><li>(a) A sensor sends $0$ since last night.</li><li>(b) A feature has moved, but the model hardly uses it.</li><li>(c) Prices have risen for months, and the forecasts are too low.</li><li>(d) It is the week before Diwali, as last year.</li></ul>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>(a) Repair the sensor. Training on zeros would harm the model.</li><li>(b) Write it down. No action.</li><li>(c) Retrain on newer data, and compare with the old model on the last weeks.</li><li>(d) Expected. Compare with the same week last year, not with last month.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The alarm says “look here”, not “retrain”. The first question is always whether the data are right.</p></div>
+{{Q:p_act}}
+</section>
+
 <section id="cases">
 <h2>What happened in real companies</h2>
 <h3 id="instacart">Instacart: empty shelves</h3>

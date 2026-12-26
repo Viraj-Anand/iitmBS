@@ -20,7 +20,7 @@ multiq('Learned or chosen','hyper','Which of these are hyperparameters?',[
  'What does the training find by itself?','Weights and the thresholds of splits come out of the training. The rest is fixed before it starts.');
 mcq('Conditions in the search space','optuna','If the model is a tree, you want to tune its depth. If it is a network, you want to tune the number of layers. Bad runs should stop early. What do you need?',[
  ['A tool with a flexible search space and early stopping, such as Optuna',1,'Right. The objective function asks only for the settings that belong to the chosen model.'],
- ['A plain grid over all settings',0,'It would vary the layers of trees, which means nothing.'],
+ ['A plain grid over all settings with a very long run time',0,'It would vary the layers of trees, which means nothing.'],
  ['A larger validation set',0,'Useful, but it does not describe conditions.'],
  ['The model registry',0,'It manages versions of finished models.']],
  'Which settings exist only sometimes?','With conditions, the space looks different depending on earlier choices. Older courses show Hyperopt for this, new projects use Optuna or Ray Tune.');
@@ -36,7 +36,7 @@ multiq('Cutting the costs','halving','A search is too expensive. What reduces th
 mcq('Too impatient','slow','A team stops every run after 2 of 50 epochs if it is not among the best half. The final model is worse than with an older, slower search. Why?',[
  ['Settings that learn slowly at first but win later were stopped',1,'Right. After 2 epochs the ranking says little.'],
  ['Early stopping always makes models worse',0,'With enough patience it saves time and often helps.'],
- ['50 epochs are too many',0,'The problem is the decision after 2.'],
+ ['50 epochs are too many for the winner of the search',0,'The problem is the decision after 2.'],
  ['The learning rate was not saved',0,'That would make it hard to repeat, but not worse.']],
  'Is the leader after 2 epochs the winner after 50?','A small learning rate starts slowly. Give each run a minimum budget, or use Hyperband, which tries several minimum budgets.');
 multiq('Search on many machines','many','You spread a search over 100 machines. Which problems appear?',[
@@ -45,14 +45,14 @@ multiq('Search on many machines','many','You spread a search over 100 machines. 
 mcq('Three sets','three','What is the test set for?',[
  ['For one estimate at the end, after all decisions are made',1,'Right. Then the number is honest.'],
  ['For choosing the best hyperparameters',0,'That is the task of the validation set.'],
- ['For training when the training set is small',0,'Then you would have nothing left to check with.'],
+ ['For training when the training set is small and more rows are needed',0,'Then you would have nothing left to check with.'],
  ['For early stopping',0,'That is a decision, so it needs validation data.']],
  'What happens to a set that you use for a decision?','Every decision made with a set adapts the model to it. The test set stays honest only if nothing was decided with it.');
 
 group('Real situations');
 mcq('A small lead','imagenet','A team tried 300 settings and beats the old model by 0.3 points on a validation set of 1000 examples. Can it announce an improvement?',[
  ['Not yet. A lead this small can come from trying 300 times. A fresh test set must confirm it',1,'Right. The best of many looks better than it is.'],
- ['Yes, 300 settings make the result very reliable',0,'More tries make the best result more optimistic, not more reliable.'],
+ ['Yes, 300 settings make the result very reliable, because every one of them was measured',0,'More tries make the best result more optimistic, not more reliable.'],
  ['Yes, because 1000 examples are always enough',0,'The noise is about one point here, more than the lead.'],
  ['No, because improvements below 5 points never count',0,'Small gains can be real and valuable. They just need more data to be shown.']],
  'How large is the noise with 1000 examples?','At an accuracy of 90 per cent, the standard deviation with 1000 examples is almost one point. So 0.3 points mean nothing before a fresh test.');
@@ -98,7 +98,7 @@ nm('halving',[[27,3],[16,2],[81,3]],(n,e)=>{const R=Math.round(Math.log(n)/Math.
  h:'Settings times epochs is the same in every round. How many rounds are there?',s:`<p>Every round costs ${n} epochs, because the number of settings falls as fast as the epochs grow. There are ${R} rounds: $${R}\\times${n}=${n*R}$. Training all to the end would need $${n}\\times${n}=${n*n}$.</p>`}});
 mc('test','A colleague tries 80 settings and compares all of them on the test set. He reports the best test accuracy. What is wrong?',[
  ['The test set has chosen the winner, so its number is too optimistic',1,'Right. It has become a validation set.'],
- ['80 settings are too few for a report',0,'More settings would make it worse.'],
+ ['80 settings are too few for a report that others will read',0,'More settings would make it worse.'],
  ['Nothing, the test set was not used for training',0,'It was used for the choice, and that is enough to spoil it.'],
  ['He should have used the training accuracy',0,'That is even more optimistic.']],
  'What was decided with the test set?','The best of 80 results is partly luck. He needs a separate validation set for the choice, and then one single test.');
@@ -112,4 +112,12 @@ mc('first','An interviewer asks: "How did you tune your model?" Which answer is 
  ['"I used the default values."',0,'That is a baseline, not a search.'],
  ['"I ran a grid over all settings for two weeks."',0,'The effort is large, and most settings hardly matter.']],
  'Which answer would give the same number on new data?','The strong answer has an order, limits the number of settings and keeps the test set for the end.');
+// worked problems: the same kind with a twist
+const pz=(q,a,w,h,s,tol)=>({q:`<p>${q}</p>`,a,w,h,s:`<p>${s}</p>`,...(tol?{tol}:{})});
+const par=x=>x<0?`(${r(x)})`:r(x);
+const f3=x=>(+x).toFixed(3);
+nm('p_count',[[3,3,4,5],[5,2,2,10],[6,4,1,3]],(a,b,c,k)=>pz(`A grid with $${a}$, $${b}$ and $${c}$ values, $${k}$-fold cross-validation, and a last training with the best settings on all data. How many trainings are needed?`,a*b*c*k+1,[[a*b*c*k,'The last training is missing.'],[a*b*c+1,'Each point is trained once for each fold.'],[(a+b+c)*k+1,'A grid multiplies.']],'Product of the values × folds, plus one.',`$${a}\\cdot${b}\\cdot${c}\\cdot${k}+1=${a*b*c*k+1}$`,.5));
+nm('p_random2',[[10,20],[5,30],[2,100]],(p,n)=>pz(`How likely is it that $${n}$ random points contain at least one of the best $${p}\\%$?`,1-(1-p/100)**n,[[(1-p/100)**n,'That is the chance to miss them all.'],[Math.min(n*p/100,1),'The chances do not simply add up.']],'One minus the chance that all miss.',`$1-${r(1-p/100)}^{${n}}=${r(1-(1-p/100)**n)}$`));
+nm('p_halve',[[16,2,4],[81,3,3],[64,4,3]],(n,k,R)=>{let y=0;for(let i=0;i<R;i++)y+=n/k**i*k**i;return pz(`$${n}$ settings start with 1 epoch. After each round the best $1/${k}$ go on with $${k}$ times as many epochs. How many epochs are computed in $${R}$ rounds?`,y,[[n,'That is one round.'],[n*k**(R-1),'That is the full training of all settings.']],'Settings × epochs is the same in each round.',`$${R}\\cdot${n}=${y}$`,.5)});
+mc('p_lucky2','After 200 trials, the best setting has 0.874 on the validation set, and the default has 0.871. The standard error is 0.01. What do you conclude?',[['The search was a success, 200 trials do not lie',0,'The lead is smaller than the noise.'],['Nothing is proven. Keep the default or measure both on fresh rows',1,'0.003 is far below the noise.'],['The validation set is wrong and has to be sorted by result',0,'Then it would be useless.'],['Try 2000 settings, so that the lead gets larger',0,'It would get larger by luck.']],'Compare the lead with the noise.','A lead of 0.003 with a noise of 0.01 says nothing, all the more after 200 trials.');
 };

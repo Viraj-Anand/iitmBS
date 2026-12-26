@@ -51,7 +51,7 @@ mcq('Uncertain first','active','A team can label 500 of 100000 pictures. It lets
 group('Real situations');
 mcq('Always at night','hard','A keyboard model improves for night owls in Europe, but not for people in India. Only phones that are charging on Wi-Fi may take part. What do you suspect?',[
  ['The rule for taking part leaves out many people',1,'Right. Whoever has only mobile data never contributes.'],
- ['The formula for the average is wrong',0,'It works, but only with those who take part.'],
+ ['The formula for the average is wrong and counts large hospitals twice',0,'It works, but only with those who take part.'],
  ['Indian phones cannot calculate',0,'They can. They are only not asked.'],
  ['Too much noise',0,'It would affect everybody alike.']],
  'Who never contributes?','A technical rule becomes a selection bias. Count the participants per region, and compare the quality there.');
@@ -59,12 +59,12 @@ mcq('Four versions','updates','The error rate of your app rises. Four versions o
  ['The version number in each message',1,'Right. Otherwise you do not know which version is to blame.'],
  ['More memory on the phones',0,'It does not explain anything.'],
  ['A fifth version',0,'It would enlarge the confusion.'],
- ['The names of the users',0,'You do not need them, and they would be a risk.']],
+ ['The names of the users who sent the messages',0,'You do not need them, and they would be a risk.']],
  'By what would you like to sort the errors?','With the version in every line, the cause is often clear in a minute. Then you stop its release.');
 mcq('Copies in the same account','multi','A company has its data in two regions of the same cloud and says: "Nothing can happen to us." What do you answer?',[
  ['A mistake in the common account can hit both. We need an independent copy',1,'Right. UniSuper lost both zones of its private cloud at once.'],
  ['Correct, two regions are enough',0,'They protect against fire, not against a deleted account.'],
- ['Better three regions in the same account',0,'All three would hang on the same account.'],
+ ['Better three regions in the same account, so that one may fail',0,'All three would hang on the same account.'],
  ['Backups are old-fashioned',0,'They saved the pension fund.']],
  'What do both regions have in common?','Look for the common point: account, password, person, program. A copy counts only if it does not hang on it and you have restored it once.');
 mcq('Small village, exact numbers','dp','A health office wants to publish the number of cases of a rare disease for every village, exactly. What do you recommend?',[
@@ -93,7 +93,7 @@ mc('fleet1','A new model on door cameras does not recognise anybody at night. It
  ['A release in stages, and the old model kept on the device',1,'Right. 1 per cent of the cameras would have shown the mistake.'],
  ['A larger file',0,'It would only have arrived later.'],
  ['No report from the devices',0,'Then you would not even notice the mistake.'],
- ['A release on Friday evening',0,'This is the worst time.']],
+ ['A release on Friday evening, when few people use the device',0,'This is the worst time.']],
  'How many devices have to be affected before you notice something?','With stages, a stop button and the way back on the device, a disaster becomes an unpleasant morning.');
 nm('vote',[[.7],[.9],[.6]],p=>({
  q:`<p>Three people label independently, and each is right with probability ${r(p)}. With what probability is the majority right?</p>`,a:p**3+3*p*p*(1-p),tol:.002,
@@ -111,4 +111,13 @@ mc('first','An interviewer asks: "Our customers do not want to send us their dat
  ['"We delete the names, then we may take everything."',0,'Without names, people can often still be recognised.'],
  ['"We write it in the small print."',0,'This destroys trust, and it is not a valid consent.']],
  'Which answer respects the wish and still offers a way?','The strongest solution is often the one with the least data. Only then come the more complicated methods.');
+// worked problems: the same kind with a twist
+const pz=(q,a,w,h,s,tol)=>({q:`<p>${q}</p>`,a,w,h,s:`<p>${s}</p>`,...(tol?{tol}:{})});
+const par=x=>x<0?`(${r(x)})`:r(x);
+const f3=x=>(+x).toFixed(3);
+nm('p_fedavg',[[2,100,4,300],[.5,50,1,150],[-1,200,3,200]],(a,n,b,m)=>pz(`Client 1 has the weight $${a}$ and $${n}$ rows, client 2 has $${b}$ and $${m}$ rows. What is the common weight?`,(a*n+b*m)/(n+m),[[(a+b)/2,'Weigh with the number of rows.'],[(a*m+b*n)/(n+m),'You swapped the numbers of rows.']].filter(q=>Math.abs(q[0]-(a*n+b*m)/(n+m))>.001),'Weighted average.',`$\\dfrac{${n}\\cdot${par(a)}+${m}\\cdot${b}}{${n+m}}=${r((a*n+b*m)/(n+m))}$`));
+nm('p_masks',[[4,9,30],[12,3,50],[7,7,100]],(a,b,s)=>pz(`Two phones have the values $${a}$ and $${b}$. They share the secret $${s}$: the first adds it, the second subtracts it. What does the second phone send?`,b-s,[[b+s,'The second one subtracts.'],[b,'That would give the value away.']],'Value minus secret.',`$${b}-${s}=${b-s}$. The sum is still $${a+b}$.`,.4));
+nm('p_noise',[[.5,1],[.3,1],[.65,1]],(y)=>pz(`The same method: truth with probability $1/2$, otherwise a fair coin. The share of yes is $${y}$. What is the estimated true share?`,2*(y-.25),[[y,'The coin has added some yes answers.'],[y-.25,'Only half of the people told the truth. Double it.']],'Solve y = p/2 + 1/4.',`$p=2\\cdot(${y}-0.25)=${r(2*(y-.25))}$`));
+nm('p_vote3',[[.7,1],[.9,1],[.6,1]],(p)=>pz(`Each of three labellers is right with probability $${p}$, independently. How often is the majority right?`,p**3+3*p*p*(1-p),[[p**3,'Two of three are enough.'],[1-(1-p)**3,'One of three is not enough.']],'All three, or exactly two.',`$${p}^3+3\\cdot${p}^2\\cdot${r(1-p)}=${r(p**3+3*p*p*(1-p))}$`));
+nm('p_edge2',[[200,1],[500,.5],[50,2]],(n,p)=>pz(`A fault hits $${p}\\%$ of the devices. How likely is it that you see no case among $${n}$ test devices?`,(1-p/100)**n,[[1-(1-p/100)**n,'That is the chance to see at least one.'],[p/100,'All devices must be free of the fault.']],'All devices must be fine.',`$${r(1-p/100,4)}^{${n}}=${r((1-p/100)**n)}$`));
 };

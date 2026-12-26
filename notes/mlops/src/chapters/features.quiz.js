@@ -14,13 +14,13 @@ num('Too old or not','idea',[[[[8,14],[10,17],[15,20]],12.5,3],[[[6,3],[9,5],[12
 group('Understand');
 mcq('The registry','concepts','What is the job of the registry in Feast?',[
  ['It holds the definitions of entities, feature views and sources',1,'Right. It is the catalogue that everybody shares.'],
- ['It holds the feature values for live requests',0,'That is the online store.'],
+ ['It holds the feature values for live requests from the app',0,'That is the online store.'],
  ['It holds trained models',0,'That is a model registry, a different system.'],
  ['It computes the features',0,'Transformations usually happen outside Feast.']],
  'What does feast apply write?','feast apply stores the definitions. Values are in the offline and online stores.');
 mcq('Different clocks','idea','Orders are aggregated every hour, weather every 15 minutes. You need both as features for one model. What do you do?',[
  ['Two feature views, joined point in time for each event',1,'Right. Each feature keeps its own rhythm.'],
- ['Round all timestamps to full hours',0,'You lose detail, and a rounded time can lie in the future.'],
+ ['Round all timestamps to full hours and join on them',0,'You lose detail, and a rounded time can lie in the future.'],
  ['Use only the hourly data',0,'You throw away information without need.'],
  ['Join on equal timestamps',0,'Events almost never happen at exactly the time of a row.']],
  'Does the join need equal timestamps?','The join looks for the newest row at or before the event, separately in each view. Different intervals are no problem.');
@@ -31,18 +31,18 @@ mcq('Empty after the job','mat','You run the materialisation and it reports succ
  ['The time window does not contain the timestamps of the data',1,'Right. The job had nothing to copy.'],
  ['The online store is too slow',0,'Slow would mean late, not empty.'],
  ['The model must be trained again',0,'The model is not involved.'],
- ['The feature view has too many columns',0,'That does not empty the values.']],
+ ['The feature view has too many columns for one request',0,'That does not empty the values.']],
  'Which rows did the job look at?','The job copies rows inside its window. Give it a start time before the oldest row that you need.');
 mcq('Star of tables','star','A shop has an event table PurchaseEvent and the tables Customer, Product and Channel. How do you model this in Feast?',[
  ['Aggregate the events into a feature view and make the three tables entities',1,'Right. Things become entities, summed events become features.'],
  ['Make PurchaseEvent an entity and the three tables features',0,'It is the other way round.'],
- ['Load all four tables unchanged as feature views',0,'Single events are not features.'],
+ ['Load all four tables unchanged as feature views and join them when the model asks',0,'Single events are not features.'],
  ['Join everything into one table without a timestamp',0,'Without time, no correct join with past events is possible.']],
  'Which tables hold things, and which one holds events?','Dimensions are the entities with their keys. Facts are aggregated over time windows, and the result is the feature view.');
 mcq('Two forecasts of revenue','agree','Sales and finance forecast revenue, and their numbers never match because they define revenue differently. What helps most?',[
  ['Agree on one definition and serve it to both from the feature store',1,'Right. The disagreement is about meaning.'],
  ['Train a deeper network on both sources',0,'It would learn from two targets that contradict each other.'],
- ['Take the average of both forecasts',0,'The average of two definitions is a third one that nobody uses.'],
+ ['Take the average of both forecasts and show it to the management',0,'The average of two definitions is a third one that nobody uses.'],
  ['Retrain both models every night',0,'Fresh models of different things still differ.']],
  'Is the problem the model or the word?','A common definition gives one source of truth. After that a simple model may already be enough.');
 multiq('Forgetting a person','lineage','A user has the right to have his data deleted. What must you do in the feature store?',[
@@ -58,7 +58,7 @@ mcq('Search in documents','vdb','A support assistant must find manual pages that
 group('Real situations');
 mcq('Good test, bad start','skew','A new model was excellent in the test. In production it is bad from the first hour. The users are the same as before. What do you check first?',[
  ['Whether live features equal the offline features for the same rows',1,'Right. Bad from the first hour points to skew.'],
- ['Whether the world has changed since yesterday',0,'Drift usually needs time.'],
+ ['Whether the world has changed since yesterday and the model is too old',0,'Drift usually needs time.'],
  ['Whether the model needs more layers',0,'The same model was excellent with the offline values.'],
  ['Whether to collect a year of new data',0,'First find out whether the old data reaches the model correctly.']],
  'What differs between the test and production if the users do not?','Log the live inputs, compute the same rows offline and compare them. A difference shows you the feature that is computed in two ways.');
@@ -66,13 +66,13 @@ mcq('A feature that knows the answer','leak','A model predicts whether a patient
  ['The antibiotic is given because a doctor already suspects the infection',1,'Right. At the time when the warning is useful, the value is still empty.'],
  ['Antibiotics are rare, so the feature is weak',0,'It is the strongest feature here.'],
  ['The feature is not a number',0,'Yes and no can be coded easily.'],
- ['There is no danger, since the test result is good',0,'That is the trap. The test contains the treatment too.']],
+ ['There is no danger, since the test result is good and the feature is known',0,'That is the trap. The test contains the treatment too.']],
  'What came first, the suspicion or the prediction?','The feature is a consequence of what you want to predict. Use only values that exist before anyone suspects something.');
 mcq('Slow every morning','mat','Each morning at 6:00 the lookup of features becomes slow for half an hour. At 6:00 a job writes all features again. What helps?',[
  ['Write only changed values and spread the work over time',1,'Right. The store then has capacity for reading.'],
  ['Train a smaller model',0,'The slow part is the lookup.'],
  ['Switch the job off',0,'Then the values become old.'],
- ['Set the time to live to one minute',0,'Then almost all values are empty.']],
+ ['Set the time to live to one minute, so that less is stored',0,'Then almost all values are empty.']],
  'Who else uses the store at 6:00?','The bulk write competes with live reads. An incremental job writes less, and frequent keys can be loaded into a cache before users arrive.');
 
 // ---- in the text
@@ -82,7 +82,7 @@ multi('pains','Which of these problems does a feature store address?',[
 mc('need','Which team gains most from a feature store?',[
  ['Four teams that share customer features, two of them with live models',1,'Right. Reuse and live serving both matter here.'],
  ['One student with a dataset and a notebook',0,'There is nothing to share and nothing to serve.'],
- ['A team of two with one model that runs once a month',0,'A shared function is enough.'],
+ ['A team of two with one model that runs once a month on a laptop',0,'A shared function is enough.'],
  ['A team that sends plain text to a hosted language model',0,'There are hardly any features to store.']],
  'Where are features needed twice?','The benefit grows with the number of teams and with live use. For small batch projects the extra system costs more than it brings.');
 nm('pit',[[[[9,3],[10,5],[11,6]],10.5,2],[[[6,12],[8,15],[13,19]],12.5,6],[[[14,2],[16,7],[17,9]],16.5,4]],(F,t,ttl)=>{const g=F.filter(([h])=>h<=t).at(-1);return{
@@ -103,4 +103,12 @@ mc('first','An interviewer asks: "How would you check that your training data co
  ['"I remove the feature with the highest importance."',0,'It may be a perfectly honest feature.'],
  ['"The accuracy is high, so the data must be fine."',0,'Very high accuracy is a typical sign of leakage.']],
  'Which answer mentions time?','Leakage is a question of time. Every feature needs a moment when it became known, and the test must lie after the training period.');
+// worked problems: the same kind with a twist
+const pz=(q,a,w,h,s,tol)=>({q:`<p>${q}</p>`,a,w,h,s:`<p>${s}</p>`,...(tol?{tol}:{})});
+const par=x=>x<0?`(${r(x)})`:r(x);
+const f3=x=>(+x).toFixed(3);
+nm('p_pit2',[[[[8,3],[12,5],[17,9]],15],[[[2,7],[6,1],[7,4]],9],[[[10,6],[20,8],[21,2]],20]],(v,t)=>{const o=v.filter(x=>x[0]<=t).pop();return pz(`A feature was written at minute ${v.map(x=>`$${x[0]}$ (value $${x[1]}$)`).join(', ')}. An event happens at minute $${t}$. Which value goes into the training row?`,o[1],v.filter(x=>x!==o).map(x=>[x[1],x[0]>t?'That value was written after the event.':'There is a newer one before the event.']),'The newest value that is not later than the event.',`The value of minute $${o[0]}$: $${o[1]}$.`,.4)});
+mc('p_skew2','Which observation speaks for drift and against skew?',[['The quality was poor from the first live request',0,'That points to skew.'],['The quality was fine for four months and then fell slowly',1,'Skew does not wait.'],['The live value differs from the offline value for the same row',0,'This is the definition of skew.'],['Two teams use one name for two different features',0,'This is a typical cause of skew.']],'When did it begin?','Skew is there at once. Drift comes with time.');
+nm('p_stores2',[[60,45],[30,0],[1440,600]],(k,m)=>pz(`The online store is filled every $${k}$ minutes, and the job itself reads data that are $${m}$ minutes old. How old can a value be, at most, when the model reads it?`,k+m,[[k,'The data were not fresh when the job read them.'],[m,'Between two runs the values keep getting older.']],'Age at the time of the job, plus the time until the next one.',`$${m}+${k}=${k+m}$ minutes`,.5));
+multi('p_leak2','A model predicts at the time of the order whether a parcel will be late. Which features leak?',[['Weekday of the order',0,'It is known.'],['Number of stops of the parcel on its way',1,'It is known only at the end.'],['Distance between shop and customer',0,'It is known.'],['Whether the customer complained about this parcel',1,'It comes after the delay.'],['Average delay of the carrier in the last week, computed with parcels delivered before the order',0,'It is known at that time.']],'Is it written before the order?','Everything that is written after the order is not known at the prediction.');
 };

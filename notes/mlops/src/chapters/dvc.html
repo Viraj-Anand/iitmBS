@@ -129,6 +129,40 @@ dvc checkout          # data that fits the pointer</code></pre>
 <p>Search with embeddings adds one more thing to version. If you change the embedding model, all stored vectors must be computed again, because old and new vectors do not fit together. So the index belongs to a version of the documents and a version of the embedding model.</p>
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-forgot2">What is missing?</h3>
+<p>Asha changes the data and runs these commands. Ravi pulls and gets an error. Why?</p><pre><code>dvc add data/train.csv
+git add data/train.csv.dvc
+git commit -m "new data"
+git push</code></pre>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li><code>dvc add</code> puts the file into the cache on her laptop and writes the pointer.</li><li>The pointer goes to GitHub. The data do not.</li><li>Ravi has a hash, but the storage has no file with this hash.</li><li>Asha still needs <code>dvc push</code>. Then Ravi runs <code>git pull</code> and <code>dvc pull</code>.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Two pushes and two pulls: one for Git, one for DVC. Git reports no error if the second is missing.</p></div>
+{{Q:p_forgot2}}
+
+<h3 id="p-back2">Back to version 1</h3>
+<p>The tag <code>v1</code> marks an old state of code and data. Which commands bring it back? What if the cache on the laptop was deleted? How do you return?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li><code>git checkout v1</code> brings the code and the old pointers.</li><li><code>dvc checkout</code> puts the matching data into the folder, from the cache.</li><li>If the cache is empty: <code>dvc pull</code>. It fetches them from the storage first.</li><li>Return with <code>git checkout main</code> and <code>dvc checkout</code>.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>After the first command alone, code and data do not belong together. A model trained now would have a false history.</p></div>
+{{Q:p_back2}}
+
+<h3 id="p-rerun">What is run again?</h3>
+<p>A pipeline has three stages. You change <code>max_depth</code> in <code>params.yaml</code> and call <code>dvc repro</code>. Which stages run? And after a change in <code>clean.py</code> that leaves the output the same?</p><pre><code>clean:   deps clean.py, raw.csv      outs clean.csv
+train:   deps train.py, clean.csv    params max_depth    outs model.pkl
+check:   deps check.py, model.pkl    metrics scores.json</code></pre>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Only <code>train</code> depends on <code>max_depth</code>. It runs.</li><li>Its output <code>model.pkl</code> is new, so <code>check</code> runs too. <code>clean</code> is skipped.</li><li>After the change in <code>clean.py</code>, <code>clean</code> runs. Its output has the same hash as before.</li><li>So <code>train</code> and <code>check</code> see no change and are skipped.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>DVC compares hashes, not dates. Saving a file without a change does not start anything.</p></div>
+{{Q:p_rerun}}
+
+<h3 id="p-space">How much space?</h3>
+<p>A dataset has $10$ files of $1$ GB. Version 2 and version 3 each change $2$ files. How much is in the storage? How much would it be if all were one file of $10$ GB?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>DVC stores each different file once.</li><li>Version 1: $10$ GB. Versions 2 and 3 add $2$ GB each. Total $14$ GB.</li><li>As one file, each version has a new hash: $3\cdot10=30$ GB, even if one row has changed.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>DVC does not store differences inside a file. Many files of medium size, for example one for each day, save the most.</p></div>
+{{Q:p_space}}
+</section>
+
 <section id="cases">
 <h2>What happened in real companies</h2>
 <h3 id="everalbum">Delete the data, and every model made from it</h3>

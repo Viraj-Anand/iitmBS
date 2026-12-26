@@ -16,7 +16,7 @@ multiq('New with LLMs','same','What is new in LLMOps compared with classical MLO
  'Which points are about language, and which leave something out?','Everything known remains. Prompts, context and hallucination come on top.');
 mcq('The meaning of frozen','frozen','What does it mean that the weights of an LLM are frozen during use?',[
  ['Answers do not change the model. New knowledge needs a search or new training',1,'Right. The memory of a chatbot is text in the prompt.'],
- ['The model always gives the same answer',0,'Random choice of the next token is still possible.'],
+ ['The model always gives the same answer, whatever is asked',0,'Random choice of the next token is still possible.'],
  ['The model cannot be copied',0,'Files can always be copied.'],
  ['The prompt must not be changed',0,'The prompt is the part you can change easily.']],
  'What would have to happen for the numbers in the model to change?','Only training changes weights. During use, they are only read.');
@@ -32,12 +32,12 @@ multiq('Memory problems','memory','The training does not fit into the memory of 
 mcq('Two meanings of checkpoint','ckpt','Why is the state saved regularly during pretraining?',[
  ['So that a failure costs only the work since the last save',1,'Right. With thousands of devices, failures are normal.'],
  ['Because the law demands it',0,'It is about costs, not about a law.'],
- ['To make the model smaller',0,'The saved state is even larger than the model, because of the optimiser.'],
+ ['To make the model smaller from one save to the next',0,'The saved state is even larger than the model, because of the optimiser.'],
  ['So that customers can try it out earlier',0,'Possible, but not the purpose.']],
  'What would happen after 40 days without saving?','Not to be confused with gradient checkpointing, which saves memory within a single step.');
 mcq('No DVC here','two','Why is a tool like DVC usually not used for the data of a foundation model?',[
  ['The data is enormous, and the records of the training run already show its origin',1,'Right. For the small data of a fine-tuning, DVC fits well.'],
- ['Because versions are unimportant for LLMs',0,'They are important, only the way is different.'],
+ ['Because versions are unimportant for LLMs, they are never compared',0,'They are important, only the way is different.'],
  ['Because DVC works only with tables',0,'It works with files of any kind.'],
  ['Because the data never contains errors',0,'Web data is full of errors.']],
  'How large is the data, and how often is it trained?','A pretraining is one planned large project with its own records. Fine-tuning is repeated often with small data.');
@@ -48,7 +48,7 @@ multiq('Marks from a model','judge','A second language model marks the answers. 
 group('Real situations');
 mcq('Improved by itself','strict','After fine-tuning, the accuracy rises from 0 to 100 per cent. The untuned model had answered "The colour is red." instead of "red". What do you conclude?',[
  ['Mainly the format was learned. Perhaps a better prompt is enough',1,'Right. Measure the untuned model with a lenient rule too.'],
- ['The model has learned what colours are',0,'It knew that before. Its answer was right.'],
+ ['The model has learned what colours are and needs no prompt any more',0,'It knew that before. Its answer was right.'],
  ['The test is broken',0,'It worked strictly, exactly as programmed.'],
  ['Fine-tuning is always necessary',0,'Here it possibly was not necessary at all.']],
  'Was the first answer wrong, or only different?','Report strict and lenient results next to each other. Then you see what the money was spent on.');
@@ -61,7 +61,7 @@ mcq('Price list','need','A telephone company wants its bot to know the current p
 mcq('Suddenly red','ci','Your nightly test fails once in five nights, although nobody has changed anything. It has 40 examples and demands exactly the old value. What do you do?',[
  ['Use more examples, a tolerance and a fixed version and temperature',1,'Right. Then a red result means something again.'],
  ['Switch the test off',0,'Then you no longer notice a real mistake.'],
- ['Start it again until it is green',0,'Then bad versions pass in the end too.'],
+ ['Start it again until it is green and then merge',0,'Then bad versions pass in the end too.'],
  ['Fine-tune the model again',0,'The model has not changed.']],
  'What scatters, although nothing has changed?','With 40 examples, the result easily scatters by several points. A gate without tolerance then reports chance.');
 multiq('Before the update','cd','You want to replace the fine-tuned model of a support bot. Which steps belong before the full release?',[
@@ -72,7 +72,7 @@ multiq('Before the update','cd','You want to replace the fine-tuned model of a s
 mc('dup','A text is contained 10000 times in the training data. What is the most likely result?',[
  ['The model learns it by heart and can repeat it word for word',1,'Right. Removing duplicates lowers this risk considerably.'],
  ['The model ignores it, because it is boring',0,'Each occurrence pushes the weights in the same direction again.'],
- ['The training becomes faster',0,'The repetitions cost time as well.'],
+ ['The training becomes faster, since the text is known',0,'The repetitions cost time as well.'],
  ['The text becomes more true',0,'Frequency is no proof.']],
  'What happens to you if you read a sentence 10000 times?','Learning by heart harms twice: private texts can reappear, and general ability profits less.');
 nm('mem',[[13,2,40],[70,2,80],[3,16,40]],(b,y,c)=>({
@@ -85,7 +85,7 @@ nm('lora1',[[1024,8],[2048,4],[4096,16]],(d,k)=>({
  h:'r times (rows plus columns).',s:`<p>$${k}\\times(${d}+${d})=${2*k*d}$. The original has $${d}\\times${d}=${d*d}$ numbers, so the share is ${r(200*k/d,1)} per cent.</p>`}));
 mc('tree','A customer finds an insult in an answer of "support-week2-4bit". What helps you most in the search?',[
  ['The family tree: which model, which data and which settings it came from',1,'Right. So you can test each ancestor and find where it began.'],
- ['The size of the file',0,'It says nothing about the cause.'],
+ ['The size of the file and the number of downloads',0,'It says nothing about the cause.'],
  ['A newer model',0,'It may have inherited the same error.'],
  ['The date of the last login',0,'It has nothing to do with it.']],
  'Which step could have introduced the error?','Ask the same question of the base, of week 1, of week 2 and of the shrunk version. The first one with the error shows the step.');
@@ -113,4 +113,12 @@ mc('first','An interviewer asks: "We want our own LLM for customer service. How 
  ['"I start with fine-tuning immediately."',0,'You do not know yet whether it is necessary, and could not measure the benefit.'],
  ['"I take the largest model, then it will be fine."',0,'Without your documents it does not know your contracts, and it costs the most.']],
  'Which answer begins with measuring?','The test set is the first step, because all later decisions need it.');
+// worked problems: the same kind with a twist
+const pz=(q,a,w,h,s,tol)=>({q:`<p>${q}</p>`,a,w,h,s:`<p>${s}</p>`,...(tol?{tol}:{})});
+const par=x=>x<0?`(${r(x)})`:r(x);
+const f3=x=>(+x).toFixed(3);
+nm('p_fits',[[13,2],[70,2],[3,16]],(n,b)=>pz(`A model has $${n}$ billion weights and needs $${b}$ bytes for each. How many cards with $24$ GB are needed at least, for the weights alone?`,Math.ceil(n*b/24),[[Math.floor(n*b/24)||n*b,'Round up.'],[n*b,'That is the memory in GB.']],'Memory divided by 24, rounded up.',`$${n}\\cdot${b}=${n*b}$ GB, $\\lceil ${r(n*b/24,2)}\\rceil=${Math.ceil(n*b/24)}$.`,.004));
+nm('p_lora2',[[1024,8],[2048,32],[8192,4]],(d,k)=>pz(`A matrix of $${d}\\times${d}$ gets LoRA with rank $${k}$. How many weights are trained?`,2*d*k,[[d*k,'There are two matrices.'],[d*d,'That is the large matrix, it is frozen.']],'Two matrices of d × rank.',`$2\\cdot${d}\\cdot${k}=${2*d*k}$`,.5));
+nm('p_save',[[4,24],[1,10],[6,48]],(s,f)=>pz(`The state is saved every $${s}$ hour${s>1?'s':''}, and a failure happens every $${f}$ hours on average. Which percentage of the time is lost by repeated work?`,100*s/2/f,[[100*s/f,'On average, half of the interval is lost.'],[s/2,'That is the loss for each failure in hours.']],'Half the interval, divided by the time between failures.',`$\\dfrac{${s}/2}{${f}}=${r(100*s/2/f)}\\%$`));
+multi('p_need2','Tests of an LLM fail now and then, although nothing has changed. What makes them more reliable?',[['A fixed version of the model',1,''],['Several runs and a limit for the share that passes',1,''],['Comparing the answer word by word with a stored one',0,'Good answers can use other words.'],['Checks of properties, such as valid JSON or the right number',1,''],['Repeating the pipeline until it is green',0,'That hides real faults.']],'What varies, and what must not vary?','Fix what can be fixed, test properties instead of words, and judge many examples together.');
 };

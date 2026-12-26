@@ -102,7 +102,7 @@ print(study.best_params)</code></pre>
 {{Q:test}}
 </section>
 
-<section id="practice">
+<section id="doing">
 <h2>A search in practice</h2>
 <h3 id="plan">A plan that works</h3>
 <ol>
@@ -118,6 +118,35 @@ print(study.best_params)</code></pre>
 <p>Runs that do not need each other can be spread over many machines. Three problems grow with the number. The data has to reach every machine. A search with a memory has to wait for results or work with old ones. And with a hundred machines, one of them will fail, so runs must save their state and be able to continue.</p>
 <h3 id="worth">Is it worth it?</h3>
 <p>Tuning usually brings a few points. Better data or a better feature often brings more. When a search has used a lot of money and moves only the third decimal place, it is time to look at the errors of the model.</p>
+</section>
+
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-count">How many trainings?</h3>
+<p>Grid: $4$ learning rates, $3$ depths, $5$ sizes. Each point is tested with $5$-fold cross-validation, one training takes $2$ minutes. How long on one machine, and how long on ten? What does a fourth setting with $4$ values change?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Points: $4\cdot3\cdot5=60$.</li><li>Trainings: $60\cdot5=300$.</li><li>Time: $600$ minutes, $10$ hours. On ten machines one hour.</li><li>With another setting: four times as much, $40$ hours.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>At the end, one more training is needed: the best settings on all training data.</p></div>
+{{Q:p_count}}
+
+<h3 id="p-random2">Sixty random points</h3>
+<p>You are content with a point among the best $5\%$ of the search space. How likely is it that $60$ random points contain at least one? How many are needed for $95\%$? Does the number of settings matter?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>One point misses with probability $0.95$.</li><li>All $60$ miss: $0.95^{60}=0.046$. So the chance is $0.954$.</li><li>For $95\%$: $0.95^n\le0.05$, so $n\ge\ln0.05/\ln0.95=58.4$, that is $59$.</li><li>The number of settings does not appear. This is why random search copes with many settings.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>“Best $5\%$” counts places in the search space. If the whole space is bad, the best $5\%$ are bad too.</p></div>
+{{Q:p_random2}}
+
+<h3 id="p-halve">Halving the field</h3>
+<p>$27$ settings start with $1$ epoch each. After each round, the best third goes on with three times as many epochs. How many epochs are computed in total, compared with $27$ epochs for every setting?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Round 1: $27\cdot1=27$. Round 2: $9\cdot3=27$. Round 3: $3\cdot9=27$. Round 4: $1\cdot27=27$.</li><li>Total: $108$ epochs.</li><li>Everything in full: $27\cdot27=729$. Nearly seven times as much.</li><li>Each round costs the same. This is the idea of successive halving.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Settings with a small learning rate start slowly. They are thrown out in round 1, although they might win after $27$ epochs.</p></div>
+{{Q:p_halve}}
+
+<h3 id="p-lucky2">The luckiest of many</h3>
+<p>$50$ settings are in truth equally good, $0.80$. Each is measured on a small validation set with a standard error of $0.02$. What do you expect from the best measured value? What do you report?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Each value lies around $0.80$, with a spread of $0.02$.</li><li>The largest of $50$ such values lies about $2.2$ standard errors above: $0.80+0.045=0.845$.</li><li>The gain is pure luck. On new rows this setting has $0.80$ again.</li><li>So report the value on a test set that was used only once, at the end.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The more settings you try, the larger this false gain. A larger validation set makes it smaller.</p></div>
+{{Q:p_lucky2}}
 </section>
 
 <section id="cases">

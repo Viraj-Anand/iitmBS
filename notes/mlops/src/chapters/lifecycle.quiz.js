@@ -16,7 +16,7 @@ multiq('Three environments','three','Which statements describe the environments 
  'Where does an error cost least?','Errors should be found where they are cheap. Staging exists to show those that appear only under realistic conditions.');
 mcq('What travels?','two','In the pattern deploy code, what moves from development to production?',[
  ['The training code, and production trains its own model',1,'Right. The model is born where it is used.'],
- ['The trained model file',0,'That is the other pattern.'],
+ ['The trained model file, which production loads unchanged',0,'That is the other pattern.'],
  ['The production data',0,'The data stays in production.'],
  ['The notebook with its outputs',0,'Notebooks are for trying. Tested code moves on.']],
  'The name says it.','Code is reviewed, tested and moved. Each environment runs it on its own data.');
@@ -50,7 +50,7 @@ mcq('The audit','law','A bank must show, for any loan decision of the last five 
  ['Store the model version with every prediction, and in every run the commit and the data version',1,'Right. The chain from the decision to the data is complete.'],
  ['Keep the newest model very accurate',0,'Accuracy does not explain an old decision.'],
  ['Save all notebooks in a shared folder',0,'They do not say which one made the model.'],
- ['Train the model again when somebody asks',0,'A new training gives a different model on different data.']],
+ ['Train the model again when somebody asks and compare the answers with the old ones',0,'A new training gives a different model on different data.']],
  'Start from the decision and walk back.','Every step back needs a stored link: prediction, version, run, commit, data.');
 mcq('A large model with sensitive approval','choose','A hospital buys a model that a public authority has tested and approved. Which pattern fits?',[
  ['Deploy model, because exactly the approved file must run',1,'Right. A newly trained model would not be the approved one.'],
@@ -64,7 +64,7 @@ multiq('A flattering chatbot','gpt4o','A new chatbot has better numbers in every
 mcq('Back to the old model','alias','You move the alias champion back to version 7, but the service still gives the answers of version 8. Why?',[
  ['The service loaded the model at its start and still has version 8 in memory',1,'Right. It must load the model again.'],
  ['An alias can be moved only once',0,'It can be moved as often as you like.'],
- ['Version 7 was deleted when version 8 went live',0,'Old versions stay in the registry.'],
+ ['Version 7 was deleted when version 8 went live in the registry',0,'Old versions stay in the registry.'],
  ['The accuracy of version 7 is too low',0,'The registry does not judge that.']],
  'When does a service read the model?','Moving the label changes what will be loaded next. A restart or a regular check for a new version brings it into the running service.');
 mcq('A useful model from the internet','hub','You find a promising model file in pickle format from an unknown author. What do you do?',[
@@ -78,7 +78,7 @@ mcq('A useful model from the internet','hub','You find a promising model file in
 mc('lost','Three months after a training you must build exactly the same model again. You have the code and the settings. What else do you need?',[
  ['The version of the data, the random seed and the versions of the packages',1,'Right. All of them influence the result.'],
  ['A faster computer',0,'Speed does not change what is learned.'],
- ['The accuracy of the old model',0,'You need it to compare, not to build.'],
+ ['The accuracy of the old model on the test set of that time',0,'You need it to compare, not to build.'],
  ['The e-mail in which you reported the result',0,'It does not contain the data.']],
  'What can change the result although the code is the same?','Code, data, settings, randomness and environment together determine a model. A tracking tool stores them at the moment of training.');
 mc('pattern','A weather service trains a small model every night. The training data may be read only in production. Which pattern fits?',[
@@ -89,7 +89,7 @@ mc('pattern','A weather service trains a small model every night. The training d
  'How often is it trained, and where is the data?','Automatic training next to the protected data is the strength of deploy code.');
 mc('signature','A client sends the columns of a request with one column missing. The model was saved with a signature. What happens with MLflow?',[
  ['The request is refused with an error that names the problem',1,'Right. An error is better than a wrong answer.'],
- ['MLflow fills the column with zeros',0,'It does not invent values.'],
+ ['MLflow fills the column with zeros and writes a warning',0,'It does not invent values.'],
  ['The model gives a less certain answer',0,'It is not even asked.'],
  ['Nothing, a signature is only documentation',0,'MLflow checks it before each prediction.']],
  'What is a contract good for?','The signature lists names and types. A missing column breaks the contract, so the request fails early and visibly.');
@@ -101,7 +101,7 @@ mc('chain','You know that version 12 is live. How do you find the data it was tr
  ['Version 12 belongs to a run, the run stores the commit, and the commit holds the pointer to the data',1,'Right. Each tool knows the next step.'],
  ['By looking at the newest file in the data folder',0,'It has probably changed since.'],
  ['By asking the model',0,'A model does not store its training rows in a readable way.'],
- ['By training with several data versions until the accuracy matches',0,'That is guessing.']],
+ ['By training with several data versions until the accuracy matches the value in the registry',0,'That is guessing.']],
  'Go backwards, one tool after the other.','Registry, tracking, Git, DVC: four stored links lead from the live model to its data.');
 nm('cost',[[30.84,16000],[7,16000],[1.46,8000]],(h,g)=>({
  q:`<p>A training needs ${h} million hours of graphics card time. It runs on ${g} cards at the same time, all the time. How many days does it take?</p>`,a:h*1e6/g/24,tol:.06,
@@ -113,4 +113,12 @@ mc('first','An interviewer asks: "How do you manage the models of a team?" Which
  ['"The best model is on my computer."',0,'Then the team depends on one computer.'],
  ['"We always use the newest model."',0,'The newest is not always the best, and you need a way back.']],
  'Which answer also tells you how to go back?','Tracking, registry and alias answer three questions: how was it made, which versions exist, and which one is live.');
+// worked problems: the same kind with a twist
+const pz=(q,a,w,h,s,tol)=>({q:`<p>${q}</p>`,a,w,h,s:`<p>${s}</p>`,...(tol?{tol}:{})});
+const par=x=>x<0?`(${r(x)})`:r(x);
+const f3=x=>(+x).toFixed(3);
+multi('p_chain','What does a run in MLflow normally record?',[['Parameters, such as the learning rate',1,''],['Metrics, such as the accuracy',1,''],['Files, such as the model or a picture',1,''],['Which customers will see the model',0,'That is decided at the release.'],['The start and end time',1,'']],'What describes one training?','Parameters, metrics, artefacts and times. The release is another matter.');
+mc('p_alias2','A rule says: a new version becomes champion if it beats the old one. Which comparison is fair?',[['Old and new version on the same fresh test rows',1,'Only the model differs.'],['The number of the old version from last year against the new number of today',0,'The rows are different.'],['The training accuracy of both versions',0,'It rewards learning by heart.'],['The version with more parameters wins a tie',0,'Size is no quality.']],'What must be equal, so that only the model differs?','The same rows, the same metric, for both versions.');
+mc('p_patterns2','With the pattern “move the code”, what must still happen in production before the new model answers customers?',[['Nothing, since the code was tested in staging',0,'The model itself is new.'],['An automatic check of the new model against the live one',1,'The model was born here and nobody has seen it yet.'],['The model must be copied back to development',0,'The data must not leave.'],['A person must type in the weights',0,'Nobody does that.']],'Which thing is new and untested?','The code is tested, the model is not. So its check belongs into the production pipeline.');
+mc('p_sign','After an update, the app sends the income in thousands: 45.0 instead of 45000.0. What does the signature do?',[['It refuses the request, because the value is too small',0,'It knows no limits for values.'],['It lets it pass, because the type is right',1,'A number is a number. A check of the range would find it.'],['It multiplies by 1000, because it knows the training data',0,'It changes nothing.'],['It moves the alias back to the last version',0,'That is not its job.']],'What does a signature know?','Name and type fit, so it passes. Range checks and monitoring have to find this.');
 };

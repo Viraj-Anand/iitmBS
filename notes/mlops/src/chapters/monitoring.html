@@ -153,6 +153,41 @@ histogram_quantile(0.95,
 {{M:order}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-p99">Average and percentiles</h3>
+<p>$100$ requests: $90$ take $100$ milliseconds, $8$ take $300$ and $2$ take $5000$. What are the average, the median and the 99th percentile? Which one do you put on the dashboard?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Average: $(90\cdot100+8\cdot300+2\cdot5000)/100=214$ milliseconds. Nobody has waited that long.</li><li>Median: the 50th value, $100$.</li><li>99th percentile: the 99th value in order, $5000$.</li><li>Show the median for the usual case and p95 or p99 for the bad ones.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Percentiles of several servers must not be averaged. Add up the counts in the buckets, then compute the percentile.</p></div>
+{{Q:p_p99}}
+
+<h3 id="p-fan">Slow answers add up</h3>
+<p>A page asks $20$ services at the same time and waits for all. Each one is slow in $1\%$ of the cases. How often is the page slow? How good must each service be, so that the page is slow in only $1\%$?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>All $20$ fast: $0.99^{20}=0.818$.</li><li>So the page is slow in $18.2\%$ of the cases.</li><li>Needed: $x^{20}=0.99$, so $x=0.99^{1/20}=0.9995$. Each service may be slow in only $0.05\%$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>A p99 that looks good for a single service is not good enough inside a chain.</p></div>
+{{Q:p_fan}}
+
+<h3 id="p-budget">How much may go wrong?</h3>
+<p>The goal is $99.9\%$ in $30$ days. How many minutes of failure are allowed? With $10$ million requests, how many may fail? After ten days, $6000$ have failed. What do you do?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$30\cdot24\cdot60=43200$ minutes. $0.1\%$ of that: $43.2$ minutes.</li><li>Requests: $10000$ may fail.</li><li>After a third of the time, $60\%$ of the budget is gone. At this rate it is used up on day $17$.</li><li>So: fewer releases, first repair the causes. If much were left, you could release more boldly.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>$100\%$ is no goal. It would forbid every change, and the network of the user fails more often anyway.</p></div>
+{{Q:p_budget}}
+
+<h3 id="p-false-alarm">Too many alarms</h3>
+<p>A check runs every $5$ minutes and is wrong in $1\%$ of the cases. How many false alarms are there in a week? What if the alarm rings only after three red checks in a row?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Checks in a week: $7\cdot24\cdot12=2016$.</li><li>False alarms: about $20$. After two weeks nobody looks any more.</li><li>Three in a row by chance: $0.01^3$, that is one in a million. Practically never.</li><li>The price: a real fault is reported ten minutes later.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>This holds only if the errors are independent. If the check itself is broken, it is red three times in a row as well.</p></div>
+{{Q:p_false_alarm}}
+
+<h3 id="p-story">All green, and the users complain</h3>
+<p>Since Tuesday, a loan model approves $80\%$ instead of $55\%$. Latency, error rate and CPU are normal. No release. Where do you look, in which order, and what do you do first?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>The service is healthy, so the fault lies in the inputs or the model.</li><li>First limit the damage: send doubtful cases to people or use a simple rule.</li><li>Look at the inputs since Tuesday: empty values, a new unit, a new channel with other customers.</li><li>Look at the delivery of the features and at the other teams: what did they release on Tuesday?</li><li>Afterwards: a monitor for the share of approvals. It needs no labels and would have rung on Tuesday.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Waiting for the true results would take months here. Watch inputs and outputs, they are there at once.</p></div>
+{{Q:p_story}}
+</section>
+
 <section id="cases">
 <h2>What happened in real companies</h2>
 <h3 id="cloudflare">Cloudflare: a feature file broke large parts of the web</h3>

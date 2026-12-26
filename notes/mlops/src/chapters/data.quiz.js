@@ -20,7 +20,7 @@ group('Understand');
 mcq('Which source is manual?','types','Which of these is not produced by running software?',[
  ['A configuration file that an engineer writes by hand',1,'Right. A person wrote it, so watch its meaning as well as its form.'],
  ['The log of a container',0,'A program writes it while it runs.'],
- ['The rows of an order database',0,'The shop software writes them.'],
+ ['The rows of an order database that a shop writes at each sale',0,'The shop software writes them.'],
  ['The answer of an API',0,'A service generates it on request.']],
  'Who typed it?','Databases, APIs, streams, logs and generated reports come from software. A handwritten file is a manual source, even if software reads it later.');
 mcq('Schema on read','lake','A lake holds JSON files whose fields changed over the years. You want to apply a structure without rewriting the files. What is this called?',[
@@ -31,7 +31,7 @@ mcq('Schema on read','lake','A lake holds JSON files whose fields changed over t
  'When is the structure applied?','With schema on read the files stay as they are. The reader decides on names and types, so the reader must also check them.');
 mcq('Correcting a fact','kinds','A train departure was logged as 16:45, but the train left at 17:00. What should the software do?',[
  ['Append a new record that corrects the first one',1,'Right. You can still see what was believed before.'],
- ['Overwrite 16:45 with 17:00',0,'Then nobody can explain a report that used 16:45.'],
+ ['Overwrite 16:45 with 17:00 in the record that is already there',0,'Then nobody can explain a report that used 16:45.'],
  ['Delete the first record',0,'The history loses the event.'],
  ['Change the station table',0,'That is a dimension. The error is in the fact.']],
  'Facts are append only.','A fact is corrected by a later record. When you read the data, use the newest record for each event, and keep the old one for explanations.');
@@ -41,7 +41,7 @@ multiq('Type 2','scd','Which statements about a slowly changing dimension of typ
 mcq('Clean history for training','scd','You join orders of 2024 with today\'s customer table, which is overwritten at each change. What is the problem?',[
  ['Customers get attributes they did not have at the time of the order',1,'Right. The training data shows a past that never existed.'],
  ['The join is not possible',0,'It works without any error, which is what makes it dangerous.'],
- ['Orders are facts and cannot be joined',0,'Facts are made to be joined with dimensions.'],
+ ['Orders are facts and cannot be joined with a table of attributes',0,'Facts are made to be joined with dimensions.'],
  ['The table becomes too large',0,'Size is not the issue here.']],
  'Which address does a customer have who moved last month?','The model learns from today\'s attributes, although only the earlier ones were known. A type 2 table and a join on the date solve it.');
 multiq('Lineage from source to model','readonly','A regulator asks you to show how a training table came about. Which measures help?',[
@@ -54,7 +54,7 @@ multiq('Very large data','cdc','You must back up a table with petabytes of data 
 group('Real situations');
 mcq('A supplier changed something','equifax','Your loan model uses a credit score from an agency. Since Monday it rejects 20 per cent more people. Your code, your servers and your model are unchanged. What do you check first?',[
  ['The distribution of the score before and after Monday',1,'Right. It is the input you do not control.'],
- ['Whether the model needs more layers',0,'The model gave good results last week.'],
+ ['Whether the model needs more layers to handle the new values',0,'The model gave good results last week.'],
  ['Whether the servers need more memory',0,'Slow servers do not reject people.'],
  ['Whether to retrain on the newest data',0,'If the score is wrong, you would teach the model from wrong values.']],
  'What can change without your code changing?','A jump on one day in an outside input points to the supplier. If the score has shifted, use a fallback and contact the agency.');
@@ -68,7 +68,7 @@ mcq('The renamed column','manual','Two branches send files. One has the column D
 // ---- in the text
 mc('manual','Why are mistakes in manually made files found later than mistakes in machine-made files?',[
  ['People keep the meaning but vary the form, and nothing crashes at once',1,'Right. The difference shows up far down the pipeline.'],
- ['Manual files are always larger',0,'They are usually smaller.'],
+ ['Manual files are always larger and take longer to load',0,'They are usually smaller.'],
  ['Machine-made files never change',0,'They do, but a changed name breaks the reader immediately.'],
  ['Manual files cannot be stored in a database',0,'They can, after some processing.']],
  'What does a program do when a column has a slightly different name?','A changed name in machine data stops the reader on the same day. A person writes DPD in one file and Days Past Due in the next, and the program may simply skip a column.');
@@ -85,7 +85,7 @@ nm('column',[[100,50,2],[200,40,4],[500,20,1]],(M,c,u)=>({
  h:'Rows times needed columns times 8 bytes.',s:`<p>$${M}\\times10^6\\times${u}\\times8=${r(M*u*8/1000)}\\times10^9$ bytes, so ${r(M*u*8/1000)} gigabytes. A row store keeps whole rows together and reads ${r(M*c*8/1000)} gigabytes, which is ${r(c/u)} times as much.</p>`}));
 mc('phe','Which simple test would have caught the missing Covid cases on the first day?',[
  ['Compare the number of records before and after the copy',1,'Right. It needs one line of code.'],
- ['Use a more accurate prediction model',0,'No model was involved.'],
+ ['Use a more accurate prediction model for the number of cases',0,'No model was involved.'],
  ['Store the file in two places',0,'Then two places hold the same incomplete file.'],
  ['Ask the laboratories to test again',0,'The laboratories had the right results.']],
  'What was different between input and output?','The rows vanished without an error message. Counting on both sides of every step turns a silent loss into a loud one.');
@@ -95,4 +95,12 @@ mc('first','An interviewer hands you a new data file and asks: "What do you do b
  ['"I remove all rows with unusual values."',0,'You do not know yet whether they are errors or the interesting cases.'],
  ['"I normalise all columns."',0,'Scaling hides a wrong unit instead of finding it.']],
  'Which answer would find a file in Fahrenheit?','Questions about source, meaning and time come before any modelling. The untouched copy lets you repeat every later step.');
+// worked problems: the same kind with a twist
+const pz=(q,a,w,h,s,tol)=>({q:`<p>${q}</p>`,a,w,h,s:`<p>${s}</p>`,...(tol?{tol}:{})});
+const par=x=>x<0?`(${r(x)})`:r(x);
+const f3=x=>(+x).toFixed(3);
+nm('p_history',[[1000,200],[5000,50],[300,900]],(n,m)=>pz(`A table has $${n}$ customers. During the year there are $${m}$ moves. Each change gets a new row (type 2). How many rows are there at the end of the year?`,n+m,[[n,'The old rows are kept.'],[m,'The customers who never moved are there too.'],[n+2*m,'A move adds one row. The old one is only closed.']],'One row for each customer, and one more for each move.',`$${n}+${m}=${n+m}$`,.5));
+nm('p_lost',[[[1,3,7,12],5],[[2,11,12,29],10],[[4,5,6,20],15]],(t,k)=>{const seen=new Set(t.map(x=>Math.ceil(x/k))).size;return pz(`A row changes at the minutes $${t.join(',\\ ')}$. A job reads it at minute $0$, $${k}$, $${2*k}$ and so on. How many of the $${t.length}$ changes does it never see?`,t.length-seen,[[seen,'That is the number of changes it sees.']],'Of all changes between two readings, only the last one is seen.',`It sees $${seen}$ states, so $${t.length-seen}$ are lost.`,.4)});
+mc('p_where2','A file in the lake is wrong: a sensor reported Fahrenheit for one day. What do you do with the raw file?',[['Correct the values in the file and note it in the chat',0,'Then nobody can see any more what really arrived.'],['Delete the day, since wrong data must not stay in a lake',0,'The information would be lost.'],['Leave it as it is and correct it in the next step of the pipeline',1,'Raw data stay read-only, and the repair can be repeated.'],['Copy it to the laptop and work with the corrected copy from then on',0,'The others would still have the wrong values.']],'Can the repair be repeated and checked?','Raw data stay unchanged. The correction is code in the pipeline.');
+nm('p_counts',[[5000,40,2],[2000,25,4],[8000,100,3]],(n,k,m)=>pz(`$${n}$ orders are joined with a customer table. $${k}$ orders belong to customers who are in the table $${m}$ times. All others are there once. How many rows come out?`,n+k*(m-1),[[n,'The double customers multiply their orders.'],[n+k*m,'One of the copies is already counted.']],'Each of these orders appears as often as its customer.',`$${n}-${k}+${k}\\cdot${m}=${n+k*(m-1)}$`,.5));
 };

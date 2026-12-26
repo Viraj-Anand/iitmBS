@@ -150,6 +150,35 @@ Project example: own week 10 results (100 training rows, 30 test rows, two forma
 {{Q:learns}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-fits">Does it fit?</h3>
+<p>A model has $7$ billion weights. How much memory does it need in FP16, only to answer? How much for full training with Adam, at $16$ bytes for each weight? How many cards with $24$ GB?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>FP16: $2$ bytes each, $14$ GB. It fits on one card, with room for the cache.</li><li>Training: $7\cdot16=112$ GB, for weights, gradients and two states.</li><li>$112/24=4.67$, so at least $5$ cards, and more for the activations.</li><li>With QLoRA, the weights take $4$ bits: $3.5$ GB, plus the small additional matrices. That fits on one card.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>“It runs on my card” does not mean “I can train it there”. Training needs about eight times as much.</p></div>
+{{Q:p_fits}}
+
+<h3 id="p-lora2">A small addition</h3>
+<p>A matrix has $4096\times4096$ weights. LoRA adds two matrices of rank $16$. How many weights are trained, and what share is that? What does the file for a customer contain?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Two matrices: $4096\cdot16+16\cdot4096=131072$ weights.</li><li>The large one has $16777216$. Share: $0.78\%$.</li><li>The file only holds the small matrices, some megabytes.</li><li>So one large model can serve many customers, each with a small file.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>LoRA saves memory in training. The large model still computes in full.</p></div>
+{{Q:p_lora2}}
+
+<h3 id="p-save">How often do you save?</h3>
+<p>A training runs for $30$ days on many cards. On average there is a failure every $12$ hours. The state is saved every $2$ hours, which takes $5$ minutes. How much time is lost for the saving, and how much by the failures?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Saving: $5$ minutes in every $2$ hours, $4.2\%$ of the time.</li><li>Each failure loses on average half of the time since the last save: $1$ hour.</li><li>One hour in every $12$: $8.3\%$.</li><li>Saving every hour: $8.3\%$ for saving, $4.2\%$ for failures. The same total. The best lies in between.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Saving “as often as possible” is wrong too. At some point the training only saves.</p></div>
+{{Q:p_save}}
+
+<h3 id="p-need2">Prompt, search or fine-tuning?</h3>
+<ul><li>(a) The bot must know the prices of today.</li><li>(b) The answers should always be a short JSON object in the style of the company, millions of times.</li><li>(c) You want to try out an idea this afternoon.</li></ul>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>(a) Search. Look up the prices and put them into the prompt. Weights do not learn from day to day.</li><li>(b) Fine-tuning. Form and tone are what it learns well, and the prompts become shorter.</li><li>(c) A prompt with a few examples.</li><li>Usual order: prompt, then search, then fine-tuning. Each step costs more.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Fine-tuning is a poor way to teach facts. The model may mix them up, and it cannot name a source.</p></div>
+{{Q:p_need2}}
+</section>
+
 <section id="cases">
 <h2>What happened in real companies</h2>
 <h3 id="meta">Meta: a failure every three hours</h3>

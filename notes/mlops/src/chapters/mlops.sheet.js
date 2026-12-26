@@ -17,7 +17,7 @@ sheet:[['The idea',[
  ['The field',[
  ['What MLOps adds','artifacts, versions, deployment, monitoring','\\text{DevOps}+\\text{data}+\\text{models}+\\text{experiments}','plus','compare'],
  ['Six areas','map a tool to its job','\\text{data},\\ \\text{versions},\\ \\text{dev},\\ \\text{serving},\\ \\text{monitoring},\\ \\text{trust}','areas','areas'],
- ['Life cycle','a model in production','\\text{train}\\to\\text{publish}\\to\\text{score}\\to\\text{monitor}\\to\\text{retrain}','loop','practice'],
+ ['Life cycle','a model in production','\\text{train}\\to\\text{publish}\\to\\text{score}\\to\\text{monitor}\\to\\text{retrain}','loop','in-practice'],
  ['Champion and challenger','promoting a new model','\\text{share }s\\text{ of traffic to the challenger}','champ','split']]],
  ['When it goes wrong',[
  ['First question','any incident','\\text{what changed: code, data, world or load?}','incident','oncall'],
@@ -30,4 +30,4 @@ map:['MLOps',[
  ['l','Workflow','workflow',[['track, package, manage','steps'],['real time or batch','deploy']]],
  ['r','Landscape','landscape',[['the model is a small box','debt'],['six areas and tools','areas']]],
  ['r','Real cases','cases',[['Knight Capital: rollout','knight'],['FICO: inputs moved','fico'],['Zillow: market moved','zillow'],['on call: what changed?','oncall'],['interview answers','asked']]],
- ['r','Life cycle','loop',[['nine steps','practice'],['three human decisions','practice'],['champion and challenger','split']]]]]};
+ ['r','Life cycle','loop',[['nine steps','in-practice'],['three human decisions','in-practice'],['champion and challenger','split']]]]]};

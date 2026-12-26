@@ -23,7 +23,7 @@ mcq('Run on push and on pull requests','events','Which lines start a workflow fo
  'Which word describes the event?','The key on holds the events. Jobs, runs-on and needs describe the work, the machine and the order.');
 mcq('Two pushes in a row','fast','You push twice within a minute. The first run is now useless, but it still occupies a machine. What helps?',[
  ['A concurrency group that cancels the older run',1,'Right. Only the newest commit is tested.'],
- ['A longer time limit',0,'Then the useless run lives even longer.'],
+ ['A longer time limit for each of the two runs',0,'Then the useless run lives even longer.'],
  ['A second copy of the workflow file',0,'Then four runs start instead of two.'],
  ['The keyword needs',0,'That orders jobs within one run.']],
  'You want one run per branch.','With concurrency and cancel-in-progress, a new run of the same group stops the previous one.');
@@ -44,13 +44,13 @@ mcq('Reading a key','secrets','A step needs a password. Where should it be?',[
  'Who can read the repository?','Secrets are stored encrypted outside the code. Give them only to the step that needs them.');
 mcq('Which test?','three','A new model has a higher average accuracy than the old one, but it is clearly worse for older customers. Which test finds this?',[
  ['A regression test that compares both models for each group',1,'Right. The average hides the loss.'],
- ['A test of the column types',0,'The data can be perfectly in order.'],
+ ['A test of the column types in the table of the customers',0,'The data can be perfectly in order.'],
  ['A unit test of the cleaning function',0,'The code does what it should.'],
  ['A limit for the average accuracy',0,'The average has even improved.']],
  'Compared with what, and for whom?','Compare the new model with the live one, in total and for each important group.');
 mcq('A tick is not enough','cml','All checks are green. Why is a report with numbers in the pull request still useful?',[
  ['A reviewer sees how far the values are from the limits and from the live model',1,'Right. Green only says that a limit was met.'],
- ['Without a report GitHub does not allow a merge',0,'A report is optional.'],
+ ['Without a report GitHub does not allow a merge into the main branch',0,'A report is optional.'],
  ['The report repeats the training',0,'It only shows results.'],
  ['It replaces the tests',0,'Tests decide, the report explains.']],
  'What does a green tick hide?','Accuracy may have dropped from 97 to 91 per cent while the limit is 90. The tick is green in both cases.');
@@ -69,19 +69,19 @@ jobs:
  'Follow data, computing power, rights and the result.','Besides these four, the data never reaches the runner, because no step pulls it, and the report is never sent. The operating system of the company server plays no role. Without a filter, push fires on every branch.');
 mcq('The perfect score','flaky','A pipeline reports an accuracy of 1.0 on the test set after somebody enlarged the data. What do you check first?',[
  ['Whether test rows are copies or near copies of training rows',1,'Right. Then the test asks what the model has already seen.'],
- ['Whether the limit can be raised to 1.0',0,'First find out whether the number is true.'],
+ ['Whether the limit can be raised to 1.0 for the next release',0,'First find out whether the number is true.'],
  ['Whether the runner is fast enough',0,'Speed does not change the score.'],
  ['Nothing, the goal is reached',0,'A perfect score on real data is a reason for doubt.']],
  'Where could the answers be known already?','If copies are made before the split, relatives of a training row land in the test set. Split first, then enlarge only the training part.');
 mcq('Tests that always pass','pytest','A team has 40 tests, and in two years none has ever failed. What is a good next step?',[
  ['Put in a broken file and a bad model on purpose and see whether the tests notice',1,'Right. Now you know whether they protect you.'],
  ['Delete them, because they are useless',0,'You do not know that yet.'],
- ['Add 40 more of the same kind',0,'More of the same would tell you nothing new.'],
+ ['Add 40 more of the same kind, because more tests find more',0,'More of the same would tell you nothing new.'],
  ['Lower the limits',0,'Then they would find even less.']],
  'How do you test a test?','A test is worth something if it fails when it should. Try it with an error that you made yourself.');
 mcq('The model file that did not load','crowdstrike','All tests pass, but the live service crashes at the start. The model was saved with another version of the library. Which extra check would have caught this?',[
  ['Start the real serving image, load the model and send one request',1,'Right. It tests exactly what goes live.'],
- ['A higher limit for accuracy',0,'The accuracy was fine.'],
+ ['A higher limit for accuracy in the test of the model',0,'The accuracy was fine.'],
  ['More training data',0,'The file could still not be loaded.'],
  ['A check of the code style',0,'Style does not show a difference between versions.']],
  'What was different between the test and the live system?','Test the thing that you ship, in the environment in which it runs. One request against the finished image is a cheap test with a large effect.');
@@ -90,7 +90,7 @@ mcq('The model file that did not load','crowdstrike','All tests pass, but the li
 mc('why','A change makes a model worse, but the program runs without an error. How does the team learn about it?',[
  ['Only if a test measures the quality and compares it with a limit or with the old model',1,'Right. The failure is silent, so you have to measure it.'],
  ['The program stops with an error',0,'A bad model answers just like a good one.'],
- ['Git reports it at the merge',0,'Git compares lines of text, not predictions.'],
+ ['Git reports it at the merge, because the file is larger',0,'Git compares lines of text, not predictions.'],
  ['The runner refuses the file',0,'A runner executes what you tell it.']],
  'Does a wrong prediction look different from a right one?','Ordinary tests ask whether the code works. For a model you also need a test of its answers.');
 nm('gate',[[200,181,.9],[50,44,.9],[1000,897,.9]],(n,k,g)=>({
@@ -99,7 +99,7 @@ nm('gate',[[200,181,.9],[50,44,.9],[1000,897,.9]],(n,k,g)=>({
  h:'Accuracy first, then the difference.',s:`<p>Accuracy: $${k}/${n}=${r(k/n)}$, so ${r(k/n*100)} per cent. The difference is ${r((k/n-g)*100)} points. One answer more or less moves the score by ${r(100/n)} points, so ${Math.abs((k/n-g)*n)<=3?`only ${r(Math.abs(k-g*n))} ${Math.abs(k-g*n)===1?'answer decides':'answers decide'} here`:'the result is not close'}.</p>`}));
 mc('report','A workflow writes the metrics into report.md, and the job is green. But no comment appears in the pull request. What is the most likely reason?',[
  ['No step sends the file with cml comment create, or the token is missing',1,'Right. The file was deleted together with the machine.'],
- ['The metrics are too good',0,'CML does not judge numbers.'],
+ ['The metrics are too good to be shown in a comment',0,'CML does not judge numbers.'],
  ['Comments appear only after the merge',0,'They are meant to help before the merge.'],
  ['The report must be a PDF',0,'A simple Markdown file is right.']],
  'What happens to files on the runner?','The runner is thrown away after the job. A report has to leave it, as a comment or as a stored artifact, and that needs a token with the right to write.');
@@ -119,4 +119,12 @@ mc('first','An interviewer asks: "What does your CI pipeline check for a model?"
  ['"It trains the model again on every commit."',0,'Training is not a check, and it is slow and expensive.'],
  ['"It checks that the accuracy is high."',0,'High on which data, and compared with what?']],
  'Which answer would convince you that the tests really work?','The strong answer names data, code and quality, and it proves the gate with a model that had to fail.');
+// worked problems: the same kind with a twist
+const pz=(q,a,w,h,s,tol)=>({q:`<p>${q}</p>`,a,w,h,s:`<p>${s}</p>`,...(tol?{tol}:{})});
+const par=x=>x<0?`(${r(x)})`:r(x);
+const f3=x=>(+x).toFixed(3);
+nm('p_waiting',[[2,5,3,10,2],[1,1,6,20,5],[4,3,2,8,1]],(a,b,c,t,d)=>pz(`Three test jobs take $${a}$, $${b}$ and $${c}$ minutes and run side by side. Training ($${t}$ minutes) needs all of them. Two jobs of $${d}$ minutes each need the training and run side by side. How many minutes in total?`,Math.max(a,b,c)+t+d,[[a+b+c+t+2*d,'Jobs without a condition run at the same time.'],[Math.max(a,b,c)+t+2*d,'The last two also run side by side.']],'Take the longest of each group.',`$${Math.max(a,b,c)}+${t}+${d}=${Math.max(a,b,c)+t+d}$`,.4));
+nm('p_gate2',[[.8,400],[.9,900],[.95,1900]],(p,n)=>pz(`A model has a true accuracy of $${p}$ and is tested on $${n}$ rows. What is the standard error of the measured accuracy? Give four decimals.`,Math.sqrt(p*(1-p)/n),[[p*(1-p)/n,'Take the root.'],[Math.sqrt(p*(1-p)),'Divide by the number of rows first.']],'Root of p(1 − p)/n.',`$\\sqrt{${p}\\cdot${r(1-p)}/${n}}=${r(Math.sqrt(p*(1-p)/n),4)}$`,.00011));
+mc('p_which_test','All 60 tests are green, and the released service answers every request with the same number. Which test was missing?',[['One more unit test of the cleaning function',0,'The function may be right, the service is not.'],['A test that sends several different requests to the running service',1,'It would have seen the equal answers.'],['A higher limit for the accuracy of the model',0,'The model in the test was fine.'],['A check of the style of the code',0,'Style does not find this.']],'At which point does the fault appear?','The parts were tested, but not the finished service. Different inputs must give different answers.');
+multi('p_read','A pull request from a stranger should be tested. What is sensible?',[['Run the tests without access to secrets',1,''],['Give the job the key of the live system, so that the tests are realistic',0,'His code could read the key.'],['Let a member of the team approve the run first',1,''],['Run it on your own server with a graphics card, together with other jobs',0,'His code would run inside your network.'],['Limit the time and the rights of the job',1,'']],'His code runs on your machine.','Treat foreign code as hostile: no secrets, few rights, a time limit, and approval first.');
 };

@@ -96,7 +96,7 @@ Cases. Knight Capital: SEC press release 2013-222 and The Register 2013-10-23 on
 
 <section id="loop">
 <h2>A model's life in production</h2>
-<h3 id="practice">ML in practice</h3>
+<h3 id="in-practice">ML in practice</h3>
 <ol>
 <li>Feature engineering.</li>
 <li>Model training and selection. A person makes the final choice.</li>
@@ -185,6 +185,29 @@ prediction = int(model.predict(sample)[0])
 assert prediction == run["expected_class"]
 print(run["classes"][prediction])</code></pre>
 <p>Record the run prefix, held-out accuracy and prediction. Stop the Workbench instance when you finish, and remove cloud resources that you no longer need.</p>
+</section>
+
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-retrain">Retrain, roll back or repair?</h3>
+<p>A shop notices three problems. What is the right first step for each?</p><ul><li>(a) Since the release an hour ago, every tenth request fails.</li><li>(b) For three weeks, the forecasts have been getting a little worse each week.</li><li>(c) Since 9:00, one input arrives empty.</li></ul>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>(a) began with a release. Go back to the last good version, then look for the cause.</li><li>(b) is slow, and nothing was released. The world has changed, so check for drift, then retrain on newer data.</li><li>(c) is a broken delivery. Tell the owner of the source and use the last good value until it is repaired.</li><li>Retraining would make (c) worse: the model would learn from empty values.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Retraining is not the answer to every fall in quality. Ask first: what changed, the code, the data or the world?</p></div>
+{{Q:p_retrain}}
+
+<h3 id="p-challenger">How long must a challenger run?</h3>
+<p>A fraud model sees $20000$ payments a day, and $0.2\%$ are fraud. A new model gets $5\%$ of the traffic. After how many days has it seen $100$ frauds? And with half of the traffic?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Payments for the new model: $20000\cdot0.05=1000$ a day.</li><li>Frauds among them: $1000\cdot0.002=2$ a day.</li><li>$100/2=50$ days.</li><li>With half of the traffic: $20$ frauds a day, so $5$ days. But then a bad model does ten times as much harm.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Count the rare cases, not the requests. Fifty thousand payments sound like a lot, but only a hundred of them say something about fraud.</p></div>
+{{Q:p_challenger}}
+
+<h3 id="p-trace2">Which model was it?</h3>
+<p>A customer asks why he was refused on 3 May. The team finds the current model, but not the one from May. Which things should have been stored with the decision? And which four problems does MLOps solve?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>With the decision: the inputs, the version of the model, and the time.</li><li>With the model version: the commit of the code, the version of the data and the parameters.</li><li>Then the old model can be loaded again, and the same input gives the same answer.</li><li>The four problems: results that cannot be repeated, slow releases, silent aging, and decisions that nobody can trace.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>“We can train it again” is not enough. Without the data version and the seed, you get a similar model, not the same one.</p></div>
+{{Q:p_trace2}}
 </section>
 
 <section id="cases">

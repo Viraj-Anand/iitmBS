@@ -19,7 +19,7 @@ mcq('The right past','features:idea','For a training row from 1 March, which val
  ['The newest value known on 1 March, not older than allowed',1,'Right. That is a point-in-time join.'],
  ['The value of today',0,'It contains the future.'],
  ['The average of all values',0,'It contains the future too.'],
- ['The next value after 1 March',0,'Nobody knew it on that day.']],
+ ['The next value after 1 March, because it is the most exact one',0,'Nobody knew it on that day.']],
  'What did the system know at that moment?','Otherwise the test looks excellent and live operation disappoints. This is called leakage.');
 multiq('Going back in time','dvc:two','You want exactly the data of release v2 back. What belongs to it?',[
  ['git checkout v2 brings back the pointer',1],['dvc checkout fetches the matching data',1],['dvc pull, if the files are not on this computer',1],['Training the model again',0],['Deleting the remote storage',0]],
@@ -43,14 +43,14 @@ mcq('The best of 200','tuning:lucky','You try 200 settings, and the best has 0.9
 group('Operation');
 mcq('Same number, different news','monitoring:percentiles','The median latency is 80 milliseconds, the 99th percentile 4 seconds. What does it mean?',[
  ['Most are served quickly, one in a hundred waits very long',1,'Right. With many requests a day, these are many people.'],
- ['All wait 4 seconds',0,'Half are finished after 80 milliseconds.'],
+ ['All wait 4 seconds, some a little more, some a little less',0,'Half are finished after 80 milliseconds.'],
  ['The measurement is wrong',0,'Such a long tail is common.'],
  ['The average is 4 seconds',0,'It is much lower.']],
  'Who is described by the 99th percentile?','Look at traces of exactly these slow requests. Often they share something, such as a cold start or a large input.');
 mcq('Restart loop','k8s:probes','A service loads its model for 60 seconds. The liveness probe begins after 10 seconds. The pod is restarted again and again. Why?',[
  ['The probe thinks the program is dead, although it is still loading',1,'Right. Give it time to start, or use a startup probe.'],
  ['Too little traffic',0,'Requests do not matter here.'],
- ['The model is bad',0,'It has not answered a single question yet.'],
+ ['The model is bad and must be trained again',0,'It has not answered a single question yet.'],
  ['The service has no address',0,'That does not lead to restarts.']],
  'Which probe restarts, and when does it ask for the first time?','Readiness would only hold back requests. Liveness kills. That is why it must begin late enough.');
 multiq('Security for the management','security:seven','Which topics belong at the top of a list of dangers for models in a bank?',[
@@ -59,7 +59,7 @@ multiq('Security for the management','security:seven','Which topics belong at th
 mcq('The same accuracy','fairness:table','A model is 88 per cent right in both groups. Does this prove that it is fair?',[
  ['No. In one group it may miss the good cases, in the other it may let bad ones through',1,'Right. Look at both kinds of errors for each group.'],
  ['Yes, the numbers are equal',0,'The errors behind them can be quite different.'],
- ['Yes, if the column "group" was removed',0,'Proxies remain, and it says nothing about the errors.'],
+ ['Yes, if the column "group" was removed from the training data before the training',0,'Proxies remain, and it says nothing about the errors.'],
  ['No, because fairness cannot be measured',0,'There are several measures. One has to choose.']],
  'What does accuracy hide?','Hit rate and false alarms for each group, with the number of cases. Only then can you judge.');
 
@@ -81,13 +81,13 @@ group('The whole system');
 mcq('Five minutes','revision:example','Events arrive all day. Each must be judged within five minutes. Which structure fits best?',[
  ['Events into Kafka, a stream job asks a model service with several copies',1,'Right. It is fast enough and can grow.'],
  ['A batch job each night',0,'It comes many hours too late.'],
- ['A notebook that somebody starts every five minutes',0,'And at night, and on holiday?'],
+ ['A notebook that somebody starts every five minutes on a strong machine in the office',0,'And at night, and on holiday?'],
  ['A larger graphics card in one single server',0,'If it fails, nothing works any more.']],
  'How fast, how many, and what if one part fails?','The queue holds back peaks, the copies share the work, and the service can be released separately.');
 mcq('Two truths','data:cdc','Sales and finance name different revenue figures, and both feed the forecast. What helps most in the long run?',[
  ['One agreed definition as a feature that both use',1,'Right. Define once, use everywhere.'],
  ['A deeper neural network',0,'It learns the contradiction as well.'],
- ['Use both and take the average',0,'The mixture belongs to nobody.'],
+ ['Use both and take the average of the two numbers',0,'The mixture belongs to nobody.'],
  ['Forecast more often',0,'Then you are wrong more often.']],
  'Is the problem in the model or in the data?','The first step is a conversation, not a tool. Then the common definition goes into the feature store or a common table.');
 
@@ -117,13 +117,13 @@ mc('back1','The latest commit on main is public and faulty. Which command is rig
 mc('order1','Users complain about nonsense since this morning. You see a new release at 08:00 and a drift alarm at 08:05. What is the best order?',[
  ['Go back to the old version, then examine, then report and add a test',1,'Right. The alarm is probably a consequence of the release.'],
  ['Retrain, then wait',0,'It takes long, and the cause may be a mistake in the code.'],
- ['Examine first until the cause is certain',0,'Meanwhile the users keep getting nonsense.'],
+ ['Examine first until the cause is certain, then decide what to do',0,'Meanwhile the users keep getting nonsense.'],
  ['Switch off the drift alarm',0,'It has just done its work.']],
  'What stops the damage fastest?','If the old version is healthy too, the case is solved for the users. The search can then be done in peace.');
 mc('lesson','In an interview you mention Knight Capital. Which sentence shows best that you have understood it?',[
  ['"I check automatically that every server runs the same version, and can go back in minutes."',1,'Right. A lesson that you apply yourself.'],
  ['"They lost a lot of money."',0,'This is true, but where is the lesson?'],
- ['"With machine learning it would not have happened."',0,'It had nothing to do with the kind of model.'],
+ ['"With machine learning it would not have happened." And then you explain a model of your own.',0,'It had nothing to do with the kind of model.'],
  ['"One should never release software."',0,'Rare, large releases are even more dangerous.']],
  'Which sentence is about your own work?','Case, cause, consequence for you. Three sentences are enough.');
 };

@@ -137,6 +137,39 @@ max_depth = 8
 <p>A commit message is a letter to the person who searches for a bug in a year. Write a short first line that says what the commit does, such as "Fill missing income with the median". Below it, say why. "Fix" or "update" helps nobody.</p>
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-areas2">Where is the change?</h3>
+<p>You edit <code>train.py</code>, call <code>git add train.py</code>, and edit it once more. Then <code>git commit -m "faster"</code>. What is in the commit, and what does GitHub show?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li><code>git add</code> copies the state of this moment into the staging area.</li><li>The second edit is only in the working folder.</li><li>The commit holds the first edit. <code>git status</code> shows <code>train.py</code> as changed.</li><li>GitHub shows nothing new. The commit is only on the laptop until <code>git push</code>.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>A commit does not take what is in the folder. It takes what was staged.</p></div>
+{{Q:p_areas2}}
+
+<h3 id="p-conflict2">Both changed the same line</h3>
+<p>What does this mean, and what do you do?</p><pre><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+learning_rate = 0.01
+=======
+learning_rate = 0.003
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; tuning</code></pre>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>The upper part is your branch, the lower part comes from the branch <code>tuning</code>.</li><li>Git cannot know which one is right. Ask, or look at the runs.</li><li>Keep one line, or write a third one, and delete the three marks.</li><li><code>git add</code> the file and <code>git commit</code>. Then run the tests again.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>“No conflict” does not mean “fits together”. One branch may rename a function while the other uses the old name in another file. Git sees nothing, only the tests do.</p></div>
+{{Q:p_conflict2}}
+
+<h3 id="p-flow2">A fault in the live version</h3>
+<p>Version <code>v2.3.0</code> is live. <code>develop</code> already has half-finished work for the next version. A serious fault is found. Which branches do you use in Git-flow, and what is the tag called?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Branch <code>hotfix/…</code> from <code>main</code>, because <code>main</code> is what is live.</li><li>Repair, test, and merge into <code>main</code>. Tag: <code>v2.3.1</code>, because only a fault was corrected.</li><li>Merge the same repair into <code>develop</code>.</li><li>Without the last step, the fault comes back with the next version.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Starting from <code>develop</code> would bring the half-finished work to the customers.</p></div>
+{{Q:p_flow2}}
+
+<h3 id="p-leaked2">A key on GitHub</h3>
+<p>A cloud key was pushed to a public repository and removed one minute later with a new commit. Is the problem solved? In which order do you act?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>No. The key is still in the history, and programs search GitHub for keys within seconds.</li><li>First: make the key invalid and create a new one.</li><li>Second: look at the log of the cloud. Was it used?</li><li>Third: clean the history. Then add a check that refuses secrets before the commit.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Cleaning the history first costs time in which the key still works.</p></div>
+{{Q:p_leaked2}}
+</section>
+
 <section id="cases">
 <h2>What happened in real companies</h2>
 <h3 id="toyota">Toyota: a key in a public repository for five years</h3>

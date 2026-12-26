@@ -14,14 +14,14 @@ num('Shapley value of two features','game',[[10,30,20,60],[50,60,40,70],[0,20,10
 group('Understand');
 mcq('Glass and tool','words','What is the difference between an interpretable model and an explained black box?',[
  ['You read the first directly. For the second, a tool gives a simplified description',1,'Right. The description can be wrong, the readable model cannot hide anything.'],
- ['The first is always more accurate',0,'Often it is a little less accurate, sometimes equal.'],
+ ['The first is always more accurate than the second',0,'Often it is a little less accurate, sometimes equal.'],
  ['The second works only with pictures',0,'SHAP and LIME also work with tables and text.'],
  ['There is none, both words mean the same',0,'The difference is where the explanation comes from.']],
  'Where does the explanation come from?','A small tree is its own explanation. For a neural network you need a second tool that describes its behaviour.');
 mcq('Mean of absolute values','global','For a global ranking, one takes the mean of the absolute SHAP values. Why not the plain mean?',[
  ['Positive and negative parts would cancel each other',1,'Right. An important feature could look like zero.'],
  ['Because negative values are errors',0,'They mean that the feature lowers the result.'],
- ['To save computing time',0,'The absolute value costs practically nothing.'],
+ ['To save computing time when there are many customers',0,'The absolute value costs practically nothing.'],
  ['Because probabilities are never negative',0,'The parts are not probabilities.']],
  'What is the mean of +10 and −10?','Income can raise the result for one customer and lower it for another. Both show that the income counts.');
 multiq('Weaknesses of LIME','limits','Which are real weaknesses of LIME?',[
@@ -37,7 +37,7 @@ mcq('Two twins','cause','Two features contain almost the same information. How d
  ['They share the credit, so each looks less important',1,'Right. Look at related features together.'],
  ['Both are exactly zero',0,'Together they do have an influence.'],
  ['Each gets the full credit',0,'Then the sum would be too large.'],
- ['SHAP stops with an error',0,'It calculates without any message.']],
+ ['SHAP stops with an error and asks you to remove one',0,'It calculates without any message.']],
  'What does "fair share" mean for two equal players?','Together they keep their full part. Anybody who sees only one of them underestimates it.');
 mcq('What would help me?','audience','A customer whose loan was refused asks what he can do. Which explanation helps him most?',[
  ['"With 3000 euros less debt, the answer would be yes."',1,'Right. He can act on it.'],
@@ -52,13 +52,13 @@ multiq('What is true of SHAP?','sum','Which statements about SHAP are correct?',
 group('Real situations');
 mcq('Wolf or husky','wrong','A program tells wolves from huskies very well. An explanation marks almost only the snow in the background. What do you do?',[
  ['Collect pictures of wolves without snow and huskies with snow, train again and test on them',1,'Right. Then the snow no longer helps.'],
- ['Release it, because the accuracy is high',0,'It will fail with a husky in winter.'],
+ ['Release it, because the accuracy is high on both kinds of animals',0,'It will fail with a husky in winter.'],
  ['Switch off the explanation',0,'Then the mistake is only invisible.'],
  ['Raise the number of layers',0,'It would recognise the snow even better.']],
  'What has the program really learned?','A convenient trap in the data gives good numbers in the test too. The remedy lies in the data and in a test in which the trap is missing.');
 mcq('Before the release','xray','A clinic in Pune wants to use an X-ray program from another country. It reports 94 per cent. What do you demand?',[
  ['A test on pictures from Pune, and a look at which areas led to the answers',1,'Right. Both show whether it recognises the illness or the hospital.'],
- ['A second test on the pictures of the manufacturer',0,'The same trap would be in them.'],
+ ['A second test on the pictures of the manufacturer, with the same settings as before',0,'The same trap would be in them.'],
  ['Nothing, 94 per cent is enough',0,'The number holds only for the place where it was measured.'],
  ['A certificate for the graphics card',0,'It has nothing to do with the pictures.']],
  'Where was the number measured?','Other devices, other patients, other illnesses. A test on your own data is the only honest number.');
@@ -70,7 +70,7 @@ mcq('The regulator asks','credit','A European customer asks for the reasons for 
  'Who has to be able to use the explanation?','The explanation must make it possible to check and dispute the decision. A few main reasons with her values achieve this.');
 mcq('A suspicious favourite','wrong','In a model for hospital stays, the most important feature is "number of the scanner". What is most likely behind it?',[
  ['The seriously ill are examined with a portable device, and the number gives it away',1,'Right. The feature tells the ward, not the illness.'],
- ['The scanner makes people ill',0,'This confuses cause and sign.'],
+ ['The scanner makes people ill if they are examined too often',0,'This confuses cause and sign.'],
  ['A calculation error in SHAP',0,'The tool shows faithfully what the model uses.'],
  ['The model has too few layers',0,'That does not explain this preference.']],
  'Who gets which device?','Take out the feature and test in another clinic. If the accuracy falls strongly there, the model had been cheating.');
@@ -93,13 +93,13 @@ nm('orders',[[3],[4],[5]],n=>({
 mc('runs','You explain the same customer twice with LIME. Once the income is on top, once the debts. What do you do?',[
  ['Use more copies and check whether the result becomes stable',1,'Right. If it stays shaky, do not show it to anybody as a reason.'],
  ['Take the nicer result',0,'Then the explanation is a story, not a finding.'],
- ['Report that the model is random',0,'The model answers the same each time. The copies are random.'],
+ ['Report that the model is random and cannot be trusted',0,'The model answers the same each time. The copies are random.'],
  ['Take the average of both customers',0,'It is the same customer.']],
  'What is random here?','LIME draws new copies each time. With more copies the result becomes calmer. With SHAP for trees the problem does not exist.');
 mc('cause1','The SHAP value of "number of doctor visits" is positive for the risk of illness. A boss concludes: fewer visits make people healthier. What is wrong?',[
  ['The visits are a sign of illness, not its cause',1,'Right. The value describes the model and not an effect.'],
  ['SHAP has made an arithmetic error',0,'The calculation can be perfect.'],
- ['The value would have to be negative',0,'People who are ill go to the doctor more often. The sign fits.'],
+ ['The value would have to be negative for sick people',0,'People who are ill go to the doctor more often. The sign fits.'],
  ['Nothing, he is right',0,'Then umbrellas would cause rain.']],
  'Which comes first: the illness or the visit?','For the question "what happens if we change this?" you need an experiment, or knowledge about causes.');
 mc('asthmaq','Why did patients with asthma have a lower risk of dying in the data?',[
@@ -114,4 +114,12 @@ mc('first','An interviewer asks: "How do you explain a complicated model?" Which
  ['"Neural networks cannot be explained."',0,'Not completely, but parts and areas can be shown.'],
  ['"The accuracy is high, so nobody asks."',0,'Customers, doctors and courts do ask.']],
  'Which answer names the limits too?','Strong candidates speak about the purpose first and the tool second.');
+// worked problems: the same kind with a twist
+const pz=(q,a,w,h,s,tol)=>({q:`<p>${q}</p>`,a,w,h,s:`<p>${s}</p>`,...(tol?{tol}:{})});
+const par=x=>x<0?`(${r(x)})`:r(x);
+const f3=x=>(+x).toFixed(3);
+nm('p_shapley',[[50,60,80,100],[10,30,10,20],[0,8,4,20]],(o,a,b,c)=>pz(`Base value $${o}$. With A alone $${a}$, with B alone $${b}$, with both $${c}$. What is the SHAP value of A?`,((a-o)+(c-b))/2,[[a-o,'That is only the order with A first.'],[((b-o)+(c-a))/2,'That is the value of B.'],[c-b,'That is only the order with A second.']],'Average over both orders.',`$\\dfrac{(${a}-${o})+(${c}-${b})}2=${r(((a-o)+(c-b))/2)}$`));
+nm('p_adds',[[.3,[.1,-.05],.55],[120,[15,-40],110],[.5,[-.2,-.1],.35]],(b,v,p)=>pz(`Base value $${b}$, prediction $${p}$. Two of the three SHAP values are $${v[0]}$ and $${v[1]}$. What is the third?`,p-b-v[0]-v[1],[[p-b,'The other two are contained in this.'],[p-v[0]-v[1],'Start from the base value.']],'Base value and all SHAP values add up to the prediction.',`$${p}-${b}-${par(v[0])}-${par(v[1])}=${r(p-b-v[0]-v[1])}$`));
+nm('p_cost2',[[5,2],[12,1],[8,10]],(n,t)=>pz(`$${n}$ features, every combination is computed once, and one call takes $${t}$ millisecond${t>1?'s':''}. How many milliseconds does one exact explanation take?`,2**n*t,[[n*t,'Every combination counts, not every feature.'],[n*n*t,'Each feature doubles the number.']],'2 to the power of the features × time.',`$2^{${n}}\\cdot${t}=${2**n*t}$`,.5));
+mc('p_shortcut','LIME gives two different explanations for the same customer, minutes apart. The model has not changed. Why?',[['The model draws its answers at random',0,'The prediction is the same.'],['LIME draws random neighbours each time and fits a new simple model',1,'With few neighbours the result varies.'],['The customer has changed his data in the meantime',0,'It is the same input.'],['LIME explains the whole model, and that one is too large',0,'It explains a single case.']],'Where is the chance in LIME?','LIME looks at random neighbours. Take more of them and check whether the explanation becomes stable.');
 };

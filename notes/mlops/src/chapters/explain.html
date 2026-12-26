@@ -105,6 +105,35 @@ Project example: own week 9 results (KernelExplainer, 50 background rows, mean a
 {{Q:cause1}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-shapley">Share the credit fairly</h3>
+<p>The base value is $100$. With feature A alone the model says $130$, with B alone $110$, with both $160$. What are the SHAP values of A and B?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Two orders. A first: A brings $30$, then B brings $30$.</li><li>B first: B brings $10$, then A brings $50$.</li><li>Average for A: $(30+50)/2=40$. For B: $(30+10)/2=20$.</li><li>Check: $100+40+20=160$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>“A alone brings 30” is not the SHAP value. Together they bring more than one after the other, and this additional part is shared.</p></div>
+{{Q:p_shapley}}
+
+<h3 id="p-adds">From the base value to the answer</h3>
+<p>The average prediction is $0.20$. For one customer the SHAP values are: income $-0.05$, late payments $+0.30$, age $+0.02$, city $-0.01$. What did the model say? What do you tell the customer?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$0.20-0.05+0.30+0.02-0.01=0.46$.</li><li>The strongest reason: the late payments. They raise the risk by $0.30$ compared with the average customer.</li><li>Tell him the one or two main reasons in plain words, and what he can change.</li><li>Do not promise: “without late payments you would get the loan”. For that, the model has to be asked again.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>SHAP values explain the model, not the world. They do not say that late payments cause the loss.</p></div>
+{{Q:p_adds}}
+
+<h3 id="p-cost2">How many combinations?</h3>
+<p>Exact SHAP values need the model for every combination of features. How many are there for $10$ features, and for $30$? How do people manage in practice?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Each feature is there or not: $2^{10}=1024$.</li><li>$2^{30}$ is more than a billion.</li><li>For trees there is a fast exact way (TreeSHAP).</li><li>For other models, take a sample of the combinations. Then the values are estimates and vary a little.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Give the number of samples and check whether the values are stable. A difference of $0.01$ between two features can be noise.</p></div>
+{{Q:p_cost2}}
+
+<h3 id="p-shortcut">Right for the wrong reason</h3>
+<p>A model finds a disease in X-rays with $95\%$. The explanation marks a corner with the letters of the hospital. What has it learned? How do you prove it, and what do you do?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>One hospital sends more seriously ill people. The letters give away the hospital, and so the result.</li><li>Proof: cover the corner, or test with pictures of a hospital it has never seen. The quality falls.</li><li>Repair: remove the letters, and balance the hospitals in the training data.</li><li>Then test again with a new hospital, and look at the marked places again.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>A test with pictures of the same hospital would never have shown it. The trick works there too.</p></div>
+{{Q:p_shortcut}}
+</section>
+
 <section id="cases">
 <h2>What happened in real companies</h2>
 <h3 id="asthma">Pneumonia: asthma as protection</h3>

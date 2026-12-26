@@ -136,6 +136,46 @@ steps:
 <div class="demo" id="d-review"><h4>Review five workflows</h4><p class="hint">Each short workflow has one serious problem. Find it before you read the options.</p><div class="body"></div></div>
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-waiting">How long does the pipeline take?</h3>
+<p>Jobs: lint $1$ minute, unit tests $4$, data tests $3$, training $12$, report $1$. Training needs all three tests, the report needs the training. There are enough runners. How long does it take? And if everything runs in one job?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Lint and both tests have no conditions. They run side by side: $4$ minutes, the longest one.</li><li>Then training $12$, then the report $1$.</li><li>Total: $4+12+1=17$ minutes.</li><li>In one job, one after the other: $1+4+3+12+1=21$ minutes.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Jobs run side by side unless <code>needs</code> says otherwise. Each one starts on an empty machine, so files must be handed on as artefacts.</p></div>
+{{Q:p_waiting}}
+
+<h3 id="p-gate2">Is the limit fair?</h3>
+<p>The pipeline refuses a model below $0.90$ accuracy. The test set has $100$ rows. The true accuracy of the model is $0.91$. How much does the measured value vary? What changes with $2500$ rows?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Standard error: $\sqrt{0.91\cdot0.09/100}=0.029$.</li><li>The limit is only $0.01$ away, a third of that. So the good model is refused in more than a third of the cases, by chance.</li><li>With $2500$ rows: $\sqrt{0.91\cdot0.09/2500}=0.0057$. The limit is almost two standard errors away.</li><li>Better still: compare the new and the old model on the same rows.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Do not start the job again until it is green. That only shows that somebody was lucky.</p></div>
+{{Q:p_gate2}}
+
+<h3 id="p-which-test">Which test finds it?</h3>
+<p>Four faults, four kinds of test. Match them.</p><ul><li>(a) A column with ages contains $-5$.</li><li>(b) The function that fills gaps returns text instead of a number.</li><li>(c) The new model is worse for customers under 25.</li><li>(d) The service does not start, because a package is missing in the image.</li></ul>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>(a) A data test: each age lies between 0 and 120.</li><li>(b) A unit test of the function with a small example.</li><li>(c) A model test for each group, in comparison with the live model.</li><li>(d) A smoke test: start the image and send one request.</li><li>Order: cheap ones first, so that the training does not start on broken data.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The average accuracy finds none of the four. A model can be fine on average and bad for a small group.</p></div>
+{{Q:p_which_test}}
+
+<h3 id="p-read">Read a workflow</h3>
+<p>What does it do, and what is dangerous?</p><pre><code>on:
+  push:
+    branches: [main]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -r requirements.txt
+      - run: dvc pull
+      - run: pytest
+      - run: echo ${{ secrets.GCP_KEY }}</code></pre>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>It runs after a push to <code>main</code>. That is too late: the fault is already there. Better <code>on: pull_request</code>.</li><li>It fetches the code, installs packages, fetches the data and runs the tests.</li><li><code>dvc pull</code> needs access to the storage, so the key must be passed to this step.</li><li>The last line prints a secret. GitHub hides known secrets in the log, but small changes of the text get past that. Never print them.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p><code>@v4</code> can point to other code tomorrow. For actions of strangers, give the full commit hash.</p></div>
+{{Q:p_read}}
+</section>
+
 <section id="cases">
 <h2>What happened in real companies</h2>
 <h3 id="crowdstrike">CrowdStrike: the check itself was wrong</h3>

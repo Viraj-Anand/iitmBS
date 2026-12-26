@@ -13,7 +13,7 @@ num('Reading a histogram','types',[[[120,180,195,200],[.1,.25,.5,1]],[[40,90,98,
 group('Understand');
 mcq('Pull or push?','pull','How does Prometheus normally get its numbers?',[
  ['It visits the address /metrics of each service at regular intervals',1,'Right. It pulls.'],
- ['Each service sends an e-mail every hour',0,'That would be neither quick nor countable.'],
+ ['Each service sends an e-mail every hour with its numbers',0,'That would be neither quick nor countable.'],
  ['It reads the source code',0,'The code does not contain the measured values.'],
  ['It asks Grafana',0,'It is the other way round: Grafana asks Prometheus.']],
  'Who starts the conversation?','Prometheus scrapes. Only short jobs push, through the Pushgateway.');
@@ -35,7 +35,7 @@ multiq('Observability data','which','Which three kinds of data together make a s
 mcq('Why OpenTelemetry?','otel','Your team may change its monitoring provider next year. Why do you use OpenTelemetry in the code?',[
  ['It is an open standard, so only the receiver of the data changes',1,'Right. The code stays as it is.'],
  ['It is a faster database',0,'It stores nothing for the long term. It creates and sends the data.'],
- ['It replaces logging by tests',0,'It has nothing to do with tests.'],
+ ['It replaces logging by tests that run every minute',0,'It has nothing to do with tests.'],
  ['It is required by Python',0,'It exists for many languages, and none requires it.']],
  'Which part would you have to rewrite otherwise?','The libraries in the code produce standard data. A collector passes them to whichever tool you use.');
 mcq('Ready or alive?','four','The service process runs, but the model of 20 gigabytes is still loading. What should <code>/health</code> and <code>/ready</code> say?',[
@@ -53,17 +53,17 @@ mcq('A bank with plain servers','which','A bank runs its models on ordinary Linu
  ['Logs of the servers that run the models, and traces across the servers',1,'Right. These two kinds of evidence are missing.'],
  ['Metrics of Kubernetes',0,'There is no Kubernetes here.'],
  ['Requests per IP address and the logs of the kernel',0,'The network is closed, and the kernel is not the question.'],
- ['A second Prometheus for CPU use',0,'These numbers exist already.']],
+ ['A second Prometheus for CPU use on the same machines',0,'These numbers exist already.']],
  'Which of the three kinds of evidence exist already?','Metrics are there. Logs tell what happened in the service, traces tell where a request spent its time.');
 mcq('Many 422','scenarios','At 10:05 the share of answers with code 422 jumps from 1 to 60 per cent. Your service was not changed. What is the most likely cause?',[
  ['A caller has changed the format of its data',1,'Right. The log shows which field is refused and who sends it.'],
  ['The model has drifted',0,'A drifted model still answers with 200.'],
- ['The server has too little memory',0,'That would give 5xx or a restart.'],
+ ['The server has too little memory for the model',0,'That would give 5xx or a restart.'],
  ['Prometheus is counting wrongly',0,'Possible, but first look at the simplest explanation.']],
  'Which side makes the mistake with a code that begins with 4?','A 422 means that the input does not fit the description. A sudden jump without a release on your side points to a release somewhere else.');
 mcq('All lights are green','silent','A fraud model answers quickly and without errors. Since Monday it has marked no payment as fraud. Before, it was 0.8 per cent. What do you do?',[
  ['Treat it as a failure, look at the inputs and at what changed on Monday',1,'Right. Zero is not a good sign here.'],
- ['Celebrate, the fraud has stopped',0,'Fraud does not stop from one day to the next.'],
+ ['Celebrate, the fraud has stopped since the last release',0,'Fraud does not stop from one day to the next.'],
  ['Nothing, the error rate is zero',0,'The error rate of the service says nothing about the predictions.'],
  ['Lower the alarm limit for CPU',0,'The CPU has nothing to do with it.']],
  'Which number would have rung an alarm?','Watch the share of each class. A feature that has been empty since Monday is a typical cause.');
@@ -71,7 +71,7 @@ mcq('The slow part','trace','A request takes 900 milliseconds. The trace shows: 
  ['More copies of the service or fewer requests at the same time',1,'Right. The time is lost before the work begins.'],
  ['A model that is twice as fast',0,'It would save at most 50 milliseconds of its own time. It would shorten the queue somewhat, but the cause is too few workers.'],
  ['A faster login',0,'There are only 20 milliseconds to gain.'],
- ['Storing the features on a faster disk',0,'There are at most 80 milliseconds to gain.']],
+ ['Storing the features on a faster disk in the same machine',0,'There are at most 80 milliseconds to gain.']],
  'Where is most of the time?','Waiting is a sign that all workers are busy. More capacity shortens the queue.');
 
 // ---- in the text
@@ -92,7 +92,7 @@ nm('rate',[[12000,15000,300],[500,2300,60],[88000,91000,600]],(a,b,t)=>({
 mc('trace','Why should each log line contain the trace number?',[
  ['So that you can find all messages of one slow request in all services',1,'Right. The number connects the evidence.'],
  ['So that the log becomes shorter',0,'It becomes a little longer.'],
- ['So that customers can be recognised by it',0,'The number should not identify a person.'],
+ ['So that customers can be recognised by it when they call',0,'The number should not identify a person.'],
  ['Because Python requires it',0,'It is an agreement in the team.']],
  'How do you find ten lines among ten million?','You see a slow span, copy its trace number and search the logs for it.');
 nm('budget',[[99.9,2000000],[99.5,400000],[99.99,30000000]],(g,n)=>({
@@ -102,7 +102,7 @@ nm('budget',[[99.9,2000000],[99.5,400000],[99.99,30000000]],(g,n)=>({
 mc('cloudflare','A service reads a new feature file every five minutes. One day the file is broken. Which behaviour is best?',[
  ['Check the file, refuse it, keep the last good one and ring an alarm',1,'Right. The users notice nothing, and the team knows.'],
  ['Stop the service, so that nobody gets a wrong answer',0,'For a protective filter in front of websites this stops everything.'],
- ['Read it anyway, because it comes from our own system',0,'Our own systems make mistakes too.'],
+ ['Read it anyway, because it comes from our own system and has always been fine',0,'Our own systems make mistakes too.'],
  ['Read it and write a line into the log',0,'Nobody reads the log at this moment.']],
  'What was still working five minutes ago?','The last good version is almost always better than none. This is called failing safely, and it needs an alarm so that somebody repairs the cause.');
 mc('first','An interviewer asks: "How do you know that your model is working in production?" Which answer is strongest?',[
@@ -111,4 +111,13 @@ mc('first','An interviewer asks: "How do you know that your model is working in 
  ['"The accuracy in the test was 95 per cent."',0,'That was before the release.'],
  ['"The server is running."',0,'A running server can give wrong answers all day.']],
  'Which answer would notice a silent failure?','A model can fail without a single error message. Only its data and results show that.');
+// worked problems: the same kind with a twist
+const pz=(q,a,w,h,s,tol)=>({q:`<p>${q}</p>`,a,w,h,s:`<p>${s}</p>`,...(tol?{tol}:{})});
+const par=x=>x<0?`(${r(x)})`:r(x);
+const f3=x=>(+x).toFixed(3);
+nm('p_p99',[[50,40,200,10,2000],[100,95,400,5,8000],[20,10,100,10,900]],(a,n,b,m,c)=>{const N=[[a,100-n-m<0?0:100-n-m],[b,n],[c,m]];const y=N.reduce((s,[v,k])=>s+v*k,0)/100;return pz(`Of $100$ requests, $${100-n-m}$ take $${a}$ milliseconds, $${n}$ take $${b}$ and $${m}$ take $${c}$. What is the average?`,y,[[(a+b+c)/3,'Weigh each time with its count.'],[b,'Compute the sum of all times.']],'Sum of all times, divided by 100.',`$(${100-n-m}\\cdot${a}+${n}\\cdot${b}+${m}\\cdot${c})/100=${r(y)}$`,.05)});
+nm('p_fan',[[5,2],[50,1],[10,.5]],(n,p)=>pz(`A request needs $${n}$ services, each one is slow in $${p}\\%$ of the cases. In how many percent of the cases is the whole request slow?`,100*(1-(1-p/100)**n),[[n*p,'The cases overlap. Compute with the fast ones.'],[100*(1-p/100)**n,'That is the share of fast requests.']],'One minus the chance that all are fast.',`$1-${r(1-p/100,4)}^{${n}}=${r(1-(1-p/100)**n,4)}$`,.006));
+nm('p_budget',[[99.5,30],[99.99,30],[99,7]],(g,d)=>pz(`The goal is $${g}\\%$ in $${d}$ days. How many minutes of failure are allowed?`,d*1440*(100-g)/100,[[d*24*(100-g)/100,'That is in hours.'],[d*1440*g/100,'That is the time it must work.']],'Minutes × allowed share.',`$${d}\\cdot1440\\cdot${r((100-g)/100,4)}=${r(d*1440*(100-g)/100)}$`));
+nm('p_false_alarm',[[1,.5],[10,2],[60,5]],(m,p)=>pz(`A check runs every $${m}$ minute${m>1?'s':''} and is wrong in $${p}\\%$ of the cases. How many false alarms do you expect in one day?`,1440/m*p/100,[[1440/m,'That is the number of checks.'],[p/100*24,'It runs more often than once in an hour.']].filter(q=>Math.abs(q[0]-1440/m*p/100)>.01),'Checks for each day × share of errors.',`$${1440/m}\\cdot${r(p/100,4)}=${r(1440/m*p/100)}$`));
+multi('p_story','Which signals can you watch at once, without knowing the true results?',[['The distribution of the inputs',1,''],['The share of positive answers',1,''],['The precision of the model',0,'It needs the true results.'],['The share of empty values for each feature',1,''],['The recall of the model',0,'It needs the true results.']],'What do you have at the moment of the prediction?','Inputs, outputs and empty values are there at once. Precision and recall come with the labels.');
 };

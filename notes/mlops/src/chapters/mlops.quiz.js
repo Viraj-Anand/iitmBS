@@ -25,14 +25,14 @@ multiq('What MLOps manages','define','Which of these does MLOps manage?',[
 mcq('Monitoring','compare','What does MLOps monitor that DevOps usually does not?',[
  ['Accuracy, data drift, bias and explainability',1,'Right. These exist only for learned systems.'],
  ['Uptime and logs',0,'DevOps already monitors these.'],
- ['Build times',0,'That is a software delivery metric.'],
+ ['Build times of the last releases',0,'That is a software delivery metric.'],
  ['Disk usage',0,'Infrastructure monitoring belongs to DevOps.']],
  'Think of what can go wrong with a model that is up and running fine.','A model can be up, fast and wrong. Accuracy, drift, bias and explainability are the extra signals.');
 mcq('Traceability','trace','A regulator asks a bank why a loan was rejected eight months ago. What must the bank be able to show?',[
  ['The input data, the model version and the code and parameters that ran then',1,'Right. All of it must be traced to that one decision.'],
  ['The current model and its accuracy on today\'s test set',0,'Today\'s model may not be the one that decided.'],
  ['The Jupyter notebook the data scientist used',0,'A notebook is not a reliable record of what ran in production.'],
- ['Only the final decision, accepted or rejected',0,'A decision without its inputs and model cannot be explained.']],
+ ['Only the final decision, accepted or rejected, together with the name of the customer',0,'A decision without its inputs and model cannot be explained.']],
  'What would you need to rerun that exact decision?','The bank must trace the decision to its data inputs, the model version and the code and parameters that ran at that time.');
 mcq('Deployment','deploy','A credit model approves instalment loans while a shopper waits at the counter of a phone shop. How must it run?',[
  ['In real time, answering within seconds',1,'Right. The shopper will not wait a day.'],
@@ -40,12 +40,12 @@ mcq('Deployment','deploy','A credit model approves instalment loans while a shop
  ['Only on a data scientist\'s laptop',0,'That is not a production deployment.'],
  ['Retrained for every request',0,'Retraining is far too slow and not needed.']],
  'How long will the customer wait?','The same kind of model can run in real time for a phone at the counter and in a batch for a home loan. The use case decides.');
-multiq('Human decisions','practice','In the life cycle of a production model, which steps keep a person in the loop?',[
+multiq('Human decisions','in-practice','In the life cycle of a production model, which steps keep a person in the loop?',[
  ['The final choice of the model',1],['The decision to retrain and publish a challenger',1],['Promoting the challenger to champion',1],['Recording the outputs of scoring',0],['Publishing the model as an API',0]],
  'Three decisions are kept for people. The rest can be automated.','A person chooses the model, decides to retrain and approves the promotion. Publishing and recording are automated.');
 mcq('Quantisation','areas','Is quantising a large language model to make it cheaper to serve part of MLOps?',[
  ['Yes, it is an inference optimisation under deployment and monitoring',1,'Right. Choosing, testing and versioning the smaller model is operations work.'],
- ['No, it is model research only',0,'It changes how a model is served and must be tested and versioned.'],
+ ['No, it is model research only and belongs to another team',0,'It changes how a model is served and must be tested and versioned.'],
  ['No, MLOps does not cover language models',0,'MLOps covers every kind of model.'],
  ['Only if the model is retrained afterwards',0,'Quantisation usually needs no retraining.']],
  'Where does making inference cheaper and faster sit in the six areas?','Quantisation trades a little accuracy for less memory and faster inference. It sits in deployment and optimisation, and the quantised model is a new version to track.');
@@ -53,7 +53,7 @@ mcq('Quantisation','areas','Is quantising a large language model to make it chea
 group('Real situations');
 mcq('Drift alert','oncall','A drift alert fires at 14:10. One input field is suddenly empty in 38 per cent of requests. The team that owns this field released at 14:05. What do you do first?',[
  ['Tell the owning team and serve a fallback value or the last good feature',1,'Right. The data is broken, so repair the data.'],
- ['Retrain the model on the newest data',0,'That teaches the model from broken data.'],
+ ['Retrain the model on the newest data with the empty values in it',0,'That teaches the model from broken data.'],
  ['Roll back the model',0,'The model did not change. The old version would read the same empty field.'],
  ['Raise the number of replicas',0,'Load is not the problem.']],
  'What changed five minutes before the alert?','The field broke upstream. A fallback protects users while the owners repair it. Retraining or changing the model would not bring the field back.');
@@ -61,14 +61,14 @@ mcq('Fraud model in a shopping season','fico','During a festival sale your fraud
  ['Raise the decision threshold for now and watch confirmed fraud',1,'Right. It is quick, can be undone, and gives time to retrain.'],
  ['Switch the fraud model off',0,'Then real fraud passes unchecked.'],
  ['Do nothing, since no code has changed',0,'Honest customers are being refused right now.'],
- ['Promote a new model today without a comparison',0,'An untested model is a second risk on top of the first.']],
+ ['Promote a new model today without a comparison, since speed matters',0,'An untested model is a second risk on top of the first.']],
  'Which action helps today and can be reversed tomorrow?','The inputs moved because people shop differently. A temporary threshold limits the harm, as FICO did in 2020. Retraining follows, with a proper comparison.');
 multiq('Knight Capital','knight','Which measures would have made the Knight Capital loss less likely?',[
  ['An automated rollout that treats all servers the same',1],['A check that every server runs the same version',1],['Alerts that reach a person who must act',1],['A more accurate prediction model',0],['Retraining every night',0]],
  'Was there a model in this story?','One of eight servers kept old code, nobody checked, and 97 automatic emails that named the error went unread. These are failures of deployment and alerting, not of a model.');
 mcq('Buying a model','sepsis','A vendor offers a model with excellent results at other hospitals. What should your hospital do before using it on patients?',[
  ['Test it on its own past patients and choose the alarm threshold from that',1,'Right. Performance does not travel by itself.'],
- ['Trust it, since hundreds of hospitals already use it',0,'So was the sepsis model. Wide use is not evidence.'],
+ ['Trust it, since hundreds of hospitals already use it without complaints',0,'So was the sepsis model. Wide use is not evidence.'],
  ['Reject every model it did not build itself',0,'A bought model can be fine if it is tested.'],
  ['Ask the vendor for a higher accuracy figure',0,'That figure would still describe other patients.']],
  'Whose patients were in the vendor\'s test?','The same sepsis model caught 33 per cent of cases in one health system and 86 per cent in another, where the alarm threshold was also lower. Only a test on your own data tells you which you will get.');
@@ -87,7 +87,7 @@ mc('first','An interviewer says: "Your recommendation model got worse overnight.
 mc('pains','A team ships one large bundle containing the code, the model and every library. Another team ships the code and a container definition, and the model file separately. What does the second approach make easier?',[
  ['Updating the model without rebuilding the environment',1,'Right. Environment and model change independently.'],
  ['Avoiding version control',0,'Both approaches still need versions.'],
- ['Running without any dependencies',0,'The dependencies are still there, in the container.'],
+ ['Running without any dependencies on the server',0,'The dependencies are still there, in the container.'],
  ['Making the model more accurate',0,'Packaging does not change accuracy.']],
  'What can change without touching the other part?','With the environment separate, a new model version can be placed into the same verified environment.');
 mc('compare','Which artifact does DevOps usually not version, while MLOps must?',[
@@ -101,8 +101,15 @@ multi('deploy','Which belong to the three key steps of the MLOps workflow?',[
  'Track, package, manage.','Tracking runs, packaging code and managing artifacts are the three steps.');
 mc('loop','A model is in production. After monitoring flags drift, what happens to the newly trained model?',[
  ['It is published as a challenger and compared with the champion',1,'Right. It must earn its promotion.'],
- ['It replaces the champion at once',0,'Promotion comes after evidence and a human decision.'],
+ ['It replaces the champion at once for all requests',0,'Promotion comes after evidence and a human decision.'],
  ['It is deleted if accuracy is above 90 per cent',0,'There is no such rule.'],
  ['It is used only for batch scoring',0,'Its role does not depend on batch or online.']],
  'Does a new model go straight to production?','A retrained model starts as a challenger. Only after a comparison and a person\'s approval does it become the champion, and the old one is kept as a previous version.');
+// worked problems: the same kind with a twist
+const pz=(q,a,w,h,s,tol)=>({q:`<p>${q}</p>`,a,w,h,s:`<p>${s}</p>`,...(tol?{tol}:{})});
+const par=x=>x<0?`(${r(x)})`:r(x);
+const f3=x=>(+x).toFixed(3);
+mc('p_retrain','A model recommends jackets. In October the clicks fall. No release, no error, and the inputs look like last October. What do you check first?',[['Whether customers now react differently to the same jackets',1,'Same inputs, other behaviour: the relation has changed.'],['Whether the servers have enough memory for the season',0,'Then you would see errors or slow answers.'],['Whether the last release has to be rolled back',0,'There was no release.'],['Whether the training code still runs on a laptop',0,'That says nothing about live clicks.']],'What is unchanged, and what can still have moved?','Inputs and code are the same, so look at the relation between input and result.');
+nm('p_challenger',[[50000,1,10,200],[8000,5,25,50],[100000,.5,2,100]],(n,f,t,c)=>pz(`$${n}$ requests a day, $${f}\\%$ are positive cases. The challenger gets $${t}\\%$ of the traffic. After how many days has it seen $${c}$ positive cases?`,c/(n*f/100*t/100),[[c/(n*f/100),'The challenger only gets a part of the traffic.'],[n*f/100*t/100,'That is the number of positive cases for each day.']],'Requests × share × rate gives the cases for each day.',`$${n}\\cdot${r(t/100,4)}\\cdot${r(f/100,4)}=${r(n*f/100*t/100)}$ a day, so $${r(c/(n*f/100*t/100))}$ days.`));
+multi('p_trace2','What changes in ML even if nobody touches the code?',[['The data that comes in',1,''],['The relation between input and result',1,''],['The commit that is running',0,'It changes only with a release.'],['The quality of the predictions',1,''],['The architecture of the network',0,'It is fixed in code and model file.']],'What comes from outside?','Data and world move by themselves, and the quality follows. This is what normal software does not have.');
 };

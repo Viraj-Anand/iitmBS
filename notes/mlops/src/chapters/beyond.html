@@ -121,6 +121,41 @@ The interview section has no story of an own project, because there is no own re
 {{M:future}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-fedavg">The average of many</h3>
+<p>Three hospitals train the same model on their own data. Their weights are $1.0$, $1.6$ and $2.0$, with $100$, $300$ and $100$ patients. What is the new common weight? What was sent, and what was not?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Weigh with the number of patients: $(100\cdot1.0+300\cdot1.6+100\cdot2.0)/500$.</li><li>$(100+480+200)/500=1.56$.</li><li>The simple average would be $1.533$.</li><li>Only weights were sent, no patient data. But weights can also give something away, so protection is still needed.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>If the hospitals treat very different patients, the average may be good for none of them. This is the main difficulty of federated learning.</p></div>
+{{Q:p_fedavg}}
+
+<h3 id="p-masks">Only the sum is visible</h3>
+<p>Three phones have the values $5$, $8$ and $2$. Phones 1 and 2 agree on the secret number $20$: phone 1 adds it, phone 2 subtracts it. Phones 1 and 3 do the same with $7$, phones 2 and 3 with $11$. What does the server see, and what does it learn?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Phone 1 sends $5+20+7=32$.</li><li>Phone 2 sends $8-20+11=-1$.</li><li>Phone 3 sends $2-7-11=-16$.</li><li>Sum: $32-1-16=15=5+8+2$. All secrets cancel out. The server learns the sum, but no single value.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>If a phone drops out, its secrets do not cancel, and the sum is worthless. Real methods have a plan for this.</p></div>
+{{Q:p_masks}}
+
+<h3 id="p-noise">Noise for privacy</h3>
+<p>$1000$ people answer a question with yes or no. Each one tells the truth with probability $\tfrac12$ and otherwise throws a coin. $430$ say yes. How many really are a yes? Why can nobody be blamed for his answer?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Expected share of yes: $\tfrac12p+\tfrac14$.</li><li>$0.43=\tfrac12p+0.25$, so $p=0.36$. About $360$ people.</li><li>A yes may always come from the coin.</li><li>The price is accuracy: the estimate varies more than without noise. With more people this gets better.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Differential privacy does not hide the average. It hides whether one certain person took part or what he said.</p></div>
+{{Q:p_noise}}
+
+<h3 id="p-vote3">Three heads are better than one</h3>
+<p>Each labeller is right in $80\%$ of the cases, independently. How often is the majority of three right? What does this cost, and when does it not help?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>All three right: $0.8^3=0.512$.</li><li>Exactly two right: $3\cdot0.8^2\cdot0.2=0.384$.</li><li>Majority: $0.896$.</li><li>It costs three times as much. If all three misunderstand the same instruction, the majority is wrong too. Then only better instructions help.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>With labellers who are right in only $50\%$, the majority does not get better either. Below that, it gets worse.</p></div>
+{{Q:p_vote3}}
+
+<h3 id="p-edge2">A million devices</h3>
+<p>A new model goes to $1000000$ devices, in stages of $1\%$, $10\%$ and $100\%$. In truth it fails on $0.5\%$ of them. How many failures do you see in stage 1? Why not start with $100$ devices? What must every device be able to do?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Stage 1: $10000$ devices, about $50$ failures. Enough to notice and stop.</li><li>With $100$ devices you would expect $0.5$ failures. The chance to see none is $0.995^{100}=0.606$.</li><li>So the first stage must be large enough for rare faults, and small enough to do little harm.</li><li>Every device keeps the old model and goes back to it by itself if the new one fails.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>On a device you cannot simply repair something. It may be offline for weeks, so several versions are always in use.</p></div>
+{{Q:p_edge2}}
+</section>
+
 <section id="cases">
 <h2>What happened in real companies</h2>
 <h3 id="gboard">Gboard: a keyboard that learns in secret</h3>

@@ -122,6 +122,35 @@ model = mlflow.pyfunc.load_model("models:/churn@champion")</code></pre>
 {{Q:chain}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-chain">From the answer back to the data</h3>
+<p>A live answer names “model credit, version 12”. How do you find the exact training data, step by step? What is lost if one link is missing?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>The registry says which run made version 12.</li><li>The run holds the parameters, the metrics and the commit of the code.</li><li>The commit holds the pointer of DVC with the hash of the data.</li><li><code>git checkout</code> and <code>dvc pull</code> bring back code and data.</li><li>If the run was made with uncommitted changes, the commit is wrong and the chain breaks.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>MLflow does not store the training data by itself. It stores what you log. Log the hash of the data or the commit.</p></div>
+{{Q:p_chain}}
+
+<h3 id="p-alias2">Moving the champion</h3>
+<p>The alias “champion” points to version 7. Version 8 is better, and the alias is moved. The service still answers with version 7. Why? What do you do if version 8 turns out bad?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>The service loaded <code>models:/credit@champion</code> at its start. The name was resolved then, once.</li><li>It has to load again: restart it step by step, or let it check the alias regularly.</li><li>If version 8 is bad, move the alias back to 7 and load again. No new training, no new image.</li><li>Store the version number with each answer, not only the alias.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>An alias is only a label. It does not test the new version. Checks must come before the label is moved.</p></div>
+{{Q:p_alias2}}
+
+<h3 id="p-patterns2">Move the model or the code?</h3>
+<p>Two teams. Which pattern fits?</p><ul><li>(a) Training takes three weeks on rented graphics cards, once a year.</li><li>(b) The production data must not leave the production system, and the model is trained every night.</li></ul>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>(a) Move the model. It is trained once, and the finished file goes through staging to production.</li><li>(b) Move the code. The same training code is tested with a small sample in development and staging, and trains in production on the real data.</li><li>In both cases the code for serving is moved as code.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>With “move the code” there are three different models. What was tested in staging is the code, not the model that will run.</p></div>
+{{Q:p_patterns2}}
+
+<h3 id="p-sign">A contract for the input</h3>
+<p>A model has the signature age: long, income: double. Requests come with (a) income missing, (b) an additional column “city”, (c) age as the text “41”. What happens? Why is that useful?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>(a) Refused. A required column is missing.</li><li>(b) Accepted. Additional columns are ignored.</li><li>(c) Refused. Text is not turned into a number.</li><li>The error comes at once and names the column. Without a signature, the model might answer with nonsense.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>A signature checks names and types, not sense. An age of $900$ passes. This needs a check of the values.</p></div>
+{{Q:p_sign}}
+</section>
+
 <section id="cases">
 <h2>What happened in real companies</h2>
 <h3 id="llama">Llama 3.1: nobody trains this three times</h3>

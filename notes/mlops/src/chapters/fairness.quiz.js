@@ -17,7 +17,7 @@ multiq('What governance protects against','pillars','Which risks does the govern
 mcq('No column, still a gap','proxy','You have removed religion from the data. The gap between the groups remains. What is the most likely reason?',[
  ['Other columns, such as name or district, stand in for it',1,'Right. They are proxies.'],
  ['The computer has stored the column secretly',0,'It is not needed. The information is in other columns.'],
- ['The training was too short',0,'Longer training would find the proxies even better.'],
+ ['The training was too short to forget the column',0,'Longer training would find the proxies even better.'],
  ['Fairness needs more layers',0,'The number of layers has nothing to do with it.']],
  'Can you guess the removed value from the others?','Test it: train a small model that predicts the removed column from the rest. If it succeeds, there are proxies.');
 mcq('A good fit','three','A clinic offers a helpful extra examination. Missing an ill person is the main damage. Which measure fits best?',[
@@ -39,7 +39,7 @@ mcq('Law and use','aiact','Which system falls into the high level of the Europea
  ['A program that ranks applicants for a job',1,'Right. It decides about chances in life.'],
  ['A spam filter',0,'Little danger, no special duties.'],
  ['A chatbot of a pizza service',0,'Here people must know that they are talking to a machine.'],
- ['A computer opponent in a game',0,'Minimal risk.']],
+ ['A computer opponent in a game for children',0,'Minimal risk.']],
  'Which one can change a life?','Hiring, credit, education and similar fields count as high. What matters is the use and not the technology.');
 multiq('Rights under the GDPR','gdpr','Which rights does a person have under the GDPR?',[
  ['To see which data is stored about them',1],['To have wrong data corrected',1],['To object to certain uses',1],['To receive the source code of the company',0],['To change the data of other people',0]],
@@ -62,12 +62,12 @@ mcq('The convenient target','health','A police department wants to predict where
  ['Arrests show where police were, not only where crimes happened',1,'Right. More patrols lead to more arrests, and these to more patrols.'],
  ['There are too many streets',0,'That is only a question of computing.'],
  ['Arrests are always wrong',0,'They are real, but an incomplete picture.'],
- ['There is none, because arrests are facts',0,'Facts can still measure the wrong thing.']],
+ ['There is none, because arrests are facts written down by the police',0,'Facts can still measure the wrong thing.']],
  'What does the number really measure?','The target is a stand-in, as with the health costs. A loop between model and data makes the effect stronger every time.');
 mcq('An office on Friday','gdpr','On Friday at 16:00 you discover that customer data of European users was openly accessible. When must the authority know under the GDPR?',[
  ['Without undue delay, and by Monday 16:00 where feasible, unless risk to individuals is unlikely',1,'Right. The weekend counts.'],
  ['Within 72 working hours',0,'The clock does not stop at the weekend.'],
- ['At the end of the year in the report',0,'This is much too late.'],
+ ['At the end of the year in the report to the authority, together with all others',0,'This is much too late.'],
  ['Only if a customer complains',0,'The duty does not depend on complaints.']],
  'Does the time stop at the weekend?','The clock starts when you learn of it. So the responsible people and their telephone numbers must be known beforehand.');
 
@@ -85,12 +85,12 @@ mc('which','A score means the same risk in both groups. But in group A the event
 mc('proxyq','In the demo, the model without group and club chooses more able people than the model with all columns. Why?',[
  ['The past ratings contained an unfair part. Without the proxies, the model cannot copy it',1,'Right. Here fairness and quality go in the same direction.'],
  ['Fewer columns always give better models',0,'That is true only for columns that carry the unfairness.'],
- ['The club makes people less able',0,'Both groups have the same ability.'],
+ ['The club makes people less able to do the work, and the model has noticed it',0,'Both groups have the same ability.'],
  ['By chance',0,'It happens again with new data.']],
  'What do the old ratings measure besides ability?','Measured against the old ratings, the model has become worse. Measured against real ability, it has become better. Unfair labels also make the accuracy unreliable.');
 mc('card1','A model for adults is suddenly used in a children\'s clinic. How would a model card have helped?',[
  ['It names the intended use and the group on which the model was tested',1,'Right. Then the clinic can see that children are missing.'],
- ['It makes the model more accurate for children',0,'A card changes no weight.'],
+ ['It makes the model more accurate for children who come to the hospital',0,'A card changes no weight.'],
  ['It encrypts the model',0,'That is a matter of security.'],
  ['It replaces the doctor',0,'It only informs.']],
  'What can a piece of information do, and what not?','It makes limits visible before use. The register or the pipeline can also demand that there is a card before a model is released.');
@@ -102,7 +102,7 @@ mc('target','In the hospital case, the model predicted costs very well. Where wa
  ['In the target: costs are not the same as illness',1,'Right. Less money had been spent on one group with the same illness.'],
  ['In too little data',0,'There were millions of cases.'],
  ['In the race column',0,'It was not an input.'],
- ['In a wrong formula for the accuracy',0,'The prediction of costs was good. It was just the wrong question.']],
+ ['In a wrong formula for the accuracy of the model',0,'The prediction of costs was good. It was just the wrong question.']],
  'What did the clinic want to know, and what did the model answer?','Always ask what a label really measures. A convenient stand-in can bring in exactly the unfairness you want to avoid.');
 mc('first','An interviewer asks: "Is your model fair?" Which answer is strongest?',[
  ['"I compared hit rate and false alarms for each group, with the number of cases. In one group we miss more people. We found the cause in the labels, and the limits are in the model card."',1,'Right. It gives numbers, a cause and the open limits.'],
@@ -110,4 +110,12 @@ mc('first','An interviewer asks: "Is your model fair?" Which answer is strongest
  ['"Yes, it is mathematics, and mathematics is neutral."',0,'The examples come from people.'],
  ['"The accuracy is 95 per cent."',0,'For everybody together. And for the smallest group?']],
  'Which answer shows what was measured, and for whom?','Strong candidates also name what they do not know yet. "Yes" without numbers is the weakest answer.');
+// worked problems: the same kind with a twist
+const pz=(q,a,w,h,s,tol)=>({q:`<p>${q}</p>`,a,w,h,s:`<p>${s}</p>`,...(tol?{tol}:{})});
+const par=x=>x<0?`(${r(x)})`:r(x);
+const f3=x=>(+x).toFixed(3);
+nm('p_rates',[[60,45,30,12],[80,60,40,20],[25,20,50,30]],(ga,fa,gb,fb)=>pz(`Group A has $${ga}$ good applicants, and the model finds $${fa}$ of them. Group B has $${gb}$, and it finds $${fb}$. How large is the gap between the two rates?`,Math.abs(fa/ga-fb/gb),[[Math.abs(fa-fb)/100,'Divide by the good applicants of each group.'],[fb/gb,'That is the rate of group B.']],'Found divided by good, for each group.',`$${fa}/${ga}=${r(fa/ga)}$ and $${fb}/${gb}=${r(fb/gb)}$. Gap: $${r(Math.abs(fa/ga-fb/gb))}$.`));
+nm('p_ratio',[[40,200,15,100],[50,100,27,60],[12,80,10,100]],(a,n,b,m)=>{const x=a/n,y=b/m;return pz(`Group A: $${a}$ of $${n}$ selected. Group B: $${b}$ of $${m}$. What is the smaller rate divided by the larger one?`,Math.min(x,y)/Math.max(x,y),[[Math.max(x,y)/Math.min(x,y),'Smaller divided by larger.'],[Math.abs(x-y),'That is the difference.']],'Two rates, then the ratio.',`$${r(x)}$ and $${r(y)}$: ratio $${r(Math.min(x,y)/Math.max(x,y))}$.`)});
+mc('p_places','A small group has 12 people in the test set, and the model is wrong for 3 of them. The large group has an error of 10 per cent. What do you say?',[['The model is proven to be unfair to the small group',0,'With 12 people, one case more or less moves the rate by 8 points.'],['The model is fair, because 3 errors are few',0,'25 per cent may be a real problem.'],['It may be a problem. Collect more cases of this group before deciding',1,'The number is alarming, but uncertain.'],['Leave the small group out of the report',0,'Then nobody would notice.']],'How exact is a rate from 12 people?','25 per cent against 10 is a warning, but 12 cases do not decide it. Test more.');
+nm('p_rules',[[9,10],[22,50],[14,30]],(h,g)=>pz(`A leak is discovered at $${h}$ o’clock. $${g}$ hours have passed. How many hours are left of the 72?`,72-g,[[48-g>0?48-g:g,'The time limit is 72 hours.'],[72-g-h>0?72-g-h:72+g,'The time of day does not matter.']],'72 hours from the discovery.',`$72-${g}=${72-g}$`,.4));
 };

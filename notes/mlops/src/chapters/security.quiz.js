@@ -17,7 +17,7 @@ multiq('Correct descriptions','list','Which descriptions are correct?',[
 mcq('Damage by poisoning','two','What is the typical effect of poisoned training data?',[
  ['The model gets worse on clean data, or it fails for certain inputs',1,'Right. The aimed kind is hard to see in the average.'],
  ['The server becomes slower',0,'The speed does not depend on the labels.'],
- ['The training always stops with an error',0,'False labels are valid labels for the program.'],
+ ['The training always stops with an error at the same row',0,'False labels are valid labels for the program.'],
  ['The weights are encrypted',0,'That is a different kind of attack, on the computer.']],
  'What does the model learn from false examples?','It learns what the data says. Random errors lower the general quality, aimed ones only a certain spot.');
 multiq('Finding poison','signs','What helps to discover poisoned data?',[
@@ -26,13 +26,13 @@ multiq('Finding poison','signs','What helps to discover poisoned data?',[
 mcq('Against evasion','defend','You add slightly changed images with their right labels to the training. What is this called, and what is it for?',[
  ['Adversarial training. It makes the model less sensitive to small aimed changes',1,'Right. It works like a vaccination.'],
  ['Poisoning. It harms the model',0,'The labels are right, so the model learns something useful.'],
- ['Quantisation. It makes the model smaller',0,'The number of bits does not change.'],
+ ['Quantisation. It makes the model smaller and so harder to attack',0,'The number of bits does not change.'],
  ['Membership inference. It finds training rows',0,'Nothing is examined here.']],
  'What does the model learn from these images?','It sees attacked examples in advance. This often costs a little accuracy on normal images.');
 mcq('Two safety checks','api','A user has logged in correctly and now calls an address that is only for administrators. Which check is missing?',[
  ['Authorisation: what may this role do?',1,'Right. Knowing who somebody is does not say what he may do.'],
  ['Authentication: who is this?',0,'He has already proved that.'],
- ['Encryption of the connection',0,'It protects against listening, not against too many rights.'],
+ ['Encryption of the connection between app and server',0,'It protects against listening, not against too many rights.'],
  ['Rate limiting',0,'A single call is within every limit.']],
  'Two questions: who, and may he?','First comes the identity, then the role. A service without the second check trusts every user with everything.');
 multiq('Hardening an endpoint','api','Which measures protect a public model endpoint?',[
@@ -42,19 +42,19 @@ mcq('Protecting the model file','files','How do you make sure that the model you
  ['Compare its signature or hash with the stored one',1,'Right. Every changed bit is noticed.'],
  ['Look at its file name',0,'Anybody can give a file this name.'],
  ['Check its size',0,'A changed file can have the same size.'],
- ['Load it and look at whether it works',0,'Loading can already run foreign code.']],
+ ['Load it and look at whether it works on a few examples',0,'Loading can already run foreign code.']],
  'Which property changes with every single bit?','A hash shows any change. A signature also proves who released the file.');
 
 group('Real situations');
 mcq('Slightly restless','signs','After a refresh of the data the validation accuracy is as before, but the validation loss jumps up and down between the epochs. What do you suspect first?',[
  ['False labels in the new data',1,'Right. The model is very certain and wrong for some rows.'],
  ['A stolen model',0,'Theft does not change the training.'],
- ['Too little memory',0,'Then the training would stop.'],
+ ['Too little memory on the training machine',0,'Then the training would stop.'],
  ['An attack on the API',0,'The model is not in use yet.']],
  'What does the loss see that the accuracy does not?','The loss punishes confident errors strongly. Compare the new rows with the old ones, source by source.');
 mcq('A key was leaked','steal','An API key of a customer was published by mistake. In one night, a million questions arrive with it. What is probably happening?',[
  ['Somebody is copying the model through mass questions',1,'Right. Block the key, and compare the pattern of the questions.'],
- ['The customer is especially interested',0,'A million in one night is not normal use.'],
+ ['The customer is especially interested in your product',0,'A million in one night is not normal use.'],
  ['The training data is being poisoned',0,'Questions do not change a finished model, as long as it does not learn from them.'],
  ['The model has drifted',0,'Drift changes inputs slowly and does not multiply their number.']],
  'What is somebody doing who wants many answers and no particular one?','Make the key invalid first. A limit per key would have stopped it after a short time.');
@@ -65,7 +65,7 @@ mcq('The angry colleague','threat','An employee with the right to change labels 
  ['Few rights to write, a record of every change, and withdrawal of access on the last day',1,'Right. Then you can see his changes and undo them.'],
  ['A more accurate model',0,'It would learn false labels just as well.'],
  ['A faster graphics card',0,'Then it would learn them faster.'],
- ['Nothing, attacks always come from outside',0,'People inside have the easiest way.']],
+ ['Nothing, attacks always come from outside through the network',0,'People inside have the easiest way.']],
  'Who already has the key?','Threat planning also looks inside. A history of the labels makes it possible to go back to the state before.');
 
 // ---- in the text
@@ -86,19 +86,19 @@ nm('price',[[20000,.002],[200000,.001],[5000,.05]],(n,p)=>({
 mc('door','A data scientist puts a model directly on the internet. There is no login, no limit, and errors show the shapes of the layers. What is the most urgent repair?',[
  ['Login and a limit per caller, and error messages without internals',1,'Right. These three gaps make all other attacks easy.'],
  ['Adversarial training',0,'Useful later. At the moment everybody can use the model freely.'],
- ['A second copy for more speed',0,'Then the attacker gets his answers faster.'],
+ ['A second copy for more speed and a larger graphics card',0,'Then the attacker gets his answers faster.'],
  ['A watermark',0,'It proves a theft afterwards, but does not prevent it.']],
  'Which attack needs the least effort?','An open door comes before clever methods. After that follow roles, monitoring and coarser answers.');
 mc('planning','"If the share of approvals changes by more than 5 points in an hour, we stop the model, use the old rules and call the person on duty." What is this?',[
  ['A part of scenario planning: a prepared answer',1,'Right. It says who does what, and when.'],
- ['Threat modelling',0,'That lists what could happen, not yet the reaction.'],
+ ['Threat modelling for the whole system',0,'That lists what could happen, not yet the reaction.'],
  ['Differential privacy',0,'That protects single persons in the training data.'],
  ['Model inversion',0,'That is an attack.']],
  'Is it about the danger or about the reaction?','Threat planning finds the dangers. Scenario planning prepares and practises the reaction with clear conditions.');
 mc('hash','A dataset is a list of web addresses. How do you notice that a picture behind an address was exchanged?',[
  ['Store a hash of each picture and compare it at each download',1,'Right. A changed picture has a different hash.'],
  ['Check whether the address still answers',0,'A bought domain answers perfectly.'],
- ['Look at the first ten pictures',0,'With millions of pictures you would see nothing.'],
+ ['Look at the first ten pictures from each address',0,'With millions of pictures you would see nothing.'],
  ['Download faster',0,'The content can already have been changed.']],
  'What depends on the content and not on the address?','The hash was computed when the list was made. If the content is different today, the picture is left out.');
 mc('first','An interviewer asks: "How do you secure a machine learning system?" Which answer is strongest?',[
@@ -107,4 +107,12 @@ mc('first','An interviewer asks: "How do you secure a machine learning system?" 
  ['"We keep the model secret, so nobody can attack it."',0,'An attacker needs only its answers.'],
  ['"The security team takes care of that."',0,'They usually know nothing about labels and drift.']],
  'Which answer covers the data as well as the server?','The strong answer begins with the most common mistakes and then adds what is special about models.');
+// worked problems: the same kind with a twist
+const pz=(q,a,w,h,s,tol)=>({q:`<p>${q}</p>`,a,w,h,s:`<p>${s}</p>`,...(tol?{tol}:{})});
+const par=x=>x<0?`(${r(x)})`:r(x);
+const f3=x=>(+x).toFixed(3);
+mc('p_name_it','A face recognition works well, except that everybody with a certain pair of glasses is recognised as the director. What is this?',[['Evasion, because somebody wears unusual glasses',0,'The model was prepared for it beforehand.'],['A backdoor from poisoned training data',1,'A secret sign was built in during the training.'],['Extraction, because the director was copied',0,'The model was not copied.'],['Drift, because glasses change with fashion',0,'It hits exactly one person.']],'Why does it work for exactly this one sign?','Pictures with these glasses were labelled as the director in the training. In normal tests nothing is noticed.');
+nm('p_nudge',[[[1,-2,1],.05,.5],[[.2,.3,-.5],.2,.4],[[3,-1,0],.1,1]],(w,e,s)=>{const L=w.reduce((a,x)=>a+Math.abs(x),0);return pz(`$w=(${w.join(',\\,')})$, score $${s}$. Each input may be changed by at most $${e}$. How low can an attacker push the score?`,s-e*L,[[s-e*Math.abs(w.reduce((a,x)=>a+x,0)),'He chooses the direction for each input. Add the sizes of the weights.'],[e*L,'That is the change.']].filter(q=>Math.abs(q[0]-(s-e*L))>.001),'Score − step × sum of the sizes of the weights.',`$${s}-${e}\\cdot${r(L)}=${r(s-e*L)}$`)});
+multi('p_protect','What helps against copying a model through its interface?',[['A limit for the number of questions of each caller',1,''],['Rounded or no probabilities',1,''],['Adversarial training',0,'That helps against changed inputs.'],['Watching for unusual patterns of questions',1,''],['A faster graphics card',0,'It would answer the thief faster too.']],'What does the thief need?','He needs many questions and exact answers. Take both away from him.');
+nm('p_rate',[[500000,200,10],[100000,50,4],[3000000,5000,6]],(n,l,a)=>pz(`A copy needs $${n}$ answers. The limit is $${l}$ a day for each account, and the thief has $${a}$ accounts. How many days does he need?`,n/(l*a),[[n/l,'He uses all accounts.'],[l*a,'That is the number of answers for each day.']],'Answers divided by the answers for each day.',`$${n}/(${l}\\cdot${a})=${r(n/(l*a))}$`,.006));
 };

@@ -119,6 +119,35 @@ Cases. Covid cases in England: gov.uk PHE statement (15841 cases, 25 September t
 <p>Start-ups often choose a document database because new fields need no migration. Money, stock and bookings usually go into a relational database, because a transfer must happen completely or not at all. When a distributed store is cut in two by a network failure, it must choose: refuse some requests to stay correct, or answer with possibly old data. This is the practical content of the CAP theorem.</p>
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-history">Which address was it?</h3>
+<p>A customer moved from Pune to Delhi on 10 May. He ordered on 2 May and on 20 May. How do the three ways of updating a table answer “sales by city”?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Overwrite (type 1): only Delhi is left. Both orders count for Delhi, the one of 2 May wrongly.</li><li>New row (type 2): Pune until 10 May, Delhi from then on. Each order finds the address of its day.</li><li>Extra column (type 3): city Delhi, previous city Pune. That is enough for one move, not for the next one.</li><li>For training data you need type 2, because the model must see what was known on that day.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>With type 2 the customer number is no longer unique. Join with the customer and the date.</p></div>
+{{Q:p_history}}
+
+<h3 id="p-lost">What does polling miss?</h3>
+<p>An order goes through new, paid, packed and sent within $25$ minutes, at minute $2$, $6$, $13$ and $25$. A job reads the table every $10$ minutes, starting at $0$. Which states does it see? What does change data capture see?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>At $10$: paid. The state “new” was already overwritten.</li><li>At $20$: packed. At $30$: sent.</li><li>It misses “new”, and it does not know when the changes happened.</li><li>Change data capture reads the log of the database. It sees all four changes with their times.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Polling more often makes the loss smaller, but never zero, and it burdens the database.</p></div>
+{{Q:p_lost}}
+
+<h3 id="p-where2">Where does it belong?</h3>
+<p>Lake, warehouse, order database or feature store?</p><ul><li>(a) Raw pictures and logs, use still open.</li><li>(b) The accounts department asks for sales by month and region.</li><li>(c) $300$ customers each second put something into the basket.</li><li>(d) A live model needs the last 5 ratings of a driver in 10 milliseconds.</li></ul>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>(a) A lake. It takes everything as it is, and the form is decided when reading.</li><li>(b) A warehouse. Large questions over a few columns, on cleaned tables.</li><li>(c) The order database (OLTP). Many small changes, each complete or not at all.</li><li>(d) The online part of a feature store. One key, one quick answer.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Do not run large reports on the order database. One long query can block the shop.</p></div>
+{{Q:p_where2}}
+
+<h3 id="p-counts">Count the rows</h3>
+<p>A pipeline joins $10000$ orders with the customer table. $9400$ rows come out. No error was reported. What may have happened? Another time, $10350$ rows come out.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$9400$: for $600$ orders no customer was found. An inner join drops them silently.</li><li>$10350$: some customers are in the table twice, for example after a change of address. Their orders were doubled.</li><li>Rule: with a left join on a unique key, exactly $10000$ rows must come out.</li><li>Put this as a check into the pipeline, so that it stops.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>A pipeline without an error message is not a correct pipeline. Compare the number of rows before and after each step.</p></div>
+{{Q:p_counts}}
+</section>
+
 <section id="cases">
 <h2>What went wrong in real life</h2>
 <h3 id="phe">Covid cases that fell out of a spreadsheet</h3>

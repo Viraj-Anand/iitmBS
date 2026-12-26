@@ -22,7 +22,7 @@ mcq('Teacher and student','distil','Why does a student often learn more from the
  'What does a label not say?','A label names one class. The scores for all classes show how sure the teacher is and what looks alike.');
 mcq('Zeros without gain','prune','You set 80 per cent of the weights to zero, but the model is not a bit faster. Why?',[
  ['The library still multiplies all numbers, the zeros too',1,'Right. It needs a format or hardware that skips zeros.'],
- ['Zeros take longer to compute',0,'They take the same time as other numbers.'],
+ ['Zeros take longer to compute than other numbers',0,'They take the same time as other numbers.'],
  ['Pruning always makes models slower',0,'It helps if the zeros can be skipped or whole neurons are removed.'],
  ['The accuracy is too high',0,'Accuracy does not influence the speed.']],
  'Does the processor know that a zero needs no work?','In an ordinary matrix the zeros have their place and are calculated. Removing whole rows or channels makes the matrix really smaller.');
@@ -32,12 +32,12 @@ multiq('Good log lines','line','What makes logs useful for a machine learning se
 mcq('Which level?','line','A caller sent a text where a number was expected. The service refused it with 422, as planned. Which level fits?',[
  ['INFO or WARNING, because the service worked as intended',1,'Right. ERROR should mean that somebody has to look.'],
  ['ERROR, because an answer was refused',0,'Then your list of errors is full of other people\'s typing mistakes.'],
- ['DEBUG, and never look at it',0,'A sudden increase would be important to see.'],
+ ['DEBUG, and never look at it unless a customer complains',0,'A sudden increase would be important to see.'],
  ['No log at all',0,'Then nobody can help the caller.']],
  'Did your service make a mistake?','Keep ERROR for failures of your own. Count the refused inputs as a metric, so that a jump rings an alarm.');
 mcq('A question from last year','private','A customer complains about a loan decision from two years ago. The bank must show the inputs of the model. Where should they be?',[
  ['In a protected audit database, found by the number in the log',1,'Right. Access is controlled and recorded.'],
- ['In the ordinary log, with name and income',0,'Then everybody who reads the log can see them.'],
+ ['In the ordinary log, with name and income, so that it is easy to find',0,'Then everybody who reads the log can see them.'],
  ['Nowhere, storing them is forbidden',0,'Proof of decisions is often required. It has to be done safely.'],
  ['In the memory of the model',0,'A model does not store single cases reliably.']],
  'Who may read it?','Logs are for technicians, audit data for few authorised people. The number connects the two.');
@@ -49,24 +49,24 @@ group('Real situations');
 mcq('Twice as fast, but not for users','guess','A team made the model twice as fast with a new runtime. The total time fell only from 900 to 870 milliseconds. What does this tell you?',[
  ['The model was only a small part of the time. Measure the other parts',1,'Right. It had 60 of 900 milliseconds.'],
  ['The new runtime does not work',0,'It halved its part.'],
- ['Make the model four times faster',0,'At most 30 more milliseconds could be gained.'],
+ ['Make the model four times faster once more, with smaller numbers',0,'At most 30 more milliseconds could be gained.'],
  ['The measurement must be wrong',0,'It fits exactly to a small share.']],
  'What share did the model have?','If halving saves 30, the part had 60 milliseconds. The remaining 840 lie elsewhere.');
 mcq('After the release','cache','A new model version is live, but many users still get the old answers for hours. The service has a cache. What is missing?',[
  ['The model version in the key of the cache',1,'Right. Then each version has its own entries.'],
  ['A larger cache',0,'It would keep the old answers even longer.'],
- ['A second graphics card',0,'The answers are not computed at all.'],
+ ['A second graphics card for the new version',0,'The answers are not computed at all.'],
  ['A lower learning rate',0,'The training is finished.']],
  'How does the cache find an answer?','It looks up the question. If the version is not part of the key, the old answer fits as well as before.');
 mcq('Sale at noon','limit','At noon ten times as many requests arrive as the service can manage, and all of them time out. More machines are not available. What helps the most users?',[
  ['Accept as many as can be finished, and refuse the rest at once',1,'Right. Then a part gets an answer, and not nobody.'],
  ['Accept all and hope',0,'Then each waits for so long that nobody gets an answer in time.'],
- ['Raise the time limit to ten minutes',0,'The queue grows, and the users have left.'],
+ ['Raise the time limit to ten minutes, so that nobody is refused',0,'The queue grows, and the users have left.'],
  ['Restart the service every minute',0,'All the work in progress would be lost.']],
  'What is an answer worth that comes after the user has left?','Without a limit the service works on requests that nobody is waiting for any more. A quick refusal keeps the capacity for those it can still help.');
 mcq('Eight bits and one group of users','quant','After rounding to 8 bits, the average accuracy fell by 0.2 points. For customers with rare names it fell by 6 points. What do you do?',[
  ['Not release it like this. Try finer scales or training with rounding, and test each group',1,'Right. The average hides the damage.'],
- ['Release it, 0.2 points are very little',0,'For one group it is not little.'],
+ ['Release it, 0.2 points are very little on average, and the service gets much faster',0,'For one group it is not little.'],
  ['Remove these customers from the test',0,'Then you would no longer see the problem, but they would still have it.'],
  ['Go down to 4 bits, to be faster as well',0,'That would probably make it worse.']],
  'Who carries the loss?','Rounding hurts rare cases more, because they depend on small differences. Compare all important groups before and after.');
@@ -106,4 +106,13 @@ mc('first','An interviewer asks: "How would you make this model faster?" Which a
  ['"I would remove half of the layers."',0,'Without measuring, and without checking the accuracy?'],
  ['"I would rewrite everything in another language."',0,'That is the most expensive step, and its gain is unknown.']],
  'Which answer begins with a question to the system?','A strong answer names the measurement first, then cheap steps before expensive ones, and a check of the quality after each.');
+// worked problems: the same kind with a twist
+const pz=(q,a,w,h,s,tol)=>({q:`<p>${q}</p>`,a,w,h,s:`<p>${s}</p>`,...(tol?{tol}:{})});
+const par=x=>x<0?`(${r(x)})`:r(x);
+const f3=x=>(+x).toFixed(3);
+nm('p_amdahl',[[500,300,3],[120,30,10],[80,60,2]],(t,m,k)=>pz(`A request takes $${t}$ milliseconds, $${m}$ of them in the model. The model becomes $${k}$ times as fast. How long does the request take now?`,t-m+m/k,[[t/k,'Only the model gets faster.'],[m/k,'That is only the model.']],'Rest unchanged, model divided.',`$${t-m}+${m}/${k}=${r(t-m+m/k)}$`));
+nm('p_small',[[7,4],[1.5,8],[13,16]],(n,b)=>pz(`A model has $${n}$ billion weights, stored with $${b}$ bits each. How many GB is that?`,n*b/8,[[n*b,'8 bits are one byte.'],[n*4,'That would be 32 bits.']],'Weights × bits / 8.',`$${n}\\cdot${b}/8=${r(n*b/8)}$`));
+nm('p_law',[[120,500,1000],[30,2000,1000],[600,100,1000]],(l,w)=>pz(`$${l}$ requests arrive each second, each one takes $${w}$ milliseconds. How many are in the system at the same time on average?`,l*w/1000,[[l*w,'Turn milliseconds into seconds.'],[l,'Multiply by the time.']].filter(q=>q[0]!==l*w/1000),'Arrivals for each second × seconds.',`$${l}\\cdot${w/1000}=${l*w/1000}$`));
+nm('p_busy',[[10,75],[50,60],[30,95]],(s,u)=>pz(`Service time $${s}$ milliseconds, load $${u}\\%$. How long is a request in the system on average, with $S/(1-u)$?`,s/(1-u/100),[[s*(1+u/100),'Divide by 1 − u.'],[s/(u/100),'Divide by the free part, not by the load.']],'Service time divided by the free part.',`$${s}/${r(1-u/100)}=${r(s/(1-u/100))}$`));
+nm('p_log2',[[500,1,10],[2000,3,5],[100,10,100]],(n,k,p)=>pz(`$${n}$ requests a second, $${k}$ KB for each line, but only $${p}\\%$ of the lines are kept. How many GB is that in a day? ($1$ GB $=10^6$ KB)`,n*k*86400*p/100/1e6,[[n*k*86400/1e6,'Only a part is kept.'],[n*k*3600*p/100/1e6,'A day has 86400 seconds.']].filter(q=>Math.abs(q[0]-n*k*86400*p/100/1e6)>.01),'Requests × size × 86400 × share.',`$${n}\\cdot${k}\\cdot86400\\cdot${p/100}/10^6=${r(n*k*86400*p/100/1e6)}$`));
 };

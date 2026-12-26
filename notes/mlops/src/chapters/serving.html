@@ -152,6 +152,44 @@ docker push REGISTRY/iris-api:3f2a9c1</code></pre>
 {{Q:port}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-block">One waiter, ten guests</h3>
+<p>An endpoint is written with <code>async def</code> and calls a model that computes for $200$ milliseconds. Ten requests arrive together, with one worker. When is the last one finished? What about $4$ workers?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>The model does not wait, it computes. So it holds the event loop.</li><li>The requests run one after the other: $10\cdot200=2000$ milliseconds for the last one.</li><li>The health check waits too. Kubernetes may think that the service is dead.</li><li>With $4$ workers (and $4$ cores): three rounds, because $10/4$ rounded up is $3$. So $600$ milliseconds.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p><code>async</code> makes waiting cheap, not computing. It helps for databases and other services.</p></div>
+{{Q:p_block}}
+
+<h3 id="p-codes2">What does the number say?</h3>
+<p>Which answer code fits?</p><ul><li>(a) The age is sent as “forty”.</li><li>(b) The file with the model is damaged, and the prediction fails.</li><li>(c) A caller sends the $101$st request in a minute, $100$ are allowed.</li><li>(d) The model is still loading.</li></ul>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>(a) $422$. The input does not fit the description. FastAPI answers by itself.</li><li>(b) $500$. The fault is on our side.</li><li>(c) $429$. Too many requests.</li><li>(d) $503$. Not ready yet, try again later.</li><li>Codes from $400$ mean that the caller has to change something, codes from $500$ that we have to.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Never answer $200$ with the text “error” inside. Every monitor would count it as a success.</p></div>
+{{Q:p_codes2}}
+
+<h3 id="p-layers2">What is built again?</h3>
+<p>You change one line in <code>app.py</code>. Which steps run again with this Dockerfile? How do you make it faster?</p><pre><code>FROM python:3.12-slim
+COPY . /app
+RUN pip install -r /app/requirements.txt
+CMD ["uvicorn", "app:app", "--host", "0.0.0.0"]</code></pre>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>The base image comes from the cache.</li><li><code>COPY . /app</code> contains the changed file, so this layer is new.</li><li>All layers after it are built again, also the long installation.</li><li>Better: first <code>COPY requirements.txt</code>, then <code>pip install</code>, and only then <code>COPY . /app</code>. Now a change in <code>app.py</code> costs seconds.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Rule: what rarely changes comes first. And a <code>.dockerignore</code> keeps data and secrets out of the image.</p></div>
+{{Q:p_layers2}}
+
+<h3 id="p-port">It runs, but nobody reaches it</h3>
+<p>The container runs, and the log says “Uvicorn running on http://127.0.0.1:8000”. The browser on the host gets no answer.</p><pre><code>docker run -p 9000:8000 iris-api</code></pre><p>Find the fault. Which address do you call afterwards?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li><code>-p 9000:8000</code> means: port $9000$ of the host leads to port $8000$ in the container. That is fine.</li><li>But the program only listens to $127.0.0.1$, that is, to calls from inside its own container.</li><li>Start it with <code>--host 0.0.0.0</code>.</li><li>Then call <code>http://localhost:9000</code>. The left number belongs to the host.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p><code>EXPOSE 8000</code> in the Dockerfile is only a note. It opens nothing.</p></div>
+{{Q:p_port}}
+
+<h3 id="p-mode">Batch, real time or stream?</h3>
+<ul><li>(a) Every Monday, a letter goes to customers who may leave.</li><li>(b) A card payment has to be checked before it goes through.</li><li>(c) Sensors send $5000$ values a second, and an alarm should come within seconds.</li></ul>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>(a) Batch. Compute all at once at night, when it is cheap, and store the results.</li><li>(b) Real time. Somebody is waiting for this one answer.</li><li>(c) Stream. Events arrive without end and are processed as they come. Nobody asks for a single answer.</li><li>Ask: who is waiting, and how old may the answer be?</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Real time is not “better”. It needs a service that runs day and night. If a result from last night is enough, batch is cheaper and simpler.</p></div>
+{{Q:p_mode}}
+</section>
+
 <section id="cases">
 <h2>What happened in real companies</h2>
 <h3 id="booking">Booking.com: slow answers cost bookings</h3>

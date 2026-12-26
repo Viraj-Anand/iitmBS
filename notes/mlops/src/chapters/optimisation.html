@@ -112,6 +112,41 @@ wrk.body = '{"petal_length": 4.7, "petal_width": 1.4}'</code></pre>
 {{M:debug}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-amdahl">Four times faster, but where?</h3>
+<p>A request takes $200$ milliseconds: $90$ for fetching features, $40$ for the model, $70$ for the rest. The model becomes $4$ times as fast. How long does it take now? What would halving the feature time bring?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Model: $40\to10$. New total: $170$ milliseconds, only $15\%$ less.</li><li>Even a model that takes no time leaves $160$.</li><li>Features halved: $90\to45$, total $155$. More than with the faster model.</li><li>So measure first, and start with the largest part.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>“Four times faster” refers to the part. For the user, only the total counts.</p></div>
+{{Q:p_amdahl}}
+
+<h3 id="p-small">Smaller numbers</h3>
+<p>A model has $500$ million weights in FP32. How large is it, and how large in FP16 and INT8? How do you turn the value $0.73$ into INT8, if the largest value is $1.27$?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>FP32: $4$ bytes each, $2$ GB. FP16: $1$ GB. INT8: $0.5$ GB.</li><li>INT8 goes up to $127$, so one step is $1.27/127=0.01$.</li><li>$0.73/0.01=73$. Stored is the whole number $73$.</li><li>Going back: $73\cdot0.01=0.73$. In general an error of up to half a step remains, here $0.005$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>One very large weight makes the step large for all others. This is why each channel often gets a step of its own.</p></div>
+{{Q:p_small}}
+
+<h3 id="p-law">Little’s law</h3>
+<p>$50$ requests arrive each second, and each one takes $0.2$ seconds. How many are in the system on average? One copy handles $4$ at the same time. How many copies are needed at least?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$L=\lambda W=50\cdot0.2=10$ requests at the same time.</li><li>$10/4=2.5$, so at least $3$ copies.</li><li>With exactly the minimum, every small wave makes a queue. Plan with reserve, for example $4$ or $5$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The law needs the same unit of time for both numbers. $200$ milliseconds are $0.2$ seconds.</p></div>
+{{Q:p_law}}
+
+<h3 id="p-busy">Why not use it fully?</h3>
+<p>A service needs $20$ milliseconds for a request. In a simple queue, the time in the system is $\dfrac{20}{1-u}$ with the load $u$. How long does it take at $50\%$, $80\%$, $90\%$ and $98\%$?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$50\%$: $40$ milliseconds. $80\%$: $100$. $90\%$: $200$. $98\%$: $1000$.</li><li>From $90$ to $98\%$ the load rises a little, the waiting time five times.</li><li>So keep a reserve, and refuse requests at the limit instead of letting all of them wait.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The formula is for requests that arrive at random. The numbers of a real service differ, the shape of the curve does not.</p></div>
+{{Q:p_busy}}
+
+<h3 id="p-log2">What does a log line cost?</h3>
+<p>$1000$ requests a second write $2$ KB each. How much is that in a day, and in $30$ days? What is wrong with this line?</p><pre><code>print("error for " + name + " " + card_number)</code></pre>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$1000\cdot2\cdot86400=172.8$ million KB, about $173$ GB a day. $30$ days: $5.2$ TB.</li><li>Keep all errors and only a sample of the successes, for example $1\%$.</li><li>The line has no time, no level, no number of the request, and it is plain text that no program can search.</li><li>And it stores a name and a card number. That is forbidden in an ordinary log.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Write lines as JSON, with a level and the number of the request. Then you can follow one request through all services.</p></div>
+{{Q:p_log2}}
+</section>
+
 <section id="cases">
 <h2>What happened in real companies</h2>
 <h3 id="llama">Meta: a language model on the phone</h3>

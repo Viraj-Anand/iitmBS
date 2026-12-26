@@ -157,6 +157,35 @@ store.get_online_features(
 </ul>
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-pit2">What was known at that moment?</h3>
+<p>A payment happens at 10:30. The feature “payments in the last hour” has these values. Which one goes into the training row? What if values may be at most 20 minutes old?</p><div class="scroll"><table class="nums"><thead><tr><th>Time of the value</th><th>Value</th></tr></thead><tbody><tr><th>9:50</th><td>1</td></tr><tr><th>10:05</th><td>2</td></tr><tr><th>10:35</th><td>4</td></tr></tbody></table></div>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$4$ was written at 10:35, after the payment. It must not be used.</li><li>The newest value before 10:30 is that of 10:05: $2$.</li><li>With a limit of 20 minutes, 10:05 is already 25 minutes old. The value is empty.</li><li>An empty value is correct here. In live use the model would also have nothing better.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>“The nearest value” is wrong. 10:35 is nearer than 10:05, but it lies in the future.</p></div>
+{{Q:p_pit2}}
+
+<h3 id="p-skew2">Good in the test, bad from the first hour</h3>
+<p>A model has $92\%$ in the test and $71\%$ live, from the first hour on. In training, “average basket” was computed in Python over $30$ days. The app computes it in Java over $30$ orders. What is this called, and how do you prove it and prevent it?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Training-serving skew: two programs compute different things under one name.</li><li>It is not drift. Drift needs time, this was there from the start.</li><li>Proof: log the live features and compute the same rows with the training code. Compare.</li><li>Prevention: one definition in the feature store, used for training and live.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Retraining does not help. The model learns the same offline values again and gets other ones live.</p></div>
+{{Q:p_skew2}}
+
+<h3 id="p-stores2">Two stores, two questions</h3>
+<p>Which part of Feast answers?</p><ul><li>(a) “Give me the features for $2$ million orders of last year, each as known at its time.”</li><li>(b) “Give me the features of driver $1007$ now, in $5$ milliseconds.”</li></ul><p>What does <code>feast materialize</code> do, and what does <code>feast apply</code> do?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>(a) The offline store, with <code>get_historical_features</code>. It joins point in time.</li><li>(b) The online store, with <code>get_online_features</code>. It holds only the newest value for each key.</li><li><code>materialize</code> copies the newest values from the offline to the online store.</li><li><code>apply</code> registers the definitions. It moves no data.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>After <code>apply</code> alone, the online store is empty and returns nothing. Run <code>materialize</code> regularly, or the values get old.</p></div>
+{{Q:p_stores2}}
+
+<h3 id="p-leak2">Too good to be true</h3>
+<p>A model predicts which customers will cancel. It reaches an AUC of $0.99$. The most important feature is “number of calls to the cancellation line”. What is wrong, and how do you find such features?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>People call this line because they are cancelling. The feature follows from the result.</li><li>At the moment of the prediction, weeks before, it is still $0$ for everybody.</li><li>For each feature ask: when is it written, and do I have it at the moment of the prediction?</li><li>A very good result with one dominant feature is a warning sign, not a success.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>A random split does not show this. Training and test rows have the same leak, so the test looks good as well.</p></div>
+{{Q:p_leak2}}
+</section>
+
 <section id="cases">
 <h2>How real companies got there</h2>
 <h3 id="gojek">Gojek: matching drivers and customers</h3>

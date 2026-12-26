@@ -30,7 +30,7 @@ multiq('What lets you find drift?','late','Which of these help to notice drift?'
 mcq('Why few rows mislead','size','The PSI of a stable feature with 50 rows a day jumps between 0.2 and 0.9. What do you do?',[
  ['Collect more rows per comparison, for example a week, or use fewer groups',1,'Right. With 5 rows per group, chance decides the shares.'],
  ['Retrain immediately',0,'Nothing has moved. You would only add noise.'],
- ['Raise the limit to 0.9',0,'Then you would miss real drift too.'],
+ ['Raise the limit to 0.9, so that it stays quiet',0,'Then you would miss real drift too.'],
  ['Remove the feature from the model',0,'The feature is fine. The measurement is not.']],
  'How many rows fall into each of ten groups?','PSI is never negative, so chance always pushes it up. More rows or fewer groups make the shares calm.');
 mcq('Changing sides','formula','You exchange the reference data and the new data in the PSI. What happens to the result?',[
@@ -52,19 +52,19 @@ multiq('Going back','steps','When does it help to return to the previous model v
 group('Real situations');
 mcq('Overnight','steps','On Monday at 02:00 the feature "duration" jumps from a mean of 12 to 720. All alarms are red. What is your first suspicion?',[
  ['Somebody now sends seconds instead of minutes',1,'Right. The factor is exactly 60. Repair the source.'],
- ['Customers have become very patient',0,'Not all of them, at 02:00 on the same night.'],
+ ['Customers have become very patient over the last weeks',0,'Not all of them, at 02:00 on the same night.'],
  ['Concept drift',0,'The input itself has changed, and in a suspicious way.'],
  ['The model is overfitted',0,'The model does not change its inputs.']],
  'Compute the factor.','$720/12=60$. Jumps by neat factors come from units. Retraining would teach the model the error, and the next repair would hurt a second time.');
 mcq('Only one of forty','many','One of forty features has a p-value of 0.03 today. The decisions look as usual. What do you do?',[
  ['Note it and look whether it stays red over the next days',1,'Right. Among forty stable features, about two are red by chance every day.'],
- ['Wake the person on duty',0,'After a week nobody would take the alarm seriously any more.'],
+ ['Wake the person on duty at once, whatever the hour',0,'After a week nobody would take the alarm seriously any more.'],
  ['Retrain immediately',0,'There is no sign of damage.'],
  ['Switch the monitor off',0,'Then you would miss the next real drift.']],
  'How many of forty do you expect below 0.05 if nothing has changed?','$40\\times0.05=2$. Require several days in a row, or use a stricter limit.');
 mcq('Better numbers, worse model','late','After a holiday the share of approved loans rises from 40 to 65 per cent. No labels are available yet. What is a reasonable step?',[
  ['Look at which inputs have changed, and let people check a sample of the new approvals',1,'Right. The decisions have moved, and a mistake costs money for years.'],
- ['Wait for the labels in twelve months',0,'By then thousands of loans have been paid out.'],
+ ['Wait for the labels in twelve months, because only they show the truth',0,'By then thousands of loans have been paid out.'],
  ['Celebrate the growth',0,'The model may simply not know these customers.'],
  ['Lower the learning rate',0,'Nothing is being trained at the moment.']],
  'Which sign do you have, and what does it cost to wait?','The mix of decisions is an early sign. A sample checked by people replaces the missing labels for the time being.');
@@ -72,7 +72,7 @@ mcq('Slow and quiet','when','Your monitor compares each day only with the day be
  ['Each daily step was small, so the slow drift was never seen',1,'Right. Compare with a fixed reference as well.'],
  ['PSI works only for images',0,'PSI works for all numbers and categories.'],
  ['The model has changed secretly',0,'The file is the same. The world has moved.'],
- ['There was no drift, or the monitor would be red',0,'The monitor asked the wrong question.']],
+ ['There was no drift, or the monitor would be red on at least one of the days',0,'The monitor asked the wrong question.']],
  'What does somebody notice who sees a child every day?','365 tiny steps make a long way. A fixed reference, such as the training data, shows the sum.');
 
 // ---- in the text
@@ -92,13 +92,13 @@ nm('many1',[[20,.05],[50,.05],[20,.01]],(n,a)=>({
  h:'First compute the probability that all stay green.',s:`<p>All green: $${r(1-a)}^{${n}}=${r((1-a)**n,3)}$. At least one red: $1-${r((1-a)**n,3)}=${r(1-(1-a)**n,3)}$.${1-(1-a)**n>.5?' So false alarms are the normal case.':' The stricter limit helps a lot.'}</p>`}));
 mc('big','With two million rows a day, the KS test gives p below 0.001 for every feature, every day. PSI is below 0.01 everywhere. What do you conclude?',[
  ['The differences are real but too small to matter',1,'Right. With so many rows, a test sees everything.'],
- ['All features have drifted badly',0,'Then PSI would be much larger.'],
+ ['All features have drifted badly and must be replaced',0,'Then PSI would be much larger.'],
  ['The test is programmed wrongly',0,'It does exactly what it should do.'],
  ['PSI needs even more rows',0,'Two million are more than enough.']],
  'Which of the two numbers says how large the change is?','The p-value mixes the size of the change with the number of rows. For decisions, use the size, or test a smaller sample.');
 mc('unused','The feature "favourite colour" has a PSI of 0.4. The model does not use it at all. What does this mean for the predictions?',[
  ['Nothing. But ask why it moved, because the cause may touch other features',1,'Right. It is a hint, not damage.'],
- ['The accuracy falls strongly',0,'The model does not look at this value.'],
+ ['The accuracy falls strongly, because every feature counts the same',0,'The model does not look at this value.'],
  ['The model must be retrained today',0,'It would come out the same.'],
  ['The PSI is wrong',0,'It can be right and still be unimportant.']],
  'How does the value get into the prediction?','A model can be hurt only by features it uses. That is why the importance of a feature belongs in the alarm.');
@@ -120,4 +120,12 @@ mc('first','An interviewer asks: "How do you deal with drift?" Which answer is s
  ['"I use a library that reports drift."',0,'And what do you do when it reports something?'],
  ['"With a good model there is no drift."',0,'Drift happens in the world, not in the model.']],
  'Which answer says what happens after the alarm?','Measure, understand, act. Most candidates stop after the first step.');
+// worked problems: the same kind with a twist
+const pz=(q,a,w,h,s,tol)=>({q:`<p>${q}</p>`,a,w,h,s:`<p>${s}</p>`,...(tol?{tol}:{})});
+const par=x=>x<0?`(${r(x)})`:r(x);
+const f3=x=>(+x).toFixed(3);
+nm('p_psi2',[[[.5,.5],[.7,.3]],[[.8,.2],[.6,.4]],[[.25,.25,.5],[.5,.25,.25]]],(a,b)=>{const y=a.reduce((s,q,i)=>s+(b[i]-q)*Math.log(b[i]/q),0),z=a.reduce((s,q,i)=>s+Math.abs(b[i]-q),0);return pz(`Training: $${a.join(',\\ ')}$. Now: $${b.join(',\\ ')}$. What is the PSI?`,y,[[z,'Multiply each difference by its logarithm.'],[y/Math.LN10,'Use the natural logarithm.']],'Sum of difference × ln(ratio).',`$${a.map((q,i)=>`${par(b[i]-q)}\\ln\\tfrac{${b[i]}}{${q}}`).join('+')}=${r(y)}$`)});
+mc('p_three2','All inputs are stable for months, PSI below 0.05. The share of right predictions falls from 88 to 74 per cent. What is most likely?',[['Covariate shift, because the quality has fallen',0,'The inputs have not moved.'],['Concept drift, because the same inputs now lead to other results',1,'Only the relation is left.'],['An error in the PSI, because the two cannot happen together',0,'They can.'],['Training-serving skew that began at the first release',0,'It was fine for months.']],'What is stable, and what is not?','If the inputs have not moved and the quality falls, the relation has changed.');
+nm('p_many2',[[20,5],[50,1],[200,2]],(n,a)=>pz(`$${n}$ features are tested at the level $${a}\\%$, and nothing has changed. How likely is at least one false alarm?`,1-(1-a/100)**n,[[(1-a/100)**n,'That is the chance of a quiet night.'],[Math.min(n*a/100,1),'That is the expected number, not a probability.']].filter(q=>Math.abs(q[0]-(1-(1-a/100)**n))>.006),'One minus the chance that no test rings.',`$1-${r(1-a/100)}^{${n}}=${r(1-(1-a/100)**n)}$`));
+mc('p_act','After a sudden change of the market, how do you choose the data for the new training?',[['Only the last two days, because they are the newest',0,'Too few rows, and perhaps two unusual days.'],['All data of ten years with equal weight',0,'The old world would dominate.'],['Several windows, tested on the days after each of them',1,'Let the test decide.'],['The window with the most rows, without a test',0,'Many old rows can harm.']],'New enough, but enough rows. Who decides?','Try several lengths and test each on later data. This shows which window works now.');
 };

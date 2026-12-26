@@ -157,6 +157,41 @@ spec:
 {{Q:cluster}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-scale2">How many copies?</h3>
+<p>$4$ copies run at $90\%$ CPU, and the target is $60\%$. What does the autoscaler do? What does it do at $20\%$? What if the maximum is $5$?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$\lceil4\cdot90/60\rceil=6$ copies.</li><li>At $20\%$: $\lceil4\cdot20/60\rceil=\lceil1.33\rceil=2$. But it waits some minutes before it takes copies away.</li><li>With a maximum of $5$ it stops at $5$. Then each copy runs at $4\cdot90/5=72\%$.</li><li>The percentage refers to the requested CPU, not to the whole machine. Without a request there is no percentage.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>New copies need time to load the model. If this takes three minutes, the autoscaler is too late for a sudden rush.</p></div>
+{{Q:p_scale2}}
+
+<h3 id="p-rolling2">During the update</h3>
+<p>A Deployment has $10$ copies with the usual values: <code>maxSurge</code> and <code>maxUnavailable</code> $25\%$. How many Pods exist at most, and how many answer at least? The new image cannot start. What do the users notice?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Surge is rounded up: $2.5\to3$. At most $13$ Pods.</li><li>Unavailable is rounded down: $2.5\to2$. At least $8$ answer.</li><li>The new Pods never become ready. So no more old ones are removed.</li><li>The users notice little: $8$ old copies keep working. The update hangs until <code>kubectl rollout undo</code>.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>This only works with a readiness probe. Without it, a Pod counts as ready as soon as the program starts.</p></div>
+{{Q:p_rolling2}}
+
+<h3 id="p-fit">How many fit on a machine?</h3>
+<p>A machine has $4$ CPU and $16$ GB free. A Pod requests $0.5$ CPU and $3$ GB, with a memory limit of $4$ GB. How many Pods fit? What happens to a Pod that uses $5$ GB? And to one that wants more CPU than its limit?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>CPU: $4/0.5=8$. Memory: $16/3=5.33$, so $5$.</li><li>The scarcer one decides: $5$ Pods. The sixth stays in the state Pending.</li><li>Requests count here, not limits.</li><li>More than the memory limit: the container is ended (OOMKilled) and started again.</li><li>More than the CPU limit: it is slowed down, not ended.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>If all five use $4$ GB at once, they need $20$ GB. The machine only has $16$. Requests that are too low cause trouble later.</p></div>
+{{Q:p_fit}}
+
+<h3 id="p-probe2">Which probe?</h3>
+<p>A model needs $90$ seconds to load. The liveness probe begins after $10$ seconds and gives up after three failures, one every $10$ seconds. What happens? How do you repair it?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>At $10$, $20$ and $30$ seconds the probe fails. The container is ended and started again.</li><li>It never reaches $90$ seconds. The Pod restarts for ever (CrashLoopBackOff).</li><li>Repair: a startup probe that allows for example $18$ failures, one every $10$ seconds. As long as it runs, the other probes wait.</li><li>The readiness probe sends traffic only when the model is loaded.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Liveness means “restart me”, readiness means “send me nothing for now”. An overloaded service needs the second. A restart would make it worse.</p></div>
+{{Q:p_probe2}}
+
+<h3 id="p-ways2">Four ways to go live</h3>
+<p>Rolling update, blue/green, canary or shadow?</p><ul><li>(a) You want to compare the new model on real traffic, but no customer may see its answers.</li><li>(b) $5\%$ of the customers should get the new model first.</li><li>(c) You need to switch back within a second, and money for double hardware is there.</li><li>(d) Little effort, and old and new may answer side by side for a while.</li></ul>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>(a) Shadow. Requests are copied, and the new answers are only stored.</li><li>(b) Canary. Watch, then raise the share.</li><li>(c) Blue/green. Both are complete, and a switch sends all traffic to one of them.</li><li>(d) Rolling update, the usual way of a Deployment.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>A shadow does not show how customers react to the new answers. You only see speed, errors and differences.</p></div>
+{{Q:p_ways2}}
+</section>
+
 <section id="cases">
 <h2>What happened in real companies</h2>
 <h3 id="openai">OpenAI: the monitoring tool stopped everything</h3>

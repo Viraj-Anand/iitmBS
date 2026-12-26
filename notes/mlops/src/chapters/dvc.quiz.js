@@ -12,7 +12,7 @@ num('A growing folder','cache',[[1000,2,50],[5000,1,200],[400,5,40]],(n,mb,k)=>(
 group('Understand');
 mcq('What is in a pointer','file','What does a .dvc file contain?',[
  ['The hash, the size and the path of the data',1,'Right. It names the data without holding it.'],
- ['A compressed copy of the data',0,'Then it would be large again. The data is in the cache and the remote.'],
+ ['A compressed copy of the data in a readable form',0,'Then it would be large again. The data is in the cache and the remote.'],
  ['The code that made the data',0,'Code is in Git. The steps are in dvc.yaml.'],
  ['The password of the bucket',0,'Access data must never go into Git.']],
  'It is small enough for Git.','The pointer holds the md5 hash, the size and the path. With the hash, DVC finds the right file in the cache or the remote.');
@@ -30,7 +30,7 @@ multiq('Audit after a mistake','two','Corrupted data was committed last week. Wh
  'Which one deletes the evidence?','The pointer goes back with Git, the data follows with DVC, and the graph shows what was affected. Cleaning up could delete the version you need.');
 mcq('A silent mixture','two','You run git checkout v1 and start training at once. What do you train on?',[
  ['The code of version 1 and the data of the version you had before',1,'Right. Git does not touch files that it ignores.'],
- ['Code and data of version 1',0,'The data changes only with dvc checkout.'],
+ ['Code and data of version 1, because Git brings both back',0,'The data changes only with dvc checkout.'],
  ['Nothing, because Git reports an error',0,'Git finds no problem. That is the trap.'],
  ['An empty folder',0,'The data file stays where it was.']],
  'What does .gitignore say about the data?','Git restores the pointer only. Run dvc checkout, or let the hook of dvc install do it.');
@@ -38,7 +38,7 @@ mcq('What to commit','repro','Which files of a DVC project belong into Git?',[
  ['dvc.yaml, dvc.lock, params.yaml and the .dvc files',1,'Right. Small text files that describe everything.'],
  ['The cache folder',0,'It holds the data. DVC ignores it in Git by itself.'],
  ['Only dvc.yaml',0,'Without dvc.lock you know the steps but not which versions gave the result.'],
- ['The data, but only the newest version',0,'Then old commits have no data.']],
+ ['The data, but only the newest version of each file',0,'Then old commits have no data.']],
  'Small and text, or large and binary?','The description of steps, the record of the last run, the settings and the pointers go into Git. Data and models go into the remote.');
 mcq('Embeddings','embed','You switch your document search to a better embedding model. What must happen to the stored vectors?',[
  ['They are all computed again with the new model',1,'Right. Then the index gets a new version.'],
@@ -56,7 +56,7 @@ mcq('Works on my machine','forgot','The automatic tests fail with "Checkout fail
  'What does your laptop have that a fresh machine does not?','The pointer arrived through Git, but the data was never uploaded. Run dvc push and start the tests again.');
 mcq('Storage is full','gc','The bucket is expensive, and somebody suggests dvc gc --workspace --cloud. What do you answer?',[
  ['It would delete data that other branches and tags still need',1,'Right. It keeps only what the current folder uses.'],
- ['It is safe, because Git keeps the history',0,'Git keeps the pointers. The files behind them would be gone.'],
+ ['It is safe, because Git keeps the history of all data',0,'Git keeps the pointers. The files behind them would be gone.'],
  ['It only compresses the data',0,'It deletes.'],
  ['It affects only your laptop',0,'The option --cloud reaches the shared remote.']],
  'What does "workspace" mean for the other branches?','After this command old commits point to nothing. Keep all branches and tags, or move old versions to cheaper storage.');
@@ -76,7 +76,7 @@ multi('back','A project has the tags v1 and v2. Your colleague has never had the
  'The cache is empty. Where is the data?','Git brings the pointer. dvc checkout alone would look only in the empty cache. dvc pull downloads the data from the remote and puts it in place.');
 mc('order','Which weak point would hurt most when you must find all models built from certain photos?',[
  ['Models were saved without a note on their training data',1,'Right. You cannot follow the chain backwards.'],
- ['The photos were stored in a bucket',0,'Location is no problem if it is recorded.'],
+ ['The photos were stored in a bucket in another country',0,'Location is no problem if it is recorded.'],
  ['The models had different accuracies',0,'That does not hide their origin.'],
  ['There were too many data versions',0,'Many versions are fine if each run names the one it used.']],
  'Which link is missing between a model file and its data?','A model file does not tell you what it learned from. The link has to be written down when the model is trained.');
@@ -86,4 +86,12 @@ mc('first','An interviewer asks: "How do you make a training run reproducible?" 
  ['"I save the model file."',0,'You can use it, but you cannot make it again.'],
  ['"I set a random seed."',0,'That is one part of five.']],
  'Which answer still works after the data has changed?','A result depends on code, data, settings, randomness and environment. The clean machine shows whether you forgot something.');
+// worked problems: the same kind with a twist
+const pz=(q,a,w,h,s,tol)=>({q:`<p>${q}</p>`,a,w,h,s:`<p>${s}</p>`,...(tol?{tol}:{})});
+const par=x=>x<0?`(${r(x)})`:r(x);
+const f3=x=>(+x).toFixed(3);
+mc('p_forgot2','Ravi runs git pull, but forgets the second command. What does he have now?',[['The new pointer and still the old data',1,'dvc status shows the difference.'],['The new data and still the old pointer',0,'Git brings the pointer.'],['Neither, because Git stops with an error',0,'Git does not know about the data.'],['Both, because the pointer loads the data by itself',0,'Only dvc pull or dvc checkout does that.']],'What does Git carry?','Git brings the small file. The data follow with dvc pull.');
+multi('p_back2','What does a pointer file such as train.csv.dvc contain?',[['The hash of the data',1,''],['The path of the file',1,''],['The first rows as an example',0,'No data stand in it.'],['The size',1,''],['The key for the storage',0,'Secrets never go into Git.']],'What is needed to find and check a file?','Hash, size and path. The hash is at the same time the address in the storage.');
+mc('p_rerun','In the same pipeline only check.py is changed. Which stages run?',[['All three, because the pipeline has changed',0,'Only what depends on the change runs.'],['check only',1,'Nothing before it depends on check.py.'],['train and check',0,'train does not depend on check.py.'],['None, because the data are the same',0,'check.py is a dependency of check.']],'Which stage names check.py as a dependency?','Only the last stage depends on it, and no stage follows.');
+nm('p_space',[[100,.5,5,4],[24,2,1,6],[50,1,10,3]],(n,g,c,v)=>pz(`A folder has $${n}$ files of $${g}$ GB. Each new version changes $${c}$ file${c>1?'s':''}. How many GB does the storage hold after $${v}$ versions?`,g*(n+c*(v-1)),[[g*n*v,'Unchanged files are stored only once.'],[g*(n+c*v),'The first version is already complete.']],'First version complete, then only the changed files.',`$${g}\\cdot(${n}+${c}\\cdot${v-1})=${r(g*(n+c*(v-1)))}$`));
 };

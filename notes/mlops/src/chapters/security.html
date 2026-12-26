@@ -128,6 +128,35 @@ Project example: own weekly pipeline, plan of the poisoning week (iris, 120 trai
 {{Q:planning}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-name-it">Name the attack</h3>
+<ul><li>(a) A few stickers on a stop sign, and the car reads “speed limit”.</li><li>(b) An employee marks fraud as harmless in the training data.</li><li>(c) Somebody finds out that a certain patient was in the training data.</li><li>(d) A competitor asks $2$ million questions and trains a copy with the answers.</li></ul>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>(a) Evasion: the input is changed, while the model is in use.</li><li>(b) Poisoning: the training data are changed.</li><li>(c) Membership inference, an attack on privacy.</li><li>(d) Model extraction: the model is stolen through its answers.</li><li>The first question is always: when does it happen, in training or in use?</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Poisoning is found in the data, not in the service. Limits on requests help against (d), but not against (b).</p></div>
+{{Q:p_name_it}}
+
+<h3 id="p-nudge">A small push in the right direction</h3>
+<p>A linear model has the weights $w=(0.5,\ -1,\ 2)$ and the score $0.3$. Above $0$ means “allowed”. Each input may be changed by at most $0.1$. Can an attacker turn the decision?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>He moves each input against its weight: by $-0.1$, $+0.1$ and $-0.1$.</li><li>Change of the score: $-0.1\cdot(0.5+1+2)=-0.35$.</li><li>New score: $0.3-0.35=-0.05$. The decision has turned.</li><li>A random change of the same size would mostly cancel out. The direction is what matters.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>With thousands of inputs, tiny changes add up. This is why pictures can be attacked without a visible difference.</p></div>
+{{Q:p_nudge}}
+
+<h3 id="p-protect">Which protection fits?</h3>
+<ul><li>(a) The file with the model comes from the internet.</li><li>(b) A caller sends $50$ requests a second, day and night.</li><li>(c) The answer contains the probability with $8$ decimals.</li><li>(d) Everybody in the company can write into the training data.</li></ul>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>(a) Compare the hash with that of the publisher and use a format without code, such as safetensors. A pickle file can run a program when it is loaded.</li><li>(b) A login and a limit for each caller.</li><li>(c) Give only the class, or round. Exact numbers make copying easier.</li><li>(d) Few rights to write, and a record of each change.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>No single measure is enough. Use several layers, so that one gap does not open everything.</p></div>
+{{Q:p_protect}}
+
+<h3 id="p-rate">How long does the thief need?</h3>
+<p>A copy needs about $2$ million answers. How long does it take at $50$ requests a second without a limit? How long with a limit of $1000$ a day for each account? He has $20$ accounts.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$2000000/50=40000$ seconds, about $11$ hours.</li><li>With one account: $2000$ days.</li><li>With $20$ accounts: $100$ days. Long enough to notice him.</li><li>So count not only for each account, but look for groups of accounts that ask alike.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>A limit does not make the theft impossible. It makes it slow, expensive and visible.</p></div>
+{{Q:p_rate}}
+</section>
+
 <section id="cases">
 <h2>What happened in real companies</h2>
 <h3 id="tay">Tay: a chatbot learns from everybody</h3>

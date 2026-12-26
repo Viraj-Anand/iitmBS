@@ -17,10 +17,13 @@ type DirectoryRow = {
 type AiUsageRow = { user_id: string; name: string | null; email: string | null; day: string; hits: number };
 type Suggestion = { id: string; kind: string; status: string; course_code: string; created_at: string };
 type Finding = { id: string; location: string; label: string; checked_at: string; reviewed: boolean };
+type FeedbackRow = { status?: string };
 type CatalogPaper = { code: string; parseStatus: string };
 
 const field = "min-w-0 max-w-full rounded-lg border border-line bg-canvas px-2.5 py-1.5 text-sm";
 const button = "rounded-lg border border-line px-3 py-1.5 text-sm hover:bg-hover disabled:opacity-50";
+const PAGE_SIZE = 25;
+const FIRST_COURSES = 10;
 
 function fmtDate(iso: string) {
   try { return new Date(iso).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }); }
@@ -36,26 +39,33 @@ export function AdminPanel() {
   const [suggestions, setSuggestions] = useState<Suggestion[] | null>(null);
   const [findings, setFindings] = useState<Finding[] | null>(null);
   const [catalog, setCatalog] = useState<CatalogPaper[] | null>(null);
-  const [error, setError] = useState("");
+  const [feedback, setFeedback] = useState<FeedbackRow[] | null>(null);
+  const [errors, setErrors] = useState<Record<string, string>>({});
   const [search, setSearch] = useState("");
+  const [roleFilter, setRoleFilter] = useState("");
+  const [page, setPage] = useState(0);
+  const [allCourses, setAllCourses] = useState(false);
   const [working, setWorking] = useState<string | null>(null);
 
   useEffect(() => {
     if (!client || !isAdmin) return;
     let live = true;
     async function load() {
-      const [dir, ai, sugg, find] = await Promise.all([
+      const [dir, ai, sugg, find, feed] = await Promise.all([
         client!.rpc("admin_user_directory"),
         client!.rpc("admin_ai_usage_summary"),
         client!.from("suggestions").select("id, kind, status, course_code, created_at").eq("status", "pending").order("created_at").limit(200),
         client!.from("link_check_findings").select("id, location, label, checked_at, reviewed").eq("active", true).eq("reviewed", false).order("checked_at", { ascending: false }).limit(200),
+        client!.rpc("moderate_site_feedback_list"),
       ]);
       if (!live) return;
-      if (dir.error) setError(dir.error.message);
-      else setDirectory((dir.data as DirectoryRow[]) || []);
-      if (!ai.error) setAiUsage((ai.data as AiUsageRow[]) || []);
-      if (!sugg.error) setSuggestions((sugg.data as Suggestion[]) || []);
-      if (!find.error) setFindings((find.data as Finding[]) || []);
+      const failed: Record<string, string> = {};
+      if (dir.error) failed.users = dir.error.message; else setDirectory((dir.data as DirectoryRow[]) || []);
+      if (ai.error) failed.ai = ai.error.message; else setAiUsage((ai.data as AiUsageRow[]) || []);
+      if (sugg.error) failed.reports = sugg.error.message; else setSuggestions((sugg.data as Suggestion[]) || []);
+      if (find.error) failed.links = find.error.message; else setFindings((find.data as Finding[]) || []);
+      if (feed.error) failed.feedback = feed.error.message; else setFeedback((feed.data as FeedbackRow[]) || []);
+      setErrors((old) => ({ ...(old.pyq ? { pyq: old.pyq } : {}), ...failed }));
     }
     void load();
     return () => { live = false; };
@@ -65,40 +75,42 @@ export function AdminPanel() {
     if (!isAdmin) return;
     let live = true;
     fetch(`${pyqCatalogUrl()}?v=${Date.now()}`)
-      .then((res) => res.json())
+      .then((res) => { if (!res.ok) throw new Error("status " + res.status); return res.json(); })
       .then((data) => { if (live) setCatalog(Array.isArray(data.papers) ? data.papers : []); })
-      .catch(() => { if (live) setCatalog([]); });
+      .catch(() => { if (live) setErrors((old) => ({ ...old, pyq: "The list of papers could not be loaded." })); });
     return () => { live = false; };
   }, [isAdmin]);
 
   const filteredDirectory = useMemo(() => {
     if (!directory) return [];
     const q = search.trim().toLowerCase();
-    if (!q) return directory;
-    return directory.filter((row) => (row.name || "").toLowerCase().includes(q) || (row.email || "").toLowerCase().includes(q));
-  }, [directory, search]);
+    return directory.filter((row) => (!roleFilter || row.role === roleFilter)
+      && (!q || (row.name || "").toLowerCase().includes(q) || (row.email || "").toLowerCase().includes(q)));
+  }, [directory, search, roleFilter]);
+  const lastPage = Math.max(0, Math.ceil(filteredDirectory.length / PAGE_SIZE) - 1);
+  const firstRow = Math.min(page, lastPage) * PAGE_SIZE;
+  const shownUsers = filteredDirectory.slice(firstRow, firstRow + PAGE_SIZE);
 
   const pyqCoverage = useMemo(() => {
     if (!catalog) return [];
-    const byCode = new Map<string, { ok: number; needsReview: number; listed: number }>();
+    const byCode = new Map<string, { ready: number; pdfOnly: number }>();
     for (const paper of catalog) {
-      const row = byCode.get(paper.code) || { ok: 0, needsReview: 0, listed: 0 };
-      if (paper.parseStatus === "ok") row.ok += 1;
-      else if (paper.parseStatus === "needs_review") row.needsReview += 1;
-      else row.listed += 1;
+      const row = byCode.get(paper.code) || { ready: 0, pdfOnly: 0 };
+      if (paper.parseStatus === "ok") row.ready += 1;
+      else row.pdfOnly += 1;
       byCode.set(paper.code, row);
     }
     return [...byCode.entries()]
-      .map(([code, row]) => ({ code, ...row, total: row.ok + row.needsReview + row.listed }))
-      .sort((a, b) => (b.needsReview + b.listed) / b.total - (a.needsReview + a.listed) / a.total);
+      .map(([code, row]) => ({ code, ...row, total: row.ready + row.pdfOnly }))
+      .sort((a, b) => b.pdfOnly - a.pdfOnly || (a.code < b.code ? -1 : 1));
   }, [catalog]);
 
   const aiUsageByUser = useMemo(() => {
     if (!aiUsage) return [];
     const today = new Date().toISOString().slice(0, 10);
-    const byUser = new Map<string, { name: string | null; email: string | null; today: number; total: number }>();
+    const byUser = new Map<string, { id: string; name: string | null; email: string | null; today: number; total: number }>();
     for (const row of aiUsage) {
-      const entry = byUser.get(row.user_id) || { name: row.name, email: row.email, today: 0, total: 0 };
+      const entry = byUser.get(row.user_id) || { id: row.user_id, name: row.name, email: row.email, today: 0, total: 0 };
       entry.total += row.hits;
       if (row.day === today) entry.today += row.hits;
       byUser.set(row.user_id, entry);
@@ -106,13 +118,21 @@ export function AdminPanel() {
     return [...byUser.values()].sort((a, b) => b.total - a.total);
   }, [aiUsage]);
 
-  async function setRole(id: string, role: "student" | "moderator" | "admin") {
+  async function setRole(row: DirectoryRow, role: DirectoryRow["role"]) {
     if (!client) return;
-    setWorking(id);
-    const { error: updateError } = await client.from("profiles").update({ role }).eq("id", id);
+    const rights = {
+      admin: "Admins can see every email address and change roles.",
+      moderator: "Moderators can review reports and site feedback.",
+      student: "This account will lose its extra rights.",
+    }[role];
+    if (!confirm(`Change ${row.name || row.email || "this account"} from ${row.role} to ${role}?\n\n${rights}`)) return;
+    setWorking(row.id);
+    const { data, error } = await client.from("profiles").update({ role }).eq("id", row.id).select("id");
     setWorking(null);
-    if (updateError) { setError(updateError.message); return; }
-    setDirectory((rows) => rows && rows.map((row) => (row.id === id ? { ...row, role } : row)));
+    const failed = error?.message || (data?.length ? "" : "The role was not changed.");
+    setErrors((old) => ({ ...old, users: failed }));
+    if (failed) return;
+    setDirectory((rows) => rows && rows.map((r) => (r.id === row.id ? { ...r, role } : r)));
   }
 
   if (!ready) return <p className="text-sm text-muted">Loading…</p>;
@@ -129,118 +149,139 @@ export function AdminPanel() {
   if (!profile) return <p className="text-sm text-muted">Loading…</p>;
   if (!isAdmin) return <p>Your account does not have admin access.</p>;
 
+  const h2 = "font-sans text-lg font-semibold text-heading";
+  const th = "py-1.5 pr-3 font-medium";
+  const td = "py-1.5 pr-3";
+  const failed = (key: string) => errors[key] ? <p className="mt-2 text-sm text-red-500" role="alert">Could not load: {errors[key]}</p> : null;
+  const waiting = (key: string, value: unknown) => value === null && !errors[key] ? <p className="mt-2 text-sm text-muted">Loading…</p> : null;
+  const newFeedback = feedback?.filter((row) => row.status === "new").length ?? 0;
+  const backlog = [
+    { key: "reports", label: "Student reports", count: suggestions?.length },
+    { key: "links", label: "Broken links found by the weekly check", count: findings?.length },
+    { key: "feedback", label: "Site feedback", count: feedback ? newFeedback : undefined },
+  ];
+
   return (
     <div>
-      <PageHeading title="Admin" description="Signed-in users, and a few operational dashboards. Admin only." />
-      {error && <p className="mt-2 text-sm text-muted" role="status">{error}</p>}
+      <PageHeading title="Admin" description="What needs attention, how the site is used, and who has an account." />
 
-      <section className="mt-6" aria-labelledby="admin-users">
-        <h2 id="admin-users" className="font-sans text-lg font-semibold text-heading">
-          Users {directory && <span className="font-normal text-muted">({directory.length})</span>}
-        </h2>
-        <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search by name or email" aria-label="Search users" className={`${field} mt-2 w-full max-w-sm`} />
-        <div className="mt-2 overflow-x-auto">
-          <table className="w-full min-w-[640px] text-left text-sm">
-            <thead>
-              <tr className="border-b border-line text-muted">
-                <th className="py-1.5 pr-3 font-medium">Name</th>
-                <th className="py-1.5 pr-3 font-medium">Email</th>
-                <th className="py-1.5 pr-3 font-medium">Role</th>
-                <th className="py-1.5 pr-3 font-medium">IITM</th>
-                <th className="py-1.5 pr-3 font-medium">Courses</th>
-                <th className="py-1.5 pr-3 font-medium">Joined</th>
-              </tr>
-            </thead>
-            <tbody>
-              {filteredDirectory.map((row) => (
-                <tr key={row.id} className="border-b border-line">
-                  <td className="py-1.5 pr-3">{row.name || "—"}</td>
-                  <td className="py-1.5 pr-3 [overflow-wrap:anywhere]">{row.email || "—"}</td>
-                  <td className="py-1.5 pr-3">
-                    <select value={row.role} disabled={working === row.id || row.id === user.id}
-                      onChange={(e) => setRole(row.id, e.target.value as DirectoryRow["role"])} className={field}>
-                      <option value="student">student</option>
-                      <option value="moderator">moderator</option>
-                      <option value="admin">admin</option>
-                    </select>
-                  </td>
-                  <td className="py-1.5 pr-3">{row.is_iitm ? "Yes" : "—"}</td>
-                  <td className="py-1.5 pr-3">{row.enrollment_count}</td>
-                  <td className="py-1.5 pr-3 whitespace-nowrap">{fmtDate(row.created_at)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          {directory && !filteredDirectory.length && <p className="mt-2 text-sm text-muted">No users match.</p>}
-        </div>
-      </section>
-
-      <section className="mt-8" aria-labelledby="admin-mod">
-        <h2 id="admin-mod" className="font-sans text-lg font-semibold text-heading">Moderation backlog</h2>
-        <p className="mt-1 text-sm text-muted">
-          {suggestions ? `${suggestions.length} pending student report${suggestions.length === 1 ? "" : "s"}` : "Loading…"}
-          {findings ? `, ${findings.length} unreviewed automated link finding${findings.length === 1 ? "" : "s"}.` : ""}
-        </p>
+      <section className="mt-6" aria-labelledby="admin-mod">
+        <h2 id="admin-mod" className={h2}>Waiting for a moderator</h2>
+        <ul className="mt-2 max-w-md divide-y divide-line border-y border-line text-sm">
+          {backlog.map((item) => (
+            <li key={item.key} className="flex justify-between gap-3 py-2">
+              <span>{item.label}</span>
+              <span className={errors[item.key] ? "text-red-500" : item.count ? "font-semibold text-heading" : "text-muted"}>
+                {errors[item.key] ? "Could not load" : item.count === undefined ? "Loading…" : item.count || "None"}
+              </span>
+            </li>
+          ))}
+        </ul>
         {suggestions && suggestions[0] && (
-          <p className="mt-1 text-xs text-muted">Oldest pending: {fmtDate(suggestions[0].created_at)} · {suggestions[0].course_code} · {suggestions[0].kind}</p>
+          <p className="mt-1 text-xs text-muted">Oldest report: {fmtDate(suggestions[0].created_at)} · {suggestions[0].course_code} · {suggestions[0].kind.replaceAll("_", " ")}</p>
         )}
-        <a href="/moderate/" className="mt-2 inline-block text-sm text-accent hover:underline">Open the moderation queue</a>
+        <a href="/moderate/" className="mt-2 inline-block text-sm text-accent hover:underline">Open the moderator page</a>
       </section>
 
       <section className="mt-8" aria-labelledby="admin-ai">
-        <h2 id="admin-ai" className="font-sans text-lg font-semibold text-heading">Ask AI tutor usage (last 30 days)</h2>
-        <div className="mt-2 overflow-x-auto">
-          <table className="w-full min-w-[480px] text-left text-sm">
-            <thead>
-              <tr className="border-b border-line text-muted">
-                <th className="py-1.5 pr-3 font-medium">Name</th>
-                <th className="py-1.5 pr-3 font-medium">Email</th>
-                <th className="py-1.5 pr-3 font-medium">Today</th>
-                <th className="py-1.5 pr-3 font-medium">30-day total</th>
-              </tr>
-            </thead>
+        <h2 id="admin-ai" className={h2}>Ask AI, last 30 days</h2>
+        <p className="mt-1 text-sm text-muted">Questions per person. A new day starts at 5:30 am India time.</p>
+        {failed("ai")}{waiting("ai", aiUsage)}
+        {aiUsage && (aiUsageByUser.length ? (
+          <table className="mt-2 w-full max-w-2xl text-left text-sm">
+            <thead><tr className="border-b border-line text-muted"><th className={th}>Name</th><th className={th}>Today</th><th className={th}>30 days</th></tr></thead>
             <tbody>
               {aiUsageByUser.map((row) => (
-                <tr key={row.email || row.name} className="border-b border-line">
-                  <td className="py-1.5 pr-3">{row.name || "—"}</td>
-                  <td className="py-1.5 pr-3 [overflow-wrap:anywhere]">{row.email || "—"}</td>
-                  <td className="py-1.5 pr-3">{row.today}</td>
-                  <td className="py-1.5 pr-3">{row.total}</td>
+                <tr key={row.id} className="border-b border-line">
+                  <td className={td}>{row.name || "—"}<span className="block text-xs text-muted [overflow-wrap:anywhere]">{row.email}</span></td>
+                  <td className={td}>{row.today}</td>
+                  <td className={td}>{row.total}</td>
                 </tr>
               ))}
             </tbody>
           </table>
-          {aiUsage && !aiUsageByUser.length && <p className="mt-2 text-sm text-muted">No usage in the last 30 days.</p>}
-        </div>
+        ) : <p className="mt-2 text-sm text-muted">No questions in the last 30 days.</p>)}
       </section>
 
       <section className="mt-8" aria-labelledby="admin-pyq">
-        <h2 id="admin-pyq" className="font-sans text-lg font-semibold text-heading">PYQ coverage by course</h2>
-        <p className="mt-1 text-sm text-muted">Courses with the most unkeyed papers first.</p>
-        <div className="mt-2 overflow-x-auto">
-          <table className="w-full min-w-[420px] text-left text-sm">
-            <thead>
-              <tr className="border-b border-line text-muted">
-                <th className="py-1.5 pr-3 font-medium">Course</th>
-                <th className="py-1.5 pr-3 font-medium">Ready</th>
-                <th className="py-1.5 pr-3 font-medium">Needs review</th>
-                <th className="py-1.5 pr-3 font-medium">Not parsed</th>
-                <th className="py-1.5 pr-3 font-medium">Total</th>
-              </tr>
-            </thead>
-            <tbody>
-              {pyqCoverage.slice(0, 30).map((row) => (
-                <tr key={row.code} className="border-b border-line">
-                  <td className="py-1.5 pr-3">{row.code}</td>
-                  <td className="py-1.5 pr-3">{row.ok}</td>
-                  <td className="py-1.5 pr-3">{row.needsReview}</td>
-                  <td className="py-1.5 pr-3">{row.listed}</td>
-                  <td className="py-1.5 pr-3">{row.total}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <h2 id="admin-pyq" className={h2}>Past papers by course</h2>
+        <p className="mt-1 text-sm text-muted">Courses with the most papers that open only as a PDF come first.</p>
+        {failed("pyq")}{waiting("pyq", catalog)}
+        {catalog && (
+          <>
+            <table className="mt-2 w-full max-w-2xl text-left text-sm">
+              <thead><tr className="border-b border-line text-muted"><th className={th}>Course</th><th className={th}>Practice ready</th><th className={th}>PDF only</th><th className={th}>All papers</th></tr></thead>
+              <tbody>
+                {(allCourses ? pyqCoverage : pyqCoverage.slice(0, FIRST_COURSES)).map((row) => (
+                  <tr key={row.code} className="border-b border-line">
+                    <td className={td}>{row.code}</td><td className={td}>{row.ready}</td><td className={td}>{row.pdfOnly}</td><td className={td}>{row.total}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {pyqCoverage.length > FIRST_COURSES && (
+              <button type="button" aria-expanded={allCourses} className={`${button} mt-3`} onClick={() => setAllCourses(!allCourses)}>
+                {allCourses ? "Show fewer courses" : "Show all courses"}
+              </button>
+            )}
+          </>
+        )}
+      </section>
+
+      <section className="mt-8" aria-labelledby="admin-users">
+        <h2 id="admin-users" className={h2}>Users</h2>
+        <div className="mt-2 flex flex-wrap gap-2">
+          <input value={search} onChange={(e) => { setSearch(e.target.value); setPage(0); }} placeholder="Search by name or email" aria-label="Search users" className={`${field} w-full sm:w-72`} />
+          <select value={roleFilter} onChange={(e) => { setRoleFilter(e.target.value); setPage(0); }} aria-label="Role" className={field}>
+            <option value="">All roles</option>
+            <option value="student">Students</option>
+            <option value="moderator">Moderators</option>
+            <option value="admin">Admins</option>
+          </select>
         </div>
+        {errors.users && <p className="mt-2 text-sm text-red-500" role="alert">{errors.users}</p>}
+        {waiting("users", directory)}
+        {directory && (shownUsers.length ? (
+          <>
+            <table className="mt-2 w-full text-left text-sm">
+              <thead>
+                <tr className="border-b border-line text-muted">
+                  <th className={th}>Name</th><th className={th}>Role</th>
+                  <th className={`${th} hidden md:table-cell`}>IITM</th><th className={`${th} hidden md:table-cell`}>Courses</th><th className={`${th} hidden md:table-cell`}>Joined</th>
+                </tr>
+              </thead>
+              <tbody>
+                {shownUsers.map((row) => (
+                  <tr key={row.id} className="border-b border-line">
+                    <td className={td}>
+                      {row.name || "—"}
+                      <span className="block text-xs text-muted [overflow-wrap:anywhere]">{row.email || "—"}</span>
+                      <span className="block text-xs text-muted md:hidden">
+                        {row.is_iitm && "IITM · "}{row.enrollment_count} {row.enrollment_count === 1 ? "course" : "courses"} · {fmtDate(row.created_at)}
+                      </span>
+                    </td>
+                    <td className={td}>
+                      <select value={row.role} disabled={working === row.id || row.id === user.id} aria-label={`Role of ${row.name || row.email}`}
+                        onChange={(e) => void setRole(row, e.target.value as DirectoryRow["role"])} className={field}>
+                        <option value="student">student</option>
+                        <option value="moderator">moderator</option>
+                        <option value="admin">admin</option>
+                      </select>
+                    </td>
+                    <td className={`${td} hidden md:table-cell`}>{row.is_iitm ? "Yes" : "—"}</td>
+                    <td className={`${td} hidden md:table-cell`}>{row.enrollment_count}</td>
+                    <td className={`${td} hidden whitespace-nowrap md:table-cell`}>{fmtDate(row.created_at)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <div className="mt-3 flex flex-wrap items-center gap-3 text-sm">
+              <button type="button" className={button} disabled={firstRow === 0} onClick={() => setPage(firstRow / PAGE_SIZE - 1)}>Previous</button>
+              <span className="text-muted" role="status">{firstRow + 1} to {firstRow + shownUsers.length} of {filteredDirectory.length}</span>
+              <button type="button" className={button} disabled={firstRow / PAGE_SIZE >= lastPage} onClick={() => setPage(firstRow / PAGE_SIZE + 1)}>Next</button>
+            </div>
+          </>
+        ) : <p className="mt-2 text-sm text-muted">No users match.</p>)}
       </section>
     </div>
   );

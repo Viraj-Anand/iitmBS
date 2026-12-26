@@ -6,7 +6,7 @@ const mem={
  share:'One error for everybody, each in proportion to its trace.',
  views:'Forward explains it, backward computes it.',
  maze:'One step teaches the last pair. Traces teach the path.',
- cut:'Explore, and Q-learning cuts the trace.'};
+ cut:'A move that is not greedy, and Q-learning cuts the trace.'};
 module.exports={mem,
 sheet:[
  ['Returns',[

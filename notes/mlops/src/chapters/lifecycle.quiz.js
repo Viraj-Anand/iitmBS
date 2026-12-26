@@ -87,12 +87,12 @@ mc('pattern','A weather service trains a small model every night. The training d
  ['Both are equally good',0,'Look at the frequency and at the access to the data.'],
  ['No environments are needed for small models',0,'Small models can be wrong too.']],
  'How often is it trained, and where is the data?','Automatic training next to the protected data is the strength of deploy code.');
-mc('signature','A client sends the columns of a request with one column missing. The model was saved with a signature. What happens with MLflow?',[
+mc('signature','A client sends the columns of a request with one required column missing. The model was saved with a signature. What happens with MLflow?',[
  ['The request is refused with an error that names the problem',1,'Right. An error is better than a wrong answer.'],
  ['MLflow fills the column with zeros and writes a warning',0,'It does not invent values.'],
  ['The model gives a less certain answer',0,'It is not even asked.'],
  ['Nothing, a signature is only documentation',0,'MLflow checks it before each prediction.']],
- 'What is a contract good for?','The signature lists names and types. A missing column breaks the contract, so the request fails early and visibly.');
+ 'What is a contract good for?','The signature lists names and types. A missing required column breaks the contract, so the request fails early and visibly.');
 nm('rollback',[[1200,.03,.01,45],[300,.08,.02,120],[5000,.015,.005,30]],(n,b,g,t)=>({
  q:`<p>A service answers ${n} requests a minute. The new version is wrong in ${r(b*100)} per cent of the cases, the old one in ${r(g*100)} per cent. You need ${t} minutes to go back. How many additional wrong answers does this cause?</p>`,a:n*t*(b-g),
  w:[[n*t*b,'Some of these would have been wrong with the old version too.'],[n*(b-g),'That is one minute.']],

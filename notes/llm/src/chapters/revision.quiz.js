@@ -44,7 +44,7 @@ mcq('Two adapters','assistant:start','You have one model and two LoRA files, one
  ['The large model once, and for each question its small file',1,'Right. That is the advantage of keeping them apart.'],['Two complete models',0,'That would double the memory.'],['Both files added together for each customer',0,'The result would be neither.'],['Only the small files',0,'They are only the change.']],
  'What is W plus BA?','If only one task is needed, add it once and answer without extra cost.');
 group('Real situations');
-mcq('An error that is none','decoding:degen','Your model writes "and then and then and then". The settings: temperature 0. What do you try first?',[
+mcq('An error that is none','decoding:surprise','Your model writes "and then and then and then". The settings: temperature 0. What do you try first?',[
  ['Draw with top-p instead of always taking the best',1,'Right. The loop comes from always choosing the most probable.'],['A larger model',0,'It helps a little, but the cause is the choice.'],['Train again',0,'Far too much for a setting.'],['Raise the maximum length so that the text can end by itself',0,'Then the loop becomes longer.']],
  'What makes "and then" ever more probable?','A penalty for repetition helps too, but it also hits words that have to be repeated.');
 mcq('Too good to be true','datasets:leak','Your model solves 95 per cent of a public test and 60 per cent of your own new tasks. What do you suspect?',[

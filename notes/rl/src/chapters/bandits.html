@@ -84,7 +84,7 @@ $$\sum_{n=1}^{\infty}\alpha_n=\infty\qquad\text{and}\qquad\sum_{n=1}^{\infty}\al
 <p>where the temperature ($\tau$) is positive. A high temperature makes all arms nearly equally likely. A low one makes the choice nearly greedy. The exponential is there because estimates can be negative, and a probability cannot.</p>
 <div class="demo" id="d-prob"><h4>From estimates to probabilities</h4><p class="hint">Move the estimates and watch the two rules disagree. Epsilon-greedy only sees which arm is highest. Softmax sees by how much.</p><div class="body"></div></div>
 <p>Only differences between estimates matter: adding the same number to all of them changes nothing. With two arms, softmax becomes the sigmoid of the difference divided by the temperature. For estimates 3 and 1 at temperature 1, the first arm gets $1/(1+e^{-2})=0.881$.</p>
-<p>With $\varepsilon$ fixed above zero, every arm is tried infinitely often, so every estimate converges to its true value and the greedy arm is eventually the best one. The same holds for softmax if the temperature does not fall too fast. Cool it too quickly and it freezes onto whichever arm looks best at that moment.</p>
+<p>With $\varepsilon$ fixed above zero, every arm is tried infinitely often, so every estimate that averages its rewards converges to its true value, and the greedy arm is eventually the best one. The same holds for softmax if the temperature does not fall too fast. Cool it too quickly and it freezes onto whichever arm looks best at that moment.</p>
 
 {{Q:softmax}}
 <adv><h3 id="optimistic">Optimistic starting values</h3>

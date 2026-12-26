@@ -29,7 +29,7 @@
 <h3 id="primitive">A single action is an option too</h3>
 <p>It can start wherever the action is allowed, it does this one action, and then it always stops ($\beta=1$). So you can put single actions and longer options into one list and let the agent choose from all of them.</p>
 <h3 id="markov">Does it need a memory?</h3>
-<p>In a Markov option, the next move depends only on the current state. In a semi-Markov option, it may also depend on what has happened since the option started. “Three steps forward, then right” is of the second kind, because the agent has to count.</p>
+<p>In a Markov option, the next move and the chance of stopping depend only on the current state. In a semi-Markov option, they may also depend on what has happened since the option started. “Three steps forward, then right” is of the second kind, because the agent has to count.</p>
 <p>The test: could two runs of the option do different things in the same place, only because they started somewhere else? Then it is not Markov.</p>
 {{Q:option}}
 </section>

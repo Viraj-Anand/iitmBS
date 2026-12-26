@@ -131,7 +131,7 @@ Project example: own week 10 token counts (61 in and 2 out, 73 in and 6 out, bot
 <p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
 
 <h3 id="p-bill2">What does it cost?</h3>
-<p>A bot has $50000$ conversations a month, each with $4000$ input and $500$ output tokens. Prices for a million tokens: input $1$ dollars, output $4$ dollars. What does a month cost? What do you save if $3000$ of the input tokens are always the same and cost a tenth from the cache?</p>
+<p>A bot has $50000$ conversations a month, each with $4000$ input and $500$ output tokens. Prices for a million tokens: input 1 dollar, output 4 dollars. What does a month cost? What do you save if $3000$ of the input tokens are always the same and cost a tenth from the cache?</p>
 <details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Input: $50000\cdot4000=200$ million tokens: $200$ dollars.</li><li>Output: $50000\cdot500=25$ million: $100$ dollars. Total $300$ dollars.</li><li>Same part: $150$ million tokens. Instead of $150$ dollars they cost $15$ dollars.</li><li>Saved: $135$ dollars. The new bill is $165$ dollars.</li></ol></details>
 <div class="warn"><h4>Common mistake</h4><p>Each round of a chat sends the whole conversation again. Long chats get expensive through their input, not through the answers.</p></div>
 {{Q:p_bill2}}

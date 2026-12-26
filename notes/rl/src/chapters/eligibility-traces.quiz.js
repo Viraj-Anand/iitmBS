@@ -87,7 +87,7 @@ nm('pairs',[[16,1],[16,10],[7,12]],(T,n)=>({
  q:`<p>All values are 0 and only the goal pays. The first episode reaches the goal after ${T} steps and never visits a pair twice. How many pairs does ${n===1?'one-step SARSA':n+'-step SARSA'} change?</p>`,a:Math.min(T,n),
  w:[[T===Math.min(T,n)?NaN:T,'Only pairs whose target contains the goal are changed.'],[n>T?n:NaN,'The episode has fewer steps than that.'],[n-1>0&&n<=T?n-1:NaN,'Count the last pair too. It gets the reward directly.']],
  h:'Which targets contain the reward?',s:`<p>A pair changes if the reward lies within the next ${n===1?'step':n+' steps'}. ${n>T?`The episode has only ${T} steps, so all ${T} pairs change.`:`That is true for the last ${n===1?'pair':n+' pairs'}.`} With traces, all ${T} would change, the early ones less.</p>`}));
-mc('cut','The agent explores in step 5 of an episode. Why does Q-learning with traces forget the traces of steps 1 to 4?',[
+mc('cut','In step 5 of an episode the agent explores and takes an action that is not greedy. Why does Q-learning with traces forget the traces of steps 1 to 4?',[
  ['To save memory',0,'The table of traces keeps its size.'],
  ['Because the greedy policy would not have gone this way',1,'What follows says nothing about its values.'],
  ['Because the values of steps 1 to 4 are already right',0,'They may be far from right.'],

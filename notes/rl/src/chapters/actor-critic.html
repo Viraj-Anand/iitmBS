@@ -86,7 +86,7 @@ $$y=R+\gamma\,\hat q\big(S',\ \mu_{\theta'}(S');\ \mathbf w'\big)$$
 $$\rho=\frac{\pi_{\text{new}}(a\mid s)}{\pi_{\text{old}}(a\mid s)}$$
 <p>This is importance sampling again. The average of $\rho$ times the advantage estimates how much better the new policy will be than the old one. The states still come from the old policy, so this holds only as long as the two stay close.</p>
 <h3 id="trpo">TRPO: a hard limit</h3>
-<p>Trust region policy optimisation makes this average as large as possible, but does not let the policies differ by more than a fixed amount. The difference is measured by the KL divergence. It computes a step, checks the true difference, and halves the step until everything fits. That works well, but it is complicated.</p>
+<p>Trust region policy optimisation makes this average as large as possible, but does not let the policies differ by more than a fixed amount on average. The difference is measured by the KL divergence, averaged over the states that were visited. It computes a step, checks the true difference, and halves the step until everything fits. That works well, but it is complicated.</p>
 <h3 id="ppo">PPO: clip it</h3>
 <p>Proximal policy optimisation is simpler. It takes away the reward for going too far:</p>
 <div class="key">$$\min\Big(\rho\,\hat A,\ \ \text{clip}(\rho,\,1-\epsilon,\,1+\epsilon)\,\hat A\Big)$$</div>

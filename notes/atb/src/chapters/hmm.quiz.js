@@ -21,7 +21,7 @@ group('Compute');
 num('Probability of a history','parts',[[['6','6'],[1,1]],[['1','6'],[0,1]],[['6','2'],[1,1]]],(x,st)=>{
  let p=CAS.p[st[0]]*CAS.B[st[0]][CAS.E.indexOf(x[0])];for(let t=1;t<x.length;t++)p*=CAS.A[st[t-1]][st[t]]*CAS.B[st[t]][CAS.E.indexOf(x[t])];
  return{q:`<p>What is the probability of the rolls ${x.join(' ')} together with the dice ${st.map(s=>CAS.S[s]).join(', ')}?</p>`,a:p,tol:Math.max(p*.03,.0006),
-  w:[[p/CAS.p[st[0]],'The choice of the first die counts too.']],h:'One move and one emission per step, and the start.',s:`<p>${r(p,6)}.</p>`}});
+  w:[[p/CAS.p[st[0]],'The choice of the first die counts too.']],h:'The start, then one emission per roll and one move between two rolls.',s:`<p>${r(p,6)}.</p>`}});
 num('Comparing two histories','idea',[[['6','6','6']],[['6','1','6']],[['5','6','6']]],x=>{
  const all=[[1,1,1],[0,0,0]].map(st=>{let p=CAS.p[st[0]]*CAS.B[st[0]][CAS.E.indexOf(x[0])];for(let t=1;t<x.length;t++)p*=CAS.A[st[t-1]][st[t]]*CAS.B[st[t]][CAS.E.indexOf(x[t])];return p});
  return{q:`<p>For the rolls ${x.join(' ')}, how many times more probable is "loaded all three times" than "fair all three times"?</p>`,a:all[0]/all[1],tol:all[0]/all[1]*.03,

@@ -110,7 +110,7 @@ PyTorch: pytorch.org/blog/accelerating-large-language-models (nanoGPT on 8 A100:
 
 <h3 id="p-true2">What does it do, and what not?</h3>
 <ul><li>(a) It leaves out unimportant scores.</li><li>(b) It computes the table a second time in the backward pass.</li><li>(c) It joins several steps, so that data are loaded once.</li><li>(d) It needs fewer calculations.</li></ul><p>Which are true?</p>
-<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>(a) is false. All scores are computed. The result is exact.</li><li>(b) is true. Computing a tile again is faster than storing and fetching it.</li><li>(c) is true. This is called kernel fusion.</li><li>(d) is false. It computes a little more, but it moves far fewer data. This is why it is faster.</li></ol></details>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>(a) is false. All scores are computed. The result is exact.</li><li>(b) is true. Computing a tile again is faster than fetching it when the memory is the bottleneck.</li><li>(c) is true. This is called kernel fusion.</li><li>(d) is false. It computes a little more, but it moves far fewer data. On a GPU, where the memory is usually the bottleneck, this makes it faster.</li></ol></details>
 <div class="warn"><h4>Common mistake</h4><p>“Aware of input and output” refers to the traffic between the large, slow memory and the small, fast one, not to files on a disk.</p></div>
 {{Q:p_true2}}
 </section>

@@ -11,7 +11,7 @@ num('Missing rows','phe',[[52000,49400],[8000,7600],[120000,118800]],(a,b)=>({
  q:`<p>A pipeline step receives ${a} rows and writes ${b} rows. What share of the rows is lost, in per cent?</p>`,a:100*(a-b)/a,
  w:[[100*b/a,'That is the share that survived.'],[a-b,'That is the number of lost rows. Give the share in per cent.']],
  h:'Lost rows divided by rows received.',s:`<p>$${a}-${b}=${a-b}$ rows are lost. $${a-b}/${a}=${r((a-b)/a)}$, which is ${r(100*(a-b)/a)} per cent.</p>`}));
-num('A wrong unit','project',[[70,90],[60,95],[80,120]],(c,L)=>({
+num('A wrong unit','units',[[70,90],[60,95],[80,120]],(c,L)=>({
  q:`<p>A machine is at ${c} degrees Celsius. The file reports it in Fahrenheit, but your code thinks it is Celsius and warns above ${L}. Which number does your code see? Fahrenheit is Celsius times $9/5$ plus $32$.</p>`,a:c*9/5+32,
  w:[[(c-32)*5/9,'That converts in the other direction.'],[c*9/5,'Add 32 as well.'],[c,'That is the true temperature. The file holds the Fahrenheit value.']],
  h:'Convert to Fahrenheit.',s:`<p>$${c}\\times9/5+32=${r(c*9/5+32)}$. That is above ${L}, so the code raises an alarm for a healthy machine, and no error appears.</p>`}));

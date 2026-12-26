@@ -97,7 +97,7 @@ desc:'The quadratic cost of attention, sliding windows, global and random links,
  demos:{'d-cost':'How large is the table?','d-pattern':'Five patterns','d-block':'Move the blocks','d-hash':'Two random lines','d-order':'The brackets decide'}}},
 {slug:'flash',title:'FlashAttention',line:'The same result with less traffic.',tex:'\\Theta(N^2d^2M^{-1})',ready:{
 desc:'Why attention is limited by memory traffic, kernel fusion, the online softmax, tiling, block sizes, recomputation and the traffic formula of FlashAttention, with worked examples.',
- intro:'The methods of the last chapter leave something out. This one leaves out nothing, computes even a little more and is still several times faster. The trick lies in the order, and in a softmax that can be computed in portions.',
+ intro:'The methods of the last chapter leave something out. This one leaves out nothing, computes even a little more and is still faster, in the first tests up to three times. The trick lies in the order, and in a softmax that can be computed in portions.',
  groups:[['The problem',['traffic','levels']],['The solution',['online','tiles','redo','exact']],work,cases,review],
  demos:{'d-fuse':'One trip or many','d-online':'Softmax step by step','d-tiles':'Tile by tile','d-traffic':'When does it help?'}}},
 {slug:'kv',title:'KV cache, MQA and GQA',line:'Remember instead of computing again.',tex:'2\\,n_{\\text{layers}}\\,n_{\\text{heads}}\\,d_{\\text{head}}',ready:{

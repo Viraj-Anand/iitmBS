@@ -6,7 +6,7 @@ const mem={
  uses:'A family becomes a model.'};
 module.exports={mem,
 sheet:[['The model',[
- ['Joint probability','one run with one history','P(x,\\pi)=a_{0\\pi_1}\\prod e_{\\pi_t}(x_t)a_{\\pi_t\\pi_{t+1}}','model','parts'],
+ ['Joint probability','one run with one history','P(x,\\pi)=p_{\\pi_1}e_{\\pi_1}(x_1)\\prod_{t\\ge2}a_{\\pi_{t-1}\\pi_t}e_{\\pi_t}(x_t)','model','parts'],
  ['Expected stay','from one transition','1/(1-a_{ii})','uses','limits']]],
  ['The three algorithms',[
  ['Viterbi','the most probable history','v_j(t)=e_j(x_t)\\max_i v_i(t-1)a_{ij}','viterbi','idea'],

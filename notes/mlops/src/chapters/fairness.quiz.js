@@ -64,8 +64,8 @@ mcq('The convenient target','health','A police department wants to predict where
  ['Arrests are always wrong',0,'They are real, but an incomplete picture.'],
  ['There is none, because arrests are facts written down by the police',0,'Facts can still measure the wrong thing.']],
  'What does the number really measure?','The target is a stand-in, as with the health costs. A loop between model and data makes the effect stronger every time.');
-mcq('An office on Friday','gdpr','On Friday at 16:00 you discover that customer data of European users was openly accessible. When must the authority know under the GDPR?',[
- ['Without undue delay, and by Monday 16:00 where feasible, unless risk to individuals is unlikely',1,'Right. The weekend counts.'],
+mcq('An office on Friday','gdpr','On Friday at 16:00 you discover that customer data of European users was openly accessible, with a risk for them. When must the authority know under the GDPR?',[
+ ['Without undue delay, and by Monday 16:00 where feasible',1,'Right. The weekend counts.'],
  ['Within 72 working hours',0,'The clock does not stop at the weekend.'],
  ['At the end of the year in the report to the authority, together with all others',0,'This is much too late.'],
  ['Only if a customer complains',0,'The duty does not depend on complaints.']],
@@ -95,9 +95,9 @@ mc('card1','A model for adults is suddenly used in a children\'s clinic. How wou
  ['It replaces the doctor',0,'It only informs.']],
  'What can a piece of information do, and what not?','It makes limits visible before use. The register or the pipeline can also demand that there is a card before a model is released.');
 nm('fine',[[900],[200],[3000]],t=>({
- q:`<p>A company has a worldwide yearly turnover of ${t} million euros. How high can the highest fine under the GDPR be, in million euros?</p>`,a:Math.max(20,.04*t),tol:.05,
+ q:`<p>A company had a worldwide turnover of ${t} million euros last year. How high can the fine under the GDPR be for one of the gravest breaches, in million euros?</p>`,a:Math.max(20,.04*t),tol:.05,
  w:[[Math.min(20,.04*t),'The higher of the two values counts.'],[20+.04*t,'The two are not added.']],
- h:'Compare 20 million with 4 per cent of the turnover.',s:`<p>4 per cent: $0.04\\times${t}=${r(.04*t)}$ million. The higher value counts, so ${r(Math.max(20,.04*t))} million euros. For small companies, the 20 million are therefore the limit.</p>`}));
+ h:'Compare 20 million with 4 per cent of the turnover.',s:`<p>4 per cent: $0.04\\times${t}=${r(.04*t)}$ million. The higher value counts, so ${r(Math.max(20,.04*t))} million euros. That is the limit. The real fine depends on the case.</p>`}));
 mc('target','In the hospital case, the model predicted costs very well. Where was the mistake?',[
  ['In the target: costs are not the same as illness',1,'Right. Less money had been spent on one group with the same illness.'],
  ['In too little data',0,'There were millions of cases.'],
@@ -117,5 +117,5 @@ const f3=x=>(+x).toFixed(3);
 nm('p_rates',[[60,45,30,12],[80,60,40,20],[25,20,50,30]],(ga,fa,gb,fb)=>pz(`Group A has $${ga}$ good applicants, and the model finds $${fa}$ of them. Group B has $${gb}$, and it finds $${fb}$. How large is the gap between the two rates?`,Math.abs(fa/ga-fb/gb),[[Math.abs(fa-fb)/100,'Divide by the good applicants of each group.'],[fb/gb,'That is the rate of group B.']],'Found divided by good, for each group.',`$${fa}/${ga}=${r(fa/ga)}$ and $${fb}/${gb}=${r(fb/gb)}$. Gap: $${r(Math.abs(fa/ga-fb/gb))}$.`));
 nm('p_ratio',[[40,200,15,100],[50,100,27,60],[12,80,10,100]],(a,n,b,m)=>{const x=a/n,y=b/m;return pz(`Group A: $${a}$ of $${n}$ selected. Group B: $${b}$ of $${m}$. What is the smaller rate divided by the larger one?`,Math.min(x,y)/Math.max(x,y),[[Math.max(x,y)/Math.min(x,y),'Smaller divided by larger.'],[Math.abs(x-y),'That is the difference.']],'Two rates, then the ratio.',`$${r(x)}$ and $${r(y)}$: ratio $${r(Math.min(x,y)/Math.max(x,y))}$.`)});
 mc('p_places','A small group has 12 people in the test set, and the model is wrong for 3 of them. The large group has an error of 10 per cent. What do you say?',[['The model is proven to be unfair to the small group',0,'With 12 people, one case more or less moves the rate by 8 points.'],['The model is fair, because 3 errors are few',0,'25 per cent may be a real problem.'],['It may be a problem. Collect more cases of this group before deciding',1,'The number is alarming, but uncertain.'],['Leave the small group out of the report',0,'Then nobody would notice.']],'How exact is a rate from 12 people?','25 per cent against 10 is a warning, but 12 cases do not decide it. Test more.');
-nm('p_rules',[[9,10],[22,50],[14,30]],(h,g)=>pz(`A leak is discovered at $${h}$ o’clock. $${g}$ hours have passed. How many hours are left of the 72?`,72-g,[[48-g>0?48-g:g,'The time limit is 72 hours.'],[72-g-h>0?72-g-h:72+g,'The time of day does not matter.']],'72 hours from the discovery.',`$72-${g}=${72-g}$`,.4));
+nm('p_rules',[[9,10],[22,50],[14,30]],(h,g)=>pz(`A company notices a leak that it must report at $${h}$ o’clock. $${g}$ hours have passed. How many hours are left of the 72?`,72-g,[[48-g>0?48-g:g,'The time limit is 72 hours.'],[72-g-h>0?72-g-h:72+g,'The time of day does not matter.']],'The 72 hours start when the company learns of the leak.',`$72-${g}=${72-g}$`,.4));
 };

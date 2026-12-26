@@ -65,7 +65,7 @@ $$\pi'(s)=\arg\max_a\sum_{s',\,r}p(s',r\mid s,a)\big[\,r+\gamma\,v_\pi(s')\,\big
 <li>Evaluate it: sweep until the values settle.</li>
 <li>Improve it: take the greedy action in every state.</li>
 <li>If no action changed, stop. Otherwise go back to step 2.</li></ol>
-<p>Every round gives a better policy, and a finite MDP has only finitely many deterministic policies. So it must stop, if ties are always broken in the same way. In practice it stops very soon. A classic car rental problem has 441 states and more policies than anyone could list, and it is solved in about five rounds.</p>
+<p>Every round gives a better policy, and a finite MDP has only finitely many deterministic policies. So it must stop, if the current action is kept whenever it is tied for best. In practice it stops very soon. A classic car rental problem has 441 states and more policies than anyone could list, and it is solved in about five rounds.</p>
 <h3 id="ties">Break ties the same way</h3>
 <p>If two actions tie, keep the one you already have. If you toss a coin instead, the policy may switch back and forth between equally good actions, and the stopping test may fail again and again even though the policy is already optimal.</p>
 {{Q:ties}}

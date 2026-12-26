@@ -18,11 +18,11 @@ Profile HMMs and Pfam: Eddy 1998 (HMMER), Pfam as a database of profile HMMs. Ge
 <section id="model">
 <h2>The model</h2>
 <h3 id="parts">States, moves, letters</h3>
-<p>A <b>hidden Markov model</b> has a small set of states. At each step it moves from one state to another with a fixed probability, and in each state it emits one symbol, again with a fixed probability. Two tables hold everything:</p>
-<ul><li><b>Transitions</b> $a_{ij}$: how probable a move from state $i$ to state $j$ is.</li><li><b>Emissions</b> $e_i(s)$: how probable the symbol $s$ is in state $i$.</li></ul>
-<p>Both are the parameters. The states are the hidden label, the symbols are the data.</p>
-<div class="key">$$P(x,\pi)=a_{0\pi_1}\prod_{t=1}^{n}e_{\pi_t}(x_t)\,a_{\pi_t\pi_{t+1}}$$</div>
-<p>In words: the probability of a run of rolls <em>together with</em> a particular history of dice. Each step contributes one move and one symbol. The memory is short, which is what "Markov" means: where you go next depends on where you are now, and on nothing earlier.</p>
+<p>A <b>hidden Markov model</b> has a small set of states. At each step it moves from one state to another with a fixed probability, and in each state it emits one symbol, again with a fixed probability. Two tables and a start hold everything:</p>
+<ul><li><b>Transitions</b> $a_{ij}$: how probable a move from state $i$ to state $j$ is.</li><li><b>Emissions</b> $e_i(s)$: how probable the symbol $s$ is in state $i$.</li><li><b>Start</b> $p_i$: how probable state $i$ is at the first step.</li></ul>
+<p>These are the parameters. The states are the hidden label, the symbols are the data.</p>
+<div class="key">$$P(x,\pi)=p_{\pi_1}\,e_{\pi_1}(x_1)\prod_{t=2}^{n}a_{\pi_{t-1}\pi_t}\,e_{\pi_t}(x_t)$$</div>
+<p>In words: the probability of a run of rolls <em>together with</em> a particular history of dice. The first step contributes the start and one symbol, each later step one move and one symbol. The memory is short, which is what "Markov" means: where you go next depends on where you are now, and on nothing earlier.</p>
 <div class="demo" id="d-casino"><h4>Roll, then guess</h4><p class="hint">Compare the guess with the truth. Where does it miss, and why there?</p><div class="body"></div></div>
 <p>Over 400 runs of sixty rolls this model labels about 79 per cent of the rolls correctly, with the middle run at 80 per cent. A single run can be much worse, which is the usual lesson: judge a method on many runs.</p>
 <h3 id="why-log">Work in logarithms</h3>

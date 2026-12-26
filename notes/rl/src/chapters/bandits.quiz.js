@@ -32,7 +32,7 @@ num('Softmax','softmax',[[3,1,1],[2,1,.5],[4,1,2],[1,0,2]],(x,y,t)=>{const p=1/(
 
 group('Measuring success');
 num('Regret','regret',[[[.7,.7,.4],[5,3,2]],[[.9,.6,.5],[6,3,1]],[[.2,.8,.5],[4,10,6]],[[.6,.3,.6],[7,5,8]]],(m,n)=>{const b=Math.max(...m),y=m.reduce((s,v,i)=>s+n[i]*(b-v),0),tot=m.reduce((s,v,i)=>s+n[i]*v,0),T=n.reduce((a,c)=>a+c);return{
- q:`<p>Three arms have true values $${m[0]}$, $${m[1]}$ and $${m[2]}$. They were pulled $${n[0]}$, $${n[1]}$ and $${n[2]}$ times. What is the expected regret?</p>`,a:y,
+ q:`<p>Three arms have true values $${m[0]}$, $${m[1]}$ and $${m[2]}$. They were pulled $${n[0]}$, $${n[1]}$ and $${n[2]}$ times. How large is the regret, counted with the true values?</p>`,a:y,
  w:[[tot,'That is the expected reward collected. Regret is how far it falls short of always playing the best arm.'],[T*b,'That is what the best arm alone would earn. Subtract what these pulls earn.'],[y/T,'That is the regret per pull. Add it up over all pulls.'],[m.reduce((s,v)=>s+b-v,0),'You added the gaps once each. Multiply each gap by its number of pulls.']],
  h:'For each arm, multiply its number of pulls by its gap to the best true value.',s:`<p>The best true value is $${b}$, so the regret is $${m.map((v,i)=>`${n[i]}(${r(b-v)})`).join('+')}=${r(y)}$.</p>`}});
 Q.push({type:'mc',topic:'PAC guarantee',link:'pac',vars:[{q:'<p>A PAC method runs with tolerance $0.1$ and failure probability $0.05$. It returns an arm with true value $0.72$. The best arm has true value $0.80$. What can you say?</p>',o:[

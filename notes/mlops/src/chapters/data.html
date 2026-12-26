@@ -115,6 +115,8 @@ Cases. Covid cases in England: gov.uk PHE statement (15841 cases, 25 September t
 <h3 id="readonly">Keep the raw data read-only</h3>
 <p>Raw data is the last thing you can go back to. If a training job may write to it, one bug destroys the source for everyone, and an attacker has an easy way to poison your models. Give jobs read access to raw data and let them write their results somewhere else.</p>
 {{M:raw}}
+<h3 id="units">A number needs its unit</h3>
+<p>A sensor sends 158. In Fahrenheit that is a normal 70 °C. A job that expects Celsius sounds the alarm. The number itself looks fine, so no check of types finds the mistake. Store the unit next to the value, say which unit the next step expects, and convert before you compare with a limit. A row without a unit goes to a person.</p>
 <h3 id="sql">Relational or not</h3>
 <p>Start-ups often choose a document database because new fields need no migration. Money, stock and bookings usually go into a relational database, because a transfer must happen completely or not at all. When a distributed store is cut in two by a network failure, it must choose: refuse some requests to stay correct, or answer with possibly old data. This is the practical content of the CAP theorem.</p>
 </section>

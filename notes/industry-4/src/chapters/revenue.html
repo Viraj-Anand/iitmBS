@@ -40,6 +40,8 @@ Littlewood 1972, reprinted J. Revenue and Pricing Management 4(2) 2005. Belobaba
 <div class="ex"><h4>Example</h4><p>Prices 100 and 250: $1-100/250=0.6$. The late demand is normal with 40 and 12, and to 0.6 belongs $z\approx0.25$. The continuous protection level is about $40+0.25\cdot12=43$ seats. If it is evenly spread between 20 and 60, it is $20+0.6\cdot40=44$.</p></div>
 {{M:protect}}
 {{Q:protectq}}
+<h3 id="hidden">A full house hides the demand</h3>
+<p>A hotel with 100 rooms never records more than 100 bookings. On a full night, 100 is therefore only a lower limit for the demand. Whoever plans with these numbers keeps back too little. Count the requests that were refused, or note when the house was full and compare with similar nights that had rooms left.</p>
 </section>
 
 <section id="more">
@@ -77,7 +79,7 @@ Littlewood 1972, reprinted J. Revenue and Pricing Management 4(2) 2005. Belobaba
 
 <h3 id="p-uniform3">How many seats do you keep?</h3>
 <p>A plane has $100$ seats. A cheap ticket brings $2500$, an expensive one $7500$. Between $20$ and $60$ people want an expensive ticket, all numbers equally likely. How many seats are kept for them? How many cheap tickets are sold at most?</p>
-<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Keep one more seat as long as $7500\cdot P(D>y)\ge2500$, so $P(D>y)=\frac13$.</li><li>On an even distribution, the upper third begins at $60-\frac13\cdot40=46.7$.</li><li>Protection level: $47$ (rounded up).</li><li>Booking limit for cheap tickets: $100-47=53$.</li></ol></details>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Keep one more seat as long as $7500\cdot P(D>y)\ge2500$, so $P(D>y)=\frac13$.</li><li>On an even distribution, the upper third begins at $60-\frac13\cdot40=46.7$.</li><li>Protection level: $47$. Check with whole people: seat 47 is needed in 14 of the 41 cases, just more than a third. Seat 48 is needed in 13 of 41, just less.</li><li>Booking limit for cheap tickets: $100-47=53$.</li></ol></details>
 <div class="warn"><h4>Common mistake</h4><p>Protection level and booking limit add up to all seats. Read which one is asked for.</p></div>
 {{Q:p_uniform3}}
 

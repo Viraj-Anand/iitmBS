@@ -93,6 +93,41 @@ Example of the wrong word in d-force is invented. -->
 {{Q:outsize}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-cells">Counting the mask</h3>
+<p>A causal mask for $4$ tokens: how many cells are $-\infty$ and how many are open? How many for $128$ tokens? How many open links do BERT and GPT have for $5$ tokens in $6$ layers with one head?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Row $t$ may see $t$ tokens. Open: $1+2+3+4=10$. Closed: $16-10=6$.</li><li>In general: open $\tfrac{T(T+1)}2$, closed $\tfrac{T(T-1)}2$. For $128$: $8256$ open and $8128$ closed.</li><li>BERT has no causal mask: $6\cdot25=150$. GPT: $6\cdot15=90$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The diagonal is open. A token may look at itself, because it is known. It is only the next token that must be guessed.</p></div>
+{{Q:p_cells}}
+
+<h3 id="p-third">The third token asks</h3>
+<p>In a sequence of four tokens, the third one has the scaled scores $1,\ 2,\ 1,\ 5$. What are its weights with a causal mask? What goes wrong if you cut off the last weight after the softmax?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>The fourth token lies in the future. Its score becomes $-\infty$.</li><li>$e^1=2.718$, $e^2=7.389$. The sum over the first three is $12.826$.</li><li>Weights: $0.212,\ 0.576,\ 0.212,\ 0$.</li><li>Cut off after the softmax, only $0.017,\ 0.046,\ 0.017$ are left. They add up to $0.080$ instead of 1, and their size reveals that something important comes next.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Do not put a $0$ into the scores. $e^0=1$, so the future would still get a weight.</p></div>
+{{Q:p_third}}
+
+<h3 id="p-cross">Who asks whom?</h3>
+<p>A sentence of $7$ tokens is translated. So far the decoder has read $4$ tokens. Where do $Q$, $K$ and $V$ of the cross-attention come from, how large is its table, and does it need a causal mask?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$Q$ comes from the decoder: the word being written asks.</li><li>$K$ and $V$ come from the last layer of the encoder: the source text answers.</li><li>The table has a row for each target token and a column for each source token: $4\times7=28$ scores for each head.</li><li>No causal mask. The whole source sentence is known from the start.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>$K$ and $V$ always come from the same place. If a choice takes them from two different sides, it is wrong.</p></div>
+{{Q:p_cross}}
+
+<h3 id="p-forcing2">Training and writing</h3>
+<p>The target has $12$ tokens and an end sign. How often does the decoder run for this sentence in training with teacher forcing, and how often when it translates? Why can the second be worse than the training suggests?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Training: the right words are known. All $13$ predictions are made in one run, and the mask hides the future.</li><li>Translating: each run gives one token. $12$ words and the end sign need $13$ runs.</li><li>In training every prediction starts from correct words. When it writes, it starts from its own, and one mistake can lead to the next. This is the gap between training and use.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Teacher forcing has nothing to do with a second, larger model. The “teacher” is the correct text. And it is not compulsory: training on its own output works too, only slower.</p></div>
+{{Q:p_forcing2}}
+
+<h3 id="p-parts">Counting the parts</h3>
+<p>A Transformer has one encoder block and one decoder block. How often do these parts occur: attention, feed-forward network, “Add and Norm”?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Encoder: self-attention and a feed-forward network. Each has an “Add and Norm”: two.</li><li>Decoder: masked self-attention, cross-attention and a feed-forward network. Three “Add and Norm”.</li><li>Together: three attentions, two feed-forward networks, five “Add and Norm”.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>GPT has no encoder to ask. So its block has no cross-attention, and only two “Add and Norm”.</p></div>
+{{Q:p_parts}}
+</section>
+
 <section id="cases">
 <h2>What happened in practice</h2>
 <h3 id="twelve">Trained in twelve hours</h3>

@@ -108,6 +108,47 @@ Official key with swapped options for multi-task training: see CLAUDE.md, sectio
 {{Q:rate}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-spans2">Input and target of T5</h3>
+<p>“life is like a box of chocolates”. The word “life” and the span “box of chocolates” are hidden. What are input and target?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Each span is replaced by one sentinel, however long it is.</li><li>Input: ⟨X⟩ is like a ⟨Y⟩.</li><li>Target: ⟨X⟩ life ⟨Y⟩ box of chocolates ⟨Z⟩.</li><li>The last sentinel says that nothing more is missing.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Each sentinel is used only once in a text, so that every gap has its own name.</p></div>
+{{Q:p_spans2}}
+
+<h3 id="p-prefix2">The prefix mask</h3>
+<p>A decoder-only model reads $32$ tokens. The first $2$ describe the task and may see each other. How many cells of the mask are open? How many for a prefix of $10$?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Causal part: $32\cdot33/2=528$.</li><li>In the corner of the prefix, the cells above the diagonal are opened as well: $2\cdot1/2=1$. Total $529$.</li><li>Prefix of $10$: $10\cdot9/2=45$ more. Total $573$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Not the whole columns of the prefix are new. All later tokens could already see the prefix.</p></div>
+{{Q:p_prefix2}}
+
+<h3 id="p-goals">Match goal and target</h3>
+<p>The original is “the quick brown fox jumps”. What is the target for (a) a prefix language model with the input “the quick”, (b) the task of BERT written as text to text, (c) hidden spans, (d) shuffled words?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>(a) Only the rest: brown fox jumps.</li><li>(b) The complete original, although the input only has a few [MASK].</li><li>(c) Only the hidden spans with their sentinels.</li><li>(d) The complete original in the right order.</li><li>Hidden spans have the shortest target, so training is cheapest. The quality was as good as with the other gap tasks. Shuffling was clearly worse.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>How much is hidden mattered little: $10\%$, $15\%$ and $25\%$ gave similar results. Short spans of about 3 tokens were slightly better than single tokens.</p></div>
+{{Q:p_goals}}
+
+<h3 id="p-mixing">Mixing tasks</h3>
+<p>Task A has $1000000$ examples and task B $100000$. How often is B drawn (a) in proportion, (b) with a limit of $400000$, (c) with temperature $2$? What happens for a very large temperature?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>(a) $100000/1100000=0.091$.</li><li>(b) A counts as $400000$: $100000/500000=0.2$.</li><li>(c) Take the power $1/2$ of the shares: the ratio $10:1$ becomes $\sqrt{10}:1=3.162:1$. B gets $1/4.162=0.240$.</li><li>For a very large temperature, all tasks are drawn equally often.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>With equal shares, small tasks are seen again and again and learned by heart, while large ones get too little.</p></div>
+{{Q:p_mixing}}
+
+<h3 id="p-regress">Numbers as text</h3>
+<p>Two sentences get a similarity between $1$ and $5$, in steps of $0.2$. How does T5 give the answer $3.8$? How many different answers are there? What do you change for labels $0$ and $1$ of a sentiment task?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>T5 writes the text “3.8”. There is no extra layer and no other loss.</li><li>From $1$ to $5$ in steps of $0.2$: $4/0.2+1=21$ answers. It is really a choice among $21$ classes.</li><li>For sentiment, the labels become words, such as “negative” and “positive”, and a prefix names the task.</li><li>If the model writes any other word, the answer counts as wrong.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Architecture and loss stay as in pre-training. Only the data are rewritten.</p></div>
+{{Q:p_regress}}
+
+<h3 id="p-adapt">Train fewer weights</h3>
+<p>An adapter goes from width $768$ to $64$ and back. How many weights does it have without bias? Where does it stand? And which layers of a model with $12$ encoder and $12$ decoder layers are trained in phase $3$ of gradual unfreezing?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$768\cdot64+64\cdot768=98304$ weights.</li><li>It stands after the feed-forward network, inside the block. Only the adapters and the norms are trained.</li><li>Gradual unfreezing begins at the top, near the output. In each phase one more layer of both stacks is trained.</li><li>Phase 3: layers 10, 11 and 12 of the encoder and of the decoder.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Adapters save memory for each task, not computing time. The whole model still has to be run.</p></div>
+{{Q:p_adapt}}
+</section>
+
 <section id="cases">
 <h2>What became of T5</h2>
 <h3 id="closed">An exam without books</h3>

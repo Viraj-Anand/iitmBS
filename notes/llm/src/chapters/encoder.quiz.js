@@ -19,7 +19,7 @@ group('Understand');
 mcq('What changes with the heads','split','You go from 8 to 16 heads and keep the width of the model. What happens?',[
  ['Each head becomes half as wide, the number of weights stays the same',1,'Right. The heads share a fixed width.'],
  ['The number of weights doubles',0,'Only if each head kept its width.'],
- ['The output becomes twice as wide',0,'Placed side by side, the heads always give the full width.'],
+ ['The output becomes twice as wide, because there are more heads',0,'Placed side by side, the heads always give the full width.'],
  ['Each grid of scores becomes smaller',0,'Its size depends only on the number of tokens.']],
  'What is $d_k$ now?','$h\\cdot d_k$ always gives the width of the model.');
 mcq('The last matrix','split','What is the output matrix $W_O$ for?',[
@@ -36,10 +36,10 @@ mcq('Right length','batch','Three independent sentences have 7, 12 and 9 tokens.
  'Are the sentences joined?','The shorter ones are filled up with padding.');
 mcq('What still waits','parallel','Which work in a six-layer encoder cannot run at the same time?',[
  ['The layers, one after the other',1,'Right. Each needs the result of the one before.'],
- ['The words of one layer',0,'These run together.'],['The heads of one layer',0,'These are independent.'],['The sentences of a batch',0,'They know nothing of each other.']],
+ ['The words of one layer, from left to right',0,'These run together.'],['The heads of one layer',0,'These are independent.'],['The sentences of a batch',0,'They know nothing of each other.']],
  'Who needs whose result?','Within a layer everything is parallel. The depth stays.');
 mcq('Equal work','price','For which length do both kinds of layers need about the same work, with width $d$?',[
- ['When the number of words equals the width',1,'Right. Divide both formulas by length times width.'],['Always',0,'One grows with the length, the other with its square.'],['Never',0,'Set the two formulas equal.'],['When there is only one head',0,'The heads do not matter here.']],
+ ['When the number of words equals the width',1,'Right. Divide both formulas by length times width.'],['Always',0,'One grows with the length, the other with its square.'],['Never, the attention is always the smaller part',0,'Set the two formulas equal.'],['When there is only one head',0,'The heads do not matter here.']],
  'Set $T^2d$ equal to $Td^2$.','Below that length, attention needs less work, above it more. In both cases it waits less.');
 mcq('Shuffled','same','You exchange two words at the input of an encoder without positions. What happens at the output?',[
  ['The same vectors appear, with two of them exchanged',1,'Right. That is what equivariant means.'],
@@ -51,7 +51,7 @@ mcq('Shuffled','same','You exchange two words at the input of an encoder without
 group('Real situations');
 mcq('Smaller, please','where','A model must lose a third of its weights. Somebody suggests halving the number of heads and keeping the width. What do you say?',[
  ['That saves nothing; the feed-forward width or the number of layers would',1,'Right. The heads only divide the width.'],
- ['Good, that halves the weights of the attention',0,'With the same width, the matrices stay the same size.'],
+ ['Good, that halves the weights of the attention and the memory it needs',0,'With the same width, the matrices stay the same size.'],
  ['Good, but the model will no longer know the word order',0,'Heads have nothing to do with order.'],
  ['It is impossible to have fewer heads',0,'Any number works that divides the width.']],
  'Which formula contains $h$?','Removing trained heads completely, without widening the others, is something else. That does save weights.');
@@ -64,14 +64,14 @@ mcq('Where to prune','sixteen','You want to remove heads from a translation mode
 mcq('A strange number','batch','A sentence has 15 tokens, the model has 3 heads. A colleague expects score grids of size $5\\times5$. Why is that wrong?',[
  ['The heads divide the width of the vectors, not the text',1,'Right. Each head sees all 15 tokens.'],
  ['The grids are $45\\times45$',0,'The heads do not multiply the text either.'],
- ['Only the first head sees the whole text',0,'All of them do.'],
+ ['Only the first head sees the whole text, the others see a part of it',0,'All of them do.'],
  ['It is right for short texts',0,'It is never right.']],
  'What exactly is divided by the number of heads?','Three grids of size $15\\times15$.');
 mcq('Other data','alphafold','You want to use an encoder for data that is not text: the 40 sensors of a machine at one moment, in no particular order. What fits well?',[
  ['One token for each sensor, with a learned vector for its kind, and no order',1,'Right. Here the missing sense of order is even an advantage.'],
  ['It is impossible, Transformers need words',0,'They need vectors.'],
  ['Sort the sensors by name and add positions',0,'This would invent an order that means nothing.'],
- ['Use a recurrent network, since it knows order',0,'There is no order to know.']],
+ ['Use a recurrent network, since it knows order and the sensors are read one by one',0,'There is no order to know.']],
  'What does attention really need as input?','Any set of vectors will do. The order is added only if the data has one.');
 
 nm('dk',[[768,12],[1024,16],[512,4]],(d,h)=>({
@@ -95,7 +95,7 @@ mc('equi','You average all output vectors of an encoder without positions to get
 mc('prune','What do the pruning results show?',[
  ['After training, a model may contain heads that it hardly needs',1,'Right. But how many depends on the model and the task.'],
  ['One head is always enough',0,'For one layer of the translation model, a single head cost 13.6 points of BLEU.'],
- ['Heads are useless, so you should train with one',0,'With one head, the trained model was worse.'],
+ ['Heads are useless, so you should train with one and save the time',0,'With one head, the trained model was worse.'],
  ['Pruning doubles the speed',0,'Half of the heads gave 17.5 per cent, and only on larger batches.']],
  'Compare training with one head and removing heads later.','Training with several heads and removing some afterwards is not the same as training with few.');
 mc('first','"What is multi-head attention?" Which beginning is strongest?',[
@@ -104,4 +104,11 @@ mc('first','"What is multi-head attention?" Which beginning is strongest?',[
  ['"It is attention repeated eight times, one after the other."',0,'They run side by side, not in a row.'],
  ['"It makes the model eight times larger and therefore better."',0,'The size stays the same.']],
  'Look for the mechanism and the reason.','A good next sentence would name the cost: about the same as one head of full width.');
+// worked problems: the same kind with a twist
+const pz=(q,a,w,h,s,tol)=>({q:`<p>${q}</p>`,a,w,h,s:`<p>${s}</p>`,...(tol?{tol}:{})});
+nm('p_mha',[[64,8,8,0],[512,8,64,0],[100,2,30,0]],(d,h,k)=>pz(`$d_{\\text{model}}=${d}$, $${h}$ heads with $d_k=d_v=${k}$, no bias. How many weights does the whole multi-head attention have, $W_O$ included?`,4*h*d*k,[[3*h*d*k,'The output matrix is missing.'],[4*d*k,'Count all heads.'],[4*d*d,'The heads together do not have the width of the model here.']],'Three matrices for each head, and one output matrix.',`$3\\cdot${h}\\cdot${d}\\cdot${k}+${h}\\cdot${k}\\cdot${d}=${4*h*d*k}$`,.5));
+nm('p_whole',[[64,128,3],[128,512,2],[16,64,4]],(d,f,n)=>pz(`An encoder has $${n}$ layers of width $${d}$ and inner width $${f}$. Count attention and feed-forward network, no biases, no norms, no tables. How many weights?`,n*(4*d*d+2*d*f),[[4*d*d+2*d*f,'That is one layer.'],[n*(3*d*d+2*d*f),'The output matrix of the attention is missing.'],[n*(4*d*d+d*f),'The feed-forward network has two matrices.']],'4d² for the attention, 2·d·f for the feed-forward network, times the layers.',`One layer: $4\\cdot${d}^2+2\\cdot${d}\\cdot${f}=${4*d*d+2*d*f}$. Times $${n}$: $${n*(4*d*d+2*d*f)}$.`,.5));
+nm('p_volume',[[8,32,128,8],[4,10,16,2],[16,64,32,4]],(b,t,d,h)=>pz(`A batch of $${b}$ sentences with $${t}$ tokens each, width $${d}$, $${h}$ heads. How many numbers does the last encoder layer put out?`,b*t*d,[[b*t*d*h,'The heads share the width. Do not multiply by them.'],[b*h*t*t,'That is the number of scores in one layer.'],[t*d,'That is one sentence.']],'Sentences times tokens times width.',`$${b}\\cdot${t}\\cdot${d}=${b*t*d}$`,.5));
+nm('p_more_heads',[[10,2,6],[12,8,16],[5,1,4]],(t,a,b)=>pz(`A sequence has $${t}$ tokens. The number of heads goes from $${a}$ to $${b}$. How many more attention scores are computed in one layer?`,(b-a)*t*t,[[b*t*t,'That is the new total. Subtract the old one.'],[(b-a)*t,'Each head has a whole table.'],[(b*t)**2-(a*t)**2,'The heads have separate tables, not one large one.']],'One table of T times T for each head.',`$(${b}-${a})\\cdot${t}^2=${(b-a)*t*t}$`,.5));
+multi('p_reason','What stands in one layer of the encoder?',[['Self-attention without a causal mask',1,''],['A feed-forward network for each token',1,''],['Attention to the output of the decoder',0,'The decoder looks at the encoder, never the other way round.'],['Two residual connections with normalisation',1,'One around each part.'],['An output matrix over the vocabulary',0,'That stands at the end of the decoder.']],'It only reads.','Self-attention and a feed-forward network, each with a residual connection and a norm.');
 };

@@ -100,15 +100,51 @@ Base: Llama 3 uses 500000 (arXiv 2407.21783). Limits of a larger base alone: ICL
 <h2>Longer than in training</h2>
 <h3 id="beyond">Computable is not the same as understood</h3>
 <p>RoPE can turn by any angle, so also at position 5000. But if the model has only seen 2048 positions, larger angles of the slow pairs never occurred. It then fails almost completely.</p>
-<h3 id="squeeze">Squeeze instead of continuing</h3>
+<adv><h3 id="squeeze">Squeeze instead of continuing</h3>
 <p>Position interpolation turns this around. Instead of giving the model unknown positions, all positions are shrunk until they fit into the known range. If the model was trained with $L$ and the text has $L'$ tokens:</p>
 <div class="key">$$m'=m\cdot\frac{L}{L'}$$</div>
 <div class="ex"><h4>Example: a longer book</h4><p>Trained with 4096, now 16384 tokens. Position 10000 becomes $10000\cdot4096/16384=2500$.</p></div>
 <p>The neighbours now lie closer together than the model is used to. A short additional training corrects that. Instead of the positions, you can also enlarge the base 10000. That slows down the slow pairs more than the fast ones, and the neighbours remain well separated.</p>
 <div class="demo" id="d-stretch"><h4>Into the known range</h4><p class="hint">Make the text twice as long. Which positions are new, and what changes when you squeeze?</p><div class="body"></div></div>
+{{Q:interp}}
+</adv>
 <p>Another way to longer texts is a penalty for distance. It has a chapter of its own: <a href="alibi.html">ALiBi and longer texts</a>.</p>
 {{M:longer}}
-{{Q:interp}}
+</section>
+
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-vectors">How many vectors?</h3>
+<p>A text has $6$ tokens. How many vectors do absolute and relative positions need? How many ordered pairs have the distance $2$?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Absolute: one for each place, $6$.</li><li>Relative: the differences go from $-5$ to $5$, so $2\cdot6-1=11$.</li><li>Distance $2$ to the right: $6-2=4$ pairs. To the left as well: $8$ together.</li><li>Turning and ALiBi need no learned vectors at all.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The $0$ counts too: a word has the distance $0$ to itself.</p></div>
+{{Q:p_vectors}}
+
+<h3 id="p-clipped">What does the limit change?</h3>
+<p>$T=10$ tokens, distances are cut at $k=3$. How many of the $100$ cells get a changed value?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Changed are the cells with a distance of more than $3$.</li><li>Distance $4$: $6$ pairs, then $5,\ 4,\ 3,\ 2,\ 1$ for the distances $5$ to $9$. Sum $21$.</li><li>Both directions: $42$.</li><li>In general $(T-k)(T-k-1)$: $7\cdot6=42$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Cells with a distance of exactly $k$ do not change. The first one is $k+1$.</p></div>
+{{Q:p_clipped}}
+
+<h3 id="p-turn">Turn a vector</h3>
+<p>RoPE turns a pair by the angle $m\theta$ at position $m$. Turn $(2,0)$ at position $3$ with $\theta=0.5$. Turn $(1,2)$ by $90$ degrees.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Angle: $3\cdot0.5=1.5$, in radians.</li><li>$(2\cos1.5,\ 2\sin1.5)=(0.141,\ 1.995)$. The length is still $2$.</li><li>In general $(x\cos a-y\sin a,\ x\sin a+y\cos a)$.</li><li>For $90$ degrees $\cos=0$ and $\sin=1$: $(1,2)$ becomes $(-2,\ 1)$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Set the calculator to radians. And watch the minus sign: it belongs to the first number.</p></div>
+{{Q:p_turn}}
+
+<h3 id="p-same-score">Only the distance counts</h3>
+<p>$q=(1,2)$ at position $2$, $k=(3,1)$ at position $5$, $\theta=0.4$. What is the score after turning? What is it at the positions $100$ and $103$?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Turning both by the same angle changes nothing. Only the difference matters: $(5-2)\cdot0.4=1.2$.</li><li>Turn $k$ by $1.2$: $3\cos1.2-\sin1.2=0.1551$ and $3\sin1.2+\cos1.2=3.1585$.</li><li>Score: $0.1551+2\cdot3.1585=6.472$.</li><li>At $100$ and $103$ the difference is the same, so the score is too.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>RoPE turns queries and keys after their projections, just before the scores. The values are not turned, and nothing is added to the words.</p></div>
+{{Q:p_same_score}}
+
+<h3 id="p-bias2">A number for each distance</h3>
+<p>A query at position $5$ has the scores $1.2$ with position $3$ and $0.8$ with position $7$. The learned numbers are: $-2\to0.3$, $-1\to0.1$, $0\to0$, $1\to-0.1$, $2\to-0.5$. The distance is key minus query. What are the final scores and the weights?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Position $3$: distance $-2$, so $1.2+0.3=1.5$.</li><li>Position $7$: distance $+2$, so $0.8-0.5=0.3$.</li><li>Softmax over these two: $e^{1.5}=4.482$ and $e^{0.3}=1.350$. Weights $0.769$ and $0.231$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Left and right have their own numbers. Check which way the difference is taken: “query minus key” swaps them.</p></div>
+{{Q:p_bias2}}
 </section>
 
 <section id="cases">

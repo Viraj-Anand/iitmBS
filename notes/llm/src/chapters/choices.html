@@ -91,6 +91,29 @@ Memory in d-memory: 4 bytes for each number, weights plus optimiser state, witho
 {{Q:rmsq}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-swi">Two matrices or three</h3>
+<p>A feed-forward network with ReLU has width $d=768$ and inner width $4d$. SwiGLU uses three matrices and the inner width $\tfrac83d$. How many weights does each have, without bias?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>ReLU: $2\cdot768\cdot3072=4718592$.</li><li>SwiGLU: $\tfrac83\cdot768=2048$. Three matrices: $3\cdot768\cdot2048=4718592$.</li><li>Both are $8d^2$. The odd factor was chosen to make this comparison fair.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>With the inner width $4d$, SwiGLU would have half as many weights again. Then nobody could say whether the gate or the size helped.</p></div>
+{{Q:p_swi}}
+
+<h3 id="p-experts2">Stored and used</h3>
+<p>Each layer has an attention with $50$ million weights and $8$ experts with $100$ million each. $2$ experts are used for each token. How many weights does a layer store, and how many work for one token?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Stored: $50+8\cdot100=850$ million.</li><li>Used: $50+2\cdot100=250$ million.</li><li>The computing time is that of a model with $250$ million, the memory that of one with $850$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>“Few active weights” does not mean “fits on a small card”. All experts must be ready, because the next token may need others.</p></div>
+{{Q:p_experts2}}
+
+<h3 id="p-rms2">LayerNorm and RMSNorm</h3>
+<p>Normalise $(3,4)$ with both methods, without the learned scale and shift. How many weights does each norm have for width $d$?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>LayerNorm: mean $3.5$, standard deviation $0.5$. Result $(-1,\ 1)$.</li><li>RMSNorm: $\sqrt{(9+16)/2}=3.536$. Result $(0.849,\ 1.131)$.</li><li>LayerNorm learns a scale and a shift: $2d$. RMSNorm learns only a scale: $d$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>RMSNorm does not subtract the mean. The numbers keep their signs, and their squares have the average 1.</p></div>
+{{Q:p_rms2}}
+</section>
+
 <section id="cases">
 <h2>How choices are really made</h2>
 <h3 id="benevolence">Nobody knows why</h3>

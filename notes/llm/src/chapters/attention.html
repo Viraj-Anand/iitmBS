@@ -138,6 +138,41 @@ def attention(q, k, v):                      # each (T, d_k)
 {{Q:shape}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-self">One row of attention</h3>
+<p>Three tokens have the vectors $(1,0)$, $(1,1)$ and $(0,2)$. They serve as queries, keys and values without any projection. What does the second token get?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Scores of token 2: $1\cdot1+1\cdot0=1$, then $1+1=2$, then $0+2=2$.</li><li>Divide by $\sqrt2$: $0.707,\ 1.414,\ 1.414$.</li><li>Softmax: $e^{0.707}=2.028$ and $e^{1.414}=4.113$. The sum is $10.254$, so the weights are $0.198,\ 0.401,\ 0.401$.</li><li>Mix the values. First number: $0.198+0.401=0.599$. Second: $0.401+0.401\cdot2=1.203$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The softmax runs along the row of the token that asks. The weights of one row add up to 1, those of a column need not.</p></div>
+{{Q:p_self}}
+
+<h3 id="p-table">Reading the table of scores</h3>
+<p>“learn easy math” has the vectors $(1,0,1,0)$, $(0,1,1,0)$ and $(2,0,0,0)$. $Q=K=X$ and $d_k=4$. What is the sum of the diagonal of $QK^\top/\sqrt{d_k}$? Which pair of words has the smallest score?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>The diagonal holds each vector times itself, so its squared length: $2,\ 2,\ 4$.</li><li>Divide by $\sqrt4=2$: $1+1+2=4$.</li><li>The other pairs: learn and easy $1$, learn and math $2$, easy and math $0$, each divided by 2.</li><li>The smallest score belongs to easy and math.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Here the table is symmetric only because $Q=K$. With learned $W_Q$ and $W_K$, “learn asks math” and “math asks learn” have different scores.</p></div>
+{{Q:p_table}}
+
+<h3 id="p-weightsw">How many weights does one head have?</h3>
+<p>The tokens have width $512$, the head has $d_k=d_v=64$, and there is no bias. How many weights do $W_Q$ and the whole head have? What changes if the text has 1000 tokens instead of 10?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$W_Q$ turns width $512$ into $64$: $512\cdot64=32768$.</li><li>$W_K$ and $W_V$ have the same size: $3\cdot32768=98304$.</li><li>The length of the text does not appear. The same matrices are used for every token, so nothing changes.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>More tokens mean more scores and more work, but never more weights.</p></div>
+{{Q:p_weightsw}}
+
+<h3 id="p-spread">Why the root?</h3>
+<p>All entries of a query and a key are independent, with mean $0$ and variance $1$. How far do the scores spread for $d_k=64$? What does the division do? What if each entry had variance $2$?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>One product of two entries has variance $1\cdot1=1$.</li><li>A score adds $64$ of them: variance $64$, standard deviation $8$.</li><li>Divided by $\sqrt{64}=8$, the standard deviation is $1$ again.</li><li>With variance $2$ for each entry, a product has variance $4$, the score $256$, and its standard deviation is $16$. After the division, $2$ is left.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The root does not make the weights add up to 1. That is the work of the softmax. The root keeps the scores small, so that the softmax still passes a gradient.</p></div>
+{{Q:p_spread}}
+
+<h3 id="p-judge">True or false?</h3>
+<ul><li>(a) In translation with an RNN and attention, the weights are computed over the states of the encoder.</li><li>(b) An RNN without attention struggles with long sentences.</li><li>(c) In a Transformer, a word reaches a distant word in one step.</li><li>(d) Self-attention notices the order of the words by itself.</li></ul>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>(a) is true. The decoder asks, and the states of the encoder are mixed into a context vector.</li><li>(b) is true. Everything has to fit into the last state.</li><li>(c) is true. An RNN needs as many steps as there are words in between.</li><li>(d) is false. If you shuffle the words, the same vectors come out, only shuffled.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>“Parallel” holds for reading and for training. When a model writes, it still produces one token after the other.</p></div>
+{{Q:p_judge}}
+</section>
+
 <section id="cases">
 <h2>Where it is used</h2>
 <h3 id="gnmt">Google Translate: attention before the Transformer</h3>

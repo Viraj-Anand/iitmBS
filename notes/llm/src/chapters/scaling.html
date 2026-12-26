@@ -73,7 +73,7 @@ Sardana et al. 2024, arXiv 2401.00448 (13B with 2T tokens of use: a 7B model sav
 {{Q:size}}
 </section>
 
-<section id="beyond">
+<adv><section id="beyond">
 <h2>Loss is not everything</h2>
 <h3 id="jumps">Abilities that seem to jump</h3>
 <p>The loss falls evenly. But some abilities, such as adding three-digit numbers, are absent for a long time and then seem to appear suddenly. They are called emergent abilities.</p>
@@ -87,6 +87,29 @@ Sardana et al. 2024, arXiv 2401.00448 (13B with 2T tokens of use: a 7B model sav
 <p>In the last years another axis has been added: letting the model compute longer for each answer. You find it in <a href="assistant.html#vote">another chapter</a>.</p>
 {{M:beyond}}
 {{Q:digits}}
+</section></adv>
+
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-budget">From budget to size</h3>
+<p>Training costs $C=6ND$. (a) $N=10^9$ weights and $D=2\cdot10^{10}$ tokens: what is $C$? (b) $C=1.2\cdot10^{22}$, and there should be $20$ tokens for each weight. How large are $N$ and $D$?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>(a) $6\cdot10^9\cdot2\cdot10^{10}=1.2\cdot10^{20}$.</li><li>(b) With $D=20N$: $C=120N^2$.</li><li>$N=\sqrt{1.2\cdot10^{22}/120}=\sqrt{10^{20}}=10^{10}$.</li><li>$D=2\cdot10^{11}$ tokens.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>For four times the budget, the model becomes only twice as large, because the text has to double too.</p></div>
+{{Q:p_budget}}
+
+<h3 id="p-two-terms">Which brake is on?</h3>
+<p>The loss on new text is $L=1.7+a+b$. The part $a$ falls with the number of weights, $b$ with the amount of text. Now $a=0.6$ and $b=0.3$. What happens if only the model grows, without limit? If $a$ is proportional to $N^{-0.25}$, what does a model $16$ times as large bring?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Only $a$ can disappear. The loss never goes below $1.7+0.3=2.0$.</li><li>$16^{-0.25}=0.5$, so $a=0.3$ and $L=2.3$ instead of $2.6$.</li><li>To go further, the text has to grow as well.</li><li>The $1.7$ stays in any case. It is the part of the text that nobody can predict.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The law describes the loss on new text of the same kind. The loss on the training text can go lower, if the model learns the text by heart.</p></div>
+{{Q:p_two_terms}}
+
+<h3 id="p-too-big">A huge model on little text</h3>
+<p>The budget is fixed. A team trains a model $4$ times as large as planned. How much text can it still read? Is the result better?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$C=6ND$ is fixed. With $4N$, only $D/4$ is left.</li><li>The model has far fewer than $20$ tokens for each weight. It is under-trained.</li><li>A smaller model that has read more is usually better for the same money, and it is cheaper in use.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Do not mix up two cases. With a fixed budget, the large model sees too little text. If it reads the same small text again and again, it learns it by heart. Both are bad.</p></div>
+{{Q:p_too_big}}
 </section>
 
 <section id="cases">

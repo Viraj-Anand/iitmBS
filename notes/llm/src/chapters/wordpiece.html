@@ -99,6 +99,41 @@ Llama 3: arXiv 2407.21783 (128K tokens, 100K from tiktoken and 28K more, 3.17 to
 {{Q:whichone}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-score2">Frequent or close?</h3>
+<p>The text has a $50$ times, b $40$ times and the pair ab $20$ times. c stands $5$ times, d $4$ times and cd $4$ times. What does byte pair encoding merge, and what does WordPiece merge?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Byte pair encoding: ab, because $20>4$.</li><li>WordPiece divides by the counts of the parts. ab: $20/(50\cdot40)=0.01$.</li><li>cd: $4/(5\cdot4)=0.2$.</li><li>WordPiece merges cd. d never stands without c in front of it.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The highest possible score is not 1. For a pair whose parts never stand alone, it is one divided by the count, so rare pairs can score very high.</p></div>
+{{Q:p_score2}}
+
+<h3 id="p-missing">Is there enough information?</h3>
+<p>“replay” stands $100$ times and “replus” $3$ times. The pieces re, play and plus are in the vocabulary. Does WordPiece join re with play or re with plus?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>The pair counts are $100$ and $3$. Byte pair encoding would take re + play.</li><li>WordPiece also needs the counts of play and plus in the whole text.</li><li>If they occur nowhere else: $\dfrac{100}{103\cdot100}=\dfrac1{103}$ and $\dfrac{3}{103\cdot3}=\dfrac1{103}$. A tie.</li><li>If play also stands alone $400$ times, its score falls to $\dfrac{100}{103\cdot500}=\dfrac1{515}$, and re + plus wins. So the numbers given are not enough.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Do not choose the frequent pair out of habit. With WordPiece, always ask how often the parts occur elsewhere.</p></div>
+{{Q:p_missing}}
+
+<h3 id="p-longest2">The longest piece first</h3>
+<p>The vocabulary has un, unbe, ##lie, ##liev, ##able, ##e and ##v. How does WordPiece cut “unbelievable”? What about “unbelievz”?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Take the longest piece that fits at the start: unbe, not un.</li><li>From there on, pieces need ##. The longest one is ##liev.</li><li>The rest is ##able. Result: unbe ##liev ##able.</li><li>“unbelievz”: unbe, ##liev, and then no piece fits z. The whole word becomes [UNK], not only the last letter.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>WordPiece does not use its merges when it cuts a word. It only needs the finished vocabulary. Byte pair encoding needs the list of merges.</p></div>
+{{Q:p_longest2}}
+
+<h3 id="p-lion">The most probable cut</h3>
+<p>Log-probabilities: l $-2$, i $-2$, o $-2$, n $-2$, li $-3$, on $-3.5$, ion $-4.2$, lio $-5.5$. Find the best cut of “lion” with the method of Viterbi.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Best value up to each letter. l: $-2$.</li><li>li: the piece li has $-3$, l and i together $-4$. Keep $-3$.</li><li>lio: lio $-5.5$, or li and o: $-3-2=-5$. Keep $-5$.</li><li>lion: lio + n: $-5-2=-7$. li + on: $-3-3.5=-6.5$. l + ion: $-2-4.2=-6.2$. The last one wins.</li><li>Go back from the end: ion, then l. The cut is l, ion.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Taking the longest piece first would give lio and n, with $-7.5$. Few or long pieces are not the aim. The highest total is.</p></div>
+{{Q:p_lion}}
+
+<h3 id="p-spaces">What SentencePiece does with spaces</h3>
+<p>“Hello world” and “Hello&nbsp;&nbsp;world” (two spaces) go through SentencePiece and through a tokenizer that first splits at spaces. What comes back when the tokens are joined again? Why does this help for Japanese?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>SentencePiece turns the space into a sign, ▁, and treats it like a letter. Joining the pieces gives back the same text, if normalisation leaves the spaces alone.</li><li>The other tokenizer throws the spaces away. Both texts come back the same.</li><li>Japanese has no spaces between words. A method that begins with splitting at spaces gets a whole sentence as one word. SentencePiece needs no words.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>SentencePiece is not a third rule for merging. It is a program that can use byte pair encoding or the unigram model.</p></div>
+{{Q:p_spaces}}
+</section>
+
 <section id="cases">
 <h2>What a new vocabulary brings</h2>
 <h3 id="medicine">na-lo-xon-e</h3>

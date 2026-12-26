@@ -59,7 +59,7 @@ mcq('One tenth','sat','A weight is 0.5 and its score rises by 0.1. By about how 
 group('Real situations');
 mcq('No progress','sat','You write attention yourself, with vectors of length 512. Training hardly moves, and nearly all weights are 0 or 1. What do you check first?',[
  ['Whether the scores are divided by the root of 512',1,'Right. The picture fits a saturated softmax.'],
- ['Whether the text is too short',0,'Short texts do not make weights 0 or 1.'],
+ ['Whether the text is too short for so many heads and layers',0,'Short texts do not make weights 0 or 1.'],
  ['Whether the values are too small',0,'The values do not enter the weights.'],
  ['Whether the weights add up to 1',0,'They would, even here.']],
  'What makes a softmax extreme?','The standard deviation without the root is about 22.6. One key then nearly always takes everything.');
@@ -71,7 +71,7 @@ mcq('A wrong axis','code','Your weights look fine at first, but each column adds
  'Over what does one asking word choose?','In the code, `dim=-1` means: along the keys. This mistake gives no error message.');
 mcq('A customer wants a reason','explain','A bank rejects a loan with a language model and wants to send the customer the attention map as the reason. What do you advise?',[
  ['Do not use it as a reason; test which inputs change the decision',1,'Right. A changed input shows an effect, a map only a flow.'],
- ['Send it, attention is an explanation by definition',0,'Research disagrees about exactly this.'],
+ ['Send it, attention is an explanation by definition, and the auditor wants a picture',0,'Research disagrees about exactly this.'],
  ['Send the map of the last layer only',0,'One layer out of many explains even less.'],
  ['Attention maps are always useless',0,'They can give ideas about what to test.']],
  'What does a weight prove, and what not?','Change single inputs and watch the decision. That is closer to what the customer wants to know.');
@@ -87,7 +87,7 @@ nm('score1',[[[1,2],[3,1]],[[2,-1],[1,4]],[[.5,2],[2,1.5]]],(q,k)=>{const s=q[0]
  w:[[s,'Divide by the root of the length, which is 2 here.'],[s/2,'Divide by the root of 2, not by 2.']],h:'Dot product, then divide by $\\sqrt2$.',s:`<p>$${r(q[0])}\\cdot${par(k[0])}+${par(q[1])}\\cdot${par(k[1])}=${r(s)}$, and $${r(s)}/\\sqrt2=${r(a)}$.</p>`}});
 mc('asym','Why can "it" look strongly at "animal" while "animal" ignores "it"?',[
  ['The query of one meets the key of the other, and these are different vectors',1,'Right. Each direction has its own score.'],
- ['Because "animal" stands earlier in the sentence',0,'Attention without positions does not know who stands first.'],
+ ['Because "animal" stands earlier in the sentence, and earlier words count more',0,'Attention without positions does not know who stands first.'],
  ['Because the softmax is random',0,'It is a fixed function.'],
  ['It cannot, the scores are symmetric',0,'Only in the simplest version without matrices.']],
  'Write down both scores.','The first score uses the query of "it", the second the query of "animal".');
@@ -101,7 +101,7 @@ mc('reason','What does a large attention weight show for certain?',[
  ['That this word contributed much of its value to the new vector in this layer',1,'Right, and no more than that.'],
  ['That this word caused the final answer',0,'Other layers and heads can overrule it.'],
  ['That the model has understood the grammar',0,'It may, but the weight does not prove it.'],
- ['That the word is important in every text',0,'Weights are computed anew each time.']],
+ ['That the word is important in every text, whatever the question is',0,'Weights are computed anew each time.']],
  'What exactly is multiplied by the weight?','The weight says how much of a value enters. What the rest of the model does with it is another question.');
 mc('first','"Why did the Transformer replace recurrent networks?" Which beginning is strongest?',[
  ['"Recurrence forces the words into a line. Attention lets all words be processed at once and connects distant words directly. The price is a cost that grows with the square of the length."',1,'Right. Reason, gain and price in three sentences.'],
@@ -109,4 +109,11 @@ mc('first','"Why did the Transformer replace recurrent networks?" Which beginnin
  ['"Because recurrent networks cannot process long texts at all."',0,'Too strong. They can, only badly and slowly.'],
  ['"Because Transformers need less computing."',0,'For long texts they need more. They use the hardware better.']],
  'Look for a gain and a price.','Interviewers listen for the trade-off. Naming the price before you are asked is a good sign.');
+// worked problems: the same kind with a twist
+const pz=(q,a,w,h,s,tol)=>({q:`<p>${q}</p>`,a,w,h,s:`<p>${s}</p>`,...(tol?{tol}:{})});
+nm('p_self',[[2,0,4],[6,2,16],[1,3,1]],(a,b,d)=>{const s=Math.sqrt(d),x=Math.exp(a/s),y=Math.exp(b/s);return pz(`A query has the raw scores $${a}$ and $${b}$ with two keys of width $d_k=${d}$. What is the weight of the first key?`,x/(x+y),[[y/(x+y),'That is the weight of the second key.'],[Math.exp(a)/(Math.exp(a)+Math.exp(b)),'Divide the scores by the root of the width first.'],[a/(a+b),'Use the softmax, not simple shares.']],'Scale, then softmax over the two keys.',`Scaled: $${r(a/s)}$ and $${r(b/s)}$. $\\dfrac{e^{${r(a/s)}}}{e^{${r(a/s)}}+e^{${r(b/s)}}}=${r(x/(x+y))}$.`)});
+nm('p_table',[[[1,2],[2,0],[1,1],4],[[3,0],[0,1],[1,1],9],[[2,2],[1,0],[0,3],1]],(a,b,c,d)=>{const q=[a,b,c].reduce((t,v)=>t+v[0]*v[0]+v[1]*v[1],0);return pz(`$Q=K$ has the rows $(${a})$, $(${b})$ and $(${c})$. The scores are divided by $${Math.sqrt(d)}$. What is the sum of the diagonal of the score table?`,q/Math.sqrt(d),[[q,'Divide by the given number.'],[[a,b,c].flat().reduce((t,x)=>t+x,0)/Math.sqrt(d),'Square the numbers before you add them.']],'Each diagonal cell is a vector times itself.',`All squares together give $${q}$. Divided by $${Math.sqrt(d)}$: $${r(q/Math.sqrt(d))}$.`)});
+nm('p_weightsw',[[256,32],[128,16],[768,64]],(d,k)=>pz(`Tokens of width $${d}$ enter one head with $d_k=d_v=${k}$. Without bias, how many weights do its three matrices have together?`,3*d*k,[[d*k,'That is one of the three matrices.'],[3*k*k,'The input still has the full width.'],[3*d*d,'The output of a head is narrower.']],'Three matrices, each from the full width to the head width.',`$3\\cdot${d}\\cdot${k}=${3*d*k}$`,.5));
+nm('p_spread',[[100,1],[16,1],[36,2]],(d,v)=>pz(`The entries of a query and a key are independent with mean 0 and variance $${v}$. What is the standard deviation of the raw score for $d_k=${d}$?`,v*Math.sqrt(d),[[v*v*d,'That is the variance. Take the root.'],[Math.sqrt(v*d),'A product of two entries has the variance squared.']],'Variances of independent products add up.',`Variance $${v*v}\\cdot${d}=${v*v*d}$, root: $${r(v*Math.sqrt(d))}$.`));
+multi('p_judge','What does the softmax in attention do?',[['It makes all weights positive.',1,''],['It makes the weights of each query add up to 1.',1,''],['It lowers the cost from quadratic to linear in the length.',0,'The table keeps its size.'],['It gives small scores exactly the weight 0.',0,'They get a small weight, never exactly 0.'],['It keeps the order of the scores.',1,'']],'Think of the output for scores like 1, 2 and 5.','A softmax gives positive shares that add up to 1. Larger scores get larger shares, and no share is exactly 0.');
 };

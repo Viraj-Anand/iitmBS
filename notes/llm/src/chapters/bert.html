@@ -109,6 +109,41 @@ Opened 2026-12-24. -->
 {{Q:choice}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-eighty2">Which tokens count?</h3>
+<p>A text has $400$ tokens. How many are chosen for the task of BERT, what happens to them, and over how many is the loss computed? Why are some left as they are?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$15\%$ of $400$: $60$ tokens.</li><li>$80\%$ become [MASK]: $48$. $10\%$ become a random word: $6$. $10\%$ stay: $6$.</li><li>The loss runs over all $60$, also over the unchanged ones.</li><li>When BERT is used later, there is no [MASK] in the text. It has to learn good vectors for normal words as well, and it must not trust that every visible word is right.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The percentages belong to the chosen tokens, not to the whole text. Only $12\%$ of all tokens become [MASK].</p></div>
+{{Q:p_eighty2}}
+
+<h3 id="p-emb">The input layer of BERT</h3>
+<p>Vocabulary $5000$, width $128$, at most $512$ positions, two segments. How many weights does the input layer have? What happens to the three vectors of a token?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Words: $5000\cdot128=640000$.</li><li>Positions: $512\cdot128=65536$. They are learned.</li><li>Segments: $2\cdot128=256$.</li><li>Together $705792$. The three vectors are added, not joined, so the width stays $128$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The segment vectors tell the two sentences apart. [SEP] marks the border, but a vector is added to every token.</p></div>
+{{Q:p_emb}}
+
+<h3 id="p-tasks">Which output for which task?</h3>
+<p>BERT is fine-tuned for four tasks: (a) four classes of news, (b) several topics for one abstract, (c) names of diseases in a text, (d) the answer to a question inside a text. What stands on top?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>(a) A linear layer on the vector of [CLS], with a softmax over four classes.</li><li>(b) The same vector, but a sigmoid for each topic, because several can be true at once.</li><li>(c) A decision for every token: does it belong to a name?</li><li>(d) Two scores for every token, one for the start and one for the end of the answer.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Softmax makes the topics compete. Two topics that both fit would get at most $0.5$ each.</p></div>
+{{Q:p_tasks}}
+
+<h3 id="p-spans">The best answer in a text</h3>
+<p>For the tokens 1 to 4, the scores for the start are $1,\ 4,\ 2,\ 0$ and for the end $5,\ 1,\ 3,\ 2$. Which span is the answer?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>The best start is token 2 and the best end is token 1. But an answer cannot end before it begins.</li><li>Check valid spans: 1 to 1 gives $6$, 2 to 3 gives $7$, 2 to 4 gives $6$, 3 to 3 gives $5$.</li><li>The best one is 2 to 3 with $7$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Do not take the two maxima separately. Take the best sum with start $\le$ end.</p></div>
+{{Q:p_spans}}
+
+<h3 id="p-why-not">BERT and GPT side by side</h3>
+<ul><li>(a) BERT predicts hidden tokens, GPT the next one.</li><li>(b) GPT could be trained with the task of BERT without any change.</li><li>(c) For the task “does B follow A?”, BERT writes sentence B.</li><li>(d) Half of the pairs in that task are random.</li></ul><p>Which are true?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>(a) is true.</li><li>(b) is false. The causal mask hides the right side, so half of the clues would be missing.</li><li>(c) is false. BERT reads both sentences at once and only says yes or no.</li><li>(d) is true. In half of the cases B is a random sentence from the collection.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>BERT needs running text, not single sentences. Otherwise there is no “next sentence”.</p></div>
+{{Q:p_why_not}}
+</section>
+
 <section id="cases">
 <h2>Where it works today</h2>
 <h3 id="google">Google Search: the little word "to"</h3>

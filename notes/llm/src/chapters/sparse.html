@@ -101,6 +101,47 @@ In d-hash the scheme argmax([xR; -xR]) runs with two real random directions. -->
 {{M:overview}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-window2">A window instead of everything</h3>
+<p>$T=1000$ tokens, $d=64$, one head, a window of $10$ neighbours for each token (ignore the edges). How many multiplications do the scores need, and how many with full attention? What if the text becomes twice as long?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Window: $1000\cdot10\cdot64=640000$.</li><li>Full: $1000\cdot1000\cdot64=64$ million, a hundred times as much.</li><li>Twice the length: the window needs twice as much, full attention four times as much.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The window size $c$ is fixed, so the cost is linear in $T$. It is not free of $c$: a window of $500$ would save only half.</p></div>
+{{Q:p_window2}}
+
+<h3 id="p-blocks2">Counting blocks</h3>
+<p>$T=1024$ tokens are cut into blocks of $64$. Only the blocks on the diagonal are computed. How many scores is that? Each row of blocks also gets one random block. How many blocks are computed now?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$1024/64=16$ blocks in each direction.</li><li>Diagonal: $16$ blocks with $64^2=4096$ scores: $65536=T\cdot b$.</li><li>Full: $1048576$. The diagonal is one sixteenth.</li><li>With one random block in each row: $16+16=32$ blocks.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Without the random blocks, two tokens in different blocks never meet, however many layers there are.</p></div>
+{{Q:p_blocks2}}
+
+<h3 id="p-hybrid2">Three kinds of links</h3>
+<p>Each token looks at a window of $11$ (itself and $5$ on each side), at $4$ random tokens and at $2$ global ones. How many scores does one token need, and how many a text of $4096$ tokens? What is each kind good for?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$11+4+2=17$ for each token.</li><li>$4096\cdot17=69632$. Full attention needs $16777216$, about $241$ times as many.</li><li>The window holds the grammar, the random links make short ways through the text, and the global tokens collect everything.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The count is an upper limit. If a random token lies inside the window, it is not computed twice.</p></div>
+{{Q:p_hybrid2}}
+
+<h3 id="p-reach">How far does it see?</h3>
+<p>Each token sees $50$ neighbours on each side. How many layers are needed until a token can be reached that is $600$ places away? What does a gap of $4$ between the neighbours change?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Each layer carries information $50$ places further.</li><li>$600/50=12$ layers.</li><li>With only every fourth neighbour, the same $50$ links reach $200$ places. Then $3$ layers are enough.</li><li>In between, some neighbours are left out. Other layers have to fill in.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>“Can be reached” is not “is remembered”. After twelve steps only a little of the original may be left.</p></div>
+{{Q:p_reach}}
+
+<h3 id="p-brackets">Move the brackets</h3>
+<p>Without the softmax, $QK^\top V$ can be computed in two orders. $T=10000$, $d=64$. How many multiplications does each order need?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$(QK^\top)V$: $T\cdot d\cdot T$ twice: $2T^2d=1.28\cdot10^{10}$.</li><li>$Q(K^\top V)$: the inner product is only $64\times64$. $2Td^2=8.19\cdot10^7$.</li><li>The second is $T/d=156$ times cheaper, and grows only linearly with $T$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>With the softmax the order cannot be changed. So these methods replace it by another function, and the result is no longer exactly the same.</p></div>
+{{Q:p_brackets}}
+
+<h3 id="p-share">Twice the text</h3>
+<p>The input of an encoder becomes twice as long. By which factor grow the attention, the feed-forward networks and the memory for the scores? The attention took $40\%$ of the time before. How much longer does everything take?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Attention: every token with every token, factor $4$. The memory for the scores too.</li><li>Feed-forward network: works on each token alone, factor $2$.</li><li>Total: $0.4\cdot4+0.6\cdot2=2.8$ times the time.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>“Transformers are quadratic” holds for the attention only. For short texts, the linear part is often the larger one.</p></div>
+{{Q:p_share}}
+</section>
+
 <section id="cases">
 <h2>Where it is worth it</h2>
 <h3 id="dna">Reading genes</h3>

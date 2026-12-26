@@ -20,7 +20,7 @@ num('Traffic saved','count',[[2048,64,32768],[1024,128,32768],[4096,64,16384]],(
  h:'Compute both and divide.',s:`<p>Ordinary: $${N}\\cdot${d}+${N}^2=${x.std}$. FlashAttention: $${N}^2\\cdot${d}^2/${M}=${r(x.fl)}$. Ratio: ${r(x.std/x.fl,2)}.</p>`}});
 group('Understand');
 mcq('Why so slow?','bound','Why does the softmax take so long in ordinary attention although it computes little?',[
- ['It reads the whole table from the slow memory and writes it back',1,'Right. The transport takes the time.'],['Exponentials are extremely expensive',0,'They cost little compared with the transport.'],['It is computed on the main processor',0,'It runs on the graphics processor.'],['It has the most weights',0,'It has none at all.']],
+ ['It reads the whole table from the slow memory and writes it back',1,'Right. The transport takes the time.'],['Exponentials are extremely expensive on every graphics processor',0,'They cost little compared with the transport.'],['It is computed on the main processor',0,'It runs on the graphics processor.'],['It has the most weights',0,'It has none at all.']],
  'What happens before and after computing?','The same goes for masking and dropout.');
 mcq('Exact or estimated?','same','What does the online softmax give compared with the ordinary one?',[
  ['The same, apart from rounding',1,'Right. The factor corrects the old portions exactly.'],['An approximation that gets better with larger blocks',0,'The size of the blocks does not matter for the result.'],['The same only if the largest score is in the first portion',0,'The factor exists precisely for the other case.'],['Only the largest weight',0,'It gives all of them.']],
@@ -32,23 +32,23 @@ multiq('Parts of FlashAttention','back','What belongs to FlashAttention?',[
  ['Computing in tiles',1],['A softmax with a running maximum and sum',1],['Computing scores again on the way back',1],['Compressing the keys to k summaries',0],['Sharing keys between heads',0]],
  'Two of them belong to other methods.','Summaries are Linformer, shared keys are MQA and GQA.');
 mcq('More calculations','back','Why does FlashAttention compute the scores twice in training?',[
- ['Because fetching them from the slow memory would take longer',1,'Right. Computing again is cheaper than storing.'],['Because the first ones are inexact',0,'They are exact.'],['Because the softmax needs two passes',0,'One is enough.'],['Because of dropout',0,'It is not the reason.']],
+ ['Because fetching them from the slow memory would take longer',1,'Right. Computing again is cheaper than storing.'],['Because the first ones are inexact',0,'They are exact.'],['Because the softmax needs two passes, one forwards and one backwards',0,'One is enough.'],['Because of dropout',0,'It is not the reason.']],
  'What would the alternative be?','Trading more calculations for less memory is a common pattern.');
 mcq('Which memory?','sram','"nvidia-smi" shows 24 GB. Which memory is that?',[
- ['The HBM or GPU memory, large and relatively slow',1,'Right. The fast memory on the chip is not shown there.'],['The SRAM',0,'It has only about 20 MB.'],['The main memory of the computer',0,'It is not on the card.'],['The hard disk',0,'It is slower still.']],
+ ['The HBM or GPU memory, large and relatively slow',1,'Right. The fast memory on the chip is not shown there.'],['The SRAM',0,'It has only about 20 MB.'],['The main memory of the computer, next to the processor',0,'It is not on the card.'],['The hard disk',0,'It is slower still.']],
  'Which of the two has gigabytes?','Consumer cards use GDDR memory instead of HBM. The role is the same.');
 mcq('Wide heads','count','Somebody chooses heads with $d=512$ and $M=25600$. What do you expect?',[
- ['The gain disappears, because $d^2/M$ is about 10',1,'Right. 262144 divided by 25600.'],['The gain grows with the width',0,'The width stands squared above the fraction line.'],['Nothing changes',0,'The traffic of FlashAttention depends on d.'],['The result becomes inexact',0,'It always stays exact.']],
+ ['The gain disappears, because $d^2/M$ is about 10',1,'Right. 262144 divided by 25600.'],['The gain grows with the width, because more is computed',0,'The width stands squared above the fraction line.'],['Nothing changes',0,'The traffic of FlashAttention depends on d.'],['The result becomes inexact',0,'It always stays exact.']],
  'Compare $N^2$ with $N^2d^2/M$.','Usual heads have 64 or 128.');
 group('Real situations');
 mcq('Compare two methods','numbers','A supplier praises a method: "50 per cent fewer operations!" What do you ask?',[
- ['How long does it take on our hardware, and does the quality stay the same?',1,'Right. Time and quality count.'],['Whether it can be 60 per cent',0,'The number itself says too little.'],['How many weights the model has',0,'That does not answer the question.'],['Nothing, half the work is half the time',0,'Often it is not.']],
+ ['How long does it take on our hardware, and does the quality stay the same?',1,'Right. Time and quality count.'],['Whether it can be 60 per cent',0,'The number itself says too little.'],['How many weights the model has',0,'That does not answer the question.'],['Nothing, half the work is half the time, on every kind of hardware',0,'Often it is not.']],
  'Which row of the table did the time follow?','For attention, the traffic was decisive.');
 mcq('Out of memory','same','Training with texts of 4000 tokens fails because the memory is full. You use your own attention code. What is the cheapest first step?',[
  ['Use the built-in fast attention',1,'Right. The large table is no longer stored, and the result stays the same.'],['Buy a larger card',0,'Perhaps not necessary at all.'],['Cut the texts to 1000 tokens',0,'Then you lose information.'],['Compress the keys with Linformer',0,'That changes the model and needs new training.']],
  'What is quadratic in the memory?','If this is not enough, smaller batches or computing layers again help.');
 mcq('A strange number','pytorch','Why do many people choose a vocabulary size such as 50304 instead of 50257?',[
- ['It is a multiple of 64 and suits the hardware',1,'Right. 64 times 786.'],['The model knows 47 more words',0,'The additional entries are never used.'],['50257 is a prime number',0,'That is not the reason.'],['So that the softmax becomes exact',0,'It is exact anyway.']],
+ ['It is a multiple of 64 and suits the hardware',1,'Right. 64 times 786.'],['The model knows 47 more words and makes fewer mistakes',0,'The additional entries are never used.'],['50257 is a prime number',0,'That is not the reason.'],['So that the softmax becomes exact',0,'It is exact anyway.']],
  'Divide by 64.','Such small changes should be measured, because they depend on the card.');
 mcq('No faster','pytorch','You switch on the fast attention, but your training is hardly faster. The profiler shows that the card is idle for 60 per cent of the time. What now?',[
  ['Look at the loading of the data',1,'Right. The card is waiting for new batches.'],['Switch the fast attention off again',0,'It does no harm.'],['Fewer heads',0,'The card is not overloaded.'],['A larger vocabulary',0,'It has nothing to do with it.']],
@@ -75,7 +75,7 @@ nm('less',[[2048,64,25600],[4096,128,40960],[1024,64,16384]],(N,d,M)=>({
  q:`<p>$N=${N}$, $d=${d}$, $M=${M}$. How many million numbers does FlashAttention move, by $N^2d^2/M$?</p>`,a:N*N*d*d/M/1e6,tol:.011,
  w:[[N*N/1e6,'That is about the ordinary traffic.'],[N*N*d/M/1e6,'The width is squared.']],h:'Insert.',s:`<p>$${N}^2\\cdot${d}^2/${M}=${r(N*N*d*d/M)}$, so ${r(N*N*d*d/M/1e6,2)} million.</p>`}));
 mc('true','Which sentence about FlashAttention is right?',[
- ['It is exact, still quadratic in calculations, and saves transport',1,'Right. All three belong together.'],['It is an approximation with linear work',0,'Those are the methods of the last chapter.'],['It needs a newly trained model',0,'It can be switched on for any model with ordinary attention.']],
+ ['It is exact, still quadratic in calculations, and saves transport',1,'Right. All three belong together.'],['It is an approximation with linear work that loses a little quality',0,'Those are the methods of the last chapter.'],['It needs a newly trained model',0,'It can be switched on for any model with ordinary attention.']],
  'What stays, what gets smaller?','Remember: same result, other order.');
 nm('faster',[[60,12],[143,113],[90,40]],(a,b)=>({
  q:`<p>A step took ${a} milliseconds and now takes ${b}. How many times as fast is it?</p>`,a:a/b,tol:.011,
@@ -83,4 +83,9 @@ nm('faster',[[60,12],[143,113],[90,40]],(a,b)=>({
 mc('first','"Is FlashAttention not just another approximation?" Which beginning is strongest?',[
  ['"No, the result is identical. It changes the order of the calculations so that the large matrix never goes to the slow memory."',1,'Right. It corrects politely and gives the reason.'],['"Yes, but a good one."',0,'It is exact.'],['"I do not know, but it is fast."',0,'Then the most important property is missing.'],['"It is linear attention."',0,'That is another method.']],
  'What would you see if you compared both outputs?','Offer to explain the online softmax. Usually that is the next question.');
+// worked problems: the same kind with a twist
+const pz=(q,a,w,h,s,tol)=>({q:`<p>${q}</p>`,a,w,h,s:`<p>${s}</p>`,...(tol?{tol}:{})});
+nm('p_tilecount',[[8192,1024],[2048,256],[4096,1024]],(t,b)=>pz(`$T=${t}$, tiles of $${b}\\times${b}$, 2 bytes for each number. How many KiB does one tile take?`,b*b*2/1024,[[t*t*2/1024,'That is the whole table.'],[b*b/1024,'Each number has 2 bytes.'],[(t/b)**2,'That is the number of tiles.']],'Cells × 2 bytes, divided by 1024.',`$${b}^2\\cdot2/1024=${b*b*2/1024}$`,.5));
+nm('p_online2',[[2,1.5,4],[3,1.2,3],[1,2,2]],(m,s,x)=>{const M=Math.max(m,x),y=s*Math.exp(m-M)+Math.exp(x-M);return pz(`So far $m=${m}$ and $s=${s}$. One more score arrives: $${x}$. What is the new $s$?`,y,[[s+Math.exp(x-M),x>m?'Adapt the old sum to the new maximum.':'x'],[s+1,'x']].filter(q=>q[1]!=='x'),'New maximum, adapt the old sum, add the new part.',`$m=${M}$, $s=${s}\\cdot e^{${m-M}}+e^{${x-M}}=${r(y)}$`)});
+multi('p_true2','A program spends 80 % of its time waiting for data from the large memory. What helps?',[['Joining steps that use the same data',1,''],['A chip with twice as many calculations each second',0,'It would wait even longer.'],['Working in tiles that fit into the fast memory',1,''],['Storing every interim result in the large memory',0,'That is more traffic.'],['Computing small things again instead of fetching them',1,'']],'What is scarce here?','The traffic is scarce, not the computing. Everything that loads fewer data helps.');
 };

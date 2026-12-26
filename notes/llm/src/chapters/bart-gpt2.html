@@ -89,6 +89,35 @@ Release: openai.com/index/gpt-2-1-5b-release (5 Nov 2019; credibility 6.07, 6.72
 {{Q:tldr}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-decoder-in">What does the decoder read?</h3>
+<p>BART is trained with “the cat sat on the mat”. The words “sat on” are replaced by one [MASK]. What goes into the encoder, what into the decoder, and what is the target?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Encoder: the cat [MASK] the mat. It may look in both directions.</li><li>Decoder input: the original text, shifted by one place: start sign, the, cat, sat, on, the, mat.</li><li>Target: the, cat, sat, on, the, mat, end sign.</li><li>The decoder has to find out that two words are missing, because one [MASK] stands for any number.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The decoder never gets the damaged text as its own input. It sees it only through cross-attention.</p></div>
+{{Q:p_decoder_in}}
+
+<h3 id="p-places">How many places count?</h3>
+<p>A sentence has $10$ tokens. One span of $2$ tokens is hidden. At how many places is the loss computed by BERT, by BART and by T5?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>BERT: only at the hidden tokens: $2$.</li><li>BART: at the whole output. $10$ tokens and the end sign: $11$.</li><li>T5: the target is a sentinel, the $2$ missing tokens and a last sentinel: $4$.</li><li>GPT would predict every next token.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>“Denoising” holds for BERT, BART and T5. All three repair a damaged text. GPT does not.</p></div>
+{{Q:p_places}}
+
+<h3 id="p-choose">Which model for which job?</h3>
+<p>(a) Text from old scans has wrong and missing words, and should be corrected. (b) $10000$ reviews a minute are sorted into good and bad, on cheap machines. (c) A story is to be continued.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>(a) BART. It learned to turn damaged text into clean text, and a scan is damaged text.</li><li>(b) BERT. Sorting needs one pass through a small encoder, and no writing.</li><li>(c) GPT. It learned to continue text.</li><li>BART could do (b) too, but it would carry a second half that is not needed.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>BERT can fill a gap only if the place and the number of tokens are given. It cannot rewrite a sentence.</p></div>
+{{Q:p_choose}}
+
+<h3 id="p-zero">Ask or train?</h3>
+<p>GPT-2 gets “… TL;DR:” after an article and writes a summary. How many weights change? What are the advantages and the price compared with fine-tuning?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>None. The task stands in the text, so this is called zero-shot.</li><li>Advantages: no labelled data, and one model for all tasks. No copy has to be stored for each task.</li><li>Price: the results are usually worse than those of a model trained for the task.</li><li>With fine-tuning, the weights are changed with examples and their answers.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>“Zero-shot” means that no example is shown and no weight is changed. If examples stand in the prompt, it is called few-shot, and the weights still do not change.</p></div>
+{{Q:p_zero}}
+</section>
+
 <section id="cases">
 <h2>When summaries invent</h2>
 <h3 id="headlines">Headlines that nobody wrote</h3>

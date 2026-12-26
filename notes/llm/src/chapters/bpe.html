@@ -70,6 +70,47 @@ Glitch tokens: Land and Bartolo, EMNLP 2024, arXiv 2405.05417 (0.1 to 1% of the 
 {{Q:gpt2}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-count">The first merge</h3>
+<p>Words with their counts: hot $4$, hotel $3$, not $5$, note $2$. The vocabulary is the set of letters. Which pair does byte pair encoding merge first, and what becomes of the counts?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Letters: h, o, t, e, l, n. That is $6$ tokens at the start.</li><li>Count each pair times the number of words: ho $7$, ot $14$, te $5$, el $3$, no $7$.</li><li>ot is merged. The vocabulary has $7$ tokens now.</li><li>The new token ot stands $14$ times. o and t stood $14$ times each, all inside this pair, so both fall to $0$.</li><li>New pairs: h-ot $7$, n-ot $7$, ot-e $5$, el $3$. A fixed rule must decide the tie, for example “first in the vocabulary”.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Count with the frequency of the word. “hotel” counts three times, not once. And o and t stay in the vocabulary, even if they are not used any more.</p></div>
+{{Q:p_count}}
+
+<h3 id="p-vsize">Vocabulary and length of the text</h3>
+<p>The text starts with $50$ different characters and $1000000$ tokens. The first merge joins a pair that stands $30000$ times, the second one $12000$ times. How large are the vocabulary and the text now? And the vocabulary after $10000$ merges?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Each merge adds one token to the vocabulary: $52$ after two.</li><li>Each place where a pair is joined makes the text one token shorter: $1000000-30000-12000=958000$.</li><li>After $10000$ merges: $50+10000=10050$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The vocabulary grows, the text shrinks. “Byte pair encoding makes the first vocabulary smaller” is wrong.</p></div>
+{{Q:p_vsize}}
+
+<h3 id="p-apply2">Cutting new words</h3>
+<p>The merges were learned in this order: r+i, ri+s, o+n, i+s. How are “prison” and “poison” cut? What happens to a letter that never stood in the training text?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>prison starts as p r i s o n. r+i gives p ri s o n, ri+s gives p ris o n, o+n gives p ris on.</li><li>i+s finds nothing any more, because the i is used up.</li><li>poison: r+i and ri+s find nothing. o+n gives p o i s on, i+s gives p o is on.</li><li>An unknown letter becomes [UNK]. If the pieces are bytes, this cannot happen.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Use the merges in the order in which they were learned, not from left to right through the word. “pr is on” would come from the wrong order.</p></div>
+{{Q:p_apply2}}
+
+<h3 id="p-bytes2">Counting bytes</h3>
+<p>A model starts from bytes. How many tokens does “café” have before any merge, and “नमस्ते”? In UTF-8, plain Latin letters take 1 byte, é takes 2, and each Devanagari sign takes 3.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>café: $3\cdot1+2=5$ bytes.</li><li>नमस्ते consists of $6$ signs: न, म, स, the sign that joins, त, and the vowel sign.</li><li>$6\cdot3=18$ bytes. For a word with so few sounds, that is a lot.</li><li>Merges can shorten both, but only if such text was common in training.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Letters, signs and bytes are three different counts. What you see as one letter can be two signs.</p></div>
+{{Q:p_bytes2}}
+
+<h3 id="p-size-trade">Large or small vocabulary?</h3>
+<p>Statement: a small vocabulary is good, because the table of vectors gets smaller. Second statement: with a smaller vocabulary, a sentence has more tokens. Are they true? How large is the table for $V=50000$ and $d=768$?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>The table has $V\cdot d=50000\cdot768=38.4$ million weights. A smaller $V$ makes it smaller, and the last softmax too.</li><li>The second statement is also true: with short pieces you need more of them.</li><li>But it does not explain the first. It is the price, not the reason.</li><li>More tokens mean more attention, and less text fits into the window.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The window has a fixed number of tokens. A large vocabulary does not make the window longer. It only puts more text into it.</p></div>
+{{Q:p_size_trade}}
+
+<h3 id="p-pipeline">What happens before and after?</h3>
+<p>Put in order: model gives numbers, split at spaces, apply the merges, lower case and remove accents, add special tokens, turn tokens into ids.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Normalise: lower case, remove accents.</li><li>First split: at spaces and punctuation.</li><li>Subwords: apply the merges to each word.</li><li>Finish: add special tokens such as [CLS], then turn all tokens into ids.</li><li>Now the model computes. If it writes, the tokenizer turns ids back into text.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The model never sees text. If normalisation removes something, such as capital letters, it cannot be brought back.</p></div>
+{{Q:p_pipeline}}
+</section>
+
 <section id="cases">
 <h2>What tokenizers do in practice</h2>
 <h3 id="tax">The price of a sentence in Hindi</h3>

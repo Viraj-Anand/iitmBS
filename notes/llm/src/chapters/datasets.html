@@ -82,6 +82,29 @@ Checked by own simulation: MinHash with 16 functions, 300 repetitions, J = 0.85,
 {{Q:often}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-jaccard2">How similar are two sentences?</h3>
+<p>“the cat sat on the mat” and “the cat sat on a mat”. Compare them by pairs of neighbouring words. What is the Jaccard index?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>First: the cat, cat sat, sat on, on the, the mat. Five pairs.</li><li>Second: the cat, cat sat, sat on, on a, a mat. Five pairs.</li><li>In common: $3$. All together: $5+5-3=7$.</li><li>$J=3/7=0.429$. One changed word destroys two pairs.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Divide by the size of the union, not by the sum of both sizes.</p></div>
+{{Q:p_jaccard2}}
+
+<h3 id="p-bands2">Found or missed?</h3>
+<p>Two texts have the similarity $0.8$. Their signatures have $20$ bands with $5$ numbers each. How likely is it that they become a candidate pair? And for the similarity $0.3$?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>One band agrees completely with probability $0.8^5=0.328$.</li><li>No band agrees: $(1-0.328)^{20}=0.0004$. So the pair is found with probability $0.9996$.</li><li>For $0.3$: $0.3^5=0.00243$, and $1-(1-0.00243)^{20}=0.047$.</li><li>Similar texts are almost always found, different ones rarely compared.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>More numbers in a band make the test stricter. More bands make it more generous.</p></div>
+{{Q:p_bands2}}
+
+<h3 id="p-copies2">What do copies do?</h3>
+<ul><li>(a) A page that is there a thousand times pulls the weights in its direction a thousand times.</li><li>(b) A model trained with many copies repeats whole passages more often.</li><li>(c) Removing copies makes every model better at every task.</li><li>(d) Copies can bring test questions into the training text.</li></ul><p>Which are true?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>(a) is true. This is wasted computing and a wrong emphasis.</li><li>(b) is true. Text that is seen often is learned by heart.</li><li>(c) is false. It usually helps, but there is no guarantee for every task.</li><li>(d) is true. Then a good test result only shows a good memory.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Exact copies are easy to find with a fingerprint. Most copies on the web differ in a date or a menu, and need a comparison by similarity.</p></div>
+{{Q:p_copies2}}
+</section>
+
 <section id="cases">
 <h2>Where the text comes from</h2>
 <h3 id="sangraha">80000 hours of video for Hindi</h3>

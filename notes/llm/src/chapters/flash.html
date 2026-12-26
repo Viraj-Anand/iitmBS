@@ -92,6 +92,29 @@ PyTorch: pytorch.org/blog/accelerating-large-language-models (nanoGPT on 8 A100:
 {{Q:true}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-tilecount">Does it fit on the desk?</h3>
+<p>$T=4096$ tokens, numbers of $2$ bytes, tiles of $512\times512$. How large is the whole table of scores, how large is one tile, and how many tiles are there?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Whole table: $4096^2\cdot2=33554432$ bytes $=32$ MiB.</li><li>One tile: $512^2\cdot2=524288$ bytes $=512$ KiB.</li><li>$8\cdot8=64$ tiles.</li><li>The fast memory of a chip has some tens of MiB for all heads together. One tile fits easily, the whole table does not.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The table is never written to the large memory. After each tile only the small interim results are kept.</p></div>
+{{Q:p_tilecount}}
+
+<h3 id="p-online2">A softmax in portions</h3>
+<p>The scores of one row arrive in two portions: first $2,\ 5$, then $3,\ 6$. Keep only the largest value $m$ and the sum $s$ of $e^{x-m}$. What do you have at the end, and what is the weight of the last score?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>After the first portion: $m=5$ and $s=e^{-3}+1=1.050$.</li><li>The new maximum is $6$. The old sum must be adapted: $1.050\cdot e^{5-6}=0.386$.</li><li>Add the new ones: $e^{-3}+1=1.050$. So $s=1.436$.</li><li>Weight of the score $6$: $1/1.436=0.696$. The usual softmax over all four gives the same.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>When the maximum changes, the old sum has to be multiplied by $e^{m_{\text{old}}-m_{\text{new}}}$. Without it, the parts do not fit together.</p></div>
+{{Q:p_online2}}
+
+<h3 id="p-true2">What does it do, and what not?</h3>
+<ul><li>(a) It leaves out unimportant scores.</li><li>(b) It computes the table a second time in the backward pass.</li><li>(c) It joins several steps, so that data are loaded once.</li><li>(d) It needs fewer calculations.</li></ul><p>Which are true?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>(a) is false. All scores are computed. The result is exact.</li><li>(b) is true. Computing a tile again is faster than storing and fetching it.</li><li>(c) is true. This is called kernel fusion.</li><li>(d) is false. It computes a little more, but it moves far fewer data. This is why it is faster.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>“Aware of input and output” refers to the traffic between the large, slow memory and the small, fast one, not to files on a disk.</p></div>
+{{Q:p_true2}}
+</section>
+
 <section id="cases">
 <h2>One line of code</h2>
 <h3 id="numbers">More calculations, less time</h3>

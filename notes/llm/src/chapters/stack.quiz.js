@@ -47,7 +47,7 @@ mcq('The free road','postpre','In which order does the main path from bottom to 
  ['$x+F(\\text{LN}(x))$',1,'Right. The normalisation sits on the side road.'],['$\\text{LN}(x+F(x))$',0,'Here every layer normalises the main path.'],['$\\text{LN}(F(x))$',0,'There is no shortcut at all.'],['$F(x+\\text{LN}(x))$',0,'The input passes through the layer itself.']],
  'Follow the $x$ that is not inside a function.','This is pre-norm. At the very top one more normalisation is added.');
 mcq('Chosen or learned?','learned','Which of these is learned during training?',[
- ['$\\gamma$ and $\\beta$ of the normalisation',1,'Right.'],['The number of heads',0,'People choose it before training.'],['The causal mask',0,'It follows from the length.'],['The sinusoidal vectors',0,'They come from a formula.']],
+ ['$\\gamma$ and $\\beta$ of the normalisation',1,'Right.'],['The number of heads',0,'People choose it before training.'],['The causal mask of the decoder',0,'It follows from the length.'],['The sinusoidal vectors',0,'They come from a formula.']],
  'Which of them does the gradient change?','With learned positions, the position vectors would be learned too.');
 
 group('Real situations');
@@ -93,7 +93,7 @@ mc('axis','A table has one example in each row and one feature in each column. A
  'Where are all values of one feature?','In the example above it was the other way round. Always look first.');
 mc('prepost','Why does the original Transformer need a warm-up with tiny steps?',[
  ['With post-norm, the gradients near the output are large at the start',1,'Right. Full steps would ruin the training.'],
- ['Because the positions have to be learned first',0,'The original computes them from a formula.'],
+ ['Because the positions have to be learned first, before the words can be used',0,'The original computes them from a formula.'],
  ['Because the graphics cards must warm up',0,'The name has nothing to do with temperature.'],
  ['Because the shortcuts are added later',0,'They are there from the beginning.']],
  'What is special at the start of training with post-norm?','With pre-norm the problem is much smaller, although many large models still use a short warm-up.');
@@ -103,7 +103,7 @@ multi('learned','Which of these does a person choose before training?',[
 mc('testorder','Which pair of sentences shows best whether a model uses word order?',[
  ['"The cat chased the dog" and "The dog chased the cat"',1,'Right. Same words, different meaning.'],
  ['"I like tea" and "I hate rain"',0,'The words already differ.'],
- ['"A nice day" and "A lovely day"',0,'This tests similar words.'],
+ ['"A nice day" and "A lovely day", because they mean the same',0,'This tests similar words.'],
  ['"Yes" and "No"',0,'With one word there is no order.']],
  'What must be equal, and what different?','If only the order differs, the words alone cannot help. The PAWS task contains many such pairs.');
 mc('first','"How do you make a very deep Transformer trainable?" Which beginning is strongest?',[
@@ -112,4 +112,11 @@ mc('first','"How do you make a very deep Transformer trainable?" Which beginning
  ['"I would add dropout."',0,'It is against overfitting, not against fading gradients.'],
  ['"Deep Transformers are always trainable."',0,'The diary of OPT-175B says otherwise.']],
  'Which answer names a cause for each remedy?','The last sentence shows experience: remedies can fail, so you measure.');
+// worked problems: the same kind with a twist
+const pz=(q,a,w,h,s,tol)=>({q:`<p>${q}</p>`,a,w,h,s:`<p>${s}</p>`,...(tol?{tol}:{})});
+nm('p_sine',[[512,7],[128,3],[64,90]],(d,p)=>pz(`What is the squared length of the sine encoding of position $${p}$ for $d=${d}$?`,d/2,[[d,'A sine and a cosine together give 1, so count the pairs.'],[Math.sqrt(d/2),'That is the length. The question asks for its square.'],[1,'That is one pair.']],'Each pair gives sin² + cos² = 1.',`$${d}/2=${d/2}$ pairs, each gives 1.`));
+nm('p_dot',[[1,4],[3,10],[6,20]],(k,p)=>{const y=Math.cos(k)+Math.cos(k*.01);return pz(`$d=4$, frequencies $1$ and $0.01$. What is the dot product of the sine encodings of positions $${p}$ and $${p+k}$?`,y,[[Math.cos(p)+Math.cos(p*.01),'Use the distance, not the position.'],[Math.cos(k),'Add the second pair.']],'Add cos(frequency × distance) over the pairs.',`$\\cos${k}+\\cos${r(k*.01)}=${r(y)}$`)});
+nm('p_normcount',[[768,12],[256,4],[64,3]],(d,n)=>pz(`GPT has two LayerNorms in each block. How many trainable weights do they have in $${n}$ blocks of width $${d}$?`,4*d*n,[[2*d*n,'There are two norms in each block.'],[d*n*2/2,'Each feature has a scale and a shift.'],[4*d,'That is one block.']],'Blocks × 2 norms × 2 numbers for each feature.',`$${n}\\cdot2\\cdot2\\cdot${d}=${4*d*n}$`,.5));
+nm('p_byhand',[[2,6,3,1],[9,1,.5,2],[4,10,1,0]],(a,b,g,c)=>{const m=(a+b)/2,s=Math.abs(a-b)/2,y=g*(a-m)/s+c;return pz(`A sample has the two features $${a}$ and $${b}$. LayerNorm uses the scale $${g}$ and the shift $${c}$. What becomes of the first feature?`,y,[[(a-m)/s,'Now apply scale and shift.'],[g*(b-m)/s+c,'That is the second feature.'],[g*(a-m)+c,'Divide by the standard deviation.']],'Mean and standard deviation of the row, then scale and shift.',`Mean $${m}$, standard deviation $${s}$: $${r((a-m)/s)}$. Then $${g}\\cdot${par((a-m)/s)}+${c}=${r(y)}$.`)});
+mc('p_batch_one','After normalisation, and before scale and shift, each row of the table (one row for each sample) adds up to 0, but the columns do not. What was used?',[['Batch normalisation with a very large batch',0,'It would make the columns add up to 0.'],['Layer normalisation',1,'It works inside each sample.'],['A softmax over the features of each sample',0,'Then the rows would add up to 1.'],['A residual connection',0,'It only adds the input.']],'In which direction was the mean taken?','The mean was subtracted inside each row, so across the features of one sample.');
 };

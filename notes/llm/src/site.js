@@ -3,7 +3,10 @@ module.exports={
  name:'Large language models',key:'llm',
  desc:'Interactive notes on large language models, from attention to today\'s models, with demos, real cases and interview questions.',
  intro:'Learn how language models work, with examples to try out and questions to check yourself. Change the numbers, make a guess before each demo, and answer questions as you read.',
- links:[['Chapters','#chapters'],['Problems','#problems']],
+ // weeks as in the lectures: there are none for weeks 6, 9 and 10
+ weeks:[[1,['attention','encoder']],[2,['decoder','stack']],[3,['gpt']],[4,['decoding','bert']],[5,['bpe','wordpiece']],[7,['bart-gpt2','t5']],[8,['scaling','choices','webdata','datasets']],[11,['sparse','flash','kv']],[12,['rope','alibi']]],
+ beyond:['assistant','today'],
+ links:[['Weeks','#chapters'],['Problems','#problems']],
  play:null,
  problems:[
  ['The model writes the same half sentence again and again','decoding:loops'],

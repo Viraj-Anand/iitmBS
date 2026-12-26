@@ -25,29 +25,29 @@ mcq('How far does it reach?','far','Each word sees itself and 4 words to the lef
  ['10',1,'Right. Each layer reaches 4 words further.'],['1',0,'The first word is 40 places away.'],['40',0,'Each layer jumps up to 4 places.'],['8',0,'Divide the distance by 4, not by 5.']],
  'Distance divided by reach.','A global token would shorten this to two layers.');
 mcq('Still quadratic?','cut','Block attention with a fixed number of 4 blocks. How does the work grow with the length?',[
- ['Quadratically, only four times cheaper',1,'Right. The blocks grow with the text.'],['In proportion',0,'That needs blocks of a fixed size.'],['Not at all',0,'Longer texts give larger blocks.'],['With the root',0,'Then it would grow more slowly than the text itself.']],
+ ['Quadratically, only four times cheaper',1,'Right. The blocks grow with the text.'],['In proportion to the length of the text',0,'That needs blocks of a fixed size.'],['Not at all',0,'Longer texts give larger blocks.'],['With the root',0,'Then it would grow more slowly than the text itself.']],
  'What is T²/4 if T doubles?','With blocks of a fixed length of 128, on the other hand, it would be linear.');
 mcq('Why Q = K?','reformer','Why does the Reformer make queries and keys with the same table?',[
- ['So that the same hash compares like with like',1,'Right. Otherwise the drawers would mean different things.'],['To save the softmax',0,'It is still there within each drawer.'],['Because the values need it',0,'The values are not sorted by themselves.'],['To make the text shorter',0,'The length stays the same.']],
+ ['So that the same hash compares like with like',1,'Right. Otherwise the drawers would mean different things.'],['To save the softmax',0,'It is still there within each drawer.'],['Because the values need it for the mixture',0,'The values are not sorted by themselves.'],['To make the text shorter',0,'The length stays the same.']],
  'What does the drawer of a query say about the drawer of its key?','The query must find the keys in the drawer into which it falls itself.');
 mcq('What does Linformer compress?','linformer','What does Linformer shorten from T to k?',[
- ['Keys and values, along the text',1,'Right. The queries stay, one for each word.'],['The queries',0,'Then you would get too few outputs.'],['The width of the vectors',0,'It compresses the number of places, not the width.'],['The vocabulary',0,'That has nothing to do with it.']],
+ ['Keys and values, along the text',1,'Right. The queries stay, one for each word.'],['The queries, along the text',0,'Then you would get too few outputs.'],['The width of the vectors',0,'It compresses the number of places, not the width.'],['The vocabulary',0,'That has nothing to do with it.']],
  'What shape does the new table of weights have?','T rows and k columns.');
 multiq('Exact or not?','table','Which methods give another result than full attention?',[
  ['Window',1],['Blocks',1],['Linformer',1],['Performer',1],['Computing full attention block by block and putting it together',0]],
  'Which one leaves nothing out?','Computing in portions changes nothing about the result. This is the idea of the next chapter.');
 mcq('Same cost, same result?','performer','A window with c = 1 and a summary with k = 1 cost the same. Do they compute the same?',[
- ['No. One sees only itself, the other an average of all',1,'Right. Cost says nothing about content.'],['Yes, equal cost means equal result',0,'You can compute very different things for the same money.'],['Yes, both are the average',0,'The window has no average.'],['Yes, if the text is short enough',0,'Only with a single word.']],
+ ['No. One sees only itself, the other an average of all',1,'Right. Cost says nothing about content.'],['Yes, equal cost means equal result for the same text',0,'You can compute very different things for the same money.'],['Yes, both are the average',0,'The window has no average.'],['Yes, if the text is short enough',0,'Only with a single word.']],
  'What does each word get to see?','Compare methods by what they leave out.');
 group('Real situations');
 mcq('A novel','dna','You want to find out who the murderer is in a novel of 150000 words. The hint is in chapter 1, the solution in chapter 30. What is risky?',[
  ['A model that only has narrow windows and few layers',1,'Right. The hint may not get through.'],['A model with global tokens',0,'They are made for such distances.'],['Full attention',0,'Expensive, but it sees both places.'],['Searching for passages about the characters',0,'This is often a good idea.']],
  'How far does the information have to travel?','A test with hidden facts at different places shows how far a model really sees.');
 mcq('Faster on paper','table','Your new pattern needs a tenth of the operations. In the test it is slower than before. What is a likely reason?',[
- ['Collecting scattered cells takes longer than computing them',1,'Right. Memory traffic, not arithmetic, is often the limit.'],['The number of operations was wrong',0,'It can be right and still say little.'],['The model has forgotten something',0,'That would affect quality, not speed.'],['Graphics processors cannot multiply',0,'That is what they do best.']],
+ ['Collecting scattered cells takes longer than computing them',1,'Right. Memory traffic, not arithmetic, is often the limit.'],['The number of operations was wrong',0,'It can be right and still say little.'],['The model has forgotten something that it knew before',0,'That would affect quality, not speed.'],['Graphics processors cannot multiply',0,'That is what they do best.']],
  'What does a processor do between two calculations?','So always measure the time as well.');
 mcq('Learned selection','deepseek','What is the main difference between the selection of DeepSeek and a fixed window?',[
- ['It depends on the content: distant tokens can be selected too',1,'Right. Every token gets its own list.'],['It always takes the last 2048 tokens',0,'That would be a window.'],['It takes random tokens',0,'A small network scores them.'],['It removes tokens from the text for good',0,'The next token can choose others.']],
+ ['It depends on the content: distant tokens can be selected too',1,'Right. Every token gets its own list.'],['It always takes the last 2048 tokens',0,'That would be a window.'],['It takes random tokens',0,'A small network scores them.'],['It removes tokens from the text for good before the first layer',0,'The next token can choose others.']],
  'Who decides which tokens count?','For this a score must be computed for every earlier token, but a very cheap one.');
 mcq('Only 600 tokens','square','Your texts have 600 tokens at most. A colleague wants to build in sparse attention. What do you say?',[
  ['Not worth it. For short texts, full attention is fast and exact',1,'Right. The problem begins with thousands of tokens.'],['A good idea, sparse is always faster',0,'With short texts, the effort is larger than the gain.'],['Yes, because of the vocabulary',0,'It has nothing to do with it.'],['Then the model must be trained from scratch, but it is worth it',0,'For 600 tokens it is not.']],
@@ -62,7 +62,7 @@ nm('cells',[[3,12],[5,10],[7,16]],(c,T)=>{const w=(c-1)/2;return{
  q:`<p>Window $c=${c}$, $T=${T}$ words. How many cells?</p>`,a:S.spLocal(c,T),tol:.4,
  w:[[c*T,'Subtract what sticks out at both edges.'],[c*T-c,'Missing are w(w+1) cells.']],h:`$w=${w}$ on each side.`,s:`<p>$${c}\\cdot${T}-${w}\\cdot${w+1}=${S.spLocal(c,T)}$.</p>`}});
 mc('window','$T=1024$. The work of the window should be at most half of full attention. Which windows are allowed?',[
- ['512, 256 and 128',1,'Right. c times T must be at most T²/2, so c at most T/2.'],['Only 128',0,'256 and 512 fit as well.'],['768 and 512',0,'768 is more than half.'],['All of them',0,'Not the ones above 512.']],
+ ['512, 256 and 128',1,'Right. c times T must be at most T²/2, so c at most T/2.'],['Only 128',0,'256 and 512 fit as well.'],['768 and 512, never 128',0,'768 is more than half.'],['All of them',0,'Not the ones above 512.']],
  'Solve $cT\\le T^2/2$.','At c = 512 it is exactly half, without the edges.');
 nm('blocks',[[1024,16],[512,4],[2048,8]],(T,n)=>({
  q:`<p>How many per cent of the cells does block attention with ${n} blocks compute for ${T} words?</p>`,a:100/n,tol:.06,
@@ -74,7 +74,7 @@ mc('drawer','$xR=(-0.7,\\ 0.4)$. Into which of the four drawers 0 to 3 does $x$ 
  ['2',1,'Right. (−0.7, 0.4, 0.7, −0.4): the third entry is the largest.'],['1',0,'Compare with the negatives as well. 0.7 is larger than 0.4.'],['0',0,'The first entry is −0.7.'],['3',0,'The last entry is −0.4.']],
  'Write the two numbers and their negatives in a row.','Counting starts at 0.');
 mc('which','$Q$, $K$ and $V$ have $T=100000$ rows and $d=64$ columns. In which order do you multiply without a softmax?',[
- ['$Q(K^\\top V)$, because $K^\\top V$ has only 64 times 64 cells',1,'Right. The large table never appears.'],['$(QK^\\top)V$, as always',0,'That would be ten billion cells.'],['It does not matter',0,'The result is the same, the work is not.']],
+ ['$Q(K^\\top V)$, because $K^\\top V$ has only 64 times 64 cells',1,'Right. The large table never appears.'],['$(QK^\\top)V$, as always, because the brackets do not matter',0,'That would be ten billion cells.'],['It does not matter',0,'The result is the same, the work is not.']],
  'How large is the table in between?','The first way needs about 1600 times more operations.');
 nm('share',[[2048,65536],[1024,32768],[2048,16384]],(k,T)=>({
  q:`<p>A token chooses ${k} of ${T} earlier tokens. How many per cent is that?</p>`,a:100*k/T,tol:.02,
@@ -82,4 +82,12 @@ nm('share',[[2048,65536],[1024,32768],[2048,16384]],(k,T)=>({
 mc('first','"How would you make attention cheaper?" Which beginning is strongest?',[
  ['"First I check whether an exact, fast implementation is enough. Only for really long texts would I leave something out, and then the question is which pairs we can do without."',1,'Right. First without loss, then with a reason.'],['"With Linformer."',0,'A name without a reason.'],['"With fewer layers."',0,'That makes the model smaller, not attention cheaper.'],['"You cannot, it is quadratic."',0,'There are many ways.']],
  'What costs nothing in quality?','Then name one method for each kind: pattern, content, summary.');
+// worked problems: the same kind with a twist
+const pz=(q,a,w,h,s,tol)=>({q:`<p>${q}</p>`,a,w,h,s:`<p>${s}</p>`,...(tol?{tol}:{})});
+nm('p_window2',[[4000,100,32],[500,20,128],[2000,16,64]],(t,c,d)=>pz(`$T=${t}$, window $${c}$, $d=${d}$, one head. How many million multiplications do the scores need? Ignore the edges.`,t*c*d/1e6,[[t*t*d/1e6,'That is full attention.'],[t*c/1e6,'Each score needs d multiplications.']],'Tokens × window × width.',`$${t}\\cdot${c}\\cdot${d}=${r(t*c*d/1e6)}\\cdot10^6$`));
+nm('p_blocks2',[[512,32,1],[2048,128,2],[256,16,0]],(t,b,x)=>pz(`$T=${t}$, block size $${b}$. The diagonal blocks and $${x}$ more block${x===1?'':'s'} in each row are computed. How many scores are that?`,t/b*(1+x)*b*b,[[t/b*(1+x),'That is the number of blocks.'],[t*t,'That is the full table.'],...(x?[[t*b,'The additional blocks are missing.']]:[])],'Blocks × block size squared.',`$${t/b}\\cdot${1+x}\\cdot${b}^2=${t/b*(1+x)*b*b}$`,.5));
+nm('p_hybrid2',[[1000,7,3,2],[8192,21,4,1],[2048,16,10,4]],(t,w,a,g)=>pz(`Window $${w}$, $${a}$ random and $${g}$ global tokens for each of $${t}$ tokens. By which factor is this less than full attention? Count without overlaps.`,t/(w+a+g),[[t/w,'Add the other links.'],[w+a+g,'That is the number for one token.']],'T links for each token against the sum.',`$\\dfrac{${t}}{${w+a+g}}=${r(t/(w+a+g))}$`));
+nm('p_reach',[[1000,64,1],[4000,128,4],[300,40,2]],(d,w,g)=>pz(`A layer links each token with $${w}$ neighbours on each side${g>1?`, only every ${g===2?'second':'fourth'} one`:''}. How many layers are needed to reach a distance of $${d}$?`,Math.ceil(d/(w*g)),[...(g>1?[[Math.ceil(d/w),'The gaps make each layer reach further.']]:[]),[Math.floor(d/(w*g)),'Round up.']],'Distance divided by the reach of one layer.',`$${d}/${w*g}=${r(d/(w*g))}$, so $${Math.ceil(d/(w*g))}$ layers.`,.4));
+nm('p_brackets',[[4096,64],[1000,50],[32768,128]],(t,d)=>pz(`$T=${t}$, $d=${d}$. How many times cheaper is $Q(K^\\top V)$ than $(QK^\\top)V$?`,t/d,[[t*t/d,'Compare 2T²d with 2Td².'],[d/t,'It is the other way round.']],'2T²d divided by 2Td².',`$T/d=${t}/${d}=${r(t/d)}$`));
+nm('p_share',[[20,2],[50,3],[70,4]],(p,k)=>pz(`Attention takes $${p}\\%$ of the time, the rest is linear in the length. The text becomes $${k}$ times as long. By which factor does the time grow?`,p/100*k*k+(1-p/100)*k,[[k*k,'Only the attention grows with the square.'],[k,'The attention grows with the square.']],'Weigh both factors with their shares.',`$${p/100}\\cdot${k*k}+${r(1-p/100)}\\cdot${k}=${r(p/100*k*k+(1-p/100)*k)}$`));
 };

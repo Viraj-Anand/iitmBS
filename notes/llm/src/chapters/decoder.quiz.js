@@ -33,7 +33,7 @@ multiq('Teacher forcing','gap','Which statements about teacher forcing are true?
  'Who would give the correct word in real use?','It is the other way round: teacher forcing makes the mask necessary, because the whole correct text is in the input.');
 mcq('The place of the mask','before','Somebody sets later weights to 0 after the softmax and then divides each row by its sum. What about the result?',[
  ['It is the same as with minus infinity before the softmax',1,'Right. Dividing by the sum removes the share of the later words.'],
- ['The rows still do not add up to 1',0,'The division takes care of exactly that.'],
+ ['The rows still do not add up to 1, however often you divide',0,'The division takes care of exactly that.'],
  ['The future still leaks through',0,'After the division the later scores cancel out.'],
  ['All weights become equal',0,'Their proportions stay the same.']],
  'Write a weight as $e^{e_j}/\\text{sum}$ and divide by the sum of the allowed ones.','It is correct, only longer. Without the division it is wrong.');
@@ -41,14 +41,14 @@ mcq('The diagonal','cheatq','Why may a word look at itself in the decoder?',[
  ['Its input is the previous word of the text, not the one to be predicted',1,'Right. The input is shifted by one place.'],
  ['Because the weight there is always 0',0,'In the first row it is even 1.'],
  ['It may not, the diagonal is blocked',0,'Then the first row would have nothing left.'],
- ['Because the model has already guessed the word',0,'The prediction comes only at the top.']],
+ ['Because the model has already guessed the word and only checks it',0,'The prediction comes only at the top.']],
  'What is the input at place $t$, and what the target?','At place 2 the input is "Naan", and the target is "transfarmar".');
 mcq('Who asks?','where','In a translation from Hindi to English, where do the queries of the cross-attention come from?',[
- ['From the English text written so far',1,'Right. The decoder asks.'],['From the Hindi original',0,'It provides keys and values.'],['From both together',0,'Each side has a fixed role.'],['From the vocabulary',0,'It appears only at the very end.']],
+ ['From the English text written so far',1,'Right. The decoder asks.'],['From the Hindi original that the encoder has read',0,'It provides keys and values.'],['From both together',0,'Each side has a fixed role.'],['From the vocabulary',0,'It appears only at the very end.']],
  'Who needs information from whom?','The English text needs information about the Hindi one.');
 mcq('The largest single matrix','linear','You double the vocabulary of the original Transformer. Which part grows most?',[
  ['The output matrix, shared with the embeddings',1,'Right. It has one row or column for each entry.'],
- ['The feed-forward networks',0,'They do not know the vocabulary.'],
+ ['The feed-forward networks of the six decoder layers',0,'They do not know the vocabulary.'],
  ['The attentions',0,'They depend only on the width.'],
  ['The mask',0,'It depends on the length and has no weights.']],
  'Whose size contains $|V|$?','About 18.9 million weights are added.');
@@ -56,26 +56,26 @@ mcq('The largest single matrix','linear','You double the vocabulary of the origi
 group('Real situations');
 mcq('Too good to be true','cheatq','A new translation model has a training loss close to 0 after one hour. In use it writes nonsense. What do you check first?',[
  ['The causal mask, and whether the target is shifted by one place',1,'Right. It probably copies the answer from its input.'],
- ['Whether the learning rate is too small',0,'Then the loss would fall slowly.'],
+ ['Whether the learning rate is too small for so much text',0,'Then the loss would fall slowly.'],
  ['Whether the vocabulary is too large',0,'That does not make a loss close to 0.'],
  ['Nothing, it only needs more data',0,'The loss is already perfect. It learns the wrong thing.']],
  'How can a model predict the next word perfectly without knowing the language?','Test: change the last token. If earlier predictions change, the future is visible.');
 mcq('Silence on the recording','whisper','A hospital wants to use automatic transcripts. Some patients speak slowly with long pauses. What is the best rule?',[
  ['Detect and cut silence, keep the recordings and have important passages checked',1,'Right. It attacks a likely cause and keeps the evidence.'],
- ['Trust it, 98 per cent of the segments are right',0,'With a hundred segments in one conversation, an error is likely.'],
+ ['Trust it, 98 per cent of the segments are right, and doctors have no time',0,'With a hundred segments in one conversation, an error is likely.'],
  ['Delete the recordings after the transcript for privacy',0,'Then nobody can find an invented sentence.'],
  ['Forbid pauses',0,'The people with a speech disorder would suffer most.']],
  'How would anybody notice an invented sentence?','With an error rate of 1.4 per cent, a conversation of 100 segments stays free of errors with a probability of only about 0.24, if the errors are independent.');
 mcq('A list goes astray','gap','A model writes long lists well for ten entries. Then one entry is wrong, and everything after it is too. What is a good explanation?',[
  ['It continues its own mistake, something it hardly saw in training',1,'Right. This is the gap between training and use.'],
- ['The mask blocks the first entries',0,'It blocks only later ones.'],
+ ['The mask blocks the first entries as soon as the text gets long',0,'It blocks only later ones.'],
  ['The encoder has stopped',0,'It has long finished its work.'],
  ['The vocabulary is used up',0,'Words are never used up.']],
  'What was the previous word in training, and what is it now?','Remedies: shorter pieces, a check in between, or several attempts from which you choose.');
 mcq('Which design?','cross','You build a system that writes a short report from an X-ray picture. Which design from this chapter fits directly?',[
  ['An encoder for the picture and a decoder with cross-attention for the text',1,'Right. Source and target are of different kinds.'],
  ['Only an encoder',0,'It reads, but it does not write.'],
- ['Only a decoder without any access to the picture',0,'It would write a plausible report about nothing.'],
+ ['Only a decoder without any access to the picture, trained on many descriptions',0,'It would write a plausible report about nothing.'],
  ['A decoder without a mask',0,'It could not be trained sensibly.']],
  'What has to be read, and what has to be written?','Other designs turn the picture into tokens and put them in front of the text. That works too, but it is another construction.');
 
@@ -101,7 +101,7 @@ mc('silence','Why can a decoder produce text for a silent recording?',[
  ['At each step the softmax hands out its probability to some token, whatever the input says',1,'Right. Unless it learned to choose the end token or a sign for silence.'],
  ['Because the mask shows it the future',0,'The mask hides the future.'],
  ['Because the encoder writes the text',0,'The encoder only reads.'],
- ['Because the vocabulary is too small',0,'The size has nothing to do with it.']],
+ ['Because the vocabulary is too small to contain a sign for silence',0,'The size has nothing to do with it.']],
  'What do the probabilities always add up to?','Doing nothing is not built in. It has to be learned like everything else.');
 mc('first','"What does the decoder do that the encoder does not?" Which beginning is strongest?',[
  ['"It writes token by token. So it may look only backwards, which the causal mask ensures, and it has a second attention to look at the source."',1,'Right. Task first, then both parts that follow from it.'],
@@ -109,4 +109,11 @@ mc('first','"What does the decoder do that the encoder does not?" Which beginnin
  ['"It is the encoder in reverse."',0,'It does not undo the encoder.'],
  ['"It has a mask, a cross-attention, a softmax and a linear layer."',0,'A list without reasons.']],
  'Which answer explains why the parts exist?','From the task, you can derive the parts. This also helps if you forget one.');
+// worked problems: the same kind with a twist
+const pz=(q,a,w,h,s,tol)=>({q:`<p>${q}</p>`,a,w,h,s:`<p>${s}</p>`,...(tol?{tol}:{})});
+nm('p_cells',[[10,1],[64,0],[7,1]],(t,o)=>pz(`A decoder reads $${t}$ tokens. How many cells of its causal mask are ${o?'open':'closed'}?`,o?t*(t+1)/2:t*(t-1)/2,[[o?t*(t-1)/2:t*(t+1)/2,o?'The diagonal is open too.':'The diagonal is open. Do not count it.'],[t*t,'That is the whole table.'],[t*t/2,'The diagonal belongs to one side only.']],'Row t may see t cells.',o?`$\\tfrac{${t}\\cdot${t+1}}2=${t*(t+1)/2}$`:`$\\tfrac{${t}\\cdot${t-1}}2=${t*(t-1)/2}$`,.5));
+nm('p_third',[[[0,1,3],2],[[2,2,0,4],3],[[1,0,2,2],2]],(s,n)=>{const e=s.map(Math.exp),S=e.slice(0,n).reduce((a,b)=>a+b),y=e[0]/S;return pz(`Token number $${n}$ has the scaled scores $${s.join(',\\ ')}$. With a causal mask, what is its weight for the first token?`,y,[[e[0]/e.reduce((a,b)=>a+b),'The later tokens are hidden. Leave them out of the sum.'],[e[1]/S,'That is the weight of the second token.']],`Only the first ${n} scores count.`,`$\\dfrac{e^{${s[0]}}}{${s.slice(0,n).map(x=>`e^{${x}}`).join('+')}}=${r(y)}$`)});
+nm('p_cross',[[9,6,8],[20,12,4],[5,8,2]],(s,t,h)=>pz(`Source: $${s}$ tokens. Target: $${t}$ tokens. $${h}$ heads. How many scores does the cross-attention of one decoder layer compute?`,h*s*t,[[h*t*t,'That is the self-attention of the decoder.'],[h*(s+t)**2,'Only target tokens ask, and only source tokens answer.'],[s*t,'Count all heads.']],'Rows are target tokens, columns are source tokens.',`$${h}\\cdot${t}\\cdot${s}=${h*s*t}$`,.5));
+multi('p_forcing2','Which statements about teacher forcing are true?',[['The input at each step is the correct previous token.',1,''],['It makes training faster and steadier.',1,''],['It is also used when the finished model answers a user.',0,'Then the correct text is unknown.'],['The loss is computed only for wrong predictions.',0,'Every position counts.'],['Early mistakes are not passed on during training.',1,'']],'What is known in training, but not later?','In training the right text is known and is used as input everywhere. When the model writes, it only has its own words.');
+nm('p_parts',[[6,6],[4,2],[12,0]],(n,m)=>pz(`A Transformer has $${n}$ encoder blocks and $${m}$ decoder blocks with cross-attention. How many “Add and Norm” steps are there?`,2*n+3*m,[[2*(n+m),m?'A decoder block has three parts.':'x'],[3*(n+m),'An encoder block has only two parts.'],[n+m,'Count each part inside a block.']].filter(q=>q[1]!=='x'),'Two for each encoder block, three for each decoder block.',`$2\\cdot${n}+3\\cdot${m}=${2*n+3*m}$`,.5));
 };

@@ -134,6 +134,41 @@ Word order: Sinha et al., EMNLP 2021, arXiv 2104.06644, table 1 (normal, shuffle
 {{Q:learned}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-sine">A position by hand</h3>
+<p>$d=4$. Write down the sine encoding of position $2$ and its squared length. How long is it at position $500$?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>The first pair has the frequency $1$: $\sin2=0.909$ and $\cos2=-0.416$.</li><li>The second pair has $1/10000^{2/4}=0.01$: $\sin0.02=0.020$ and $\cos0.02=1.000$.</li><li>Squared length: each pair gives $\sin^2+\cos^2=1$, so $2$.</li><li>At position $500$ it is $2$ as well. The squared length is always $d/2$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>“Even” and “odd” mean the places inside the vector, not the positions in the text. Every position uses both sine and cosine.</p></div>
+{{Q:p_sine}}
+
+<h3 id="p-dot">How alike are two positions?</h3>
+<p>Again $d=4$. What is the dot product of the encodings of positions $5$ and $7$? And of $100$ and $102$? Is it true that the product falls steadily with the distance?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>For one pair, $\sin a\sin b+\cos a\cos b=\cos(a-b)$.</li><li>The distance is $2$: $\cos2+\cos0.02=-0.416+1.000=0.584$.</li><li>For $100$ and $102$ it is the same. Only the distance counts.</li><li>It does not fall steadily. The cosines go up and down: at distance $6$ the value is $\cos6+\cos0.06=1.958$, more than at $2$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>With many pairs the product tends to fall for small distances. But “strictly” is wrong, and it never exceeds $d/2$.</p></div>
+{{Q:p_dot}}
+
+<h3 id="p-normcount">Weights of a norm</h3>
+<p>A layer has $512$ features. How many trainable weights do BatchNorm and LayerNorm add? What does BatchNorm store besides? How many weights do all norms of $6$ encoder layers have?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Both learn a scale and a shift for each feature: $2\cdot512=1024$ each.</li><li>BatchNorm also keeps a running mean and variance for each feature. They are measured, not trained.</li><li>An encoder layer has two norms: $6\cdot2\cdot1024=12288$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The difference between the two is the direction of averaging, not the number of weights.</p></div>
+{{Q:p_normcount}}
+
+<h3 id="p-byhand">Along the row or down the column?</h3>
+<p>Three samples with two features: $(1,5)$, $(4,2)$ and $(6,10)$. Normalise the first feature of the third sample with LayerNorm and with BatchNorm. Then use the scale $2$ and the shift $5$ for the LayerNorm.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>LayerNorm looks at the row $(6,10)$: mean $8$, standard deviation $2$. The first feature becomes $(6-8)/2=-1$.</li><li>With scale and shift: $2\cdot(-1)+5=3$.</li><li>BatchNorm looks at the column $1,\ 4,\ 6$: mean $3.667$, variance $4.222$, standard deviation $2.055$.</li><li>The first feature becomes $(6-3.667)/2.055=1.135$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>After LayerNorm each row adds up to $0$, after BatchNorm each column. That holds before scale and shift.</p></div>
+{{Q:p_byhand}}
+
+<h3 id="p-batch-one">A batch of one</h3>
+<p>During training the batch contains a single sentence. What does BatchNorm do to each feature, and what does LayerNorm do? What happens later, when the model is in use?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>BatchNorm averages over the batch. With one value, the mean is the value itself and the spread is $0$.</li><li>So each feature becomes $0$. All information is gone.</li><li>LayerNorm does not look at the batch. It works as always.</li><li>In use, BatchNorm takes the averages stored in training. LayerNorm computes the same way in training and in use.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Sentences also have different lengths. BatchNorm would average real words with padding. This is another reason why Transformers use LayerNorm.</p></div>
+{{Q:p_batch_one}}
+</section>
+
 <section id="cases">
 <h2>What happened in practice</h2>
 <h3 id="opt">Meta: two months on the edge</h3>

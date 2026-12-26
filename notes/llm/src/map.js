@@ -45,7 +45,7 @@ const LINKS=[
 ['today','sparse',2,'Linear attention returns as a layer that takes notes.'],
 ['today','alibi',1,'Some new models need no positions at all.'],
 ['revision','attention',1,'Everything begins with score, softmax and mix.'],
-['revision','gpt',1,'Loss and perplexity.'],['revision','scaling',1,'Weights, text and budget.'],['revision','kv',1,'Memory for each token.'],['revision','today',1,'What the new names save.']];
+['revision','gpt',1,'Loss and perplexity.'],['revision','scaling',1,'Weights, text and budget.'],['revision','kv',1,'Memory for each token.']];
 module.exports=all=>{
  const ch=all.filter(c=>c.slug),part={};let g=-1;const parts=[];all.forEach(c=>{if(c.part){g++;parts.push([c.part,[]])}else{part[c.slug]=g;parts[g][1].push(c)}});
  const C=33,GAP=9,L=286,T=3,ix=Object.fromEntries(ch.map((c,i)=>[c.slug,i])),pos=i=>i*C+part[ch[i].slug]*GAP,W=L+pos(ch.length-1)+C+4,H=T+pos(ch.length-1)+C+4;

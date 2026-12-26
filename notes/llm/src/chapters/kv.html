@@ -86,6 +86,41 @@ d-pages, own simulation with 4000 draws: 66 % empty with fixed rows and 26 % wit
 {{Q:blocksq}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-bytes3">Bytes for one token</h3>
+<p>$32$ layers, $16$ heads with $d_{\text{head}}=128$, $2$ bytes for each number. How much cache does one token need, and a text of $2048$ tokens?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Keys and values: factor $2$.</li><li>$2\cdot32\cdot16\cdot128\cdot2=262144$ bytes $=256$ KiB for one token.</li><li>$2048$ tokens: $256\cdot2048$ KiB $=512$ MiB.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Two factors of $2$ look alike: one for keys and values, one for the bytes. Both are needed.</p></div>
+{{Q:p_bytes3}}
+
+<h3 id="p-groups2">Shared keys and values</h3>
+<p>$32$ layers, $32$ query heads, $d_{\text{head}}=128$, $2$ bytes, $4$ users with $1024$ tokens each. How large is the cache with $32$, with $8$ and with $1$ head for keys and values?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>With $8$ heads: $2\cdot32\cdot8\cdot128\cdot2=131072$ bytes for each token.</li><li>Times $1024$ tokens and $4$ users: $536870912$ bytes $=512$ MiB.</li><li>With $32$ heads four times as much: $2$ GiB. With one head an eighth: $64$ MiB.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The number of query heads does not matter for the cache. If a task gives both numbers, take the one for keys and values.</p></div>
+{{Q:p_groups2}}
+
+<h3 id="p-without">What does the cache save?</h3>
+<p>A model writes $100$ tokens, one after the other. For how many tokens are keys and values computed with a cache, and without one? What does the cache cost?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>With a cache: each token once, $100$.</li><li>Without: at step $t$ for all $t$ tokens so far: $1+2+\dots+100=5050$.</li><li>The price is memory. It grows with every token until it is full.</li><li>In training there is no cache of this kind: all tokens are known, and one pass is enough.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The cache does not change the text. It avoids repeated work, nothing else.</p></div>
+{{Q:p_without}}
+
+<h3 id="p-matrices">Fewer weights as well</h3>
+<p>Width $4096$, $32$ query heads of width $128$. How many weights do $W_K$ and $W_V$ have together with $32$, $8$ and $1$ heads for keys and values?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$32$ heads: $2\cdot4096\cdot(32\cdot128)=2\cdot4096^2=33.6$ million.</li><li>$8$ heads: $2\cdot4096\cdot1024=8.4$ million, a quarter.</li><li>$1$ head: $2\cdot4096\cdot128=1.05$ million.</li><li>$W_Q$ and $W_O$ stay as they are.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>With one shared head there are still $32$ different attentions, because every query head asks its own question.</p></div>
+{{Q:p_matrices}}
+
+<h3 id="p-pages2">Reserved and unused</h3>
+<p>A server reserves $2048$ places for each answer, but this one only has $300$ tokens. How much is wasted? How much with pages of $16$ places?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Reserved at once: $2048-300=1748$ places are wasted, $85\%$.</li><li>Pages: $300/16=18.75$, so $19$ pages with $304$ places.</li><li>Only $4$ places are wasted. At most one page is not full.</li><li>With the memory that is saved, more users fit into one batch.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Pages do not make a single answer faster and do not shrink the numbers. They avoid gaps in the memory.</p></div>
+{{Q:p_pages2}}
+</section>
+
 <section id="cases">
 <h2>Serving and reusing the KV cache</h2>
 <h3 id="lmsys">A student project with 30000 questions a day</h3>

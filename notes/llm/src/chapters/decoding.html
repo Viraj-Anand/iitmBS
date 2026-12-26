@@ -88,6 +88,53 @@ Temperature 0: Horace He and Thinking Machines Lab, 10 September 2025 (Qwen3-235
 {{Q:task}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-runs">How often does the decoder run?</h3>
+<p>The vocabulary has $6$ tokens. How many sequences of length $5$ exist? For exhaustive search, how many decoder runs does step $4$ need, and how many are there up to length $4$? And with beam search, $k=3$?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Sequences: $6^5=7776$.</li><li>At step $4$ there are $6^3=216$ beginnings, and each one needs a run.</li><li>Up to length $4$: $1+6+36+216=259$ runs.</li><li>Beam search: one run at step 1, then three at each of the steps 2 to 4: $1+3\cdot3=10$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Step $t$ needs $V^{t-1}$ runs, not $V^t$. The last tokens are read from the output and need no run of their own.</p></div>
+{{Q:p_runs}}
+
+<h3 id="p-beam2">Greedy or beam?</h3>
+<p>Step 1: A $0.5$, B $0.4$, C $0.1$. After A: A $0.35$, B $0.35$, C $0.30$. After B: A $0.90$, B $0.05$, C $0.05$. Which two tokens do greedy search and beam search with $k=2$ choose?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Greedy takes A, and then A or B: $0.5\cdot0.35=0.175$.</li><li>Beam search keeps A and B.</li><li>Candidates: from A at most $0.175$, from B $0.4\cdot0.90=0.36$.</li><li>It chooses B A with $0.36$, twice as probable as the greedy result.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>At step 2 the best $k$ are taken from all candidates together, not one from each beginning.</p></div>
+{{Q:p_beam2}}
+
+<h3 id="p-heat">Temperature by hand</h3>
+<p>The logits are $2,\ 1,\ 0$. What are the probabilities for $\tau=1$ and for $\tau=2$? What happens for very small and very large $\tau$?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$\tau=1$: $e^2=7.389$, $e^1=2.718$, $1$. Sum $11.107$. Probabilities $0.665,\ 0.245,\ 0.090$.</li><li>$\tau=2$: the logits become $1,\ 0.5,\ 0$: $2.718,\ 1.649,\ 1$. Sum $5.367$. Probabilities $0.506,\ 0.307,\ 0.186$.</li><li>Small $\tau$: the best token gets nearly everything. Large $\tau$: all become equal.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Divide the logits, not the probabilities. And the order of the tokens never changes, so greedy search gives the same text at every temperature.</p></div>
+{{Q:p_heat}}
+
+<h3 id="p-nucleus">Who stays in the pool?</h3>
+<p>Probabilities: a $0.40$, b $0.25$, c $0.15$, d $0.10$, e $0.10$. Which tokens stay with top-p, $p=0.7$, and which with top-k, $k=2$? What are their new probabilities?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Add from the top: $0.40,\ 0.65,\ 0.80$. With c the sum reaches $0.7$ for the first time, so a, b and c stay.</li><li>Divide by $0.80$: $0.500,\ 0.3125,\ 0.1875$.</li><li>Top-k keeps a and b. Divide by $0.65$: $0.615,\ 0.385$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The token that crosses the limit is kept. Stopping before it would leave less than $p$.</p></div>
+{{Q:p_nucleus}}
+
+<h3 id="p-both">Two knobs at once</h3>
+<p>The logits are cat $3.2$, dog $2.9$, bird $1.1$, fish $0.5$. First the temperature $2$ is applied, then top-k with $k=3$. Which tokens can be drawn? Would the temperature change the pool of top-p?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Halved logits keep their order: cat, dog, bird, fish.</li><li>Top-k counts places, so cat, dog and bird stay, at every temperature.</li><li>Top-p counts probability. A temperature above 1 flattens the distribution, so more tokens are needed to reach $p$. The pool grows.</li><li>Below 1 it shrinks, down to a single token.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The temperature still matters for top-k. It does not change who is in the pool, but how often each one is drawn.</p></div>
+{{Q:p_both}}
+
+<h3 id="p-again">The same text every time?</h3>
+<p>A user sends the same prompt again and again and always gets the same answer. Which settings are possible: greedy at temperature 2, beam search with $k=5$, top-k with $k=1$, top-k with $k=3$, top-p with $p=0.2$?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Greedy and beam search never draw. They always give the same text.</li><li>Top-k with $k=1$ is greedy.</li><li>Top-k with $k=3$ draws among three tokens. The text changes.</li><li>Top-p with $p=0.2$: whenever the best token has at least $0.2$, it is alone in the pool. So the text can be the same each time, but this is not certain.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Exhaustive search is not random either. “Expensive” and “random” are two different things.</p></div>
+{{Q:p_again}}
+
+<h3 id="p-room">How long can the answer be?</h3>
+<p>A GPT with learned positions was trained for $2048$ tokens. The prompt has $712$. How long can the answer be? What if the model has relative positions?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Prompt and answer share the same window: $2048-712=1336$ tokens.</li><li>For position $2049$ there is no learned vector. The model stops there, or the oldest tokens have to be dropped.</li><li>With relative positions it could go on by computation, but often gets worse beyond the length of training.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The limit is not for the answer alone. A long prompt leaves less room.</p></div>
+{{Q:p_room}}
+</section>
+
 <section id="cases">
 <h2>What was measured</h2>
 <h3 id="degen">Three quarters got stuck</h3>

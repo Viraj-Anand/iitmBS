@@ -102,6 +102,41 @@ q = q.view(batch, T, 8, 64).transpose(1, 2)  # (batch, 8, T, 64)</code></pre>
 {{Q:equi}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-mha">The weights of multi-head attention</h3>
+<p>$d_{\text{model}}=256$ and $4$ heads, without bias. How many weights do $W_Q,\ W_K,\ W_V$ have, and how many with $W_O$? What happens with $8$ heads?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Each head has width $256/4=64$, so one $W_Q$ has $256\cdot64$ weights.</li><li>All four heads together: $4\cdot256\cdot64=256^2=65536$.</li><li>Three kinds: $196608$. $W_O$ adds another $256^2$: $262144$.</li><li>With $8$ heads each one is half as wide. The total stays the same: $4\,d^2$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The number of heads only cancels out if $d_k=d/h$. If a task gives another $d_k$, count $h\cdot d\cdot d_k$ for each of the three, and $h\,d_v\cdot d$ for $W_O$.</p></div>
+{{Q:p_mha}}
+
+<h3 id="p-whole">A small encoder, counted through</h3>
+<p>Vocabulary $1000$, width $32$, $4$ heads, inner width $64$, $2$ layers, learned positions for $50$ tokens. No biases, but each LayerNorm has a scale and a shift. How many weights are there?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Words: $1000\cdot32=32000$. Positions: $50\cdot32=1600$.</li><li>Attention for each layer: $4\cdot32^2=4096$.</li><li>Feed-forward for each layer: $32\cdot64+64\cdot32=4096$.</li><li>Two norms for each layer: $2\cdot2\cdot32=128$.</li><li>One layer: $8320$. Two layers: $16640$. Together with the tables: $50240$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>If the context grows from $50$ to $100$, only the table of positions grows, by $1600$. With sine positions nothing would grow, because they are computed.</p></div>
+{{Q:p_whole}}
+
+<h3 id="p-volume">How large is the output?</h3>
+<p>A batch of $5$ sentences, padded to $20$ tokens, runs through $6$ layers of width $64$ with $8$ heads. How many numbers come out at the end? How many scores does one layer compute?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Every token keeps one vector of width $64$: $5\cdot20\cdot64=6400$ numbers.</li><li>Layers and heads do not appear. The shape at the output is the shape at the input, or the layers could not be stacked.</li><li>Scores of one layer: each head has a table of $20\times20$ for each sentence: $5\cdot8\cdot400=16000$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Padding costs as much as real words. The short sentences are computed at the length of the longest one.</p></div>
+{{Q:p_volume}}
+
+<h3 id="p-more-heads">Twice as many heads</h3>
+<p>A model reads $6$ tokens with $4$ heads. The heads are doubled, the width stays the same. How many more scores are computed? Does the number of multiplications for them rise too?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Before: $4\cdot6^2=144$ scores. After: $8\cdot36=288$. So $144$ more.</li><li>One score needs $d_k=d/h$ multiplications, and $d_k$ is halved.</li><li>The multiplications stay equal: $h\cdot T^2\cdot d/h=T^2d$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>More heads are not simply better. Each one sees a narrower part. Tests found that many heads can be removed after training without much loss.</p></div>
+{{Q:p_more_heads}}
+
+<h3 id="p-reason">A statement and a reason</h3>
+<p>Statement: in the encoder, each token can look at every other token. Reason: the encoder uses a causal mask. Judge both.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>The statement is true. The encoder reads a finished text, so later words may be used.</li><li>The reason is false. The causal mask belongs to the decoder.</li><li>So: true statement, false reason. There is nothing left to explain.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The encoder does have a mask in practice, but another one: it hides the padding of short sentences, not the future.</p></div>
+{{Q:p_reason}}
+</section>
+
 <section id="cases">
 <h2>Where it is used</h2>
 <h3 id="alphafold">AlphaFold: attention without words</h3>

@@ -3,16 +3,18 @@
 {{GLYPHS}}
 <header class="top"><nav aria-label="Shortcuts">{{LINKS}}</nav><button type="button" id="theme"></button></header>
 <main id="content">
-<div class="hero">{{MAP}}
-<h1>{{SITE}}</h1>
-<p id="cap">{{INTRO}}</p>
+<section class="hero">
+<div class="intro"><h1>{{SITE}}</h1>
+<p class="lead">[[This small program has one mistake. Most inputs never show it. Can you find one that does? ~~ Is chhote program mein ek galti hai. Zyadatar inputs par wo dikhti hi nahin. Kya tum aisa input dhoond sakte ho jahan dikhe?]]</p>
 <p class="ctl"><a class="btn" id="go" href="{{FIRST}}">[[Start with week 1 ~~ Week 1 se shuru karo]]</a></p>
 <p class="stop" id="stop" hidden></p>
 </div>
-<section id="problems" aria-labelledby="pt"><div class="inner"><h2 id="pt">[[Try it yourself ~~ Khud karke dekho]]</h2>
-<ul>{{PROBLEMS}}</ul></div></section>
-<section id="chapters" aria-labelledby="ct"><div class="ch-h"><h2 id="ct">[[All weeks ~~ Saare weeks]]</h2>
-<div class="srch"><label for="q" class="vh">Search all topics</label><input type="search" id="q" placeholder="Search all topics" autocomplete="off" spellcheck="false"></div></div>
+<div id="bug" class="bug"></div>
+</section>
+<section id="problems" aria-labelledby="pt"><h2 id="pt">[[Try it yourself ~~ Khud karke dekho]]</h2>
+<ul>{{PROBLEMS}}</ul></section>
+<section id="chapters" aria-labelledby="ct"><div class="ch-h"><h2 id="ct">[[Week by week ~~ Hafte ke hisaab se]]</h2>
+<div class="tools"><a class="btn quiet" href="cheat-all.html">[[All cheat sheets ~~ Saari cheat sheets]]</a><div class="srch"><label for="q" class="vh">Search all topics</label><input type="search" id="q" placeholder="Search all topics" autocomplete="off" spellcheck="false"></div></div></div>
 <div class="all" id="all" data-n="{{TOTAL}}" hidden></div>
 <div id="res" hidden></div>
 <div id="list">

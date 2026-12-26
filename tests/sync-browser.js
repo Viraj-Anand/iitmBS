@@ -238,6 +238,7 @@ async (page) => {
     await p.goto(site + path, { waitUntil: "domcontentloaded" })
     await p.getByRole("heading", { name: heading, exact: true }).first().waitFor()
   }
+  const workerReady = (p) => p.evaluate(() => navigator.serviceWorker.ready.then(() => undefined))
   const myCourses = "/tools/my-term/",
     planner = "/tools/planner/"
   const picksStatus = (p) => p.getByRole("status", { name: "Course picks sync" })
@@ -268,6 +269,10 @@ async (page) => {
     await visit(fresh.p, myCourses, "My courses")
     await val(mark(fresh.p), "55")
     await poll(async () => (await bundleVersion()) === "old", "The old My Courses page was not cached")
+    // The install caches this page before it has finished, and only an active worker can replace it.
+    await workerReady(fresh.p)
+    await poll(async () => fresh.p.evaluate(() => Boolean(navigator.serviceWorker.controller)),
+      "The service worker did not take control of the page")
     await fresh.p.goto(site + "/", { waitUntil: "domcontentloaded" })
     await courseRelease("new")
     const [freshPage] = await Promise.all([
@@ -296,6 +301,7 @@ async (page) => {
     await mark(p).fill("61")
     await poll(() => cloud.marks.CS1002.inputs.Qz1 === 61, "Online mark did not save")
     if (cloud.marks.CS1002.inputs.PE1 !== 42) fail("A different mark was overwritten")
+    await workerReady(p)
     await poll(
       () => p.evaluate(async () => Boolean(navigator.serviceWorker?.controller && await caches.match(location.href))),
       "The first My Courses visit did not cache the page after the missed precache",

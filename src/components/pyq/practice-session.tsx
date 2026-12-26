@@ -20,7 +20,6 @@ import {
   attemptKey,
   bestKey,
   examLabel,
-  pdfHref,
   slotLabel,
   type AttemptStatus,
   type CatalogPaper,
@@ -494,7 +493,6 @@ export function PracticeSession({ paperId, card, fresh = false, startAt = "", ch
           : paperId.startsWith("mix-") ? "No practice-ready papers with answer keys for this exam yet." : "This paper could not be opened. It may not be ready for practice yet, or you may be offline."}</p>
         <div className="mt-4 flex flex-wrap gap-2">
           <button type="button" className="rounded-full border border-line px-4 py-1.5 text-sm" onClick={() => window.location.reload()}>Try again</button>
-          {card && <a className="rounded-full bg-accent px-4 py-1.5 text-sm text-on-accent" href={pdfHref(card.driveFileId)} target="_blank" rel="noreferrer">Download PDF</a>}
           <Link href={papersHref} className="rounded-full border border-line px-4 py-1.5 text-sm">Back to papers</Link>
         </div>
       </div>
@@ -518,7 +516,6 @@ export function PracticeSession({ paperId, card, fresh = false, startAt = "", ch
     { label: "Start again", onSelect: () => setDialog("restart") },
     ...(phase === "exam" && mode === "cbt" ? [{ label: "Reset timer", onSelect: () => setDialog("clock") }] : []),
     ...(phase === "exam" ? [{ label: "Keyboard shortcuts", onSelect: () => setDialog("keys") }] : []),
-    ...(paper.driveFileId && !/^(mix|review|week)-/.test(paperId) ? [{ label: "Open original PDF", href: pdfHref(paper.driveFileId) }] : []),
   ];
   const cheatWeek = (question && weekIds && Object.entries(weekIds).find(([, ids]) => ids.includes(question.questionId))?.[0]) || /^week-.+-(\d+)$/.exec(paperId)?.[1];
   const sheetQuestion = phase === "exam" && mode === "learn" && sheet ? (scroll && scored.find((item) => item.questionId === sheet)) || question : null;

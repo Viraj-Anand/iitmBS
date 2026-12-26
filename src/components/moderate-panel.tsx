@@ -4,6 +4,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { useCompanion } from "./companion-provider";
 import { config } from "@/lib/config";
 import { PageHeading } from "./page-heading";
+import { clampPage, Pager } from "./pager";
 
 type Suggestion = {
   id: string;
@@ -33,6 +34,7 @@ type QueueItem =
 
 const field = "min-w-0 max-w-full border border-line bg-canvas px-2 py-1 text-sm";
 const button = "rounded-lg border border-line px-2 py-1 hover:bg-hover disabled:opacity-50";
+const PAGE_SIZE = 6;
 const isWebLink = (url?: string) => Boolean(url && /^https?:\/\//i.test(url));
 const isVerdict = (status: string): status is LinkVerdict => status === "confirmed_broken" || status === "working";
 const verdictLabels = { confirmed_broken: "Confirmed broken", working: "Link works" };
@@ -46,11 +48,13 @@ export function ModeratePanel({ courseNames, feedback }: { courseNames: Record<s
   const [status, setStatus] = useState("pending");
   const [source, setSource] = useState("all");
   const [course, setCourse] = useState("");
+  const [page, setPage] = useState(0);
   const [note, setNote] = useState("");
   const [version, setVersion] = useState(0);
   const [working, setWorking] = useState<string | null>(null);
   const current = results?.owner === user?.id ? results : null;
   const rows = current?.rows ?? [];
+  const shownPage = clampPage(page, PAGE_SIZE, rows.length);
 
   useEffect(() => {
     if (!client || !user || !canModerate) return;
@@ -62,7 +66,7 @@ export function ModeratePanel({ courseNames, feedback }: { courseNames: Record<s
     }));
     const courseCode = course.trim().toUpperCase();
     const student = client.from("suggestions").select("*, profiles!suggestions_user_id_fkey(display_name, is_iitm)")
-      .order("created_at", { ascending: false }).limit(100);
+      .order("created_at", { ascending: false }).limit(1000);
     if (status) student.eq("status", status);
     if (courseCode) student.eq("course_code", courseCode);
     async function readAutomated() {
@@ -70,7 +74,7 @@ export function ModeratePanel({ courseNames, feedback }: { courseNames: Record<s
         const fields = "id, location, label, url, detail, checked_at, reviewed";
         const fieldsWithVerdict = `${fields}, verdict` as const;
         const checks = client!.from("link_check_findings").select(hasVerdicts ? fieldsWithVerdict : fields)
-          .eq("active", true).order("checked_at", { ascending: false }).order("id").limit(100);
+          .eq("active", true).order("checked_at", { ascending: false }).order("id").limit(1000);
         if (status === "pending") {
           if (hasVerdicts) checks.is("verdict", null);
           else checks.eq("reviewed", false);
@@ -180,10 +184,10 @@ export function ModeratePanel({ courseNames, feedback }: { courseNames: Record<s
       <section className="panel min-w-0 p-5" aria-labelledby="reports">
       <h2 id="reports" className="text-xl">Reports and link checks</h2>
       <div className="mt-3 flex flex-wrap gap-2">
-        <select aria-label="Source" value={source} onChange={(e) => setSource(e.target.value)} className={field}>
+        <select aria-label="Source" value={source} onChange={(e) => { setSource(e.target.value); setPage(0); }} className={field}>
           <option value="all">All sources</option><option value="student">Student reports</option><option value="automated">Automated checks</option>
         </select>
-        <select aria-label="Status" value={status} onChange={(e) => setStatus(e.target.value)} className={field}>
+        <select aria-label="Status" value={status} onChange={(e) => { setStatus(e.target.value); setPage(0); }} className={field}>
           <option value="">Any status</option>
           <option value="pending">Needs review</option>
           <option value="approved">Approved</option>
@@ -193,12 +197,12 @@ export function ModeratePanel({ courseNames, feedback }: { courseNames: Record<s
           <option value="confirmed_broken">Confirmed broken</option>
           <option value="working">Working links</option>
         </select>
-        <input value={course} onChange={(e) => setCourse(e.target.value)} placeholder="Course code or Important links" aria-label="Filter by course code or Important links" className={field} />
+        <input value={course} onChange={(e) => { setCourse(e.target.value); setPage(0); }} placeholder="Course code or Important links" aria-label="Filter by course code or Important links" className={field} />
       </div>
       {current?.error && <p className="mt-2 text-sm text-muted" role="status">{current.error}</p>}
       {note && <p className="mt-2 text-sm text-muted" role="status">{note}</p>}
       <ul className="mt-4 divide-y divide-line border-y border-line" aria-label="Review queue" aria-busy={current?.loading}>
-        {rows.map((item) => {
+        {rows.slice(shownPage * PAGE_SIZE, (shownPage + 1) * PAGE_SIZE).map((item) => {
           const location = item.source === "automated" ? item.row.location : item.row.course_code;
           const name = courseNames[location];
           if (item.source === "automated") {
@@ -248,6 +252,7 @@ export function ModeratePanel({ courseNames, feedback }: { courseNames: Record<s
           );
         })}
       </ul>
+      <Pager page={shownPage} size={PAGE_SIZE} total={rows.length} onPage={setPage} />
       {current?.loading ? <p className="mt-3 text-sm text-muted">Loading the queue…</p>
         : current && rows.length === 0 && !current.error && <p className="mt-3 text-sm text-muted">Nothing in this queue.</p>}
       </section>

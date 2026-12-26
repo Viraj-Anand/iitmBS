@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useCompanion } from "./companion-provider";
+import { clampPage, Pager } from "./pager";
 
 type Kind = "praise" | "problem" | "suggestion";
 type Status = "new" | "approved" | "done";
@@ -17,6 +18,7 @@ const VIEWS: { id: View; label: string; status?: Status; empty: string }[] = [
   { id: "home", label: "On the home page", status: "approved", empty: "No feedback is on the home page." },
   { id: "done", label: "Done", status: "done", empty: "Nothing here yet." },
 ];
+const PAGE_SIZE = 5;
 const button = "rounded-full border border-line px-3 py-1 text-xs hover:bg-hover disabled:opacity-50";
 const main = "rounded-full bg-accent px-3 py-1 text-xs disabled:opacity-50";
 const field = "w-full rounded-lg border border-line bg-canvas px-2 py-1 text-sm";
@@ -28,6 +30,7 @@ export function FeedbackModerate() {
   const canModerate = profile?.id === user?.id && (profile?.role === "moderator" || profile?.role === "admin");
   const [rows, setRows] = useState<Row[] | null>(null);
   const [view, setView] = useState<View>("all");
+  const [page, setPage] = useState(0);
   const [edit, setEdit] = useState<{ id: string; name: string; body: string } | null>(null);
   const [working, setWorking] = useState(false);
   const [error, setError] = useState("");
@@ -55,13 +58,14 @@ export function FeedbackModerate() {
   const current = VIEWS.find((v) => v.id === view)!;
   const shown = (rows ?? []).filter((row) => !current.status || row.status === current.status)
     .sort((a, b) => ORDER[a.status] - ORDER[b.status]);
+  const shownPage = clampPage(page, PAGE_SIZE, shown.length);
 
   return (
     <section className="panel min-w-0 p-5" aria-labelledby="site-feedback">
       <h2 id="site-feedback" className="text-xl">Site feedback</h2>
       <div role="group" aria-label="Show feedback" className="mt-3 flex flex-wrap gap-2">
         {VIEWS.map((v) => (
-          <button key={v.id} type="button" aria-pressed={view === v.id} onClick={() => { setView(v.id); setEdit(null); }}
+          <button key={v.id} type="button" aria-pressed={view === v.id} onClick={() => { setView(v.id); setPage(0); setEdit(null); }}
             className={`rounded-full border px-3 py-1 text-sm ${view === v.id ? "border-accent text-accent" : "border-line hover:bg-hover"}`}>
             {v.label}
           </button>
@@ -71,7 +75,7 @@ export function FeedbackModerate() {
       {rows === null ? <p className="mt-3 text-sm text-muted">Loading feedback…</p>
         : !shown.length && !error && <p className="mt-3 text-sm text-muted">{current.empty}</p>}
       <ul className="mt-3 space-y-2">
-        {shown.map((row) => (
+        {shown.slice(shownPage * PAGE_SIZE, (shownPage + 1) * PAGE_SIZE).map((row) => (
           <li key={row.id} className="rounded-xl border border-line p-3">
             {view === "all" && <p className={`mb-1 text-xs font-medium ${row.status === "new" ? "text-accent" : "text-muted"}`}>{STATE[row.status]}</p>}
             <p className="text-xs text-muted">
@@ -108,6 +112,7 @@ export function FeedbackModerate() {
           </li>
         ))}
       </ul>
+      <Pager page={shownPage} size={PAGE_SIZE} total={shown.length} onPage={(next) => { setPage(next); setEdit(null); }} />
     </section>
   );
 }

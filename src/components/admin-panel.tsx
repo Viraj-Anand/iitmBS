@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useCompanion } from "./companion-provider";
 import { PageHeading } from "./page-heading";
+import { clampPage, Pager } from "./pager";
 import { pyqCatalogUrl } from "@/lib/pyq/assets";
 
 type DirectoryRow = {
@@ -89,9 +90,8 @@ export function AdminPanel() {
     return directory.filter((row) => (!roleFilter || row.role === roleFilter)
       && (!q || (row.name || "").toLowerCase().includes(q) || (row.email || "").toLowerCase().includes(q)));
   }, [directory, search, roleFilter]);
-  const lastPage = Math.max(0, Math.ceil(filteredDirectory.length / PAGE_SIZE) - 1);
-  const firstRow = Math.min(page, lastPage) * PAGE_SIZE;
-  const shownUsers = filteredDirectory.slice(firstRow, firstRow + PAGE_SIZE);
+  const userPage = clampPage(page, PAGE_SIZE, filteredDirectory.length);
+  const shownUsers = filteredDirectory.slice(userPage * PAGE_SIZE, (userPage + 1) * PAGE_SIZE);
 
   const pyqCoverage = useMemo(() => {
     if (!catalog) return [];
@@ -283,11 +283,7 @@ export function AdminPanel() {
                 ))}
               </tbody>
             </table>
-            <div className="mt-3 flex flex-wrap items-center gap-3 text-sm">
-              <button type="button" className={button} disabled={firstRow === 0} onClick={() => setPage(firstRow / PAGE_SIZE - 1)}>Previous</button>
-              <span className="text-muted" role="status">{firstRow + 1} to {firstRow + shownUsers.length} of {filteredDirectory.length}</span>
-              <button type="button" className={button} disabled={firstRow / PAGE_SIZE >= lastPage} onClick={() => setPage(firstRow / PAGE_SIZE + 1)}>Next</button>
-            </div>
+            <Pager page={userPage} size={PAGE_SIZE} total={filteredDirectory.length} onPage={setPage} />
           </>
         ) : <p className="mt-2 text-sm text-muted">No users match.</p>)}
       </section>

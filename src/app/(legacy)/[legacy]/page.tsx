@@ -6,8 +6,10 @@ const destinations: Record<string, string> = {
   contributors: "/about/contributors",
   links: "/about/links",
   "my-term": "/tools/my-term",
+  notes: "/courses",
   nptel: "/tools/nptel",
   planner: "/tools/planner",
+  pyq: "/practice",
   updates: "/about/updates",
 };
 

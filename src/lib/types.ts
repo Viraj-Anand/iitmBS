@@ -16,6 +16,7 @@ export type LinkDirectoryItem = {
   src?: string;
   auth?: string;
   home?: { title: string; tag: string; order: number };
+  pin?: { title: string; tag: string; order: number };
 };
 
 export type LectureItem = {

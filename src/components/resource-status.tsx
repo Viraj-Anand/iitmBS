@@ -27,13 +27,13 @@ export function ResourceStatusProvider({ urls, children }: { urls: string[]; chi
   return <ReportedLinks.Provider value={reported}>{children}</ReportedLinks.Provider>;
 }
 
-export function ResourceStatus({ url, auth }: { url: string; auth?: string }) {
+export function ResourceStatus({ url, auth, short = false }: { url: string; auth?: string; short?: boolean }) {
   const reported = useContext(ReportedLinks).has(url);
   const login = loginBadge({ url, auth });
   if (!reported && !login) return null;
   return (
     <span className="inline-flex flex-wrap gap-1 text-[11px] leading-5">
-      {login && <span className="rounded-full bg-canvas px-2 text-muted">{login}</span>}
+      {login && <span className="rounded-full bg-canvas px-2 text-muted" title={short ? login : undefined}>{short ? login.replace(/ (required|needed).*/, "") : login}</span>}
       {reported && <span className="rounded-full border border-line px-2 text-[var(--amber)]">Reported broken</span>}
     </span>
   );

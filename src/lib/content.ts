@@ -110,6 +110,7 @@ export function loadNptel() {
 export function loadLinks() {
   return readJson<{
     intro: string;
+    intro_links: Record<string, string>;
     groups: { id: string; title: string; short?: string; items: LinkDirectoryItem[] }[];
   }>("links.json");
 }

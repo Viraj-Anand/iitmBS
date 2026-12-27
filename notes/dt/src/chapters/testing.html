@@ -27,10 +27,10 @@
 <h3 id="five">Five, and why</h3>
 <p>Suppose each person comes across a certain problem with the probability $p$. Then $n$ people find on average the share</p>
 <div class="key">$$1-(1-p)^n$$</div>
-<p>of the problems. Jakob Nielsen and Thomas Landauer looked at a number of projects around 1990 and found an average of 31 per cent for $p$. With this value, five people find $1-0.69^5=0.844$, about 85 per cent. The next ones mostly see what you already know. Hence the rule: <b>test with five, repair, and test again with five others.</b> Three small rounds bring more than one large one, because the second round tests your repairs as well.</p>
+<p>of the problems, if every problem is equally easy to meet. Jakob Nielsen and Thomas Landauer looked at a number of projects around 1990 and found an average of 31 per cent for $p$. With this value, five people find $1-0.69^5=0.844$, about 85 per cent. The next ones mostly see what you already know. Hence the rule of thumb: <b>test with five, repair, and test again with five others.</b> Three small rounds bring more than one large one, because the second round tests your repairs as well.</p>
 <h3 id="butn">Where the rule fails</h3>
 <p>The number 31 is an <b>average</b> from simple programs of that time. In a study of large online shops the first five people found only 35 per cent of the problems, and the eighteenth still found new ones. There everybody goes a different way, and problems are rare. The rule also counts for <b>one kind</b> of user. If caretakers and residents use the system, test at least three or four of each. And it is meant for <b>finding</b> problems. If you want to know which of two versions is faster, you need many more people.</p>
-<div class="demo" id="d-five"><h4>How many people find how much?</h4><p class="hint">A design with forty problems. The dots are test rounds with different people.</p><div class="body"></div></div>
+<div class="demo" id="d-five"><h4>How many people find how much?</h4><p class="hint">A made-up design with forty problems. The dots are simulated test rounds.</p><div class="body"></div></div>
 {{M:many}}
 {{Q:fiveq}}
 </section>
@@ -45,6 +45,35 @@
 {{M:after}}
 {{Q:severeq}}
 </section>
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-task2">A task, not a tour</h3>
+<p>You test an app for borrowing books. A colleague wants to say: "Press the green button at the top and then choose History." Write a better task, and say why.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>"You want to read something about the moon at the weekend. Please find a book and make sure that you can pick it up on Friday."</li><li>It names a goal and no buttons.</li><li>Now you see whether the words in the app are the words in her head.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Using the words that stand on the screen. "Reserve a title" leads her straight to the button "Reserve".</p></div>
+{{Q:p_task2}}
+
+<h3 id="p-say2">She is stuck</h3>
+<p>A tester has been looking at the screen for 20 seconds and asks: "Where do I click now?" What do you say, and what do you write down?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Nothing for a moment. Then: "What would you try if I were not here?"</li><li>Write down: place, time, her words, where she looked.</li><li>If she gives up, this is the result. Help her so that the next task can begin.</li><li>Do not explain why it is like that. The next user will not have you beside her.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Helping out of politeness. The help hides the problem that you came to find.</p></div>
+{{Q:p_say2}}
+
+<h3 id="p-rate2">Many can, few do</h3>
+<p>In a week-long test all 10 people could do a booking without help, but only 3 did it on most days. What have you learned, and what comes next?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>It is usable. It is not (yet) wanted or remembered.</li><li>So do not polish the buttons. Talk to the 7: what did you do on the other days?</li><li>Go back to the journey: at which moment would the booking have to come to them?</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Reading 10 of 10 as a success, or 3 of 10 as the end. Both numbers belong together.</p></div>
+{{Q:p_rate2}}
+
+<h3 id="p-feature2">The list for the test</h3>
+<p>From the desired result "clothes are safe and the machine is free" four features have come up. How do you write them down for the test?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>In everyday words: "You get a message ten minutes before the end." Not: "Event-based push".</li><li>For each one: which problem does it solve, and how do we notice in the test that it does?</li><li>Order: first those without which the concept makes no sense.</li><li>After the test draw the journey once more, now with the solution, and compare the faces.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Testing all features at the same time. Then nobody knows which one helped.</p></div>
+{{Q:p_feature2}}
+</section>
+
 <section id="cases">
 <h2>Where it matters</h2>
 <h3 id="degrees">Two degrees less, to be on the safe side</h3>

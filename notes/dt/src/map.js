@@ -4,7 +4,7 @@ const Q={
  observe:'What do people really do?',persona:'Who exactly are we helping?',journey:'When does it hurt most?',
  whys:'What is behind it?',conflict:'Who wants the opposite, and why?',hmw:'Which question opens the door?',
  ideas:'How do we get past the first idea?',triz:'Has somebody solved this before?',concept:'Which idea leads?',
- prototype:'How can we try it by tomorrow?',testing:'What happens if we keep quiet?',iterate:'What do we change first?',
+ invent:'Was it luck?',prototype:'How can we try it by tomorrow?',testing:'What happens if we keep quiet?',iterate:'What do we change first?',
  ux:'Why does it feel right?',interface:'What does the eye see first?',human:'What do tired people do?',data:'Is it really better, or was it chance?',
  project:'What may be late?',agile:'What works after two weeks?',market:'Why do people leave again?',ip:'May others copy it?',business:'Who pays for it?',present:'How do we tell it in ten minutes?',
  limits:'When should we not do this?',revision:'Can you do a whole case?'};
@@ -12,7 +12,7 @@ const mood={things:[62,'curious'],errors:[52,'surprised'],hcd:[60,'confident'],p
  observe:[50,'nervous'],persona:[42,'thoughtful'],journey:[24,'shaken: it is worse than we thought'],
  whys:[14,'lost'],conflict:[20,'torn'],hmw:[44,'relieved'],
  ideas:[72,'high-spirited'],triz:[78,'delighted'],concept:[66,'decided'],
- prototype:[74,'busy'],testing:[18,'humbled: nobody understood it'],iterate:[40,'stubborn'],
+ invent:[58,'amazed'],prototype:[74,'busy'],testing:[18,'humbled: nobody understood it'],iterate:[40,'stubborn'],
  ux:[52,'careful'],interface:[62,'pleased'],human:[56,'warned'],data:[66,'sober'],
  project:[48,'under pressure'],agile:[58,'in step'],market:[36,'invisible'],ip:[46,'cautious'],business:[60,'grown up'],present:[84,'proud and nervous'],
  limits:[68,'honest'],revision:[92,'ready for the next one']};
@@ -23,7 +23,7 @@ const F=[
  ['knob','A dial with the numbers 1 to 9','errors:exec'],
  ['clothes','Strange clothes on a machine','conflict:three3'],
  ['sign','A handwritten warning','human:sign2'],
- ['shelf','A shelf near the ceiling','hcd:daniels'],
+ ['shelf','A shelf near the ceiling','human:floor'],
  ['display','A machine that says nothing','things:feedback'],
  ['survey','A board with five faces','observe:saydo'],
  ['leak','A bucket under a pipe','whys:chain'],

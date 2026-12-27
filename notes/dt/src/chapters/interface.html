@@ -43,13 +43,47 @@
 <div class="demo" id="d-page"><h4>Ten seconds</h4><p class="hint">Your page has room for five things at the top. Which ones?</p><div class="body"></div></div>
 <h3 id="mobile">First small, then large</h3>
 <p>Most visitors come with a phone. So design for the <b>small screen first</b>. It forces you to decide what is important. The large screen then gives you more room, and not more content. Speed counts too: a page with a film that takes ten seconds to load has lost before it begins. And if you present it to investors, look at it on a large screen as well, because they will.</p>
+<h3 id="online">From the drawing to a real page</h3>
+<p>A website consists of three things that are easily mixed up:</p>
+<ul><li>The <b>domain</b> is the address that people type. You rent it for a year at a time.</li><li>The <b>hosting</b> is the computer on which the page lies.</li><li>The <b>builder</b> is the tool with which you make it, for example Wix, Google Sites or Webflow. It offers finished templates that you fill.</li></ul>
+<p>The three can come from three companies. This is a little more work, but then you can change one of them without losing the others. The choice of the builder decides how much you can design yourself, how quickly you begin, and how hard it is to leave. It does not decide whether anybody visits the page.</p>
+<p>A <b>responsive</b> page adapts its columns, pictures and letters to the <b>width of the screen</b>. It does not ask which browser it is or how fast the connection is. Before you publish, check the order of the information (<b>information architecture</b>): does each page have one task, and can one find everything in two or three steps? A few sentences by real users, with their name and permission, help strangers to trust you.</p>
 {{M:landing}}
 {{Q:ctaq}}
 </section>
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-first3">The top of the page</h3>
+<p>A page for a bicycle workshop shows at the top: the history of the firm, a slide show, seven menu points, and the telephone number very small. Rebuild the first screen.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Is it for me? "Bicycle broken? Ready again by tomorrow evening."</li><li>What does it do? A photo of a mechanic with a wheel, three prices.</li><li>What now? <b>One</b> large button: "Book a time".</li><li>The history goes to the bottom, the slide show goes away.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Three equally large buttons. If everything is important, nothing is.</p></div>
+{{Q:p_first3}}
+
+<h3 id="p-group3">Bring order without lines</h3>
+<p>A form has 12 fields in one long column with equal distances. Use nearness, similarity and a frame to bring order.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Nearness: name and address close together, then a clear gap, then the payment.</li><li>Similarity: all labels look the same, all hints are smaller and grey enough to be read.</li><li>Frame: only around the total sum, because it should stand out.</li><li>Often four fields can be left out altogether.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Drawing lines between all fields. White space separates better and more quietly.</p></div>
+{{Q:p_group3}}
+
+<h3 id="p-online2">Domain, hosting, builder</h3>
+<p>A friend writes: "I have bought my website from company X." He has only rented the name. What is still missing? Which decision can he change later, and which one is hard to change?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>He has the domain: the address. Hosting and the page itself are missing.</li><li>The domain can be moved to another company and points to any host.</li><li>The builder is harder to change: designs cannot simply be taken along.</li><li>Therefore write texts and pictures also in a folder of your own.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Taking everything from one company without looking. It is convenient until one wants to leave.</p></div>
+{{Q:p_online2}}
+
+<h3 id="p-read3">Can it be read?</h3>
+<p>Grey text has a relative luminance of 0.30, the white background 1.0. Is the contrast enough for normal text (4.5)? How dark must the grey be?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$\frac{1.0+0.05}{0.30+0.05}=3$. Not enough. It is enough only for large letters.</li><li>For 4.5: $\frac{1.05}{4.5}-0.05=0.183$. The luminance may be at most 0.183.</li><li>Dark grey on white fulfils this easily and still looks soft.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Judging on your own screen in a dark room. The number does not depend on it.</p></div>
+{{Q:p_read3}}
+</section>
+
 <section id="cases">
 <h2>Where it matters</h2>
 <h3 id="million">A million home pages</h3>
-<p>Every year the organisation WebAIM lets a program examine the home pages of the million most visited websites. In February 2026 it found faults in <b>95.9 per cent</b> of them. The most frequent one has been the same for years: text with too little contrast, on 83.9 per cent of the pages. Pictures without a description and fields without a name follow. These are faults that a program can find in a second, and that can be repaired in an afternoon. The number was slightly higher than the year before. And a program finds only part of the faults. Whether a page can be <b>understood</b> nobody can measure automatically.</p>
+<p>Every year the organisation WebAIM lets a program examine the home pages of the million most visited websites. In February 2026 it found faults in <b>95.9 per cent</b> of them. The most frequent one has been the same for years: text with too little contrast, on 83.9 per cent of the pages. Pictures without a description and fields without a name follow. These are faults that a program can find in a second, and many of them are quickly repaired. A program finds only part of the faults. Whether a page can be <b>understood</b> nobody can measure automatically.</p>
 <h3 id="fpattern">The misunderstood F</h3>
 <p>The picture with the red spots in the shape of an F is one of the best-known in web design. It has often been shown as proof that people "read in an F". When the group looked at it again after eleven years, on phones too, it found the F still there, and at the same time a number of other patterns: some people hop from heading to heading, some read nearly everything if it is important to them. The shape depends on the page, the task and the person. An observation had become a rule because the picture was so memorable. Ask of every rule: <b>where was it observed, and what were the people trying to do?</b></p>
 {{Q:fq}}

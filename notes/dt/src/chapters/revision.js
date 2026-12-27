@@ -1,12 +1,12 @@
 /* Which tool now? */
 vQuiz('d-tool',[
- ['You have twelve interviews and want to see at which moment of the day people suffer most.',['Journey','ENV model','Comparison table'],0,'It shows actions and mood over time.'],
- ['Everybody complains about the long queue. You want to know what is behind it.',['Asking why','Brainstorming','Wireframe'],0,'From the symptom to the cause.'],
+ ['You have twelve interviews and want to see at which moment of the day people suffer most.',['ENV model','Journey','Comparison table'],1,'It shows actions and mood over time.'],
+ ['Everybody complains about the long queue. You want to know what is behind it.',['Brainstorming','Wireframe','Asking why'],2,'From the symptom to the cause.'],
  ['The gate must be open for ambulances and closed for cars.',['Persona','TRIZ and separating','Interview'],1,'One thing, two opposite values: separate in time, in space or by condition.'],
  ['You have a cause and want to open the door to ideas, without prescribing one.',['How might we','A/B test','Critical path'],0,'The question fixes whom and what, and leaves the how open.'],
- ['In the meeting only the boss speaks.',['Writing silently','Five whys','Landing page'],0,'First everybody alone, then together.'],
- ['You have three good ideas, and each member of the team loves another one.',['Comparison with today','Empathy map','Fitts\'s law'],0,'The same criteria for all, compared with the present state.'],
- ['You wonder whether anybody would trust an automatic adviser. Building it takes six months.',['Wizard of Oz','Contract','Patent'],0,'A person plays the machine, and you will know it tomorrow.'],
+ ['In the meeting only the boss speaks.',['Five whys','Writing silently','Landing page'],1,'First everybody alone, then together.'],
+ ['You have three good ideas, and each member of the team loves another one.',['Empathy map','Fitts\'s law','Comparison with today'],2,'The same criteria for all, compared with the present state.'],
+ ['You wonder whether anybody would trust an automatic adviser. Building it takes six months.',['Patent','Contract','Wizard of Oz'],2,'A person plays the machine, and you will know it tomorrow.'],
  ['12,000 people use your app every day. You want to know which of two texts is better.',['A/B test','Five interviews','Empathy map'],0,'Many people, two finished versions: count.']],
  'What do you have, and what do you need?','Think of what this tool hands on to the next step.');
 /* Your case */

@@ -21,20 +21,6 @@
  all.forEach(g=>{g.addEventListener('click',()=>open(g));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(g)}})});
  hint.addEventListener('click',()=>{const on=room.classList.toggle('show');hint.textContent=on?'Hide the marks':'Show me where'});
  const nar=matchMedia('(max-width:1000px)'),fit=()=>room.setAttribute('viewBox',nar.matches?'0 166 1240 354':'0 0 1240 520');nar.addEventListener('change',fit);fit();rest()})();
-/* the journey map of the chapters */
-(()=>{const box=$('#jm'),M=JSON.parse(box.dataset.m),cap=$('#jcap'),W=1190,X0=56,n=M.reduce((a,g)=>a+g[1].length,0),dx=(W-X0-34)/(n-1+(M.length-1)*.7),pic=svg(W,250,'The chapters as a journey. The height of a point shows the mood of the team.');pic.setAttribute('role','group');
- const rows={};$$('#list .gr a').forEach(a=>rows[a.dataset.s]=a);let x=X0+14;const P=[],Y=v=>206-v*1.62;
- pic.append(S('text',{x:0,y:58,class:'ax'},'good'),S('text',{x:0,y:204,class:'ax'},'bad'));
- M.forEach(([t,L],i)=>{if(i){x-=dx*.15;pic.append(S('path',{d:`M${x-dx*.0} 34V222`,class:'sep'}));x+=dx*.85-dx*0}
-  pic.append(i===M.length-1?S('text',{x:W-2,y:18,'text-anchor':'end'},t):S('text',{x:x-6,y:18},t));L.forEach((c,j)=>{P.push([x,Y(c[3]),c]);x+=dx})});
- let d=`M${P[0][0]} ${P[0][1]}`;for(let i=1;i<P.length;i++){const[a,b]=P[i-1],[u,v]=P[i],h=(u-a)/2;d+=`C${a+h} ${b} ${u-h} ${v} ${u} ${v}`}pic.append(S('path',{d,class:'cv'}));
- const base=()=>cap.replaceChildren(matchMedia('(hover:none)').matches?'Tap a point to see the question of the chapter.':'Point at a chapter to see its question. The two deepest points are normal: the first real look at the problem, and the first real test.');
- let me=null;const show=(c,g)=>{if(me)me.forEach(z=>z&&z.classList.remove('me'));me=c?[g,rows[c[0]]]:null;if(!c)return base();me.forEach(z=>z&&z.classList.add('me'));cap.replaceChildren(el('b',{text:c[1]}),c[2]+' ',el('i',{text:'The team is '+c[4]+'.'}))};
- P.forEach(([u,v,c])=>{const g=S('a',{href:c[0]+'.html','aria-label':`${c[1]}. ${c[2]}`});g.append(S('circle',{cx:u,cy:v,r:19,fill:'transparent'}),S('circle',{cx:u,cy:v,r:8,class:'d'}));let k=0;try{k=JSON.parse(localStorage.getItem('rl-solved-'+c[0])||'[]').length}catch(e){}const p=rows[c[0]]&&$('.pg',rows[c[0]]);if(p&&k>=+p.dataset.n)g.lastChild.classList.add('full');
-  let touch=false,was=null;g.addEventListener('pointerdown',e=>{touch=e.pointerType==='touch';was=me&&me[0]});g.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')show(c,g)});g.addEventListener('focus',()=>show(c,g));g.addEventListener('click',e=>{if(touch&&was!==g){e.preventDefault();show(c,g)}});
-  const a=rows[c[0]];if(a){a.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')show(c,g)});a.addEventListener('focus',()=>show(c,g))}pic.append(g)});
- box.addEventListener('pointerleave',()=>show(null));$('#jpic').append(pic);base()})();
-/* continue where you stopped, progress of each chapter and of the whole course */
 (()=>{let any=0;$$('.pg').forEach(p=>{let k=0;try{k=JSON.parse(localStorage.getItem('rl-solved-'+p.dataset.slug)||'[]').length}catch(e){}const n=+p.dataset.n;if(!k)return;k=Math.min(k,n);any+=k;p.hidden=false;if(k===n){p.classList.add('full');p.textContent=`All ${n} questions solved`}else p.append(el('i',{'aria-hidden':'true',style:`--p:${k/n}`}),`${k} of ${n} questions solved`)});
   const a=$('#all'),n=+a.dataset.n;if(any){a.hidden=false;a.append(el('i',{'aria-hidden':'true',style:`--p:${any/n}`}),`${any} of ${n} questions solved in the whole course`)}
   try{const l=JSON.parse(localStorage.getItem('rl-last'));if(l){const g=$('#go');g.href=l[0]+'.html#'+l[2];g.textContent='Continue reading';const s=$('#stop');s.hidden=false;s.textContent=`You stopped in ${l[1]}${l[3]&&l[3]!==l[1]?', at “'+l[3]+'”':''}.`}}catch(e){}})();

@@ -5,11 +5,12 @@
 <p>Between what you want and what a machine does lie two gaps. The <b>gulf of execution</b> comes before the action: what can I do here, and how? The <b>gulf of evaluation</b> comes after it: what is the state now, and is it what I wanted?</p>
 <p>Asha in the laundry room met both. She did not know which button starts the machine (execution). After pressing it she could not tell whether it was running (evaluation). Each gulf has its own bridges:</p>
 <div class="scroll"><table><thead><tr><th>Gulf</th><th>The question</th><th>Bridges</th></tr></thead><tbody><tr><td>Execution</td><td>How do I do it?</td><td>signifiers, constraints, mapping, a conceptual model</td></tr><tr><td>Evaluation</td><td>What happened?</td><td>feedback, a visible state, a conceptual model</td></tr></tbody></table></div>
-<h3 id="seven">Seven stages of an action</h3>
-<p>Norman divides every action into seven stages. First the <b>goal</b>. Then three steps across the first gulf: <b>plan</b> it, <b>specify</b> the movements, <b>perform</b> them. Then three steps back across the second: <b>perceive</b> what happened, <b>interpret</b> it, <b>compare</b> it with the goal. The list is useful as a set of questions. If people fail with your product, ask at which stage they got lost.</p>
-<div class="ex"><h4>A video call</h4><p>Goal: be heard. Plan: switch on the microphone. Specify: click the symbol at the bottom. Perform: click. Perceive: the symbol is now red. Interpret: does red mean "on air" or "off"? Here many people get lost. The action was easy, the evaluation was not.</p></div>
 {{M:gulfs}}
 {{Q:gulfq}}
+<adv><h3 id="seven">Seven stages of an action</h3>
+<p>Norman divides every action into seven stages. First the <b>goal</b>. Then three steps across the first gulf: <b>plan</b> it, <b>specify</b> the movements, <b>perform</b> them. Then three steps back across the second: <b>perceive</b> what happened, <b>interpret</b> it, <b>compare</b> it with the goal. The list is useful as a set of questions. If people fail with your product, ask at which stage they got lost.</p>
+<div class="ex"><h4>A video call</h4><p>Goal: be heard. Plan: switch on the microphone. Specify: click the symbol at the bottom. Perform: click. Perceive: the symbol is now red. Interpret: does red mean "on air" or "off"? Here many people get lost. The action was easy, the evaluation was not.</p></div>
+</adv>
 </section>
 <section id="know">
 <h2>In the head or in the world?</h2>
@@ -38,14 +39,44 @@
 <p>In a <b>slip</b> the aim is right and the action goes wrong: you pour salt into the tea, or lock the car with the key inside. Slips happen to experts, because their hands work while the mind is elsewhere. In a <b>mistake</b> the plan itself is wrong, and it is carried out perfectly: you treat the wrong illness with great care.</p>
 <p>The cure differs. Against slips help a clear distance between similar things, an undo, and forcing functions. Against mistakes help better information, a better conceptual model, and other people who dare to ask. Training helps little against slips.</p>
 <div class="demo" id="d-slip"><h4>Slip or mistake?</h4><p class="hint">Was the plan right and the hand wrong, or was the plan already wrong?</p><div class="body"></div></div>
-<h3 id="cheese">Holes in the cheese</h3>
+{{M:slips}}
+<adv><h3 id="cheese">Holes in the cheese</h3>
 <p>Large accidents seldom have one cause. James Reason compared the protections of a system with slices of Swiss cheese. Each has holes. An accident happens when the holes of all slices line up. If $k$ protections fail independently of each other with the probability $p$, all of them fail with the probability</p>
 <div class="key">$$p\cdot p\cdots p=p^k$$</div>
 <p>Three protections that each miss one case in ten let one in a thousand through. The word "independently" matters: two people who sign the same form often rely on each other, and then the second slice has its holes in the same places as the first.</p>
 <div class="demo" id="d-cheese"><h4>Holes in the cheese</h4><p class="hint">What helps more: a fourth slice, or slices that do not share their holes?</p><div class="body"></div></div>
-{{M:slips}}
 {{Q:cheeseq}}
+</adv>
 </section>
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-gulf2">Before or after?</h3>
+<p>A user of a ticket machine (a) does not know where to put the card, (b) puts it in and does not know whether the payment has worked. Which gulf is it each time, and what builds the bridge?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>(a) comes before the action: gulf of <b>execution</b>. A lit slot with a picture of the card helps.</li><li>(b) comes after it: gulf of <b>evaluation</b>. "Paid, your ticket is printing" helps.</li><li>The two need different means. More feedback does not help in (a).</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Mixing up the two names. Execution is doing, evaluation is judging the result.</p></div>
+{{Q:p_gulf2}}
+
+<h3 id="p-head2">In the head or in the world?</h3>
+<p>Sort: a mark on the fuel gauge that shows the side of the filler cap, a shortcut with three keys, the PIN of a card, a list of phone numbers in the phone. What are the strengths of each kind?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>In the world: the mark, the list. One need not learn them, but one must look.</li><li>In the head: the shortcut, the PIN. They are fast, but have to be learned and can be forgotten.</li><li>Good programs offer both: a menu that shows the shortcut next to the word.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Thinking that knowledge in the head is always worse. For experts it is the quicker one.</p></div>
+{{Q:p_head2}}
+
+<h3 id="p-slip2">Slip or mistake?</h3>
+<p>(a) Somebody sends an email to "Anna B" and not to "Anna R", because both names stand next to each other. (b) Somebody deletes old photos because he believes that a copy lies in the cloud, but the copy was switched off. What helps against each?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>(a) The aim was right, the hand went wrong: a <b>slip</b>. Pictures next to the names and thirty seconds for undoing help.</li><li>(b) The plan was wrong: a <b>mistake</b>. The program must say: "There is no copy of these 312 photos."</li><li>A general "Are you sure?" helps in neither case. People click it away.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Calling (b) a slip because it was one click. The question is whether the plan was right.</p></div>
+{{Q:p_slip2}}
+
+<h3 id="p-force2">Make it impossible</h3>
+<p>Bank customers used to forget their card in the machine. Many machines now give the card back first and the money afterwards. Which means is this, and why does it work? Find one for a gas stove.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>It is a <b>forcing function</b>: the next step is not possible before this one is done.</li><li>The money is the aim. As long as it has not come, nobody walks away.</li><li>Stove: gas flows only while the knob is pressed, until a flame has been detected.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Using it everywhere. If it blocks a normal action, people find a way round it.</p></div>
+{{Q:p_force2}}
+</section>
+
 <section id="cases">
 <h2>Where it matters</h2>
 <h3 id="hawaii">The missile that never came</h3>

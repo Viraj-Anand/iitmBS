@@ -13,12 +13,12 @@
 <section id="sprint">
 <h2>Two weeks at a time</h2>
 <h3 id="scrum">How a sprint works</h3>
-<p>The most common form is called <b>Scrum</b>. Work is done in <b>sprints</b> of one to four weeks, always of the same length:</p>
-<ol><li><b>Choose:</b> what do we take from the ordered wish list, the backlog? Only as much as fits.</li><li><b>Work:</b> once a day a quarter of an hour together. What stands in the way?</li><li><b>Show:</b> at the end something works, and users see it.</li><li><b>Look back:</b> what do we want to do differently in the next sprint?</li></ol>
+<p>The most common form is called <b>Scrum</b>. Work is done in <b>sprints</b> of one month or less, always of the same length:</p>
+<ol><li><b>Choose</b> (sprint planning): what is the goal of this sprint, and what do we take from the ordered wish list, the backlog? Only as much as fits.</li><li><b>Work</b> (with the daily scrum): once a day a quarter of an hour together. Are we still on the way to the goal, and what stands in it?</li><li><b>Show</b> (sprint review): something works, and users and clients look at it. It may also go out earlier.</li><li><b>Look back</b> (retrospective): what do we want to do differently in the next sprint?</li></ol>
 <p>There are three roles. The <b>Product Owner</b> decides what is important. The <b>developers</b> decide how much fits and how it is built. The <b>Scrum Master</b> makes sure that nothing holds the team up. The word for a result is <b>done</b>: tested and usable, and not "nearly finished".</p>
 <div class="demo" id="d-early"><h4>All at the end, or every two weeks?</h4><p class="hint">Eight functions, sixteen weeks. In week eight you learn something new.</p><div class="body"></div></div>
 <h3 id="user2">User stories</h3>
-<p>The wish list is not made up of functions but of sentences from the user's point of view: "<b>As a</b> baker who works shifts <b>I want</b> a message ten minutes before the end, <b>so that</b> I do not go down in vain." The last part is the most important one. It protects against building something that nobody needs, and allows the team to find a better way to the same goal.</p>
+<p>The entries of the wish list are often written as <b>user stories</b>, sentences from the user's point of view: "<b>As a</b> baker who works shifts <b>I want</b> a message ten minutes before the end, <b>so that</b> I do not go down in vain." The last part is the most important one. It protects against building something that nobody needs, and allows the team to find a better way to the same goal.</p>
 {{M:sprint}}
 {{Q:storyq}}
 </section>
@@ -32,19 +32,48 @@
 {{M:both2}}
 {{Q:bothq}}
 </section>
-<section id="flow">
+<adv><section id="flow">
 <h2>Finish, do not begin</h2>
 <h3 id="board">The board</h3>
 <p>Three columns on the wall: <b>to do, in progress, done</b>. Each task is a note. Now everybody can see where it is stuck. This board comes from the car maker Toyota, where cards told the previous station when parts were needed. It is called <b>Kanban</b>. Its most important rule is a number above the middle column: at most this many notes at the same time.</p>
 <h3 id="little">Why fewer is faster</h3>
-<p>If you begin five things at the same time, all five are finished late. The reason is a simple relation that also holds for queues at the bakery. It is called <b>Little's law</b>:</p>
-<div class="key">$$\text{waiting}=\frac{\text{work begun}}{\text{finished per day}}$$</div>
+<p>If you begin five things at the same time, all five are finished late. The reason is a simple relation that also holds for queues at the bakery. It is called <b>Little's law</b> and holds for averages over a long, steady time:</p>
+<div class="key">$$\text{average time for one task}=\frac{\text{average number of tasks begun}}{\text{average number finished per day}}$$</div>
 <div class="ex">A team finishes one task every two days, that is 0.5 per day. If 4 tasks are in progress, each one takes on average $4/0.5=8$ days. With 10 it is $10/0.5=20$ days, although nobody works more slowly.</div>
 <p>In addition, there is the price of switching: each time you change to another task, you need time to find your way back into it.</p>
 <div class="demo" id="d-wip"><h4>Begin less, finish more</h4><p class="hint">Three people. How many tasks do you allow at the same time?</p><div class="body"></div></div>
 {{M:flow}}
 {{Q:littleq}}
+</section></adv>
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-value4">Left before right</h3>
+<p>Complete the four values of the Agile Manifesto and give the reason for the third one: individuals and interactions over …, working software over …, customer collaboration over …, responding to change over …</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>… processes and tools. … comprehensive documentation.</li><li>… contract negotiation. … following a plan.</li><li>The right side is worth something too. A contract protects both sides, but it cannot know in January what the customer will understand in March.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Reading "over" as "instead of". Agile teams write documents and make plans as well, only not more than they need.</p></div>
+{{Q:p_value4}}
+
+<h3 id="p-event4">What happens when?</h3>
+<p>A sprint of two weeks. Put in order and say what comes out of each: retrospective, daily scrum, review, planning.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Planning: a goal and a selection from the backlog.</li><li>Daily scrum: each day a short look, are we on the way to the goal?</li><li>Review: people see what works, and the backlog changes.</li><li>Retrospective: one or two changes in how the team works.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Mixing up the last two. The review is about the product, the retrospective about the team.</p></div>
+{{Q:p_event4}}
+
+<h3 id="p-story2">A better story</h3>
+<p>"As a user I want a filter, so that I can filter." What is wrong with it? Write a better one for an app that finds a parking space.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>The user has no face, and the last part says nothing.</li><li>"As a driver of a wide delivery van I want to see only spaces that are long enough, so that I do not have to turn round in a narrow street."</li><li>Now the team can look for other ways to the same aim.</li><li>One can also check it: does she still have to turn round?</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Hiding a finished solution in it. The story names the aim, the team finds the way.</p></div>
+{{Q:p_story2}}
+
+<h3 id="p-pair2">Two methods, one team</h3>
+<p>Design thinking and agile: which one answers "Are we building the right thing?", which one "Are we building it right?" How do they run together in a team?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>The right thing: design thinking, with people and problems.</li><li>Built right: agile, with small finished steps.</li><li>Research runs one sprint ahead. What has been tested on paper is built in the next sprint.</li><li>What users do with the built thing goes back into the research.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Doing design thinking only before the first sprint. New questions come with each version.</p></div>
+{{Q:p_pair2}}
 </section>
+
 <section id="cases">
 <h2>Where it matters</h2>
 <h3 id="fbi">Files for the FBI</h3>

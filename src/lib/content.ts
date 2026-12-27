@@ -80,6 +80,12 @@ export function loadDegree() {
   return readJson<DegreeFile>("degree.json");
 }
 
+/** Official course page on the Seek portal. Only for the running term, and only for courses that exist there (data/seek.json). */
+export function seekUrl(code: string, term: string) {
+  const seek = readJson<{ term: string; prefix: string; codes: string[] }>("seek.json");
+  return seek.term === term && seek.codes.includes(code) ? `https://seek.onlinedegree.iitm.ac.in/courses/${seek.prefix}${code.toLowerCase()}` : "";
+}
+
 export function loadDates() {
   const dates = readJson<TermDates>("dates.json");
   // The IITM calendar says "Programming quiz"; students and the rest of the site say OPPE.

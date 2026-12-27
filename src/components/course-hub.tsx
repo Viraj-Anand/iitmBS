@@ -6,7 +6,7 @@ import Link from "next/link";
 import { SiteLink } from "@/components/site-link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { FileText, Folder, Globe, Search, Video } from "lucide-react";
+import { ExternalLink, FileText, Folder, Globe, Search, Video } from "lucide-react";
 import { Footer } from "./site-chrome";
 import { CourseReviews } from "./course-reviews";
 import { AiExplain } from "./ai-explain";
@@ -78,7 +78,7 @@ function ResourceCard({ resource, signedIn, mine, avg, count, onRate }: {
   );
 }
 
-export function CourseHub({ course, calendar, termName, examDates, oppes = [], examSource, hasGrading, gradingDoc = "", notes = null, questions }: {
+export function CourseHub({ course, calendar, termName, examDates, oppes = [], examSource, hasGrading, gradingDoc = "", seek = "", notes = null, questions }: {
   course: Course;
   calendar: { quiz1?: Cal; quiz2?: Cal; endterm?: Cal } | null;
   termName: string;
@@ -87,6 +87,7 @@ export function CourseHub({ course, calendar, termName, examDates, oppes = [], e
   examSource: string;
   hasGrading: boolean;
   gradingDoc?: string;
+  seek?: string;
   notes?: NoteSet | null;
   questions: { topics: Record<string, string>; weeks: string[] };
 }) {
@@ -470,6 +471,7 @@ export function CourseHub({ course, calendar, termName, examDates, oppes = [], e
                     className="min-h-10 rounded-full border border-line px-4 text-sm hover:bg-hover">Add to My Courses</button>
                 )}
                 {hasGrading && <Link href={`/tools/calculator#${course.code.toLowerCase()}`} className="inline-flex min-h-10 items-center rounded-full border border-line px-4 text-sm hover:bg-hover">Calculate grade</Link>}
+                {seek && <a href={seek} target="_blank" rel="noreferrer" title="Opens for students enrolled in this course this term" className="inline-flex min-h-10 items-center gap-2 rounded-full border border-line px-4 text-sm hover:bg-hover">Official Seek portal<ExternalLink aria-hidden="true" className="size-3.5 text-muted" /></a>}
               </>}
               rating={<div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                 <Stars value={courseStars.mine || 0} label="Rate this course from 1 to 5" onRate={rateCourse} />

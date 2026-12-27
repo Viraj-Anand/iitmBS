@@ -1,30 +1,76 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import { PageHeading } from "./page-heading";
 import { useEffect, useMemo, useState } from "react";
 import { indexText, matchesQuery } from "@/lib/search";
 import { decodeText } from "@/lib/utils";
-import type { CatalogSection, CourseSummary } from "@/lib/types";
+import type { CatalogGroup, CatalogSection, CourseSummary } from "@/lib/types";
 
 const STORE = "companion-catalog-view";
 
+type Level = { id: string; name: string; hashes: string[]; columns: { id?: string; title?: string; groups: CatalogGroup[] }[] };
+
+/** Foundation courses side by side: each course on the left leads to the one beside it. */
+const FOUNDATION: [string[], string[]] = [["MA1002", "HS1001", "MA1001", "CS1001"], ["MA1004", "HS1002", "MA1003", "CS1002"]];
+const NAMES: Record<string, string> = { foundation: "Foundation", bsc: "BSc degree", bs: "BS degree", pgd: "PG diploma", mtech: "MTech" };
+
+/** Puts groups one after the other into the column that is shorter so far. */
+function balance(groups: CatalogGroup[]) {
+  const columns: CatalogGroup[][] = [[], []], size = [0, 0];
+  [...groups].sort((a, b) => b.codes.length - a.codes.length).forEach((group) => {
+    const k = size[1] < size[0] ? 1 : 0;
+    columns[k].push(group);
+    size[k] += group.codes.length + 1.5;
+  });
+  return columns.map((groups) => ({ groups }));
+}
+
+function halves(codes: string[]) {
+  const n = Math.ceil(codes.length / 2);
+  return [codes.slice(0, n), codes.slice(n)];
+}
+
+function buildLevels(sections: CatalogSection[]): Level[] {
+  const levels: Level[] = [];
+  const diploma = sections.filter((section) => section.id.startsWith("diploma-"));
+  sections.forEach((section) => {
+    const all = section.groups.flatMap((group) => group.codes);
+    if (diploma.includes(section)) {
+      if (section !== diploma[0]) return;
+      levels.push({ id: "diploma", name: "Diploma", hashes: ["diploma", ...diploma.map((part) => part.id)], columns: diploma.map((part) => ({ id: part.id, title: part.title.replace(/^Diploma in /, ""), groups: part.groups })) });
+      return;
+    }
+    let columns: Level["columns"];
+    if (section.id === "foundation") {
+      const known = FOUNDATION.flat(), rest = all.filter((code) => !known.includes(code));
+      columns = FOUNDATION.map((codes, k) => ({ groups: [{ title: null, codes: [...codes.filter((code) => all.includes(code)), ...(k ? [] : rest)] }] }));
+    } else if (section.groups.length === 2) columns = section.groups.map((group) => ({ groups: [group] }));
+    else if (section.groups.length > 2) columns = balance(section.groups);
+    else columns = halves(all).map((codes, k) => ({ groups: [{ title: k ? null : section.groups[0].title, codes }] }));
+    levels.push({ id: section.id, name: NAMES[section.id] || section.title, hashes: [section.id], columns: columns.filter((column) => column.groups.some((group) => group.codes.length)) });
+  });
+  return levels;
+}
+
 export function CourseCatalog({ sections, summaries }: { sections: CatalogSection[]; summaries: CourseSummary[] }) {
+  const levels = useMemo(() => buildLevels(sections), [sections]);
   const [q, setQ] = useState("");
-  const [open, setOpen] = useState<string | null>(null);
+  const [open, setOpen] = useState(levels[0].id);
   const [restoreY, setRestoreY] = useState<number | null>(null);
 
-  // Coming back from a course: reopen the same level and search, and go back to the same spot.
+  // Coming back from a course: the same level, the same search, the same spot.
   useEffect(() => {
     if (window.location.hash) return;
     try {
       const saved = JSON.parse(sessionStorage.getItem(STORE) || "null") as { open: string | null; q: string; y: number } | null;
-      if (!saved) return;
-      setOpen(saved.open);
+      const level = levels.find((item) => item.hashes.includes(saved?.open || ""));
+      if (!saved || !level) return;
+      setOpen(level.id);
       setQ(saved.q || "");
       setRestoreY(saved.y || 0);
     } catch { /* ignore */ }
-  }, []);
+  }, [levels]);
   useEffect(() => {
     if (restoreY == null) return;
     requestAnimationFrame(() => window.scrollTo(0, restoreY));
@@ -37,80 +83,94 @@ export function CourseCatalog({ sections, summaries }: { sections: CatalogSectio
   useEffect(() => {
     function openFromHash() {
       const id = window.location.hash.slice(1);
-      if (!id || !sections.some((section) => section.id === id)) return;
+      const level = levels.find((item) => item.hashes.includes(id));
+      if (!level) return;
       setQ("");
-      setOpen(id);
-      requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: "start" }));
+      setOpen(level.id);
+      if (level.id !== id) requestAnimationFrame(() => { if (window.innerWidth < 768) document.getElementById(id)?.scrollIntoView({ block: "start" }); });
     }
 
     openFromHash();
     window.addEventListener("hashchange", openFromHash);
     return () => window.removeEventListener("hashchange", openFromHash);
-  }, [sections]);
+  }, [levels]);
 
-  function clearSectionHash() {
-    if (sections.some((section) => window.location.hash === `#${section.id}`)) {
-      history.replaceState(null, "", window.location.pathname + window.location.search);
-    }
+  function choose(id: string) {
+    setOpen(id);
+    history.replaceState(null, "", window.location.pathname + window.location.search);
   }
-  const byCode = useMemo(() => {
-    const map: Record<string, CourseSummary> = {};
-    summaries.forEach((course) => { map[course.code] = course; });
-    return map;
-  }, [summaries]);
+  const byCode = useMemo(() => Object.fromEntries(summaries.map((course) => [course.code, course])) as Record<string, CourseSummary>, [summaries]);
 
-  const visibleSections = sections.map((section) => ({
-    ...section,
-    groups: section.groups.map((group) => ({
-      ...group,
-      codes: group.codes.filter((code) => {
+  const searching = !!q.trim();
+  const hits = searching ? levels.map((level) => ({
+    name: level.name,
+    codes: level.columns.flatMap((column) => column.groups.flatMap((group) => group.codes.filter((code) => {
+      const course = byCode[code];
+      return course && matchesQuery(q, indexText(`${course.code} ${decodeText(course.title)} ${course.program}`, `${level.name} ${column.title || ""} ${group.title || ""}`));
+    }))),
+  })).filter((level) => level.codes.length) : [];
+  const current = levels.find((level) => level.id === open) || levels[0];
+
+  const rows = (codes: string[]) => (
+    <ul className="divide-y divide-line">
+      {codes.filter((code) => byCode[code]).map((code) => {
         const course = byCode[code];
-        return course && matchesQuery(q, indexText(`${course.code} ${decodeText(course.title)} ${course.program}`, group.title || section.title));
-      }),
-    })).filter((group) => group.codes.length),
-  })).filter((section) => section.groups.length);
+        return (
+          <li key={code}>
+            <Link href={`/courses/${course.stem}`} onClick={remember} className="group flex min-h-14 items-center gap-4 px-5 py-3 hover:bg-hover">
+              <span className="mono w-[4.25rem] shrink-0 text-xs text-accent">{course.code}</span>
+              <span className="min-w-0 flex-1 leading-snug text-ink group-hover:text-accent">{decodeText(course.title)}</span>
+              <span className="shrink-0 text-xs text-muted">{course.credits} cr</span>
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
+  );
 
   return (
     <div>
-      <PageHeading title="Courses" description="Open a level to see its courses." actions={
-        <input value={q} onChange={(e) => { clearSectionHash(); setQ(e.target.value); }} aria-label="Search courses" placeholder="Search a course, try maths, MLT, databases" className="h-11 w-full max-w-md border border-line bg-surface px-4 text-sm shadow-sm" />
+      <PageHeading title="Courses" description="Choose a level, then a course." actions={
+        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search courses" placeholder="Search a course, try maths, MLT, databases" className="h-11 w-full max-w-md border border-line bg-surface px-4 text-sm shadow-sm" />
       } />
-      <div className="space-y-3">
-        {visibleSections.length === 0 && <p role="status" className="panel px-4 py-3 text-sm text-muted">No courses match your search.</p>}
-        {visibleSections.map((section) => {
-          const shown = open === section.id || !!q.trim();
-          return (
-            <section key={section.id} id={section.id} className="panel scroll-mt-24 overflow-hidden">
-              <button type="button" className="panel-head flex w-full items-center justify-between gap-3 text-left" onClick={() => { clearSectionHash(); setOpen(shown && !q.trim() ? null : section.id); }} aria-expanded={shown}>
-                <span>
-                  <span className="mono text-[11px] text-muted">{section.roman}</span>
-                  <span className="mt-0.5 block font-serif text-xl text-heading">{section.title}</span>
-                </span>
-                <span className="mono text-xs text-muted">{shown ? "Hide" : "Show"}</span>
-              </button>
-              {shown && section.groups.map((group) => (
-                <div key={group.title || "all"} className="border-t border-line px-5 py-3">
-                  {group.title && <h3 className="mb-2 text-sm text-muted">{group.title}</h3>}
-                  <ul className="grid md:grid-cols-2 md:gap-x-8">
-                    {group.codes.map((code) => {
-                      const course = byCode[code];
-                      return (
-                        <li key={`${section.id}-${code}`} className="border-b border-line">
-                          <Link href={`/courses/${course.stem}`} onClick={remember} className="-mx-2 flex items-baseline gap-4 rounded-md px-2 py-2.5 hover:bg-hover">
-                            <span className="mono w-16 shrink-0 text-xs text-accent">{course.code}</span>
-                            <span className="min-w-0 flex-1">{decodeText(course.title)}</span>
-                            <span className="mono text-xs text-muted">{course.credits} cr</span>
-                          </Link>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-              ))}
+
+      {searching ? (
+        <div className="space-y-4" role="status">
+          {!hits.length && <p className="panel px-5 py-4 text-sm text-muted">No courses match your search.</p>}
+          {hits.map((level) => (
+            <section key={level.name} className="panel overflow-hidden">
+              <h2 className="border-b border-line px-5 py-3 text-lg">{level.name}</h2>
+              {rows(level.codes)}
             </section>
-          );
-        })}
-      </div>
+          ))}
+        </div>
+      ) : (
+        <>
+          <nav aria-label="Levels" className="-mx-4 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
+            <div className="flex w-max gap-2">
+              {levels.map((level) => (
+                <button key={level.id} type="button" aria-pressed={level.id === current.id} onClick={() => choose(level.id)}
+                  className={`min-h-11 whitespace-nowrap rounded-full border px-4 text-sm ${level.id === current.id ? "border-accent bg-accent text-on-accent" : "border-line bg-surface text-ink hover:border-accent hover:text-accent"}`}>
+                  {level.name}
+                </button>
+              ))}
+            </div>
+          </nav>
+          <div className={`mt-5 grid items-start gap-4 ${current.columns.length > 1 ? "md:grid-cols-2" : ""}`}>
+            {current.columns.map((column, k) => (
+              <div key={`${current.id}-${k}`} id={column.id} className="grid min-w-0 scroll-mt-24 gap-4">
+                {column.title && <h2 className="text-xl">{column.title}</h2>}
+                {column.groups.map((group) => (
+                  <section key={group.title || group.codes[0]} className="panel overflow-hidden">
+                    {group.title && <h3 className="border-b border-line px-5 py-3 text-sm text-muted">{group.title}</h3>}
+                    {rows(group.codes)}
+                  </section>
+                ))}
+              </div>
+            ))}
+          </div>
+        </>
+      )}
     </div>
   );
 }

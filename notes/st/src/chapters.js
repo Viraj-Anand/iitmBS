@@ -11,7 +11,7 @@ module.exports=[
  desc:'Software testing week 2 in English and Hinglish: graphs, test paths, prime paths and node, edge, edge-pair and prime path coverage, with a graph lab.',
  intro:'[[Code becomes a graph, and "have I tested enough?" becomes a question you can count. Almost every paper asks you to count something from this week. ~~ Code ek graph ban jaata hai, aur "kya maine kaafi test kiya?" ginne wala sawaal ban jaata hai. Lagbhag har paper mein is week se kuch ginna hota hai.]]',
  colours:'[[Blue marks the path you are walking. A thick ring marks an exit node. ~~ Neela rang wo raasta hai jis par tum chal rahe ho. Mota gola exit node hai.]]',
- groups:[['Ideas',['graph','paths']],['Coverage',['criteria','lab','find']],review],
+ groups:[['Ideas',['graph','paths']],['Coverage',['criteria','lab','finding']],review],
  demos:{'d-lab':'Graph lab'},lib:['graph.js','lab.js']}},
 {slug:'week-3',title:'Week 3: Code as a graph, and data flow',line:'Control flow graphs, path conditions, definitions, uses and du-paths.',tex:'\\text{def}(x)\\leadsto\\text{use}(x)',ready:{
  desc:'Software testing week 3 in English and Hinglish: control flow graphs, path conditions, def-use pairs, du-paths and data flow coverage.',
@@ -37,7 +37,7 @@ module.exports=[
 {slug:'week-7',title:'Week 7: Symbolic and concolic testing',line:'Symbolic execution and DART.',tex:'\\text{PC}\\land\\sigma',ready:{
  desc:'Software testing week 7 in English and Hinglish: symbolic execution, path constraints, execution trees, concolic testing and DART.',
  intro:'[[Why guess inputs, when the program itself can tell you which input it needs? ~~ Input ka andaza kyun lagana, jab program khud bata sakta hai ki use kaunsa input chahiye?]]',
- groups:[['Symbolic execution',['symbolic','tree','limits']],['Real and symbolic',['concolic','dart']],review],
+ groups:[['Symbolic execution',['symbolic','symtree','limits']],['Real and symbolic',['concolic','dart']],review],
  demos:{'d-concolic':'Find the error in three runs'},lib:['graph.js']}},
 {slug:'week-8',title:'Week 8: Functional testing',line:'Boundary values, decision tables and input space partitioning.',tex:'\\text{ISP}',ready:{
  desc:'Software testing week 8 in English and Hinglish: equivalence classes, boundary value analysis, decision tables, input space partitioning and combination criteria.',

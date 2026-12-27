@@ -38,15 +38,51 @@ function withoutKeyboardName(paper: PyqPaper): PyqPaper {
   })) };
 }
 
+/** Some papers print no marks at all. Every question then counts one mark, so that a result can be shown. */
+function withMarks(paper: PyqPaper): PyqPaper {
+  const counted = paper.questions.filter((question) => !question.skipFromScore);
+  if (!counted.length || counted.some((question) => question.marks > 0)) return paper;
+  return { ...paper, totalMarks: counted.length, questions: paper.questions.map((question) => (question.skipFromScore ? question : { ...question, marks: 1 })) };
+}
+
+/** The file host refuses a burst of requests for a moment, so a few files load at a time and a refused one is asked for again. */
+const AT_ONCE = 6;
+const WAITS = [1500, 4000, 9000];
+let running = 0;
+let refusedAt = 0;
+const waiting: (() => void)[] = [];
+async function fetchFile(url: string, init?: RequestInit): Promise<Response> {
+  if (running >= AT_ONCE) await new Promise<void>((next) => waiting.push(next));
+  else running += 1;
+  try {
+    for (let turn = 0; ; turn++) {
+      // After one file was refused to the end, the others are not kept waiting as well.
+      const last = turn >= WAITS.length || Date.now() - refusedAt < 20000;
+      const res = await fetch(url, init).catch((error) => { if (turn >= 1 || last || !navigator.onLine) throw error; return null; });
+      if (res && res.status !== 429 && res.status < 500) return res;
+      if (res && last) {
+        refusedAt = Date.now();
+        return res;
+      }
+      await new Promise((done) => setTimeout(done, WAITS[turn] * (0.75 + Math.random() / 2)));
+    }
+  } finally {
+    const next = waiting.shift();
+    if (next) next();
+    else running -= 1;
+  }
+}
+
 /** Papers are cached for a day. `fresh` asks the host if the file changed, so new keys and solutions show at once. */
 export function loadPaper(id: string, fresh = false) {
   if (fresh || !papers.has(id)) {
-    papers.set(id, fetch(pyqAsset(`papers/${id}.json`), fresh ? { cache: "no-cache" } : undefined)
+    papers.set(id, fetchFile(pyqAsset(`papers/${id}.json`), fresh ? { cache: "no-cache" } : undefined)
       .then((res) => {
         if (!res.ok) throw new Error("Could not load the paper");
         return res.json() as Promise<PyqPaper>;
       })
       .then(withoutKeyboardName)
+      .then(withMarks)
       .catch(() => {
         papers.delete(id);
         return null;

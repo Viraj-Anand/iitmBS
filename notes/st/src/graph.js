@@ -27,7 +27,7 @@ function drawGraph(g,{on=[],now,tap,label}={}){
   // joins and exits sit below all the nodes that lead to them
   for(let k=0;k<g.N.length;k++)for(const[a,b]of g.E)if(lv[b]>0&&lv[b]<=lv[a]&&!reach(b,a))lv[b]=lv[a]+1;
   const rows=[];g.N.forEach(n=>(rows[lv[n]]=rows[lv[n]]||[]).push(n));const R=rows.filter(Boolean),W=420,H=R.length*66+14,at={};R.forEach((r,i)=>r.forEach((n,k)=>at[n]=[W/2+(k-(r.length-1)/2)*Math.min(120,360/r.length),36+i*66,i]));
-  const s=svg(W,H,label||'Graph');s.style.cssText='display:block;width:100%;max-width:420px;margin:12px auto 0';let side=1;
+  const s=svg(W,H,label||'Graph');if(tap)s.setAttribute('role','group');s.style.cssText='display:block;width:100%;max-width:420px;margin:12px auto 0';let side=1;
   for(const[a,b]of g.E){const[x1,y1,r1]=at[a],[x2,y2,r2]=at[b],lit=on.includes(a+'-'+b),st=`fill:none;stroke:var(${lit?'--b':'--mut'});stroke-width:${lit?3.4:1.6}`,mk=`url(#${lit?'ahb':'ah'})`;
     if(a===b){s.append(S('path',{d:`M${x1+16} ${y1-10}C${x1+52} ${y1-30} ${x1+52} ${y1+30} ${x1+18} ${y1+9}`,style:st,'marker-end':mk}));continue}
     const far=r2-r1!==1,cx=far?(x1+x2)/2+(side=-side)*(54+Math.abs(r2-r1)*17):(x1+x2)/2,cy=(y1+y2)/2,go=(x,y,tx,ty)=>{const l=Math.hypot(tx-x,ty-y)||1;return[x+(tx-x)/l*19,y+(ty-y)/l*19]},p=go(x1,y1,cx,cy),z=go(x2,y2,cx,cy);

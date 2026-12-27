@@ -22,7 +22,7 @@ export default function UpdatesPage() {
   }));
   return (
     <div>
-      <PageHeading title={data.title} description={<>{data.sub} Missing something? <Link href="/about/contributors" className="text-accent hover:underline">Tell us</Link>.</>} />
+      <PageHeading title={data.title} description={<>{data.sub} Missing something? <Link href="/about/contributors" className="text-accent underline underline-offset-2">Tell us</Link>.</>} />
       <UpdatesList notes={notes} stems={stems} />
     </div>
   );

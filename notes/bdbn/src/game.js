@@ -100,7 +100,7 @@
  const E=[[0,1],[0,2],[1,2],[2,3],[2,4],[3,4],[2,5],[5,6],[6,8],[8,7],[2,6]];
  const P=[[54,44],[136,30],[100,116],[32,180],[116,196],[198,92],[252,152],[334,224],[306,140]];
  let out=-1,tried=[];
- const pic=svg(370,250,'Nine proteins and the pairs that touch'),m=say();
+ const pic=svg(370,250,'Nine proteins and the pairs that touch'),m=say();pic.setAttribute('role','group');
  const b=btn('Put it back',()=>{out=-1;draw()});
  function parts(drop){const seen=new Array(9).fill(false),cs=[];
   for(let i=0;i<9;i++){if(i===drop||seen[i])continue;const q=[i],c=[];seen[i]=true;

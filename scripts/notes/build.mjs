@@ -98,6 +98,26 @@ for (const { slug, code } of sets) {
 
 // Notes pages are static HTML, so they do not load the Next footer timer.
 const timeTag = `<script src="${process.env.BASE_PATH || process.env.NEXT_PUBLIC_BASE_PATH || ""}/site-time.js" defer></script>`;
+const SITE = (process.env.NEXT_PUBLIC_SITE_URL || "https://iitmbs.co.in/").replace(/\/$/, "");
+/** What a shared link shows, and the address that search engines keep. */
+const shareTags = (html, file) => {
+  const title = /<title>([^<]*)<\/title>/.exec(html)?.[1], about = /<meta name="description" content="([^"]*)"/.exec(html)?.[1];
+  if (!title || !about || html.includes('property="og:title"')) return html;
+  const url = `${SITE}/notes/${path.relative(OUT, path.dirname(file)).split(path.sep).join("/")}/`;
+  const tags = `<link rel="canonical" href="${url}">\n<meta property="og:type" content="article">\n<meta property="og:site_name" content="IITMBS">\n<meta property="og:title" content="${title.replace(/"/g, "&quot;")}">\n`
+    + `<meta property="og:description" content="${about}">\n<meta property="og:url" content="${url}">\n<meta property="og:image" content="${SITE}/og-light.png">\n<meta name="twitter:card" content="summary_large_image">\n`;
+  return html.replace("</title>", () => `</title>\n${tags}`);
+};
+/** Screen readers get an outline without gaps: a heading is one level below the nearest larger one. The look stays the same. */
+const outline = (html) => {
+  const open = [];
+  return html.split(/(<script\b[\s\S]*?<\/script>)/).map((piece) => (piece.startsWith("<script") ? piece : piece.replace(/<h([1-6])\b([^>]*)>/g, (tag, n, rest) => {
+    while (open.length && open.at(-1)[0] >= Number(n)) open.pop();
+    const level = open.length ? open.at(-1)[1] + 1 : Number(n);
+    open.push([Number(n), level]);
+    return level === Number(n) || /aria-level/.test(rest) ? tag : `<h${n}${rest} aria-level="${level}">`;
+  }))).join("");
+};
 const stampTime = (dir) => {
   if (!fs.existsSync(dir)) return;
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -105,7 +125,7 @@ const stampTime = (dir) => {
     if (entry.isDirectory()) stampTime(file);
     else if (entry.name === "index.html") {
       const html = fs.readFileSync(file, "utf8");
-      if (!html.includes("/site-time.js")) fs.writeFileSync(file, html.replace("</body>", `${timeTag}\n</body>`));
+      if (!html.includes("/site-time.js")) fs.writeFileSync(file, outline(shareTags(html, file)).replace("</body>", () => `${timeTag}\n</body>`));
     }
   }
 };

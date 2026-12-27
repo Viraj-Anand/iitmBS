@@ -4,7 +4,7 @@ const mem={
 module.exports={mem,sheet:[['Paths',[
  ['Length','[[always ~~ hamesha]]','\\text{number of edges}','[[Count arrows, not circles. ~~ Teer gino, gole nahi.]]','paths'],
  ['Simple path','[[no node twice ~~ koi node do baar nahi]]','\\text{first}=\\text{last allowed}','[[Only a round trip may close. ~~ Sirf poora chakkar band ho sakta hai.]]','paths'],
- ['Prime path','[[maximal ~~ sabse lamba]]','\\text{not inside a longer simple path}','prime','find']]],
+ ['Prime path','[[maximal ~~ sabse lamba]]','\\text{not inside a longer simple path}','prime','finding']]],
  ['Counting',[
  ['Edge pairs','[[per node ~~ har node par]]','\\sum_n \\text{in}(n)\\times\\text{out}(n)','[[Ways in times ways out. ~~ Andar ke raaste guna bahar ke raaste.]]','criteria'],
  ['Subsumption','[[compare criteria ~~ criteria ki tulna]]','\\text{CPC}\\Rightarrow\\text{PPC}\\Rightarrow\\text{EPC}\\Rightarrow\\text{EC}\\Rightarrow\\text{NC}','subsume','subsume'],

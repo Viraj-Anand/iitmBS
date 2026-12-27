@@ -13,7 +13,7 @@ module.exports={
   ],
   [
    "Gottesman and others, Guidelines for reinforcement learning in healthcare, Nature Medicine, 2019",
-   "https://finale.seas.harvard.edu/sites/scholar.harvard.edu/files/finale/files/guidelines_for_reinforcement_learning_in_healthcare.pdf"
+   "https://doi.org/10.1038/s41591-018-0310-5"
   ],
   [
    "Sutton and Barto, Reinforcement Learning, 2nd edition",

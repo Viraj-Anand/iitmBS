@@ -2,7 +2,7 @@ module.exports={
  "list": [
   [
    "Eckhardt, Stan Ulam, John von Neumann, and the Monte Carlo method, Los Alamos Science, 1987",
-   "https://mcnp-green.lanl.gov/pdf_files/Article_1987_LAS_Eckhardt_131--141.pdf"
+   "https://faculty.washington.edu/seattle/MC-2008/ulam-1.pdf"
   ],
   [
    "Metropolis, The beginning of the Monte Carlo method, Los Alamos Science, 1987",

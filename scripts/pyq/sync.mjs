@@ -11,6 +11,9 @@ const CACHE = path.join(ROOT, ".cache", "pyq", "pdf");
 const DATA = path.join(ROOT, "data", "pyq");
 const PUBLIC = path.join(ROOT, "public", "pyq");
 
+/** Files that only say that there was no paper. */
+const NOT_PAPERS = new Set(["cs3001-2022-t3-quiz1-an", "cs3001-2022-t3-quiz1-fn", "bt4002-2023-t1-endterm-fn"]);
+
 const GOLD = {
   pdfName: "cs2002_2024T1_Q1_AN.pdf",
   sourceNumbers: Array.from({ length: 16 }, (_, i) => String(101 + i)),
@@ -106,6 +109,7 @@ async function catalogEveryCourse() {
       kept += 1;
       const meta = { ...parsed, code: parsed.code || course.code };
       const id = paperId(meta);
+      if (NOT_PAPERS.has(id)) continue;
       const previous = byId.get(id);
       byId.set(id, {
         id,

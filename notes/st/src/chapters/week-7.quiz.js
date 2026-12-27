@@ -6,7 +6,7 @@ nm('paths',[[3],[5],[6]],k=>({
  w:[[2*k,'[[Each if doubles the number of paths. ~~ Har if paths ko dugna karta hai.]]'],[k+1,'[[That is V(G), the independent paths. ~~ Ye V(G) hai, independent paths.]]'],[k*k,'[[2 to the power k, not k squared. ~~ 2 ki power k, k ka square nahi.]]']],
  h:'[[One if: 2 paths. Two ifs: 4 paths. ~~ Ek if: 2 paths. Do if: 4 paths.]]',s:`<p>$2^{${k}}=${2**k}$.</p>`}));
 group('[[Work it out ~~ Nikalo]]');
-num('Path constraint','tree',[[2,3,20],[3,1,16],[4,2,30]],(a,b,c)=>{const x=Math.floor((c-b)/a)+1;return{
+num('Path constraint','symtree',[[2,3,20],[3,1,16],[4,2,30]],(a,b,c)=>{const x=Math.floor((c-b)/a)+1;return{
  q:`<pre><code>read x\ny = ${a} * x\ny = y + ${b}\nif y > ${c}:\n    A()</code></pre><p>[[What is the smallest integer x that reaches A? ~~ A tak pahunchane wala sabse chhota integer x kya hai?]]</p>`,a:x,
  w:[[x-1,'[[Put it in: y must be larger, not equal or smaller. ~~ Rakhkar dekho: y bada hona chahiye, barabar ya kam nahi.]]'],[Math.floor(c/a)+1,'[[The second assignment is missing in your constraint. ~~ Tumhare constraint mein doosra assignment chhoot gaya.]]']],
  h:'[[Write y with X only, then put it into the condition. ~~ y ko sirf X mein likho, phir condition mein rakho.]]',s:`<p>[[σ(y) = ${a}X + ${b}, so the constraint is ${a}X + ${b} > ${c}, which gives X = ${x}. ~~ σ(y) = ${a}X + ${b}, to constraint ${a}X + ${b} > ${c} hai, yaani X = ${x}.]]</p>`}});

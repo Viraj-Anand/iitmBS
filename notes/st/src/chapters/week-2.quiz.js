@@ -10,7 +10,7 @@ nm('epc',graphs,t=>{const g=G.parse(t),a=G.pairs(g).length,mid=g.N.map(n=>[n,g.E
  h:'[[For each node multiply the edges that come in by the edges that go out. ~~ Har node ke liye andar aane wale edges ko bahar jaane walon se guna karo.]]',
  s:`<p>${mid.map(([n,i,o])=>`${n}: ${i} × ${o}`).join(', ')}. [[Together ${a}. ~~ Kul ${a}.]]</p>`}});
 group('[[Count ~~ Gino]]');
-num('Prime paths','find',[['1-2, 2-3, 3-4, 2-4'],['1-2, 1-3, 2-4, 3-4, 4-5'],['1-2, 2-3, 3-2, 2-4, 4-5']],t=>{const g=G.parse(t),p=G.prime(g);return{
+num('Prime paths','finding',[['1-2, 2-3, 3-4, 2-4'],['1-2, 1-3, 2-4, 3-4, 4-5'],['1-2, 2-3, 3-2, 2-4, 4-5']],t=>{const g=G.parse(t),p=G.prime(g);return{
  q:`<p>[[Edges: ${t}. How many prime paths does this graph have? ~~ Edges: ${t}. Is graph mein kitne prime paths hain?]]</p>`,a:p.length,
  w:[[G.simple(g).length,'[[Those are all simple paths. Drop the ones inside a longer one. ~~ Ye saare simple paths hain. Jo bade path ke andar hain, unhe hatao.]]'],[G.pairs(g).length,'[[Those are the edge pairs. ~~ Ye edge pairs hain.]]']],
  h:'[[Grow simple paths until they stop, then cross out the parts of longer ones. ~~ Simple paths ko badhao jab tak ruk na jaayein, phir bade paths ke hisse kaato.]]',s:`<p>${show(p)}: ${p.length}.</p>`}});

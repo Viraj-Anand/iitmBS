@@ -3,7 +3,7 @@ module.exports={
  "list": [
   [
    "Gojek, Feast: bridging ML models and data",
-   "https://gojek.io/blog/feast-bridging-ml-models-and-data/"
+   "https://web.archive.org/web/20251209110040/https://www.gojek.io/blog/feast-bridging-ml-models-and-data"
   ],
   [
    "Airbnb, talk on Zipline, Strange Loop 2019"

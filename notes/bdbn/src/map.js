@@ -53,5 +53,5 @@ module.exports=chapters=>{let list='',open=false,g=-1;const M=[],seen={};
  return{list,svg:`<div class="nbx" id="hub">
 <p class="case"><b>One picture, four meanings</b> The same twenty dots and the same lines. Only what they stand for changes, and with it every question worth asking.</p>
 <div class="kinds" id="kinds" role="group" aria-label="What the dots stand for"></div>
-<div class="hubpic"><div id="hubsvg" role="img" aria-label="A network of twenty nodes"></div><div class="hubside" id="hubside"></div></div>
+<div class="hubpic"><div id="hubsvg" role="group" aria-label="A network of twenty nodes"></div><div class="hubside" id="hubside"></div></div>
 <p class="todo" id="hubsay" aria-live="polite"></p></div>`}};

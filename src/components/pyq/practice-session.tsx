@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { Bookmark, Check, ChevronLeft, ClipboardList, Flag, Lightbulb, NotebookPen, Pencil, Sparkles, X } from "lucide-react";
-import { memo, useCallback, useEffect, useMemo, useRef, useState, type MutableRefObject } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState, type MutableRefObject, type SyntheticEvent } from "react";
 import { goBack } from "@/lib/go-back";
 import type { CheatSheets } from "@/lib/notes";
 import { noteUrl } from "../notes/use-last-read";
@@ -767,11 +767,20 @@ function Clock({ remain, deadline, paused, onPause, onExpire }: {
   );
 }
 
+/** The file host refuses a burst of requests for a moment. A picture that did not load is asked for twice more. */
+function loadAgain(event: SyntheticEvent<HTMLImageElement>) {
+  const image = event.currentTarget;
+  const turn = Number(image.dataset.again || 0) + 1;
+  if (turn > 2) return;
+  image.dataset.again = String(turn);
+  setTimeout(() => { image.src = `${image.src.split("?")[0]}?again=${turn}`; }, turn * 2000 + Math.random() * 1500);
+}
+
 /** Question figures open at full size, which helps with small labels on a phone. */
 function Figure({ src, className, width }: { src: string; className: string; width?: number }) {
   return (
     <a href={pyqAsset(src)} target="_blank" rel="noreferrer" title="Open figure at full size" className="inline-block max-w-full cursor-zoom-in align-top">
-      <img src={pyqAsset(src)} alt="Figure from the original question. Opens at full size." className={className} style={{ width }} />
+      <img onError={loadAgain} src={pyqAsset(src)} alt="Figure from the original question. Opens at full size." className={className} style={{ width }} />
     </a>
   );
 }
@@ -780,12 +789,12 @@ function PositionedContent({ blocks, zoom = false }: { blocks: PyqContentBlock[]
   return (
     <span className="block space-y-2 break-words leading-6">
       {blocks.map((block, index) => block.kind === "figure" ? zoom ? <span key={block.src} className="block"><Figure src={block.src} width={block.width} className="block h-auto max-w-full rounded-md bg-white" /></span> : (
-        <img key={block.src} src={pyqAsset(block.src)} alt="Figure from the original question"
+        <img key={block.src} onError={loadAgain} src={pyqAsset(block.src)} alt="Figure from the original question"
           className="block h-auto max-w-full rounded-md bg-white" style={{ width: block.width }} />
       ) : (
         <span key={index} className="block">
           {block.runs.map((run) => typeof run === "string" ? run : (
-            <img key={run.src} src={pyqAsset(run.src)} alt="Formula"
+            <img key={run.src} onError={loadAgain} src={pyqAsset(run.src)} alt="Formula"
               className="inline-block w-auto max-w-full object-contain object-left align-middle mix-blend-multiply dark:mix-blend-screen dark:invert" style={{ height: `${run.height}em` }} />
           ))}
         </span>
@@ -901,7 +910,7 @@ function QuestionBlock({ paper, question, response, mode, revealed, hints = 0, b
                       {option.content ? <PositionedContent blocks={option.content} /> : (
                         <>
                           {option.html && <span dangerouslySetInnerHTML={{ __html: option.html }} />}
-                          {option.figure && <img src={pyqAsset(option.figure)} alt={`Option ${option.id.toUpperCase()}`} className="max-w-full rounded-md bg-white p-2" />}
+                          {option.figure && <img onError={loadAgain} src={pyqAsset(option.figure)} alt={`Option ${option.id.toUpperCase()}`} className="max-w-full rounded-md bg-white p-2" />}
                         </>
                       )}
                     </span>

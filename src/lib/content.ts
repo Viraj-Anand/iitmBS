@@ -38,6 +38,7 @@ export function courseByStem(stem: string) {
 }
 
 export function summaries(): CourseSummary[] {
+  const term = loadTerm().term;
   return loadCourses().map((course) => {
     const counts = weekCounts(course.weeks_data);
     return {
@@ -51,6 +52,7 @@ export function summaries(): CourseSummary[] {
       prereq: course.prereq,
       lectureCount: counts.lectureCount,
       watchable: counts.watchable,
+      seek: seekUrl(course.code, term),
     };
   });
 }
@@ -80,9 +82,11 @@ export function loadDegree() {
   return readJson<DegreeFile>("degree.json");
 }
 
+let seekFile: { term: string; prefix: string; codes: string[] } | null = null;
+
 /** Official course page on the Seek portal. Only for the running term, and only for courses that exist there (data/seek.json). */
 export function seekUrl(code: string, term: string) {
-  const seek = readJson<{ term: string; prefix: string; codes: string[] }>("seek.json");
+  const seek = (seekFile ||= readJson<NonNullable<typeof seekFile>>("seek.json"));
   return seek.term === term && seek.codes.includes(code) ? `https://seek.onlinedegree.iitm.ac.in/courses/${seek.prefix}${code.toLowerCase()}` : "";
 }
 

@@ -15,6 +15,7 @@ export default function DashboardPage() {
     prereq: course.prereq,
     kind: course.kind,
     stem: course.stem,
+    seek: course.seek,
   }));
   const lectures = loadCourses().map((course) => ({
     code: course.code,

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { PageHeading } from "./page-heading";
+import { SeekLink } from "./seek-link";
 import { useEffect, useMemo, useState } from "react";
 import { indexText, matchesQuery } from "@/lib/search";
 import { decodeText } from "@/lib/utils";
@@ -116,12 +117,13 @@ export function CourseCatalog({ sections, summaries }: { sections: CatalogSectio
       {codes.filter((code) => byCode[code]).map((code) => {
         const course = byCode[code];
         return (
-          <li key={code}>
-            <Link href={`/courses/${course.stem}`} onClick={remember} className="group flex min-h-14 items-center gap-4 px-5 py-3 hover:bg-hover">
+          <li key={code} className="flex items-center gap-3 pr-4 hover:bg-hover">
+            <Link href={`/courses/${course.stem}`} onClick={remember} className="group flex min-h-14 min-w-0 flex-1 items-center gap-4 py-3 pl-5">
               <span className="mono w-[4.25rem] shrink-0 text-xs text-accent">{course.code}</span>
               <span className="min-w-0 flex-1 leading-snug text-ink group-hover:text-accent">{decodeText(course.title)}</span>
-              <span className="shrink-0 text-xs text-muted">{course.credits} cr</span>
+              <span className="hidden shrink-0 text-xs text-muted sm:inline">{course.credits} cr</span>
             </Link>
+            <span className="flex w-[4.75rem] shrink-0 justify-end"><SeekLink href={course.seek} code={course.code} /></span>
           </li>
         );
       })}

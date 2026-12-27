@@ -11,12 +11,13 @@ import { slugOf } from "@/lib/lectures";
 import { assessmentToday, nextAssessment, type Assessment } from "@/lib/assessments";
 import { decodeText } from "@/lib/utils";
 import { useCompanion } from "./companion-provider";
+import { SeekLink } from "./seek-link";
 import { NotesProgressCard } from "./notes/notes-progress-card";
 import { PyqProgressCard } from "./pyq/pyq-progress-card";
 import type { NoteSet } from "@/lib/notes";
 import type { DegreeFile, GradingFile } from "@/lib/types";
 
-type Row = PlannerCourse & { stem: string };
+type Row = PlannerCourse & { stem: string; seek: string };
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 function shortDate(iso: string) {
@@ -164,7 +165,7 @@ export function MyDashboard({
                 const nextKey = keys.find((key) => !isDone(code, key));
                 return (
                   <article key={code} className="panel relative flex flex-col p-4 hover:bg-hover">
-                    <p className="mono text-xs text-accent">{code}</p>
+                    <div className="mb-1 flex min-h-9 items-center justify-between gap-2"><p className="mono text-xs text-accent">{code}</p><SeekLink href={row.seek} code={code} /></div>
                     <Link href={`/courses/${row.stem}${nextKey ? `#${slugOf(nextKey)}` : ""}`} className="font-medium text-ink after:absolute after:inset-0 after:rounded-[18px] after:content-['']">{decodeText(row.title)}</Link>
                     <div className="mt-auto pt-3">
                       <div className="bar-track"><div className="bar-fill" style={{ width: `${percent}%` }} /></div>

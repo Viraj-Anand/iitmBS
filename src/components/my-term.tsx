@@ -1,5 +1,6 @@
 "use client";
 
+import { SeekLink } from "./seek-link";
 import Link from "next/link";
 import { PageHeading, SectionLinks, TermSource } from "./page-heading";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
@@ -179,7 +180,10 @@ export function MyTerm({
                       <p className="mono text-xs text-accent">{code}</p>
                       <Link href={course ? `/courses/${course.stem}` : "/courses"} className="font-medium text-ink hover:text-accent">{course ? decodeText(course.title) : info?.name || code}</Link>
                     </div>
-                    <button type="button" className="shrink-0 rounded-full px-2 py-0.5 text-xs text-muted hover:bg-hover hover:text-ink" onClick={() => setEnrollments(enrollments.filter((c) => c !== code))} aria-label={`Remove ${code}`}>Remove</button>
+                    <div className="flex shrink-0 items-center gap-1">
+                      <button type="button" className="rounded-full px-2 py-0.5 text-xs text-muted hover:bg-hover hover:text-ink" onClick={() => setEnrollments(enrollments.filter((c) => c !== code))} aria-label={`Remove ${code}`}>Remove</button>
+                      {course && <SeekLink href={course.seek} code={code} />}
+                    </div>
                   </div>
                   {course && total > 0 && (
                     <div className="mt-3">

@@ -92,6 +92,8 @@ export type CourseSummary = {
   prereq: string;
   lectureCount: number;
   watchable: number;
+  /** Official course page on the Seek portal this term, or empty. */
+  seek: string;
 };
 
 export type CatalogGroup = { title: string | null; codes: string[] };

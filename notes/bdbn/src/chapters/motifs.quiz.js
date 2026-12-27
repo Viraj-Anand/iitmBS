@@ -66,4 +66,11 @@ mcq('A bi-fan','family','Which pattern is a bi-fan?',
  ['Three genes in a cycle',0,'That is a feedback loop.']],
 'Bi- means two of something.',
 'In a bi-fan, regulators X and Y both act on targets Z and W. It is a motif in regulatory and neuronal networks.');
+// worked problems: the same kind with a twist
+const pz=(q,a,w,h,s,tol)=>({q:`<p>${q}</p>`.replace('<p></p>',''),a,w,h,s:`<p>${s}.</p>`,...(tol?{tol}:{})});
+nm('p_rare',[[45,30,5],[210,190,10],[12,2,2.5]],(x,m,s)=>pz(`A pattern appears $${x}$ times. Random networks give $${m}\\pm${s}$. What is its $z$ score?`,(x-m)/s,[[x/m,'Subtract, then divide by the standard deviation.'],[x-m,'Divide by the standard deviation.']],'Difference divided by the standard deviation.',`$(${x}-${m})/${s}=${r((x-m)/s)}$`,.02));
+nm('p_triangles',[[8],[11],[6]],n=>pz(`A complete network has $${n}$ nodes. How many groups of <em>four</em> nodes in which all are linked does it contain?`,n*(n-1)*(n-2)*(n-3)/24,[[n*(n-1)*(n-2)/6,'Those are triangles.'],[n*(n-1)*(n-2)*(n-3),'The order does not matter.']],'Choose four nodes.',`$\\tbinom{${n}}4=${n*(n-1)*(n-2)*(n-3)/24}$`,.1));
+mc('p_shape','A switches on B. A and B together switch on C. Which pattern is this?',[['A feed-forward loop',1,'Right. A acts on C directly and through B.'],['A feedback loop',0,'Nothing leads back to A.'],['A bi-fan',0,'That needs four nodes.'],['A single-input module',0,'There one regulator acts on many targets, and B would not act on C.']],'Draw the three arrows.','If C needs both, a short signal at A is not enough. The loop filters out short disturbances.');
+mc('p_keep','Edges A→B and C→D are replaced by A→D and C→B. What stays the same?',[['The number of incoming and outgoing edges of every node',1,'Right. That is the point of the exchange.'],['All triangles',0,'They can disappear, and new ones can appear.'],['All path lengths',0,'They can change.'],['The communities',0,'They are slowly destroyed.']],'Count the arrows at A, B, C and D.','Many such exchanges give a random network with the same degrees.');
+nm('p_broken',[[6],[9],[12]],n=>pz(`A star has $${n}$ nodes with the centre. How many connected pieces are left if the centre is removed?`,n-1,[[1,'The leaves were linked only through the centre.'],[n,'The centre is gone.']],'Each leaf is alone.',`$${n}-1=${n-1}$`,.1));
 };

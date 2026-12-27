@@ -56,6 +56,41 @@ Own example GCATTACGGATTC: 11 3-mers, ATT twice; the page's search finds exactly
 {{M:reads}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-count">Count words</h3>
+<p>How many words of length $4$ does ACGTTGCATG have? How many edges and nodes would its de Bruijn graph have at most?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$10-4+1=7$ words.</li><li>Each is an edge: $7$ edges. The walk visits at most $8$ nodes.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>If a word appears twice, some programs keep it once. Then there are fewer.</p></div>
+{{Q:p_count}}
+
+<h3 id="p-orders">How many orders are there?</h3>
+<p>A sentence was cut into its $12$ words. In how many orders can they be put? Why does assembly still work?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$12!=479001600$.</li><li>The pieces of a genome overlap. The end of one must be the beginning of the next, and this excludes almost all orders.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>It is $12!$, not $2^{12}$ or $12^{12}$. Each word is used exactly once.</p></div>
+{{Q:p_orders}}
+
+<h3 id="p-degree">Average degree of an overlap graph</h3>
+<p>Build the overlap graph of TGCATGCC with words of length $3$. A word points to another if its last two letters are the first two of the other. What is the average degree, counting both directions?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Words: TGC, GCA, CAT, ATG, TGC, GCC: $6$ nodes.</li><li>Edges: TGC→GCA, TGC→GCC, GCA→CAT, CAT→ATG, ATG→TGC, ATG→TGC, TGC→GCA, TGC→GCC: $8$.</li><li>Average degree: $2\cdot8/6=2.67$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Each occurrence of a word is a node of its own here. TGC appears twice. If your definition keeps equal words once, the numbers change.</p></div>
+{{Q:p_degree}}
+
+<h3 id="p-rebuild">Rebuild the text</h3>
+<p>The words of length $4$ are CGAT, ATTA, GATT, TTAC and TACG. What is the text?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Look for the word whose first three letters are not the end of another one: CGAT.</li><li>CGAT, GATT, ATTA, TTAC, TACG.</li><li>The text is CGATTACG.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Each step adds one letter only. Five words of length $4$ give $4+4=8$ letters.</p></div>
+{{Q:p_rebuild}}
+
+<h3 id="p-trouble">What makes it hard?</h3>
+<p>Which of these are real difficulties in assembly: repeats, reading errors, missing pieces, the large amount of data, the fact that the genome is written in four letters?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Repeats: several texts fit the same pieces.</li><li>Errors: wrong words appear that do not belong to the genome.</li><li>Missing pieces: the graph breaks apart.</li><li>Amount: billions of pieces must be compared.</li><li>The four letters are no difficulty in themselves.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>More coverage helps against errors and gaps, but not against repeats longer than a read.</p></div>
+{{Q:p_trouble}}
+</section>
+
 <section id="cases">
 <h2>Where this shows up</h2>
 <h3 id="real">Three stories</h3>

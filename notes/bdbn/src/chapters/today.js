@@ -1,6 +1,6 @@
 /* From a club to a proteome */
 (()=>{
-  const D=[['Karate club, members',34,'var(--b)'],['Disease network, diseases',516,'var(--b)'],['Yeast interactome, proteins',6526,'var(--b)'],['STRING, proteins',59309604,'var(--o)'],['CELLxGENE, unique cells',93e6,'var(--o)'],['AlphaFold DB, structures',214e6,'var(--o)'],['Human genome, bases',3.1e9,'var(--o)']];
+  const D=[['Karate club, members',34,'var(--b)'],['Disease network, diseases',516,'var(--b)'],['Yeast interactome, proteins',6526,'var(--b)'],['STRING, proteins',59309604,'var(--o)'],['CELLxGENE, unique cells',93e6,'var(--o)'],['AlphaFold DB, structures',241070489,'var(--o)'],['Human genome, bases',3.1e9,'var(--o)']];
   const pic=svg(460,250,'Sizes of data sets on a log scale'),m=say();
   function draw(){pic.replaceChildren();const X=v=>170+Math.log10(v)*28;for(let t=0;t<=10;t+=2)pic.append(S('line',{x1:X(10**t),y1:10,x2:X(10**t),y2:232,stroke:'var(--rule)'}),S('text',{x:X(10**t),y:246,'text-anchor':'middle','font-size':10,fill:'var(--mut)'},'10'+'⁰¹²³⁴⁵⁶⁷⁸⁹'[t%10].replace(/^/,t===10?'¹':'')));
     D.forEach(([n,v,c],i)=>{const y=18+i*31;pic.append(S('rect',{x:X(1),y:y,width:X(v)-X(1),height:18,fill:c}),S('text',{x:164,y:y+13,'text-anchor':'end','font-size':11,fill:'var(--ink)'},n))});

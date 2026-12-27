@@ -15,10 +15,10 @@ Checked against numpy and scipy for this page: Jacobi eigenvalues on 20 random s
 <h2>Embedding by inner products</h2>
 <h3 id="gf">Graph factorisation</h3>
 <p>For a graph, take a similarity matrix $S$ and find one table $Z$ of node vectors with $ZZ^\top\approx S$, so that the dot product of two nodes' vectors approximates how similar they are. With $S=A$:</p>
-<div class="key">$$\mathcal L=\sum_{(u,v)}\big(A_{uv}-\mathbf z_u^\top\mathbf z_v\big)^2$$</div>
-<p>Variants change only $S$. GraRep uses powers of the adjacency matrix, so that nodes several steps apart count as similar too. HOPE uses higher-order measures such as the Katz index, common neighbours or Adamic–Adar, and keeps two tables, one for a node as a source and one as a target, so that it can embed directed graphs.</p>
+<div class="key">$$\mathcal L=\sum_{u,v}\big(A_{uv}-\mathbf z_u^\top\mathbf z_v\big)^2$$</div>
+<p>The sum runs over all pairs, also those without an edge. Some versions add up only the edges, which gives a different result. Variants change only $S$. GraRep uses powers of the adjacency matrix, so that nodes several steps apart count as similar too. HOPE uses higher-order measures such as the Katz index, common neighbours or Adamic–Adar, and keeps two tables, one for a node as a source and one as a target, so that it can embed directed graphs.</p>
 <h3 id="rank">How low can the rank go</h3>
-<p>For a symmetric $S$, the best $ZZ^\top$ of rank $d$ keeps the $d$ largest eigenvalues and their eigenvectors: $Z=U_d\Lambda_d^{1/2}$. But $ZZ^\top$ can never be negative in the way an adjacency matrix's spectrum often is. Negative eigenvalues set a floor that no number of dimensions removes.</p>
+<p>For a symmetric $S$, the best $ZZ^\top$ with $d$ columns keeps the $d$ largest <em>positive</em> eigenvalues and their eigenvectors: $Z=U_d\Lambda_d^{1/2}$. But $ZZ^\top$ can never be negative in the way an adjacency matrix's spectrum often is. Negative eigenvalues set a floor that no number of dimensions removes.</p>
 <div class="demo" id="d-rank"><h4>Loss against dimensions</h4><p class="hint">Raise d. Where does the loss stop falling, and why?</p><div class="body"></div></div>
 {{M:inner}}
 {{Q:dotq}}
@@ -40,7 +40,7 @@ Checked against numpy and scipy for this page: Jacobi eigenvalues on 20 random s
 <h3 id="min">Keep neighbours close</h3>
 <p>Choose coordinates that keep linked nodes close, but rule out the trivial answer of putting everything in one spot:</p>
 <div class="key">$$\min_{\mathbf y}\ \mathbf y^\top L\mathbf y\quad\text{subject to}\quad \mathbf y^\top D\mathbf y=1,\ \ \mathbf y^\top D\mathbf 1=0$$</div>
-<p>The solutions are the eigenvectors of $L\mathbf y=\lambda D\mathbf y$. Drop the one with $\lambda=0$, which is constant, and keep the next $d$: they are the $d$ coordinates of each node. In the encoder–decoder view, the decoder is the squared distance $\lVert\mathbf z_u-\mathbf z_v\rVert^2$ and the loss weights it by the similarity, penalising similar nodes placed far apart.</p>
+<p>The solutions are the eigenvectors of $L\mathbf y=\lambda D\mathbf y$. In a connected graph, drop the one with $\lambda=0$, which is constant, and keep the next $d$: they are the $d$ coordinates of each node. In the encoder–decoder view, the decoder is the squared distance $\lVert\mathbf z_u-\mathbf z_v\rVert^2$ and the loss weights it by the similarity, penalising similar nodes placed far apart.</p>
 <div class="demo" id="d-map"><h4>The karate club in two dimensions</h4><p class="hint">Compare the two embeddings. Which coordinate separates the two factions?</p><div class="body"></div></div>
 <div class="scroll"><table><thead><tr><th>Method</th><th>Decoder</th><th>Similarity</th><th>Loss</th></tr></thead><tbody>
 <tr><td>Laplacian eigenmaps</td><td>$\lVert\mathbf z_u-\mathbf z_v\rVert^2$</td><td>$A_{uv}$, through $L$</td><td>$\sum\text{dec}\cdot S_{uv}$</td></tr>
@@ -48,6 +48,41 @@ Checked against numpy and scipy for this page: Jacobi eigenvalues on 20 random s
 <tr><td>GraRep</td><td>$\mathbf z_u^\top\mathbf z_v$</td><td>$A,A^2,\dots,A^k$</td><td>$\sum(\text{dec}-S_{uv})^2$</td></tr>
 <tr><td>HOPE</td><td>$\mathbf z_{s,u}^\top\mathbf z_{t,v}$</td><td>Katz, Adamic–Adar, …</td><td>$\sum(\text{dec}-S_{uv})^2$</td></tr></tbody></table></div>
 {{M:eigmap}}
+</section>
+
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-loss">Compute the loss</h3>
+<p>Three nodes form a row 1–2–3. Their vectors are $z_1=(1,0)$, $z_2=(1,1)$ and $z_3=(0,2)$. What is $ZZ^\top$, and what is the squared error over the two edges?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$z_1z_2=1$, $z_2z_3=2$, $z_1z_3=0$.</li><li>Edge 1–2: $(1-1)^2=0$. Edge 2–3: $(1-2)^2=1$.</li><li>Error over the edges: $1$. The pair 1–3 is not linked, and $0$ is just right for it.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>On the diagonal $ZZ^\top$ has $1$, $2$ and $4$, but $A$ has zeros. If the diagonal is counted too, the error is much larger.</p></div>
+{{Q:p_loss}}
+
+<h3 id="p-energy">What does the Laplacian measure?</h3>
+<p>The same row. The nodes get the numbers $y=(3,1,2)$. What is $y^\top Ly$?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$y^\top Ly$ adds up the squared differences over all edges.</li><li>$(3-1)^2+(1-2)^2=4+1=5$.</li><li>A small value means that linked nodes have similar numbers.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The pair 1–3 does not count, because there is no edge.</p></div>
+{{Q:p_energy}}
+
+<h3 id="p-zero">Count the zeros</h3>
+<p>The eigenvalues of a Laplacian are $0,\ 0,\ 1,\ 3,\ 3$ and $3$. How many nodes, pieces and edges does the network have?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Six eigenvalues: six nodes.</li><li>Two zeros: two separate pieces.</li><li>The eigenvalues add up to the sum of all degrees: $10$, so $5$ edges.</li><li>It is a row of three nodes and a triangle.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The number of zeros is the number of pieces, not of nodes without edges.</p></div>
+{{Q:p_zero}}
+
+<h3 id="p-second">Cut at the second one</h3>
+<p>The second eigenvector of a connected network is $(0.5,\ 0.4,\ 0.1,\ -0.2,\ -0.4,\ -0.4)$. Which two groups does it suggest? What does the first eigenvector tell?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Look at the sign: nodes 1, 2, 3 and nodes 4, 5, 6.</li><li>Node 3 lies close to the border.</li><li>The first eigenvector belongs to the eigenvalue $0$ and is the same for all nodes. It tells nothing.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The sign of a whole eigenvector is arbitrary. Only which nodes agree matters.</p></div>
+{{Q:p_second}}
+
+<h3 id="p-choose">Which method uses which similarity?</h3>
+<p>(a) Only direct neighbours. (b) Powers of the adjacency matrix. (c) Paths of all lengths, longer ones with less weight, and different vectors for source and target.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>(a) Graph factorisation, and Laplacian eigenmaps.</li><li>(b) GraRep.</li><li>(c) HOPE, for example with the Katz index.</li><li>All of them give each node a vector from a lookup table.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>They differ in the similarity and the loss, not in the encoder.</p></div>
+{{Q:p_choose}}
 </section>
 
 <section id="cases">

@@ -46,6 +46,35 @@ Molecules encoded by hand as heavy-atom graphs and checked by hydrogen count: as
 {{Q:mergeq}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-back">Messages without an echo</h3>
+<p>Three atoms in a row A–B–C. In normal message passing, what does A get back after two rounds? How does the directed version avoid this?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Round 1: A sends its state to B. Round 2: B sends its state, which contains A, back to A.</li><li>A hears its own echo.</li><li>In the directed version the states sit on the directed bonds. The message on B→A is made only from messages that came to B from <em>other</em> atoms, here from C.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The name does not mean that bonds have a chemical direction. Each bond is simply used twice, once for each way.</p></div>
+{{Q:p_back}}
+
+<h3 id="p-tasks2">What does the network predict?</h3>
+<p>(a) Does a molecule damage the liver? (b) Which amino acids of two proteins touch? (c) Which side effects do two drugs cause together? (d) How strongly does a drug bind to a protein?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>(a) Graph classification.</li><li>(b) A yes or no for pairs of nodes from two graphs.</li><li>(c) Classification of a pair of graphs, with many labels at once.</li><li>(d) Regression for a pair: a molecule as a graph, and a protein as a graph or a sequence.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>In (b), (c) and (d) there are two inputs. Each gets its own network, and the results are joined.</p></div>
+{{Q:p_tasks2}}
+
+<h3 id="p-atoms">A molecule as input</h3>
+<p>Ethanol has the heavy atoms C–C–O. Each atom gets $5$ features. What are the sizes of the adjacency matrix and the feature matrix, if hydrogen is not drawn? Where does the hydrogen go?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$A$: $3\times3$. $F$: $3\times5$.</li><li>The number of hydrogens is one of the features: $3$, $2$ and $1$.</li><li>Bonds can have features too, such as single, double or in a ring.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The number of atoms differs from molecule to molecule, the number of features does not.</p></div>
+{{Q:p_atoms}}
+
+<h3 id="p-why">How much does a model help?</h3>
+<p>A company has $100000$ molecules and can test only $200$. About $1\%$ of all molecules work. A model chooses $200$, and $60$ of them work. How good is that?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>A random choice of $200$ would contain about $200\cdot0.01=2$ that work.</li><li>The model finds $60$, that is, $30$ times as many.</li><li>$1000$ molecules work in total. So $940$ of them are still undiscovered.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>$60$ of $200$ sounds poor, because $140$ fail. The comparison is with chance, not with a perfect choice.</p></div>
+{{Q:p_why}}
+</section>
+
 <section id="cases">
 <h2>Where this shows up</h2>
 <h3 id="real">Three uses</h3>

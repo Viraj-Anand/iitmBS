@@ -56,6 +56,35 @@ The diseasome and the planted-module network in the demos are made up for this p
 {{Q:coreq}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-project">Project a network</h3>
+<p>Three diseases and four genes. Disease 1 has the genes a and b, disease 2 has b and c, disease 3 has d. Draw the network of diseases and the network of genes.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Diseases are linked if they share a gene: 1–2, because of b. Disease 3 stays alone.</li><li>Genes are linked if they belong to the same disease: a–b and b–c. d stays alone.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The projection forgets something. One no longer sees <em>which</em> gene links diseases 1 and 2.</p></div>
+{{Q:p_project}}
+
+<h3 id="p-lose">What is lost?</h3>
+<p>Drug X has the targets p and q. Drug Y has q and r. The network of drugs only shows X–Y. Can the original network be rebuilt from it?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>No. The edge X–Y only says that there is a common target, not which one or how many.</li><li>Targets that belong to a single drug, here p and r, disappear completely.</li><li>If you need this, keep the bipartite network or give the edge a weight.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>From the original one can compute the projection, but never the other way round.</p></div>
+{{Q:p_lose}}
+
+<h3 id="p-place">Where do disease genes sit?</h3>
+<p>Somebody says: "Genes behind inherited diseases must be the hubs, since they matter most." What speaks against it?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Genes that every cell needs from the beginning are often hubs. If one is broken, the embryo does not develop.</li><li>So such mutations are rarely seen as an inherited disease.</li><li>Most disease genes sit further out, and genes of the same disease lie close together.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>"Essential" and "linked to a disease" are two different things.</p></div>
+{{Q:p_place}}
+
+<h3 id="p-module">Is this a disease module?</h3>
+<p>A method finds a group of $12$ genes. Six of them are known for asthma. Among all $10000$ genes of the network, $100$ are known for asthma. How many would you expect in the group by chance?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$12\cdot100/10000=0.12$.</li><li>Six instead of $0.12$ is $50$ times as many.</li><li>The other six genes are now good candidates for a closer look.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>A group is not good because it is dense. It is good if it tells something about biology.</p></div>
+{{Q:p_module}}
+</section>
+
 <section id="cases">
 <h2>Where this shows up</h2>
 <h3 id="real">Three uses</h3>

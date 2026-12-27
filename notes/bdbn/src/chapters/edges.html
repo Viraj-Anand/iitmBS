@@ -30,14 +30,14 @@ Measured with the page's code on planted networks of 4 groups of 20 (edge chance
 <ol>
 <li>Remove a random share of edges and keep them aside as positives for testing.</li>
 <li>Learn node vectors from the rest of the graph only.</li>
-<li>Sample as many pairs that are not edges, as negatives.</li>
+<li>Sample as many pairs that are not edges, as negatives. Never use a pair twice.</li>
 <li>Train a classifier, often logistic regression, on edge vectors of training edges against sampled non-edges.</li>
 <li>Score the hidden edges and fresh non-edges, and measure how well the scores separate them.</li>
 </ol>
 <p>Learning the vectors from the full graph would leak the answer: the hidden edges would have shaped the very vectors used to find them.</p>
 <h3 id="auc">The area under the curve</h3>
-<p>The usual measure is the area under the ROC curve. It has a plain meaning: the chance that a randomly chosen true edge gets a higher score than a randomly chosen non-edge. One half is guessing; one is perfect.</p>
-<div class="key">$$\text{AUC}=P\big(\text{score}(\text{edge})>\text{score}(\text{non-edge})\big)$$</div>
+<p>The usual measure is the area under the ROC curve. It has a plain meaning: the chance that a randomly chosen true edge gets a higher score than a randomly chosen non-edge. A tie counts as half. One half is guessing; one is perfect.</p>
+<div class="key">$$\text{AUC}=P(s_{\text{edge}}>s_{\text{non-edge}})+\tfrac12P(s_{\text{edge}}=s_{\text{non-edge}})$$</div>
 <div class="demo" id="d-auc"><h4>What the AUC measures</h4><p class="hint">Slide the two groups of scores apart. When does the AUC reach one?</p><div class="body"></div></div>
 <h3 id="base">Simple baselines</h3>
 <p>Before trusting an embedding, compare it with counting. <b>Common neighbours</b> scores a pair by how many neighbours they share. <b>Adamic–Adar</b> does the same but counts rare shared neighbours more, weighting each by $1/\log d$. On small or very clustered networks these are hard to beat. For protein interactions, pairs that share many neighbours are often not linked themselves; counting paths of length three works better there.</p>
@@ -59,6 +59,35 @@ Measured with the page's code on planted networks of 4 groups of 20 (edge chance
 {{M:limits}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-operators">Four ways to join two vectors</h3>
+<p>$u=(1,-2,3)$ and $v=(4,0,-1)$. Compute the average, the Hadamard product, the weighted L1 and the weighted L2.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Average: $(2.5,\ -1,\ 1)$.</li><li>Hadamard, place by place: $(4,\ 0,\ -3)$.</li><li>L1, absolute differences: $(3,\ 2,\ 4)$.</li><li>L2, squared differences: $(9,\ 4,\ 16)$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>All four give a <em>vector</em> of the same length. L1 and L2 here are not single numbers as a norm would be.</p></div>
+{{Q:p_operators}}
+
+<h3 id="p-swap">Does the order matter?</h3>
+<p>Which operators give the same result for $(u,v)$ and $(v,u)$? Why is joining the vectors end to end a problem for undirected networks?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>All four are symmetric.</li><li>End to end, $(u,v)$ and $(v,u)$ are different inputs, so the same edge could get two answers.</li><li>For directed edges this can be what you want.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Symmetry is right for "touch each other", but wrong for "regulates".</p></div>
+{{Q:p_swap}}
+
+<h3 id="p-auc">An AUC by hand</h3>
+<p>Hidden edges get the scores $0.9$, $0.6$ and $0.4$, pairs without an edge $0.7$ and $0.4$. What is the AUC?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Compare each edge with each non-edge: $6$ pairs.</li><li>$0.9$ wins twice. $0.6$ wins against $0.4$ only. $0.4$ loses once and ties once.</li><li>$2+1+0.5=3.5$, so $3.5/6=0.583$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>A tie counts as half. No threshold is needed for the AUC.</p></div>
+{{Q:p_auc}}
+
+<h3 id="p-split">A fair test</h3>
+<p>A network has $400$ edges. $25\%$ are used for the test. How many edges are hidden, and how many pairs without an edge are needed? When must the vectors be learned?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Hidden: $100$. For training: $300$.</li><li>As many non-edges as edges in each part: $300$ and $100$, all different.</li><li>Hide the edges first, then learn the vectors. Otherwise they already know the answer.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Some non-edges are perhaps real interactions that nobody has found yet. So the measured result is not exact.</p></div>
+{{Q:p_split}}
+</section>
+
 <section id="cases">
 <h2>Where this shows up</h2>
 <h3 id="real">Three uses</h3>
@@ -72,7 +101,7 @@ Measured with the page's code on planted networks of 4 groups of 20 (edge chance
 <div class="qa"><h4>Why does the average operator do badly with logistic regression?</h4>
 <p>A linear classifier on the average sees $w^\top(\mathbf z_u+\mathbf z_v)/2$, which splits into a score for $u$ plus a score for $v$. It can learn which nodes have many links, but not whether two nodes match. The Hadamard product contains $z_u(i)z_v(i)$, whose sum is the dot product, so a linear classifier can read similarity directly.</p></div>
 <div class="qa"><h4>How do you choose negative examples?</h4>
-<p>Sample pairs that are not edges, as many as the positives, and never from the test edges. Bear in mind that some "negatives" are real interactions not yet found, which makes measured performance a lower bound.</p></div>
+<p>Sample pairs that are not edges, as many as the positives, and never from the test edges. Training and test need different pairs. Bear in mind that some "negatives" are real interactions not yet found, which makes measured performance a lower bound.</p></div>
 <div class="qa"><h4>What would leak information in link prediction?</h4>
 <p>Learning node vectors, or computing neighbour counts, on the full graph including the edges to be predicted. Everything used to score a test pair must come from the training graph alone.</p></div>
 </section>

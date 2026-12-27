@@ -3,6 +3,7 @@ const mem={
  recon:'Genome, enzymes, reactions, then curation.',
  reps:'Drop ATP and friends, or glycolysis takes two steps.',
  stoich:'Rows are metabolites, columns reactions. dx/dt = S v.',
+ novel:'A reaction is a small edit of a molecular graph.',
  fba:'Steady state, bounds and an objective: a linear programme.'};
 module.exports={mem,
 sheet:[['The matrix',[
@@ -18,8 +19,9 @@ sheet:[['The matrix',[
 mistakes:['Leaving currency metabolites in a substrate graph and trusting its paths.','Getting the sign of a consumed metabolite wrong in S.','Reading S v = 0 as zero flux.','Expecting flux balance analysis to give concentrations.','Forgetting that the optimum depends on the objective.'],
 map:['Metabolic networks',[
  ['l','Reactions','chem',[['written down','list']]],
- ['l','Reconstruction','recon',[['from genome to model','steps']]],
+ ['l','Reconstruction','recon',[['from genome to model','steps'],['gene rules','gpr']]],
  ['l','Graphs','reps',[['four kinds','kinds'],['currency','currency']]],
  ['r','The matrix','stoich',[['S','S'],['steady state','steady']]],
  ['r','Flux balance','fba',[['the programme','lp'],['graphs or constraints','graph']]],
+ ['r','New pathways','novel',[['reaction rules','rules']]],
  ['r','Real cases','cases',[['three uses','real'],['interview','interview']]]]]};

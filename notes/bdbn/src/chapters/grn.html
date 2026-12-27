@@ -50,7 +50,7 @@ Boolean circuits computed by the page's code: toggle switch has fixed points 101
 {{Q:miq}}
 </section>
 
-<section id="bool">
+<adv><section id="bool">
 <h2>Switches and clocks</h2>
 <h3 id="rules">Boolean networks</h3>
 <p>The crudest model of regulation says each gene is on or off, and its next state is a logical function of its regulators. Updating all genes at once moves the network from state to state until it repeats. The states it settles into are its <b>attractors</b>: a fixed point, like a cell type, or a cycle, like a rhythm.</p>
@@ -58,7 +58,7 @@ Boolean circuits computed by the page's code: toggle switch has fixed points 101
 <div class="demo" id="d-bool"><h4>Two small circuits</h4><p class="hint">Set a starting state and step. Where does each circuit end up?</p><div class="body"></div></div>
 <p>Two genes that repress each other form a switch with two stable states, the logic behind a cell committing to one fate. Three genes repressing each other in a ring cannot settle and oscillate instead. Updating all genes in the same instant can also create a cycle that real, unsynchronised genes would not show: a warning that the model's timing is an assumption.</p>
 {{M:bool}}
-</section>
+</section></adv>
 
 <section id="ppi">
 <h2>Protein networks</h2>
@@ -83,6 +83,35 @@ Boolean circuits computed by the page's code: toggle switch has fixed points 101
 <p>A <b>connectivity</b> map says only which components interact. A <b>causal</b> map adds direction and sign: A activates B, B inhibits C. A <b>stoichiometric</b> map writes each step as a balanced reaction, like a metabolic network, so the same matrix methods apply. Each needs more knowledge than the last. Reconstruction asks, in turn, which proteins take part, which ligands bind which receptors, how receptors talk to internal components, how those talk to each other, and which reach the DNA.</p>
 {{M:signal}}
 {{Q:repq}}
+</section>
+
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-many">How many edges are possible?</h3>
+<p>A network has $12$ genes. How many directed edges are possible with self-regulation, and how many without? How many if each edge can also switch on or off?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>With self-regulation: $12^2=144$.</li><li>Without: $12\cdot11=132$.</li><li>With a sign, each edge that exists has two kinds. That does not change the number of places for edges.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The edge from A to B and the edge from B to A are two different edges. Do not divide by $2$.</p></div>
+{{Q:p_many}}
+
+<h3 id="p-guess">Read a network from experiments</h3>
+<p>Three genes were measured after each of them had been switched off. Without gene 1, genes 2 and 3 fall. Without gene 3, gene 2 falls. Without gene 2, nothing changes. Which network fits?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Gene 1 acts on 2 and 3. Gene 3 acts on 2. Gene 2 acts on nobody.</li><li>1 → 3 and 3 → 2 are certain, at least through other genes that were not measured.</li><li>The effect of 1 on 2 can be direct, or pass only through 3. Both networks fit.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>An effect is not yet a direct edge. That is why one looks for the weakest side of each triangle.</p></div>
+{{Q:p_guess}}
+
+<h3 id="p-profile">Who appears together?</h3>
+<p>Each protein is marked by the species in which it occurs: A $1\,1\,0\,1$, B $0\,1\,1\,0$, C $1\,1\,0\,1$, D $1\,0\,0\,1$. Which two probably work together?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>A and C have the same profile.</li><li>If one is lost in a species, the other is lost too. That is a hint of a common task.</li><li>D differs from A in one place only. It is a weaker candidate.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The method needs no experiment with the proteins. But it says "same task", not "they touch".</p></div>
+{{Q:p_profile}}
+
+<h3 id="p-signal">Signalling or metabolism?</h3>
+<p>Which statement belongs to which kind of network? (a) Material is converted, in large amounts. (b) Few molecules pass on a message. (c) A cascade makes a weak stimulus strong. (d) The balance of masses must be right.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>(a) and (d): metabolism. Its nodes are small molecules.</li><li>(b) and (c): signalling. Its nodes are ligands, receptors, kinases and transcription factors.</li><li>In signalling a protein is not used up. It is only switched on, often by a phosphate.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>DNA itself is not a node of a signalling network. The signal ends at the transcription factor that acts on it.</p></div>
+{{Q:p_signal}}
 </section>
 
 <section id="cases">

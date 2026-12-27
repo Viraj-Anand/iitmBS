@@ -72,6 +72,41 @@ Measured with the page's code (gradients checked against finite differences, err
 {{M:graphs}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-forward">Go through a small network</h3>
+<p>Two inputs $x=(1,2)$. The hidden layer has the weights $(1,-1)$ and $(0.5,1)$ and the constants $0$ and $-1$, with ReLU. The output has the weights $(2,1)$, the constant $-0.5$ and a sigmoid. What comes out?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>First neuron: $1-2+0=-1$, ReLU gives $0$.</li><li>Second neuron: $0.5+2-1=1.5$, ReLU gives $1.5$.</li><li>Output: $2\cdot0+1\cdot1.5-0.5=1$, sigmoid $0.731$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>First the sum with the constant, then the activation. A neuron at $0$ passes nothing on.</p></div>
+{{Q:p_forward}}
+
+<h3 id="p-numbers">Count the parameters</h3>
+<p>A network has $10$ inputs, a hidden layer with $16$ neurons, one with $8$, and an output with $3$ classes. How many weights and constants does it have?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$10\cdot16+16=176$.</li><li>$16\cdot8+8=136$.</li><li>$8\cdot3+3=27$.</li><li>Together $339$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Each neuron has one constant. The inputs have none.</p></div>
+{{Q:p_numbers}}
+
+<h3 id="p-layer">Which last layer?</h3>
+<p>(a) Predict the weight of a molecule. (b) Is the sample ill or healthy? (c) Which of five cell types is it? Which last activation and which loss fit?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>(a) No activation, squared error.</li><li>(b) Sigmoid with one output, binary cross-entropy.</li><li>(c) Softmax with five outputs, cross-entropy.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>With softmax the five outputs add up to 1. If a sample may have several labels at once, use five sigmoids instead.</p></div>
+{{Q:p_layer}}
+
+<h3 id="p-updates">How often is it updated?</h3>
+<p>There are $2000$ samples and a batch size of $50$. The network is trained for $30$ epochs. How many updates are there? How many with a batch size of $2000$ and of $1$?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>One epoch: $2000/50=40$ updates. $30$ epochs: $1200$.</li><li>All at once: $30$ updates, exact but slow.</li><li>One by one: $60000$ updates, fast but noisy.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>An epoch means that every sample was seen once. It is not an update.</p></div>
+{{Q:p_updates}}
+
+<h3 id="p-order">Why not a normal network?</h3>
+<p>A graph with $20$ nodes is given to a normal network as a long row of its adjacency matrix. What are two problems?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>The numbering of the nodes is arbitrary. Another order gives another input for the same graph.</li><li>A graph with $21$ nodes does not fit, because the size of the input is fixed.</li><li>A graph network uses the same small function at each node, whatever its number.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Sorting the nodes does not solve it. There is no natural order.</p></div>
+{{Q:p_order}}
+</section>
+
 <section id="cases">
 <h2>Where this shows up</h2>
 <h3 id="real">Three uses</h3>

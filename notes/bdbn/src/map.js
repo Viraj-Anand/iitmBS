@@ -1,6 +1,7 @@
 /* landing page: one network picture that changes meaning, and all chapters as a map of what builds on what, beside a list with the question each answers */
 const Q={
  big:'Where does all this data come from?',
+ gene:'How does a cell read its own text?',
  omics:'What can be measured inside a cell?',
  seq:'How are the letters read off?',
  gwas:'Which letter changes a trait?',
@@ -34,7 +35,7 @@ const Q={
  revision:'Do you still know it all?'};
 
 // what each chapter builds on directly; checked at build time, and drawn as the chapter map
-const NEEDS={big:[],omics:['big'],seq:['big'],gwas:['seq'],expr:['omics','seq'],
+const NEEDS={big:[],gene:[],omics:['gene'],seq:['big'],gwas:['seq'],expr:['omics','seq'],
  graphs:[],central:['graphs'],models:['graphs'],lethal:['central','models'],communities:['graphs'],motifs:['models'],disease:['communities','gwas'],spread:['models'],
  metabolic:['graphs'],microbes:['metabolic'],grn:['expr','motifs'],
  assembly:['seq','graphs'],debruijn:['assembly'],grid:['graphs'],align:['grid'],

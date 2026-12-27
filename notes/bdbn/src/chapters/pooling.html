@@ -13,7 +13,7 @@ Computed for this page: the karate club with members assigned to their two facti
 <section id="flat">
 <h2>Flat pooling</h2>
 <h3 id="readout">Mean, max and sum</h3>
-<p>The simplest pooling reads one vector straight from all node vectors, channel by channel: the mean, the maximum, or the sum of each column of $F$. Each is permutation invariant. They differ in what they can tell apart. The mean cannot distinguish a graph from a doubled copy of itself; the maximum cannot see how many nodes share a value; the sum can, which is one reason the most expressive simple architectures use it.</p>
+<p>The simplest pooling reads one vector straight from all node vectors, channel by channel: the mean, the maximum, or the sum of each column of $F$. Each is permutation invariant. They differ in what they can tell apart. The mean cannot distinguish a graph from a doubled copy of itself; the maximum cannot see how many nodes share a value; the sum often can, which is one reason the most expressive simple architectures use it. It is not perfect: 1 and 3 have the same sum as 2 and 2.</p>
 <div class="key">$$\mathbf f_G(i)=\max_v F_{v,i},\qquad \frac1{|V|}\sum_vF_{v,i},\qquad \sum_vF_{v,i}$$</div>
 <div class="demo" id="d-read"><h4>Three readouts</h4><p class="hint">Compare the pairs. Which readout tells each pair apart?</p><div class="body"></div></div>
 <h3 id="gated">Attention pooling</h3>
@@ -32,11 +32,40 @@ Computed for this page: the karate club with members assigned to their two facti
 <div class="key">$$\mathbf y=\frac{F\mathbf p}{\lVert\mathbf p\rVert},\qquad \text{idx}=\text{top-}k(\mathbf y),\qquad A^{(\text{out})}=A(\text{idx},\text{idx})$$</div>
 <div class="demo" id="d-topk"><h4>Top-k pooling</h4><p class="hint">Turn the projection vector and change k. When does the pooled graph fall apart?</p><div class="body"></div></div>
 <h3 id="super">Super nodes</h3>
-<p>diffpool learns a soft assignment of nodes to clusters with a GCN: $S=\text{softmax}(\text{GCN}(A,F))$, applied row by row, so that each row says how much a node belongs to each super node. The coarse graph and its features follow by matrix products. EigenPooling builds the clusters by spectral clustering instead.</p>
-<div class="key">$$A^{(\text{out})}=S^\top AS,\qquad F^{(\text{out})}=S^\top F$$</div>
+<p>diffpool learns a soft assignment of nodes to clusters with a GCN: $S=\text{softmax}(\text{GCN}(A,F))$, applied row by row, so that each row says how much a node belongs to each super node. A second GCN computes the node features $Z=\text{GCN}(A,F)$. The coarse graph and its features follow by matrix products. EigenPooling builds the clusters by spectral clustering instead.</p>
+<div class="key">$$A^{(\text{out})}=S^\top AS,\qquad F^{(\text{out})}=S^\top Z$$</div>
 <div class="demo" id="d-diff"><h4>Two super nodes</h4><p class="hint">Make the assignment softer. What happens to the edges between the super nodes?</p><div class="body"></div></div>
 {{M:hier}}
 {{Q:stasq}}
+</section>
+
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-flat">Three ways to read a graph</h3>
+<p>Three nodes have the features $(1,4)$, $(3,0)$ and $(2,2)$. What do mean, maximum and sum give? The graph is doubled, two copies side by side. Which results change?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Mean $(2,2)$, maximum $(3,4)$, sum $(6,6)$.</li><li>Doubled: mean and maximum stay, the sum becomes $(12,12)$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>If the size matters, for example for the energy of a molecule, mean and maximum are blind to it.</p></div>
+{{Q:p_flat}}
+
+<h3 id="p-best">Keep the best nodes</h3>
+<p>Four nodes have the scores $0.2$, $1.5$, $-0.3$ and $0.9$. gPool keeps two. Which ones? What happens to the edges 1–2, 2–3, 2–4 and 3–4?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Nodes 2 and 4 have the highest scores.</li><li>Only edges between kept nodes remain: 2–4.</li><li>The features of the kept nodes are multiplied by the sigmoid (or tanh) of their scores. So the scores can be learned.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The other nodes are thrown away with all their information. Super nodes keep a share of everybody.</p></div>
+{{Q:p_best}}
+
+<h3 id="p-group">Two super nodes</h3>
+<p>A row 1–2–3. Nodes 1 and 2 belong to group a, node 3 to group b. Write $S$, and compute $S^\top AS$.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$S$ has a row for each node: $(1,0)$, $(1,0)$, $(0,1)$.</li><li>Inside a: the edge 1–2, counted from both ends: $2$.</li><li>Between a and b: the edge 2–3: $1$. Inside b: $0$.</li><li>$S^\top AS=\begin{pmatrix}2&1\\1&0\end{pmatrix}$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The size is groups times groups, not nodes times nodes. And the diagonal counts edges inside a group twice.</p></div>
+{{Q:p_group}}
+
+<h3 id="p-goal">What for?</h3>
+<p>Which of these needs pooling: predict the function of each protein in a network, predict whether a molecule passes into the brain, predict missing edges?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Only the molecule. There is one answer for a whole graph.</li><li>For proteins each node gets its own answer, for edges each pair.</li><li>Pooling maps the vectors of all nodes to one vector of fixed length.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Filters keep the graph as it is and change the features. Pooling makes the graph smaller.</p></div>
+{{Q:p_goal}}
 </section>
 
 <section id="cases">

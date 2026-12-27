@@ -30,12 +30,12 @@ Week 3 assignment: removing the node of highest betweenness is what raises the c
 <h3 id="bdef">Betweenness</h3>
 <p>A node matters if traffic between others has to pass through it. For every pair of other nodes, count the shortest paths between them and the share of those paths that run through $k$, then add the shares:</p>
 <div class="key">$$C_B(k)=\sum_{i\ne k\ne j}\frac{\sigma_{ij}(k)}{\sigma_{ij}}$$</div>
-<p>$\sigma_{ij}$ is the number of shortest paths from $i$ to $j$ and $\sigma_{ij}(k)$ the number of them that pass through $k$. In an undirected graph each pair is counted once.</p>
+<p>$\sigma_{ij}$ is the number of shortest paths from $i$ to $j$ and $\sigma_{ij}(k)$ the number of them that pass through $k$. In an undirected graph each pair is counted once. A pair with no path between them adds nothing.</p>
 <div class="ex"><h4>Example: a path and a square</h4>
 <p>On a path 1–2–3–4–5, node 3 lies on the only route for the pairs (1,4), (1,5), (2,4) and (2,5), so its betweenness is 4. Node 2 lies on the routes of (1,3), (1,4) and (1,5): 3.</p>
 <p>On a square A–B–C–D–A, A and C are joined by two shortest paths, one through B and one through D. Each carries half the traffic, so that pair adds $1/2$ to B and $1/2$ to D.</p></div>
 <div class="demo" id="d-btw"><h4>Whose routes pass through here?</h4><p class="hint">Click a node and see every pair whose shortest paths it carries.</p><div class="body"></div></div>
-<p>Betweenness picks out bridges and bottlenecks. Removing the node with the highest betweenness lengthens the paths of the most pairs, which is why it is the node to remove if you want the characteristic path length to rise. Brandes' algorithm computes it for every node in $O(nm)$ time on an unweighted graph, which makes it practical on networks of tens of thousands of nodes.</p>
+<p>Betweenness picks out bridges and bottlenecks. Removing such a node usually makes many paths longer, unless there is a detour of the same length. Brandes' algorithm computes it for every node in $O(nm)$ time on an unweighted graph, which makes it practical on networks of tens of thousands of nodes.</p>
 {{M:between}}
 {{Q:btwq}}
 </section>
@@ -50,7 +50,7 @@ Week 3 assignment: removing the node of highest betweenness is what raises the c
 <h3 id="pr">PageRank</h3>
 <p>PageRank is eigenvector centrality made to work on directed graphs that have dead ends. Imagine a surfer who follows a random outgoing link from the current page with probability $d$, and with probability $1-d$ jumps to a page chosen at random. The share of time spent on each page is its PageRank:</p>
 <div class="key">$$\mathrm{PR}(i)=\frac{1-d}{n}+d\sum_{j\to i}\frac{\mathrm{PR}(j)}{k^{\text{out}}_j}$$</div>
-<p>A page passes its score on, split equally among the pages it links to. The jump guarantees an answer even where links run into a dead end, and the usual damping is $d=0.85$.</p>
+<p>A page passes its score on, split equally among the pages it links to. The jump guarantees an answer even where links run into a dead end, and the usual damping is $d=0.85$. A page without any outgoing link has nobody to pass its score to, so there the surfer always jumps.</p>
 <div class="demo" id="d-pr"><h4>A random surfer</h4><p class="hint">Let the surfer run and watch the visit counts settle on PageRank.</p><div class="body"></div></div>
 {{M:eigen}}
 {{Q:prq}}
@@ -67,6 +67,41 @@ Week 3 assignment: removing the node of highest betweenness is what raises the c
 <tr><td>PageRank</td><td>receives links from high-scoring nodes</td><td>importance in directed networks</td></tr></tbody></table></div>
 <p>In biological networks the measures are usually correlated, because a protein with many partners also tends to sit on many paths. The interesting cases are the exceptions: a protein of modest degree with very high betweenness joins two modules, and losing it cuts them apart.</p>
 {{M:choose}}
+</section>
+
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-three">Three measures, one node</h3>
+<p>A network has the edges A–B, A–C, B–C, C–D, D–E and D–F. What are the degree, closeness and betweenness centralities of C?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Degree: C has $3$ of $5$ possible neighbours: $0.6$.</li><li>Closeness: the distances are A $1$, B $1$, D $1$, E $2$, F $2$, together $7$. $5/7=0.714$.</li><li>Betweenness: C lies between {A, B} and {D, E, F}: $2\cdot3=6$ pairs.</li><li>As a share of the $10$ pairs of other nodes: $0.6$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The pairs must not contain C itself. And A–B does not go through C, because they are linked directly.</p></div>
+{{Q:p_three}}
+
+<h3 id="p-low">Few links, many paths</h3>
+<p>D in the same network also has three neighbours. Which node lies on more shortest paths, C or D? What would a bridge node look like?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>D: the pairs of {A, B, C} with {E, F}, that is $6$, and the pair E–F: together $7$. C has $6$.</li><li>A node that joins two dense groups by one edge each has a degree of only $2$, but all paths between the groups pass through it.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>A high degree does not mean a high betweenness, and the other way round.</p></div>
+{{Q:p_low}}
+
+<h3 id="p-half">When there are two shortest ways</h3>
+<p>Four nodes form a ring: A–B, B–C, C–D, D–A. What is the betweenness of B?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Only the pair A–C can go through B. (B itself is not counted, and D–A, D–C are direct.)</li><li>There are two shortest ways, through B and through D.</li><li>B gets half a point: $0.5$. As a share of the $3$ pairs of other nodes: $0.167$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>If several shortest paths exist, each node only gets its share.</p></div>
+{{Q:p_half}}
+
+<h3 id="p-edge">A new edge</h3>
+<p>To a row A–B–C–D–E the edge A–E is added. Which measures change for C, although C gets no new edge?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Degree: no. C still has two neighbours.</li><li>Closeness: no change here. A and E are still two steps away.</li><li>Betweenness: yes. Before, C lay on the paths of $4$ pairs. In the ring only B–D goes through C: $1$.</li><li>Eigenvector centrality: yes, because all nodes are equal now.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Only the degree is a purely local number. All other measures can change by an edge far away.</p></div>
+{{Q:p_edge}}
+
+<h3 id="p-fame">Important friends</h3>
+<p>Two nodes have three neighbours each. The neighbours of the first are hubs, those of the second are leaves. Which measure tells them apart, and why?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Degree centrality is the same.</li><li>Eigenvector centrality adds up the scores of the neighbours: $\lambda x_i=\sum_jA_{ij}x_j$.</li><li>The first gets a much higher score.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Betweenness could even point the other way: a node with three leaves lies on all their paths.</p></div>
+{{Q:p_fame}}
 </section>
 
 <section id="cases">

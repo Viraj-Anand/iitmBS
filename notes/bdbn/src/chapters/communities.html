@@ -56,13 +56,42 @@ Distance example (own) A-E: complete linkage merges A,B at 2, D,E at 3, C with D
 {{Q:gnq}}
 </section>
 
-<section id="greedy">
+<adv><section id="greedy">
 <h2>Faster methods, and their limits</h2>
 <h3 id="louvain">Moving one node at a time</h3>
 <p>Girvan–Newman recomputes betweenness after every removal, which is too slow beyond a few thousand nodes. The Louvain method is the common alternative: start with every node alone, move each node into the neighbouring group that raises $Q$ the most, repeat until nothing moves, then collapse each group into a single node and start again on the smaller network. It handles millions of nodes, and it gives slightly different answers from run to run because the order of the moves matters.</p>
 <h3 id="limit">What modularity cannot see</h3>
 <p>Modularity has a resolution limit: in a large network it can prefer to merge two genuine small communities, because the expected number of edges between small groups is tiny and joining them raises $Q$. Many different splits also score almost the same, so the maximum is often one of many near-equivalent answers. Results are a hypothesis to test against biology, by asking whether the members of a community share a function.</p>
 {{M:greedy}}
+</section></adv>
+
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-cut">Which edge goes first?</h3>
+<p>Two triangles, 1–2–3 and 4–5–6, are joined by the edge 3–4. Which edge does the method of Girvan and Newman remove first? How many shortest paths use it?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Every path from one triangle to the other must use 3–4: $3\cdot3=9$ pairs.</li><li>An edge such as 1–3 carries the pair 1–3 itself and the paths from 1 to 4, 5 and 6: $4$.</li><li>So 3–4 goes first, and two communities are left.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The method uses the betweenness of <em>edges</em>, not of nodes. After each removal it must be computed again.</p></div>
+{{Q:p_cut}}
+
+<h3 id="p-value">Modularity of a split</h3>
+<p>The same network is split into the two triangles. What is the modularity? What is it if all six nodes form one group?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Edges: $m=7$. Each triangle has $3$ edges inside and a degree sum of $7$.</li><li>$Q=2\cdot\left(\tfrac37-\left(\tfrac7{14}\right)^2\right)=0.357$.</li><li>One group: $\tfrac77-\left(\tfrac{14}{14}\right)^2=0$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The edge between the groups is in $m$ and in the degrees, but in no group.</p></div>
+{{Q:p_value}}
+
+<h3 id="p-join">From the bottom up</h3>
+<p>Five genes are grouped step by step. The distances are AB $2$, CD $3$, AC $8$, AD $9$, BC $6$, BD $7$, and E is at least $10$ from all others. In which order are they joined, if the distance of two groups is the smallest distance of their members?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>A and B at $2$.</li><li>C and D at $3$.</li><li>{A, B} and {C, D}: the smallest is BC $6$.</li><li>E last, at $10$ or more. Then all are in one group.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>At the start each gene is a group of its own. The method always ends with a single group, so you have to decide where to cut the tree.</p></div>
+{{Q:p_join}}
+
+<h3 id="p-alike">Same degree, same place?</h3>
+<p>Nodes P and Q both have the neighbours R, S and T. Node U also has three neighbours, but only one of them is R. Who is more similar to P? Compute the Jaccard index.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>P and Q: common $3$, together $3$: $3/3=1$.</li><li>P and U: common $1$, together $5$: $1/5=0.2$.</li><li>Q is much more similar to P, although all three have the same degree.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The Jaccard index divides by the number of <em>all</em> different neighbours, not by the degree.</p></div>
+{{Q:p_alike}}
 </section>
 
 <section id="cases">

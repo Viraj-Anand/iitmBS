@@ -47,6 +47,35 @@ Toy community made up for this page and computed by its own code: A has 2 stuck 
 <div class="demo" id="d-pair"><h4>Five co-cultures</h4><p class="hint">Pick a pair. Who gets more help, and by how much?</p><div class="body"></div></div>
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-index">Who helps more?</h3>
+<p>Microbe A has $42$ stuck reactions alone, $18$ with B and $30$ with C. What is its support index with each partner?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>With B: $1-18/42=0.571$.</li><li>With C: $1-30/42=0.286$.</li><li>B helps A twice as much as C does.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Divide by the number <em>alone</em>. $18/42$ itself is the share that is still stuck.</p></div>
+{{Q:p_index}}
+
+<h3 id="p-both">The same help, another index</h3>
+<p>A relieves $5$ stuck reactions of B, and B relieves $5$ of A. Alone, A had $10$ and B had $50$. Who gets more support?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>A: $5/10=0.5$. B: $5/50=0.1$.</li><li>The index is a share. So the same number means more for A.</li><li>Without the numbers at the start one cannot compare them.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The index has a direction. "A with B" and "B with A" are two values.</p></div>
+{{Q:p_both}}
+
+<h3 id="p-zero">What does zero mean?</h3>
+<p>When is the support index of A with B equal to $0$, when is it $1$? Can it be negative?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$0$: with B, just as many reactions are stuck as before. B offers nothing that A needs.</li><li>$1$: all stuck reactions run.</li><li>Not in this model. A partner can only add metabolites, so no reaction gets stuck that was running before.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>$0$ does not mean that A is doing badly. Perhaps A had everything it needed, or it needs something that B does not make.</p></div>
+{{Q:p_zero}}
+
+<h3 id="p-fire">Which reactions fire?</h3>
+<p>The medium contains glucose and ammonia. The reactions are 1: glucose → X. 2: X + ammonia → Y. 3: Y + Z → W. 4: V → Z. A partner releases V. What can the cell make alone, and what with the partner?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Alone: 1 fires (X), then 2 (Y). 3 needs Z, and 4 needs V. Both are stuck.</li><li>With the partner: V is there, 4 fires (Z), and then 3 (W).</li><li>Two of four stuck reactions before, none after: the index is $1$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>A reaction fires only if <em>all</em> its reactants are there. One is not enough.</p></div>
+{{Q:p_fire}}
+</section>
+
 <section id="cases">
 <h2>Where this shows up</h2>
 <h3 id="rab">Recovering after antibiotics</h3>

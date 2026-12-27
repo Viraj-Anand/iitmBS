@@ -29,7 +29,7 @@ Checked: the propagation matrix matches numpy on the karate club (error 0); GCN 
 <h3 id="derive">From Chebyshev to one hop</h3>
 <p>Keep only $K=1$, take $\lambda_{\max}\approx2$, and tie the two parameters together. With the normalised Laplacian the filter becomes $\theta(I+D^{-1/2}AD^{-1/2})\mathbf f$. Its eigenvalues lie between 0 and 2, so stacking it makes values blow up or vanish. The fix is to add self-loops first:</p>
 <div class="key">$$F'=\tilde D^{-1/2}\tilde A\tilde D^{-1/2}\,F\,\Theta,\qquad \tilde A=A+I,\ \ \tilde D_{ii}=\textstyle\sum_j\tilde A_{ij}$$</div>
-<p>$\Theta$ maps $d_{\text{in}}$ input channels to $d_{\text{out}}$ output channels. Entry $(i,j)$ of the propagation matrix is non-zero only for linked nodes and for $i=j$, so the filter averages each node with its neighbours, weighted by degree. It is spectral in origin but spatial in effect.</p>
+<p>$\Theta$ maps $d_{\text{in}}$ input channels to $d_{\text{out}}$ output channels. Entry $(i,j)$ of the propagation matrix is non-zero only for linked nodes and for $i=j$, so the filter adds up each node and its neighbours, weighted by degree. It is spectral in origin but spatial in effect.</p>
 <div class="demo" id="d-gcn"><h4>Two labels, thirty-two guesses</h4><p class="hint">Train with the graph, then without it. Then pick your own two labelled members.</p><div class="body"></div></div>
 {{M:gcn}}
 {{Q:propq}}
@@ -50,6 +50,41 @@ Checked: the propagation matrix matches numpy on the karate club (error 0); GCN 
 <p>All of these fit one pattern. Each neighbour sends a message built from the two nodes' features and, where they exist, the edge's features, such as bond type in a molecule. The messages are summed and an update function combines them with the node's own features:</p>
 <div class="key">$$\mathbf m_i=\sum_{j\in N(i)}M(F_i,F_j,e_{ij}),\qquad F'_i=U(F_i,\mathbf m_i)$$</div>
 {{M:spatial}}
+</section>
+
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-one">One GCN step</h3>
+<p>A star has the centre 2 and the leaves 1, 3 and 4. The features are $1$: $2$, $2$: $1$, $3$: $0$, $4$: $4$. The weight is $1$. What are the new features of node 1 and node 2?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>With self-loops the degrees are $2$ for the leaves and $4$ for the centre.</li><li>An entry is $1/\sqrt{\tilde d_i\tilde d_j}$: leaf with itself $1/2$, centre with itself $1/4$, leaf with centre $1/\sqrt8=0.354$.</li><li>Node 1: $\tfrac12\cdot2+0.354\cdot1=1.354$.</li><li>Node 2: $\tfrac14\cdot1+0.354\cdot(2+0+4)=2.371$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The degree counts the self-loop. With the plain degrees $1$ and $3$ all numbers are wrong.</p></div>
+{{Q:p_one}}
+
+<h3 id="p-shapes">Which size has what?</h3>
+<p>A graph has $30$ nodes with $8$ features each. A GCN layer should give $16$ features. What are the sizes of $\tilde A$, $F$, $\Theta$ and of the result?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$\tilde A$: $30\times30$. $F$: $30\times8$.</li><li>$\Theta$: $8\times16$, so $128$ weights.</li><li>Result: $30\times16$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>$\Theta$ does not depend on the number of nodes. That is why the same layer works on other graphs.</p></div>
+{{Q:p_shapes}}
+
+<h3 id="p-kinds">Spectral or spatial?</h3>
+<p>Sort these: Cheby filter, GAT, GraphSAGE, GCN. Which uses attention, which samples neighbours, which needs a polynomial?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Spectral: the Cheby filter, a polynomial of the Laplacian, and GCN, its simplest case.</li><li>Spatial: GraphSAGE, which samples neighbours and aggregates them, and GAT, which weights them by attention.</li><li>GCN can be seen from both sides: it also just adds up neighbours.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>GraphSAGE has no attention. Its weights do not depend on which neighbour it is.</p></div>
+{{Q:p_kinds}}
+
+<h3 id="p-weights">Attention weights</h3>
+<p>A node has three neighbours with the scores $1$, $1$ and $3$. What are the attention weights? What do they add up to?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Exponentials: $2.718$, $2.718$, $20.086$, together $25.52$.</li><li>Weights: $0.107,\ 0.107,\ 0.787$.</li><li>They add up to $1$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The softmax runs only over the neighbours (and usually the node itself), not over all nodes of the graph.</p></div>
+{{Q:p_weights}}
+
+<h3 id="p-reach">How far does it see?</h3>
+<p>A network has $3$ GCN layers. Which nodes influence the result for a node? Why not simply take $20$ layers?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>All nodes at most $3$ steps away.</li><li>With each layer the features of neighbours become more similar.</li><li>After many layers almost all nodes look the same, and nothing can be told apart.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>A Cheby filter with a polynomial of degree $K$ reaches $K$ steps in a single layer.</p></div>
+{{Q:p_reach}}
 </section>
 
 <section id="cases">

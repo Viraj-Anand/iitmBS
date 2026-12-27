@@ -27,7 +27,12 @@ The flux balance example is made up for this page. -->
 <li>pathways that are new or unique to the organism.</li>
 </ul>
 <p>Draft models can be built automatically with resources such as ModelSEED, and curated reactions come from KEGG, MetaCyc and BiGG. The hard cases are organisms with little sequence similarity to anything well studied, and those that are hard to grow in a laboratory, such as parasites and slow-growing bacteria.</p>
+<h3 id="gpr">Genes, proteins and reactions</h3>
+<p>The associations between genes and reactions are written as small logical rules:</p>
+<ul><li><b>g1 OR g2:</b> two enzymes can do the same job. One of them is enough.</li><li><b>g1 AND g2:</b> the enzyme consists of two parts. Both genes are needed.</li><li><b>NOT g3:</b> the product of g3 blocks the reaction.</li></ul>
+<p>With these rules one can remove a gene in the computer and see which reactions stop. If two genes are joined by OR, the loss of one does no harm, but the loss of both can be fatal. This is called <b>synthetic lethality</b>.</p>
 {{M:recon}}
+{{Q:gprq}}
 </section>
 
 <section id="reps">
@@ -72,6 +77,55 @@ The flux balance example is made up for this page. -->
 <h3 id="graph">Graphs or constraints</h3>
 <p>Constraint-based models need well-curated stoichiometry. Graph-based methods need only which molecules each reaction connects, so they work on draft reconstructions and scale to communities of organisms, at the cost of ignoring stoichiometry. The next chapter uses the graph view to ask what two organisms can make together.</p>
 {{M:fba}}
+</section>
+
+<section id="novel">
+<h2>Paths that nobody has drawn yet</h2>
+<h3 id="rules">Reactions as changes of a graph</h3>
+<p>Can a program suggest a way from one molecule to another that is in no database? The structure alone is enough to begin with. Draw each molecule as a graph: atoms are nodes, bonds are edges. A reaction changes this graph a little.</p>
+<ol><li>Match reactant and product, so that as few edits as possible turn one graph into the other. The number of edits is the <b>subgraph edit distance</b>.</li>
+<li>The place that changes is the <b>reaction centre</b>. Together with the surroundings that are needed for the reaction it forms the <b>signature</b>.</li>
+<li>Many reactions share a signature. Each becomes one <b>reaction rule</b>.</li>
+<li>Join two rules by an edge if the second can be applied after the first. This gives the <b>reaction rule network</b>, and a path in it is a suggested pathway.</li></ol>
+<p>There are many such paths. A simple ranking prefers those that change the molecule least. Whether an enzyme for each step exists, and how fast it is, the graph does not say.</p>
+<div class="warn"><p><b>What counts as an edit?</b> A change of a bond, for example from single to double, must count too. If only atoms are compared, two reactions that differ in their bonds look the same.</p></div>
+{{M:novel}}
+{{Q:novelq}}
+</section>
+
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-three">Three networks from three reactions</h3>
+<p>The reactions are R1: A + B → C, R2: C → D + E, R3: E + B → F. How many nodes and edges do the substrate graph, the reaction graph and the bipartite graph have?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Substrate graph, from each reactant to each product: A→C, B→C, C→D, C→E, E→F, B→F. $6$ nodes, $6$ edges.</li><li>Reaction graph, linked if a product of one is used by the next: R1→R2 (C), R2→R3 (E). $3$ nodes, $2$ edges.</li><li>Bipartite graph: one edge for each place in a reaction, $3+3+3=9$, and $6+3=9$ nodes.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>B appears in R1 and R3. If a common metabolite of any kind is enough for an edge, the reaction graph also gets R1–R3. State your rule.</p></div>
+{{Q:p_three}}
+
+<h3 id="p-matrix">Write the matrix</h3>
+<p>The same reactions. Write the stoichiometric matrix. Which metabolites can be in balance without anything entering or leaving the cell?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Rows are metabolites, columns are reactions. Used: $-1$, made: $+1$.</li><li><div class="scroll"><table class="nums"><thead><tr><td></td><th>R1</th><th>R2</th><th>R3</th></tr></thead><tbody><tr><th>A</th><td>&minus;1</td><td>0</td><td>0</td></tr><tr><th>B</th><td>&minus;1</td><td>0</td><td>&minus;1</td></tr><tr><th>C</th><td>1</td><td>&minus;1</td><td>0</td></tr><tr><th>D</th><td>0</td><td>1</td><td>0</td></tr><tr><th>E</th><td>0</td><td>1</td><td>&minus;1</td></tr><tr><th>F</th><td>0</td><td>0</td><td>1</td></tr></tbody></table></div></li><li>Only C and E are made and used. A and B are only used, D and F only made. They need an exchange with the outside.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>A coefficient belongs in the matrix as a number: in $2\,\text{A}\to\text{B}$ the entry of A is $-2$.</p></div>
+{{Q:p_matrix}}
+
+<h3 id="p-short">A shortcut that does not exist</h3>
+<p>In a substrate graph with ATP, glucose is two steps away from almost everything. Why, and what is wrong with it?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Many reactions use ATP and make ADP. So ATP and ADP are hubs.</li><li>Glucose → ADP → something else is a path in the graph.</li><li>But no carbon atom goes from glucose to ADP. The path has no chemical meaning.</li><li>Remove such metabolites, or link only the main partners.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The paths become too <em>short</em>, not too long.</p></div>
+{{Q:p_short}}
+
+<h3 id="p-rule">Which reaction stops?</h3>
+<p>The rules are R1: g1 OR g2. R2: NOT g3. R3: g4 AND g5. The genes g2, g3 and g4 are active. Which reactions run?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>R1: g2 is enough. It runs.</li><li>R2: g3 is active and blocks it. It does not run.</li><li>R3: g5 is missing. It does not run.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>NOT turns the question round: here an active gene <em>stops</em> the reaction.</p></div>
+{{Q:p_rule}}
+
+<h3 id="p-size">Nodes of large networks</h3>
+<p>A model has $50$ metabolites and $120$ reactions. How many nodes do the substrate graph, the reaction graph and the bipartite graph have? Do you also know the number of edges?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$50$, $120$ and $50+120=170$ nodes.</li><li>The number of edges is not known. It depends on how many metabolites take part in each reaction.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>$120$ reactions do not give $120$ edges. A reaction with two reactants and two products gives four edges in the substrate graph.</p></div>
+{{Q:p_size}}
 </section>
 
 <section id="cases">

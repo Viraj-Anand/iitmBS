@@ -64,6 +64,41 @@ The site's triad census agrees with NetworkX's triadic_census on all 16 classes 
 {{Q:pdiq}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-rare">Frequent is not enough</h3>
+<p>A pattern of three nodes appears $120$ times in a network. In random networks with the same degrees it appears $118$ times on average, with a standard deviation of $6$. Is it a motif? And another one that appears $30$ times instead of $9\pm3$?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>First: $z=(120-118)/6=0.33$. That is what chance gives. No motif.</li><li>Second: $z=(30-9)/3=7$. Far more than chance gives. A motif.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Not the number counts, but the comparison with random networks.</p></div>
+{{Q:p_rare}}
+
+<h3 id="p-triangles">A network without room for chance</h3>
+<p>A complete network has $7$ nodes. How many triangles does it contain? Can a triangle be a motif here?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$\tbinom73=35$.</li><li>A random network with $7$ nodes and $21$ edges can only be the complete one. It also has $35$ triangles.</li><li>The number never varies, so nothing can be more frequent than expected.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The standard deviation is $0$, and $z$ cannot be computed. A motif needs a network in which chance has a choice.</p></div>
+{{Q:p_triangles}}
+
+<h3 id="p-shape">Which pattern is it?</h3>
+<p>(a) X → Y, Y → Z, X → Z. (b) X → Y, Y → Z, Z → X. (c) X → Z, X → W, Y → Z, Y → W. What are they called?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>(a) Feed-forward loop: a direct way and one through Y.</li><li>(b) Feedback loop, a cycle of three.</li><li>(c) Bi-fan: two regulators share two targets.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>(a) and (b) differ in a single arrow. In (a) nothing leads back to X.</p></div>
+{{Q:p_shape}}
+
+<h3 id="p-keep">Which random network?</h3>
+<p>To judge a pattern, somebody compares with random networks that have the same number of nodes and edges, but not the same degrees. What can go wrong?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>The real network has hubs. Hubs alone already create many small patterns.</li><li>The simple random network has no hubs, so almost every pattern looks special.</li><li>Better: exchange the ends of edges and keep all degrees.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The stricter the random network, the fewer false motifs. But it must still leave some freedom.</p></div>
+{{Q:p_keep}}
+
+<h3 id="p-broken">How much is lost?</h3>
+<p>Five nodes form a star. The centre is removed. How many pairs of the other four nodes can still reach each other? What does removing a leaf do?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Before: all $6$ pairs of leaves were connected through the centre.</li><li>After: none.</li><li>If a leaf is removed, the other nodes stay connected as before.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The number of removed nodes is the same. Only the place differs.</p></div>
+{{Q:p_broken}}
+</section>
+
 <section id="cases">
 <h2>Where this shows up</h2>
 <h3 id="real">Three uses</h3>

@@ -36,6 +36,35 @@ Computed for this page: grid paths with diagonal steps (Delannoy numbers) for n 
 {{M:count}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-stages">A journey in stages</h3>
+<p>From S one can go to A (cost $4$) or B ($2$). From A to C ($3$) or D ($6$), from B to C ($7$) or D ($5$). From C to T ($4$), from D to T ($1$). What is the cheapest way? What are state, action and value here?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Begin at the end: from C $4$, from D $1$.</li><li>From A: $\min(3+4,\ 6+1)=7$. From B: $\min(7+4,\ 5+1)=6$.</li><li>From S: $\min(4+7,\ 2+6)=8$, over B and D.</li><li>State: the city you are in. Action: the city you go to next. Value: the cheapest rest of the way.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The cheapest first step is not always right. Here it is, but only the calculation shows it.</p></div>
+{{Q:p_stages}}
+
+<h3 id="p-count">Size of the alignment graph</h3>
+<p>Two sequences have $5$ and $4$ letters. How many nodes does the graph of their alignments have? How many arrows of each kind?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Nodes: $(5+1)\cdot(4+1)=30$.</li><li>Diagonal arrows: $5\cdot4=20$.</li><li>Down: $5\cdot5=25$. To the right: $4\cdot6=24$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The nodes stand <em>between</em> the letters. So there is one more row and one more column than letters.</p></div>
+{{Q:p_count}}
+
+<h3 id="p-ways">Ways through a city</h3>
+<p>In a grid you may only go right or down. How many ways lead from the top left to a corner $4$ blocks to the right and $3$ blocks down? How many go through the crossing $2$ right and $1$ down?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Seven steps, three of them down: $\tbinom73=35$.</li><li>To the crossing: $\tbinom31=3$. From there: $\tbinom42=6$.</li><li>Through it: $3\cdot6=18$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Ways before and after the crossing are multiplied, not added.</p></div>
+{{Q:p_ways}}
+
+<h3 id="p-fill">Fill in a grid</h3>
+<p>The best score is searched. A step to the right from the left neighbour with $6$ brings $2$, a step down from the upper neighbour with $5$ brings $4$. Which value does the crossing get? What must be stored to find the way later?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$\max(6+2,\ 5+4)=9$, from above.</li><li>Store an arrow that points up. Then the best way can be followed back from the end.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Not the better neighbour wins, but the better sum.</p></div>
+{{Q:p_fill}}
+</section>
+
 <section id="cases">
 <h2>Where this shows up</h2>
 <h3 id="real">The same trick elsewhere</h3>

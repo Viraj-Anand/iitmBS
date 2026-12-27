@@ -64,7 +64,7 @@
       :`Rewiring ${(100*p).toFixed(p<0.01?2:1)} per cent of the edges keeps ${(100*now[0]/base[0]).toFixed(0)} per cent of the clustering and leaves paths at ${(100*now[1]/base[1]).toFixed(0)} per cent of their length. The orange edges in the drawing are the shortcuts.`}
   body('d-ws').append(el('div',{style:'display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;align-items:center'},pic,cv),
     slider('Rewiring probability',0,4,.05,2,v=>{const q=v<=0?0:Math.pow(10,v-4);return q===0?'0':q<0.01?q.toFixed(4):q.toFixed(3)},v=>{p=v<=0?0:Math.pow(10,v-4);draw()}),T,m,
-    row(btn('One per cent',()=>{p=.01;$$('#d-ws .sl')[0].set(2);draw()}),btn('Fully random',()=>{p=1;$$('#d-ws .sl')[0].set(4);draw()},'btn quiet'),btn('Another draw',()=>{seed++;draw()},'btn quiet')));
+    row(btn('One per cent',()=>{p=.01;$$('.sl',body('d-ws'))[0].set(2);draw()}),btn('Fully random',()=>{p=1;$$('.sl',body('d-ws'))[0].set(4);draw()},'btn quiet'),btn('Another draw',()=>{seed++;draw()},'btn quiet')));
   draw();
 })();
 

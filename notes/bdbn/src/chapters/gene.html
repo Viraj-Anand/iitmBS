@@ -1,0 +1,119 @@
+<!-- Week 1 slides: molecular biology, replication, transcription, translation. Checked against OpenStax Biology 2e, chapters 14 and 15, and Alberts, Molecular Biology of the Cell. -->
+<section id="copy">
+<h2>Copying DNA</h2>
+<h3 id="strands">Two strands, two directions</h3>
+<p>DNA consists of two long strands. Each is a chain of four letters: A, C, G and T. The letters of the two strands face each other in fixed pairs: A with T, and C with G. The backbone of a strand is made of sugar and phosphate, and only the letters change.</p>
+<p>A strand has a direction. Its ends are called 5′ and 3′. The two strands run in <em>opposite</em> directions:</p>
+<pre><code>5' A T G C C G 3'
+3' T A C G G C 5'</code></pre>
+<p>The bonds between the pairs are weak, the bonds along a strand are strong. So the strands can be pulled apart without being damaged, and each of them is enough to rebuild the other.</p>
+<h3 id="fork">Many hands at one fork</h3>
+<p>Before a cell divides, it copies all its DNA. This is called <b>replication</b>. The place where the strands are pulled apart is the replication fork. Several enzymes work there:</p>
+<div class="scroll"><table><thead><tr><th>Enzyme</th><th>Task</th></tr></thead><tbody>
+<tr><th>Helicase</th><td>pulls the two strands apart</td></tr>
+<tr><th>Topoisomerase</th><td>removes the twist that builds up ahead of the fork</td></tr>
+<tr><th>Primase</th><td>writes a short piece of RNA, the primer</td></tr>
+<tr><th>DNA polymerase III</th><td>extends the primer, letter by letter, and corrects its own mistakes</td></tr>
+<tr><th>DNA polymerase I</th><td>replaces the primers with DNA</td></tr>
+<tr><th>Ligase</th><td>joins neighbouring pieces</td></tr></tbody></table></div>
+<p>These names are for bacteria. In our cells the tasks are similar, but the polymerases have other names.</p>
+<h3 id="lagging">Why one strand comes in pieces</h3>
+<p>DNA polymerase has two limits. It cannot begin by itself, so it needs a primer. And it can only add letters at the 3′ end, so a new strand always grows from 5′ to 3′.</p>
+<p>But the two old strands run in opposite directions. Only one new strand can simply follow the fork. This is the <b>leading strand</b>, written in one go. The other one, the <b>lagging strand</b>, has to be written away from the fork, again and again, in short pieces. They are called <b>Okazaki fragments</b>. Each piece needs its own primer, and in the end ligase joins them.</p>
+{{M:copy}}
+{{Q:forkq}}
+{{Q:lagq}}
+</section>
+
+<section id="read">
+<h2>From DNA to RNA</h2>
+<h3 id="promoter">Where reading begins</h3>
+<p>To use a gene, the cell first makes a copy of it in RNA. This is called <b>transcription</b>. The enzyme is RNA polymerase. It finds the beginning of a gene by a special stretch of letters, the <b>promoter</b>. The promoter also has a direction. So it decides which of the two strands is read.</p>
+<p>RNA differs from DNA in three ways: it has U instead of T, its sugar is ribose instead of deoxyribose, and it is usually a single strand.</p>
+<h3 id="template">Template and coding strand</h3>
+<p>The strand that is read is the <b>template</b>. RNA polymerase moves along it from 3′ to 5′, and the RNA grows from 5′ to 3′. So the RNA is the complement of the template. And it looks like the <em>other</em> strand, the <b>coding strand</b>, with U in place of T.</p>
+<div class="ex"><h4>Example: which strand is the template?</h4>
+<pre><code>I    5' ATGGCATAA 3'
+II   3' TACCGTATT 5'</code></pre>
+<p>If II is the template, the RNA is 5′ AUGGCAUAA 3′. It begins with AUG and ends with UAA, so it makes sense as a message.</p>
+<p>If I were the template, the RNA would be 5′ UUAUGCCAU 3′. It has an AUG as well, but no stop. The letters alone are not always enough. The promoter decides.</p></div>
+<h3 id="mature">Cap, cut and tail</h3>
+<p>In bacteria the RNA can be used at once. In cells with a nucleus it is prepared first. It gets a <b>cap</b> at the 5′ end. The <b>introns</b>, pieces that are not needed, are cut out and the rest is joined. And it gets a tail of many A at the 3′ end. Only then is it a messenger RNA, or <b>mRNA</b>, and leaves the nucleus.</p>
+{{M:read}}
+{{Q:tempq}}
+</section>
+
+<section id="make">
+<h2>From RNA to protein</h2>
+<h3 id="codon">Three letters, one amino acid</h3>
+<p>The message is read in groups of three letters. Such a group is a <b>codon</b>. There are $4^3=64$ codons. Three of them, UAA, UAG and UGA, mean stop. The other $61$ stand for the $20$ amino acids, so most amino acids have several codons. AUG stands for methionine, and it is also the usual start.</p>
+<h3 id="trna">The adapter and the machine</h3>
+<p>This step is called <b>translation</b>. It takes place in the <b>ribosome</b>, a machine made of proteins and of ribosomal RNA (rRNA). The letters are matched by small RNA molecules, the <b>tRNAs</b>. A tRNA has three letters of its own, the <b>anticodon</b>, that pair with a codon. At its other end it carries the amino acid that belongs to it.</p>
+<h3 id="frame">Where to begin counting</h3>
+<p>If you start one letter later, all groups change. That is why there are three <b>reading frames</b> on one strand, and six on both. If a letter is lost or added, all codons behind it change. This is a <b>frameshift</b>, and it usually ruins the protein.</p>
+<div class="demo" id="d-gene"><h4>From strand to protein</h4><p class="hint">Change the strand, the frame or a letter. Which change is harmless, and which one ruins everything?</p><div class="body"></div></div>
+{{M:make}}
+{{Q:codq}}
+{{Q:frameq}}
+</section>
+
+<section id="switch">
+<h2>Not every gene is on</h2>
+<h3 id="levels">Four places to control a gene</h3>
+<p>A skin cell and a nerve cell have the same DNA, but they use different genes. The cell can turn the amount of a protein up or down at several steps:</p>
+<ul>
+<li><b>At transcription:</b> proteins bind near the promoter, or the DNA is packed so tightly that it cannot be read.</li>
+<li><b>At the RNA:</b> it can be cut in different ways, or destroyed sooner.</li>
+<li><b>At translation:</b> the message is there, but the ribosome does not start.</li>
+<li><b>At the finished protein:</b> it gets a chemical mark, such as a phosphate, or it is taken apart.</li></ul>
+<p>Replication is not on this list. It copies everything once and does not choose.</p>
+<h3 id="marks">Marks on top of the letters</h3>
+<p>Some controls do not change a single letter. A methyl group on a C in the promoter usually silences a gene. Marks on the histones, the proteins that DNA is wound around, make it easier or harder to read. Such changes are called <b>epigenetic</b>.</p>
+{{M:switch}}
+{{Q:whereq}}
+</section>
+
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-mrna">Two strands, one message</h3>
+<p>Two strands are given. I: 5′ ATGCAATTCTAA 3′. II: 3′ TACGTTAAGATT 5′. The promoter makes RNA polymerase read strand II. What is the mRNA, and which protein does it give?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Strand II is the template and is read from 3′ to 5′.</li><li>Complement with U: 5′ AUG CAA UUC UAA 3′. It looks like strand I with U instead of T.</li><li>AUG is Met, CAA is Gln, UUC is Phe, UAA is stop. The protein is Met-Gln-Phe.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The strand that looks like the mRNA is <em>not</em> the template. The template is the other one.</p></div>
+{{Q:p_mrna}}
+
+<h3 id="p-order">Put the enzymes in order</h3>
+<p>Primase, ligase, helicase, DNA polymerase I and DNA polymerase III work at the lagging strand. In which order does one piece need them?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Helicase opens the strands.</li><li>Primase writes the primer.</li><li>Polymerase III extends it.</li><li>Polymerase I replaces the primer of the neighbouring piece with DNA.</li><li>Ligase joins the two pieces.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Polymerase III cannot begin without a primer. So primase always comes before it.</p></div>
+{{Q:p_order}}
+
+<h3 id="p-six">How many ways to read it?</h3>
+<p>A stretch of DNA is found, but nobody knows which strand is read or where a codon begins. In how many ways can it be translated?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>On each strand one can begin at letter 1, 2 or 3. Letter 4 gives the same frame as letter 1.</li><li>Two strands: $2\cdot3=6$ reading frames.</li><li>A long stretch without a stop codon is a hint for the right one.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The other strand must be read from its own 5′ end, that is, from the other side.</p></div>
+{{Q:p_six}}
+
+<h3 id="p-step">Which step is hit?</h3>
+<p>(a) A drug blocks RNA polymerase. (b) A mutation changes the anticodon of a tRNA. (c) A mutation destroys the site where introns are cut. Which step is disturbed?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>(a) Transcription. No new RNA is made.</li><li>(b) Translation. The tRNA now pairs with another codon and puts in its amino acid at wrong places.</li><li>(c) RNA processing. An intron stays in the message, and the protein is wrong or cut short.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>None of these is replication. The DNA is copied as before.</p></div>
+{{Q:p_step}}
+
+<h3 id="p-swap">One letter changes</h3>
+<p>In the mRNA AUG GAA CUU UAA the G of GAA is replaced by U. In another case the last U of CUU becomes C. What happens to the protein?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>GAA becomes UAA, a stop. The protein ends after Met.</li><li>CUU becomes CUC. Both stand for leucine, so nothing changes.</li><li>The same kind of change, one letter, can be harmless or fatal.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Look at the codon, not at the letter. The third letter of a codon often does not matter.</p></div>
+{{Q:p_swap}}
+</section>
+
+<section id="map"><h2>How it fits together</h2>{{MAP}}</section>
+<section id="cheat"><h2>Cheat sheet</h2>{{SHEET}}</section>
+<section id="check"><h2>Check yourself</h2>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

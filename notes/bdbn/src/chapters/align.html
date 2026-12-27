@@ -49,6 +49,41 @@ Own examples: CTAG against TCAGTG with the same matrix and gap -3: global 0 with
 {{Q:swq}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-global">A global score</h3>
+<p>Align GAC and GTAC globally. A match gives $1$, a mismatch costs $1$, a gap costs $2$. What is the best score?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Fill the table, the border falls by $2$ at each step:<div class="scroll"><table class="nums"><thead><tr><td></td><th>&minus;</th><th>G</th><th>T</th><th>A</th><th>C</th></tr></thead><tbody><tr><th>&minus;</th><td>0</td><td>&minus;2</td><td>&minus;4</td><td>&minus;6</td><td>&minus;8</td></tr><tr><th>G</th><td>&minus;2</td><td>1</td><td>&minus;1</td><td>&minus;3</td><td>&minus;5</td></tr><tr><th>A</th><td>&minus;4</td><td>&minus;1</td><td>0</td><td>0</td><td>&minus;2</td></tr><tr><th>C</th><td>&minus;6</td><td>&minus;3</td><td>&minus;2</td><td>&minus;1</td><td>1</td></tr></tbody></table></div></li><li>The corner has $1$: three matches and one gap, $3-2=1$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The two sequences have different lengths. So a global alignment needs at least one gap.</p></div>
+{{Q:p_global}}
+
+<h3 id="p-dear">When gaps are very expensive</h3>
+<p>Align CTGACC and ATGACT locally. A match gives $2$, a mismatch costs $1$, a gap costs $10$. What is the best score?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>With such an expensive gap, look for the best piece without gaps: TGAC appears in both.</li><li>$4\cdot2=8$.</li><li>Going on would cost a mismatch at both ends. So $8$ is best.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>In a local alignment a piece ends where it begins to lose points. In a global one all letters would have to be used.</p></div>
+{{Q:p_dear}}
+
+<h3 id="p-affine">Opening and extending</h3>
+<p>A gap costs $5$ for opening and $1$ for each further letter. Which is better: three matches more, bought with one gap of $4$ letters, or no gap? A match gives $2$.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>The gap costs $5+3\cdot1=8$.</li><li>Three matches bring $6$.</li><li>No gap is better by $2$ points.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>With two gaps of two letters the price would be $2\cdot(5+1)=12$. One long gap is cheaper than several short ones.</p></div>
+{{Q:p_affine}}
+
+<h3 id="p-same">Two equal sequences</h3>
+<p>Two equal sequences of length $n$ are aligned. A match gives $a$. What are the best global and the best local score? What changes if one letter at the end is different?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Both are $n\cdot a$.</li><li>With another letter at the end: the global score is $(n-1)a$ minus the cheaper of a mismatch and two gaps.</li><li>The local score is $(n-1)a$. It simply leaves out the last letter.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The local score is never smaller than the global one.</p></div>
+{{Q:p_same}}
+
+<h3 id="p-use">Which kind, and what for?</h3>
+<p>(a) Compare the same gene in human and mouse. (b) Look for a short domain in a long protein. (c) Find out whether a gene has lost a letter. Global or local?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>(a) Global: similar length, related from end to end.</li><li>(b) Local: only a part agrees.</li><li>(c) Either, near the place. A single gap in a coding sequence shows a frameshift.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Smith–Waterman differs from Needleman–Wunsch in three things: the zero in the maximum, the border of zeros, and where the way back starts and ends.</p></div>
+{{Q:p_use}}
+</section>
+
 <section id="cases">
 <h2>Where this shows up</h2>
 <h3 id="real">Three uses</h3>

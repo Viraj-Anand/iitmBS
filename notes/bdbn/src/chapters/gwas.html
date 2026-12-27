@@ -40,7 +40,7 @@ The worked 2x2 example (1200/800 against 1000/1000) was computed while writing t
 {{Q:line}}
 </section>
 
-<section id="traps">
+<adv><section id="traps">
 <h2>Three ways to be wrong</h2>
 <h3 id="strat">The groups differ for another reason</h3>
 <p>Suppose cases are recruited in one city and controls in another, and the two populations have different ancestry. Allele frequencies differ between populations for reasons of history. Every such variant now looks associated with the disease, and none of them has anything to do with it.</p>
@@ -52,9 +52,9 @@ The worked 2x2 example (1200/800 against 1000/1000) was computed while writing t
 <p>Most associated variants lie outside protein-coding sequence, in regions that regulate when and where a gene is read. That is why a hit is the beginning of the work: fine-mapping to narrow the region, then evidence about which gene in it actually changes, and in which tissue.</p>
 {{M:traps}}
 {{Q:strat}}
-</section>
+</section></adv>
 
-<section id="wins">
+<adv><section id="wins">
 <h2>What it has actually delivered</h2>
 <h3 id="stories">Four that are worth remembering</h3>
 <p><b>Inflammatory bowel disease.</b> Before these studies no genetic risk factor was known. More than 200 regions are now associated with it, and an analysis of 67,000 people pinned down the causal mutations under 18 of them.</p>
@@ -63,6 +63,35 @@ The worked 2x2 example (1200/800 against 1000/1000) was computed while writing t
 <p><b>Coronary artery disease.</b> Around 95 variants, some near genes of known relevance to lipids and blood pressure, others pointing at insulin resistance pathways that were not on anyone's list.</p>
 <div class="def"><h4>What the pattern says</h4>
 <p>Common diseases are not one broken gene. They are hundreds of small contributions, most of them regulatory, and the value of a GWAS lies as much in the pathways it points to as in prediction. Scores that add many small effects together can sort people by risk, but they are built from, and work best in, the populations that were studied.</p></div>
+</section></adv>
+
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-odds">An odds ratio by hand</h3>
+<p>At one variant, the risk allele is counted $300$ times in the cases and $200$ times in the controls. The other allele is counted $700$ and $800$ times. What is the odds ratio?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$\mathrm{OR}=\dfrac{300\cdot800}{700\cdot200}$.</li><li>$=1.714$. The odds of the allele are about $1.7$ times as high in the cases.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Do not divide the shares: $0.30/0.20=1.5$ is another quantity, the relative frequency.</p></div>
+{{Q:p_odds}}
+
+<h3 id="p-limit">Where does the line stand?</h3>
+<p>A study tests $500000$ variants. Which p value must a single variant reach if the chance of any false alarm should stay at $5\%$? Where is this line in a plot of $-\log_{10}p$?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Divide by the number of tests: $0.05/500000=10^{-7}$.</li><li>$-\log_{10}10^{-7}=7$.</li><li>Points <em>above</em> $7$ are significant.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>In the plot the axis is turned round. High points have small p values.</p></div>
+{{Q:p_limit}}
+
+<h3 id="p-plot">Read a Manhattan plot</h3>
+<p>In a plot with the line at $7.3$ there are towers of points on the chromosomes 2, 9 and 17. Their highest points are at $6.8$, $11$ and $8.1$. Which are significant? What does one tower mean?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Chromosomes 9 and 17 are above the line. Chromosome 2 is not.</li><li>Neighbouring variants are inherited together. So one signal lifts a whole group of points.</li><li>A tower is one region, not many independent causes.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The highest point is the best marker. It need not be the variant that causes the trait.</p></div>
+{{Q:p_plot}}
+
+<h3 id="p-kind">What was measured?</h3>
+<p>A study compares the letters at a million places in $5000$ patients and $5000$ healthy people. Somebody says: "It shows which genes are more active in patients." Is that right?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>No. The letters were compared, not the RNA.</li><li>A genome-wide association study links variants with a trait.</li><li>For the activity of genes one needs transcriptomics.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Association is not cause. A hit is a place to look more closely.</p></div>
+{{Q:p_kind}}
 </section>
 
 <section id="cases">

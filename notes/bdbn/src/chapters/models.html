@@ -18,7 +18,7 @@ Preferential attachment probabilities for degrees 2,4,7,1,5,8,3: 0.067, 0.133, 0
 <h3 id="poisson">What comes out</h3>
 <p>Each node has $n-1$ chances to be joined, each with probability $p$, so its degree is binomial, and for large sparse networks very close to Poisson with mean $\langle k\rangle=p(n-1)$:</p>
 <div class="key">$$P(k)=e^{-\langle k\rangle}\frac{\langle k\rangle^k}{k!}$$</div>
-<p>Most nodes have about the average number of links, and hubs are practically impossible. The clustering coefficient is just $p$, since two neighbours of a node are joined with the same probability as any other pair, and it does not depend on a node's degree. Paths are short: the characteristic path length grows only like $\log n$.</p>
+<p>Most nodes have about the average number of links, and hubs are practically impossible. The clustering coefficient is just $p$, since two neighbours of a node are joined with the same probability as any other pair, and it does not depend on a node's degree. Paths are short: inside the largest piece the characteristic path length grows only like $\log n$.</p>
 <h3 id="giant">The giant component</h3>
 <p>The most striking thing about random networks happens at an average degree of one. Below it, the network is dust: small fragments, the largest holding a tiny share of the nodes. Above it, a single giant component appears and quickly swallows most of the network. In simulations of 2,000 nodes the largest piece holds under 5 per cent of the nodes at an average degree of 1, 58 per cent at 1.5, and 94 per cent at 3.</p>
 <div class="demo" id="d-er"><h4>Watch the giant appear</h4><p class="hint">Guess the average degree at which most nodes join one piece.</p><div class="body"></div></div>
@@ -61,9 +61,10 @@ Preferential attachment probabilities for degrees 2,4,7,1,5,8,3: 0.067, 0.133, 0
 
 <section id="tails">
 <h2>Living with heavy tails</h2>
-<h3 id="extreme">What a power law does to extremes</h3>
+<adv><h3 id="extreme">What a power law does to extremes</h3>
 <p>Human height is roughly normal, so a person three times the average does not exist. If heights followed a power law with the same average, a country of a billion people would contain giants taller than buildings alongside millions of people under two feet. Under a power law, extreme values are rare but nowhere near impossible.</p>
 <p>The same is true in networks. A random network of 20,000 proteins with an average degree of 10 would essentially never contain a protein with 200 partners. A scale-free one does, routinely. Word frequencies follow a power law too, with exponent close to one, which is Zipf's law: the product of a word's rank and its frequency is roughly constant.</p>
+</adv>
 <h3 id="robust">Robust and fragile at once</h3>
 <p>Remove random nodes from a scale-free network and almost nothing happens, because a random node is almost certainly a minor one. Remove the hubs and it falls apart. In a scale-free network of 2,000 nodes, taking out the 20 per cent with the highest degree leaves a largest piece holding 1 per cent of the network; taking out a random 20 per cent leaves 78 per cent connected. A random network of the same size holds 68 and 76 per cent respectively: it barely distinguishes between the two.</p>
 <div class="scroll"><table class="nums"><thead><tr><th>Small world</th><th>Scale-free</th></tr></thead><tbody>
@@ -73,6 +74,41 @@ Preferential attachment probabilities for degrees 2,4,7,1,5,8,3: 0.067, 0.133, 0
 <tr><td>Degrades steadily under attack</td><td>Robust to random failure, fragile under targeted attack</td></tr>
 <tr><td colspan="2">Both have short average distances</td></tr></tbody></table></div>
 {{M:tails}}
+</section>
+
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-edges">Choose p for a random network</h3>
+<p>A random network should have $200$ nodes and about $995$ edges. Which probability $p$ is needed? What is the average degree?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Possible edges: $200\cdot199/2=19900$.</li><li>$p=995/19900=0.05$.</li><li>Average degree: $p(n-1)=0.05\cdot199=9.95$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>$p$ is the chance of a single edge. With twice as many nodes and the same $p$ there are about four times as many edges.</p></div>
+{{Q:p_edges}}
+
+<h3 id="p-giant">Dust or one piece?</h3>
+<p>Two random networks have $p=0.001$. One has $1000$ nodes, the other $100$. What do they look like? Which degree distribution do they have?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Average degrees: about $1$ and about $0.1$.</li><li>The first is just at the threshold where a large piece begins to form. The second consists of single nodes and a few pairs.</li><li>The degrees are binomial. For many nodes and a small $p$ this is almost a Poisson distribution, so the first is close to Poisson.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The same $p$ gives very different networks. What counts is the average degree.</p></div>
+{{Q:p_giant}}
+
+<h3 id="p-lattice">Turn some edges round</h3>
+<p>A ring of $1000$ nodes, each linked to its $10$ nearest neighbours, is rewired with a small probability. What happens to the clustering and to the path length?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Before: high clustering, about $3(k-2)/(4(k-1))=24/36=0.667$, and long paths, about $n/(2k)=50$.</li><li>A few long-range edges are enough to make the paths short.</li><li>The clustering falls much later. In between lies the small world: short paths <em>and</em> high clustering.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>With $p=1$ the network is random. Then the paths are short, but the clustering is gone as well.</p></div>
+{{Q:p_lattice}}
+
+<h3 id="p-hub">Would chance make this hub?</h3>
+<p>A protein network has $5000$ nodes and an average degree of $8$. One protein has $150$ partners. Is this possible in a random network? Which rule of growth explains it?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>In a random network the degrees scatter by about $\sqrt8\approx2.8$ around $8$. A value of $150$ is out of reach.</li><li>A power law allows such hubs.</li><li>Growth with preferential attachment makes them: new nodes link more often to nodes that already have many links.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>A few hubs and many small nodes point to a heavy tail. They do not yet prove an exact power law.</p></div>
+{{Q:p_hub}}
+
+<h3 id="p-ratio">Read a power law</h3>
+<p>In a network $P(k)\sim k^{-2.5}$. How many times more nodes have $10$ links than $40$ links?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$P(10)/P(40)=(40/10)^{2.5}=4^{2.5}=32$.</li><li>On axes with logarithms this is a straight line with the slope $-2.5$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The constant in front does not matter here, because it cancels.</p></div>
+{{Q:p_ratio}}
 </section>
 
 <section id="cases">

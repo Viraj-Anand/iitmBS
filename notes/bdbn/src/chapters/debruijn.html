@@ -37,9 +37,38 @@ Computed by the page's code (Hierholzer, checked against networkx has_eulerian_p
 <h2>Repeats and the choice of k</h2>
 <h3 id="many">Many strings, one set of reads</h3>
 <p>An Euler path always exists for a set of k-mers taken from one sequence, but it is often not unique. Taken as a set, without counting how often each occurs, the 3-mers TAC, ACG, CGT and GTA fit TACGTAC and also TACGTACGTAC: the loop can be walked once or twice. Counting copies helps, but repeats still leave several walks. Whenever a $(k-1)$-mer occurs more than once, the graph has a node where the walk can go two ways, and different walks spell different strings with exactly the same reads. Raising $k$ removes short repeats, so fewer strings fit; but reads have a fixed length, and longer k-mers also mean more of them contain an error.</p>
-<h3 id="practice">In practice</h3>
+<h3 id="inreal">In practice</h3>
 <p>Real assemblers build the graph from all k-mers of all reads. Reading errors create short dead-end branches, called tips, and small detours, called bubbles, which are trimmed. Where the graph still branches, the assembler stops and reports the unbranched stretches as contigs. Pairs of reads a known distance apart then help to order and join the contigs.</p>
 {{M:repeats}}
+</section>
+
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-nodes">Nodes, edges, degree</h3>
+<p>Build the de Bruijn graph of ACGTACGA with words of length $3$. What are its numbers of nodes and edges, and the average degree counting both directions?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Edges: ACG, CGT, GTA, TAC, ACG, CGA: $6$.</li><li>Nodes: AC, CG, GA, GT, TA: $5$.</li><li>Average degree: $2\cdot6/5=2.4$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>ACG appears twice. Both edges are kept, but the nodes AC and CG only once each.</p></div>
+{{Q:p_nodes}}
+
+<h3 id="p-possible">Is there a walk?</h3>
+<p>A connected graph has these numbers of edges out and in: A $2$ and $1$, B $1$ and $1$, C $2$ and $2$, D $1$ and $2$. Is there a walk over every edge? Where does it start? And if D had $0$ and $2$?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>A has one more out: start. D has one more in: end. All others are balanced. Yes.</li><li>With D $0$ and $2$ there would be a node with a difference of $2$. The numbers out and in would also no longer add up to the same sum, so such a graph cannot exist.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Check the sums first: every edge leaves one node and enters another.</p></div>
+{{Q:p_possible}}
+
+<h3 id="p-undirected">And without directions?</h3>
+<p>An undirected connected graph has the degrees $3,\ 3,\ 2,\ 4,\ 2$. Is there a walk over every edge? Must it end where it began?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Two nodes have an odd degree. So there is a walk, and it runs from one of them to the other.</li><li>A round trip is only possible if all degrees are even.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Zero or two odd nodes are allowed. One odd node is impossible, since the degrees add up to an even number.</p></div>
+{{Q:p_undirected}}
+
+<h3 id="p-easier">Why turn the problem round?</h3>
+<p>Overlap graph and de Bruijn graph contain the same words. Why is one so much easier? Is this sentence a reason: "A Hamiltonian path visits every node"?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>In the overlap graph each <em>node</em> must be visited once. No fast method is known.</li><li>In the de Bruijn graph each <em>edge</em> must be used once. For this there is a simple rule and a fast method.</li><li>The sentence is true, but it is only a definition. The reason is the difference in effort.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>A true statement is not automatically an explanation.</p></div>
+{{Q:p_easier}}
 </section>
 
 <section id="cases">

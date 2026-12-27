@@ -57,10 +57,12 @@ Storage numbers are worked out on the page from the stated coverage and are roun
 
 <section id="hard">
 <h2>Why more data is not more knowledge</h2>
-<h3 id="wide">More columns than rows</h3>
+<adv><h3 id="wide">More columns than rows</h3>
 <p>A table in biology is usually the wrong shape. Twenty thousand genes are measured in forty patients: twenty thousand columns, forty rows. Any model with enough freedom can fit such a table perfectly and still know nothing, because there are more ways to be accidentally right than there are patients.</p>
 <p>The simplest form of the problem is counting. Test twenty thousand genes at the five per cent level and about a thousand of them come out significant even when nothing at all is going on. Test a million places in the genome and you expect $0.05\cdot1000000=50000$ false alarms.</p>
 <div class="demo" id="d-dim"><h4>Significant by accident</h4><p class="hint">Nothing in this demo is real: every gene is pure noise. Count how many still look exciting.</p><div class="body"></div></div>
+{{Q:dim}}
+</adv>
 <h3 id="layers2">The layers disagree</h3>
 <p>It is tempting to assume that a gene with more RNA makes more protein. Across a whole cell the two correlate only loosely, because transcription, translation and degradation are regulated separately. A missing correlation between two omics layers is not a failed experiment; it is the regulation you set out to study.</p>
 <h3 id="average">Averaging hides the thing you want</h3>
@@ -68,7 +70,35 @@ Storage numbers are worked out on the page from the stated coverage and are roun
 <div class="def"><h4>Four ways a large dataset misleads</h4>
 <p>More features than samples, so models overfit. Layers that are not correlated, so one stands in badly for another. Variation in space and time, so one sample is not the person. Averages over mixed cells, so the interesting minority disappears.</p></div>
 {{M:hard}}
-{{Q:dim}}
+</section>
+
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-raw">From coverage to storage</h3>
+<p>A genome has $3.1$ billion letters. It is read $30$ times on average. Each letter with its quality value takes $2$ bytes. How large is the raw file for one person? And for $1000$ people?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Letters read: $3.1\cdot10^9\cdot30=9.3\cdot10^{10}$.</li><li>Bytes: $9.3\cdot10^{10}\cdot2=1.86\cdot10^{11}$, about $186$ gigabytes.</li><li>$1000$ people: $186$ terabytes.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The genome itself, with 2 bits for each letter, needs less than one gigabyte. The measurement is much larger than the text.</p></div>
+{{Q:p_raw}}
+
+<h3 id="p-where">Which step grew the fastest?</h3>
+<p>Between 2007 and 2015 the price of reading a genome fell much faster than the price of computing. What does this change for a laboratory?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Before, the expensive part was the reading. Data were rare.</li><li>After, many samples can be read, and storing and analysing them becomes the bottleneck.</li><li>So people who can work with data are needed in biology.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Cheap reading does not mean cheap knowledge. The cost has moved, it has not gone away.</p></div>
+{{Q:p_where}}
+
+<h3 id="p-mean">What the average hides</h3>
+<p>In a tissue, $90\%$ of the cells do not use a gene at all. The other $10\%$ have $50$ copies of its RNA each. What does a measurement of the whole tissue show, per cell?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$0.9\cdot0+0.1\cdot50=5$ copies.</li><li>No single cell has $5$ copies. The average describes a cell that does not exist.</li><li>Only a measurement of single cells shows the two groups.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>A small average can mean "a little everywhere" or "a lot in a few places".</p></div>
+{{Q:p_mean}}
+
+<h3 id="p-agree">Two layers, two answers</h3>
+<p>A gene has twice as much RNA in tumours as in healthy tissue, but the amount of its protein is the same. Is one of the measurements wrong?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Not necessarily. Between RNA and protein lie translation and the breakdown of the protein.</li><li>The cell may translate less or destroy the protein faster.</li><li>Different layers are only partly correlated. Both results can be right.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>One layer cannot replace another. Choose the layer that is closest to the question.</p></div>
+{{Q:p_agree}}
 </section>
 
 <section id="cases">

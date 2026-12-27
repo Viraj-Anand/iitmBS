@@ -46,6 +46,35 @@ Measured on the karate club with the page's code: DeepWalk, 10 walks of length 1
 {{M:n2v}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-chance">The chance of a walk</h3>
+<p>A–B, A–C, B–C and C–D are the edges. A random walk starts at A. How probable is the walk A, C, D? And A, C, A?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>From A there are two neighbours: C with $1/2$.</li><li>From C there are three: D with $1/3$.</li><li>A, C, D: $1/6$. A, C, A: also $1/6$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The chances depend on the degree of the node where you stand, not on that of the target.</p></div>
+{{Q:p_chance}}
+
+<h3 id="p-cost">What does the softmax cost?</h3>
+<p>A network has $500$ nodes. How many dot products does the full softmax need for one pair? How many decisions does a hierarchical softmax need?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>The sum in the denominator runs over all nodes: $500$ dot products.</li><li>In a balanced tree: $\log_2500\approx9$ steps.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The number of edges does not matter here. The sum runs over the nodes.</p></div>
+{{Q:p_cost}}
+
+<h3 id="p-dials">Turn the dials</h3>
+<p>In node2vec the walk has just gone from T to V. V has the neighbours T, X (also linked to T) and Y (not linked to T). $p=4$ and $q=0.5$. Where does it go next?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Weights: back to T $1/p=0.25$, to X $1$, to Y $1/q=2$.</li><li>Sum $3.25$. Chances: $0.077$, $0.308$, $0.615$.</li><li>A large $p$ makes it rarely turn back, a small $q$ drives it outwards.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The weights are not yet probabilities. Divide by their sum.</p></div>
+{{Q:p_dials}}
+
+<h3 id="p-pairs">Make training pairs</h3>
+<p>A walk is A, B, C, B, D. The window is $1$ on each side. Which pairs of node and context arise?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>A: (A, B). B: (B, A), (B, C). C: (C, B), (C, B). B: (B, C), (B, D). D: (D, B).</li><li>Together $8$ pairs.</li><li>Nodes that appear together often get similar vectors.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>At the ends of a walk there is only one neighbour in the window.</p></div>
+{{Q:p_pairs}}
+</section>
+
 <section id="cases">
 <h2>Where this shows up</h2>
 <h3 id="real">Three uses</h3>

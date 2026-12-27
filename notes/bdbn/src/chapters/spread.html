@@ -9,15 +9,16 @@ The visits in the demo are made up for this page. -->
 <p>The classic model of an epidemic divides a population into the susceptible, the infected and the recovered. Infected people meet others at random, infect a susceptible one with some rate $\beta$, and recover with rate $\gamma$:</p>
 <div class="key">$$\frac{ds}{dt}=-\beta si\qquad\frac{di}{dt}=\beta si-\gamma i\qquad R_0=\frac{\beta}{\gamma}$$</div>
 <p>$R_0$, the basic reproduction number, is the number of people one infected person infects in a fully susceptible population. Above one, each case makes more than one new case and the epidemic grows; below one it dies out.</p>
-<h3 id="final">How many end up infected</h3>
+<adv><h3 id="final">How many end up infected</h3>
 <p>An epidemic does not infect everyone. It burns out when too few susceptible people are left. The share $z$ who were infected by the end solves</p>
 <div class="key">$$z=1-e^{-R_0z}$$</div>
 <p>At $R_0=2$ that is about 80 per cent, at $R_0=1.5$ about 58 per cent. It is the same equation as the size of the giant component of a random network: an epidemic in a well-mixed population is percolation on a random contact network. Vaccinating a share $1-1/R_0$ in advance brings the effective reproduction number below one, which is the herd immunity threshold, half the population at $R_0=2$.</p>
 <div class="demo" id="d-sir"><h4>One outbreak, well mixed</h4><p class="hint">Raise and lower R0 and see how sharply the final size changes around one.</p><div class="body"></div></div>
+{{Q:finq}}
+</adv>
 <h3 id="limits">What mixing hides</h3>
 <p>Homogeneous mixing assumes everyone is equally likely to meet everyone. That assumption makes the only possible policies uniform ones: vaccinate everyone, or lock everyone down. Questions that matter in practice need more detail: when to impose a lockdown, which places to close, whom to vaccinate first. For those, contacts have to be modelled as a network.</p>
 {{M:mix}}
-{{Q:finq}}
 </section>
 
 <section id="net">
@@ -62,6 +63,35 @@ The visits in the demo are made up for this page. -->
 <tr><td>Where to place sensors for early warning?</td><td>Nodes of highest centrality in $\hat G_L$</td></tr></tbody></table></div>
 <p>Every entry uses something from the earlier chapters: components, centrality, edge counts. That is the payoff of treating an epidemic as a network problem: the tools already exist, and they answer questions a well-mixed model cannot even ask.</p>
 {{M:use}}
+</section>
+
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-people">Who meets whom?</h3>
+<p>Anna is at the station from 8 to 9 and at work from 9 to 12. Ben is at the station from 8 to 10. Cara is at work from 11 to 14. Which edges does the network of people have? Can an infection get from Ben to Cara?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Anna and Ben meet at the station from 8 to 9.</li><li>Anna and Cara meet at work from 11 to 12.</li><li>Ben and Cara never meet. But Ben can infect Anna, and Anna can carry it to Cara, because 8 comes before 11.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Turn the times round, and the way from Ben to Cara is closed. Time decides which paths exist.</p></div>
+{{Q:p_people}}
+
+<h3 id="p-question">Which network answers it?</h3>
+<p>(a) Which place should be closed first? (b) How many people can one infected person reach at most? (c) At what time of day is a lockdown most useful?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>(a) The network of places: look for the place with the highest centrality.</li><li>(b) The network of people: the size of the largest connected piece.</li><li>(c) The networks of people hour by hour: the one with the most edges.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The same data give different networks. Choose the one that fits the question.</p></div>
+{{Q:p_question}}
+
+<h3 id="p-mixed">What does mixing assume?</h3>
+<p>A simple model assumes that everybody meets everybody equally often. When is this wrong, and what does it overestimate?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>In reality contacts are few and repeated: family, work, school.</li><li>The infection soon meets people who are already infected.</li><li>In the simple model it can always reach somebody new, so the speed is usually overestimated.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>For a village the model can be fine. For a city with separate groups it misses the structure.</p></div>
+{{Q:p_mixed}}
+
+<h3 id="p-protect">Whom to vaccinate?</h3>
+<p>There are vaccines for $10\%$ of the people. Compare a random choice with a choice of the people with the most contacts, in a network with hubs.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Random: mostly people with few contacts are chosen. The hubs remain and keep the network together.</li><li>Hubs: their many contacts are cut at once, and the network falls into pieces.</li><li>If nobody knows the contacts: ask random people to name a friend, and vaccinate the friend. Friends have more contacts on average.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>In a network without hubs the difference is small.</p></div>
+{{Q:p_protect}}
 </section>
 
 <section id="cases">

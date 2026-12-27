@@ -74,6 +74,35 @@ Own example graph: A-B, A-C, B-C, C-D, D-E, D-F, E-F (two triangles joined at C-
 {{Q:vecq}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-task">Which task is it?</h3>
+<p>(a) Is this molecule poisonous? (b) What does this unknown protein do in the network? (c) Do these two drugs disturb each other? (d) How much energy does it take to dissolve this molecule?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>(a) One label for a whole graph: graph classification.</li><li>(b) One label for a node: node classification.</li><li>(c) Is there an edge? Link prediction.</li><li>(d) A number for a whole graph: graph regression.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Ask two questions: what gets the answer (node, edge or graph), and is it a class or a number?</p></div>
+{{Q:p_task}}
+
+<h3 id="p-matrices">From one matrix to the next</h3>
+<p>A network has the edges 1–2, 1–3, 2–3 and 3–4. Write the degree matrix and the Laplacian. What are the row sums?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Degrees: $2,\ 2,\ 3,\ 1$.</li><li>$L=D-A$:<div class="scroll"><table class="nums"><thead><tr><td></td><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody><tr><th>1</th><td>2</td><td>&minus;1</td><td>&minus;1</td><td>0</td></tr><tr><th>2</th><td>&minus;1</td><td>2</td><td>&minus;1</td><td>0</td></tr><tr><th>3</th><td>&minus;1</td><td>&minus;1</td><td>3</td><td>&minus;1</td></tr><tr><th>4</th><td>0</td><td>0</td><td>&minus;1</td><td>1</td></tr></tbody></table></div></li><li>Every row adds up to $0$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The signs are easy to mix up: the degrees are positive, the edges negative.</p></div>
+{{Q:p_matrices}}
+
+<h3 id="p-dot">What do the vectors say?</h3>
+<p>Three nodes have the vectors $a=(1,2)$, $b=(2,1)$ and $c=(-1,0)$. With the dot product as decoder, which pair is most similar? What if the distance is used?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$a\cdot b=4$, $a\cdot c=-1$, $b\cdot c=-2$. So a and b.</li><li>Distances: $\sqrt2$, $\sqrt8$, $\sqrt{10}$. Again a and b.</li><li>The two decoders need not agree. The dot product also grows with the length of the vectors.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>For the dot product a large value means similar. For the distance it is a small one.</p></div>
+{{Q:p_dot}}
+
+<h3 id="p-table">How many numbers are learned?</h3>
+<p>A network has $6000$ nodes and vectors of length $128$. How many parameters does a lookup table have? What happens if ten nodes are added?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$6000\cdot128=768000$.</li><li>The new nodes have no vectors. The table must be trained again.</li><li>It shares nothing between nodes and does not use their features.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The number does not depend on the edges. A network with twice as many edges needs just as many parameters.</p></div>
+{{Q:p_table}}
+</section>
+
 <section id="cases">
 <h2>Where this shows up</h2>
 <h3 id="real">Three uses</h3>

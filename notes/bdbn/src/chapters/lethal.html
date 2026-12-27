@@ -22,7 +22,7 @@ Attack figures: NetworkX 3.7, 2,000 nodes, scale-free (m = 2) and random with th
 <h3 id="robust">The structural explanation</h3>
 <p>The first explanation came from the robustness result of the previous chapter. A scale-free network survives random loss and collapses when hubs are removed, so a hub would be essential because the network falls apart without it.</p>
 <div class="demo" id="d-attack"><h4>Fail at random, or be attacked</h4><p class="hint">Remove nodes one way and then the other. Which network collapses, and when?</p><div class="body"></div></div>
-<h3 id="hz">The chance explanation</h3>
+<adv><h3 id="hz">The chance explanation</h3>
 <p>In 2006 He and Zhang proposed something far less flattering to network theory. Suppose a small share of interactions are essential in themselves: break one and the cell dies, and these essential interactions are scattered at random over the network. Deleting a protein destroys all of its interactions, so the protein is essential whenever any one of them is. A protein with many interactions simply has more chances to own an essential one.</p>
 <div class="key">$$P(\text{essential}\mid k)=1-(1-q)^k$$</div>
 <p>With $q$ the share of essential interactions, the chance rises with degree exactly as observed, without the network's shape playing any role at all. They estimated that about 3 per cent of yeast interactions are essential, accounting for about 43 per cent of essential genes.</p>
@@ -30,8 +30,9 @@ Attack figures: NetworkX 3.7, 2,000 nodes, scale-free (m = 2) and random with th
 <h3 id="modules">The module explanation</h3>
 <p>Zotenko and colleagues tested both explanations against several yeast networks in 2008 and found support for neither in its pure form. Most hubs, they argued, are essential because they sit inside essential complexes: densely connected groups of proteins that do one essential job together. A complex of many proteins gives each of its members many interactions, so membership produces both the high degree and the essentiality.</p>
 <p>Part of the pattern may also come from study bias: essential proteins are studied more, so more of their interactions are found.</p>
-{{M:why}}
 {{Q:hzq}}
+</adv>
+{{M:why}}
 </section>
 
 <section id="predict">
@@ -55,6 +56,41 @@ Attack figures: NetworkX 3.7, 2,000 nodes, scale-free (m = 2) and random with th
 <div class="demo" id="d-diff"><h4>Subtract one network from another</h4><p class="hint">Two conditions, the same eight genes. Which interactions are the response, and which are housekeeping?</p><div class="body"></div></div>
 <p>Applied to yeast kinases, phosphatases and transcription factors exposed to DNA damage, the method found new damage-dependent roles for a kinase, a phosphatase and a histone variant. Its most general finding was structural: protein complexes stayed stable under the perturbation, while the functional relations between complexes were extensively reorganised. Interactions with the transcriptional machinery were present in both conditions and dropped out of the differential map; those with kinases and DNA-damage genes stood out.</p>
 {{M:diff}}
+</section>
+
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-attack">Random or aimed?</h3>
+<p>A network with a few hubs has an average path length of $3.4$. After the largest hub is removed it is $7.9$. What do you expect if a random node is removed instead?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Most nodes have few links and lie on few paths.</li><li>A random node is almost certainly one of them. The length stays near $3.4$, perhaps $3.5$.</li><li>So such networks are robust against accidents and weak against attacks.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The same number of removed nodes can have very different effects. What counts is which nodes.</p></div>
+{{Q:p_attack}}
+
+<h3 id="p-share">Are hubs essential?</h3>
+<p>In a yeast network $900$ proteins have at most five partners, and $189$ of them are essential. $20$ proteins have more than fifteen, and $12$ of them are essential. Compare.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Few partners: $189/900=0.21$.</li><li>Many partners: $12/20=0.60$.</li><li>A hub is about three times as likely to be essential. But most essential proteins are not hubs, simply because there are so few hubs.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Compare shares, not numbers. $189$ is more than $12$, but it says the opposite of what matters.</p></div>
+{{Q:p_share}}
+
+<h3 id="p-trap">A model that never says yes</h3>
+<p>Of $2000$ genes $10\%$ are essential. A program says "not essential" for every gene. How often is it right? What is it worth?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>It is right for $1800$ of $2000$ genes: $90\%$.</li><li>It finds none of the $200$ essential genes. Its recall is $0$.</li><li>With such unequal groups look at precision and recall, or at the area under a curve.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>A high accuracy can be worthless. Always compare it with the simplest possible rule.</p></div>
+{{Q:p_trap}}
+
+<h3 id="p-change">Compare two networks</h3>
+<p>In healthy tissue the edges are A–B, B–C, C–D and B–D. In diseased tissue they are A–B, C–D, A–D and B–D. Which edges are specific to each state, and which are common?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Common: A–B, C–D and B–D. They belong to the basic work of the cell.</li><li>Only healthy: B–C. Only diseased: A–D.</li><li>The edges that change point to the disease, not the ones with the highest degree.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>With several samples for each state, an edge should appear in all samples of one state and in none of the other.</p></div>
+{{Q:p_change}}
+
+<h3 id="p-both">Two genes, one job</h3>
+<p>Without gene A the cell lives. Without gene B it lives too. Without both it dies. What is this called, and what does it say about A and B?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>It is called synthetic lethality.</li><li>The two can replace each other, for example as two ways to the same product.</li><li>It does not mean that their proteins touch. It is a genetic interaction, not a physical one.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Neither gene is essential by itself. A test of single genes misses both.</p></div>
+{{Q:p_both}}
 </section>
 
 <section id="cases">

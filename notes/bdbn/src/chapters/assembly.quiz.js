@@ -21,4 +21,12 @@ multiq('Why assembly is hard','trouble','Which of these make genome assembly har
 multiq('Overlap edges','graph','For 3-mers, which pairs are joined by an arrow from the first to the second in an overlap graph?',
 [['CAT to ATT',1],['TTA to TAC',1],['ACG to CGA',1],['ATT to CAT',0],['GCA to ACG',0]],
 'The last two letters of the first must be the first two of the second.','CAT→ATT, TTA→TAC and ACG→CGA overlap in two letters. ATT ends in TT, not CA; GCA ends in CA, not AC.');
+// worked problems: the same kind with a twist
+const Z=require('../dna.js');
+const pz=(q,a,w,h,s,tol)=>({q:`<p>${q}</p>`.replace('<p></p>',''),a,w,h,s:`<p>${s}.</p>`,...(tol?{tol}:{})});
+nm('p_count',[[25,3],[60,7],[18,5]],(n,k)=>pz(`A text has $${n}$ letters. How many words of length $${k}$ does it have, counting repeats?`,n-k+1,[[n-k,'The first word counts too.'],[n/k,'The words overlap.']],'n − k + 1',`$${n}-${k}+1=${n-k+1}$`,.1));
+nm('p_orders',[[5],[6],[7]],n=>{let f=1;for(let i=2;i<=n;i++)f*=i;return pz(`In how many orders can $${n}$ different words be put?`,f,[[n**n,'Each word can be used only once.'],[2**n,'There are more choices than yes or no.']],'n! = 1 · 2 · … · n',`$${n}!=${f}$`,.1)});
+nm('p_degree',[['ATGACT',2],['CAAACTA',3],['GAGAGC',3]],(s,k)=>{const K=Z.dnKmers(s,k),V=Z.dnOverlap(K);return pz(`Build the overlap graph of ${s} with words of length $${k}$. Each occurrence is a node, and no node points to itself. What is the average degree, counting both directions?`,2*V.E.length/K.length,[[V.E.length/K.length,'Each edge counts at both ends.']],'Two times the edges, divided by the nodes.',`Nodes ${K.join(', ')}; $${V.E.length}$ edges: $${r(2*V.E.length/K.length)}$`,.02)});
+mc('p_rebuild','The words of length 4 are AGGC, GCTA, GGCT, TAGG. Which text do they come from?',[['TAGGCTA',1,'Right. TAGG, AGGC, GGCT, GCTA.'],['AGGCTAGG',0,'That would need CTAG.'],['GCTAGGC',0,'That would need CTAG too.'],['TAGGCTAA',0,'That would need CTAA.']],'Which word has no predecessor?','TAG is not the end of another word, so TAGG comes first.');
+multi('p_trouble','What helps against repeats in a genome?',[['Reads that are longer than the repeat',1],['Pairs of reads with a known distance',1],['More short reads of the same length',0],['A smaller k',0],['Reading the same strand twice',0]],'What crosses a repeat?','Only information that reaches from one side of the repeat to the other helps.');
 };

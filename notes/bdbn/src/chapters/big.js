@@ -50,7 +50,7 @@
     slider('Bytes stored for each letter read',1,4,.5,b,v=>v.toFixed(1),v=>{b=v;draw()}),
     slider('Compression',1,8,1,zip,v=>v+' times',v=>{zip=v;draw()}),T,m,
     row(btn('One clinical genome',()=>set(30,1)),btn('A cohort of 500,000',()=>set(30,500000),'btn quiet'),btn('A deep cancer genome',()=>set(100,1),'btn quiet')));
-  function set(c,k){C=c;n=k;const L=$$('#d-size .sl');L[0].set(c);L[1].set(k);draw()}draw();
+  function set(c,k){C=c;n=k;const L=$$('.sl',body('d-size'));L[0].set(c);L[1].set(k);draw()}draw();
 })();
 
 /* Significant by accident: every gene here is pure noise */
@@ -81,6 +81,6 @@
     m.textContent=`Not one gene here has any effect, so the p values are spread evenly. At a threshold of ${al} that still leaves ${hit.toLocaleString('en-GB')} of ${m0.toLocaleString('en-GB')} looking significant. Dividing the threshold by the number of tests leaves ${hb===0?'none':hb===1?'one':hb}.`}
   body('d-dim').append(pic,slider('Genes tested',1000,1000000,1000,m0,v=>v>=1e6?(v/1e6).toFixed(2)+'M':(v/1000).toFixed(0)+'k',v=>{m0=v;draw()}),
     slider('Threshold',0.001,0.1,.001,al,v=>v.toFixed(3),v=>{al=v;draw()}),T,m,
-    row(btn('New noise',()=>{seed=(seed*7+13)>>>0||7;draw()}),btn('A million places',()=>{m0=1000000;$$('#d-dim .sl')[0].set(1000000);draw()},'btn quiet')));
+    row(btn('New noise',()=>{seed=(seed*7+13)>>>0||7;draw()}),btn('A million places',()=>{m0=1000000;$$('.sl',body('d-dim'))[0].set(1000000);draw()},'btn quiet')));
   draw();
 })();

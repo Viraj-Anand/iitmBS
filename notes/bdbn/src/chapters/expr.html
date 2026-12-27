@@ -19,7 +19,7 @@ The mixture demo is arithmetic on invented cell counts. -->
 {{M:what}}
 </section>
 
-<section id="norm">
+<adv><section id="norm">
 <h2>Making counts comparable</h2>
 <h3 id="depth">Divide out the depth</h3>
 <p>Sequence one sample twice as deeply and every gene gets about twice as many reads. The first correction is therefore to express counts as a share of the whole library, usually counts per million.</p>
@@ -27,26 +27,26 @@ The mixture demo is arithmetic on invented cell counts. -->
 <p>A gene twice as long offers twice as much to read, so it collects twice as many reads at the same abundance. Dividing by the length turns a count into a rate, and only rates can be compared between different genes.</p>
 <p>The order of the two divisions is what separates the two measures you will meet. RPKM divides by depth first and then by length. TPM divides by length first and then by the total of those length-corrected rates.</p>
 <div class="key">$$\mathrm{TPM}_i=10^6\cdot\frac{c_i/\ell_i}{\sum_j c_j/\ell_j}$$</div>
-<p>The difference sounds pedantic and is not. Because TPM normalises last, the TPM values of a sample always add up to exactly a million, so a value means the same share in every sample. RPKM values do not add up to a fixed total, so the same number in two samples can mean different shares.</p>
+<p>The difference sounds pedantic and is not. Because TPM normalises last, the TPM values of a sample always add up to exactly a million, so a value means the same share in every sample. RPKM values do not add up to a fixed total, so the same number in two samples can mean different shares. TPM is still only a share: if a few genes become very active, the TPM of all others falls, although nothing happened to them.</p>
 <div class="ex"><h4>Example: four genes</h4>
 <p>Counts of 400, 1,200, 50 and 3,000 on genes of length 2.0, 0.5, 5.0 and 1.0 kilobases. Counts per million add up to exactly 1,000,000. The RPKM values add up to 1,206,452. The TPM values add up to 1,000,000 again.</p>
 <p>The gene with 1,200 reads looks middling by raw count and is the second most abundant by TPM, because it is the shortest of the four.</p></div>
 <div class="demo" id="d-tpm"><h4>Counts, CPM, RPKM, TPM</h4><p class="hint">Change a length and watch which rankings move.</p><div class="body"></div></div>
 {{M:norm}}
 {{Q:tpm}}
-</section>
+</section></adv>
 
-<section id="diff">
+<adv><section id="diff">
 <h2>Which genes actually changed</h2>
 <h3 id="fold">Fold change and significance are different questions</h3>
 <p>Comparing two conditions gives each gene two numbers: how large the change is, usually as a logarithm of the ratio, and how sure you are that it is not noise. Neither alone is enough. A gene can double and mean nothing, if it is measured from six reads. A gene can change by three per cent with overwhelming significance, and still not matter.</p>
 <p>Drawing one against the other gives a volcano plot: fold change across, significance upwards, and the genes worth attention in the two upper corners.</p>
 <div class="demo" id="d-vol"><h4>A volcano plot</h4><p class="hint">Move both thresholds and see how many genes survive, and how many of them are noise.</p><div class="body"></div></div>
 <h3 id="many">Twenty thousand tests again</h3>
-<p>Every gene is a test, so the problem from the first chapter returns. Dividing the threshold by twenty thousand is usually too strict here, because unlike a genome scan you expect many genes to have really changed. The standard instead controls the share of false discoveries among the genes you report, which is a weaker and more useful promise: of the 300 genes on your list, about 15 are wrong, rather than none of them is.</p>
+<p>Every gene is a test, so the problem from the first chapter returns. Dividing the threshold by twenty thousand is usually too strict here, because unlike a genome scan you expect many genes to have really changed. The standard instead controls the share of false discoveries among the genes you report, which is a weaker and more useful promise: of the 300 genes on your list, about 15 are wrong on average, rather than none of them is.</p>
 {{M:diff}}
 {{Q:vol}}
-</section>
+</section></adv>
 
 <section id="cells">
 <h2>Bulk and single cell</h2>
@@ -59,6 +59,35 @@ The mixture demo is arithmetic on invented cell counts. -->
 <p>If you want to know whether a gene responds to a drug in a tissue, bulk is accurate and cheap. If you want to know which cells respond, bulk cannot answer at any depth.</p>
 {{M:cells}}
 {{Q:mixq}}
+</section>
+
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-array">Microarray or RNA-seq?</h3>
+<p>A team studies a fungus whose genome nobody has read. It wants to find all genes that are switched on under heat. Which method can it use, and why?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>A microarray has probes for known sequences. Here nothing is known.</li><li>RNA-seq reads whatever RNA is there, also new genes.</li><li>It also has a wider range, from very rare to very frequent RNAs.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Microarrays are not useless. For known genes and many samples they are cheap and well understood.</p></div>
+{{Q:p_array}}
+
+<h3 id="p-mix">Two kinds of cells</h3>
+<p>A tissue has $30\%$ cells of type 1 with $20$ copies of an RNA, and $70\%$ of type 2 with $2$ copies. What does the bulk measurement give? In a diseased tissue it gives $11$. Did the cells change?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Bulk: $0.3\cdot20+0.7\cdot2=7.4$.</li><li>$11$ could mean that the cells use the gene more.</li><li>It could also mean that there are more cells of type 1: with a share $p$, $20p+2(1-p)=11$ gives $p=0.5$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>A bulk change can come from the cells or from their number. The measurement alone cannot tell.</p></div>
+{{Q:p_mix}}
+
+<h3 id="p-repeat">Why repeat an experiment?</h3>
+<p>Each condition was measured once. One gene has $100$ reads in one and $200$ in the other. Is it switched on more?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Perhaps. But nobody knows how much this gene varies between two samples of the same condition.</li><li>Without repeats, the difference cannot be compared with chance.</li><li>Three or more samples for each condition show the usual scatter.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Reading the same sample more deeply is not a repeat. It does not show how samples differ.</p></div>
+{{Q:p_repeat}}
+
+<h3 id="p-files">Which file is it?</h3>
+<p>A machine delivers reads with a quality value for each letter. A program then finds the place of each read in the genome, and another counts the reads in each gene. What are the three results called?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Reads with quality values: FASTQ.</li><li>Reads with their places: SAM, or BAM in compressed form.</li><li>A table with genes and counts.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The FASTQ file is the raw data. Keep it, everything else can be computed again.</p></div>
+{{Q:p_files}}
 </section>
 
 <section id="cases">

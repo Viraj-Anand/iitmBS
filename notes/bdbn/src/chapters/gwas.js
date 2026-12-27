@@ -27,7 +27,7 @@
     slider('Allele frequency in cases',0.05,0.95,.01,pc,v=>(100*v).toFixed(0)+'%',v=>{pc=v;draw()}),
     slider('Allele frequency in controls',0.05,0.95,.01,pk,v=>(100*v).toFixed(0)+'%',v=>{pk=v;draw()}),T,m,
     row(btn('The worked example',()=>set(1000,.60,.50)),btn('A small effect',()=>set(1000,.52,.50),'btn quiet'),btn('A small effect, big study',()=>set(20000,.52,.50),'btn quiet')));
-  function set(n,a,b){nC=n;pc=a;pk=b;const L=$$('#d-table .sl');L[0].set(n);L[1].set(a);L[2].set(b);draw()}draw();
+  function set(n,a,b){nC=n;pc=a;pk=b;const L=$$('.sl',body('d-table'));L[0].set(n);L[1].set(a);L[2].set(b);draw()}draw();
 })();
 
 /* A Manhattan plot you control */
@@ -69,7 +69,7 @@
   body('d-man').append(pic,slider('People in the study',500,200000,500,N,v=>v>=1000?(v/1000).toFixed(v>=1e5?0:1)+'k':String(v),v=>{N=v;draw()}),
     slider('Size of the real effect',0.01,0.2,.005,eff,v=>v.toFixed(3),v=>{eff=v;draw()}),T,m,
     row(btn('A small early study',()=>set(2000,.08)),btn('A modern cohort',()=>set(100000,.08),'btn quiet')));
-  function set(n,e){N=n;eff=e;const L=$$('#d-man .sl');L[0].set(n);L[1].set(e);draw()}draw();
+  function set(n,e){N=n;eff=e;const L=$$('.sl',body('d-man'));L[0].set(n);L[1].set(e);draw()}draw();
 })();
 
 /* A hit that is not there: population stratification */

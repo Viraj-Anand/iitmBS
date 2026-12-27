@@ -74,7 +74,7 @@
     slider('False discovery rate allowed',0.01,0.3,.01,alpha,v=>v.toFixed(2),v=>{alpha=v;draw()}),
     slider('Genes that really changed',0,600,10,nTrue,v=>String(v),v=>{nTrue=v;draw()}),T,m,
     row(btn('The usual settings',()=>set(1,.05,120)),btn('Nothing really changed',()=>set(1,.05,0),'btn quiet')));
-  function set(a,b,c){lfc=a;alpha=b;nTrue=c;const L=$$('#d-vol .sl');L[0].set(a);L[1].set(b);L[2].set(c);draw()}draw();
+  function set(a,b,c){lfc=a;alpha=b;nTrue=c;const L=$$('.sl',body('d-vol'));L[0].set(a);L[1].set(b);L[2].set(c);draw()}draw();
 })();
 
 /* The average and the mixture */

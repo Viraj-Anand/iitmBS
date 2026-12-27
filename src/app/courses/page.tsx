@@ -1,5 +1,5 @@
 import { CourseCatalog } from "@/components/course-catalog";
-import { loadCatalog, summaries } from "@/lib/content";
+import { loadCatalog, loadCourses, loadTerm, summaries } from "@/lib/content";
 
 export const metadata = {
   title: "All IIT Madras BS courses",
@@ -7,5 +7,11 @@ export const metadata = {
 };
 
 export default function CoursesPage() {
-  return <CourseCatalog sections={loadCatalog().sections} summaries={summaries()} />;
+  const running = loadTerm().courses;
+  const away: Record<string, string> = {};
+  loadCourses().forEach((course) => {
+    if (running[course.code] || course.kind === "project") return;
+    away[course.code] = /not introduced/i.test(course.term) ? "Not introduced yet" : /discontinued/i.test(course.term) ? "Discontinued" : "Not running this term";
+  });
+  return <CourseCatalog sections={loadCatalog().sections} summaries={summaries()} away={away} />;
 }

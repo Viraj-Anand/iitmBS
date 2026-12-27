@@ -10,52 +10,35 @@ import type { CatalogGroup, CatalogSection, CourseSummary } from "@/lib/types";
 
 const STORE = "companion-catalog-view";
 
-type Level = { id: string; name: string; hashes: string[]; columns: { id?: string; title?: string; groups: CatalogGroup[] }[] };
+type Level = { id: string; name: string; hashes: string[]; columns?: { id?: string; title?: string; groups: CatalogGroup[] }[]; groups?: CatalogGroup[] };
 
 /** Foundation courses side by side: each course on the left leads to the one beside it. */
 const FOUNDATION: [string[], string[]] = [["MA1002", "HS1001", "MA1001", "CS1001"], ["MA1004", "HS1002", "MA1003", "CS1002"]];
 const NAMES: Record<string, string> = { foundation: "Foundation", bsc: "BSc degree", bs: "BS degree", pgd: "PG diploma", mtech: "MTech" };
 
-/** Puts groups one after the other into the column that is shorter so far. */
-function balance(groups: CatalogGroup[]) {
-  const columns: CatalogGroup[][] = [[], []], size = [0, 0];
-  [...groups].sort((a, b) => b.codes.length - a.codes.length).forEach((group) => {
-    const k = size[1] < size[0] ? 1 : 0;
-    columns[k].push(group);
-    size[k] += group.codes.length + 1.5;
-  });
-  return columns.map((groups) => ({ groups }));
-}
-
-function halves(codes: string[]) {
-  const n = Math.ceil(codes.length / 2);
-  return [codes.slice(0, n), codes.slice(n)];
-}
-
-function buildLevels(sections: CatalogSection[]): Level[] {
+/** Foundation and Diploma have two fixed columns. Every other level is a list of groups, each as wide as the page. */
+function buildLevels(sections: CatalogSection[], away: Record<string, string>): Level[] {
   const levels: Level[] = [];
   const diploma = sections.filter((section) => section.id.startsWith("diploma-"));
   sections.forEach((section) => {
-    const all = section.groups.flatMap((group) => group.codes);
+    const name = NAMES[section.id] || section.title;
     if (diploma.includes(section)) {
       if (section !== diploma[0]) return;
       levels.push({ id: "diploma", name: "Diploma", hashes: ["diploma", ...diploma.map((part) => part.id)], columns: diploma.map((part) => ({ id: part.id, title: part.title.replace(/^Diploma in /, ""), groups: part.groups })) });
-      return;
+    } else if (section.id === "foundation") {
+      const all = section.groups.flatMap((group) => group.codes), known = FOUNDATION.flat(), rest = all.filter((code) => !known.includes(code));
+      levels.push({ id: section.id, name, hashes: [section.id], columns: FOUNDATION.map((codes, k) => ({ groups: [{ title: null, codes: [...codes.filter((code) => all.includes(code)), ...(k ? [] : rest)] }] })) });
+    } else {
+      // Courses that run this term come first.
+      levels.push({ id: section.id, name, hashes: [section.id], groups: section.groups.map((group) => ({ ...group, codes: [...group.codes].sort((a, b) => Number(!!away[a]) - Number(!!away[b])) })) });
     }
-    let columns: Level["columns"];
-    if (section.id === "foundation") {
-      const known = FOUNDATION.flat(), rest = all.filter((code) => !known.includes(code));
-      columns = FOUNDATION.map((codes, k) => ({ groups: [{ title: null, codes: [...codes.filter((code) => all.includes(code)), ...(k ? [] : rest)] }] }));
-    } else if (section.groups.length === 2) columns = section.groups.map((group) => ({ groups: [group] }));
-    else if (section.groups.length > 2) columns = balance(section.groups);
-    else columns = halves(all).map((codes, k) => ({ groups: [{ title: k ? null : section.groups[0].title, codes }] }));
-    levels.push({ id: section.id, name: NAMES[section.id] || section.title, hashes: [section.id], columns: columns.filter((column) => column.groups.some((group) => group.codes.length)) });
   });
   return levels;
 }
 
-export function CourseCatalog({ sections, summaries }: { sections: CatalogSection[]; summaries: CourseSummary[] }) {
-  const levels = useMemo(() => buildLevels(sections), [sections]);
+/** away: why a course cannot be taken this term, by course code. */
+export function CourseCatalog({ sections, summaries, away }: { sections: CatalogSection[]; summaries: CourseSummary[]; away: Record<string, string> }) {
+  const levels = useMemo(() => buildLevels(sections, away), [sections, away]);
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(levels[0].id);
   const [restoreY, setRestoreY] = useState<number | null>(null);
@@ -105,22 +88,25 @@ export function CourseCatalog({ sections, summaries }: { sections: CatalogSectio
   const searching = !!q.trim();
   const hits = searching ? levels.map((level) => ({
     name: level.name,
-    codes: level.columns.flatMap((column) => column.groups.flatMap((group) => group.codes.filter((code) => {
+    codes: (level.columns || [{ title: "", groups: level.groups || [] }]).flatMap((column) => column.groups.flatMap((group) => group.codes.filter((code) => {
       const course = byCode[code];
       return course && matchesQuery(q, indexText(`${course.code} ${decodeText(course.title)} ${course.program}`, `${level.name} ${column.title || ""} ${group.title || ""}`));
     }))),
   })).filter((level) => level.codes.length) : [];
   const current = levels.find((level) => level.id === open) || levels[0];
 
-  const rows = (codes: string[]) => (
-    <ul className="divide-y divide-line">
+  const rows = (codes: string[], wide = false) => (
+    <ul className={`-mb-px grid ${wide ? "md:grid-cols-2" : ""}`}>
       {codes.filter((code) => byCode[code]).map((code) => {
         const course = byCode[code];
         return (
-          <li key={code} className="flex items-center gap-3 pr-4 hover:bg-hover">
+          <li key={code} className={`flex items-center gap-3 border-b border-line pr-4 hover:bg-hover ${wide ? "md:odd:border-r md:last:odd:col-span-2 md:last:odd:border-r-0" : ""}`}>
             <Link href={`/courses/${course.stem}`} onClick={remember} className="group flex min-h-14 min-w-0 flex-1 items-center gap-4 py-3 pl-5">
               <span className="mono w-[4.25rem] shrink-0 text-xs text-accent">{course.code}</span>
-              <span className="min-w-0 flex-1 leading-snug text-ink group-hover:text-accent">{decodeText(course.title)}</span>
+              <span className="min-w-0 flex-1 leading-snug">
+                <span className={`group-hover:text-accent ${away[code] ? "text-muted" : "text-ink"}`}>{decodeText(course.title)}</span>
+                {away[code] && <span className="block text-xs text-muted">{away[code]}</span>}
+              </span>
               <span className="hidden shrink-0 text-xs text-muted sm:inline">{course.credits} cr</span>
             </Link>
             <span className="flex w-[4.75rem] shrink-0 justify-end"><SeekLink href={course.seek} code={course.code} /></span>
@@ -142,7 +128,7 @@ export function CourseCatalog({ sections, summaries }: { sections: CatalogSectio
           {hits.map((level) => (
             <section key={level.name} className="panel overflow-hidden">
               <h2 className="border-b border-line px-5 py-3 text-lg">{level.name}</h2>
-              {rows(level.codes)}
+              {rows(level.codes, true)}
             </section>
           ))}
         </div>
@@ -158,19 +144,30 @@ export function CourseCatalog({ sections, summaries }: { sections: CatalogSectio
               ))}
             </div>
           </nav>
-          <div className={`mt-5 grid items-start gap-4 ${current.columns.length > 1 ? "md:grid-cols-2" : ""}`}>
-            {current.columns.map((column, k) => (
-              <div key={`${current.id}-${k}`} id={column.id} className="grid min-w-0 scroll-mt-24 gap-4">
-                {column.title && <h2 className="text-xl">{column.title}</h2>}
-                {column.groups.map((group) => (
-                  <section key={group.title || group.codes[0]} className="panel overflow-hidden">
-                    {group.title && <h3 className="border-b border-line px-5 py-3 text-sm text-muted">{group.title}</h3>}
-                    {rows(group.codes)}
-                  </section>
-                ))}
-              </div>
-            ))}
-          </div>
+          {current.groups ? (
+            <div className="mt-5 grid gap-6">
+              {current.groups.map((group) => (
+                <section key={group.title || current.id}>
+                  {group.title && <h2 className="mb-2.5 text-xl">{group.title}</h2>}
+                  <div className="panel overflow-hidden">{rows(group.codes, true)}</div>
+                </section>
+              ))}
+            </div>
+          ) : (
+            <div className="mt-5 grid items-start gap-4 md:grid-cols-2">
+              {current.columns?.map((column, k) => (
+                <div key={`${current.id}-${k}`} id={column.id} className="grid min-w-0 scroll-mt-24 gap-4">
+                  {column.title && <h2 className="text-xl">{column.title}</h2>}
+                  {column.groups.map((group) => (
+                    <section key={group.title || group.codes[0]} className="panel overflow-hidden">
+                      {group.title && <h3 className="border-b border-line px-5 py-3 text-sm text-muted">{group.title}</h3>}
+                      {rows(group.codes)}
+                    </section>
+                  ))}
+                </div>
+              ))}
+            </div>
+          )}
         </>
       )}
     </div>

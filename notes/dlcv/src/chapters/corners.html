@@ -50,6 +50,35 @@ Scale of a disc: normalised LoG response sigma^2 |∇²G * I| at the centre is l
 <p>Another way to find patches needs no blur. Turn the picture into black and white with a threshold, and raise it from 0 to 255. Dark areas appear, grow and merge. Most of them change all the time. An area whose size hardly changes over many thresholds is a <b>maximally stable extremal region</b> (MSER): a dark letter on a white sign, for example. These regions may have any shape. If the camera looks from the side, the region is squeezed in the same way as the thing itself, so it is found again even then. They are weak in blurred pictures, where no border is sharp.</p>
 {{Q:blobq}}
 </section>
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-har">Corner, edge or nothing</h3>
+<p>In three windows the structure matrix is $M_1=\begin{pmatrix}9&1\\1&8\end{pmatrix}$, $M_2=\begin{pmatrix}20&0\\0&0.5\end{pmatrix}$ and $M_3=\begin{pmatrix}0.3&0\\0&0.2\end{pmatrix}$. Compute $R$ with $k=0.05$ and name each window.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$R_1=(72-1)-0.05\cdot17^2=56.55$. Large and positive: a corner.</li><li>$R_2=10-0.05\cdot20.5^2=-11.01$. Negative: an edge.</li><li>$R_3=0.06-0.05\cdot0.25=0.0475$. Close to 0: an even area.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Forgetting to square the trace. The edge would then look like a corner.</p></div>
+{{Q:p_har}}
+
+<h3 id="p-build">From gradients to the matrix</h3>
+<p>A window holds four pixels with the gradients $(3,0)$, $(0,2)$, $(1,1)$ and $(2,0)$. What is $M$, and is there a corner?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$\sum I_x^2=9+0+1+4=14$, $\sum I_y^2=0+4+1+0=5$, $\sum I_xI_y=0+0+1+0=1$.</li><li>$M=\begin{pmatrix}14&1\\1&5\end{pmatrix}$, $\det=69$, trace $=19$.</li><li>With $k=0.05$: $R=69-18.05=50.95$. Both directions occur, so it is a corner.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Adding up the gradients first and squaring afterwards. Then edges of opposite sign cancel out.</p></div>
+{{Q:p_build}}
+
+<h3 id="p-size">The scale of a blob</h3>
+<p>The Laplacian of Gaussian answers most strongly at $\sigma=6$. How large is the blob? Which $\sigma$ fits after the photo has been halved?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>For a round blob the best $\sigma$ is $r/\sqrt2$. So $r=6\sqrt2\approx8.5$ pixels.</li><li>In the smaller photo the blob has half the radius, and the best $\sigma$ is 3.</li><li>The ratio of the two scales tells the ratio of the sizes, and this is why the point can be found again.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Comparing the plain answers at different scales. They shrink with growing $\sigma$, so one multiplies by $\sigma^2$ first.</p></div>
+{{Q:p_size}}
+
+<h3 id="p-octave">How many blurred pictures?</h3>
+<p>One octave of a scale space is divided into $s=3$ steps. By which factor does $\sigma$ grow from one picture to the next? Which $\sigma$ follow after 1.6?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Over one octave $\sigma$ doubles, so the factor is $2^{1/3}\approx1.26$.</li><li>$1.6$, 2.02, 2.54, $3.2$.</li><li>At 3.2 the picture can be halved, and the next octave begins with the same blurs on a quarter of the pixels.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Growing by equal amounts. Sizes are compared by their ratio, so the steps are factors.</p></div>
+{{Q:p_octave}}
+</section>
+
 <section id="cases">
 <h2>Where it matters</h2>
 <h3 id="stabil">Steady video</h3>

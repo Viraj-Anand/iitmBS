@@ -1,7 +1,7 @@
 /* landing page: every chapter is one way of looking at the same picture */
 const Q={
  image:'What is a picture to a computer?',filters:'What can nine numbers do to a picture?',frequency:'Why do fine patterns turn into false ones?',camera:'How does space become flat?',
- edges:'Where does one thing end and the next begin?',corners:'Which places can be found again?',sift:'How do you describe a place so that a turned photo still fits?',matching:'Do these two photos show the same place?',
+ edges:'Where does one thing end and the next begin?',corners:'Which places can be found again?',sift:'How do you describe a place so that a turned photo still fits?',grouping:'Which pixels belong together?',matching:'Do these two photos show the same place?',
  neural:'How does a network notice its own mistakes?',training:'How do you get down into the valley?',regular:'How do you stop it from learning by heart?',
  cnn:'Why does one small window suffice for the whole picture?',arch:'What happens when you stack a hundred layers?',efficient:'Can a phone do it too?',transfer:'What does it still know in a new world?',explain:'What was it really looking at?',
  boxes:'When is a box good enough?',twostage:'First guess where, then what?',onestage:'Is one look enough?',segment:'Which pixel belongs to whom?',pose:'Where are the elbows, and who is who?',

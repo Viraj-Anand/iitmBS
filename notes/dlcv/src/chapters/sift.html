@@ -45,9 +45,13 @@ US patent 6,711,293 expired March 2020. -->
 <div class="ex"><h4>By hand</h4><p>The picture $\begin{pmatrix}2&1&3\\4&0&1\\1&5&2\end{pmatrix}$ has the integral image $\begin{pmatrix}2&3&6\\6&7&11\\7&13&19\end{pmatrix}$. The lower right block of $2\times2$ pixels is $0+1+5+2=8$. From the table: $19-6-7+2=8$.</p></div>
 <div class="demo" id="d-int"><h4>Any box in four look-ups</h4><p class="hint">Click two corners of a box in the left table. Which four entries of the right table are used?</p><div class="body"></div></div>
 <h3 id="hog">HOG: a description of a whole window</h3>
-<p><b>Histograms of oriented gradients</b> are not tied to keypoints. A window of $64\times128$ pixels is covered with cells of $8\times8$, each with a histogram of 9 directions. Blocks of $2\times2$ cells are normalised together and overlap by one cell. This gives $7\cdot15$ blocks with $4\cdot9$ values each, so 3,780 numbers. With a linear classifier behind it, HOG was the standard way to find pedestrians before deep learning.</p>
+<p><b>Histograms of oriented gradients</b> are not tied to keypoints. A window of $64\times128$ pixels is covered with cells of $8\times8$, each with a histogram of 9 directions. Blocks of $2\times2$ cells are normalised together and overlap by one cell. This gives $7\cdot15$ blocks with $4\cdot9$ values each, so 3,780 numbers. With a linear classifier behind it, HOG was the standard way to find pedestrians before deep learning. The pyramid version (PHOG) cuts the window into $1$, $4$, $16$ … equal parts and joins the histograms of all of them, so that the rough place of each direction is kept.</p>
 <h3 id="lbp">LBP: texture as bits</h3>
 <p>A <b>local binary pattern</b> compares a pixel with its eight neighbours and writes 1 where the neighbour is at least as bright. The eight bits form a number from 0 to 255, and a histogram of these numbers describes a texture. Any change of light that keeps the order of brightness leaves the code unchanged.</p>
+<h3 id="shapec">Shape context: where are the others?</h3>
+<p>Take points along the outline of a shape. For each point count where the other points lie, in 12 directions and 5 rings around it. The rings grow with the logarithm of the distance, so near points are placed exactly and far ones roughly. These 60 counts describe the point by its view of the whole shape. Two points of two shapes fit if their counts are similar. The cost is the chi-squared distance:</p>
+<div class="key">$$C_{ij}=\frac12\sum_{k=1}^{60}\frac{(h_i(k)-h_j(k))^2}{h_i(k)+h_j(k)}$$</div>
+<p>Counting positions relative to the point makes it safe against shifts. Dividing all distances by their mean makes it safe against a change of size.</p>
 <div class="scroll"><table class="nums"><thead><tr><th>Method</th><th>Length</th><th>Compared by</th><th>Good for</th></tr></thead><tbody><tr><td>SIFT</td><td>128 floats</td><td>Euclidean distance</td><td>exact matching</td></tr><tr><td>SURF</td><td>64 floats</td><td>Euclidean distance</td><td>faster matching</td></tr><tr><td>ORB</td><td>256 bits</td><td>Hamming distance</td><td>phones, robots</td></tr><tr><td>HOG</td><td>3,780 floats</td><td>classifier</td><td>a window</td></tr><tr><td>LBP</td><td>up to 256 counts</td><td>histogram distance</td><td>texture</td></tr></tbody></table></div>
 {{M:others}}
 {{Q:intq}}
@@ -55,6 +59,35 @@ US patent 6,711,293 expired March 2020. -->
 {{Q:hogq}}
 {{Q:lbpq}}
 </section>
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-order2">Four stages, what goes in and out</h3>
+<p>Name the four stages of SIFT in order. For each say against which change it protects.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li><b>Extrema in scale space:</b> finds the point and its size. Protects against zooming.</li><li><b>Localisation:</b> places the point between pixels and drops weak and edge-like ones. Protects against noise.</li><li><b>Orientation:</b> the main direction of the gradients around the point. Protects against turning.</li><li><b>Descriptor:</b> 128 numbers, measured relative to size and direction, scaled to length 1. Protects against changes of light and small shifts.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Computing the descriptor before the orientation. Its directions would then be those of the picture and change with every turn.</p></div>
+{{Q:p_order2}}
+
+<h3 id="p-edge2">Keep it or drop it</h3>
+<p>At two candidates the matrix of second derivatives of the difference of Gaussians is $\begin{pmatrix}5&1\\1&4\end{pmatrix}$ and $\begin{pmatrix}12&0\\0&0.5\end{pmatrix}$. Which one passes the edge test with $r=10$?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Limit: $\frac{(r+1)^2}{r}=12.1$.</li><li>First: $\frac{9^2}{20-1}=4.26$. Below the limit, keep.</li><li>Second: $\frac{12.5^2}{6}=26.04$. Above the limit, drop. The curvature is strong in one direction only: an edge.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Dividing the other way round. A large value means that the two curvatures are very different.</p></div>
+{{Q:p_edge2}}
+
+<h3 id="p-len">How long is the descriptor?</h3>
+<p>Someone changes the descriptor to $3\times3$ cells with 12 directions. How many numbers is that? How much memory do 2,000 keypoints need with 4 bytes for each number, compared with normal SIFT?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$3\cdot3\cdot12=108$ numbers instead of $4\cdot4\cdot8=128$.</li><li>$2{,}000\cdot108\cdot4=864{,}000$ bytes.</li><li>Normal: $2{,}000\cdot128\cdot4=1{,}024{,}000$ bytes.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Multiplying the cells by the number of pixels in them. Each cell gives only its histogram.</p></div>
+{{Q:p_len}}
+
+<h3 id="p-chi">Compare two outlines</h3>
+<p>Two points have the shape-context counts $(4,0,2)$ and $(2,2,2)$, shortened to three bins. What does it cost to match them?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Bin 1: $\frac{(4-2)^2}{6}=\frac23$. Bin 2: $\frac{(0-2)^2}{2}=2$. Bin 3: $0$.</li><li>Half of the sum: $\frac12\cdot\frac83=1.333$.</li><li>A difference of 2 weighs more in the bin with few points. That is intended.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Dividing by 0 where both counts are 0. Such bins are left out.</p></div>
+{{Q:p_chi}}
+</section>
+
 <section id="cases">
 <h2>Where it matters</h2>
 <h3 id="rome">Building Rome in a day</h3>

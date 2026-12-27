@@ -11,8 +11,7 @@
 <section id="classic">
 <h2>Before deep learning</h2>
 <h3 id="oldways">Regions that look alike</h3>
-<p>Older methods group pixels without knowing what they show. <b>Thresholds</b> split by brightness. <b>Region growing</b> starts at a seed and adds similar neighbours. The <b>watershed</b> treats the gradient as a landscape and floods it. <b>k-means</b> and <b>mean shift</b> cluster colours. <b>Graph cuts</b> see pixels as nodes and cut where neighbours differ most. <b>Superpixels</b> (SLIC) stop halfway and give a few hundred small, even patches.</p>
-<p>They need no training and still help when the light is controlled. But similarity is not meaning: a shirt with stripes falls apart, and a white cat in snow disappears.</p>
+<p>Older methods group pixels without knowing what they show: by brightness, by flooding, by clusters of colours, or by cutting a graph. They are explained under <a href="grouping.html#flood">Eyes and regions</a>. They need no training and still help when the light is controlled. But similarity is not meaning: a shirt with stripes falls apart, and a white cat in snow disappears.</p>
 {{M:classic}}
 </section>
 <section id="fcn">
@@ -52,9 +51,9 @@
 <h3 id="metrics">IoU and Dice for pixels</h3>
 <p>Per-pixel accuracy misleads. If a tumour covers 1 per cent of the picture, "no tumour" is right for 99 per cent of the pixels. So one compares the sets of pixels, prediction $A$ and truth $B$:</p>
 <div class="key">$$\text{IoU}=\frac{|A\cap B|}{|A\cup B|},\qquad\text{Dice}=\frac{2|A\cap B|}{|A|+|B|}=\frac{2\,\text{IoU}}{1+\text{IoU}}$$</div>
-<p>Dice is never smaller than IoU. Both put two results in the same order for a single picture. <b>mIoU</b> is the mean over the classes.</p>
+<p>Dice is never smaller than IoU. Both put two results in the same order for a single picture. Means over many pictures can differ in order. <b>mIoU</b> is the mean over the classes. If a class is missing both in the truth and in the result, the value is 0 divided by 0, so say how you count this case.</p>
 <h3 id="diceloss">Training for overlap</h3>
-<p>Cross-entropy for each pixel is the basis. With small objects one adds a <b>Dice loss</b>, $1-\frac{2\sum p_ig_i+\epsilon}{\sum p_i+\sum g_i+\epsilon}$ with probabilities $p_i$ and truth $g_i$, or weights the rare class. Dice loss does not care about background that is predicted right, so it cannot be fooled by it.</p>
+<p>Cross-entropy for each pixel is the basis. With small objects one adds a <b>Dice loss</b>, $1-\frac{2\sum p_ig_i+\epsilon}{\sum p_i+\sum g_i+\epsilon}$ with probabilities $p_i$ and truth $g_i$, or weights the rare class. Dice loss does not care about background that is predicted right, so a large background cannot hide a missed object.</p>
 <div class="demo" id="d-dice"><h4>Accuracy against Dice</h4><p class="hint">Predict nothing at all. What does each number say?</p><div class="body"></div></div>
 <h3 id="pq">Panoptic quality</h3>
 <p>A panoptic result must find each object <b>and</b> draw it well. A predicted area and a true one count as a pair (TP) if they have the same class and an IoU above 0.5. Then no area can belong to two pairs. The rest are false alarms (FP) and misses (FN). For each class:</p>
@@ -65,6 +64,35 @@
 {{Q:pqq}}
 {{Q:convq}}
 </section>
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-mets">Three numbers for one mask</h3>
+<p>A picture has 10,000 pixels, 200 of them belong to a tumour. The model marks 150 pixels, 120 of them right. Compute accuracy, IoU and Dice.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$TP=120$, $FP=30$, $FN=80$, $TN=9{,}770$.</li><li>Accuracy: $\frac{9{,}890}{10{,}000}=0.989$. A model that marks nothing has 0.98.</li><li>IoU: $\frac{120}{230}=0.522$. Dice: $\frac{240}{350}=0.686$.</li><li>Test: $\frac{2\cdot0.522}{1.522}=0.686$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Being pleased with 98.9 %. The 9,770 easy background pixels make the number.</p></div>
+{{Q:p_mets}}
+
+<h3 id="p-tconv">Double the map</h3>
+<p>A decoder gets a map of $16\times16$ and should give $32\times32$ with a transposed convolution of kernel 4 and stride 2. Which padding is needed? How many weights does it have for 256 channels in and 128 out, without bias?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$(16-1)\cdot2-2p+4=34-2p=32$, so $p=1$.</li><li>$16\cdot256\cdot128=524{,}288$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Taking padding 0. The map would be $34\times34$ and would not fit the encoder map in the skip connection.</p></div>
+{{Q:p_tconv}}
+
+<h3 id="p-atr">See more without shrinking</h3>
+<p>Three $3\times3$ layers have the dilations 1, 2 and 4. How large is the receptive field? How large would it be without dilation? How many weights are added?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>A kernel with dilation $d$ covers $3+2(d-1)$ pixels: 3, 5, 9.</li><li>Field: $1+2+4+8=15$. Without dilation: 7.</li><li>No weight is added. There are still 9 for each pair of channels.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Using the same dilation again and again. With 2, 2, 2 half of the pixels are never touched, a grid of holes.</p></div>
+{{Q:p_atr}}
+
+<h3 id="p-ious">mean IoU of three classes</h3>
+<p>For three classes the confusion matrix (rows: truth, columns: result) is $\begin{pmatrix}50&5&5\\10&30&0\\0&5&15\end{pmatrix}$. What is the mIoU?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Class 1: $\frac{50}{60+60-50}=0.714$. Class 2: $\frac{30}{40+40-30}=0.6$. Class 3: $\frac{15}{20+20-15}=0.6$.</li><li>Mean: 0.638.</li><li>Pixel accuracy would be $\frac{95}{120}=0.792$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Taking only the row for the denominator. The union is row plus column minus the diagonal.</p></div>
+{{Q:p_ious}}
+</section>
+
 <section id="cases">
 <h2>Where it matters</h2>
 <h3 id="nnunet">The recipe beats the architecture</h3>

@@ -3,10 +3,34 @@ const bxIoU=(a,b)=>{const w=Math.min(a[2],b[2])-Math.max(a[0],b[0]),h=Math.min(a
 (()=>{
   const S0=imScene(144,96),T=imBox(S0,5),V=imView(144,96,'Scene with the true and the predicted box',470),D=el('div',{}),m=say();let B=[50,42,90,78];
   function draw(){const q=(b,c)=>S('rect',{x:b[0],y:b[1],width:b[2]-b[0],height:b[3]-b[1],fill:'none',stroke:`var(${c})`,'stroke-width':1.6}),I=[Math.max(T[0],B[0]),Math.max(T[1],B[1]),Math.min(T[2],B[2]),Math.min(T[3],B[3])],on=I[2]>I[0]&&I[3]>I[1];V.draw(S0.rgb);V.sv.replaceChildren(...(on?[S('rect',{x:I[0],y:I[1],width:I[2]-I[0],height:I[3]-I[1],fill:'var(--g)','fill-opacity':.45})]:[]),q(T,'--b'),q(B,'--o'));
-    const s=b=>(b[2]-b[0])*(b[3]-b[1]),i=on?s(I):0,v=bxIoU(T,B);D.replaceChildren(imDl([['Overlap',String(i)],['Union',`${s(T)} + ${s(B)} − ${i} = ${s(T)+s(B)-i}`],['IoU',v.toFixed(3)]]));
-    m.textContent=Math.abs(v-.5)<.015?'Exactly 0.5: visibly off, yet it often counts as right.':v>.9?'Above 0.9 the boxes look equal.':v>.5?'Counts as found at the usual threshold of 0.5.':v>0?'Not enough: at 0.5 this counts as a wrong detection.':'No overlap: the IoU is 0, however near the box is.'}
-  let drag=null;V.n.style.cssText+=';cursor:move;touch-action:none';const P=e=>{const r=V.n.getBoundingClientRect();return[(e.clientX-r.left)/r.width*144,(e.clientY-r.top)/r.height*96]};V.n.addEventListener('pointerdown',e=>{drag=[...P(e),...B];V.n.setPointerCapture(e.pointerId)});V.n.addEventListener('pointermove',e=>{if(!drag)return;const p=P(e),w=drag[4]-drag[2],h=drag[5]-drag[3],x=Math.max(0,Math.min(144-w,Math.round(drag[2]+p[0]-drag[0]))),y=Math.max(0,Math.min(96-h,Math.round(drag[3]+p[1]-drag[1])));B=[x,y,x+w,y+h];draw();sx.set(x);sy.set(y)});V.n.addEventListener('pointerup',()=>drag=null);V.n.addEventListener('pointercancel',()=>drag=null);
-  const mv=(i,v)=>{const w=B[i+2]-B[i];B[i]=v;B[i+2]=v+w;draw()},sx=slider('Left edge',0,104,1,B[0],v=>String(v),v=>mv(0,v)),sy=slider('Top edge',0,60,1,B[1],v=>String(v),v=>mv(1,v)),sw=slider('Width',10,60,1,40,v=>String(v),v=>{B[2]=Math.min(144,B[0]+v);draw()}),sh=slider('Height',8,60,1,36,v=>String(v),v=>{B[3]=Math.min(96,B[1]+v);draw()});
+    const s=b=>(b[2]-b[0])*(b[3]-b[1]),i=on?s(I):0,v=bxIoU(T,B);D.replaceChildren(imDl([['Overlap',String(i)],['Union',`${s(T)} + ${s(B)} − ${i} = ${s(T)+s(B)-i}`],['IoU',Math.abs(v-.5)<.01&&v!==.5?v.toPrecision(8):v.toFixed(3)]]));
+    m.textContent=v===.5?'Exactly 0.5. This just counts as found.':v>=.5?'At a threshold of 0.5 this counts as found.':v>0?'At a threshold of 0.5 this counts as a wrong detection.':'No overlap: the IoU is 0, however near the box is.';}
+  function setBox(x,y,w,h){
+    const left=Math.max(0,Math.min(144-w,x));
+    const top=Math.max(0,Math.min(96-h,y));
+    B=[left,top,left+w,top+h];
+    for(const [control,value] of [[sx,left],[sy,top],[sw,w],[sh,h]]){
+      control.set(value);
+      $('input',control).setAttribute('aria-valuetext',String(value));
+    }
+    draw();
+  }
+  let drag=null;
+  V.n.style.cssText+=';cursor:move;touch-action:none';
+  const position=e=>{const r=V.n.getBoundingClientRect();return[(e.clientX-r.left)/r.width*144,(e.clientY-r.top)/r.height*96]};
+  V.n.addEventListener('pointerdown',e=>{drag=[...position(e),...B];V.n.setPointerCapture(e.pointerId)});
+  V.n.addEventListener('pointermove',e=>{
+    if(!drag)return;
+    const [x,y]=position(e);
+    setBox(Math.round(drag[2]+x-drag[0]),Math.round(drag[3]+y-drag[1]),drag[4]-drag[2],drag[5]-drag[3]);
+  });
+  V.n.addEventListener('pointerup',()=>drag=null);
+  V.n.addEventListener('pointercancel',()=>drag=null);
+  const width=()=>B[2]-B[0],height=()=>B[3]-B[1],label=v=>String(v);
+  const sx=slider('Left edge',0,134,1,B[0],label,v=>setBox(v,B[1],width(),height()));
+  const sy=slider('Top edge',0,88,1,B[1],label,v=>setBox(B[0],v,width(),height()));
+  const sw=slider('Width',10,60,1,width(),label,v=>setBox(B[0],B[1],v,height()));
+  const sh=slider('Height',8,60,1,height(),label,v=>setBox(B[0],B[1],width(),v));
   body('d-iou').append(V.n,sx,sy,sw,sh,D,m);draw();
 })();
 /* Too many boxes */
@@ -15,7 +39,7 @@ const bxIoU=(a,b)=>{const w=Math.min(a[2],b[2])-Math.max(a[0],b[0]),h=Math.min(a
   const two=S0.rgb.map(ch=>imNew(144,96,(x,y)=>S0.lab[y*144+x]!==5&&x-sh<144&&S0.lab[y*144+x-sh]===5?ch.d[y*144+x-sh]*.8:ch.d[y*144+x]));
   const nms=()=>{let L=box.map(b=>[...b]).sort((a,b)=>b[4]-a[4]);const K=[];while(L.length){const b=L.shift();K.push(b);if(soft)L=L.map(q=>{const o=bxIoU(b,q);return[...q.slice(0,4),q[4]*(o>.2?Math.exp(-o*o/.3):1)]}).filter(q=>q[4]>.35).sort((a,b)=>b[4]-a[4]);else L=L.filter(q=>bxIoU(b,q)<=th)}return K};
   function draw(){const K=nms(),key=new Set(K.map(b=>b.slice(0,4).join()));V.draw(two);V.sv.replaceChildren(...box.map(b=>S('rect',{x:b[0],y:b[1],width:b[2]-b[0],height:b[3]-b[1],fill:'none',stroke:key.has(b.slice(0,4).join())?'var(--o)':'#fff','stroke-width':key.has(b.slice(0,4).join())?1.7:.5,opacity:key.has(b.slice(0,4).join())?1:.65})));ts.hidden=soft;
-    m.textContent=`${box.length} boxes before, ${K.length} after. The two cars overlap with an IoU of ${bxIoU(c1,c2).toFixed(2)}. `+(K.length===2?'One box for each car.':K.length===1?'The second car was deleted as a duplicate.':'Duplicates are left.')}
+    m.textContent=`${box.length} boxes before, ${K.length} after. The two cars overlap with an IoU of ${bxIoU(c1,c2).toFixed(2)}. Look at the boxes that are left. Does each car have one?`}
   const ts=slider('IoU threshold',.05,.95,.05,th,v=>v.toFixed(2),v=>{th=v;draw()});body('d-nms').append(imTabs('Method',['NMS','Soft-NMS'],i=>{soft=!!i;draw()}),V.n,ts,m);draw();
 })();
 /* From a ranked list to AP */

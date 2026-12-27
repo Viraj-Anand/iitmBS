@@ -45,6 +45,35 @@ Order: smooth, gradient magnitude and direction, non-maximum suppression across 
 {{Q:threshq}}
 {{Q:nmsq}}
 </section>
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-sob">Strength and direction</h3>
+<p>Apply the Sobel kernels to the patch $\begin{pmatrix}10&10&10\\10&10&50\\10&50&50\end{pmatrix}$. How strong is the edge, and where does the gradient point?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$I_x=(10-10)+2(50-10)+(50-10)=120$.</li><li>$I_y=(10-10)+2(50-10)+(50-10)=120$.</li><li>Strength: $\sqrt{120^2+120^2}\approx169.7$.</li><li>Direction: $\operatorname{atan2}(120,120)=45°$, to the lower right, because $y$ points down. There it is bright. The edge itself runs across, from the lower left to the upper right.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Giving the direction of the gradient as the direction of the edge. They stand at right angles.</p></div>
+{{Q:p_sob}}
+
+<h3 id="p-nms">Which pixels survive?</h3>
+<p>Across an edge the gradient has the strengths $20, 60, 90, 70, 30$, all in the same direction. Which pixels stay after non-maximum suppression? What if the thresholds are 100 and 50?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Each pixel is compared with its two neighbours <b>along the gradient</b>.</li><li>Only 90 is larger than both neighbours. The others are set to 0.</li><li>With the thresholds 100 and 50 it is a weak edge. It stays only if it is connected to a strong one.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Comparing along the edge. Then a line would lose nearly all its own points.</p></div>
+{{Q:p_nms}}
+
+<h3 id="p-hyst">Follow the weak ones</h3>
+<p>A line of edge pixels has the strengths $130, 80, 60, 70, 40, 75, 65$. Thresholds: 120 and 50. Which pixels does Canny keep?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>130 is strong.</li><li>80, 60 and 70 are weak and connected to it one after the other. They stay.</li><li>40 lies below the low threshold and breaks the line.</li><li>75 and 65 are weak, but no strong pixel is on their side. They are dropped.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Keeping every pixel above the low threshold. A weak pixel needs a connection to a strong one.</p></div>
+{{Q:p_hyst}}
+
+<h3 id="p-log2">Find the zero crossing</h3>
+<p>A row has the values $10, 10, 10, 40, 40, 40$. Compute the second difference $I_{x-1}-2I_x+I_{x+1}$ at the four inner places. Where is the edge?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Second place: $10-20+10=0$. Third: $10-20+40=30$. Fourth: $10-80+40=-30$. Fifth: $0$.</li><li>The sign changes between the third and the fourth place. There is the edge.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Looking for the largest value. The first derivative has its peak at the edge, the second one a change of sign.</p></div>
+{{Q:p_log2}}
+</section>
+
 <section id="cases">
 <h2>Where it matters</h2>
 <h3 id="lanes">Lane lines</h3>

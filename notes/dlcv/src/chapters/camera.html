@@ -15,11 +15,11 @@ Formulas: x = f X/Z + cx; Z = f B / d; depth error dZ = Z^2 / (f B) * dd. Homogr
 <section id="params">
 <h2>From the world to pixels</h2>
 <h3 id="intrinsic">Inside: the camera matrix</h3>
-<p>Pixels are counted from the top left corner, not from the middle, and the focal length is given in pixels. Both go into the <b>intrinsic</b> matrix $K$, with the image centre $(c_x,c_y)$:</p>
-<div class="key">$$\lambda\begin{pmatrix}u\\v\\1\end{pmatrix}=\underbrace{\begin{pmatrix}f&0&c_x\\0&f&c_y\\0&0&1\end{pmatrix}}_{K}\;\big[R\;|\;\mathbf t\big]\begin{pmatrix}X\\Y\\Z\\1\end{pmatrix}$$</div>
+<p>Pixels are counted from the top left corner, not from the middle, and the focal length is given in pixels. Both go into the <b>intrinsic</b> matrix $K$, with the <b>principal point</b> $(c_x,c_y)$, the place where the optical axis meets the picture. It lies near the centre. If the pixels are not square, there are two focal lengths, $f_x$ and $f_y$:</p>
+<div class="key">$$\lambda\begin{pmatrix}u\\v\\1\end{pmatrix}=\underbrace{\begin{pmatrix}f_x&0&c_x\\0&f_y&c_y\\0&0&1\end{pmatrix}}_{K}\;\big[R\;|\;\mathbf t\big]\begin{pmatrix}X\\Y\\Z\\1\end{pmatrix}$$</div>
 <p>The factor $\lambda$ is the depth. Dividing the first two rows by the third performs the projection.</p>
 <h3 id="extrinsic">Outside: rotation and translation</h3>
-<p>The <b>extrinsic</b> part $[R\,|\,\mathbf t]$ says where the camera stands: three numbers for the rotation and three for the shift. Finding $K$ from pictures of a known pattern, such as a chessboard, is <b>calibration</b>. Real lenses also bend straight lines near the border, and a few more numbers describe this distortion.</p>
+<p>The <b>extrinsic</b> part $[R\,|\,\mathbf t]$ turns places in the world into places as the camera sees them: three numbers for the rotation and three for the shift. The camera itself stands at $-R^\top\mathbf t$. Finding $K$ from pictures of a known pattern, such as a chessboard, is <b>calibration</b>. Real lenses also bend straight lines near the border, and a few more numbers describe this distortion.</p>
 {{M:params}}
 {{Q:kq}}
 </section>
@@ -35,9 +35,9 @@ Formulas: x = f X/Z + cx; Z = f B / d; depth error dZ = Z^2 / (f B) * dd. Homogr
 <section id="stereo">
 <h2>Depth from two pictures</h2>
 <h3 id="disparity">Disparity</h3>
-<p>Put two equal cameras side by side at a distance $B$, the <b>baseline</b>. A near point sits at clearly different places in the two pictures, a far one at almost the same. This shift is the <b>disparity</b> ($d$):</p>
+<p>Put two equal cameras side by side at a distance $B$, the <b>baseline</b>, both looking straight ahead. A near point sits at clearly different places in the two pictures, a far one at almost the same. This shift is the <b>disparity</b> ($d$):</p>
 <div class="key">$$d=x_{\text{left}}-x_{\text{right}}=\frac{f\,B}{Z}\qquad\Rightarrow\qquad Z=\frac{f\,B}{d}$$</div>
-<p>The mountain has disparity 0. An error of one pixel in $d$ matters little nearby and very much far away, because the error of the depth grows with the square of the distance:</p>
+<p>The disparity of a far mountain is almost 0. An error of one pixel in $d$ matters little nearby and very much far away, because the error of the depth grows with the square of the distance:</p>
 <div class="key">$$\Delta Z\approx\frac{Z^2}{f\,B}\,\Delta d$$</div>
 <div class="demo" id="d-stereo"><h4>Depth from two pictures</h4><p class="hint">At which distance does an error of one pixel become larger than two metres?</p><div class="body"></div></div>
 <h3 id="epipolar">Where to search</h3>

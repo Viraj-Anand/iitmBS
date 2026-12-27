@@ -58,7 +58,7 @@ Counts: LSTM 4 (n_h (n_x + n_h) + n_h): n_x 32, n_h 64 gives 24,832. GRU 3 of th
 {{M:gru}}
 {{Q:gruq}}
 </section>
-<section id="decode">
+<adv><section id="decode">
 <h2>Producing a sequence</h2>
 <h3 id="teacher">Teacher forcing</h3>
 <p>When an RNN writes a caption, each word it gives becomes the next input. In training one feeds the true previous word instead (<b>teacher forcing</b>). This is quick and stable, but the network never practises going on after its own mistakes.</p>
@@ -67,7 +67,42 @@ Counts: LSTM 4 (n_h (n_x + n_h) + n_h): n_x 32, n_h 64 gives 24,832. GRU 3 of th
 <div class="demo" id="d-samp"><h4>Choosing the next word</h4><p class="hint">Set k = 1. What is left of the randomness?</p><div class="body"></div></div>
 {{M:decode}}
 {{Q:topkq}}
+</section></adv>
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-step2">One step through an LSTM</h3>
+<p>The gates of an LSTM cell are $f=0.8$, $i=0.5$ and $o=0.6$. The old state is $c=2$, the candidate $\tilde c=-1$. What are the new state and the output?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$c'=0.8\cdot2+0.5\cdot(-1)=1.1$.</li><li>$h=0.6\cdot\tanh(1.1)=0.6\cdot0.800=0.480$.</li><li>The state can grow beyond 1. The output cannot.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Applying tanh to the new state itself. It is used only for the output, and the lane of the state stays free.</p></div>
+{{Q:p_step2}}
+
+<h3 id="p-gru2">One step through a GRU</h3>
+<p>A GRU has $h=0.5$, $z=0.25$ and the candidate $\tilde h=-0.9$. What is the new state? Which value of $z$ would keep the old state unchanged?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$h'=(1-0.25)\cdot0.5+0.25\cdot(-0.9)=0.375-0.225=0.15$.</li><li>$z=0$ keeps everything. $z=1$ replaces everything.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Mixing up the roles. Some libraries write $z$ where this formula has $1-z$, so check it before you read a value.</p></div>
+{{Q:p_gru2}}
+
+<h3 id="p-count2">Count the weights</h3>
+<p>Input size 32, hidden size 64, one bias for each block. How many weights does a plain RNN have, an LSTM and a GRU?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>One block: $64\cdot(64+32+1)=6208$.</li><li>RNN: 1 block. LSTM: 4 blocks, 24,832. GRU: 3 blocks, 18,624.</li><li>The length of the sequence does not appear. The same weights serve every step.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Multiplying by the number of steps.</p></div>
+{{Q:p_count2}}
+
+<h3 id="p-vanish3">How far does it reach?</h3>
+<p>In a plain RNN each step multiplies the gradient by about 0.9 in one network and by 1.1 in another. What is left after 50 steps? What helps in each case?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$0.9^{50}=0.0052$ and $1.1^{50}=117$.</li><li>Vanishing: gates (LSTM, GRU), a good start such as the identity matrix, shorter ways through attention.</li><li>Exploding: cut the gradient to a largest length (clipping).</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Using clipping against vanishing gradients. It makes long gradients shorter and does nothing for short ones.</p></div>
+{{Q:p_vanish3}}
+
+<h3 id="p-match2">Input and output</h3>
+<p>Which pattern fits: (a) a film review gives good or bad, (b) a photo gives a sentence, (c) each frame of a film gets a label, (d) a sentence is translated?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>(a) many to one: read everything, then answer once.</li><li>(b) one to many: the picture starts the network, and it writes word by word.</li><li>(c) many to many, step by step.</li><li>(d) many to many with an encoder and a decoder: first read all, then write. The lengths may differ.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Using pattern (c) for translation. The first word of the answer may depend on the last word of the question.</p></div>
+{{Q:p_match2}}
 </section>
+
 <section id="cases">
 <h2>Where it matters</h2>
 <h3 id="hand">Reading handwriting</h3>

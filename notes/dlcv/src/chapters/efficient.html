@@ -52,6 +52,35 @@ Checks: 64 -> 128, k 3: 576 + 8192 = 8768. 32 -> 64: 288 + 2048 = 2336. D_F=10, 
 {{M:scale}}
 {{Q:compq}}
 </section>
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-dw2">Split the filter in two</h3>
+<p>A layer turns 64 channels into 128 with $3\times3$ filters on a map of $14\times14$, no bias. Compare weights and multiplications of the normal layer with those of a depthwise layer followed by a $1\times1$ layer.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Normal: $9\cdot64\cdot128=73{,}728$ weights.</li><li>Depthwise: $9\cdot64=576$. Pointwise: $64\cdot128=8{,}192$. Together $8{,}768$.</li><li>Multiplications: times $196$ places, 14,450,688 against 1,718,528.</li><li>The ratio is $\frac1{128}+\frac19=0.119$, about one eighth.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Multiplying the two parts. They run one after the other, so they add up.</p></div>
+{{Q:p_dw2}}
+
+<h3 id="p-group2">Groups and mixing</h3>
+<p>A $3\times3$ layer with 96 channels in and 96 out is split into 4 groups. How many weights are left? Why does ShuffleNet mix the channels afterwards?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Each group has 24 in and 24 out: $9\cdot24\cdot24=5{,}184$. Four groups: 20,736.</li><li>Without groups: 82,944. So groups divide the weights by their number.</li><li>A group never sees the channels of the others. Shuffling hands each group in the next layer some channels of all groups.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Dividing by the square of the number of groups. Each group has $\frac1{16}$ of the weights, but there are four of them.</p></div>
+{{Q:p_group2}}
+
+<h3 id="p-comp2">Scale all three</h3>
+<p>A network is scaled with $\alpha=1.2$ (depth), $\beta=1.1$ (width) and $\gamma=1.15$ (resolution). By what factor do the operations grow for $\phi=1$ and $\phi=3$?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Depth counts once, width and resolution twice: $1.2\cdot1.1^2\cdot1.15^2=1.92$.</li><li>$\phi=3$: $1.92^3\approx7.1$.</li><li>The three numbers were chosen so that each step of $\phi$ about doubles the work.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Letting width count once. A layer has channels on both sides.</p></div>
+{{Q:p_comp2}}
+
+<h3 id="p-se2">The price of a gate</h3>
+<p>A squeeze-and-excitation block sits on a layer with 256 channels and reduces by 16. How many weights does it add, without bias? What does it do with a gate value of 0.1?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$256\to16\to256$: $256\cdot16+16\cdot256=8{,}192$.</li><li>A $3\times3$ layer with 256 channels has 589,824 weights, so this is about 1.4 % more.</li><li>The whole channel is multiplied by 0.1, at every place alike. The block decides which channels matter for this picture.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Thinking that the gate chooses places. It has one number for each channel.</p></div>
+{{Q:p_se2}}
+</section>
+
 <section id="cases">
 <h2>Where it matters</h2>
 <h3 id="macs2">Few MACs, still slow</h3>

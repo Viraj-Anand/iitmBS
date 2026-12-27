@@ -13,7 +13,7 @@ alpha-bar at t=1000 for the linear schedule: 4.04e-5. 512*512*3/(64*64*4) = 48. 
 <h3 id="jump">Jump to any step</h3>
 <p>Many small normal steps make one large normal step. With $\alpha_t=1-\beta_t$ and $\bar\alpha_t=\alpha_1\alpha_2\cdots\alpha_t$ you get to step $t$ at once:</p>
 <div class="key">$$\mathbf x_t=\sqrt{\bar\alpha_t}\,\mathbf x_0+\sqrt{1-\bar\alpha_t}\,\boldsymbol\epsilon,\qquad\boldsymbol\epsilon\sim\mathcal N(0,I)$$</div>
-<p>The squares of the two factors add up to 1, so the overall spread stays the same.</p>
+<p>The squares of the two factors add up to 1, so a picture with variance 1 keeps variance 1.</p>
 <div class="ex"><h4>Three steps</h4><p>$\beta=0.1,\ 0.2,\ 0.3$ gives $\alpha=0.9,\ 0.8,\ 0.7$ and $\bar\alpha_3=0.504$. The picture has the factor $\sqrt{0.504}=0.71$ and the noise $\sqrt{0.496}=0.70$.</p></div>
 <div class="demo" id="d-noise2"><h4>Drown a picture in noise</h4><p class="hint">At which step do you lose the house? At which one the last trace of the scene?</p><div class="body"></div></div>
 {{M:fwd}}
@@ -25,7 +25,7 @@ alpha-bar at t=1000 for the linear schedule: 4.04e-5. 512*512*3/(64*64*4) = 48. 
 <h3 id="simple">A very simple loss</h3>
 <p>Choose a picture, a random step $t$ and random noise $\boldsymbol\epsilon$. Mix them to $\mathbf x_t$. A network gets $\mathbf x_t$ and $t$ and must say which noise was added:</p>
 <div class="key">$$\mathcal L=\mathbb E_{\mathbf x_0,\,t,\,\boldsymbol\epsilon}\;\big\lVert\boldsymbol\epsilon-\boldsymbol\epsilon_\theta(\mathbf x_t,t)\big\rVert^2$$</div>
-<p>This is ordinary regression: no opponent as in a GAN, no collapse. It comes from the same lower bound as the VAE, with the noisy pictures as codes and an encoder that is fixed. The network is a <b>U-Net</b> with attention or, more and more often, a transformer on patches (<b>DiT</b>). One network serves all steps and gets $t$ as an additional input.</p>
+<p>This is ordinary regression, without an opponent as in a GAN. It is a simplified form of the lower bound known from the VAE: the weights for the single steps are left out. The noisy pictures play the part of the codes, and the encoder is fixed. The network is a <b>U-Net</b> with attention or, more and more often, a transformer on patches (<b>DiT</b>). One network serves all steps and gets $t$ as an additional input.</p>
 <p>From the noise follows a guess of the clean picture: $\hat{\mathbf x}_0=(\mathbf x_t-\sqrt{1-\bar\alpha_t}\,\boldsymbol\epsilon_\theta)/\sqrt{\bar\alpha_t}$. For large $t$ this guess is a blurred mean of everything possible.</p>
 {{M:train2}}
 {{Q:x0q}}
@@ -37,7 +37,7 @@ alpha-bar at t=1000 for the linear schedule: 4.04e-5. 512*512*3/(64*64*4) = 48. 
 <div class="key">$$\mathbf x_{t-1}=\frac1{\sqrt{\alpha_t}}\Big(\mathbf x_t-\frac{\beta_t}{\sqrt{1-\bar\alpha_t}}\,\boldsymbol\epsilon_\theta(\mathbf x_t,t)\Big)+\sigma_t\mathbf z$$</div>
 <p>Why not remove all the noise at once? Because the guess from far away is only a mean. After a small step it can be corrected. First the layout appears, then the details.</p>
 <h3 id="ddim">Fewer steps</h3>
-<p><b>DDIM</b> leaves out the fresh noise: guess the clean picture, then mix it with the same guessed noise at the next lower level. The way becomes deterministic, and one can jump over steps. Instead of 1,000 passes 20 to 50 are enough. Better solvers and <b>distillation</b>, where a student learns to do several steps in one, bring it down to between one and eight.</p>
+<p><b>DDIM</b> leaves out the fresh noise: guess the clean picture, then mix it with the same guessed noise at the next lower level. From the same starting noise it always gives the same picture, and one can jump over steps. Instead of 1,000 passes, 20 to 50 often do. Better solvers and <b>distillation</b>, where a student learns to do several steps in one, bring it down to between one and eight.</p>
 <div class="demo" id="d-rev"><h4>From noise to data</h4><p class="hint">Let 400 points of noise wander to the data. How few steps are enough? What does strong guidance do?</p><div class="body"></div></div>
 {{M:rev}}
 {{Q:revq}}
@@ -60,11 +60,47 @@ alpha-bar at t=1000 for the linear schedule: 4.04e-5. 512*512*3/(64*64*4) = 48. 
 <p>A picture of $512\times512$ pixels has 786,432 numbers, and most of them are fine texture. <b>Latent diffusion</b> (the basis of Stable Diffusion) first squeezes the picture with a VAE to $64\times64\times4=16{,}384$ numbers, 48 times fewer. The diffusion runs there, and the decoder makes pixels of the result.</p>
 <h3 id="text">From words to pictures</h3>
 <p>A text encoder turns the words into vectors. In every block cross-attention lets the places of the picture ask the words: queries from the picture, keys and values from the text. Further inputs can be added in the same way, such as edges or a pose with ControlNet.</p>
-<h3 id="flowm">Flow matching</h3>
-<p>Many newer models learn a straight way. Mix $\mathbf x_t=(1-t)\,\mathbf x_0+t\,\boldsymbol\epsilon$ with $t$ between 0 and 1, and let the network predict the direction $\mathbf v=\boldsymbol\epsilon-\mathbf x_0$. The loss is just as simple, the way is less curved, and fewer steps are needed.</p>
 {{M:latent}}
 {{Q:latq}}
+<adv><h3 id="flowm">Flow matching</h3>
+<p>Many newer models learn a straight way. Mix $\mathbf x_t=(1-t)\,\mathbf x_0+t\,\boldsymbol\epsilon$ with $t$ between 0 and 1, and let the network predict the direction $\mathbf v=\boldsymbol\epsilon-\mathbf x_0$. The loss is just as simple, the way is less curved, and fewer steps are needed.</p>
+</adv>
 </section>
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-jump2">Straight to step t</h3>
+<p>The schedule has $\beta_1=0.1$, $\beta_2=0.2$ and $\beta_3=0.3$. What is $\bar\alpha_3$? What becomes of a pixel with value 0.8 at step 3 with the noise $\epsilon=0.5$?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$\bar\alpha_3=0.9\cdot0.8\cdot0.7=0.504$.</li><li>$x_3=\sqrt{0.504}\cdot0.8+\sqrt{0.496}\cdot0.5=0.920$.</li><li>There is no need to go through steps 1 and 2.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Adding the $\beta$ values. The factors $1-\beta$ are multiplied.</p></div>
+{{Q:p_jump2}}
+
+<h3 id="p-undo">Guess the clean picture</h3>
+<p>At a step with $\bar\alpha=0.36$ a pixel is $x_t=0.5$, and the network predicts the noise 0.25. Which clean value does this mean?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$\hat x_0=\frac{x_t-\sqrt{1-\bar\alpha}\,\hat\epsilon}{\sqrt{\bar\alpha}}=\frac{0.5-0.8\cdot0.25}{0.6}=0.5$.</li><li>Close to the start of the way back, $\bar\alpha$ is tiny and the division enlarges every error of the network. So the guess is refined in many steps.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Swapping the two roots. $\sqrt{\bar\alpha}$ belongs to the picture.</p></div>
+{{Q:p_undo}}
+
+<h3 id="p-simple2">One training step</h3>
+<p>Describe one training step of a diffusion model. What is the loss for the true noise $(0.5,-1)$ and the prediction $(0.3,-0.6)$?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Take a picture, draw a step $t$ at random and draw noise $\epsilon$.</li><li>Mix $\mathbf x_t$ directly from both, and let the network predict the noise from $\mathbf x_t$ and $t$.</li><li>Loss: $\frac{0.2^2+0.4^2}2=0.1$ (mean squared error).</li><li>No chain of steps is needed in training. That comes only when drawing.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Comparing with the clean picture. The target of this form is the noise.</p></div>
+{{Q:p_simple2}}
+
+<h3 id="p-cfg2">Follow the text more</h3>
+<p>For one pixel the network predicts the noise 0.2 without the text and 0.5 with it. What does classifier-free guidance give for $w=1$, $w=3$ and $w=7.5$? What is the price of a large $w$?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$\epsilon_u+w(\epsilon_c-\epsilon_u)=0.2+0.3w$: $0.5$, $1.1$, $2.45$.</li><li>$w=1$ is the plain conditional model, larger values go beyond it.</li><li>Pictures follow the text better but differ less from each other, and colours become too strong. Each step also needs two passes.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Taking a mean of the two. The step goes past the conditional prediction. Some papers write $1+w$ in place of $w$, so check the form.</p></div>
+{{Q:p_cfg2}}
+
+<h3 id="p-lat2">Work in the small space</h3>
+<p>A picture of $512\times512\times3$ is encoded into $64\times64\times4$. By what factor are there fewer numbers? How many tokens does the attention have at full size and in the small space, and how do the scores compare?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>786,432 against 16,384: 48 times fewer.</li><li>Places: 262,144 against 4096, 64 times fewer.</li><li>Scores: $64^2=4{,}096$ times fewer.</li><li>The autoencoder was trained before. The diffusion runs only in the small space, and the decoder is used once at the end.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Thinking that the small space is a small picture. It is a code, and only the decoder can turn it into pixels.</p></div>
+{{Q:p_lat2}}
+</section>
+
 <section id="cases">
 <h2>Where it matters</h2>
 <h3 id="memor">Pictures it knows by heart</h3>

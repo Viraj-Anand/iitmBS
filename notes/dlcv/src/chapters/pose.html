@@ -8,7 +8,7 @@ OKS = mean exp(-d^2 / (2 s^2 k^2)). MOTA = 1 - (FN+FP+IDSW)/GT. -->
 <p>A heatmap fits a convolution, because nearby places get similar answers. And it can express doubt: two bright spots mean "left or right wrist, I am not sure".</p>
 <div class="demo" id="d-heat"><h4>A joint as a heatmap</h4><p class="hint">Cover the joint. Does the single coordinate tell you that the network is guessing?</p><div class="body"></div></div>
 <h3 id="tdbu">Top-down or bottom-up</h3>
-<p><b>Top-down</b>: detect each person, cut out the box, find the joints inside. It is exact, but the time grows with the number of people, and a missed box is a missed person. <b>Bottom-up</b>: find all joints of all people at once, then sort them to persons. OpenPose learns <b>part affinity fields</b> for this, small arrows that point along each limb and tell which elbow belongs to which shoulder. The time hardly depends on the number of people.</p>
+<p><b>Top-down</b>: detect each person, cut out the box, find the joints inside. Each person is seen in full size, but the time grows with the number of people, and a missed box is a missed person. <b>Bottom-up</b>: find all joints of all people at once, then sort them to persons. OpenPose learns <b>part affinity fields</b> for this, small arrows that point along each limb and tell which elbow belongs to which shoulder. The time grows much more slowly with the number of people.</p>
 <h3 id="oks">How good is a pose?</h3>
 <p>Five pixels of error are little for a person who fills the picture and much for one far away. <b>Object keypoint similarity</b> (OKS) therefore divides the error of each joint ($d_i$) by the size of the person ($s$) and by a constant for the joint ($k_i$), because hips are harder to place than eyes:</p>
 <div class="key">$$\text{OKS}=\frac{\sum_i[v_i>0]\;e^{-d_i^2/(2s^2k_i^2)}}{\sum_i[v_i>0]}$$</div>
@@ -52,7 +52,7 @@ OKS = mean exp(-d^2 / (2 s^2 k^2)). MOTA = 1 - (FN+FP+IDSW)/GT. -->
 <div class="qa"><h4>Why heatmaps instead of regressing the coordinates?</h4>
 <p>A heatmap keeps the spatial structure, so a convolution can predict it locally. It can show several candidates and doubt. The price is a limited resolution, which one repairs with an offset or by fitting the peak.</p></div>
 <div class="qa"><h4>Top-down or bottom-up for a football stadium?</h4>
-<p>Bottom-up, since the time does not grow with the number of people. For a few people where every pixel counts, such as a physiotherapy app, top-down.</p></div>
+<p>I would try bottom-up first, since all people share the expensive part. For a few people where every pixel counts, such as a physiotherapy app, top-down.</p></div>
 <div class="qa"><h4>How does the Kalman filter help a tracker?</h4>
 <p>It predicts where the object will be, so the search is limited, and it bridges a few frames without a detection. It weighs prediction against measurement by their uncertainty, so a jumpy box does not make a jumpy track.</p></div>
 <div class="qa"><h4>Your tracker swaps identities in crowds. What do you do?</h4>

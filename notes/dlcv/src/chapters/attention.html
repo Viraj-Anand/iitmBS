@@ -75,6 +75,41 @@ Parameters of multi-head attention without bias: 4 d^2, 512 -> 1,048,576, whatev
 {{Q:maskq2}}
 {{Q:crossq}}
 </section>
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-soft2">Attention by hand</h3>
+<p>Query $q=(1,2)$, keys $k_1=(1,0)$, $k_2=(0,1)$, $k_3=(1,1)$, values $v_1=(4,0)$, $v_2=(0,2)$, $v_3=(1,1)$. Compute the output, without scaling.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Scores: $1$, $2$, $3$.</li><li>Softmax: 0.090, 0.245, 0.665.</li><li>Output: $0.090(4,0)+0.245(0,2)+0.665(1,1)=(1.025,\ 1.155)$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Mixing the keys. The keys only decide the weights. What is mixed are the values.</p></div>
+{{Q:p_soft2}}
+
+<h3 id="p-align2">Which row adds up to 1?</h3>
+<p>A decoder at step 2 has the scores $e_{21}=0$, $e_{22}=\ln2$ and $e_{23}=\ln5$ for three encoder states. What are the weights and the context vector for the states $(1,2)$, $(3,0)$ and $(2,4)$?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$e^{0}=1$, $e^{\ln2}=2$, $e^{\ln5}=5$, sum 8: weights $0.125$, $0.25$, $0.625$.</li><li>$0.125\cdot1+0.25\cdot3+0.625\cdot2=2.125$ and $0.125\cdot2+0+0.625\cdot4=2.75$.</li><li>In $\alpha_{tj}$ the first index is the step of the decoder, the second the place in the input. For each $t$ the weights over $j$ add up to 1.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Normalising over the steps of the decoder.</p></div>
+{{Q:p_align2}}
+
+<h3 id="p-parms2">How many weights in a block?</h3>
+<p>A self-attention layer has $d=512$ and 8 heads. How many weights do the four projections have without bias? What changes with 16 heads? What does the feed-forward part with $4d$ add?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$4\cdot512^2=1{,}048{,}576$.</li><li>16 heads: the same number. Each head becomes narrower, 32 instead of 64.</li><li>Feed-forward: $512\cdot2{,}048\cdot2=2{,}097{,}152$, twice as many as the attention.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Multiplying by the number of heads. They share the width $d$.</p></div>
+{{Q:p_parms2}}
+
+<h3 id="p-scale3">Why divide by the root?</h3>
+<p>The entries of queries and keys have mean 0 and variance 1. How large is the variance of a score for $d_k=64$? What does the softmax of $(8,0)$ look like, and what after dividing by 8?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>The score adds up 64 products with variance 1 each: variance 64, standard deviation 8.</li><li>Softmax of $(8,0)$: 0.9997 and 0.0003. Almost all on one token, and hardly any gradient.</li><li>Divided by $\sqrt{64}=8$: $(1,0)$ gives 0.731 and 0.269.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Dividing by $d_k$. That would make the scores too flat.</p></div>
+{{Q:p_scale3}}
+
+<h3 id="p-hard2">Look at one place or at all?</h3>
+<p>Three regions of a picture have the attention weights $0.7$, $0.2$, $0.1$ and the features 10, 0 and 5. What does soft attention pass on, and what hard attention? How is each one trained?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Soft: $7+0+0.5=7.5$. A mixture, the same every time.</li><li>Hard: draws one region: 10, 0 or 5 with the probabilities 0.7, 0.2 and 0.1. On average also 7.5.</li><li>Soft attention is a smooth function, so backpropagation works. Drawing has no derivative. It needs REINFORCE and a trick to reduce the variance.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Thinking that hard attention always takes the largest weight. In training it draws.</p></div>
+{{Q:p_hard2}}
+</section>
+
 <section id="cases">
 <h2>Where it matters</h2>
 <h3 id="halluc">The bench that was not there</h3>

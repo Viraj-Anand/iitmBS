@@ -52,6 +52,35 @@ Counts: patch projection 16*16*3*768 + 768 = 590,592. Tokens 224/16 = 14 -> 196 
 {{M:swin}}
 {{Q:winq}}
 </section>
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-patch2">From picture to tokens</h3>
+<p>A ViT with $d=384$ gets pictures of $224\times224\times3$ and patches of $16\times16$. How many tokens enter the encoder? How many weights has the first linear layer (with bias), and how many the position vectors?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$14\cdot14=196$ patches, plus the class token: 197.</li><li>One patch has $16\cdot16\cdot3=768$ numbers. Layer: $(768+1)\cdot384=295{,}296$.</li><li>Positions: $197\cdot384=75{,}648$.</li><li>In code the first layer is a convolution with kernel 16 and stride 16.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Forgetting the class token, or the three colours of a patch.</p></div>
+{{Q:p_patch2}}
+
+<h3 id="p-steps2">Put the steps in order</h3>
+<p>Sort: encoder, add positions, cut into patches, read the class token, linear projection, put the class token in front, linear layer to the classes.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Cut into patches, linear projection, put the class token in front, add positions.</li><li>Encoder, read the class token, linear layer to the classes.</li><li>The positions must come before the encoder. Attention alone cannot tell the first patch from the last.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Adding the positions before the projection. The vectors do not have the right length yet.</p></div>
+{{Q:p_steps2}}
+
+<h3 id="p-quad">The price of small patches</h3>
+<p>The patch size goes from 16 to 8 at $224\times224$. By how much do the number of tokens and the number of attention scores grow?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Tokens: from 196 to 784, four times.</li><li>Scores: $784^2/196^2=16$ times.</li><li>For $32\times32$ patches it goes the other way: 49 tokens and a sixteenth of the scores.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Expecting twice as many tokens. Both sides of the patch are halved.</p></div>
+{{Q:p_quad}}
+
+<h3 id="p-win2">Only within the window</h3>
+<p>A map has $56\times56$ tokens. Compare the number of scores for attention over everything and in windows of $7\times7$. How does a token learn about the neighbouring window?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Everything: $3{,}136^2=9{,}834{,}496$.</li><li>Windows: 64 windows with $49^2$ scores each: 153,664. That is 64 times fewer.</li><li>In the next layer the windows are shifted by half a window, so that old neighbours across a border share one.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Dividing by the size of the window, 49. The ratio is the number of windows.</p></div>
+{{Q:p_win2}}
+</section>
+
 <section id="cases">
 <h2>Where it matters</h2>
 <h3 id="oneback">One backbone for many tasks</h3>

@@ -56,6 +56,35 @@ Anchors: H x W x k. 80^2+40^2+20^2 = 8400 places x 9 = 75,600. -->
 {{M:fpn}}
 {{Q:fpnq}}
 </section>
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-rois">How much training data is that?</h3>
+<p>A batch has 2 pictures. For each one 512 regions are drawn, a quarter of them objects if possible. In picture 1 there are 200 candidate regions with objects, in picture 2 only 90. How many regions with objects and how many background regions are trained on? Which ones enter the box loss?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>A quarter of 512 is 128. Picture 1: 128, picture 2: 90.</li><li>With objects: 218. Background: $1{,}024-218=806$.</li><li>All 1,024 enter the class loss, only the 218 enter the box loss. Background has no box to correct.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Filling up picture 2 with copies. The free places go to the background.</p></div>
+{{Q:p_rois}}
+
+<h3 id="p-pool2">RoI pooling against RoI Align</h3>
+<p>A region is 200 pixels wide and starts at $x=75$. The stride of the backbone is 16. Which columns of the map does RoI pooling use, and what is lost?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Exact start: $75/16=4.69$. Rounded down: 4, which is pixel 64. That is 11 pixels too far left.</li><li>Exact width: $200/16=12.5$, rounded to 12. Divided by 7 cells: $1.71$, rounded again to 1.</li><li>RoI Align keeps $4.69$ and $12.5/7=1.79$ and interpolates. For a class it matters little, for a mask very much.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Thinking of an error of less than one pixel. One step on the map is 16 pixels in the picture.</p></div>
+{{Q:p_pool2}}
+
+<h3 id="p-dec2">Apply the correction</h3>
+<p>An anchor has the centre $(100,80)$, width 60 and height 40. The network gives $t_x=0.1$, $t_y=-0.25$, $t_w=\ln1.5$, $t_h=0$. Where is the box?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Centre: $x=100+0.1\cdot60=106$, $y=80-0.25\cdot40=70$.</li><li>Size: $w=60\cdot1.5=90$, $h=40\cdot e^0=40$.</li><li>Corners: from $(61,50)$ to $(151,90)$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Adding $t_x$ as pixels. It is measured in widths of the anchor, so that the same number fits small and large objects.</p></div>
+{{Q:p_dec2}}
+
+<h3 id="p-time2">Where did the time go?</h3>
+<p>A backbone takes 0.15 s for a picture and a small head 0.002 s for a region. R-CNN runs a network of 0.02 s on each of 2,000 cut-out regions. Selective search takes 2 s. Compare R-CNN, Fast R-CNN and Faster R-CNN (300 regions, proposals 0.01 s).</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>R-CNN: $2+2{,}000\cdot0.02=42$ s.</li><li>Fast R-CNN: $2+0.15+2{,}000\cdot0.002=6.15$ s.</li><li>Faster R-CNN: $0.15+0.01+300\cdot0.002=0.76$ s.</li><li>Each step removed the part that was the slowest at the time.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Crediting everything to a faster network. The gain came from sharing the backbone and from learned proposals.</p></div>
+{{Q:p_time2}}
+</section>
+
 <section id="cases">
 <h2>Where it matters</h2>
 <h3 id="accuracy">When accuracy counts more than speed</h3>

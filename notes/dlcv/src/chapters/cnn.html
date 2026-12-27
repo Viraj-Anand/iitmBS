@@ -71,6 +71,41 @@ Checks: 3x3, 16 -> 32 with bias = 4640; 5x5, 3 -> 64 with bias = 4864; RF of 3x3
 {{M:backconv}}
 {{Q:maxgradq}}
 </section>
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-chain4">Follow the sizes</h3>
+<p>A picture of $96\times96\times3$ goes through: conv 5×5, 32 filters, stride 2, padding 2. Max pooling 2×2, stride 2. Conv 3×3, 64 filters, stride 1, no padding. Give the size after each step and the number of weights with bias.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Conv 1: $\lfloor\frac{96+4-5}2\rfloor+1=48$, so $48\times48\times32$. Weights: $(5\cdot5\cdot3+1)\cdot32=2432$.</li><li>Pooling: $24\times24\times32$, no weights.</li><li>Conv 2: $24-3+1=22$, so $22\times22\times64$. Weights: $(3\cdot3\cdot32+1)\cdot64=18{,}496$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Forgetting that each filter reaches through all input channels. The depth is a factor in the weights.</p></div>
+{{Q:p_chain4}}
+
+<h3 id="p-rf2">How far does one unit look?</h3>
+<p>Conv 3×3 (stride 1), conv 3×3 (stride 2), pooling 2×2 (stride 2), conv 3×3 (stride 1). What is the receptive field of one unit at the end?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Keep two numbers: the field $r$ and the step $j$ between neighbours. Start: $r=1$, $j=1$. Each layer adds $(k-1)j$, then $j$ is multiplied by the stride.</li><li>Conv: $r=3$, $j=1$. Conv: $r=5$, $j=2$. Pooling: $r=7$, $j=4$. Conv: $r=15$, $j=4$.</li><li>One unit sees $15\times15$ pixels.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Multiplying the stride before adding. The stride of a layer works only on the layers after it.</p></div>
+{{Q:p_rf2}}
+
+<h3 id="p-macs3">Weights and work</h3>
+<p>A conv layer maps $28\times28\times64$ to $28\times28\times128$ with $3\times3$ filters and without bias. How many weights and how many multiplications does it have? What changes if the picture becomes twice as large in each direction?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Weights: $9\cdot64\cdot128=73{,}728$.</li><li>Multiplications: the same for each output place: $73{,}728\cdot784=57{,}802{,}752$.</li><li>With $56\times56$ the weights stay, the multiplications become four times as many.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Mixing up the two questions. Weights fill the memory of the model, multiplications take the time.</p></div>
+{{Q:p_macs3}}
+
+<h3 id="p-grad3">The gradient of a shared weight</h3>
+<p>Input $x=(1,2,3)$, filter $w=(w_1,w_2)$, output $y_1=w_1x_1+w_2x_2$ and $y_2=w_1x_2+w_2x_3$. From behind come the gradients $\frac{\partial L}{\partial y}=(1,-2)$. What are the gradients of $w_1$, $w_2$ and $x_2$?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$\frac{\partial L}{\partial w_1}=1\cdot1+(-2)\cdot2=-3$.</li><li>$\frac{\partial L}{\partial w_2}=1\cdot2+(-2)\cdot3=-4$. This is again a correlation of input and gradient.</li><li>With $w=(1,1)$: $\frac{\partial L}{\partial x_2}=1\cdot w_2+(-2)\cdot w_1=-1$, because $x_2$ is used twice.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Using only one place for $w_1$. The weight is shared, so all places contribute.</p></div>
+{{Q:p_grad3}}
+
+<h3 id="p-up2">Make it larger again</h3>
+<p>A transposed convolution has the kernel 4, stride 2 and padding 1. How large is the output for an input of 7? Which kernel would you avoid with stride 2, and why?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$(7-1)\cdot2-2\cdot1+4=14$. It doubles exactly.</li><li>A kernel of 3 with stride 2 covers some places twice and others once. This leaves a chequered pattern.</li><li>A kernel that is a multiple of the stride covers all inner places equally often.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Using the formula of the normal convolution. Here input and output have changed places.</p></div>
+{{Q:p_up2}}
+</section>
+
 <section id="cases">
 <h2>Where it matters</h2>
 <h3 id="lenet">The same plan since 1998</h3>

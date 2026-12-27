@@ -1,0 +1,131 @@
+<!-- Sources: course slides "Image segmentation" and "Human visual system"; Felzenszwalb and Huttenlocher 2004; Comaniciu and Meer 2002; Shi and Malik 2000; Achanta et al 2012.
+Merge rule: w <= min(Int(C1)+k/|C1|, Int(C2)+k/|C2|), edges in rising order. -->
+<section id="eye">
+<h2>How the eye begins</h2>
+<h3 id="rods">Rods and cones</h3>
+<p>The back of the eye, the <b>retina</b>, is covered with cells that react to light. About 120 million <b>rods</b> are very sensitive but see no colour. They work at night and give a coarse picture. About 6 million <b>cones</b> need more light. There are three kinds, each most sensitive to another part of the spectrum, and they crowd in the <b>fovea</b>, the small spot with which you are reading this line. That is why colours vanish in the dark, and why a faint star is easier to see when you look a little past it.</p>
+<h3 id="surround">Centre against surround</h3>
+<p>Only about one million fibres lead from the eye to the brain. So the retina does not send single points of light. It sends <b>differences</b>. A typical cell at the exit of the retina is excited by light in a small centre and held back by light in the ring around it, or the other way round. A good model is a narrow Gaussian minus a wide one:</p>
+<div class="key">$$R(\mathbf x)=\big(G_{\sigma_c}*I\big)(\mathbf x)-\big(G_{\sigma_s}*I\big)(\mathbf x),\qquad\sigma_s>\sigma_c$$</div>
+<p>This is the difference of Gaussians that returns in the <a href="sift.html#dog">search for keypoints</a>. A large even area gives nothing, however bright it is. Borders and small spots give a strong answer.</p>
+<div class="demo" id="d-herm"><h4>Grey dots that are not there</h4><p class="hint">All streets are equally white. Where does the cell report less light, and what happens when the surround gets smaller?</p><div class="body"></div></div>
+<h3 id="cortex">From spots to lines</h3>
+<p>The signals pass a relay station, the LGN, and reach the first visual area of the cortex, <b>V1</b>. Hubel and Wiesel found two kinds of cells there. <b>Simple cells</b> answer to a bar or an edge of one direction at one place. <b>Complex cells</b> want the direction too, but do not mind a small shift. Some cells also ask for a direction of motion. Simple cells behave much like a <a href="filters.html#gabor">Gabor filter</a>, and complex cells like a filter followed by <a href="cnn.html#maxpool">pooling</a>.</p>
+<h3 id="streams">What and where</h3>
+<p>Behind V1 the way divides. The lower path (V1, V2, V4, then the temporal lobe) works out <b>what</b> something is. From area to area the cells look at a larger field and want more complex shapes, up to whole faces. The upper path (V1, V2, MT, then the parietal lobe) works out <b>where</b> it is and how it moves. People with damage on the right side of the upper path may ignore the left half of the world although their eyes are healthy.</p>
+<p>Convolutional networks took over the idea of small fields that grow from layer to layer. They are not a copy of the brain. The brain has at least as many connections backwards as forwards, and it learns without millions of labelled pictures.</p>
+{{M:eye}}
+{{Q:eyeq}}
+{{Q:dogq}}
+</section>
+<section id="gestalt">
+<h2>What belongs together</h2>
+<h3 id="rules">The Gestalt rules</h3>
+<p>A hundred years ago psychologists collected what makes people see single dots as one thing. "The whole is something else than the sum of its parts" is their idea in short.</p>
+<div class="scroll"><table><thead><tr><th>Rule</th><th>We group what …</th><th>Method that uses it</th></tr></thead><tbody>
+<tr><td>Proximity</td><td>lies close together</td><td>clustering with the position</td></tr>
+<tr><td>Similarity</td><td>has the same colour or texture</td><td>clustering of colours</td></tr>
+<tr><td>Common fate</td><td>moves in the same way</td><td>segmentation by motion</td></tr>
+<tr><td>Common region</td><td>has a border around it</td><td>watershed</td></tr>
+<tr><td>Continuity</td><td>continues a smooth line</td><td>joining pieces of edges</td></tr>
+<tr><td>Closure</td><td>nearly closes a shape</td><td>active contours</td></tr></tbody></table></div>
+<p>The rules describe well what people see, but they are not a recipe. If two of them disagree, they do not say which one wins. Each method below turns one or two of them into a number.</p>
+{{M:gestalt}}
+{{Q:gestq}}
+</section>
+<section id="flood">
+<h2>Growing and flooding</h2>
+<h3 id="grow">Region growing</h3>
+<p>Begin with a seed pixel. Add neighbours as long as their value differs from the mean of the region by less than a threshold. This is quick, but the result depends on the seed, and one weak place in a border is enough for the region to leak out.</p>
+<h3 id="water">The watershed</h3>
+<p>Take the strength of the gradient as a height. Even areas become valleys and edges become ridges. Now let water rise from all low points. Where the water of two valleys would meet, build a dam. When everything is under water, the dams are the borders, and they are always closed lines.</p>
+<p>Real pictures are noisy and have thousands of tiny valleys, so the result falls into thousands of pieces. This is <b>over-segmentation</b>. The usual cure is to let water rise only from chosen places, the <b>markers</b>: one in each object and one in the background.</p>
+<div class="demo" id="d-flood"><h4>Let the water rise</h4><p class="hint">Raise the water to the top. How many regions do you get? Then allow only two sources.</p><div class="body"></div></div>
+{{M:flood}}
+{{Q:waterq}}
+</section>
+<section id="cluster">
+<h2>Clusters of colours</h2>
+<h3 id="kmeans">k-means</h3>
+<p>Forget for a moment where a pixel lies and see it as a point in the space of colours. <b>k-means</b> looks for $k$ centres. Each point goes to its nearest centre, each centre moves to the mean of its points, and both steps are repeated until nothing changes. You have to choose $k$, and the result depends on the start. If the position is added as two more coordinates, the clusters also stay together in the picture. This is how <b>SLIC</b> makes its superpixels.</p>
+<h3 id="meanshift">Mean shift</h3>
+<p><b>Mean shift</b> does not ask for the number of clusters. Put a window of radius $h$ on a point, compute the mean of all points inside, move the window there, and repeat:</p>
+<div class="key">$$\mathbf y\leftarrow\frac1{|N_h(\mathbf y)|}\sum_{\mathbf x_i\in N_h(\mathbf y)}\mathbf x_i$$</div>
+<p>The window climbs to the nearest place where points are dense, a <b>mode</b>. All points whose windows end at the same mode form one cluster. Instead of $k$ you now choose the size $h$ of the window.</p>
+<div class="ex"><h4>By hand</h4><p>Points at 1, 2, 4, 9 and 10, radius 3. The window that starts at 4 holds 1, 2 and 4 (distance at most 3). Their mean is $\frac73\approx2.33$. Around 2.33 lie again 1, 2 and 4, so it stops. The windows that start at 9 and 10 end at 9.5. This makes two clusters.</p></div>
+<div class="demo" id="d-shift"><h4>Climb to the nearest hill</h4><p class="hint">How many hills remain with a narrow window, and how many with a wide one?</p><div class="body"></div></div>
+{{M:cluster}}
+{{Q:shiftq}}
+</section>
+<section id="graphs">
+<h2>The picture as a graph</h2>
+<h3 id="felz">Joining regions</h3>
+<p>Every pixel is a node. Neighbours are joined by an edge whose weight $w$ says how <b>different</b> they are. Felzenszwalb and Huttenlocher go through the edges from the smallest to the largest and join the two regions at its ends if the step between them is not larger than what is usual inside them:</p>
+<div class="key">$$w\le\min\Big(\operatorname{Int}(C_1)+\frac k{|C_1|},\ \operatorname{Int}(C_2)+\frac k{|C_2|}\Big)$$</div>
+<p>$\operatorname{Int}(C)$ is the largest weight by which the region was joined so far, and 0 for a single pixel. The term $k/|C|$ makes it easy for small regions to grow. A larger $k$ therefore gives larger regions, but it is not a smallest size.</p>
+<div class="ex"><h4>Five pixels in a row</h4><p>Values 10, 12, 11, 40, 43 and $k=6$. The weights are 2, 1, 29 and 3. Weight 1: two single pixels allow $0+6$, join. Weight 2: the pair allows $1+\frac62=4$ and the single pixel 6, join. Weight 3: join 40 and 43. Weight 29: the left region allows $2+\frac63=4$, so it stays apart. The rule found two regions, and nobody told it how many there are.</p></div>
+<div class="demo" id="d-merge"><h4>Join or keep apart</h4><p class="hint">The left half is rough, the right half smooth. Can one value of k keep the two apart and still join the rough half?</p><div class="body"></div></div>
+<h3 id="ncut">Cutting the graph</h3>
+<p>One can also begin with the whole picture and cut it. Now the weights say how <b>alike</b> two pixels are. The <b>minimum cut</b> removes the edges with the smallest sum. It likes to cut off a single pixel, because this takes few edges. The <b>normalised cut</b> divides by how strongly each side is tied to the whole graph:</p>
+<div class="key">$$\text{Ncut}(A,B)=\frac{\text{cut}(A,B)}{\text{assoc}(A,V)}+\frac{\text{cut}(A,B)}{\text{assoc}(B,V)}$$</div>
+<p>$\text{assoc}(A,V)$ adds up the weights from the nodes in $A$ to all nodes. A single pixel has a small one, so its fraction is close to 1 and the cut does not pay. The best cut is too expensive to find exactly. An eigenvector of the graph's matrix gives a good approximation.</p>
+{{M:graphs}}
+{{Q:felzq}}
+{{Q:ncutq}}
+</section>
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-grow3">Where does the region end?</h3>
+<p>A row has the values $50, 52, 55, 59, 64, 90$. Region growing starts at the first pixel and accepts a neighbour if it differs by less than 6 from the <b>mean of the region</b>. Where does it stop? And if it compares with the <b>last pixel</b> instead?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Mean 50, next 52: accepted. Mean 51, next 55: difference 4, accepted.</li><li>Mean 52.3, next 59: difference 6.7, stop. The region is 50, 52, 55.</li><li>Compared with the last pixel the steps are 2, 3, 4, 5, 26. The region runs up to 64.</li><li>A slow change of light lets the second rule run on without noticing.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Speaking of "the" region growing. The rule for comparing is part of the method.</p></div>
+{{Q:p_grow3}}
+
+<h3 id="p-ms2">Follow the window</h3>
+<p>Points lie at $1, 3, 4, 8, 9, 11$. A window of radius 3 starts at 6. Points at exactly this distance count. Where does it end?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Around 6 (3 to 9): 3, 4, 8, 9. Mean 6. It stands still at once.</li><li>But 6 lies in a gap. The window balances between two groups.</li><li>Start at 6.1 (3.1 to 9.1): 4, 8, 9. Mean 7. Then (4 to 10): 4, 8, 9, again 7. With such a wide window the groups are not separated cleanly.</li><li>With radius 2 the window from 8 holds 8 and 9, mean 8.5, then the same. It ends at a dense place.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Taking every place where the window stops for a cluster centre. It may be a balance between two hills. A small push shows it.</p></div>
+{{Q:p_ms2}}
+
+<h3 id="p-fh">Two regions or one?</h3>
+<p>Region A has 20 pixels and an inner difference of 4, region B has 5 pixels and an inner difference of 9. The smallest edge between them has the weight 12. Are they joined with $k=100$? With $k=200$?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$k=100$: A allows $4+5=9$, B allows $9+20=29$. The smaller limit is 9, and $12>9$: apart.</li><li>$k=200$: A allows $4+10=14$, B allows $9+40=49$. $12\le14$: joined.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Using the larger limit. Both regions must agree.</p></div>
+{{Q:p_fh}}
+
+<h3 id="p-cut2">Why normalise?</h3>
+<p>A graph of 10 pixels has the sum of ties 100 (seen from all nodes). Cut 1 removes a single pixel, with cut 2 and ties 2. Cut 2 halves the picture, with cut 5 and ties 50 on each side. Which one is chosen by the minimum cut, and which by the normalised cut?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>The minimum cut takes the smaller sum: 2, the single pixel.</li><li>Normalised: $\frac22+\frac2{98}=1.020$ against $\frac5{50}+\frac5{50}=0.2$.</li><li>The normalised cut takes the halves.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Leaving the cut edges out of the ties. They belong to assoc, so for a single pixel the fraction is exactly 1.</p></div>
+{{Q:p_cut2}}
+</section>
+
+<section id="cases">
+<h2>Two real cases</h2>
+<h3 id="proposals">Regions that fed the first deep detectors</h3>
+<p>Before 2015 it was too slow to run a deep network on every possible box. <b>Selective search</b> began with the graph-based regions of this chapter and joined similar neighbours step by step, by colour, texture, size and fit. The box around each region on the way became a candidate, about 2,000 for each picture. <a href="twostage.html#rcnn">R-CNN</a> classified only these. So a method without any learning decided what the network was allowed to see, until the region proposal network took its place.</p>
+<h3 id="cells">Cells that touch</h3>
+<p>In a microscope picture a threshold finds the area of all cells, but cells that touch become one blob. Programs such as CellProfiler compute for each pixel in the blob how far it is from the border. The middle of each cell is then a hill. Turned upside down it is a valley, and the watershed from these valleys draws the line between the cells. Many laboratories still work this way, and newer networks often predict exactly this distance and leave the last step to the watershed.</p>
+</section>
+<section id="interview">
+<h2>Questions you may be asked</h2>
+<div class="qa"><h4>What have CNNs taken from the visual system, and what not?</h4>
+<p>Small receptive fields, the same kind of detector at many places, and layers whose cells see more and want more complex patterns. Not taken over are the strong connections backwards, eye movements, and learning without labels.</p></div>
+<div class="qa"><h4>Your watershed gives 5,000 regions for a picture with ten coins. What do you do?</h4>
+<p>I would blur the picture first and then use markers: the peaks of the distance to the border, one for each coin, and one marker for the background. Then exactly eleven regions can come out.</p></div>
+<div class="qa"><h4>k-means or mean shift?</h4>
+<p>k-means is fast and needs the number of clusters. It prefers round groups of similar size. Mean shift finds the number by itself and follows any shape, but it is slow on many points, and the window size takes the place of $k$.</p></div>
+<div class="qa"><h4>When would you still use such a method today?</h4>
+<p>When the light and the camera are fixed and there are no labels, as with parts on a belt or cells on a slide. Also to clean the output of a network, or to help people to label faster.</p></div>
+</section>
+<section id="map"><h2>How it fits together</h2>{{MAP}}</section>
+<section id="cheat"><h2>Cheat sheet</h2>{{SHEET}}</section>
+<section id="check"><h2>Check yourself</h2>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

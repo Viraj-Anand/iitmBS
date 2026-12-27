@@ -52,7 +52,7 @@ Computed: 640 x 480 x 3 = 921,600 bytes; 256 x 256 x 3 = 196,608; 128 x 96 x 3 x
 <div class="key">$$I'=\frac{I-I_{\min}}{I_{\max}-I_{\min}}\cdot 255$$</div>
 <p>A <b>gamma</b> curve, $I'=I^{\gamma}$ for values between 0 and 1, brightens the shadows when $\gamma&lt;1$ and darkens them when $\gamma>1$. It leaves 0 and 1 where they are.</p>
 <h3 id="hist">Histogram equalisation</h3>
-<p>A <b>histogram</b> counts how many pixels have each value. Equalisation replaces a value by the share of pixels that are not brighter than it. Crowded ranges are pulled apart, empty ranges are pushed together. The mapping is computed from the whole histogram, and it is then applied to each pixel separately.</p>
+<p>A <b>histogram</b> counts how many pixels have each value. Equalisation replaces a value by the share of pixels that are not brighter than it. Crowded ranges are pulled apart, empty ranges are pushed together. The mapping is computed from the whole histogram, and it is then applied to each pixel separately. <b>Histogram matching</b> goes one step further: it takes the histogram of a second picture as the goal. Each value is sent to the value that has the same share of darker pixels there.</p>
 <div class="demo" id="d-point"><h4>One rule for every pixel</h4><p class="hint">The picture was taken too dark. Which rule brings back the most detail, and what does it do to the histogram?</p><div class="body"></div></div>
 {{M:point}}
 {{Q:stretchq}}
@@ -76,6 +76,35 @@ Computed: 640 x 480 x 3 = 921,600 bytes; 256 x 256 x 3 = 196,608; 128 x 96 x 3 x
 {{M:geo}}
 {{Q:dofq}}
 </section>
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-equal">Equalise by hand</h3>
+<p>A tiny picture has ten pixels with values from 0 to 7: 1, 1, 1, 2, 2, 2, 2, 3, 3, 6. Equalise its histogram. Each value $v$ is replaced by $7$ times the share of pixels that are not brighter than $v$, rounded.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Counts: value 1 three times, 2 four times, 3 twice, 6 once.</li><li>Shares of pixels up to each value: $0.3$, $0.7$, $0.9$, $1$.</li><li>Times 7: $2.1$, $4.9$, $6.3$, $7$. Rounded: 2, 5, 6, 7.</li><li>The crowded values 1, 2 and 3 are now 3 and 1 steps apart, and the empty range between 3 and 6 has shrunk to one step.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Using the count of a value itself instead of all pixels up to it. The mapping would then no longer keep the order from dark to bright.</p></div>
+{{Q:p_equal}}
+
+<h3 id="p-shear">Shear and shift in one matrix</h3>
+<p>A picture is first sheared by $x'=x+0.5y$, then shifted by $(3,-1)$. Write both as one matrix. Where does the pixel $(4,2)$ go?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Shear: $H=\begin{pmatrix}1&0.5&0\\0&1&0\\0&0&1\end{pmatrix}$, shift: $T=\begin{pmatrix}1&0&3\\0&1&-1\\0&0&1\end{pmatrix}$.</li><li>The first step stands on the right: $TH=\begin{pmatrix}1&0.5&3\\0&1&-1\\0&0&1\end{pmatrix}$.</li><li>$x'=4+0.5\cdot2+3=8$ and $y'=2-1=1$. The pixel goes to $(8,1)$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Multiplying in reading order, $HT$. That shifts first and shears afterwards, and the point lands at $(7.5,1)$.</p></div>
+{{Q:p_shear}}
+
+<h3 id="p-bilin">A value between four pixels</h3>
+<p>The pixels at the corners of a cell are 10 (top left), 30 (top right), 50 (bottom left) and 90 (bottom right). What is the bilinear value at a quarter of the way to the right and half way down?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Top edge: $10+0.25\cdot(30-10)=15$.</li><li>Bottom edge: $50+0.25\cdot(90-50)=60$.</li><li>Between them: $15+0.5\cdot(60-15)=37.5$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Taking the mean of all four, 45. That is right only in the middle of the cell.</p></div>
+{{Q:p_bilin}}
+
+<h3 id="p-match">How many numbers are free?</h3>
+<p>You know pairs of points in two photos: where a corner is in the first and where it is in the second. How many pairs do you need at least for a similarity, an affine and a projective transformation in the plane?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Each pair gives two equations, one for $x$ and one for $y$.</li><li>Similarity: 4 free numbers, 2 pairs. Affine: 6 free numbers, 3 pairs. Projective: 8 free numbers, 4 pairs.</li><li>For the affine case the three points must not lie on one line, and for the projective case no three of the four.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Counting one equation for each pair. A point has two coordinates.</p></div>
+{{Q:p_match}}
+</section>
+
 <section id="cases">
 <h2>Where it matters</h2>
 <h3 id="ct">CT scans: more than 256 greys</h3>

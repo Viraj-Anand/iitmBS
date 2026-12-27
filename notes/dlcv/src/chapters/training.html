@@ -56,6 +56,41 @@ Convention for momentum: v_t = beta v_{t-1} + g_t, w = w - eta v_t (as in PyTorc
 {{M:rate}}
 {{Q:cosq}}
 </section>
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-mom2">Three steps with a ball</h3>
+<p>Start at $w=2$ with $v=0$, $\beta=0.9$ and $\eta=0.1$. The gradients are $1$, $1$ and $-1$. Use $v\leftarrow\beta v+g$ and $w\leftarrow w-\eta v$.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Step 1: $v=1$, $w=1.9$.</li><li>Step 2: $v=0.9+1=1.9$, $w=1.9-0.19=1.71$.</li><li>Step 3: $v=1.71-1=0.71$, $w=1.71-0.071=1.639$.</li><li>The third gradient points back, but the ball still rolls on. This is what carries it over small bumps, and also past the goal.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Using $w\leftarrow w-\eta g$ in the end. The step is taken with the velocity.</p></div>
+{{Q:p_mom2}}
+
+<h3 id="p-adam1">The first step of Adam</h3>
+<p>The first gradient is $g=0.02$, with $\beta_1=0.9$, $\beta_2=0.999$ and $\eta=0.001$. How large is the first step? And with $g=200$?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$m=0.1\cdot0.02=0.002$, corrected by $1-0.9$: $\hat m=0.02$.</li><li>$v=0.001\cdot0.0004$, corrected by $1-0.999$: $\hat v=0.0004$.</li><li>Step: $0.001\cdot\frac{0.02}{\sqrt{0.0004}}=0.001$.</li><li>With $g=200$ also $0.001$. The first step has the size $\eta$, whatever the gradient.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Leaving out the corrections. The first step would then be about three times as large.</p></div>
+{{Q:p_adam1}}
+
+<h3 id="p-iters">Epochs and steps</h3>
+<p>A data set has 50,000 pictures, and the batch size is 128. How many updates are made in 20 epochs if the last, smaller batch is used too?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$50{,}000/128=390.625$, rounded up: 391 for each epoch.</li><li>$391\cdot20=7{,}820$ updates.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Counting one update for each epoch. That is full-batch gradient descent.</p></div>
+{{Q:p_iters}}
+
+<h3 id="p-cos2">Where is the rate now?</h3>
+<p>The learning rate starts at 0.1 and falls along half a cosine to 0 within 90 epochs. What is it after 30, 45 and 60 epochs?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>30: $0.05(1+\cos60°)=0.075$.</li><li>45: $0.05(1+\cos90°)=0.05$.</li><li>60: $0.05(1+\cos120°)=0.025$.</li><li>It falls slowly at first, quickly in the middle and slowly again at the end.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Reading the cosine as a straight line. After a third of the time only a quarter is gone.</p></div>
+{{Q:p_cos2}}
+
+<h3 id="p-which4">Read the zigzag</h3>
+<p>Plain gradient descent on a long, narrow valley jumps from side to side and hardly moves along it. Explain why, and say how momentum and Adam help.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>The gradient is large across the valley and small along it. A rate that is right for the first is far too small for the second.</li><li><b>Momentum:</b> across, the signs change and cancel out. Along the valley all steps agree and add up.</li><li><b>Adam:</b> each coordinate is divided by its own typical size, so both directions move at a similar pace.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Raising the learning rate. Across the valley the steps then grow until the loss explodes.</p></div>
+{{Q:p_which4}}
+</section>
+
 <section id="cases">
 <h2>Where it matters</h2>
 <h3 id="hour">ImageNet in one hour</h3>

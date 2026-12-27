@@ -29,12 +29,13 @@
 <h2>Making it stable</h2>
 <h3 id="dcgan">DCGAN</h3>
 <p>DCGAN (2016) collected rules that made convolutional GANs work: strided and transposed convolutions instead of pooling, batch normalisation, ReLU in the generator and leaky ReLU in the discriminator, no large fully connected layers. It also showed that the noise has structure: "man with glasses" minus "man" plus "woman" gave a woman with glasses.</p>
-<h3 id="wgan">Wasserstein GAN</h3>
+{{M:stable}}
+<adv><h3 id="wgan">Wasserstein GAN</h3>
 <p>If real and generated pictures do not overlap at all, the JS divergence is constant, $\ln2$, however far apart they are. No gradient tells $G$ which way to go. The <b>Wasserstein</b> or earth mover's distance asks how much earth one must move how far, and it falls steadily as the two come closer. The discriminator becomes a <b>critic</b> that gives any number instead of a probability:</p>
 <div class="key">$$W(p,q)=\max_{\lVert f\rVert_L\le1}\;\mathbb E_{\mathbf x\sim p}[f(\mathbf x)]-\mathbb E_{\mathbf x\sim q}[f(\mathbf x)]$$</div>
 <p>The condition says that $f$ must not be steeper than 1. The first version cut off large weights to achieve this, later ones punish gradients whose norm is not 1 (gradient penalty). The critic's loss now follows the quality of the pictures.</p>
-{{M:stable}}
 {{Q:wgq}}
+</adv>
 </section>
 <section id="style">
 <h2>Control and size</h2>
@@ -54,12 +55,47 @@
 <h3 id="fid">FID</h3>
 <p>The <b>Fréchet Inception Distance</b> compares real and generated pictures in the feature space of an Inception network. Both sets are described by mean and covariance:</p>
 <div class="key">$$\text{FID}=\lVert\boldsymbol\mu_r-\boldsymbol\mu_g\rVert^2+\text{tr}\big(\Sigma_r+\Sigma_g-2(\Sigma_r\Sigma_g)^{1/2}\big)$$</div>
-<p>Smaller is better, and 0 means equal statistics. Its limits: it takes the features for normally distributed, it depends on the number of pictures (few give a value that is too high), on the resize function, and on a network that was trained on everyday photos. A generator that memorised the training set would get a perfect score.</p>
+<p>Smaller is better, and 0 means equal statistics. Its limits: it takes the features for normally distributed, it depends on the number of pictures (few give a value that is too high), on the resize function, and on a network that was trained on everyday photos. It also cannot tell invention from copying: a generator that has learned the training pictures by heart gets a very good score.</p>
 <div class="demo" id="d-fid"><h4>Two ways to fail</h4><p class="hint">Make the generated points sharp but uniform, then varied but wrong. Which one does FID punish?</p><div class="body"></div></div>
 {{M:evalg}}
 {{Q:fidq}}
 {{Q:fidlim}}
 </section>
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-value">The best detective</h3>
+<p>At a point $\mathbf x$ the real density is $p=0.3$ and that of the generator $q=0.1$. What does the best discriminator say? What does it say if the generator is perfect, and what is the value of the game then?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$D^*=\frac{p}{p+q}=0.75$.</li><li>With $q=p$ everywhere: $D^*=\frac12$.</li><li>$V=\ln\frac12+\ln\frac12=-\ln4\approx-1.386$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Taking 0.75 for a quality of the picture. It is only the probability of "real" at this place.</p></div>
+{{Q:p_value}}
+
+<h3 id="p-loss2">One round of training</h3>
+<p>The discriminator says 0.8 for a real picture and 0.3 for a generated one. What are its loss and the two forms of the generator's loss? What happens to them if it says 0.01 for the generated picture?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Discriminator: $-\ln0.8-\ln0.7=0.580$.</li><li>Generator, original: $\ln(1-0.3)=-0.357$ (to be made small). Non-saturating: $-\ln0.3=1.204$.</li><li>At 0.01 the slope of $\ln(1-D)$ is about $-1$, that of $-\ln D$ is $-100$. The second form still learns when the generator is bad.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Using the same loss for both players with the same sign.</p></div>
+{{Q:p_loss2}}
+
+<h3 id="p-dcsize">From noise to a picture</h3>
+<p>A DCGAN generator begins with a map of $4\times4\times512$ and uses transposed convolutions with kernel 4, stride 2, padding 1. How many are needed for $64\times64$? How large is the first linear layer for 100 noise values (without bias)?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Each layer doubles the side: 4, 8, 16, 32, 64. Four layers.</li><li>First layer: $100\cdot4\cdot4\cdot512=819{,}200$ weights.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Counting the sizes instead of the steps: five sizes, four steps.</p></div>
+{{Q:p_dcsize}}
+
+<h3 id="p-fid2">FID in one dimension</h3>
+<p>Real features have mean 2 and standard deviation 1, generated ones mean 3 and standard deviation 0.5. What is FID in one dimension? What does a value of 0 not tell you?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>In one dimension: $(\mu_r-\mu_g)^2+(\sigma_r-\sigma_g)^2=1+0.25=1.25$.</li><li>A generator that copies real pictures gets a very low value too. So look at the nearest training pictures as well.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Comparing values that were computed from different numbers of pictures.</p></div>
+{{Q:p_fid2}}
+
+<h3 id="p-collapse2">What went wrong?</h3>
+<p>A GAN for handwritten digits makes perfect ones and sevens and nothing else. What do you call this? How would precision and recall for generators show it? Name two remedies.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Mode collapse: the generator has found a few outputs that fool the discriminator.</li><li>Precision is high (each picture looks real), recall is low (most kinds are missing).</li><li>Let the discriminator see whole groups of pictures, or change the loss (Wasserstein). For digits the label can be given as a condition, too.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Judging by single pictures only. Each of them looks fine.</p></div>
+{{Q:p_collapse2}}
+</section>
+
 <section id="cases">
 <h2>Where it matters</h2>
 <h3 id="faces">Faces nobody has</h3>

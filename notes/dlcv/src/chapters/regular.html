@@ -13,9 +13,9 @@
 <h3 id="l2">L2 and L1</h3>
 <p>Add a price for large weights to the loss. The factor $\lambda$ sets how strict it is:</p>
 <div class="key">$$L_{\text{total}}=L+\frac\lambda2\lVert\mathbf w\rVert_2^2\qquad\text{or}\qquad L_{\text{total}}=L+\lambda\lVert\mathbf w\rVert_1$$</div>
-<p>The <b>L2</b> penalty adds $\lambda\mathbf w$ to the gradient, so each step first shrinks the weight by the factor $1-\eta\lambda$. This is <b>weight decay</b>. Weights get small, but rarely exactly 0. The <b>L1</b> penalty pulls with the same force whatever the size, so small weights end at 0: the result is sparse.</p>
+<p>The <b>L2</b> penalty adds $\lambda\mathbf w$ to the gradient, so each step first shrinks the weight by the factor $1-\eta\lambda$. For plain gradient descent this is the same as <b>weight decay</b>. With Adam it is not, see <a href="training.html#adamw">AdamW</a>. Weights get small, but rarely exactly 0. The <b>L1</b> penalty pulls with the same force whatever the size, so at the best point small weights are exactly 0: the result is sparse. To land on 0 and not jump across it, one cuts the step off there.</p>
 <h3 id="early">Early stopping</h3>
-<p>Watch the validation loss, keep the weights of the best epoch, and stop when nothing has improved for a while (the patience). It costs nothing and keeps the weights close to their small starting values, similar to an L2 penalty.</p>
+<p>Watch the validation loss, keep the weights of the best epoch, and stop when nothing has improved for a while (the patience). It costs a little validation data and keeps the weights close to their small starting values, similar to an L2 penalty.</p>
 {{M:penal}}
 {{Q:decayq}}
 </section>
@@ -64,6 +64,41 @@
 {{M:norm}}
 {{Q:bnq}}
 </section>
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-drop2">Dropout, twice</h3>
+<p>A layer has the outputs $(2,4,6,8)$. Dropout keeps each with $p=0.5$, and the mask is $(1,0,1,1)$. What comes out in training with inverted dropout, and what at test time?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Training: keep and divide by $p$: $(4,0,12,16)$.</li><li>Test: nothing is dropped and nothing is scaled: $(2,4,6,8)$.</li><li>On average over many masks the training values are the same as the test values: $0.5\cdot\frac{x}{0.5}=x$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Scaling at test time as well. This belongs to the older form, which does not scale in training.</p></div>
+{{Q:p_drop2}}
+
+<h3 id="p-bn2">Normalise a batch</h3>
+<p>One channel has the values $1, 3, 5, 7$ in a batch. Normalise them ($\epsilon=0$). What are the outputs with $\gamma=2$ and $\beta=1$?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Mean 4, variance $\frac{9+1+1+9}4=5$, root 2.236.</li><li>Normalised: -1.342, -0.447, 0.447, 1.342.</li><li>Times 2 plus 1: -1.683, 0.106, 1.894, 3.683.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Using the batch statistics at test time. There the running means from training are used.</p></div>
+{{Q:p_bn2}}
+
+<h3 id="p-mix2">A mixed picture</h3>
+<p>Mixup joins a cat and a dog with $\lambda=0.7$. A pixel is 200 in the cat picture and 50 in the dog picture. What is the new pixel and the new label? The model says 0.6 cat and 0.4 dog. How large is the loss?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Pixel: $0.7\cdot200+0.3\cdot50=155$.</li><li>Label: 0.7 cat, 0.3 dog.</li><li>Loss: $-0.7\ln0.6-0.3\ln0.4=0.632$.</li><li>The loss cannot reach 0. Its smallest value is reached at the prediction (0.7, 0.3): 0.611.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Mixing the pictures but keeping the label of the stronger one.</p></div>
+{{Q:p_mix2}}
+
+<h3 id="p-read2">Read two curves</h3>
+<p>Model A: training error 1 %, validation error 14 %. Model B: 12 % and 13 %. People make 2 % errors. What is wrong with each, and what helps?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>A has a gap of 13 points: overfitting. More data, augmentation, stronger regularisation.</li><li>B has a gap of 1 point but is far from 2 %: underfitting. A larger model, longer training, <b>less</b> regularisation.</li><li>The same remedy would help one and harm the other. So look at both curves first.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Judging only by the validation error. It is nearly the same for both.</p></div>
+{{Q:p_read2}}
+
+<h3 id="p-std">Good starting weights</h3>
+<p>A ReLU layer has 512 inputs. Which standard deviation does He initialisation give its weights? What happens after 20 layers if the variance of the signals changes by a factor of 0.5 in each layer?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$\sqrt{2/512}=0.0625$.</li><li>$0.5^{20}\approx0.95\cdot10^{-6}$. Hardly anything of the signal is left.</li><li>He's rule keeps the factor near 1.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Taking $1/512$ or $2/512$ as the standard deviation. This is the variance.</p></div>
+{{Q:p_std}}
+</section>
+
 <section id="cases">
 <h2>Where it matters</h2>
 <h3 id="random">Networks can learn noise</h3>

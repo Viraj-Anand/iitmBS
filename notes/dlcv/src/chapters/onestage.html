@@ -46,6 +46,35 @@
 <div class="scroll"><table><thead><tr><th>Detector</th><th>Idea</th><th>Weak point</th></tr></thead><tbody><tr><td>YOLO</td><td>one grid, one pass</td><td>small objects in groups</td></tr><tr><td>SSD</td><td>several maps, default boxes</td><td>fine maps know little</td></tr><tr><td>RetinaNet</td><td>pyramid and focal loss</td><td>slower than YOLO</td></tr><tr><td>FCOS, CenterNet</td><td>no anchors</td><td>two centres at one place</td></tr></tbody></table></div>
 {{M:later}}
 </section>
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-grid2">Who is responsible?</h3>
+<p>A picture of $448\times448$ is divided into $7\times7$ cells. A car has its centre at $(200,300)$ and is 160 wide and 90 high. Which cell is responsible, and which numbers should it give for $x$, $y$, $w$, $h$?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>One cell is 64 pixels. Column $\lfloor200/64\rfloor=3$, row $\lfloor300/64\rfloor=4$, counted from 0.</li><li>Inside the cell: $x=200/64-3=0.125$, $y=300/64-4=0.6875$.</li><li>Size relative to the picture: $w=160/448=0.357$, $h=90/448=0.201$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Letting every cell that the car covers predict it. Only the cell with the centre does.</p></div>
+{{Q:p_grid2}}
+
+<h3 id="p-out2">How many numbers come out?</h3>
+<p>A detector has a grid of $13\times13$ and 5 anchors in each cell. Each anchor has its own 20 class scores. How many numbers does it give? How many would it be if the classes were shared within a cell?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>For each anchor: $4+1+20=25$. $13\cdot13\cdot5\cdot25=21{,}125$.</li><li>Shared: $5\cdot5+20=45$ for each cell, together 7605.</li><li>In the second form two objects of different classes in one cell cannot be told apart.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Forgetting the confidence. It is the fifth number next to the box.</p></div>
+{{Q:p_out2}}
+
+<h3 id="p-focal2">Turn down the easy ones</h3>
+<p>10,000 easy background places have $p_t=0.99$, 10 objects have $p_t=0.3$. Compare the total loss with cross-entropy and with focal loss ($\gamma=2$, no $\alpha$).</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Cross-entropy: $10{,}000\cdot0.01005=100.5$ against $10\cdot1.204=12.0$. The background dominates.</li><li>Focal: factor $0.01^2=0.0001$ gives 0.0101. Factor $0.7^2=0.49$ gives 5.9.</li><li>Now the objects make up nearly the whole loss.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Using $p_t^\gamma$ as the factor. This would turn down the hard cases.</p></div>
+{{Q:p_focal2}}
+
+<h3 id="p-levels">Anchors on three maps</h3>
+<p>For a picture of $640\times640$ a detector uses maps with the strides 8, 16 and 32 and 3 anchors at each place. How many boxes does it check? Which map finds the birds?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Sides: 80, 40, 20. Places: $6{,}400+1{,}600+400=8{,}400$.</li><li>Boxes: $8{,}400\cdot3=25{,}200$.</li><li>The map with stride 8 finds small objects. It has three quarters of all places.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Giving large objects to the large map. It is the other way round: a fine map has a small receptive field.</p></div>
+{{Q:p_levels}}
+</section>
+
 <section id="cases">
 <h2>Where it matters</h2>
 <h3 id="tempe">A crash in Tempe</h3>

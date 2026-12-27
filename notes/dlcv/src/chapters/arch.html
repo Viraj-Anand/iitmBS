@@ -39,10 +39,11 @@ Counts: AlexNet fc6 = 9216*4096 + 4096 = 37,752,832. VGG fc6 = 25088*4096+4096 =
 <div class="key">$$\mathbf y=F(\mathbf x)+\mathbf x,\qquad \frac{\partial\mathbf y}{\partial\mathbf x}=\frac{\partial F}{\partial\mathbf x}+\mathbf 1$$</div>
 <p>If nothing is to be done, the weights of $F$ only have to be 0. And the $+\mathbf 1$ in the derivative keeps a path open: the gradient reaches early layers without being multiplied by every weight on the way. The shortcut has no parameters. Only where the size or the number of channels changes does it need a $1\times1$ convolution.</p>
 <div class="demo" id="d-res"><h4>With and without a shortcut</h4><p class="hint">At which depth does the plain network lose its gradient?</p><div class="body"></div></div>
-<h3 id="preact">Keep the lane clear</h3>
+<adv><h3 id="preact">Keep the lane clear</h3>
 <p>In the first ResNet a ReLU stands <b>after</b> the addition, so the lane is not quite free: negative values are cut off in every block. In 2016 the authors moved normalisation and ReLU in front of each convolution (<b>pre-activation</b>). Nothing stands on the shortcut any more, it is a true <b>identity mapping</b>, and the output of any later block is a plain sum:</p>
 <div class="key">$$\mathbf x_L=\mathbf x_l+\sum_{i=l}^{L-1}F(\mathbf x_i)$$</div>
 <p>Its derivative contains a 1 that no weight can shrink, over any number of blocks. With this change a network of 1,001 layers could be trained on small pictures and was better than its shallower relatives.</p>
+</adv>
 <h3 id="bottleneck">The bottleneck</h3>
 <p>From ResNet-50 on, each block has three layers: $1\times1$ to shrink the channels, $3\times3$ to compute, $1\times1$ to expand them again. With 256 → 64 → 64 → 256 this takes $256\cdot64+9\cdot64\cdot64+64\cdot256=69\,632$ weights. Two plain $3\times3$ layers with 256 channels would take 1.18 million.</p>
 <p>ResNets with up to 152 layers won in 2015 with an error of 3.57 per cent, averaged over several networks. A trained human who took the same test reached about 5 per cent.</p>
@@ -58,6 +59,35 @@ Counts: AlexNet fc6 = 9216*4096 + 4096 = 37,752,832. VGG fc6 = 25088*4096+4096 =
 {{Q:growq}}
 <div class="demo" id="d-err"><h4>Errors and sizes</h4><p class="hint">Which network gives the most accuracy for its size?</p><div class="body"></div></div>
 </section>
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-three3">Small filters win</h3>
+<p>Compare one $7\times7$ layer with three $3\times3$ layers, all with 64 channels in and out, no bias.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Field: one layer 7. Three layers: $1+2+2+2=7$. The same.</li><li>Weights: $49\cdot64^2=200{,}704$ against $3\cdot9\cdot64^2=110{,}592$.</li><li>That is 45 % less, and there are three nonlinearities instead of one.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Believing that three layers of 3 see $3\cdot3=9$ pixels. Each further layer adds only 2.</p></div>
+{{Q:p_three3}}
+
+<h3 id="p-incep2">The brake in front</h3>
+<p>A module gets $28\times28\times192$ and computes 32 maps with $5\times5$ filters. Compare the multiplications without and with a $1\times1$ layer that first reduces to 16 channels.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Without: $784\cdot25\cdot192\cdot32=120{,}422{,}400$.</li><li>With: $784\cdot192\cdot16=2{,}408{,}448$ plus $784\cdot25\cdot16\cdot32=10{,}035{,}200$, together 12,443,648.</li><li>About ten times less.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Counting only the second part. The $1\times1$ layer costs something too.</p></div>
+{{Q:p_incep2}}
+
+<h3 id="p-bneck3">A bottleneck block</h3>
+<p>A block gets 256 channels: $1\times1$ to 64, $3\times3$ with 64, $1\times1$ back to 256. How many weights does it have without bias? How many would two $3\times3$ layers with 256 channels have?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$256\cdot64+9\cdot64\cdot64+64\cdot256=16{,}384+36{,}864+16{,}384=69{,}632$.</li><li>Two plain layers: $2\cdot9\cdot256^2=1{,}179{,}648$, 17 times as many.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Leaving out the last $1\times1$ layer. The sum with the shortcut needs 256 channels again.</p></div>
+{{Q:p_bneck3}}
+
+<h3 id="p-grads">Why the shortcut helps</h3>
+<p>In a plain network each of 20 layers multiplies the gradient by 0.7. In a residual network the layer is $y=x+F(x)$, and the derivative of $F$ is $-0.3$ in one case and $0.05$ in another. What arrives after 20 layers?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Plain: $0.7^{20}=0.00080$.</li><li>Residual, $1+0.05$: $1.05^{20}=2.65$.</li><li>Residual, $1-0.3$: again $0.7^{20}$. The shortcut is no guarantee. It helps because $F$ starts close to 0, so that the factors are close to 1.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Saying that residual networks cannot have vanishing gradients at all. They make it much less likely.</p></div>
+{{Q:p_grads}}
+</section>
+
 <section id="cases">
 <h2>Where it matters</h2>
 <h3 id="everywhere">Shortcuts are everywhere</h3>

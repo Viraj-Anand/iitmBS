@@ -4,6 +4,7 @@ ptDot=(x,y,t)=>[S('circle',{cx:x,cy:y,r:13,fill:'var(--bg)',stroke:'var(--ink)',
 ptWay=(d,o={})=>S('path',{d,fill:'none',stroke:'var(--mut)','stroke-width':1.6,...(o.end===false?{}:{'marker-end':'url(#ah)'}),...(o.dash?{'stroke-dasharray':'5 4'}:{})}),
 ptTxt=(x,y,t,a='middle')=>S('text',{x,y,'text-anchor':a,style:'font:400 14px "Plex Sans","Segoe UI",sans-serif',fill:'var(--mut)'},t),
 nameParts=(id,o)=>{
+  if(!body(id))return;
   const pic=svg(o.w,o.h,o.label),m=say(),names=[...o.parts.map(p=>p[2]),...(o.extra||[])].sort(),L=el('ol',{class:'npl'}),sel=[],why=[],tag=[];
   pic.append(...o.draw.flat(9));
   o.parts.forEach(([x,y,n],i)=>{const c=S('circle',{class:'npc',cx:x,cy:y,r:11,fill:'var(--ink)'});pic.append(c,S('text',{x,y:y+5,'text-anchor':'middle',style:'font:600 13px "Plex Sans","Segoe UI",sans-serif',fill:'var(--bg)'},i+1));tag.push(c);

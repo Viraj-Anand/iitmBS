@@ -4,10 +4,10 @@
 <h3 id="two">Two encoders, one space</h3>
 <p><b>CLIP</b> (2021) has an encoder for pictures, a ViT or a CNN, and one for text, a transformer. Both give vectors of the same length, scaled to 1. A picture and the sentence that belongs to it should point in the same direction.</p>
 <h3 id="pairs2">Training with a matrix</h3>
-<p>Take a batch of $N$ pairs and compute the cosine of every picture with every text: $N^2$ values. The $N$ on the diagonal belong together, the $N^2-N$ others do not. Each row is a question with $N$ answers: which text belongs to this picture? Each column asks the other way round. The loss is the mean of both cross-entropies:</p>
+<p>Take a batch of $N$ pairs and compute the cosine of every picture with every text: $N^2$ values. The $N$ on the diagonal belong together. The training treats the $N^2-N$ others as wrong, even if a caption happens to fit a second picture. Each row is a question with $N$ answers: which text belongs to this picture? Each column asks the other way round. The loss is the mean of both cross-entropies:</p>
 <div class="key">$$\mathcal L=\tfrac12\big(\mathcal L_{\text{image}\to\text{text}}+\mathcal L_{\text{text}\to\text{image}}\big),\qquad p_{ij}=\frac{e^{\cos_{ij}/\tau}}{\sum_ke^{\cos_{ik}/\tau}}$$</div>
 <p>It is InfoNCE with a sentence as the second view. The temperature is learned as well. The original used batches of 32,768 pairs. <b>SigLIP</b> replaces the softmax with a separate yes-or-no question for each pair, so that no row has to be summed up and smaller batches work too.</p>
-<div class="demo" id="d-mat"><h4>The matrix of pairs</h4><p class="hint">Let it learn. What happens on the diagonal, and what beside it?</p><div class="body"></div></div>
+<div class="demo" id="d-mat"><h4>The matrix of pairs</h4><p class="hint">Let it learn. Here only four pairs are trained. What happens on the diagonal, and what beside it?</p><div class="body"></div></div>
 {{M:clips}}
 {{Q:matq}}
 {{Q:lossq2}}
@@ -15,7 +15,7 @@
 <section id="zshot">
 <h2>Classes by name</h2>
 <h3 id="prompt">Zero-shot classification</h3>
-<p>Write a sentence for each class, "a photo of a dog", "a photo of a cat", and turn them into vectors. A new picture gets the class with the largest cosine. The text vectors play the part of the last layer of a classifier, but nobody trained it. In this way CLIP reached 76 per cent on ImageNet, as much as a ResNet-50 trained on 1.28 million labelled pictures, and it broke down far less on drawings or other unusual versions of the classes.</p>
+<p>Write a sentence for each class, "a photo of a dog", "a photo of a cat", and turn them into vectors. A new picture gets the class with the largest cosine. The text vectors play the part of the last layer of a classifier, but nobody trained it. In this way the largest CLIP model, with several sentences for each class, reached 76 per cent on ImageNet, as much as a ResNet-50 trained on 1.28 million labelled pictures, and it broke down far less on drawings or other unusual versions of the classes.</p>
 <p>The wording matters. "Crane" alone can be a bird or a machine, "a photo of a crane, a type of bird" is clear. The mean over many wordings adds a few points.</p>
 <div class="demo" id="d-zs"><h4>Classes by name</h4><p class="hint">Move the frame over the scene. Then switch off the right answer. What does the model say now?</p><div class="body"></div></div>
 <h3 id="clipscore">CLIPScore</h3>
@@ -53,12 +53,47 @@
 <section id="vlm">
 <h2>Assistants that see</h2>
 <h3 id="llava">Picture tokens for a language model</h3>
-<p>The common design today is simple. A picture encoder gives patch vectors, a small projection turns them into tokens, and the language model reads them like words before the question. LLaVA showed in 2023 that two linear layers as projection and good examples of dialogues are enough. Current systems read documents, point at things, and work with several pictures and video.</p>
+<p>The common design today is simple. A picture encoder gives patch vectors, a small projection turns them into tokens, and the language model reads them like words before the question. LLaVA showed in 2023 that very little is needed in between: one linear layer from a frozen CLIP encoder into the word vectors (two layers in the next version). It is trained in two stages. First only the projection learns, on about 600,000 pictures with captions. Then the projection and the language model learn together, on 158,000 questions and answers. A text-only GPT-4 wrote these from captions and box coordinates, without seeing a picture. <b>Video-ChatGPT</b> does the same for films: it averages the frame features once over time and once over the places, and hands both sets of tokens to the language model. Current systems read documents, point at things, and work with several pictures and video.</p>
 <h3 id="tasks2">Tasks</h3>
 <p>Captioning, questions about pictures, finding the picture for a text (<b>retrieval</b>), pointing at what a phrase means (<b>grounding</b>), reading documents. The known weak points are invented objects, counting, exact positions, and too much trust in the question: "What colour is the dog?" gets an answer even if there is no dog.</p>
 {{M:vlm}}
 {{Q:vlmq}}
 </section>
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-mat2">A batch of three</h3>
+<p>Three pairs of picture and text have the cosines $\begin{pmatrix}0.9&0.2&0.1\\0.3&0.6&0.5\\0.1&0.4&0.8\end{pmatrix}$ (rows: pictures). Compute the loss of the second picture with $\tau=0.1$. Which entries does the loss for the second <b>text</b> use?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Row 2 divided by 0.1: $3$, $6$, $5$.</li><li>Probability of text 2: 0.705. Loss 0.349.</li><li>The second text uses column 2: 0.2, 0.6, 0.4.</li><li>The whole loss is the mean over all rows and all columns.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Using only the rows. Each text must find its picture too.</p></div>
+{{Q:p_mat2}}
+
+<h3 id="p-zero2">A classifier from words</h3>
+<p>The normalised vector of a photo is $(0.6,0.8)$. The texts "a photo of a cup", "a photo of a bowl" and "a photo of a spoon" have $(0.8,0.6)$, $(0.6,0.8)$ and $(-0.6,0.8)$. Which class wins? What must be done to add the class "plate"?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Cosines: $0.48+0.48=0.96$; $0.36+0.64=1$; $-0.36+0.64=0.28$.</li><li>"Bowl" wins, just ahead of "cup".</li><li>New class: write a sentence and compute its vector. No training is needed.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Forgetting to normalise. Then long vectors would win.</p></div>
+{{Q:p_zero2}}
+
+<h3 id="p-parts2">Three losses in BLIP</h3>
+<p>BLIP uses three losses: contrastive (ITC), matching (ITM) and language modelling (LM). Which task does each one solve, and which part of the text network does it use?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li><b>ITC:</b> brings matching vectors together. The text encoder reads the text alone, in both directions.</li><li><b>ITM:</b> does this text fit this picture, yes or no? The encoder also looks at the picture by cross-attention.</li><li><b>LM:</b> writes a caption word by word. The decoder may look only backwards, so its self-attention is causal.</li><li>Encoder and decoder share all weights except those of the self-attention.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Giving the decoder the attention in both directions. It would see the word it should predict.</p></div>
+{{Q:p_parts2}}
+
+<h3 id="p-qf2">Few tokens are enough</h3>
+<p>A picture encoder gives 257 vectors. In BLIP-2, 32 learned queries fetch what is needed and pass it to a language model. By what factor are there fewer picture tokens? Which parts are trained?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$257/32\approx8$.</li><li>Picture encoder and language model stay frozen. Only the small part in between is trained (the Q-Former and a linear layer).</li><li>This saves most of the cost, and the language model forgets nothing.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Thinking that the 32 tokens stand for 32 places. Each query may collect from the whole picture.</p></div>
+{{Q:p_qf2}}
+
+<h3 id="p-instr">Two stages of training</h3>
+<p>You want to connect a frozen picture encoder (vectors of length 1,024) with a language model (word vectors of length 4,096). How many weights has a linear projection with bias? What is trained in the two stages of LLaVA, and why this order?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$(1{,}024+1)\cdot4{,}096=4{,}198{,}400$.</li><li>Stage 1: only the projection, on simple pairs of picture and caption.</li><li>Stage 2: projection and language model together, on questions and answers.</li><li>At first the projection gives nonsense. If the language model learned from the start, it would adapt to this nonsense.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Training everything at once. It is the same mistake as with a random head on a pretrained network.</p></div>
+{{Q:p_instr}}
+</section>
+
 <section id="cases">
 <h2>Where it matters</h2>
 <h3 id="search2">Searching your own photos</h3>

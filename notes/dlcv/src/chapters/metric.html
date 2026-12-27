@@ -38,19 +38,48 @@ Demo with thresholds: distances of equal pairs N(0.6, 0.15), of different ones N
 <p>Often a test for a living person is added (<b>liveness</b>), or else a printed photo would open the door.</p>
 {{M:faces}}
 </section>
-<section id="verify">
+<adv><section id="verify">
 <h2>Verification and identification</h2>
 <h3 id="one">One to one, one to many</h3>
 <p><b>Verification</b> asks: is this the person he or she claims to be? One comparison, as when unlocking a phone. <b>Identification</b> asks: who is this? The picture is compared with all $N$ entries of a list. That is a much harder question.</p>
 <h3 id="rates">Two errors, one threshold</h3>
-<p>If the distance is below the threshold, the pair counts as a match. The <b>false match rate</b> (FMR) is the share of different people accepted, the <b>false non-match rate</b> (FNMR) the share of equal pairs rejected. A stricter threshold lowers the first and raises the second. With $N$ entries the false matches add up:</p>
+<p>If the distance is below the threshold, the pair counts as a match. The <b>false match rate</b> (FMR) is the share of different people accepted, the <b>false non-match rate</b> (FNMR) the share of equal pairs rejected. A stricter threshold lowers the first and raises the second. If the comparisons with $N$ other people are independent, the false matches add up:</p>
 <div class="key">$$P(\text{at least one false match})=1-(1-\text{FMR})^N\approx N\cdot\text{FMR}\ \ (\text{if small})$$</div>
-<p>An FMR of one in a million sounds safe. In a list of ten million people it means about ten false hits for every search.</p>
+<p>An FMR of one in a million sounds safe. In a list of ten million people it means about ten false hits for every search on average. The errors of a real system are not independent, because some faces resemble many others, so one measures the search itself.</p>
 <div class="demo" id="d-thr"><h4>Where to draw the line</h4><p class="hint">Find a threshold for a phone. Then use the same one for a list with a million people.</p><div class="body"></div></div>
 {{M:verify}}
 {{Q:fmrq}}
 {{Q:idq}}
+</section></adv>
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-trip2">Three points, one loss</h3>
+<p>Anchor $(0,0)$, positive $(1,1)$, negative $(2,0)$, margin 0.5. What is the triplet loss with Euclidean distances? How far must the negative be for the loss to vanish? Is it an easy, a semi-hard or a hard negative?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$d(a,p)=\sqrt2\approx1.414$, $d(a,n)=2$.</li><li>Loss: $\max(0,\,1.414-2+0.5)=0$. The negative is already far enough. It is easy and teaches nothing.</li><li>The loss vanishes from $d(a,n)=1.914$ on.</li><li>Between 1.414 and 1.914 it would be semi-hard, below 1.414 hard.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Forgetting $\max(0,\cdot)$. A negative loss would push the points apart for ever.</p></div>
+{{Q:p_trip2}}
+
+<h3 id="p-contr2">Pairs with a margin</h3>
+<p>Contrastive loss: $\frac12d^2$ for equal pairs and $\frac12\max(0,m-d)^2$ for different ones, $m=2$. What are the losses for: equal, $d=0.6$; different, $d=0.5$; different, $d=3$?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$\frac12\cdot0.36=0.18$.</li><li>$\frac12\cdot1.5^2=1.125$.</li><li>$0$. The pair is further apart than the margin.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Pulling different pairs together. For them a large distance is good.</p></div>
+{{Q:p_contr2}}
+
+<h3 id="p-count3">How many triplets?</h3>
+<p>A batch has 8 people with 4 pictures each. How many triplets can be formed? Why does one not use all?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Anchor: 32 pictures. Positive: 3 others of the same person. Negative: 28 pictures of other people.</li><li>$32\cdot3\cdot28=2688$.</li><li>After a short time nearly all of them are easy and have the loss 0. One looks for semi-hard ones within the batch.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Taking always the hardest negative. Early in training this lets all vectors collapse to one point, and later it picks wrong labels.</p></div>
+{{Q:p_count3}}
+
+<h3 id="p-arc">A margin on the angle</h3>
+<p>A softmax classifier works with the cosines of the angles, scaled by $s=10$. A face has 30° to its own class and 60° to the only other one. How likely is the right class without a margin, and with an extra angle of 0.5 rad (28.6°) as in ArcFace?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Without: $10\cos30°=8.66$ and $10\cos60°=5$: probability 0.975.</li><li>With: $10\cos58.6°=5.20$: probability 0.551.</li><li>The network must move the face closer to its class to get the same loss. This makes the groups tighter.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Using the margin at test time. It makes only the training harder.</p></div>
+{{Q:p_arc}}
 </section>
+
 <section id="cases">
 <h2>Where it matters</h2>
 <h3 id="williams">A wrong hit and thirty hours in custody</h3>

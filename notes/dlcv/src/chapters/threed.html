@@ -13,7 +13,7 @@ NeRF evaluations: 640,000 rays * (64 + 192) = 163.84 M. Voxels: 128^3 = 2,097,15
 <h3 id="cues">What gives it away</h3>
 <p>One picture fits infinitely many scenes: a toy car close by looks like a real one far away. People and networks use experience: known sizes, perspective, what covers what, texture that gets finer with distance. A network learns this from pictures with measured depth.</p>
 <h3 id="scale3">Relative and metric</h3>
-<p>Because the scale cannot be seen, many models give only <b>relative</b> depth: right up to an unknown factor and shift. The loss then ignores both. This has a great advantage: one can mix data from laser scanners, stereo cameras and films. Models trained on millions of pictures now give good relative depth for almost any photo. For distances in metres they need the focal length and further training.</p>
+<p>Because the scale cannot be seen, many models give only <b>relative</b> depth: right up to an unknown factor and shift. The loss then ignores both. This has a great advantage: one can mix data from laser scanners, stereo cameras and films. Models trained on millions of pictures now give good relative depth for almost any photo. Distances in metres need something that fixes the scale: a known object, a second camera at a known distance, or training with measured depths. The focal length alone is not enough.</p>
 <div class="demo" id="d-walk"><h4>Step to the side</h4><p class="hint">Move the camera with the known depth. What appears in the holes?</p><div class="body"></div></div>
 {{M:mono}}
 {{Q:scaleq3}}
@@ -40,7 +40,7 @@ NeRF evaluations: 640,000 rays * (64 + 192) = 163.84 M. Voxels: 128^3 = 2,097,15
 <div class="demo" id="d-ray"><h4>Along one ray</h4><p class="hint">Make the fog in front denser. When does the red wall disappear?</p><div class="body"></div></div>
 <h3 id="posenc">Fine detail</h3>
 <p>Fed with plain coordinates, the network learns only a soft picture. If each coordinate is first turned into sine and cosine waves of growing frequency, it learns sharp details. You know this trick from the positions in a transformer.</p>
-<p>The price: about 640,000 rays with 256 evaluations each, 164 million passes for one picture, and in the first version one to two days of training for each scene.</p>
+<p>The price: about 640,000 rays with 256 evaluations each, 164 million evaluations of the network for one picture, and in the first version one to two days of training for each scene.</p>
 {{M:nerf}}
 {{Q:transq}}
 {{Q:nerfq}}

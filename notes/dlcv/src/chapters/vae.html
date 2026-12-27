@@ -42,7 +42,7 @@ VQ-VAE: 128*128*3*8 bits / (32*32*9 bits) = 42.7. -->
 <h3 id="blur">Why the pictures are soft</h3>
 <p>The clouds of different pictures overlap. For a code that could belong to several pictures, the squared error is smallest for their mean, and a mean of pictures is blurred. GANs do not have this problem, because their judge rejects blurred pictures.</p>
 <h3 id="betav">β-VAE and disentanglement</h3>
-<p>A factor $\beta$ in front of the KL term moves the balance. With $\beta>1$ the code gets less room, and often single numbers then stand for single properties: one for the angle, one for the size, one for the colour. This is called <b>disentanglement</b>. Several scores measure it, for example the mutual information gap (MIG). A large study in 2019 showed that without any hint about the factors it cannot be guaranteed: the result depended more on the random start than on the method.</p>
+<p>A factor $\beta$ in front of the KL term moves the balance. With $\beta>1$ the code gets less room, and often single numbers then stand for single properties: one for the angle, one for the size, one for the colour. This is called <b>disentanglement</b>. One score for it is the <b>mutual information gap</b> (MIG). For each true factor, find the two numbers of the code that tell most about it. If only one number knows the angle, the gap between the first and the second is large. The <b>β-TCVAE</b> splits the KL term into three parts and puts the weight only on the one that measures how much the numbers of the code depend on each other. So it gains order and loses less sharpness. A large study in 2019 showed that without any hint about the factors it cannot be guaranteed: the result depended more on the random start than on the method.</p>
 <p>If $\beta$ is too large, or the decoder manages without the code, the code goes silent: $q(\mathbf z\mid\mathbf x)=p(\mathbf z)$ for every picture. This is <b>posterior collapse</b>.</p>
 <div class="demo" id="d-lat"><h4>The pull towards the middle</h4><p class="hint">Raise β slowly. Which direction of the code falls silent first?</p><div class="body"></div></div>
 {{M:beta}}
@@ -59,6 +59,41 @@ VQ-VAE: 128*128*3*8 bits / (32*32*9 bits) = 42.7. -->
 {{Q:vqq}}
 {{Q:bitq}}
 </section>
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-kl3">The loss of one picture</h3>
+<p>An encoder gives $\boldsymbol\mu=(1,0)$ and $\boldsymbol\sigma=(1,0.5)$. The squared error of the reconstruction is 3.2. What is the KL term and the whole loss with $\beta=1$ and $\beta=4$ (error plus $\beta$ times KL)?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>For each number: $\frac12(\mu^2+\sigma^2-1-\ln\sigma^2)$.</li><li>First: $\frac12(1+1-1-0)=0.5$. Second: $\frac12(0.25-1-\ln0.25)=0.318$.</li><li>KL: 0.818. Loss: 4.018 and 6.473.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Putting $\sigma$ into the logarithm without the square, or forgetting the $-1$. At $\mu=0,\sigma=1$ the term must be 0.</p></div>
+{{Q:p_kl3}}
+
+<h3 id="p-rep2">Draw and still learn</h3>
+<p>The encoder gives $\mu=2$ and $\sigma=0.5$, the noise is $\epsilon=-1.2$. What is $z$? What are $\partial z/\partial\mu$ and $\partial z/\partial\sigma$?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$z=\mu+\sigma\epsilon=2-0.6=1.4$.</li><li>$\frac{\partial z}{\partial\mu}=1$, $\frac{\partial z}{\partial\sigma}=\epsilon=-1.2$.</li><li>The chance now sits in $\epsilon$, which has no weights. So the gradient reaches the encoder.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Drawing $z$ directly. There is no derivative through a random draw.</p></div>
+{{Q:p_rep2}}
+
+<h3 id="p-vq2">The nearest entry</h3>
+<p>A codebook has the entries $e_1=(0,0)$, $e_2=(2,1)$ and $e_3=(-1,3)$. The encoder gives $(1.2,1.4)$. Which entry goes to the decoder? What happens to the gradient?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Squared distances: $1.44+1.96=3.4$; $0.64+0.16=0.8$; $4.84+2.56=7.4$.</li><li>The nearest is $e_2$, so the decoder gets $(2,1)$.</li><li>Choosing has no derivative. The gradient at the decoder's input is copied to the encoder's output, as if nothing had happened (straight-through).</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Handing on the number 2 of the entry. The decoder needs the vector.</p></div>
+{{Q:p_vq2}}
+
+<h3 id="p-mig2">Is it tidy?</h3>
+<p>For the factor "angle" the mutual information with the four numbers of a code is $1.5, 0.2, 0.1, 0$. For "size" it is $0.9, 0.8, 0, 0$. The entropies are 2 and 1. What is the mutual information gap?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Angle: $\frac{1.5-0.2}2=0.65$. Size: $\frac{0.9-0.8}1=0.1$.</li><li>Mean: 0.375.</li><li>The angle has one number almost to itself. The size is spread over two, one of which already stands for the angle.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Looking only at the largest value. The gap to the second one counts.</p></div>
+{{Q:p_mig2}}
+
+<h3 id="p-pca2">What does a linear one learn?</h3>
+<p>A linear autoencoder with 2 code values is trained on data with the variances $5, 3, 1, 0.5$ along its principal axes. How large is the smallest possible squared error per point? What changes with a nonlinear network?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>The best plane is the one of PCA. It keeps $5+3$ and loses $1+0.5=1.5$.</li><li>The code need not be the principal axes themselves. Any other pair of directions in the same plane does as well.</li><li>With nonlinear layers the plane can bend, and the error can fall below 1.5.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Claiming that every autoencoder is PCA. It holds for linear ones with squared error.</p></div>
+{{Q:p_pca2}}
+</section>
+
 <section id="cases">
 <h2>Where it matters</h2>
 <h3 id="anom">Finding the unusual</h3>

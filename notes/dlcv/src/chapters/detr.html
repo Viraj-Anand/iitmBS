@@ -12,7 +12,7 @@
 <h3 id="hungarian">One truth, one query</h3>
 <p>For the loss one has to know which answer belongs to which true object. DETR looks for the best one-to-one assignment. The true list is filled up with "no object" to $N$ entries, and the <b>Hungarian method</b> finds the permutation with the lowest total cost:</p>
 <div class="key">$$\hat\sigma=\arg\min_{\sigma}\sum_{i=1}^{N}\mathcal L_{\text{match}}\big(y_i,\hat y_{\sigma(i)}\big),\qquad\mathcal L_{\text{match}}=-\hat p(c_i)+\lambda_1\lVert b_i-\hat b\rVert_1+\lambda_2\,\mathcal L_{\text{GIoU}}$$</div>
-<p>Then comes the usual loss for the matched pairs: cross-entropy for the class, L1 and <b>generalised IoU</b> for the box. All queries without a partner learn "no object". Two queries on the same car do not pay: only one gets the credit, the other is punished. This is why no NMS is needed.</p>
+<p>Then comes the usual loss for the matched pairs: cross-entropy for the class, L1 and <b>generalised IoU</b> for the box. All queries without a partner learn "no object". Two queries on the same car do not pay: only one gets the credit, the other is punished. So the network learns to give each object one box, and DETR runs without NMS. A duplicate can still slip through.</p>
 <div class="demo" id="d-hung"><h4>Who answers for which object?</h4><p class="hint">Choose the pairs yourself. Which query is left over, and what does it learn?</p><div class="body"></div></div>
 {{M:match}}
 {{Q:hungq}}
@@ -29,7 +29,8 @@
 </section>
 <section id="maskf">
 <h2>Transformers for segmentation</h2>
-<h3 id="segformer">SegFormer</h3>
+<h3 id="segformer">From patches to a map of classes</h3>
+<p>The first idea was to put a plain ViT in place of the CNN. <b>SETR</b> does this: the patch vectors are laid out as a grid again, and a small convolutional decoder enlarges them. <b>Segmenter</b> gives the decoder one extra token for each class. The product of a class token with each patch token is the mask of that class. Both keep one coarse grid through all layers.</p>
 <p>SegFormer joins a transformer encoder with maps from fine to coarse and a decoder that consists of a few linear layers. The encoder already sees the whole picture, so the decoder can be simple.</p>
 <h3 id="maskcls">MaskFormer: masks with a name</h3>
 <p>FCN and U-Net ask each pixel: which class are you? <b>MaskFormer</b> asks, like DETR, a fixed number of queries. Each gives one mask and one class for the whole mask. The same model then handles semantic, instance and panoptic segmentation, only the training labels differ. <b>Mask2Former</b> limits the attention of a query to the area of its present mask, which makes it learn faster.</p>
@@ -44,11 +45,47 @@
 <h3 id="engine">The data engine</h3>
 <p>The model and its data grew together. First people drew masks with the help of the model, then the model marked the easy things and people the rest, and finally it worked alone. The result, SA-1B, has 1.1 billion masks in 11 million pictures. SAM works on many kinds of pictures it was never trained for, but it does not say what a thing is.</p>
 <div class="demo" id="d-sam"><h4>Point and cut out</h4><p class="hint">Click the wheel, then the car body. Which of the three masks did you mean?</p><div class="body"></div></div>
-<h3 id="later2">SAM 2 and SAM 3</h3>
-<p>SAM 2 (2024) follows an object through a video with a memory of earlier frames. SAM 3 (November 2025) takes a concept, either a short phrase such as "yellow school bus" or an example, and finds, cuts out and follows everything that fits.</p>
 {{M:sam}}
 {{Q:samq}}
+<adv><h3 id="later2">SAM 2 and SAM 3</h3>
+<p>SAM 2 (2024) follows an object through a video with a memory of earlier frames. SAM 3 (November 2025) takes a concept, either a short phrase such as "yellow school bus" or an example, and finds, cuts out and follows everything that fits.</p>
+</adv>
 </section>
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-assign">The cheapest partners</h3>
+<p>Three queries (rows) and two objects (columns) have the costs $\begin{pmatrix}0.4&0.9\\0.3&0.5\\0.8&0.6\end{pmatrix}$. Which query gets which object? What does the third one learn?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Six ways: q1–A, q2–B: 0.9. q1–A, q3–B: 1.0. q2–A, q1–B: 1.2. q2–A, q3–B: 0.9. q3–A, q1–B: 1.7. q3–A, q2–B: 1.3.</li><li>Two of them cost 0.9. Either may be taken. Say q1 gets A and q2 gets B.</li><li>The third query is trained to say "no object".</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Giving each object its cheapest query one after the other. Here A would take q2 and B then q3. This time it is just as cheap, but often it is not.</p></div>
+{{Q:p_assign}}
+
+<h3 id="p-giou">When boxes do not touch</h3>
+<p>The truth goes from $(0,0)$ to $(2,2)$, a prediction from $(3,0)$ to $(5,2)$, another one from $(8,0)$ to $(10,2)$. What are IoU and generalised IoU?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>IoU is 0 for both. It cannot say that the first one is nearer.</li><li>Smallest box around both: $5\cdot2=10$ and $10\cdot2=20$. Union: 8 in both cases.</li><li>$\text{GIoU}=\text{IoU}-\frac{C-U}{C}$: $-\frac2{10}=-0.2$ and $-\frac{12}{20}=-0.6$.</li><li>The value rises as the box comes closer, so there is a gradient.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Reading a negative value as a mistake. GIoU lies between $-1$ and 1.</p></div>
+{{Q:p_giou}}
+
+<h3 id="p-hundred">100 answers for 5 objects</h3>
+<p>DETR has 100 queries, and a picture shows 5 objects. How many queries learn "no object"? Why is their loss divided by 10? What happens with 120 objects?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>95 of 100, or 19 for each real object.</li><li>Without the smaller weight the network would learn first of all to say "nothing".</li><li>With 120 objects at least 20 are missed. The number of queries is a hard limit.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Raising the threshold in order to find more objects. There are no more than 100 answers.</p></div>
+{{Q:p_hundred}}
+
+<h3 id="p-token2">Why small objects are hard</h3>
+<p>A photo of $800\times1{,}200$ goes through a backbone with stride 32. How many tokens does the encoder get? How many tokens does a ball of $20\times20$ pixels cover? What does Deformable DETR change?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$25\cdot37.5$, rounded up to $25\cdot38=950$ tokens.</li><li>The ball covers less than half of one token.</li><li>Finer maps would have four or sixteen times as many tokens, and attention grows with the square. Deformable attention looks at only a few points for each query, so finer maps become affordable.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Blaming the matching. It treats small objects like all others.</p></div>
+{{Q:p_token2}}
+
+<h3 id="p-sam2">Three kinds of hint</h3>
+<p>Somebody clicks on the pocket of a shirt in the Segment Anything Model. Why does it give three masks? Which part runs only once for each picture, and why is this useful?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>The click can mean the pocket, the shirt or the person. The model gives one mask for each and a score for its quality.</li><li>The large picture encoder runs once. The small decoder answers each new click in a few milliseconds.</li><li>This makes labelling fast: one waits once, then clicks.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Expecting a class name. The original model cuts out regions and does not name them.</p></div>
+{{Q:p_sam2}}
+</section>
+
 <section id="cases">
 <h2>Where it matters</h2>
 <h3 id="label2">Faster labels</h3>
@@ -60,7 +97,7 @@
 <section id="interview">
 <h2>Questions you may be asked</h2>
 <div class="qa"><h4>Why does DETR not need NMS?</h4>
-<p>In training each true object is matched with exactly one query, and every other query is punished for claiming it. The queries see each other through self-attention in the decoder, so they learn to share the objects out. Duplicates are not removed afterwards, they are avoided.</p></div>
+<p>In training each true object is matched with exactly one query, and every other query is punished for claiming it. The queries see each other through self-attention in the decoder, so they can learn to share the objects out. Duplicates are not removed afterwards. The training makes them rare.</p></div>
 <div class="qa"><h4>What is an object query?</h4>
 <p>A learned vector that asks the picture for one object. After training different queries prefer different regions and box sizes. The number of queries is the largest number of objects the model can report.</p></div>
 <div class="qa"><h4>Why was DETR weak on small objects?</h4>

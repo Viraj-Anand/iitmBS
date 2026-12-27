@@ -35,14 +35,45 @@ Lucas-Kanade matrix is the structure matrix of the corners chapter. -->
 <p><b>I3D</b> "inflates" a pretrained picture network: copy each $k\times k$ filter $t$ times along time and divide by $t$. A video of one repeated frame then gives the same result as the picture network, so the knowledge from pictures is a good start.</p>
 <h3 id="r21d">First space, then time</h3>
 <p><b>(2+1)D</b> splits the filter in two: $1\times k\times k$ in space, then $t\times1\times1$ in time, with a nonlinearity in between. It is the same trick as for separable filters.</p>
-<h3 id="slowfast">Slow and fast</h3>
+<adv><h3 id="slowfast">Slow and fast</h3>
 <p><b>SlowFast</b> has two paths. The slow one sees few frames with many channels and learns what is there. The fast one sees many frames with few channels and learns the motion. It is cheap because it is thin: about a fifth of the computing.</p>
-<h3 id="vidtr">Transformers</h3>
-<p>Cut the video into small blocks of space and time and use them as tokens. Attention between all of them would be too expensive, since a few seconds give thousands of tokens. So one alternates: attention within a frame, then attention over time at the same place.</p>
 {{M:conv3}}
 {{Q:c3q}}
 {{Q:inflq}}
+<adv></adv>
+<h3 id="vidtr">Transformers</h3>
+<p>Cut the video into small blocks of space and time and use them as tokens. Attention between all of them would be too expensive, since a few seconds give thousands of tokens. So one alternates: attention within a frame, then attention over time at the same place.</p>
+</adv>
 </section>
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-flow2">One equation is not enough</h3>
+<p>At a pixel $I_x=2$, $I_y=0$ and $I_t=-3$. What can you say about the motion $(u,v)$? What does a second pixel with $I_x=0$, $I_y=1$, $I_t=-1$ add, if both move alike?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>First: $2u+0v-3=0$, so $u=1.5$. Nothing is known about $v$.</li><li>Second: $v-1=0$, so $v=1$.</li><li>Together: $(1.5,1)$. Two edges of different direction were needed, that is a corner.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Setting the unknown part to 0. The motion along an edge is unknown, not zero.</p></div>
+{{Q:p_flow2}}
+
+<h3 id="p-c3d2">A filter with depth</h3>
+<p>A clip of $16\times112\times112$ with 3 channels goes through 64 filters of $3\times3\times3$, padding 1, stride 1. How many weights with bias, and how large is the output? What would a 2D filter have?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Weights: $(27\cdot3+1)\cdot64=5248$.</li><li>Output: $16\times112\times112\times64$. Time is still there.</li><li>2D: $(9\cdot3+1)\cdot64=1{,}792$ if it sees one frame at a time.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Treating the 16 frames as 48 channels of a 2D filter. Then the order in time is used once and is gone after the first layer.</p></div>
+{{Q:p_c3d2}}
+
+<h3 id="p-split2">First space, then time</h3>
+<p>A $3\times3\times3$ filter has 64 channels in and 64 out. Replace it by $1\times3\times3$ to $M$ channels and $3\times1\times1$ back to 64. For which $M$ is the number of weights the same?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Full: $27\cdot64\cdot64=110{,}592$.</li><li>Split: $9\cdot64M+3\cdot64M=768M$.</li><li>$M=144$.</li><li>At equal cost the split version has one nonlinearity more and is easier to train.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Taking $M=64$ and calling the comparison fair. The split version would then have fewer weights.</p></div>
+{{Q:p_split2}}
+
+<h3 id="p-frames">What does the model see?</h3>
+<p>A clip has 300 frames, 30 for each second. Model A takes 16 frames in a row, model B takes 16 frames spread evenly. What does each one see, and which one suits "opening or closing a door" and which one "cooking a soup"?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>A sees about half a second in fine steps. B sees all 10 seconds, one frame every 0.6 s.</li><li>The door: fine steps show the direction of motion, if the half second lies at the right place. So one tests several places.</li><li>The soup: B, since the steps are far apart in time.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Judging a model without saying how the frames were chosen. This often matters more than the network.</p></div>
+{{Q:p_frames}}
+</section>
+
 <section id="cases">
 <h2>Where it matters</h2>
 <h3 id="something">Pretending to pick something up</h3>

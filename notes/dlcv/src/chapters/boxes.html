@@ -15,7 +15,7 @@ Checks: boxes (0,0,12,12) and (4,4,16,16): 64/224 = 0.2857. (2,2,10,12),(6,5,14,
 <div class="key">$$\text{IoU}(A,B)=\frac{|A\cap B|}{|A\cup B|}=\frac{|A\cap B|}{|A|+|B|-|A\cap B|}$$</div>
 <p>It is 1 for equal boxes and 0 for separate ones, and it does not change when the whole picture is enlarged. An IoU of 0.5 looks better than it sounds: two equal squares shifted by a third of their width against each other have it.</p>
 <div class="ex"><h4>By hand</h4><p>$A=(1,1,7,7)$ and $B=(4,3,10,9)$ with corners. The overlap runs from $x=4$ to $7$ and from $y=3$ to $7$: $3\cdot4=12$. Both areas are 36. So $\text{IoU}=\frac{12}{36+36-12}=0.2$. If one of the two sides were negative, the overlap would be 0.</p></div>
-<div class="demo" id="d-iou"><h4>Drag a box</h4><p class="hint">Bring the IoU to exactly 0.5. How different do the boxes look?</p><div class="body"></div></div>
+<div class="demo" id="d-iou"><h4>Drag a box</h4><p class="hint">Move the box until the IoU is close to 0.5. How different do the boxes look?</p><div class="body"></div></div>
 {{M:iou}}
 {{Q:iouq}}
 </section>
@@ -32,7 +32,7 @@ Checks: boxes (0,0,12,12) and (4,4,16,16): 64/224 = 0.2857. (2,2,10,12),(6,5,14,
 </section>
 <section id="pr">
 <h2>Precision and recall</h2>
-<h3 id="counts">Right, wrong, missed</h3>
+<h3 id="counts">Right, wrong and missed detections</h3>
 <p>A detection is a <b>true positive</b> if its class is right and its IoU with a true box that has not been taken yet reaches the threshold. Otherwise it is a <b>false positive</b>, and so is a second box on the same object. A true box that nobody found is a <b>false negative</b>.</p>
 <div class="key">$$\text{precision}=\frac{TP}{TP+FP},\qquad\text{recall}=\frac{TP}{TP+FN}$$</div>
 <p>Precision asks: of what I reported, how much is right? Recall asks: of what is there, how much did I find? Lower the confidence you demand, and recall can only rise, while precision usually falls. Correct background is not counted, because there are infinitely many places without an object.</p>
@@ -44,14 +44,43 @@ Checks: boxes (0,0,12,12) and (4,4,16,16): 64/224 = 0.2857. (2,2,10,12),(6,5,14,
 <h3 id="ap">The area under the curve</h3>
 <p>Go down the list of all detections of a class, sorted by confidence over all pictures, and note precision and recall after each. This gives the precision-recall curve. <b>Average precision</b> (AP) is the area under it. The curve zigzags, so at each recall one takes the best precision that is still reached at this recall or a higher one:</p>
 <div class="key">$$\text{AP}=\frac1{11}\sum_{r\in\{0,\,0.1,\dots,1\}}\max_{\tilde r\ge r}\,p(\tilde r)$$</div>
-<p>This is the older rule with 11 points. Newer ones use the whole area or 101 points, so always say which one you use. If a recall is never reached, the precision there counts as 0.</p>
+<p>This is the older rule with 11 points. Others take the whole area under this curve or 101 points, so always say which one you use. If a recall is never reached, the precision there counts as 0.</p>
 <h3 id="mean">Mean average precision</h3>
-<p><b>mAP</b> is the mean of the APs over all classes. A rare class counts as much as a frequent one. The number depends on the IoU threshold: AP<sub>50</sub> asks for 0.5 only. The <b>COCO</b> metric averages over ten thresholds from 0.5 to 0.95, which rewards exact boxes, and it is also given for small, medium and large objects.</p>
+<p><b>mAP</b> is the mean of the APs over all classes. A rare class counts as much as a frequent one. The number depends on the IoU threshold: AP<sub>50</sub> asks for 0.5 only. The <b>COCO</b> metric uses 101 recall points and averages over ten IoU thresholds, 0.50 to 0.95 in steps of 0.05, and over all classes that occur in the truth. This rewards exact boxes. It is also given for small, medium and large objects.</p>
 <div class="demo" id="d-ap"><h4>From a ranked list to AP</h4><p class="hint">Swap a right and a wrong detection. At which end of the list does it hurt more?</p><div class="body"></div></div>
 {{M:map2}}
 {{Q:apq}}
 {{Q:mapq}}
 </section>
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-iou2">Two boxes</h3>
+<p>Box A goes from $(2,3)$ to $(12,11)$, box B from $(6,1)$ to $(16,9)$. What is the IoU? Is B a hit for A at a threshold of 0.5?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Overlap: from $x=6$ to $12$ and from $y=3$ to $9$: $6\cdot6=36$.</li><li>Areas: $10\cdot8=80$ each. Union: $80+80-36=124$.</li><li>IoU $=0.290$. Below 0.5, so it counts as a wrong detection, and A as missed.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Dividing by one of the areas. The overlap would then look better than it is.</p></div>
+{{Q:p_iou2}}
+
+<h3 id="p-nms3">Delete the duplicates</h3>
+<p>Detections of one class: a (0.9), b (0.8), c (0.7), d (0.6). IoU: a–b 0.7, a–c 0.1, a–d 0.2, b–c 0.6, b–d 0.1, c–d 0.55. Which ones stay with a threshold of 0.5?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Take a. Delete b (0.7). c and d stay for now.</li><li>Take c. Delete d (0.55).</li><li>Left: a and c.</li><li>b does not delete c although they overlap by 0.6, because b is already gone.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Comparing all pairs at once. The order decides.</p></div>
+{{Q:p_nms3}}
+
+<h3 id="p-ap2">From a list to AP</h3>
+<p>Three objects of a class exist. The detections, sorted by confidence, are: hit, miss, hit, miss, miss, hit. Compute the average precision with 11 points.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Precision and recall after each: $\frac11,\frac13$; $\frac12,\frac13$; $\frac23,\frac23$; $\frac24,\frac23$; $\frac25,\frac23$; $\frac36,1$.</li><li>Best precision at this recall or higher: 1 up to $\frac13$, $\frac23$ up to $\frac23$, $0.5$ up to 1.</li><li>Recall 0 to 0.3: four points with 1. Recall 0.4 to 0.6: three points with $\frac23$. Recall 0.7 to 1: four points with 0.5.</li><li>$\frac{4+2+2}{11}=0.727$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Averaging the precisions over all six detections. The points are evenly spaced in <b>recall</b>.</p></div>
+{{Q:p_ap2}}
+
+<h3 id="p-f1">Precision or recall?</h3>
+<p>A detector for cracks finds 45 of 60 cracks and reports 30 places that are fine. What are precision, recall and F1? Which number matters to the bridge inspector?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Precision: $\frac{45}{75}=0.6$. Recall: $\frac{45}{60}=0.75$.</li><li>$F_1=\frac{2\cdot0.6\cdot0.75}{0.6+0.75}=0.667$.</li><li>A missed crack is dangerous, a false alarm costs a look. So recall comes first, and the threshold should be lowered.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Reporting accuracy. There is no useful number of "correctly found nothing" boxes.</p></div>
+{{Q:p_f1}}
+</section>
+
 <section id="cases">
 <h2>Where it matters</h2>
 <h3 id="cost">The threshold is a decision</h3>

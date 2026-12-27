@@ -55,6 +55,35 @@ Grad-CAM weight: alpha_k = 1/Z sum_ij dy^c/dA^k_ij. The Fisher-vector classifier
 {{M:ig}}
 {{Q:igq}}
 </section>
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-cam2">Grad-CAM by hand</h3>
+<p>Two feature maps of $2\times2$: $A^1=\begin{pmatrix}4&0\\2&0\end{pmatrix}$ and $A^2=\begin{pmatrix}0&3\\1&2\end{pmatrix}$. The gradients of the class score are on average $\alpha_1=0.5$ and $\alpha_2=-1$. What is the heatmap?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$0.5A^1-A^2=\begin{pmatrix}2&-3\\0&-2\end{pmatrix}$.</li><li>ReLU: $\begin{pmatrix}2&0\\0&0\end{pmatrix}$. Only the upper left place speaks for the class.</li><li>To lay it over the photo, the small map is enlarged. So it can only show rough areas.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Leaving out the ReLU. Places that speak for another class would show up as well.</p></div>
+{{Q:p_cam2}}
+
+<h3 id="p-alpha2">Where the weights come from</h3>
+<p>The gradients of the score for class "bus" with respect to one map are $\begin{pmatrix}0.2&0.6\\-0.4&0\end{pmatrix}$. What is the weight of this map? What does a negative weight say?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Mean over all places: $\frac{0.2+0.6-0.4+0}4=0.1$.</li><li>A negative weight means: the more this map responds, the lower the score of the class.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Adding without dividing. All maps have the same size, so the picture stays the same, but the numbers are no longer the usual weights.</p></div>
+{{Q:p_alpha2}}
+
+<h3 id="p-guided2">Three ways back through a ReLU</h3>
+<p>In the forward pass a ReLU got $(3,-1,2,-4)$. From behind comes the gradient $(-2,5,1,-3)$. What do plain backpropagation, the deconvnet and guided backpropagation pass on?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Plain: let through where the <b>input</b> was positive: $(-2,0,1,0)$.</li><li>Deconvnet: let through where the <b>gradient</b> is positive: $(0,5,1,0)$.</li><li>Guided: both must be positive: $(0,0,1,0)$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Applying the rule to the output of the ReLU in the deconvnet. It looks only at what comes from behind.</p></div>
+{{Q:p_guided2}}
+
+<h3 id="p-ig2">Add up along the way</h3>
+<p>A model computes $f(x_1,x_2)=x_1x_2$. Compute the integrated gradients for $(2,4)$ with the baseline $(0,0)$.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>On the way the point is $(2a,4a)$ with $a$ from 0 to 1. The gradients are $x_2=4a$ and $x_1=2a$.</li><li>$IG_1=2\cdot\int_0^14a\,da=4$ and $IG_2=4\cdot\int_0^12a\,da=4$.</li><li>Sum: $8=f(2,4)-f(0,0)$. The parts always add up to the difference.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Multiplying the gradient at the end by the input: $2\cdot4+4\cdot2=16$. This counts too much.</p></div>
+{{Q:p_ig2}}
+</section>
+
 <section id="cases">
 <h2>Where it matters</h2>
 <h3 id="hans">The horse and the watermark</h3>

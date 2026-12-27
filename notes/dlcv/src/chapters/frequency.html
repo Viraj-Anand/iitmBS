@@ -49,6 +49,35 @@ Facts: transform of a Gaussian is a Gaussian, sigma_f = 1/(2 pi sigma). Pyramid 
 {{M:pyramid}}
 {{Q:pyrq}}
 </section>
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-alias">Which stripes do you see?</h3>
+<p>A pattern has 70 stripes per metre. A camera takes 100 samples per metre. What does the picture show?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>The highest frequency that survives is half the sampling rate: 50 per metre. 70 is above it.</li><li>The false frequency is the distance to the nearest multiple of the sampling rate: $|70-100|=30$.</li><li>The picture shows 30 stripes per metre, wide and convincing, and wrong.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Thinking that too fine stripes simply vanish. Without a blur they turn into others.</p></div>
+{{Q:p_alias}}
+
+<h3 id="p-pyr">Memory of a pyramid</h3>
+<p>A picture of $1{,}024\times1{,}024$ pixels gets a Gaussian pyramid of five levels, the original included. How many values are stored?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Sides: 1024, 512, 256, 128, 64.</li><li>Squares: $1{,}048{,}576+262{,}144+65{,}536+16{,}384+4{,}096$.</li><li>Sum: $1{,}396{,}736$, which is 1.332 times the original.</li><li>With ever more levels the factor approaches $\frac43$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Halving the number of pixels from level to level. Both sides are halved, so a quarter is left.</p></div>
+{{Q:p_pyr}}
+
+<h3 id="p-mask">A low-pass by hand</h3>
+<p>The signal $(4,8,4,0)$ has the frequencies $X_0=16$, $X_1=-8i$, $X_2=0$, $X_3=8i$. What remains if only $X_0$ is kept? What does this number mean?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>The way back divides by the length: $x_n=\frac14X_0=4$ for all $n$.</li><li>The result is $(4,4,4,4)$, the mean of the signal.</li><li>$X_0$ is the sum of all values. So the entry in the middle of a spectrum stands for the mean brightness.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Forgetting the division by the length, which would give 16.</p></div>
+{{Q:p_mask}}
+
+<h3 id="p-order">Shrink without false patterns</h3>
+<p>A photo of $3{,}000$ pixels width is made four times smaller. A colleague takes every fourth pixel. What goes wrong, and what is the right order?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>After the step only patterns with a period of at least 8 old pixels can be shown correctly.</li><li>Finer ones, such as fabric or roof tiles, come back as false, coarse patterns.</li><li>Blur first, with $\sigma$ about half the step, here about 2. Then take every fourth pixel.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Blurring after the step. The false pattern is then part of the picture, and no filter can tell it from a real one.</p></div>
+{{Q:p_order}}
+</section>
+
 <section id="cases">
 <h2>Where it matters</h2>
 <h3 id="shift">Networks that flicker</h3>

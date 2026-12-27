@@ -24,11 +24,12 @@
 <div class="demo" id="d-lr"><h4>How fast may the old layers move?</h4><p class="hint">Try the same rate for all layers. Then freeze the backbone. Where in between is the best result?</p><div class="body"></div></div>
 <h3 id="bnft">Batch normalisation again</h3>
 <p>If your pictures are large, a batch may hold only two or four of them. Statistics from so few are noisy. The usual way out is to keep the stored averages of the pretrained network, and often its $\gamma$ and $\beta$ as well, frozen during fine-tuning.</p>
-<h3 id="adapter">Small additions</h3>
-<p>For very large models one often leaves all old weights untouched and trains only small additions. <b>LoRA</b> adds to a weight matrix the product of two thin ones, $W+BA$, with a rank of 4 to 64. Only $A$ and $B$ are trained and stored.</p>
 {{M:tune}}
 {{Q:forgetq}}
+<adv><h3 id="adapter">Small additions</h3>
+<p>For very large models one often leaves all old weights untouched and trains only small additions. <b>LoRA</b> adds to a weight matrix the product of two thin ones, $W+BA$, with a rank of 4 to 64. Only $A$ and $B$ are trained and stored.</p>
 {{Q:loraq}}
+</adv>
 </section>
 <section id="choose">
 <h2>Choosing a plan</h2>
@@ -38,6 +39,35 @@
 <div class="demo" id="d-plan"><h4>Which plan for which data?</h4><p class="hint">Decide before you click.</p><div class="body"></div></div>
 {{M:choose}}
 </section>
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-head2">Only a new last layer</h3>
+<p>A backbone with 23.5 million frozen weights gives 2,048 numbers for each picture. The new task has 12 classes. How many weights are trained? What share is this?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$(2{,}048+1)\cdot12=24{,}588$.</li><li>Share: 0.10 %.</li><li>So few weights can be learned from some hundred pictures. Compute the 2,048 numbers once and save them, then the training takes seconds.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Leaving batch normalisation in training mode in the frozen part. Its running means would still change.</p></div>
+{{Q:p_head2}}
+
+<h3 id="p-plan">Which strategy?</h3>
+<p>Four tasks: (a) 400 photos of dog breeds, (b) 200,000 photos of furniture, (c) 500 ultrasound pictures, (d) 300,000 satellite pictures. The backbone knows everyday photos. What do you do?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>(a) little and similar: freeze the backbone, train a new head.</li><li>(b) much and similar: fine-tune everything with a small rate.</li><li>(c) little and different: use features of earlier layers, strong augmentation, or look for a backbone trained on medical pictures.</li><li>(d) much and different: fine-tune everything, the pretrained weights are still a good start.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Fine-tuning everything in case (a) from the first step. 400 pictures cannot hold millions of weights in place.</p></div>
+{{Q:p_plan}}
+
+<h3 id="p-rates2">A rate for each depth</h3>
+<p>The head is trained with 0.01. Each group of layers below gets 0.3 times the rate of the group above it. Which rate do the four groups of the backbone get, from top to bottom?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$0.01\cdot0.3=0.003$, then $0.0009$, $0.00027$, $0.000081$.</li><li>The lowest layers know edges and colours, which every task needs. They hardly change.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Giving the new head the small rate as well. It starts from random weights and has the most to learn.</p></div>
+{{Q:p_rates2}}
+
+<h3 id="p-order3">The first hour</h3>
+<p>A colleague puts a random head on a pretrained network and trains everything at once with 0.01. After ten steps the features are worse than before. What happened, and what is the better order?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>The random head makes large errors. Their gradients run through the whole network and destroy good weights.</li><li>First train only the head until its loss settles.</li><li>Then unfreeze from top to bottom, with a rate about ten to a hundred times smaller.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Blaming the data. The same pictures work with the other order.</p></div>
+{{Q:p_order3}}
+</section>
+
 <section id="cases">
 <h2>Where it matters</h2>
 <h3 id="skin">Skin lesions, 2017</h3>

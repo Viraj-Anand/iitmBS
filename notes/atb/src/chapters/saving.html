@@ -6,7 +6,7 @@ Progressive alignment: Feng and Doolittle 1987. Pair counts and cells computed. 
 <section id="memory">
 <h2>Memory runs out first</h2>
 <h3 id="size">Time is patient, memory is not</h3>
-<p>For two sequences of 100000 letters the table has ten thousand million cells. A computer fills them in a minute or so. But if each cell needs four bytes, 40 gigabytes are gone, and most computers give up. Time can be waited for. Missing memory cannot.</p>
+<p>For two sequences of 100000 letters the table has ten thousand million cells. If each cell needs four bytes, that is 40 gigabytes for the scores alone, and most computers give up. Time can be waited for. Missing memory cannot.</p>
 <h3 id="twocolumns">For the score alone, two columns are enough</h3>
 <p>To compute a column you need only the column before it. So keep two columns and overwrite the older one each time. The memory shrinks from $n\cdot m$ to about $2n$ values.</p>
 <p>There is a catch: at the end you know the best score, but not the alignment. All arrows were overwritten on the way. Can one have both, little memory and the alignment?</p>
@@ -30,11 +30,12 @@ Progressive alignment: Feng and Doolittle 1987. Pair counts and cells computed. 
 <section id="divide">
 <h2>Divide and conquer</h2>
 <h3 id="recursion">Again and again in the middle</h3>
-<p>For the first middle node one has to go through the whole area $n\cdot m$. "A lot of work for one point", you may think. But now two rectangles are left, and together they have only half the area. The rest will never be needed again. In each of them we look for a middle node, and so on.</p>
+<p>For the first middle node one has to go through the whole area $n\cdot m$. "A lot of work for one point", you may think. But now two rectangles are left, and together they have only half the area. The rest will never be needed again. In each of them we look for a middle node, and so on. If the number of columns is odd, the two parts differ by one column, and "half" is only nearly true.</p>
 <div class="demo" id="d-area"><h4>Half of it, and half again</h4><p class="hint">How large is the area of all rounds together? Guess before you go on.</p><div class="body"></div></div>
 <h3 id="double">Twice the time, hardly any memory</h3>
+<p>The areas of all rounds together:</p>
 <div class="key">$$nm+\frac{nm}2+\frac{nm}4+\dots\ \le\ 2\,nm$$</div>
-<p>So the time is at most about twice as long, and the memory grows only with the length of the sequences, not with their product. For the example at the beginning, megabytes replace 40 gigabytes.</p>
+<p>So the time is about twice as long, still of the order $n\cdot m$, and the memory grows only with the length of the sequences, not with their product. For the example at the beginning, megabytes replace 40 gigabytes.</p>
 <p>The idea comes from Dan Hirschberg (1975). It is a pattern worth remembering: compute a little more in order to store much less.</p>
 {{M:divide}}
 {{Q:area}}
@@ -67,6 +68,41 @@ Progressive alignment: Feng and Doolittle 1987. Pair counts and cells computed. 
 {{Q:orderq}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-memory">How much memory?</h3>
+<p>Two genes have $20000$ letters each. A cell needs $4$ bytes. How much memory does the full table need, and how much do two columns need?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Full table: about $20000\cdot20000\cdot4=1.6\cdot10^9$ bytes, $1.6$ gigabytes.</li><li>Two columns: $2\cdot20001\cdot4\approx160000$ bytes, $160$ kilobytes.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>With two columns you get the score, but not yet the alignment. The arrows are gone.</p></div>
+{{Q:p_memory}}
+
+<h3 id="p-midnode">Find the middle node</h3>
+<p>In the middle column, the best scores from the start are $1$, $4$, $3$ and $0$ (rows $0$ to $3$). The best scores from there to the end are $0$, $1$, $4$ and $5$. Through which row does the best way go, and what is its score?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Add both numbers in each row: $1$, $5$, $7$, $5$.</li><li>The largest is $7$, in row $2$.</li><li>So the best alignment has the score $7$ and passes row $2$ here.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Not the best start and not the best end counts, but the best sum.</p></div>
+{{Q:p_midnode}}
+
+<h3 id="p-rest">What is left to do?</h3>
+<p>The table has $1000$ rows and $800$ columns. The middle node lies in row $300$. How large are the two parts that are left?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Each part has $400$ columns.</li><li>Above: $300\cdot400=120000$. Below: $700\cdot400=280000$.</li><li>Together $400000$, half of $800000$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The two parts are not equally large. Only their sum is always half.</p></div>
+{{Q:p_rest}}
+
+<h3 id="p-dims">Three sequences at once</h3>
+<p>Three proteins with $99$ letters each are aligned exactly. How many cells does the cube have? How many ways lead into a cell inside it?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$(99+1)^3=1000000$ cells.</li><li>In each column each sequence gives a letter or a gap, but not all three a gap: $2^3-1=7$ ways.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>There are $7$ ways and not $3$. Two or three sequences can move on at the same time.</p></div>
+{{Q:p_dims}}
+
+<h3 id="p-first">Who is joined first?</h3>
+<p>Four sequences have these scores in pairs: AB $4$, AC $9$, AD $2$, BC $5$, BD $7$, CD $1$. How does the greedy method begin? After that, one column holds the letters A and A from the first pair. A third sequence adds a G. What is the profile of the column?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>The highest score is $9$: join A and C first.</li><li>The column has the letters A, A, G.</li><li>Profile: A $2/3$, G $1/3$, C and T $0$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>A high score means similar. With distances one would take the smallest number instead.</p></div>
+{{Q:p_first}}
+</section>
+
 <section id="cases">
 <h2>Where it is used</h2>
 <h3 id="minimap">A hundred thousand letters in one piece</h3>
@@ -86,7 +122,7 @@ Progressive alignment: Feng and Doolittle 1987. Pair counts and cells computed. 
 <details class="more"><summary>How do you align two very long sequences with little memory?</summary>
 <p>"With Hirschberg's divide and conquer. I compute the best scores to the middle column from the front and from the back, each with two columns of memory. The node with the largest sum lies on the best path. Then I solve the two halves in the same way. The time at most doubles, the memory is linear."</p></details>
 <details class="more"><summary>Why does the time only double?</summary>
-<p>"After the first pass, the two remaining rectangles together have half the area, no matter where the middle node lies. So the total is one plus a half plus a quarter and so on, which stays below two."</p></details>
+<p>"After the first pass, the two remaining rectangles together have half the area, no matter where the middle node lies. So the total is one plus a half plus a quarter and so on, which stays below two. With an odd number of columns the halves are not exact, but the time is still of the order n times m."</p></details>
 <details class="more"><summary>Why is multiple alignment hard?</summary>
 <p>"The exact table has one dimension for each sequence, so it grows exponentially with their number. For the sum of pairs the problem is NP-hard. In practice one uses progressive alignment along a guide tree with later corrections."</p></details>
 <details class="more"><summary>What is the weakness of progressive alignment?</summary>

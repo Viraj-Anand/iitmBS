@@ -82,6 +82,41 @@ Pevzner, Tang, Waterman 2001 (Euler approach). -->
 {{Q:unique}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-build">Count nodes and edges</h3>
+<p>Build the de Bruijn graph of TACATACG with words of length $3$. How many nodes and edges does it have?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>The words are TAC, ACA, CAT, ATA, TAC, ACG. Each is an edge: $6$ edges. TAC counts twice.</li><li>The nodes are the parts of length $2$: AC, AT, CA, CG, TA. Each counts once: $5$ nodes.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Equal nodes are glued together, equal edges are not. Two edges run from TA to AC.</p></div>
+{{Q:p_build}}
+
+<h3 id="p-counts">From one graph to the other</h3>
+<p>The overlap graph of a linear genome has $80$ nodes. How many edges does the de Bruijn graph of the same words have, and how many nodes at most?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>A node of the overlap graph is a word. In the de Bruijn graph this word is an edge: $80$ edges.</li><li>A walk over $80$ edges visits $81$ places. If no part repeats, these are $81$ different nodes. With repeats there are fewer.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Nodes and edges change places. Whoever answers $80$ nodes has mixed up the two graphs.</p></div>
+{{Q:p_counts}}
+
+<h3 id="p-letters">More than four letters</h3>
+<p>An alien genome uses $6$ letters. The words have length $4$. How many nodes can the de Bruijn graph have at most? To how many <em>different</em> nodes can one node lead?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Nodes have length $3$: $6^3=216$.</li><li>From a node, the first letter leaves and a new one comes in. There are $6$ new letters, so $6$ next nodes.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The length of the nodes is $k-1$, not $k$.</p></div>
+{{Q:p_letters}}
+
+<h3 id="p-swing">Two nodes, three edges</h3>
+<p>A de Bruijn graph for words of length $3$ has two nodes. Two edges run from the first node to the second, and one runs back. What does the genome look like?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>The first node has one more edge out than in, so the walk starts there. The second is the end.</li><li>There is only one text: first, second, first, second.</li><li>The nodes overlap in one letter in both directions, so they are $xy$ and $yx$. The text is $xyxyx$, for example GAGAG.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Two parallel edges carry the same word. Exchanging them does not give a second genome.</p></div>
+{{Q:p_swing}}
+
+<h3 id="p-rebuild">Put the text together</h3>
+<p>The words of length $3$ are AGC, CAG, GCA and GCT. Which text do they come from?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>The edges are AG→GC, CA→AG, GC→CA and GC→CT.</li><li>GC has two edges out and one in: start. CT has only one in: end.</li><li>Walk: GC, CA, AG, GC, CT. The text is GCAGCT.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>At GC there is a choice. Whoever takes the way to CT first gets stuck, with two edges left over.</p></div>
+{{Q:p_rebuild}}
+</section>
+
 <section id="cases">
 <h2>Where it is used</h2>
 <h3 id="corona">January 2020: an unknown virus</h3>

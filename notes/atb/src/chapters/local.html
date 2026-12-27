@@ -69,17 +69,52 @@ Furin cleavage site: 12-nucleotide insertion (PRRA), out of frame, not in the cl
 {{Q:peptide}}
 </section>
 
-<section id="signif">
+<adv><section id="signif">
 <h2>Luck or relationship?</h2>
 <h3 id="evalue">The E-value</h3>
 <p>A local alignment always finds something, even between random texts. So a score needs a comparison. The <b>E-value</b> says how many hits with this score or a better one you would expect by chance in this search:</p>
 <div class="key">$$E=K\,m\,n\,e^{-\lambda S}$$</div>
-<p>Here $S$ is the score, $m$ the length of your sequence and $n$ the size of the database. $K$ and $\lambda$ depend on the matrix and the gap costs. $E=10^{-30}$ is not luck. $E=3$ is noise.</p>
+<p>Here $S$ is the score, $m$ the length of your sequence and $n$ the size of the database, both slightly shortened by the programs. $K$ and $\lambda$ depend on the matrix and the gap costs. $E=10^{-30}$ is hardly luck. $E=3$ means that chance alone gives about three hits as good as this one, so the score proves nothing. It does not say which of the hits are the lucky ones.</p>
 <p>Two consequences are often overlooked. If the database doubles, so does $E$ for the same hit. And a few more points make a huge difference, because the score stands in the exponent.</p>
 <h3 id="blast">Faster, but without a guarantee</h3>
 <p>The full table for each of millions of sequences takes long. The program BLAST first looks for short words that agree well, and extends only these hits to both sides. That is much faster, and it may miss a weak hit.</p>
 {{M:signif}}
 {{Q:evalq}}
+</section></adv>
+
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-zerocell">When the zero wins</h3>
+<p>Diagonal $1$, above $2$, left $0$. The letters differ. A mismatch costs $2$, a gap costs $3$. Which value does the cell get in a local table?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Diagonal: $1-2=-1$. Above: $2-3=-1$. Left: $0-3=-3$.</li><li>All are negative, so the zero wins: $0$.</li><li>A new alignment may begin here.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>In a local table no value is ever negative. In a global table the answer would be $-1$.</p></div>
+{{Q:p_zerocell}}
+
+<h3 id="p-part">Local against global</h3>
+<p>A match gives $1$, a mismatch or a gap costs $1$. What are the best local and the best global score of TTGACA and CGACG?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Local: GAC appears in both, so $3$. The rest would only cost points.</li><li>Global: everything must be used: $0$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The local score is the largest value of the whole table, not the one in the corner. It can never be smaller than the global one.</p></div>
+{{Q:p_part}}
+
+<h3 id="p-gaps">One long gap or two short ones</h3>
+<p>Opening a gap costs $10$, each further letter $1$. What does one gap of $4$ letters cost? What do two gaps of $2$ letters cost?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>One gap: $10+3\cdot1=13$.</li><li>Two gaps: $2\cdot(10+1)=22$.</li><li>The same number of missing letters, but one event is more likely than two.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The first letter is already paid with the opening. It is $10+3$, not $10+4$.</p></div>
+{{Q:p_gaps}}
+
+<h3 id="p-twins">Which pair counts more?</h3>
+<p>In BLOSUM62, W against W gives $11$, L against L gives $4$ and W against L gives $-2$. What is the score of WLLW against itself, and of WLLW against WLWL?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Against itself: $11+4+4+11=30$.</li><li>Against WLWL: $11+4-2-2=11$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Equal letters do not all give the same number of points. W is rare, so a match says more.</p></div>
+{{Q:p_twins}}
+
+<h3 id="p-rna">From RNA to a protein score</h3>
+<p>The RNA AUGGCUUGG is translated, and the result is aligned globally with the protein MW. Values: M–M $5$, W–W $11$, A–W $-3$, A–M $-1$. Opening a gap costs $6$.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>AUG is M, GCU is A, UGG is W: the protein is MAW.</li><li>M with M, a gap for A, W with W.</li><li>$5-6+11=10$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>First translate, then align. And a global alignment must also pay for the A.</p></div>
+{{Q:p_rna}}
 </section>
 
 <section id="cases">

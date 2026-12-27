@@ -66,7 +66,7 @@ Number of trees (2n-5)!!: 10 leaves 2027025, 20 leaves 2.2e20, 50 leaves 2.8e74.
 {{Q:stuck}}
 </section>
 
-<section id="limits">
+<adv><section id="limits">
 <h2>When the simplest story is wrong</h2>
 <h3 id="twice">The same letter twice</h3>
 <p>There are only four letters. So two species can get the same one independently of each other. Parsimony takes it for a sign of kinship. As long as changes are rare, that seldom happens.</p>
@@ -77,6 +77,41 @@ Number of trees (2n-5)!!: 10 leaves 2027025, 20 leaves 2.2e20, 50 leaves 2.8e74.
 <p>The method most used today is <b>maximum likelihood</b>. It has a model of how fast letters change, and asks for which tree and which lengths the observed columns are most probable. It knows that much can happen on a long branch, also twice at the same place. It is slower, but it uses all columns. The idea of likelihood gets its own chapter <a href="em.html#steps">later on</a>.</p>
 {{M:limits}}
 {{Q:longq}}
+</section></adv>
+
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-column">One column, one tree</h3>
+<p>The tree joins species 1 with 2 and 3 with 4. In one column they have the letters A, C, C and G. How many changes are needed at least?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>1 and 2: A and C have nothing in common. Keep both, one change.</li><li>3 and 4: C and G have nothing in common. Keep both, one change.</li><li>At the root: both sets contain C. No further change.</li><li>Together $2$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Three different letters need at least two changes, on any tree. This tree reaches that limit.</p></div>
+{{Q:p_column}}
+
+<h3 id="p-all">Add up the columns</h3>
+<p>The same tree, with the sequences ACGTA, ACTTA, GCTTC, GAGTC. What is its parsimony score?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Column by column: $1,\ 1,\ 2,\ 0,\ 1$ changes.</li><li>Together $5$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Each column is counted by itself, and the best ancestors may differ from column to column.</p></div>
+{{Q:p_all}}
+
+<h3 id="p-best3">Which tree is the best?</h3>
+<p>For four species there are three trees without a root. Which fits these sequences best?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>12 with 34: $5$ changes.</li><li>13 with 24: $7$ changes.</li><li>14 with 23: $6$ changes.</li><li>The first tree wins.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Only columns in which two letters appear twice each can tell the three trees apart. A single different letter costs one change everywhere.</p></div>
+{{Q:p_best3}}
+
+<h3 id="p-node">The four numbers of a node</h3>
+<p>A node has two children. The first has the values $(1,0,2,2)$ for A, C, G and T, the second $(0,2,1,1)$. A change costs $1$. Which four values does the node get?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>For each letter, each child gives the best it has: its own value for the same letter, or another value plus 1.</li><li>First child: A $\min(1,0+1)=1$, C $0$, G $1$, T $1$.</li><li>Second child: A $0$, C $1$, G $1$, T $1$.</li><li>Sums: $(1,1,2,2)$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The child may have a different letter than the node. That is why the value for G of the first child is $1$ and not $2$.</p></div>
+{{Q:p_node}}
+
+<h3 id="p-number">How many trees?</h3>
+<p>How many trees without a root are there for $6$ species? And with a root?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Without a root: $1\cdot3\cdot5\cdot7=105$.</li><li>The root can sit on each of the $2\cdot6-3=9$ edges: $105\cdot9=945$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>A new species can be hung on <em>each</em> edge, not only on the leaves.</p></div>
+{{Q:p_number}}
 </section>
 
 <section id="cases">

@@ -50,15 +50,15 @@ MUMmer: Delcher et al., NAR 1999: suffix tree, two strains of M. tuberculosis of
 <section id="array">
 <h2>The suffix array</h2>
 <h3 id="sorted">A sorted list is enough</h3>
-<p>A suffix tree is small in theory, but large in practice: around 20 bytes for each letter, 60 gigabytes for a human genome. A much simpler idea needs only 4: sort all suffixes alphabetically and note only where each begins. This list of numbers is the <b>suffix array</b>.</p>
+<p>A suffix tree is small in theory, but large in practice: around 20 bytes for each letter, 60 gigabytes for a human genome. A much simpler idea needs only 4 besides the text: sort all suffixes alphabetically and note only where each begins. This list of numbers is the <b>suffix array</b>.</p>
 <div class="ex"><h4>Example: ACACGT&#36;</h4>
 <div class="scroll"><table class="nums"><thead><tr><th>Begins at</th><th>Suffix</th></tr></thead><tbody><tr><td>6</td><td>&#36;</td></tr><tr><td>0</td><td>ACACGT&#36;</td></tr><tr><td>2</td><td>ACGT&#36;</td></tr><tr><td>1</td><td>CACGT&#36;</td></tr><tr><td>3</td><td>CGT&#36;</td></tr><tr><td>4</td><td>GT&#36;</td></tr><tr><td>5</td><td>T&#36;</td></tr></tbody></table></div>
-<p>The suffix array is 6, 0, 2, 1, 3, 4, 5. We count from 0. The first entry is always the place of the &#36;.</p></div>
+<p>The suffix array is 6, 0, 2, 1, 3, 4, 5. We count from 0. The &#36; comes before every letter, so the first entry is always its place.</p></div>
 <h3 id="binary">Search by halving</h3>
-<p>All suffixes that begin with the pattern stand side by side in the sorted list. So look in the middle: does the pattern come before or after? Then only half is left, and so on. With $n$ suffixes and a pattern of length $m$ this takes about</p>
+<p>All suffixes that begin with the pattern stand side by side in the sorted list. So look in the middle: does the pattern come before or after? Then only half is left, and so on. Search once for the first hit and once for the last one. With $n$ suffixes and a pattern of length $m$ this takes about</p>
 <div class="key">$$m\cdot\log_2 n$$</div>
-<p>steps. For the human genome, $\log_2 n$ is only about 32.</p>
-<div class="demo" id="d-bin"><h4>Halve the list</h4><p class="hint">How many comparisons will it take to find the first suffix that begins with the pattern?</p><div class="body"></div></div>
+<p>letter comparisons for each of the two searches, in the worst case. For the human genome, $\log_2 n$ is only about 32.</p>
+<div class="demo" id="d-bin"><h4>Halve the list</h4><p class="hint">How many comparisons will it take to find the first hit, and how many for the last one?</p><div class="body"></div></div>
 <h3 id="between">From the tree to the array and back</h3>
 <p>If you go through the suffix tree and always take the children in alphabetical order, with &#36; first, you meet the leaves in the order of the suffix array. The other way round, the array together with the lengths of the common beginnings of neighbours is enough to rebuild the tree.</p>
 <h3 id="recover">Even the text can be recovered</h3>
@@ -66,6 +66,41 @@ MUMmer: Delcher et al., NAR 1999: suffix tree, two strains of M. tuberculosis of
 {{M:array}}
 {{Q:firstsa}}
 {{Q:recoverq}}
+</section>
+
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-trie">Count the edges of a trie</h3>
+<p>Build the trie of all suffixes of GAGA&#36;. How many edges does it have?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Suffixes: GAGA&#36;, AGA&#36;, GA&#36;, A&#36;, &#36;.</li><li>The longest one needs $5$ edges. AGA&#36; shares nothing with it: $4$ more.</li><li>GA&#36; shares G and A, and needs $1$ new edge for &#36;. A&#36; shares A: $1$ new edge. The lone &#36;: $1$.</li><li>Together $12$ edges, and one node more.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Shared beginnings count only once. Adding up the lengths of the suffixes gives $15$, which is too many.</p></div>
+{{Q:p_trie}}
+
+<h3 id="p-leaves">Leaves and letters</h3>
+<p>A suffix tree has $18$ leaves, one of them for the lone &#36;. How long is the text? How many entries does the matrix of all its rotations have?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Each suffix ends in a leaf of its own: $18$ suffixes, so $18$ letters with the &#36;.</li><li>The matrix has $18\cdot18=324$ entries.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>With the &#36;, $18$ letters. The genome itself has only $17$.</p></div>
+{{Q:p_leaves}}
+
+<h3 id="p-sort">Write the suffix array</h3>
+<p>What is the suffix array of CATAC&#36;, counted from 0?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Sort the suffixes: &#36;, AC&#36;, ATAC&#36;, C&#36;, CATAC&#36;, TAC&#36;.</li><li>Their places: 5, 3, 1, 4, 0, 2.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>AC comes before ATAC, because C comes before T. The length does not matter.</p></div>
+{{Q:p_sort}}
+
+<h3 id="p-decode">Read the text from the array</h3>
+<p>The suffix array of a text is 7, 6, 4, 1, 5, 0, 3, 2. The text contains A three times, C once, G once, T twice and the &#36;. What is the text?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>The sorted suffixes begin with &#36;, then three times A, then C, G, and twice T.</li><li>So &#36; stands at place $7$, A at $6,\ 4,\ 1$, C at $5$, G at $0$, T at $3,\ 2$.</li><li>Put them in order: GATTACA&#36;.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The array contains places, not ranks. The first number says where the &#36; stands, not what comes first in the text.</p></div>
+{{Q:p_decode}}
+
+<h3 id="p-reads">Which reads fit?</h3>
+<p>The suffix trie of a healthy reference text CAGTTACGA&#36; is given. A read without a mutation must begin at the root and never fall out of the trie. Which of GTTA, AGTA and ACGA fit?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>GTTA: stands at places 2 to 5. It fits.</li><li>AGTA: after AGT the trie only goes on with T. It falls out.</li><li>ACGA: stands at the end. It fits.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>A read may end in the middle of the tree. It need not reach a leaf.</p></div>
+{{Q:p_reads}}
 </section>
 
 <section id="cases">

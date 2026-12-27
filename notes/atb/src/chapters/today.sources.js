@@ -5,6 +5,7 @@ module.exports={note:'Figures checked in December 2026 against the sources below
  ['Jumper and others, Highly accurate protein structure prediction with AlphaFold, Nature 2021','https://doi.org/10.1038/s41586-021-03819-2'],
  ['Abramson and others, Accurate structure prediction of biomolecular interactions with AlphaFold 3, Nature 2024','https://doi.org/10.1038/s41586-024-07487-w'],
  ['Varadi and others, AlphaFold Protein Structure Database in 2024, Nucleic Acids Research 2024','https://doi.org/10.1093/nar/gkad1011'],
- ['RCSB PDB, growth statistics','https://www.rcsb.org/stats/growth/growth-protein'],
+ ['EMBL-EBI, AlphaFold DB v6 release notes, October 2025','https://www.ebi.ac.uk/pdbe/news/alphafold-database-release-notes'],
+ ['RCSB PDB, 2025 annual report, page 7','https://cdn.rcsb.org/rcsb-pdb/general_information/news_publications/annual_reports/annual_report_year_2025.pdf#page=7'],
  ['Brggemann and others (eds), Approaching complete genomes, transcriptomes and epi-omes with accurate long-read sequencing, Nature Methods 2023','https://doi.org/10.1038/s41592-022-01730-w'],
  ['Brixi and others, Genome modelling and design across all domains of life with Evo 2, Nature 2026','https://doi.org/10.1038/s41586-026-10176-5']]};

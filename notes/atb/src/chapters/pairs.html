@@ -9,7 +9,7 @@ Measured: random reads, G=10000, L=100, 600 runs: missing 0.366, 0.053, 0.010, 0
 <p>Reads fall on the genome at random, like drops of rain on a path. Some places are hit ten times, others stay dry. The average number of reads over a letter is the <b>coverage</b>. With $N$ reads of length $L$ and a genome of $G$ letters:</p>
 <div class="key">$$C=\frac{N\cdot L}{G}$$</div>
 <p>One usually writes 30×, spoken "thirty times".</p>
-<h3 id="dry">How many places stay dry?</h3>
+<adv><h3 id="dry">How many places stay dry?</h3>
 <p>If the reads fall evenly and independently, the number of reads over a place follows a Poisson distribution with mean $C$. The probability of zero is</p>
 <div class="key">$$P(\text{not read})=e^{-C}$$</div>
 <p>With $C=1$, 37 per cent of the genome is missing although as many letters were read as the genome has. With $C=5$ it is 0.7 per cent, with $C=10$ less than 0.005 per cent. Each gap breaks the text. The expected number of connected islands is about $N e^{-C}$, as long as this is clearly more than 1.</p>
@@ -19,9 +19,10 @@ Measured: random reads, G=10000, L=100, 600 runs: missing 0.366, 0.053, 0.010, 0
 <p>For the de Bruijn graph, a word of length $k$ must lie completely inside a read. A read of length $L$ contains only $L-k+1$ of them. So the coverage of words is smaller:</p>
 <div class="key">$$C_k=C\cdot\frac{L-k+1}{L}$$</div>
 <p>With reads of 100 letters, 30× and $k=71$ only 9× are left. That is the price of a large $k$.</p>
+{{Q:dryq}}
+</adv>
 {{M:coverage}}
 {{Q:cov}}
-{{Q:dryq}}
 </section>
 
 <section id="errors">
@@ -44,7 +45,7 @@ Measured: random reads, G=10000, L=100, 600 runs: missing 0.366, 0.053, 0.010, 0
 <h2>An honest result: contigs</h2>
 <h3 id="certain">Only what is certain</h3>
 <p>With gaps and repeats there is rarely one walk through everything. So assemblers do not return a genome, but <b>contigs</b>: sections that are the same in every solution. In the graph these are the roads without a junction. Start where a road begins or a junction ends, and go on as long as there is exactly one way in and one way out.</p>
-<h3 id="n50">How good is an assembly? N50</h3>
+<adv><h3 id="n50">How good is an assembly? N50</h3>
 <p>The average length of the contigs is of little use, since many tiny pieces pull it down. The usual measure is <b>N50</b>. Sort the contigs from long to short and add up their lengths. The contig at which you reach half of the total gives the value.</p>
 <div class="def"><h4>N50</h4><p>The largest length $\ell$ such that contigs of length $\ell$ or more contain at least half of all assembled letters.</p></div>
 <div class="ex"><h4>Example: seven contigs</h4>
@@ -52,8 +53,9 @@ Measured: random reads, G=10000, L=100, 600 runs: missing 0.366, 0.053, 0.010, 0
 <p>$80+70=150$. Reached with the second contig, so N50 is 70 thousand.</p></div>
 <div class="demo" id="d-n50"><h4>Two assemblies</h4><p class="hint">Change the assembly with the buttons. Does a higher N50 always mean a better result?</p><div class="body"></div></div>
 <p>N50 measures length, not truth. Whoever joins two contigs wrongly gets a better value. So one also checks whether known genes are complete, and whether the reads fit the result.</p>
-{{M:contigs}}
 {{Q:n50q}}
+</adv>
+{{M:contigs}}
 </section>
 
 <section id="pairs">
@@ -84,13 +86,42 @@ Measured: random reads, G=10000, L=100, 600 runs: missing 0.366, 0.053, 0.010, 0
 {{Q:whyglue}}
 </section>
 
-<section id="long">
+<adv><section id="long">
 <h2>Long reads</h2>
 <h3 id="hifi">Over the whole knot</h3>
 <p>Newer machines read 20000 letters at once with an error in about one letter of a thousand, or more than 100000 letters with more errors. A read that is longer than a repeat does not need a partner. It simply passes over it.</p>
 <p>With reads of this kind, overlaps between whole reads are used again: a graph in which reads or long sections are the nodes, simplified until only the necessary arrows are left. The de Bruijn graph has not disappeared, though. It is still the tool for short, exact reads, and it also helps in special cases with long ones.</p>
 {{M:long}}
 {{Q:longq}}
+</section></adv>
+
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-order">How many reads to order?</h3>
+<p>A genome has $2$ million letters, a read has $150$. How many reads are needed for a coverage of $30$?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$C=\dfrac{N\cdot L}{G}$, so $N=\dfrac{C\cdot G}{L}$.</li><li>$N=\dfrac{30\cdot2000000}{150}=400000$ reads.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Do not forget the length of the read. $30$ times $2$ million is the number of <em>letters</em>, not of reads.</p></div>
+{{Q:p_order}}
+
+<h3 id="p-paired">Count the paired graph</h3>
+<p>The text TTATGTTATG is cut into pairs of words of length $2$ with a distance of $1$. How many pairs are there? How many nodes does the paired graph have, and how many the normal one with words of length $2$?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>A pair covers $2+1+2=5$ letters. That gives $10-5+1=6$ pairs, so $6$ edges.</li><li>The nodes are pairs of single letters: T|T, T|G, A|T, G|A. That is $4$.</li><li>The normal graph has only the nodes A, G, T: $3$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Two paired nodes are the same only if both parts agree. So the paired graph has more nodes, and fewer choices.</p></div>
+{{Q:p_paired}}
+
+<h3 id="p-ruin">How many words does an error spoil?</h3>
+<p>A read has $100$ letters and is cut into words of length $25$. Letter $50$ is wrong. How many words are wrong? And if letter $10$ is wrong?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>In the middle, each of the $25$ words that cover the letter is wrong: $25$.</li><li>Letter $10$ is only covered by words that start at places $1$ to $10$: $10$ words.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The $k$ words are the worst case. Near the end of a read there are fewer.</p></div>
+{{Q:p_ruin}}
+
+<h3 id="p-shift">Two rows, one text</h3>
+<p>A walk through a paired graph spells GACCT in the upper row and CTGAT in the lower one. The words have length $2$ and the distance is $1$. Which text is it?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>The lower row begins $k+d=2+1=3$ letters later.</li><li>GACCT, shifted by 3: from the fourth letter on, the upper row has CT.</li><li>The lower row begins with CT too. The overlap agrees.</li><li>The text is GAC + CTGAT = GACCTGAT.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>If the overlap did not agree, this walk would be thrown away. The graph alone does not check that.</p></div>
+{{Q:p_shift}}
 </section>
 
 <section id="cases">

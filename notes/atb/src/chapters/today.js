@@ -34,16 +34,16 @@
   body('d-pan').append(choice('Reference',[['one line',0],['a graph',1]],0,x=>{graph=x;draw()}),el('div',{class:'scroll'},pic),m);draw();
 })();
 (()=>{
-  const D=[['measured by experiment',217610],['predicted and published',214000000]];
+  const D=[['measured, in the Protein Data Bank',247287],['predicted by AlphaFold',241070489]];
   const m=say(),bars=svg(520,130,'Measured against predicted structures');
   const mx=Math.log10(D[1][1]),X=190;
   D.forEach(([n,v],i)=>{const w=Math.log10(v)/mx*(520-X-110),y=40+i*44;
     bars.append(S('rect',{x:X,y,width:Math.max(w,2),height:24,style:`fill:var(${i?'--o':'--b'});opacity:.85`}),
      S('text',{x:X-8,y:y+17,'text-anchor':'end',class:'tick',style:'font-size:12px'},n),
-     S('text',{x:X+w+8,y:y+17,class:'tick',style:'font-size:12px'},v>1e6?(v/1e6)+' million':(v/1000).toFixed(0)+' thousand'))});
-  bars.append(S('text',{x:16,y:20,class:'tick',style:'font-size:13px'},'protein shapes on file, on a scale of powers of ten'),
+     S('text',{x:X+w+8,y:y+17,class:'tick',style:'font-size:12px'},v>1e6?(v/1e6).toFixed(0)+' million':(v/1000).toFixed(0)+' thousand'))});
+  bars.append(S('text',{x:16,y:20,class:'tick',style:'font-size:13px'},'entries on file, on a scale of powers of ten'),
    S('text',{x:16,y:122,class:'tick',style:'font-size:12px'},'the bars differ by a factor of about a thousand'));
   bars.style.maxWidth='520px';
-  m.textContent=`214 million against 217,610: for about one protein in a thousand the shape was measured, for the rest it is a prediction. A prediction is a hypothesis with a confidence attached, and the confidence is part of the result.`;
+  m.textContent=`241 million predicted shapes against 247,287 measured entries: about a thousand to one. A prediction is a hypothesis with a confidence attached, and the confidence is part of the result.`;
   body('d-gap').append(el('div',{class:'scroll'},bars),m);
 })();

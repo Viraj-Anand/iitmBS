@@ -59,6 +59,41 @@ Lawrence and others 1993: Gibbs sampling for subtle signals, shown on helix-turn
 {{Q:runsq}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-which">Which method was it?</h3>
+<p>The first profile of a run is made from $6$ sequences, without pseudocounts. One program shows the first column $\left(\tfrac26,\tfrac16,\tfrac36,0\right)$, another $\left(\tfrac25,\tfrac15,\tfrac25,0\right)$. Which one uses randomised motif search, and which one Gibbs sampling?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Randomised search uses all $6$ words: sixths.</li><li>Gibbs sampling leaves one sequence out: $5$ words, so fifths.</li><li>The word that was left out had a G here: three G became two.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The denominator gives it away. Look at it before you compute anything.</p></div>
+{{Q:p_which}}
+
+<h3 id="p-plus">With pseudocounts</h3>
+<p>A column has the counts A $2$, C $0$, G $1$, T $1$. What does the profile say with a pseudocount of $1$?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Counts plus 1: $3$, $1$, $2$, $2$, together $8$.</li><li>Profile: $0.375$, $0.125$, $0.25$, $0.25$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The sum grows by $4$, one for each letter. Dividing by $4$ or by $5$ is wrong.</p></div>
+{{Q:p_plus}}
+
+<h3 id="p-draw">Draw the next word</h3>
+<p>In the sequence that was left out, the three possible words have the probabilities $0.01$, $0.03$ and $0.06$ under the profile. How probable is it that each is chosen?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>The three do not add up to 1. Divide by the sum $0.10$.</li><li>Chances: $0.1$, $0.3$ and $0.6$.</li><li>Even the worst word is chosen in one of ten cases.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Gibbs sampling does not simply take the best word. That is what randomised search does.</p></div>
+{{Q:p_draw}}
+
+<h3 id="p-ways">How many starts are there?</h3>
+<p>There are $3$ sequences with $10$ letters each, and the motif has $4$ letters. In how many ways can one word be chosen from each sequence? How probable is it to hit a given set with one random start?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Each sequence has $10-4+1=7$ words.</li><li>$7^3=343$ ways.</li><li>One start: $1/343=0.0029$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The numbers are multiplied, not added. So trying everything becomes hopeless very fast.</p></div>
+{{Q:p_ways}}
+
+<h3 id="p-trace">Read a protocol</h3>
+<p>A program prints the chosen places after each round. (a) $3,7,2,9$ then $5,1,2,4$. (b) $3,7,2,9$ then $3,7,6,9$. (c) $3$, then $3,7$, then $3,7,2$. Which method is it in each case?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>(a) Several places change at once: randomised motif search.</li><li>(b) Only one place changes: Gibbs sampling.</li><li>(c) One sequence after the other is added: greedy search.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>In (a) one place stayed the same by chance. What counts is that more than one changed.</p></div>
+{{Q:p_trace}}
+</section>
+
 <section id="cases">
 <h2>Where the dice were thrown</h2>
 <h3 id="lawrence">Signals too faint to see</h3>

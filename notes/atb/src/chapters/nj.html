@@ -19,7 +19,7 @@ Canterbury Tales: Barbrook and others, Nature 1998: 58 manuscripts of the fiftee
 
 <section id="star">
 <h2>A fair matrix</h2>
-<h3 id="formula">From $D$ to $D^*$</h3>
+<h3 id="formula">The corrected distances</h3>
 <p>Let $T_i$ be the total distance of species $i$: the sum of its row. For $n$ species compute</p>
 <div class="key">$$D^*_{ij}=(n-2)\,D_{ij}-T_i-T_j$$</div>
 <p>The surprising theorem: if $D$ is additive, the smallest entry of $D^*$ always belongs to a pair of true neighbours. The values are negative, and that is fine. "Smallest" means the most negative.</p>
@@ -66,7 +66,7 @@ Canterbury Tales: Barbrook and others, Nature 1998: 58 manuscripts of the fiftee
 {{Q:same}}
 </section>
 
-<section id="doubt">
+<adv><section id="doubt">
 <h2>How sure is the tree?</h2>
 <h3 id="bootstrap">Draw the columns again</h3>
 <p>A method always prints a tree, even for random letters. How much can you trust a branch? A clever test needs no new data. The columns of the alignment are your observations. Draw as many columns as there are, <em>with</em> replacement. Some come twice, some not at all. Build the tree again. Do this 1000 times, and count in how many trees the branch appears.</p>
@@ -78,6 +78,42 @@ Canterbury Tales: Barbrook and others, Nature 1998: 58 manuscripts of the fiftee
 {{M:doubt}}
 {{Q:boot}}
 {{Q:outq}}
+</section></adv>
+
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-whole2">The corrected matrix</h3>
+<p>Compute the corrected matrix. Which species are neighbours?</p>
+<div class="scroll"><table class="nums"><thead><tr><td></td><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead><tbody><tr><th>A</th><td>0</td><td>10</td><td>5</td><td>9</td></tr><tr><th>B</th><td>10</td><td>0</td><td>13</td><td>17</td></tr><tr><th>C</th><td>5</td><td>13</td><td>0</td><td>8</td></tr><tr><th>D</th><td>9</td><td>17</td><td>8</td><td>0</td></tr></tbody></table></div>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Totals: $T_A=24$, $T_B=40$, $T_C=26$, $T_D=34$.</li><li>With $n-2=2$: $D^*_{AB}=2\cdot10-24-40=-44$, $D^*_{AC}=2\cdot5-24-26=-40$, and so on.<div class="scroll"><table class="nums"><thead><tr><td></td><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead><tbody><tr><th>A</th><td>0</td><td>&minus;44</td><td>&minus;40</td><td>&minus;40</td></tr><tr><th>B</th><td>&minus;44</td><td>0</td><td>&minus;40</td><td>&minus;40</td></tr><tr><th>C</th><td>&minus;40</td><td>&minus;40</td><td>0</td><td>&minus;44</td></tr><tr><th>D</th><td>&minus;40</td><td>&minus;40</td><td>&minus;44</td><td>0</td></tr></tbody></table></div></li><li>The smallest value is $-44$, for AB and for CD. So A and B are neighbours, and so are C and D.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The smallest distance is AC with $5$. But A and C are not neighbours: B simply has a very long limb.</p></div>
+{{Q:p_whole2}}
+
+<h3 id="p-undo">Fill the gap</h3>
+<p>In a table of $5$ species a distance is missing. You know $D^*_{ij}=-30$, $T_i=20$ and $T_j=22$. What is $D_{ij}$?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$D^*_{ij}=(n-2)D_{ij}-T_i-T_j$.</li><li>$-30=3D_{ij}-42$, so $3D_{ij}=12$.</li><li>$D_{ij}=4$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The factor is $n-2=3$, not $5$. And $n$ becomes smaller by one in each round.</p></div>
+{{Q:p_undo}}
+
+<h3 id="p-limbs2">The two limbs</h3>
+<p>A and B from the first problem are joined. How long are their limbs?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$\Delta=\dfrac{T_A-T_B}{n-2}=\dfrac{24-40}2=-8$.</li><li>A: $\tfrac12(10-8)=1$. B: $\tfrac12(10+8)=9$.</li><li>Together $10$, as it must be.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The species with the larger total gets the longer limb.</p></div>
+{{Q:p_limbs2}}
+
+<h3 id="p-next">The next matrix</h3>
+<p>Now replace A and B by the new node $m$. What are its distances to C and D?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$D_{mC}=\tfrac12(D_{AC}+D_{BC}-D_{AB})=\tfrac12(5+13-10)=4$.</li><li>$D_{mD}=\tfrac12(9+17-10)=8$.</li><li>C and D stay $8$ apart.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The plain average, $(5+13)/2=9$, belongs to UPGMA. Here the limbs must be taken off.</p></div>
+{{Q:p_next}}
+
+<h3 id="p-same2">Three methods, one matrix</h3>
+<p>A matrix is additive, but not every species is equally far from the root. Neighbour joining, additive phylogeny and UPGMA are used on it. Which trees agree?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>An additive matrix has exactly one simple tree.</li><li>Additive phylogeny and neighbour joining both find it.</li><li>UPGMA assumes a clock. Here this is wrong, so its lengths, and perhaps its shape, are wrong too.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>"Additive" does not mean "with a clock". The clock is the stronger condition.</p></div>
+{{Q:p_same2}}
 </section>
 
 <section id="cases">

@@ -27,7 +27,7 @@ Breast cancer: van 't Veer and others, Nature 2002 (70 genes); Cardoso and other
 <h3 id="gravity">The best place is the mean</h3>
 <p>If the group is known, where is the best centre? At the <b>mean</b> of its points, in every coordinate. For squared distances this is a theorem, not a convention.</p>
 <div class="demo" id="d-mean"><h4>Look for the best place</h4><p class="hint">Move the centre until the error is smallest. Then add a point far away. How far does the best place move?</p><div class="body"></div></div>
-<p>The square has a price: a single outlier pulls the centre strongly towards itself. If you have many of them, take the median of the coordinates, or real points as centres (k-medoids).</p>
+<p>The square has a price: a single outlier pulls the centre strongly towards itself. If you have many of them, take the median of each coordinate, or real points as centres (k-medoids). These methods make other sums small, not the squared error.</p>
 {{M:centre}}
 {{Q:meanq}}
 {{Q:errorq}}
@@ -43,7 +43,7 @@ Breast cancer: van 't Veer and others, Nature 2002 (70 genes); Cardoso and other
 <p>Round 1: P and Q are closer to the first centre, R and S to the second. The means are $(1.5, 1)$ and $(4.5, 3.5)$. Round 2: every point stays where it is, so the means stay too. Finished after 2 rounds. The last round, in which nothing changes, is usually counted.</p></div>
 <div class="demo" id="d-lloyd"><h4>Assign and move</h4><p class="hint">Before each move, guess where the centres will go. Try several starts.</p><div class="body"></div></div>
 <h3 id="stops">Why it ends</h3>
-<p>Assigning can only make the error smaller, since each point takes the nearest centre. Moving can only make it smaller, since the mean is the best place. There is only a finite number of ways to divide the points. So the method must stop at some point, and in practice it does so after a few dozen rounds.</p>
+<p>Assigning cannot make the error larger, since each point takes the nearest centre. Moving cannot either, since the mean is the best place. There is only a finite number of ways to divide the points. So the method must stop at some point, if ties are always decided in the same way. In practice it does so after a few dozen rounds. If a group loses all its points, its centre stays where it was.</p>
 <p>One round computes the distance of each of the $n$ points to each of the $k$ centres in $m$ dimensions. The time is proportional to $n\,k\,m$.</p>
 {{M:lloyd}}
 {{Q:assign}}
@@ -63,21 +63,58 @@ Breast cancer: van 't Veer and others, Nature 2002 (70 genes); Cardoso and other
 </section>
 
 <section id="limits">
-<h2>How many groups, and which shape?</h2>
-<h3 id="howmany">The number k</h3>
-<p>You have to choose $k$ yourself. The error does not help directly: it always becomes smaller with more centres, and with $k=n$ it is 0. One therefore draws the error against $k$ and looks for a bend, the "elbow". Before it, each new centre helps a lot, behind it only a little.</p>
+<h2>What k-means takes for granted</h2>
+<adv><h3 id="howmany">The number k</h3>
+<p>You have to choose $k$ yourself. The error does not help directly: the best possible error never becomes larger with more centres, and with $k=n$ it is 0. Take the best of several starts for each $k$. One therefore draws the error against $k$ and looks for a bend, the "elbow". Before it, each new centre helps a lot, behind it only a little.</p>
 <div class="demo" id="d-elbow"><h4>One more centre</h4><p class="hint">At which number would you stop? Look at the picture and at the curve.</p><div class="body"></div></div>
 <p>Often there is no clear bend. Then try the silhouette, which compares the distance to one's own group with that to the next one. Or ask whether the groups come out again with half of the data. And above all: do the groups mean something?</p>
-<h3 id="shape">What k-means takes for granted</h3>
+{{Q:elbowq}}
+</adv>
+<h3 id="shape">Round and equally wide</h3>
 <p>Between two centres, k-means draws a straight border exactly in the middle. That fits if the groups are round, about equally wide and equally large. It goes wrong with rings, with long shapes, and with a wide group beside a narrow one.</p>
 <div class="demo" id="d-shape"><h4>What did k-means see?</h4><p class="hint">Look at the true groups first and guess where the border will be.</p><div class="body"></div></div>
 <p>The units matter too. If one coordinate is measured in grams and the other in kilometres, the grams decide everything. Bring all coordinates to the same scale first.</p>
-<h3 id="linkage">Another way: a tree of groups</h3>
+<adv><h3 id="linkage">Another way: a tree of groups</h3>
 <p><b>Hierarchical clustering</b> needs no $k$ at the start. Join the two closest groups, then the next two, until one is left. You get a tree, and you can cut it at any height. What "closest" means decides the result:</p>
 <ul><li><b>single linkage</b>: the smallest distance between two points of the groups. Finds rings and chains, but a few points in between glue groups together,</li><li><b>complete linkage</b>: the largest distance. Gives compact groups,</li><li><b>average linkage</b>: the average of all distances. You know it as <a href="distance.html#upgma">UPGMA</a>.</li></ul>
+</adv>
 {{M:limits}}
-{{Q:elbowq}}
 {{Q:shapeq}}
+</section>
+
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-rounds">Run it by hand</h3>
+<p>The points are A $(1,1)$, B $(2,1)$, C $(6,5)$, D $(7,7)$ and E $(8,6)$. The centres begin at $(0,0)$ and $(6,6)$. After how many rounds does the method stop, and where are the centres?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Round 1: A and B are nearer to $(0,0)$. C, D and E are nearer to $(6,6)$.</li><li>New centres: $(1.5,\ 1)$ and $(7,\ 6)$.</li><li>Round 2: every point stays in its group, so the centres stay too. Stop.</li><li>$2$ rounds, if the last one, in which nothing changes, is counted.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The method only knows that it is finished when a round changes nothing. So this round counts.</p></div>
+{{Q:p_rounds}}
+
+<h3 id="p-line">Centres on a line</h3>
+<p>The points are $-6,\ -4,\ -3,\ 5,\ 7$ and $12$. The centres begin at $-5$ and $4$. Where do they end?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>The border lies in the middle at $-0.5$: three points on the left, three on the right.</li><li>Left: $(-6-4-3)/3=-4.33$. Right: $(5+7+12)/3=8$.</li><li>The new border is at about $1.8$. No point changes its group. Done.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The centre is the mean of the group. It need not be one of the points.</p></div>
+{{Q:p_line}}
+
+<h3 id="p-lot">Drawing the second centre</h3>
+<p>The first centre is at $2$. The second is drawn from the points $3$, $5$ and $8$. The chance of each is proportional to the square of its distance. How probable is each point?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Squared distances: $1$, $9$ and $36$, together $46$.</li><li>Chances: $1/46=0.022$, $9/46=0.196$, $36/46=0.783$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Do not take the plain distances. $1$, $3$ and $6$ would give $0.6$ for the last point instead of $0.783$.</p></div>
+{{Q:p_lot}}
+
+<h3 id="p-error">How good is the grouping?</h3>
+<p>A group has the points $(1,2)$, $(3,2)$ and $(2,5)$. Where is its centre, and what is the mean squared error?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Centre: $\left(\tfrac{1+3+2}3,\ \tfrac{2+2+5}3\right)=(2,3)$.</li><li>Squared distances: $1+1=2$, $1+1=2$ and $0+4=4$.</li><li>Mean: $8/3=2.67$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Square the differences and add them. No root is needed.</p></div>
+{{Q:p_error}}
+
+<h3 id="p-truth">What is true about k-means?</h3>
+<p>A program finds two groups. A colleague says: "The error is as small as possible, and there are two groups in the data." What do you answer?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>The method finds a grouping that no single step improves. Another start may give a smaller error.</li><li>So run it several times and keep the best result.</li><li>The number $2$ was put in by hand. The method would also have found $3$ groups, if asked.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>"It has stopped" does not mean "it is optimal".</p></div>
+{{Q:p_truth}}
 </section>
 
 <section id="cases">

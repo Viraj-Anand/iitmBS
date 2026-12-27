@@ -26,7 +26,7 @@ Profile HMMs and Pfam: Eddy 1998 (HMMER), Pfam as a database of profile HMMs. Ge
 <div class="demo" id="d-casino"><h4>Roll, then guess</h4><p class="hint">Compare the guess with the truth. Where does it miss, and why there?</p><div class="body"></div></div>
 <p>Over 400 runs of sixty rolls this model labels about 79 per cent of the rolls correctly, with the middle run at 80 per cent. A single run can be much worse, which is the usual lesson: judge a method on many runs.</p>
 <h3 id="why-log">Work in logarithms</h3>
-<p>A hundred steps multiply a hundred small numbers together and the result underflows to zero. Every program therefore adds logarithms instead, exactly as in the <a href="signals.html#weights">search for paths</a>.</p>
+<p>A run of some hundred steps multiplies so many small numbers that the result becomes 0 in the computer. Viterbi therefore adds logarithms, exactly as in the <a href="signals.html#weights">search for paths</a>. The forward method, which adds probabilities, rescales each column instead.</p>
 {{M:model}}
 {{Q:pathq}}
 </section>
@@ -50,11 +50,11 @@ Profile HMMs and Pfam: Eddy 1998 (HMMER), Pfam as a database of profile HMMs. Ge
 <h3 id="sum">Replace the maximum by a sum</h3>
 <p>The second question asks for $P(x)$, with no particular history: the probability of these rolls under this model, summed over every history. The same table works, with one change.</p>
 <div class="key">$$f_j(t)=e_j(x_t)\sum_i f_i(t-1)\,a_{ij}$$</div>
-<p>That is the <b>forward algorithm</b>. Summing the last column gives $P(x)$. It is what you need to compare two models: run both and take the one that makes the data more probable. The sum is never smaller than the maximum, and usually much larger: over 400 runs of sixty rolls the sum was between 3 and 2600 times the best single path, with the middle run at 64 times.</p>
+<p>That is the <b>forward algorithm</b>. Summing the last column gives $P(x)$. It is what you need to compare two finished models: the one with the larger $P(x)$ explains this data better. If the models were fitted to the same data, compare them on new data, because more parameters always fit better. The sum is never smaller than the maximum, and usually much larger: over 400 runs of sixty rolls the sum was between 3 and 2600 times the best single path, with the middle run at 64 times.</p>
 <h3 id="post">Each place on its own</h3>
-<p>Run the same recursion backwards and combine the two halves, and you get, for every single step, the probability of being in each state, now taking all histories into account:</p>
+<p>Run the same recursion backwards and combine the two halves, and you get, for every single step, the probability of being in each state, now taking all histories into account. The backward half begins after step $t$, so no symbol is counted twice:</p>
 <div class="key">$$P(\pi_t=i\mid x)=\frac{f_i(t)\,b_i(t)}{P(x)}$$</div>
-<p>This is <b>posterior decoding</b>. It answers a different question from Viterbi: not "what is the best story" but "how sure am I here". The two can disagree, and the honest report usually shows both: the path, and the certainty along it.</p>
+<p>This is <b>posterior decoding</b>. It answers a different question from Viterbi: not "what is the best story" but "how sure am I here". The two can disagree, and the most probable states, taken one by one, may even form a history that is impossible. The honest report usually shows both: the path, and the certainty along it.</p>
 <div class="demo" id="d-post"><h4>How sure, where?</h4><p class="hint">Where is the model confident, and where does it hedge?</p><div class="body"></div></div>
 {{M:forward}}
 {{Q:fwdq}}

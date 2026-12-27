@@ -95,6 +95,42 @@ D  CTTCGCAT</code></pre>
 {{Q:ultraq}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-three">Three species always fit</h3>
+<p>The distances are AB $7$, AC $9$ and BC $6$. How long are the three limbs?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Limb of A: $\tfrac12(7+9-6)=5$.</li><li>Limb of B: $7-5=2$. Limb of C: $9-5=4$.</li><li>Check: $2+4=6$, the distance of B and C.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>With three leaves there is always such a tree, as long as no limb becomes negative. From four leaves on, the numbers can contradict each other.</p></div>
+{{Q:p_three}}
+
+<h3 id="p-shrink">How large are the matrices?</h3>
+<p>The method that removes one leaf in each round starts with $10$ species. How many entries does the matrix have in the first round, after the limb is cut off ("bald")? And after the leaf is removed ("trimmed")?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Cutting off a limb only makes numbers smaller. The matrix stays $10\cdot10=100$.</li><li>Removing the leaf takes away a row and a column: $9\cdot9=81$.</li><li>So in the second round the bald matrix has $81$ entries and the trimmed one $64$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Bald and trimmed are two different steps. The number of entries changes only in the second.</p></div>
+{{Q:p_shrink}}
+
+<h3 id="p-clock">A tree with a clock</h3>
+<p>Build the UPGMA tree of these four species. How old are the three inner nodes?</p>
+<div class="scroll"><table class="nums"><thead><tr><td></td><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead><tbody><tr><th>A</th><td>0</td><td>6</td><td>14</td><td>14</td></tr><tr><th>B</th><td>6</td><td>0</td><td>12</td><td>16</td></tr><tr><th>C</th><td>14</td><td>12</td><td>0</td><td>8</td></tr><tr><th>D</th><td>14</td><td>16</td><td>8</td><td>0</td></tr></tbody></table></div>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>The smallest distance is AB $6$: join them, age $3$.</li><li>New distances are averages: AB to C $(14+12)/2=13$, AB to D $(14+16)/2=15$.</li><li>Now CD $8$ is smallest: age $4$.</li><li>AB to CD: $(13+15)/2=14$, age $7$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The age is <em>half</em> the distance, because both lines have changed since the split.</p></div>
+{{Q:p_clock}}
+
+<h3 id="p-store">Store the tree instead of the matrix</h3>
+<p>For $50$ species, a matrix is stored in full, or the tree with its lengths. How many numbers does the matrix have, and how many edges the tree, if each inner node joins three edges?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Matrix: $50^2=2500$ numbers.</li><li>Such a tree has $n-2=48$ inner nodes and $2n-3=97$ edges.</li><li>The tree grows with $n$, the matrix with $n^2$. But to read a distance from the tree, one has to walk along the path.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The tree does not lose anything if the matrix is additive. It only takes longer to answer.</p></div>
+{{Q:p_store}}
+
+<h3 id="p-range">What can the third distance be?</h3>
+<p>In a tree, A and B are $8$ apart, A and C are $5$ apart. All limbs are whole numbers of at least $1$. Which values can the distance of B and C have?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Let $a$ be the limb of A. Then B has $8-a$ and C has $5-a$.</li><li>B and C are $13-2a$ apart.</li><li>$a$ goes from $1$ to $4$, so the distance is $11$, $9$, $7$ or $5$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>$13$ would need a limb of length $0$ for A.</p></div>
+{{Q:p_range}}
+</section>
+
 <section id="cases">
 <h2>What distances have revealed</h2>
 <h3 id="hiv">How old is HIV?</h3>

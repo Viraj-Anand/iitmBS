@@ -52,9 +52,9 @@ T&#36;ACAC G</code></pre>
 <ul><li>look at the last column within the block. Every $c$ there marks a place where $c$ stands before what has been found so far,</li><li>jump with the first and the last of these $c$ to the first column. This is the new block.</li></ul>
 <div class="demo" id="d-back"><h4>Search from behind</h4><p class="hint">How many rows are left after each letter? The size of the last block is the number of hits.</p><div class="body"></div></div>
 <h3 id="formula">With counts instead of looking</h3>
-<p>Let $C(c)$ be the row in the first column where the letter $c$ begins, and $\text{Count}_c(i)$ the number of $c$ in the last column before row $i$. Then</p>
+<p>Let $C(c)$ be the row in the first column where the letter $c$ begins, and $\text{Count}_c(i)$ the number of $c$ in the last column before row $i$. Rows are counted from 0, the rows top and bottom both belong to the block, and at the start the block is the whole table. Then</p>
 <div class="key">$$\text{top}'=C(c)+\text{Count}_c(\text{top}),\qquad \text{bottom}'=C(c)+\text{Count}_c(\text{bottom}+1)-1$$</div>
-<p>The number of hits is $\text{bottom}-\text{top}+1$. If bottom becomes smaller than top, the pattern does not occur. For a pattern of $m$ letters that is $m$ steps, no matter how long the genome is.</p>
+<p>The number of hits is $\text{bottom}-\text{top}+1$. If bottom becomes smaller than top, the pattern does not occur. A pattern of $m$ letters needs at most $m$ steps. How long the genome is does not matter, as long as each count can be looked up at once.</p>
 {{M:find}}
 {{Q:hits}}
 </section>
@@ -72,6 +72,46 @@ T&#36;ACAC G</code></pre>
 {{M:fm}}
 {{Q:seeds}}
 {{Q:walkback}}
+</section>
+
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-make">Transform a text</h3>
+<p>What is the Burrows–Wheeler transform of TATAC&#36;?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Write all rotations and sort them:<pre><code>&#36;TATA C
+AC&#36;TA T
+ATAC&#36; T
+C&#36;TAT A
+TAC&#36;T A
+TATAC &#36;</code></pre></li><li>Read the last column: CTTAA&#36;.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>First sort, then read the last column. The first column is only the sorted letters.</p></div>
+{{Q:p_make}}
+
+<h3 id="p-pack">The best and the worst case</h3>
+<p>Runs are written as the letter and its count, so AAAT becomes A3T1. A genome has $30$ letters. How long is the packed text at least and at most?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Best case: one letter only, for example A30. That is $1+2=3$ characters.</li><li>Worst case: no two neighbours are equal. Each letter becomes two characters: $60$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The digits count too. In the best case the length is not $2$ but $3$, because $30$ has two digits.</p></div>
+{{Q:p_pack}}
+
+<h3 id="p-gain">Does the transform help?</h3>
+<p>Pack TCTCTCTC directly, and then the transform of TCTCTCTC&#36;. Compare.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Directly: T1C1T1C1T1C1T1C1, $16$ characters.</li><li>Transform: CTTTTCCC&#36;, packed C1T4C3&#36;1, $8$ characters.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The transform has exactly as many letters as the text. It does not pack anything itself, it only creates runs.</p></div>
+{{Q:p_gain}}
+
+<h3 id="p-invert">The way back</h3>
+<p>The transform is TCC&#36;AA. What was the text?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>First column: the letters sorted, &#36;AACCT.</li><li>Row 0 begins with &#36;. Its last letter stands directly before the &#36; in the text: T.</li><li>Find this T in the first column, read the last letter of that row, and so on. This gives the text from the end: T, A, C, A, C.</li><li>Backwards: CACAT&#36;.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The $i$-th A of the last column is the $i$-th A of the first column. Whoever takes any A may jump to the wrong row.</p></div>
+{{Q:p_invert}}
+
+<h3 id="p-hits">Search from behind</h3>
+<p>How often does ATA occur in GATATAC&#36;? Search backwards in its transform CTTGA&#36;AA.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>At the start all rows are possible: $0$ to $7$.</li><li>Last letter A: rows $1$ to $3$.</li><li>Then T: rows $6$ to $7$.</li><li>Then A: rows $2$ to $3$.</li><li>$3-2+1=2$ hits. They overlap in the text.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The search begins with the <em>last</em> letter of the pattern.</p></div>
+{{Q:p_hits}}
 </section>
 
 <section id="cases">

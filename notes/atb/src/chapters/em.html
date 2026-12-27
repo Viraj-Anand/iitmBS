@@ -85,6 +85,42 @@ Fan, Yuan, Liu, Statistical Science 2010: the EM algorithm and the rise of compu
 {{Q:familyq}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-wait">Waiting for a cell</h3>
+<p>The time until a cell divides has the density $f(x)=\theta e^{-\theta x}$. You measure $2$, $3$ and $7$ hours. Which $\theta$ makes these data most probable?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$L(\theta)=\theta^3e^{-\theta(2+3+7)}$, so $\ln L=3\ln\theta-12\,\theta$.</li><li>Derivative: $\dfrac3\theta-12=0$.</li><li>$\theta=\tfrac3{12}=0.25$. That is one divided by the mean.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Take the logarithm before you differentiate. The product becomes a sum.</p></div>
+{{Q:p_wait}}
+
+<h3 id="p-other">A density you have never seen</h3>
+<p>The density is $f(x)=2\theta x\,e^{-\theta x^2}$ for $x>0$. The data are $1$ and $2$. What is the best $\theta$?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$\ln L=\sum\left(\ln2+\ln\theta+\ln x_i-\theta x_i^2\right)$.</li><li>Only two parts contain $\theta$: $n\ln\theta-\theta\sum x_i^2$.</li><li>$\dfrac n\theta=\sum x_i^2$, so $\theta=\dfrac2{1+4}=0.4$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The recipe is always the same: logarithm, derivative, set to zero. Parts without $\theta$ disappear.</p></div>
+{{Q:p_other}}
+
+<h3 id="p-machines">Two machines, all labels known</h3>
+<p>Two machines read letters. In each run you know the machine, the right letters and the wrong ones. How accurate is each machine?</p>
+<div class="scroll"><table class="nums"><thead><tr><th>Run</th><th>Machine</th><th>Right</th><th>Wrong</th></tr></thead><tbody><tr><th>1</th><td>A</td><td>5</td><td>1</td></tr><tr><th>2</th><td>B</td><td>2</td><td>4</td></tr><tr><th>3</th><td>A</td><td>4</td><td>2</td></tr><tr><th>4</th><td>B</td><td>1</td><td>5</td></tr><tr><th>5</th><td>A</td><td>3</td><td>3</td></tr></tbody></table></div>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Machine A: $5+4+3=12$ right of $18$, so $12/18=0.667$.</li><li>Machine B: $2+1=3$ right of $12$, so $3/12=0.25$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Add up all runs of a machine first. The mean of the single rates is only the same if all runs are equally long.</p></div>
+{{Q:p_machines}}
+
+<h3 id="p-unknown">The labels are missing</h3>
+<p>Now nobody wrote down the machine. Three runs of $5$ letters each had $4$, $1$ and $5$ right ones. Begin with $\theta_A=0.6$ and $\theta_B=0.4$, both machines equally probable. Do one round for $\theta_A$.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>E, run 1: A gives $0.6^4\cdot0.4=0.0518$, B gives $0.4^4\cdot0.6=0.0154$. Share of A: $0.771$.</li><li>Run 2: $0.229$. Run 3: $0.884$.</li><li>M: right letters of A $0.771\cdot4+0.229\cdot1+0.884\cdot5=7.732$.</li><li>All letters of A: $5\cdot(0.771+0.229+0.884)=9.418$. New $\theta_A=0.821$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>No run is given to one machine alone. Each counts for both, with its share.</p></div>
+{{Q:p_unknown}}
+
+<h3 id="p-truths">Which sentences are true?</h3>
+<p>(a) The E-step computes how probable each hidden possibility is. (b) The M-step computes the shares. (c) EM always finds the best parameters of all. (d) The likelihood never falls. Which are true?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>(a) is true.</li><li>(b) is false. The M-step improves the parameters, the shares come from the E-step.</li><li>(c) is false. It may stop at a lower peak, so use several starts.</li><li>(d) is true.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Whoever mixes up E and M loses two answers at once. E is for expectation, M for maximising.</p></div>
+{{Q:p_truths}}
+</section>
+
 <section id="cases">
 <h2>Where it counts</h2>
 <h3 id="rna">How much of each gene?</h3>

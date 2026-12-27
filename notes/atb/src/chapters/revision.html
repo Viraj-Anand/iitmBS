@@ -21,7 +21,7 @@ Numbers used here are the ones already checked in their own chapters; nothing ne
 <h2>Which method when</h2>
 <h3 id="table">A question, and what answers it</h3>
 <div class="scroll"><table class="nums"><thead><tr><th>If the question is</th><th>Use</th><th>Cost</th></tr></thead><tbody>
-<tr><td>Where does copying start?</td><td><a href="origin.html#skew">the skew curve</a>, frequent words</td><td>one pass</td></tr>
+<tr><td>Where does copying start?</td><td><a href="origin.html#count">frequent words</a>, also with small mistakes</td><td>one pass</td></tr>
 <tr><td>Put these reads together</td><td><a href="assembly.html#debruijn">de Bruijn graph</a>, Euler walk</td><td>linear in the reads</td></tr>
 <tr><td>How similar are these two sequences?</td><td><a href="global.html#table">global</a> or <a href="local.html#part">local alignment</a></td><td>$O(nm)$</td></tr>
 <tr><td>The table does not fit in memory</td><td><a href="saving.html#divide">divide and conquer</a></td><td>$O(n)$ memory</td></tr>
@@ -44,11 +44,11 @@ Numbers used here are the ones already checked in their own chapters; nothing ne
 
 <section id="traps">
 <h2>What goes wrong</h2>
-<h3 id="common">The mistakes that cost marks</h3>
+<h3 id="common">The most common mistakes</h3>
 <p>These come from the chapters' own lists, and nearly all of them are off-by-one or a confusion of two similar things.</p>
 <div class="demo" id="d-traps"><h4>Spot the mistake</h4><p class="hint">Each card states something. Is it right?</p><div class="body"></div></div>
 <h3 id="honest">The one habit worth keeping</h3>
-<p>Every chapter ended at the same place: a number means nothing without something to compare it with. A motif score needs <a href="gibbs.html#advice">shuffled sequences</a>, a peptide match needs <a href="peptides.html#rex">decoys</a>, a tree branch needs a <a href="nj.html#doubt">bootstrap</a>, a model needs a <a href="deepbind.html#careful">proper split</a>, and a learned predictor needs a <a href="today.html#careful">baseline</a>. That habit is the examinable part of judgement.</p>
+<p>Every chapter ended at the same place: a number means nothing without something to compare it with. A motif score needs <a href="gibbs.html#advice">shuffled sequences</a>, a peptide match needs <a href="peptides.html#rex">decoys</a>, a model needs a <a href="deepbind.html#careful">proper split</a>, and a learned predictor needs a <a href="today.html#careful">baseline</a>.</p>
 {{M:traps}}
 {{Q:nullq}}
 </section>

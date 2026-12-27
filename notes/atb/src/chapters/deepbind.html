@@ -64,6 +64,42 @@ TERT promoter: Huang and others, Science 2013, C228T and C250T create an ETS bin
 {{Q:mutq}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-size">How large is the output?</h3>
+<p>A sequence has $12$ letters. Each end is padded with $4$ columns. There are $3$ matrices of width $5$. How large is the output of the first step?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Padded length: $12+2\cdot4=20$.</li><li>Places for a matrix of width $5$: $20-5+1=16$.</li><li>One value for each place and each matrix: $16\times3$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Do not forget the padding at both ends. Without it there would be only $8$ places.</p></div>
+{{Q:p_size}}
+
+<h3 id="p-through">The next two steps</h3>
+<p>How large is the output after the rectifier and after pooling, if the first step gives $16\times3$?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>The rectifier changes values, not the number of values: $16\times3$.</li><li>Pooling keeps only the largest value of each matrix: $1\times3$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The output of pooling does not depend on the length of the sequence. That is why sequences of different length fit into the same network.</p></div>
+{{Q:p_through}}
+
+<h3 id="p-slide">Slide a matrix along</h3>
+<p>The matrix gives these points. Slide it along ACGACT without padding. What are the four values, and what is left after a threshold of $1$ and pooling?</p>
+<div class="scroll"><table class="nums"><thead><tr><td></td><th>1</th><th>2</th><th>3</th></tr></thead><tbody><tr><th>A</th><td>1</td><td>0</td><td>0</td></tr><tr><th>C</th><td>&minus;1</td><td>2</td><td>0</td></tr><tr><th>G</th><td>0</td><td>&minus;1</td><td>1</td></tr><tr><th>T</th><td>0</td><td>0</td><td>1</td></tr></tbody></table></div>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Place 1, ACG: $1+2+1=4$. Place 2, CGA: $-1-1+0=-2$. Place 3, GAC: $0+0+0=0$. Place 4, ACT: $1+2+1=4$.</li><li>Values: $4,\ -2,\ 0,\ 4$.</li><li>Minus the threshold, nothing below zero: $3$, $0$, $0$, $3$.</li><li>Pooling keeps $3$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>First subtract the threshold, then cut off at zero. Pooling then says that the motif is there, but not that it is there twice.</p></div>
+{{Q:p_slide}}
+
+<h3 id="p-learned">What is learned?</h3>
+<p>Which of the four steps have numbers that are learned from the data?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>conv: the entries of the matrices. rect: one threshold for each matrix.</li><li>pool: nothing. It only takes the maximum.</li><li>net: one weight for each matrix, and a constant.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Pooling has no parameters at all. It is a fixed rule.</p></div>
+{{Q:p_learned}}
+
+<h3 id="p-final">The last number</h3>
+<p>After pooling, two matrices have the values $3$ and $0.5$. The last step has the weights $0.8$ and $-1$ and the constant $-1$. What is the score? With a logistic function, how probable is binding?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Score: $0.8\cdot3-1\cdot0.5-1=0.9$.</li><li>$1/(1+e^{-0.9})=0.711$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>A negative weight means: this motif speaks against binding.</p></div>
+{{Q:p_final}}
+</section>
+
 <section id="cases">
 <h2>What came of it</h2>
 <h3 id="scale">Nine hundred models</h3>

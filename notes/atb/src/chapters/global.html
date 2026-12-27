@@ -82,6 +82,43 @@ ATTACAGATTACA         -ATTACAGATTACA</code></pre>
 {{Q:order}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-rate">Score an alignment</h3>
+<p>A match gives $2$, a mismatch costs $1$, a gap costs $2$. What is the score of this alignment?</p>
+<pre><code>GAT-TACA
+G-TCTAGA</code></pre>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Matches: G, T, T, A and A, five times $2=10$.</li><li>Mismatches: C against G, once $-1$.</li><li>Gaps: two times $-2=-4$.</li><li>Together $10-1-4=5$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Count column by column. A column with a gap is never a mismatch as well.</p></div>
+{{Q:p_rate}}
+
+<h3 id="p-cell">One cell of the table</h3>
+<p>The cell above has the value $5$, the cell to the left $3$, the cell diagonally above $4$. The two letters agree. A match gives $1$, a gap costs $2$. Which value belongs here, and where does the arrow point?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>From above: $5-2=3$.</li><li>From the left: $3-2=1$.</li><li>Diagonal: $4+1=5$.</li><li>The largest is $5$, and the arrow points diagonally.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The largest neighbour does not always win. First subtract the costs, then compare.</p></div>
+{{Q:p_cell}}
+
+<h3 id="p-whole">A whole table</h3>
+<p>Align GATC and GTC. A match gives $1$, a mismatch or a gap costs $1$. Fill the table and read off the best alignment.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>The border falls by 1 at each step. Then row by row:<div class="scroll"><table class="nums"><thead><tr><td></td><th>&minus;</th><th>G</th><th>T</th><th>C</th></tr></thead><tbody><tr><th>&minus;</th><td>0</td><td>&minus;1</td><td>&minus;2</td><td>&minus;3</td></tr><tr><th>G</th><td>&minus;1</td><td>1</td><td>0</td><td>&minus;1</td></tr><tr><th>A</th><td>&minus;2</td><td>0</td><td>0</td><td>&minus;1</td></tr><tr><th>T</th><td>&minus;3</td><td>&minus;1</td><td>1</td><td>0</td></tr><tr><th>C</th><td>&minus;4</td><td>&minus;2</td><td>0</td><td>2</td></tr></tbody></table></div></li><li>The corner has the value $2$.</li><li>Going back gives GATC above G-TC: three matches, one gap.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The border must be filled too. Whoever leaves zeros there computes a different problem.</p></div>
+{{Q:p_whole}}
+
+<h3 id="p-agree">As many equal letters as possible</h3>
+<p>A match gives $1$, everything else $0$. What is the best score of ACTGAC and ATGGC?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>The score is the length of the longest text that appears in both, in the same order: $4$.</li><li>For example ATGC: A, T, G and C appear in both in this order.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The common letters need not stand side by side. Only their order must be the same.</p></div>
+{{Q:p_agree}}
+
+<h3 id="p-edge">The border and the size</h3>
+<p>Two sequences have $7$ and $5$ letters, and a gap costs $3$. How many entries does the table have? What stands at the end of the first column, if the longer sequence runs down?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>One row and one column more than there are letters: $8\cdot6=48$ entries.</li><li>In the first column all letters stand opposite gaps: $7\cdot(-3)=-21$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The table begins with an empty row and an empty column. So it is not $7\cdot5$.</p></div>
+{{Q:p_edge}}
+</section>
+
 <section id="cases">
 <h2>Where it is used</h2>
 <h3 id="cftr">One mutation, two names</h3>

@@ -57,12 +57,12 @@ best = max(count.values())</code></pre>
 <p>The four winners with nine letters are ATGATCAAG, CTTGATCAT, TCTTGATCA and CTCTTGATC. Look at the first two. CTTGATCAT is the <a href="dna.html#strands">reverse complement</a> of ATGATCAAG. DnaA does not care on which strand its word stands. So both are the same signal, and it occurs six times.</p>
 <p>That fits: six boxes in 540 letters. Experiments have confirmed that DnaA binds to this word in the cholera bacterium.</p>
 <h3 id="clump">What if you do not know the section?</h3>
-<p>So far somebody told us where the origin is. In a new genome you must search everywhere. One idea is to look for clumps: words that occur at least $t$ times within some window of $L$ letters. For the bacterium E. coli, however, there are far too many clumps. We need a second clue that points to the right region.</p>
+<p>So far somebody told us where the origin is. In a new genome you must search everywhere. One idea is to look for clumps: words that occur at least $t$ times within some window of $L$ letters. For the bacterium E. coli, however, there are far too many clumps. A second clue helps, the <a href="#skew">skew of G and C</a>. It stands among the advanced topics.</p>
 {{M:strands}}
 {{Q:both}}
 </section>
 
-<section id="skew">
+<adv><section id="skew">
 <h2>The skew diagram</h2>
 <h3 id="reason">The two halves have different lives</h3>
 <p>The copying machine can work in one direction only. So one half of each strand is copied in a single run, while the other must wait and is copied in short pieces. While it waits, it is single and unprotected. Then C often changes into T.</p>
@@ -80,7 +80,7 @@ best = max(count.values())</code></pre>
 {{M:skew}}
 {{Q:lowest}}
 {{Q:shape}}
-</section>
+</section></adv>
 
 <section id="fuzzy">
 <h2>With small mistakes</h2>
@@ -96,6 +96,41 @@ best = max(count.values())</code></pre>
 <p>There is a price. With each allowed mistake, chance hits become more frequent too. With two mistakes in nine letters, a given word is expected $532\cdot352/262144\approx0.7$ times in 540 random letters.</p>
 {{M:fuzzy}}
 {{Q:hood}}
+</section>
+
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-windows">How many words?</h3>
+<p>A linear text has $500$ letters. How many words of length $9$ does it have, counting repeats? How many <em>different</em> words of length $9$ exist?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>The last word begins at letter $492$: $500-9+1=492$ words.</li><li>Different words: $4^9=262144$. So in this text most words cannot appear at all.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>It is $n-k+1$ and not $n-k$.</p></div>
+{{Q:p_windows}}
+
+<h3 id="p-most">The most frequent word</h3>
+<p>Which word of length $3$ is most frequent in GATCATGATCGAT?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Write down all $11$ words: GAT, ATC, TCA, CAT, ATG, TGA, GAT, ATC, TCG, CGA, GAT.</li><li>GAT appears $3$ times, no other word more than twice.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Words overlap. After GAT the next word is ATC, not CAT.</p></div>
+{{Q:p_most}}
+
+<h3 id="p-both">Read the other strand</h3>
+<p>What is the reverse complement of ATGGTCAC?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Swap A with T and C with G: TACCAGTG.</li><li>Turn it round: GTGACCAT.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>TACCAGTG is only the complement. The other strand is read in the opposite direction.</p></div>
+{{Q:p_both}}
+
+<h3 id="p-luck">Is five times much?</h3>
+<p>A random text has $3000$ letters, all four equally frequent. How often do you expect a given word of length $5$? A word appears $11$ times. Is that much?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Places: $3000-5+1=2996$.</li><li>Each place fits with probability $1/4^5=1/1024$: $2996/1024=2.93$.</li><li>So $11$ is almost four times as much. For one word that you chose <em>before</em> looking, that is striking.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The most frequent of $1024$ words is always above the average. Whoever picks it afterwards must expect more.</p></div>
+{{Q:p_luck}}
+
+<h3 id="p-friends">Nearly the same word</h3>
+<p>How many words of length $6$ differ from GATTAC in at most one place?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>The word itself: $1$.</li><li>Choose the place: $6$ ways. Choose another letter: $3$ ways. That gives $18$.</li><li>Together $19$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>There are $3$ other letters, not $4$. And "at most one" includes the word itself.</p></div>
+{{Q:p_friends}}
 </section>
 
 <section id="cases">

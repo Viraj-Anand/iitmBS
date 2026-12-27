@@ -67,6 +67,41 @@ Teixobactin: Ling and others, Nature 2015, 11 residues, found with the iChip; Ty
 {{Q:convq}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-howmany">From the spectrum to the length</h3>
+<p>A complete spectrum of a ring has $92$ masses, with $0$ and the total mass. How many amino acids does the ring have? How many masses would a <em>linear</em> peptide of this length have?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Ring: $n(n-1)+2=92$, so $n(n-1)=90$ and $n=10$.</li><li>Linear: $\tfrac{n(n+1)}2+1=56$. No piece can run over the join.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>$0$ and the total mass belong to the spectrum. Take off the $2$ before you solve.</p></div>
+{{Q:p_howmany}}
+
+<h3 id="p-spectrum">Write the spectrum</h3>
+<p>A ring consists of G (57), A (71) and P (97). What is its spectrum?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Single ones: $57$, $71$, $97$.</li><li>Pairs: GA $128$, AP $168$, PG $154$. The last one runs over the join.</li><li>With $0$ and the total $225$: $0,\ 57,\ 71,\ 97,\ 128,\ 154,\ 168,\ 225$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>In a ring of three there are three pairs, not two.</p></div>
+{{Q:p_spectrum}}
+
+<h3 id="p-points">Give points</h3>
+<p>An experiment gives the masses $0,\ 57,\ 71,\ 97,\ 128,\ 150,\ 168,\ 225$. How many points does the ring GAP get?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Compare with the spectrum of GAP: $0,\ 57,\ 71,\ 97,\ 128,\ 154,\ 168,\ 225$.</li><li>$154$ is missing in the experiment. $150$ is a wrong mass and does not count.</li><li>Common masses: $7$ points.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Each mass counts as often as it appears in <em>both</em> lists.</p></div>
+{{Q:p_points}}
+
+<h3 id="p-gaps2">Read the amino acids from differences</h3>
+<p>Take the spectrum of GAP and compute all differences between two masses. Which appear most often?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Three differences stand out, each four times: $57,\ 71,\ 97$.</li><li>These are exactly the masses of G, A and P.</li><li>A piece with an amino acid and the same piece without it differ by just this mass, and there are several such pairs.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Not every frequent difference is an amino acid. Only values from $57$ to $200$ are considered.</p></div>
+{{Q:p_gaps2}}
+
+<h3 id="p-cut">May this branch stay?</h3>
+<p>The exact spectrum of a ring is $0,\ 57,\ 71,\ 97,\ 128,\ 154,\ 168,\ 225$. A search has the linear pieces GP and PP. Which one may stay?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>GP has the masses $0$, $57$, $97$, $154$. All are in the spectrum. It stays.</li><li>PP has $97$ twice, and $194$. The spectrum has $97$ only once, and no $194$. It is cut.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Compare all pieces of the linear peptide, and also how often each mass appears. The total mass alone is not enough.</p></div>
+{{Q:p_cut}}
+</section>
+
 <section id="cases">
 <h2>Where it is used</h2>
 <h3 id="anti">Looking for antibiotics</h3>

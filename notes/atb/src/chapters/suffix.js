@@ -10,10 +10,49 @@
   inp.addEventListener('input',()=>{t=inp.value;draw()});body('d-tree').append(el('p',{class:'ans'},el('label',{for:'sx-t',text:'Text'}),inp),row(choice('Picture',[['Suffix trie','trie'],['Suffix tree','tree']],kind,v=>{kind=v;draw()}),choice('Branch of the lone $',[['With the lone $',true],['Without',false]],lone,v=>{lone=v;draw()})),el('div',{class:'scroll'},pic),m);draw();
 })();
 (()=>{
-  const T='GATTACAGATTAGACAT$',SA=sxArray(T);let p='ATTA',lo,hi,k,fin;const m=say(),A=el('div',{style:'font:400 14.5px/1.55 "Plex Mono",monospace;margin:10px 0 0;overflow-x:auto'}),inp=el('input',{id:'sx-p',type:'text',value:p,maxlength:'8',size:'10',autocomplete:'off',spellcheck:'false'});
+  const T='GATTACAGATTAGACAT$',SA=sxArray(T);
+  let p='ATTA',lo,hi,comparisons,first,fin;
+  const m=say(),A=el('div',{style:'font:400 14.5px/1.55 "Plex Mono",monospace;margin:10px 0 0;overflow-x:auto'}),inp=el('input',{id:'sx-p',type:'text',value:p,maxlength:'8',size:'10',autocomplete:'off',spellcheck:'false'});
   const pre=i=>T.slice(SA[i],SA[i]+p.length);
-  function draw(t){const mid=lo+hi>>1,run=lo<hi;A.replaceChildren(...SA.map((s,i)=>{const hit=fin&&pre(i)===p,inr=fin?hit:i>=lo&&i<hi;return el('div',{style:`padding:0 8px;white-space:pre;${hit?'background:var(--gt);font-weight:600':run&&!fin&&i===mid?'background:var(--ot);font-weight:600':inr?'background:var(--bt)':'color:var(--mut)'}`,text:`${String(s).padStart(2)}  ${T.slice(s)}`})}));m.textContent=t;nx.disabled=fin}
-  function start(){p=inp.value.toUpperCase().trim();lo=0;hi=T.length;k=0;fin=false;if(!/^[ACGT]+$/.test(p)){fin=true;draw('Enter a pattern with the letters A, C, G and T.');return}draw(`${T.length} suffixes are possible. The orange line is the middle.`)}
-  const nx=btn('Compare with the middle',()=>{const mid=lo+hi>>1,x=pre(mid),less=sxCmp(x,p)<0;k++;if(less)lo=mid+1;else hi=mid;if(lo<hi)draw(`${T.slice(SA[mid])} ${less?'comes before the pattern, so look further down.':x===p?'begins with the pattern. There may be more above it.':'comes after the pattern, so look further up.'} ${hi-lo} left.`);else{fin=true;const n=SA.filter((_,i)=>pre(i)===p);draw(n.length?`Found after ${k} comparisons: ${p} begins at ${n.sort((a,b)=>a-b).join(', ')}. All hits stand side by side.`:`After ${k} comparisons it is certain: ${p} does not occur.`)}});
+  function draw(message){
+    const mid=(lo+hi)>>1;
+    A.replaceChildren(...SA.map((offset,i)=>{
+      const hit=fin&&first>=0&&i>=first&&i<lo;
+      const active=!fin&&i>=lo&&i<hi;
+      const style=hit?'background:var(--gt);font-weight:600':active&&i===mid?'background:var(--ot);font-weight:600':active?'background:var(--bt)':'color:var(--mut)';
+      return el('div',{style:'padding:0 8px;white-space:pre;'+style,text:String(offset).padStart(2)+'  '+T.slice(offset)});
+    }));
+    m.textContent=message;
+    nx.disabled=fin;
+  }
+  function start(){
+    p=inp.value.toUpperCase().trim();
+    lo=0;hi=SA.length;comparisons=0;first=-1;
+    fin=!/^[ACGT]+$/.test(p);
+    draw(fin?'Enter a pattern with the letters A, C, G and T.':'First search: where does the block of hits begin? The orange row is compared next.');
+  }
+  const nx=btn('Compare with the middle',()=>{
+    const mid=(lo+hi)>>1;
+    const cmp=sxCmp(pre(mid),p);
+    const findingStart=first<0;
+    comparisons++;
+    if(cmp<0||(!findingStart&&cmp===0))lo=mid+1;
+    else hi=mid;
+    if(lo<hi){
+      draw((findingStart?'Looking for the first hit. ':'Looking for the end of the hits. ')+(hi-lo)+' suffixes are left.');
+      return;
+    }
+    if(findingStart&&lo<SA.length){
+      first=lo;
+      hi=SA.length;
+      draw('The hits can only begin in row '+first+'. Second search: where do they end?');
+      return;
+    }
+    fin=true;
+    const matches=first<0?[]:SA.slice(first,lo);
+    draw(matches.length
+      ? 'After '+comparisons+' comparisons, '+p+' stands at the places '+matches.join(', ')+'.'
+      : 'After '+comparisons+' comparisons, '+p+' does not occur.');
+  });
   inp.addEventListener('input',start);body('d-bin').append(el('p',{class:'lab',text:'Text: '+T}),el('p',{class:'ans'},el('label',{for:'sx-p',text:'Pattern'}),inp),A,m,row(nx,btn('Start again',start,'btn quiet')));start();
 })();

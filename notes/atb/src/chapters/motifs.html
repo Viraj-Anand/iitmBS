@@ -84,6 +84,42 @@ GGTTCAACCTAGCGATTACGGACCTT</code></pre>
 {{Q:medianq}}
 </section>
 
+<section id="practice">
+<h2>Worked problems</h2>
+<p>Try each problem on paper before you open the solution. The question after it is the same kind with a twist.</p>
+
+<h3 id="p-consensus">Consensus and score</h3>
+<p>Five words belong to a motif: TCGA, TAGA, CCGT, TCGG, TCTA. What are the consensus and the score?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Column 1: T four times. Column 2: C four times. Column 3: G four times. Column 4: A three times.</li><li>Consensus: TCGA.</li><li>Letters that differ: $1+1+1+2=5$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>The score counts what does <em>not</em> fit. A small score is good.</p></div>
+{{Q:p_consensus}}
+
+<h3 id="p-bits">The entropy of a column</h3>
+<p>A column of five words has A three times, C once and G once. What is its entropy?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Shares: $0.6$, $0.2$, $0.2$ and $0$.</li><li>$-0.6\log_20.6-2\cdot0.2\log_20.2=0.442+0.929=1.371$ bits.</li><li>The letter with the share $0$ adds nothing.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Use the logarithm with base 2. The natural logarithm gives $0.95$.</p></div>
+{{Q:p_bits}}
+
+<h3 id="p-fit">The best word under a profile</h3>
+<p>Which word of length $4$ in GACGACATCGG is the most probable under this profile?</p>
+<div class="scroll"><table class="nums"><thead><tr><td></td><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody><tr><th>A</th><td>0.6</td><td>0.2</td><td>0</td><td>0.4</td></tr><tr><th>C</th><td>0</td><td>0.6</td><td>0.2</td><td>0</td></tr><tr><th>G</th><td>0.2</td><td>0</td><td>0.8</td><td>0.4</td></tr><tr><th>T</th><td>0.2</td><td>0.2</td><td>0</td><td>0.2</td></tr></tbody></table></div>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Go through all $8$ words. Most contain a letter with probability $0$ and drop out at once.</li><li>GACG: $0.2\cdot0.2\cdot0.2\cdot0.4=0.0032$.</li><li>ACGA: $0.6\cdot0.6\cdot0.8\cdot0.4=0.1152$.</li><li>GACA: $0.2\cdot0.2\cdot0.2\cdot0.4=0.0032$.</li><li>ATCG: $0.6\cdot0.2\cdot0.2\cdot0.4=0.0096$.</li><li>TCGG: $0.2\cdot0.6\cdot0.8\cdot0.4=0.0384$.</li><li>The best is ACGA.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Multiply the four numbers, do not add them. One zero makes the whole word impossible.</p></div>
+{{Q:p_fit}}
+
+<h3 id="p-zeros">How many words are possible?</h3>
+<p>In the same text and with the same profile: how many words of length $4$ have a probability above $0$?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>From the last problem: $5$ of $8$.</li><li>With pseudocounts every word would have a small chance, and one unlucky letter would not rule a word out.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Look at all four columns. A word that begins well can still fail at the last letter.</p></div>
+{{Q:p_zeros}}
+
+<h3 id="p-missing">Find the missing letters</h3>
+<p>In a column of a motif with five words you see A, A, C and two letters that cannot be read. The profile says A $0.4$, C $0.4$, G $0$, T $0.2$. Which letters are missing?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Multiply by five: A $2$, C $2$, T $1$.</li><li>A is there twice already. C is there once, T not at all.</li><li>So the two are C and T. In which order, the profile does not say.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>A profile forgets which word had which letter.</p></div>
+{{Q:p_missing}}
+</section>
+
 <section id="cases">
 <h2>Found motifs</h2>
 <h3 id="evening">The clock of a plant</h3>

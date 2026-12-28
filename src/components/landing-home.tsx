@@ -5,7 +5,6 @@ import { SiteLink } from "@/components/site-link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Search, ShieldAlert } from "lucide-react";
-import { browserClient } from "@/lib/supabase";
 import { decodeText } from "@/lib/utils";
 import { indexText, lectureMatches, matchesQuery, norm } from "@/lib/search";
 import { useCompanion } from "./companion-provider";
@@ -22,7 +21,6 @@ type NptelMatch = { id: string; name: string; section: string };
 type SearchMatch = { href: string; label: string; title: string };
 
 const FALLBACK_POPULAR = ["MA1001", "CS2005", "CS3004", "CS2001", "CS3001", "CS2003"];
-const CONTACT_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSdX2H4IgPnHLTVCncz1sYagxH-wsTl_axfAa_Iz6HI0giW_1g/viewform";
 
 const TOOLS = [
   { href: "/tools/calculator", title: "Grade calculator", text: "Check a score against the level rules before the quiz window closes." },
@@ -297,34 +295,6 @@ function Promises() {
   );
 }
 
-function ShareBand() {
-  const { user } = useCompanion();
-  const [email, setEmail] = useState("");
-  useEffect(() => {
-    setEmail("");
-    if (!user) return;
-    let live = true;
-    browserClient()?.functions.invoke("contact-email").then((res) => {
-      const address = (res.data as { email?: string } | null)?.email;
-      if (live && !res.error && typeof address === "string" && address) setEmail(address);
-    }).catch(() => { /* contact form stays available */ });
-    return () => { live = false; };
-  }, [user]);
-  return (
-    <section className="panel flex flex-wrap items-center justify-between gap-4 px-6 py-5">
-      <div className="min-w-0 max-w-xl">
-        <h2 className="text-xl">Share a resource or report an issue</h2>
-        <p className="mt-1 text-sm text-muted">Notes, previous year papers, playlists or any link that helped you. A wrong date or a dead link is just as welcome.</p>
-      </div>
-      <div className="flex flex-wrap gap-2 text-sm">
-        <a href="https://discourse.onlinedegree.iitm.ac.in/u/vikash/" target="_blank" rel="noreferrer" className="rounded-full bg-accent px-4 py-2" style={{ color: "var(--on-accent)" }}>Message on Discourse</a>
-        <a href={CONTACT_FORM} target="_blank" rel="noreferrer" className="rounded-full border border-line px-4 py-2 hover:bg-hover">Contact form</a>
-        {email && <a href={`mailto:${email}`} className="rounded-full border border-line px-4 py-2 hover:bg-hover">Email me</a>}
-      </div>
-    </section>
-  );
-}
-
 export function LandingHome({
   summaries,
   dates,
@@ -447,7 +417,6 @@ export function LandingHome({
         </Reveal>
 
         <Reveal><FeedbackCloud /></Reveal>
-        <Reveal><ShareBand /></Reveal>
       </div>
     </div>
   );

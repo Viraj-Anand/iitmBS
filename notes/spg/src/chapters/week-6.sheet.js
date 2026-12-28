@@ -1,25 +1,28 @@
 module.exports={
  mem:{
-  elements:'[[Culture dimensions (e.g. hierarchy) explain why the same act reads differently in different places. ~~ Culture ke dimensions (jaise hierarchy) explain karte hain ki same act alag jagah par alag kyun lagta hai.]]',
-  dealing:'[[Ask, don\'t assume; adjust style without abandoning your own values. ~~ Poochho, assume mat karo; apni values chhode bina apna style adjust karo.]]',
+  elements:'[[Culture Iceberg: visible/surface (food, clothes, language, festivals) above water; hidden/deep (values, time, personal space, right/wrong) below. ~~ Culture Iceberg: visible/surface (khaana, kapde, language, festivals) paani ke upar; hidden/deep (values, time, personal space, right/wrong) neeche.]]',
+  dealing:'[[4 stages of culture shock: Honeymoon \u2192 Frustration/Negotiation \u2192 Adjustment \u2192 Acceptance/Mastery. Ask, don\'t assume. ~~ Culture shock ke 4 stages: Honeymoon \u2192 Frustration/Negotiation \u2192 Adjustment \u2192 Acceptance/Mastery. Poochho, assume mat karo.]]',
   grooming:'[[Grooming is non-verbal communication, and context-appropriate, not one fixed standard. ~~ Grooming non-verbal communication hai, aur context-appropriate hoti hai, ek fixed standard nahi.]]'
  },
  sheet:[
-  ['Culture',[
-   ['Elements','Values, beliefs, customs, behaviours','E','elements','elements'],
-   ['Dimensions','E.g. hierarchy, directness','D','elements','elements']
+  ['Culture Iceberg',[
+   ['Visible/surface','[[food, clothing, language, traditions, festivals, art, music, architecture ~~ khaana, kapde, language, traditions, festivals, art, music, architecture]]','V','elements','elements'],
+   ['Hidden/deep','[[values, beliefs, attitudes, time, personal space, right/wrong, trust ~~ values, beliefs, attitudes, time, personal space, right/wrong, trust]]','H','elements','elements']
   ]],
-  ['Cross-cultural issues',[
-   ['Ask vs assume','Check before judging a reaction as personal','A','dealing','dealing']
+  ['4 stages of culture shock',[
+   ['1. Honeymoon','[[excitement about everything new ~~ har nayi cheez ke liye excitement]]','1','dealing','dealing'],
+   ['2. Frustration/Negotiation','[[reality sets in, irritation, homesickness ~~ reality set in, irritation, homesickness]]','2','dealing','dealing'],
+   ['3. Adjustment','[[gradual adaptation, routines feel normal ~~ gradual adaptation, routines normal lagti hain]]','3','dealing','dealing'],
+   ['4. Acceptance/Mastery','[[comfortable, keeps own identity ~~ comfortable, apni identity rakhta hai]]','4','dealing','dealing']
   ]],
   ['Grooming',[
-   ['Non-verbal signal','Shapes impressions before you speak','NV','grooming','grooming'],
-   ['Context-appropriate','Client meeting \u2260 hackathon','C','grooming','grooming']
+   ['Non-verbal signal','[[dress, hygiene, posture, punctuality, digital etiquette ~~ dress, hygiene, posture, punctuality, digital etiquette]]','NV','grooming','grooming'],
+   ['Context-appropriate','[[client meeting \u2260 hackathon ~~ client meeting \u2260 hackathon]]','C','grooming','grooming']
   ]]
  ],
  mistakes:[
-  '[[Assuming a different communication style from another culture means disengagement or disrespect. ~~ Doosre culture ke alag communication style ko disengagement ya disrespect maan lena.]]',
-  '[[Judging one culture\'s norm as "wrong" instead of recognizing it as a different point on a dimension. ~~ Ek culture ke norm ko "galat" judge karna, use ek dimension par alag point manne ke bajaye.]]',
+  '[[Comparing only visible/surface culture (food, dress) and missing the hidden/deep mismatch (values, time, trust) that actually causes friction. ~~ Sirf visible/surface culture (khaana, dress) compare karna aur hidden/deep mismatch (values, time, trust) miss karna jo actually friction cause karta hai.]]',
+  '[[Confusing the Honeymoon stage with Frustration/Negotiation, or thinking culture shock has only one phase. ~~ Honeymoon stage ko Frustration/Negotiation ke saath confuse karna, ya sochna culture shock ka sirf ek phase hai.]]',
   '[[Treating grooming as one fixed standard instead of adjusting it to the setting. ~~ Grooming ko ek fixed standard maan lena, setting ke hisaab se adjust karne ke bajaye.]]'
  ]
 };

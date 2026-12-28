@@ -4,7 +4,7 @@ mc('first',
  '[[A bowler combines an existing off-spin grip with a subtle wrist change batsmen aren\'t reading, creating the "doosra". What does this best show about creativity? ~~ Ek bowler existing off-spin grip ko ek subtle wrist change ke saath combine karta hai jo batsmen padh nahi pa rahe, "doosra" bana ke. Yeh creativity ke baare mein best kya dikhaata hai?]]',
  [
   ['[[Creativity is usually recombining existing ideas in a new way, not inventing from nothing ~~ Creativity usually existing ideas ko ek naye tareeke se recombine karna hai, kuch naya invent karna nahi]]',1,
-   '[[Right — the bowler didn\'t invent a new physics, he recombined a known technique in a way no one had tried. ~~ Sahi — bowler ne koi naya physics invent nahi kiya, usne ek known technique ko ek naye tareeke se recombine kiya jo kisi ne try nahi kiya tha.]]'],
+   '[[Right, the bowler didn\'t invent a new physics, he recombined a known technique in a way no one had tried. ~~ Sahi, bowler ne koi naya physics invent nahi kiya, usne ek known technique ko ek naye tareeke se recombine kiya jo kisi ne try nahi kiya tha.]]'],
   ['[[Creativity requires years of theoretical training before it can happen ~~ Creativity ke liye years ki theoretical training chahiye hoti hai pehle woh ho sake]]',0,
    '[[The example doesn\'t suggest a theoretical prerequisite, it shows practical recombination of an existing skill. ~~ Example kisi theoretical prerequisite ko suggest nahi karta, yeh ek existing skill ka practical recombination dikhaata hai.]]'],
   ['[[Only naturally gifted people can be creative ~~ Sirf naturally gifted log creative ho sakte hain]]',0,

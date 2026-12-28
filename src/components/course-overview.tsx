@@ -125,6 +125,7 @@ export function CourseOverview({ course, flat, notes, topics, questionWeeks, has
             title={at ? at.title : "Interactive notes"}
             action={<a href={at ? noteUrl(notes.slug, at.page, at.place) : noteUrl(notes.slug)} className={SOLID}>{at ? "Resume" : "Start"}</a>}
             links={<>
+              {at && <a href={noteUrl(notes.slug, at.page)} className={PILL}>Start</a>}
               {notes.pages?.length
                 ? notes.pages.map((page) => <a key={page.slug} href={noteUrl(notes.slug, page.slug)} className={PILL}>{page.title}</a>)
                 : notes.chapters.some((c) => c.cheat) && <a href={noteUrl(notes.slug, "cheat-all")} className={PILL}>Cheat sheets</a>}

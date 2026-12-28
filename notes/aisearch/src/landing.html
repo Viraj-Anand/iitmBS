@@ -3,13 +3,28 @@
 {{GLYPHS}}
 <header class="top"><nav aria-label="Shortcuts">{{LINKS}}</nav><button type="button" id="theme"></button></header>
 <main id="content">
-<section class="hero">
-<div class="intro"><h1>{{SITE}}</h1>
-<p class="lead">[[One working day with four difficult moments. What do you say? ~~ Kaam ka ek din, chaar mushkil pal. Tum kya kahoge?]]</p></div>
-<div id="day" class="day"></div>
-<p class="ctl"><a class="btn" id="go" href="{{FIRST}}">[[Start with week 1 ~~ Week 1 se shuru karo]]</a></p>
-<p class="stop" id="stop" hidden></p>
+<div class="hero">
+<div class="l-in s-head"><h1>{{SITE}}</h1><div><p class="l-lead">[[Three methods look for the same goal. See how much each one opens, and which way it finds. ~~ Teen methods ek hi goal dhoondhte hain. Dekho kaun kitne squares kholta hai, aur kaunsa raasta milta hai.]]</p>
+<p class="ctl l-go"><a class="btn" id="go" href="{{FIRST}}">[[Start with week 1 ~~ Week 1 se shuru karo]]</a><a class="btn quiet" href="#chapters">[[See the weeks ~~ Saare hafte dekho]]</a></p><p class="stop" id="stop" hidden></p></div></div>
+<section class="s-stage l-in" aria-label="[[Search race ~~ Search race]]">
+<div class="s-ctl"><p class="ctl"><button type="button" class="btn" id="srun">[[Race ~~ Race shuru]]</button></p><div class="s-set" id="sset" role="group" aria-label="City"></div><p id="stip">[[Draw walls with the mouse or a finger. Start and goal can be moved. ~~ Mouse ya ungli se deewar banao. Start aur goal ko khiska sakte ho.]]</p></div>
+<div id="sb"></div>
+<p class="l-say" id="sw" role="status"></p>
 </section>
+</div>
+<section class="pic" aria-labelledby="pt"><h2 id="pt">[[The course as a search tree ~~ Poora course, ek search tree]]</h2>
+<div class="s-tree"><a href="week-1.html" data-c="week-1" style="grid-column:1;grid-row:7/span 2;--d:1"><b>1</b><span>Introduction to AI</span></a>
+<a href="week-2.html" data-c="week-2" data-p="week-1" style="grid-column:2;grid-row:5/span 2;--d:2"><b>2</b><span>Depth first, breadth first</span></a>
+<a href="week-3.html" data-c="week-3" data-p="week-2" style="grid-column:3;grid-row:3/span 2;--d:3"><b>3</b><span>Heuristics, hill climbing</span></a>
+<a href="week-4.html" data-c="week-4" data-p="week-3" style="grid-column:4;grid-row:1/span 2;--d:4"><b>4</b><span>Annealing, genes, ants</span></a>
+<a href="week-5.html" data-c="week-5" data-p="week-3" style="grid-column:4;grid-row:4/span 2;--d:4"><b>5</b><span>Branch and bound, A*</span></a>
+<a href="week-6.html" data-c="week-6" data-p="week-5" style="grid-column:5;grid-row:4/span 2;--d:5"><b>6</b><span>Variants of A*</span></a>
+<a href="week-7.html" data-c="week-7" data-p="week-2" style="grid-column:3;grid-row:6/span 2;--d:3"><b>7</b><span>Game trees</span></a>
+<a href="week-8.html" data-c="week-8" data-p="week-2" style="grid-column:3;grid-row:8/span 2;--d:3"><b>8</b><span>Planning</span></a>
+<a href="week-9.html" data-c="week-9" data-p="week-8" style="grid-column:4;grid-row:8/span 2;--d:4"><b>9</b><span>Graphplan and AO*</span></a>
+<a href="week-10.html" data-c="week-10" data-p="week-1" style="grid-column:2;grid-row:10/span 2;--d:2"><b>10</b><span>Expert systems</span></a>
+<a href="week-11.html" data-c="week-11" data-p="week-10" style="grid-column:3;grid-row:10/span 2;--d:3"><b>11</b><span>Constraints</span></a>
+<a href="week-12.html" data-c="week-12" data-p="week-11" style="grid-column:4;grid-row:10/span 2;--d:4"><b>12</b><span>Looking ahead</span></a></div></section>
 <section id="chapters" aria-labelledby="ct"><div class="ch-h"><h2 id="ct">[[Week by week ~~ Hafte ke hisaab se]]</h2>
 <div class="tools"><a class="btn quiet" href="cheat-all.html">[[All cheat sheets ~~ Saari cheat sheets]]</a><div class="srch"><label for="q" class="vh">Search all topics</label><input type="search" id="q" placeholder="Search all topics" autocomplete="off" spellcheck="false"></div></div></div>
 <div class="all" id="all" data-n="{{TOTAL}}" hidden></div>

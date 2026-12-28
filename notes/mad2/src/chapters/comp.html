@@ -1,0 +1,85 @@
+<!-- Sources: slides week 4 (components, reuse, component structure, templates, props, events). Vue 2.7, checked in Chromium. Examples own. -->
+<section id="make">
+<h2>Tags of your own</h2>
+<h3 id="reg">A component</h3>
+<pre><code>Vue.component('tea-card', {
+  props: ['name'],
+  data() { return { n: 0 }; },
+  template: `&lt;div&gt;{{ name }} &lt;button @click="n++"&gt;{{ n }}&lt;/button&gt;&lt;/div&gt;`
+});</code></pre>
+<pre><code>&lt;tea-card name="Assam"&gt;&lt;/tea-card&gt;
+&lt;tea-card name="Masala"&gt;&lt;/tea-card&gt;</code></pre>
+<ul><li><code>data</code> must be a <b>function</b>. Each use calls it and gets its own object. With a shared object, all cards would count together.</li><li>The template needs exactly <b>one</b> outer element in Vue 2.</li><li>A component sees only its own data. It knows nothing of the parent's, except what it is given.</li><li><code>Vue.component</code> registers for the whole app, <code>components: { TeaCard }</code> only inside one component.</li><li>In HTML pages, tag names have no capitals: write <code>tea-card</code>, even if it is called <code>TeaCard</code>.</li></ul>
+{{M:reg}}
+{{Q:dataf}}
+{{Q:rootq}}
+<h3 id="prop">Props: from parent to child</h3>
+<pre><code>props: {
+  price: { type: Number, required: true },
+  size: { type: String, default: 'S', validator: v =&gt; ['S', 'L'].includes(v) },
+  tags: { type: Array, default: () =&gt; [] }
+}</code></pre>
+<ul><li><code>price="20"</code> passes the <b>text</b> "20". <code>:price="20"</code> passes the number. The colon means: this is JavaScript.</li><li>A prop called <code>maxCups</code> is written <code>max-cups</code> in HTML.</li><li>Checks only write warnings into the console, they stop nothing.</li><li>A child must not <b>change</b> a prop. At the next drawing of the parent it would be overwritten. Start your own data from it, or send an event.</li></ul>
+{{M:prop}}
+{{Q:textnum}}
+{{Q:mutate}}
+</section>
+<section id="talk">
+<h2>From child to parent</h2>
+<h3 id="emit">Events</h3>
+<p>Data go down, events go up. The child calls <code>this.&#36;emit('paid', 20)</code>, the parent listens with <code>@paid="total += &#36;event"</code>, or gives a method that receives the 20.</p>
+<div class="demo" id="d-comp"><h4>Down and up</h4><p class="hint">Click in the cards and read who knows what. Then change the code.</p><div class="body"></div></div>
+<p><code>v-model</code> on a component is short for <code>:value="x" @input="x = &#36;event"</code>. So a child with the prop <code>value</code> that emits <code>input</code> can be used like a field. In Vue 3 the names are <code>modelValue</code> and <code>update:modelValue</code>.</p>
+{{M:emit}}
+{{Q:up}}
+{{Q:vmodel}}
+<h3 id="sib">Neighbours and grandchildren</h3>
+<p>Two children cannot talk to each other directly. The state they share moves up to the nearest common parent: one child emits, the parent stores, the other receives a prop. If the way becomes long, use a store, or <code>provide</code> and <code>inject</code>: the ancestor provides, any descendant injects. <code>this.&#36;refs.x</code> and <code>this.&#36;parent</code> also reach other components, but they tie them together. Use them for focus or scrolling only.</p>
+{{M:sib}}
+{{Q:sibq}}
+<adv><h3 id="fall">Attributes that fall through</h3><p>What you write on a component and is no prop lands on its outer element: <code>class</code>, <code>id</code>, <code>data-x</code>. With <code>inheritAttrs: false</code> and <code>v-bind="&#36;attrs"</code> you put it on another element, for example on the field inside. A click on a component is <b>not</b> heard with <code>@click</code> in Vue 2, unless the child emits it. <code>@click.native</code> listens to the real one.</p></adv>
+</section>
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What is on the page?</h3>
+<div class="demo" id="d-l4"><h4>Parents and children</h4><p class="hint">Whose data is it? Which type arrives?</p><div class="body"></div></div>
+<h3 id="p-star">Stars to click</h3>
+<p>Write <code>star-rating</code>: it shows five stars, <code>v-model</code> holds the number. Which props, which event?</p>
+<details class="more"><summary>Solution</summary><pre><code>Vue.component('star-rating', {
+  props: { value: { type: Number, default: 0 } },
+  template: `&lt;span&gt;&lt;button v-for="n in 5" :key="n" type="button"
+    :aria-label="n + ' stars'" @click="&#36;emit('input', n)"&gt;{{ n &lt;= value ? '★' : '☆' }}&lt;/button&gt;&lt;/span&gt;`
+});
+// &lt;star-rating v-model="mine"&gt;&lt;/star-rating&gt;</code></pre><p>The component stores nothing. The parent owns the number.</p></details>
+{{Q:p_star}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>How do components talk to each other?</summary><p>"Props down, events up. Siblings through the common parent. If many distant parts need the same state, a store."</p></details>
+<details class="more"><summary>When do you make a new component?</summary><p>"When a piece is used twice, or when it has a job of its own that I can name. Not after a certain number of lines."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

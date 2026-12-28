@@ -1,0 +1,122 @@
+<!-- Sources: slides week 8 (authentication, Vue with Flask, tokens), week 12; Flask-JWT-Extended and Flask-Security documentation; RFC 7519, OAuth 2. Run. Examples own. -->
+<section id="how">
+<h2>Who are you, once more</h2>
+<h3 id="two">Session or token</h3>
+<div class="scroll"><table><thead><tr><th></th><th>Session</th><th>Token</th></tr></thead><tbody><tr><td>state</td><td>on the server</td><td>in the token itself</td></tr><tr><td>travels as</td><td>cookie, by itself</td><td>header <code>Authorization: Bearer ...</code>, sent by your script</td></tr><tr><td>end it at once</td><td>easy: delete it on the server</td><td>hard: it is valid until its end</td></tr><tr><td>several servers</td><td>need a common store</td><td>each can check it alone</td></tr><tr><td>danger</td><td>CSRF</td><td>XSS, if it lies in localStorage</td></tr></tbody></table></div>
+<p>A page and its API on the same site do well with a session cookie. Tokens suit phone apps, other programs and several servers. Neither is safer as such.</p>
+{{M:two}}
+{{Q:csrf}}
+{{Q:logout}}
+<h3 id="jwt">Inside a JWT</h3>
+<pre data-py><code>import jwt, base64, json, time
+key = 'a-long-secret-key-that-nobody-can-guess!'
+t = jwt.encode({'sub': '7', 'role': 'guest', 'exp': int(time.time()) + 900}, key, algorithm='HS256')
+head, body, sig = t.split('.')
+read = lambda p: json.loads(base64.urlsafe_b64decode(p + '=' * (-len(p) % 4)))
+print(read(head), {k: v for k, v in read(body).items() if k != 'exp'}, len(sig) &gt; 20)
+
+print(jwt.decode(t, key, algorithms=['HS256'])['sub'])
+forged = base64.urlsafe_b64encode(json.dumps({'sub': '7', 'role': 'admin'}).encode()).decode().rstrip('=')
+for name, x in [('forged', f'{head}.{forged}.{sig}'), ('old', jwt.encode({'sub': '7', 'exp': 1}, key, algorithm='HS256'))]:
+    try: jwt.decode(x, key, algorithms=['HS256'])
+    except jwt.InvalidTokenError as e: print(name, '-&gt;', type(e).__name__)</code></pre>
+<pre class="out"><code>{'alg': 'HS256', 'typ': 'JWT'} {'sub': '7', 'role': 'guest'} True
+7
+forged -&gt; InvalidSignatureError
+old -&gt; ExpiredSignatureError</code></pre>
+<p>Three parts with points between them: <b>header</b> (which method), <b>payload</b> (the claims: <code>sub</code> who, <code>exp</code> until when), <b>signature</b>. The first two are only encoded, so <b>everybody can read them</b>. The signature makes sure that nobody has changed them. Put no secrets into it.</p>
+<div class="demo" id="d-jwt"><h4>Take a token apart</h4><p class="hint">Change the content and see what the server says.</p><div class="body"></div></div>
+{{M:jwt}}
+{{Q:readq}}
+{{Q:signq}}
+</section>
+<section id="flask">
+<h2>Vue and Flask together</h2>
+<h3 id="ext">A protected API</h3>
+<pre data-py><code>from datetime import timedelta
+from flask import Flask, request
+from flask_jwt_extended import JWTManager, create_access_token, jwt_required, get_jwt_identity, get_jwt
+app = Flask(__name__)
+app.config.update(JWT_SECRET_KEY=key, JWT_ACCESS_TOKEN_EXPIRES=timedelta(minutes=15))
+JWTManager(app)
+users = {'asha': ('pw1', 'admin'), 'ravi': ('pw2', 'guest')}     # really: hashes in a database
+
+@app.post('/api/login')
+def login():
+    d = request.get_json(); u = users.get(d.get('name'))
+    if not u or u[0] != d.get('pw'): return {'message': 'name or password is wrong'}, 401
+    return {'token': create_access_token(identity=d['name'], additional_claims={'role': u[1]})}
+
+@app.get('/api/me')
+@jwt_required()
+def me(): return {'name': get_jwt_identity()}
+
+@app.delete('/api/teas/&lt;int:id&gt;')
+@jwt_required()
+def drop(id): return ('', 204) if get_jwt()['role'] == 'admin' else ({'message': 'admins only'}, 403)
+
+web = app.test_client()
+tok = {n: web.post('/api/login', json={'name': n, 'pw': p[0]}).get_json()['token'] for n, p in users.items()}
+H = lambda n: {'Authorization': 'Bearer ' + tok[n]}
+print(web.post('/api/login', json={'name': 'asha', 'pw': 'x'}).status_code, web.get('/api/me').status_code)
+print(web.get('/api/me', headers=H('ravi')).get_json())
+print(web.delete('/api/teas/1', headers=H('ravi')).status_code, web.delete('/api/teas/1', headers=H('asha')).status_code)</code></pre>
+<pre class="out"><code>401 401
+{'name': 'ravi'}
+403 204</code></pre>
+<p>And in the browser:</p>
+<pre><code>const { token } = await api('/login', 'POST', { name, pw });
+fetch('/api/me', { headers: { Authorization: 'Bearer ' + token } });</code></pre>
+<p>On 401 the page goes to the login, on 403 it says "not allowed". A missing header, a wrong word instead of <code>Bearer</code> or an old token: all give 401.</p>
+{{M:ext}}
+{{Q:head}}
+{{Q:c403}}
+<h3 id="sec">Flask-Security</h3>
+<p>A larger kit: login, registration, roles, password reset. <code>@auth_required('token')</code> asks for a token, by default in the header <code>Authentication-Token</code>, <code>@roles_required('admin', 'editor')</code> for <b>all</b> these roles, <code>@roles_accepted('admin', 'editor')</code> for <b>one</b> of them. In the configuration, <code>SECRET_KEY</code> signs sessions and tokens, <code>SECURITY_PASSWORD_SALT</code> goes into the hashing, <code>SECURITY_PASSWORD_HASH</code> names the method (<code>argon2</code>, <code>bcrypt</code>).</p>
+{{M:sec}}
+{{Q:roles}}
+<h3 id="oauth">Log in with somebody else</h3>
+<p><b>OAuth 2</b> is about permission: you allow a print shop to read your photos at another service, <b>without</b> giving it your password. The shop sends you there, you agree, and it gets a token for just this purpose (<b>scope</b>). "Log in with ..." is built on top of it: <b>OpenID Connect</b> adds a token that says who you are.</p>
+{{M:oauth}}
+{{Q:oq}}
+<adv><h3 id="refresh">Short and long tokens</h3><p>An access token lives 15 minutes. If it is stolen, the harm is limited. So that nobody has to log in every quarter of an hour, there is a second one, the <b>refresh token</b>: it lives for weeks, lies in an HttpOnly cookie, is sent only to one address, and is noted in the database, so that it can be withdrawn. At a 401 the page fetches a new access token and repeats the request once.</p></adv>
+</section>
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">Which answer comes?</h3>
+<div class="demo" id="d-t9"><h4>Tokens on paper</h4><p class="hint">Is it signed, is it valid, is it allowed?</p><div class="body"></div></div>
+<h3 id="p-store">Where does the token live?</h3>
+<p>Compare: a variable, localStorage, an HttpOnly cookie. What happens at a reload, at an XSS hole, at a CSRF attack?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Variable: gone at a reload, hard to steal, no CSRF.</li><li>localStorage: survives, every script can read it, no CSRF.</li><li>HttpOnly cookie: survives, no script can read it, but CSRF must be prevented (SameSite, token in the form).</li><li>Often chosen: access token in a variable, refresh token in an HttpOnly cookie.</li></ol></details>
+{{Q:p_store}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Is a JWT encrypted?</summary><p>"Normally not. It is signed: everybody can read it, nobody can change it unnoticed. So no secrets inside."</p></details>
+<details class="more"><summary>How do you log a user out if you use JWT?</summary><p>"In the browser I delete the token. On the server it stays valid until it ends, so I keep it short, and for emergencies there is a list of blocked tokens. Then I have state on the server again, that is the price."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

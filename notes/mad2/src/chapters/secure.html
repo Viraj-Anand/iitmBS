@@ -1,0 +1,84 @@
+<!-- Sources: slides week 12 (privacy and security, cookies, XSS, CSRF, secure contexts, sandbox, backend security, package management, regulations). Vue parts checked in Chromium. Examples own. -->
+<section id="priv">
+<h2>Security and privacy</h2>
+<h3 id="diff">Two different things</h3>
+<p><b>Security</b>: only those get in who may. <b>Privacy</b>: people decide what is known about them. A site can be perfectly secure and still sell everything it knows. And without security there is no privacy.</p>
+<ul><li>Collect only what you need. What is not stored cannot be stolen.</li><li>Say what it is for, and keep to it. Delete it when it is no longer needed.</li><li>Rules: GDPR in Europe, the DPDP Act in India, and special rules for health and payment data. Users may see their data, correct them and have them deleted. Serious leaks must be reported.</li></ul>
+<p>Sensitive are not only passwords: health, place, religion, money, and also combinations. Birthday, sex and postcode together point to one person surprisingly often.</p>
+{{M:diff}}
+{{Q:sp}}
+{{Q:less}}
+<h3 id="ck">Cookies, exactly</h3>
+<div class="scroll"><table><thead><tr><th>Setting</th><th>Protects against</th></tr></thead><tbody><tr><td><code>HttpOnly</code></td><td>scripts that read the cookie</td></tr><tr><td><code>Secure</code></td><td>sending without https</td></tr><tr><td><code>SameSite=Strict / Lax / None</code></td><td>CSRF. Lax: only with links followed by the user. None needs Secure</td></tr><tr><td>no <code>Expires</code>, no <code>Max-Age</code></td><td>a <b>session cookie</b>, gone with the browser. With a date: a <b>persistent</b> one</td></tr></tbody></table></div>
+<p><b>Third-party</b> cookies belong to another site than the one in the address bar, for example of an advertising network whose picture is in the page. So it recognises you on thousands of sites. Several browsers block them.</p>
+{{M:ck}}
+{{Q:sess}}
+{{Q:third}}
+</section>
+<section id="front">
+<h2>The browser side</h2>
+<h3 id="xss">XSS in Vue</h3>
+<p><code>{{ }}</code> and <code>v-bind</code> escape. The holes are elsewhere:</p>
+<ul><li><code>v-html</code> with foreign text. A <code>&lt;script&gt;</code> put in that way does not run, but <code>&lt;img src=x onerror=...&gt;</code> does.</li><li><code>:href="url"</code> with <code>javascript:...</code> from a user. Allow only http and https.</li><li>Templates put together by the server from user input: <code>{{ constructor.constructor('steal()')() }}</code> is run by Vue. Never mix foreign text into a template.</li></ul>
+<div class="demo" id="d-xss"><h4>Where does it break?</h4><p class="hint">The page says "stolen" if foreign code has run. Change the text.</p><div class="body"></div></div>
+{{M:xss}}
+{{Q:vhtml}}
+{{Q:both}}
+<h3 id="csrf">CSRF</h3>
+<p>A foreign page lets your browser send a request, and your cookie travels along. With a token in a header it does not work, because the foreign page cannot set the header. With cookies: <code>SameSite</code>, a CSRF token, and no changes by GET.</p>
+{{M:csrf}}
+{{Q:hdr}}
+<h3 id="ctx">Secure contexts</h3>
+<p>Camera, location, service worker, push and clipboard are available only over <b>https</b> (and on localhost). The browser asks the user for each. So a page that works at home on <code>localhost</code> may fail on <code>http://192&#46;168&#46;0&#46;7</code>.</p>
+{{M:ctx}}
+{{Q:cam}}
+</section>
+<section id="back">
+<h2>The server side</h2>
+<h3 id="list">A short list</h3>
+<ul><li>Check every input, placeholders for SQL, no <code>eval</code>, no input in shell commands.</li><li>Check rights at each request, also whether the thing belongs to this user.</li><li>Passwords with a slow hash and salt, and a limit on attempts.</li><li>Error pages without tracebacks, <code>debug=False</code>.</li><li><b>Packages</b>: your project uses hundreds of foreign ones. Fix versions with a lock file, check with <code>npm audit</code> and <code>pip-audit</code>, update regularly, and mind the spelling: false packages with similar names wait for typing errors.</li><li>Secrets in the environment, never in the frontend. <b>Everything in the JavaScript is public</b>, also keys that a build tool has put in.</li><li>Logs without passwords, backups that have been tried out.</li></ul>
+{{M:list}}
+{{Q:key}}
+{{Q:pack}}
+{{Q:idor}}
+<adv><h3 id="model">Think like a thief</h3><p>Threat modelling in four questions: what are we building, what can go wrong, what do we do about it, was it enough? A helpful list for the second is <b>STRIDE</b>: spoofing (being somebody else), tampering (changing), repudiation (denying), information disclosure, denial of service, elevation of privilege. One hour at a whiteboard before building finds more than a week of testing afterwards.</p></adv>
+</section>
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What happens?</h3>
+<div class="demo" id="d-l9"><h4>Safe or not?</h4><p class="hint">Follow the foreign text to the place where it lands.</p><div class="body"></div></div>
+<h3 id="p-audit">Check a small app</h3>
+<p>A Vue app keeps the JWT in localStorage, shows profile texts with <code>v-html</code>, has the key of the mail service in <code>config.js</code>, and allows CORS for <code>*</code>. Order by danger, and repair.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Mail key in the frontend: everybody can send mails in your name. Withdraw it at once, and send through the server.</li><li><code>v-html</code> with foreign text and token in localStorage: together this is an account theft. Show it as text.</li><li>Then the token: HttpOnly cookie, or a short life in memory.</li><li>CORS <code>*</code>: with a token in the header it is less bad, but name the origin all the same.</li></ol></details>
+{{Q:p_audit}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>What is the difference between security and privacy?</summary><p>"Security keeps strangers out. Privacy limits what we ourselves do with the data. I need both, and the best protection is not to collect it."</p></details>
+<details class="more"><summary>A package you use has a known gap. What do you do?</summary><p>"Check whether we use the part concerned, update, run the tests, publish. If there is no update yet, switch the part off or replace it."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

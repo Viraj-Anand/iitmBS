@@ -1,0 +1,87 @@
+<!-- Sources: slides and screencasts week 5 (Vue lifecycle hooks), week 6 (components). Vue 2.7, all orders checked in Chromium. Examples own. -->
+<section id="from">
+<h2>From birth to end</h2>
+<h3 id="hooks">Eight hooks</h3>
+<div class="scroll"><table><thead><tr><th>Hook (Vue 2)</th><th>What is there</th><th>Use it for</th></tr></thead><tbody>
+<tr><td><code>beforeCreate</code></td><td>nothing: no data, no methods</td><td>hardly ever</td></tr><tr><td><code>created</code></td><td>data, computed, methods, but no element</td><td>load data</td></tr><tr><td><code>beforeMount</code></td><td>the template is compiled</td><td>hardly ever</td></tr><tr><td><code>mounted</code></td><td><code>this.&#36;el</code> and <code>this.&#36;refs</code> are in the page</td><td>focus, charts, maps</td></tr><tr><td><code>beforeUpdate</code></td><td>data are new, the page is still old</td><td>remember a scroll position</td></tr><tr><td><code>updated</code></td><td>the page is new</td><td>rarely, never change data here</td></tr><tr><td><code>beforeDestroy</code></td><td>everything still works</td><td>stop timers, remove listeners</td></tr><tr><td><code>destroyed</code></td><td>all watchers and listeners are off</td><td>last note</td></tr></tbody></table></div>
+<p>In Vue 3 the last two are called <code>beforeUnmount</code> and <code>unmounted</code>.</p>
+<div class="demo" id="d-life"><h4>Listen to a component</h4><p class="hint">Watch the console while you change, hide and show.</p><div class="body"></div></div>
+<p>A change of data in <code>created</code> or <code>beforeMount</code> goes into the first drawing. A change in <code>mounted</code> causes a second one, so <code>beforeUpdate</code> and <code>updated</code> run. If a value changes that the template does not use, nothing is drawn and neither of them runs.</p>
+{{M:hooks}}
+{{Q:which}}
+{{Q:early}}
+{{Q:upd}}
+</section>
+<section id="fam">
+<h2>Parents and children</h2>
+<h3 id="order">Who is ready first?</h3>
+<p>The parent begins, but the child is finished first. For a parent P with a child C:</p>
+<pre><code>P beforeCreate, P created, P beforeMount
+  C beforeCreate, C created, C beforeMount, C mounted
+P mounted</code></pre>
+<p>It must be so: to build its page, the parent needs the finished page of the child. So in <code>mounted</code> of the parent all children are there. At the end it is similar: P beforeDestroy, C beforeDestroy, C destroyed, P destroyed.</p>
+{{M:order}}
+{{Q:pc}}
+<h3 id="leak">Tidy up</h3>
+<p>A component starts <code>setInterval</code> in <code>mounted</code> and is removed later. The interval goes on, for ever. Each time the user returns, another one is added. This is a <b>memory leak</b>.</p>
+<pre><code>mounted() {
+  this.t = setInterval(() =&gt; this.n++, 1000);
+  window.addEventListener('resize', this.fit);
+},
+beforeDestroy() {
+  clearInterval(this.t);
+  window.removeEventListener('resize', this.fit);
+}</code></pre>
+<p>Listeners from <code>@click</code> are removed by Vue itself. All that you start by hand, you end by hand.</p>
+{{M:leak}}
+{{Q:leakq}}
+<h3 id="tick">After the drawing</h3>
+<p><code>this.show = true; this.&#36;refs.field.focus()</code> fails: the field does not exist yet. Vue draws a moment later. <code>await this.&#36;nextTick()</code> waits until it has.</p>
+{{M:tick}}
+{{Q:tickq}}
+<adv><h3 id="loopy">A circle in updated</h3><p>If <code>updated</code> changes data that the template shows, Vue draws again, calls <code>updated</code> again, and so on. After 100 rounds it stops with "You may have an infinite update loop". What follows from other data belongs into <code>computed</code>, what follows from a change into <code>watch</code>.</p></adv>
+</section>
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What is shown, what is printed?</h3>
+<div class="demo" id="d-l6"><h4>Hooks on paper</h4><p class="hint">Go through the hooks in order and keep the data in mind.</p><div class="body"></div></div>
+<h3 id="p-clock">A clock that behaves</h3>
+<p>A component shows the seconds since it appeared. It is shown and hidden with <code>v-if</code>. Write it so that nothing is left running.</p>
+<details class="more"><summary>Solution</summary><pre><code>Vue.component('my-clock', {
+  data: () =&gt; ({ s: 0 }),
+  created() { this.t = setInterval(() =&gt; this.s++, 1000); },
+  beforeDestroy() { clearInterval(this.t); },
+  template: '&lt;b&gt;{{ s }} s&lt;/b&gt;'
+});</code></pre><p>With <code>v-if</code> it starts at 0 each time. With <code>v-show</code> it would never be destroyed and would go on counting.</p></details>
+{{Q:p_clock}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>created or mounted for loading data?</summary><p>"created is enough and a little earlier. mounted if I need the element, for example to draw a chart into it."</p></details>
+<details class="more"><summary>How do you find a memory leak in a page?</summary><p>"I open and close the suspicious part many times and compare the memory in the developer tools. Then I look for timers, listeners and sockets that are never ended."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

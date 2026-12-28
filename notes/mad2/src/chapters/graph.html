@@ -1,0 +1,109 @@
+<!-- Sources: slides week 8 (designing APIs, URL conventions, included links, problems with REST, GraphQL: type system, queries, mutations, versioning). Run with graphql-js in node. Examples own. -->
+<section id="good">
+<h2>A good API</h2>
+<h3 id="conv">Conventions</h3>
+<p>An API is a promise to people you do not know. It should be guessable: whoever knows one address should be able to guess the next.</p>
+<ul><li>Things, not actions: <code>/users/7/orders</code>, plural, small letters.</li><li>Filter, sorting and page as query: <code>/orders?state=open&amp;sort=-date&amp;page=2</code>.</li><li><b>Links</b> in the answer: <code>"next": "/orders?page=3"</code>. The client need not build addresses.</li><li>Paging always, from the start. Some day there are a million entries.</li><li>Errors with code and a helpful text, always in the same form.</li><li>Data-oriented: stable names, no table names of your database.</li></ul>
+{{M:conv}}
+{{Q:guess}}
+{{Q:pages}}
+<h3 id="under">Too much and too little</h3>
+<p>A phone shows the name of a user and the titles of the last three orders. With REST: <code>/users/7</code> gives 40 fields, of which one is needed (<b>overfetching</b>). Then <code>/users/7/orders</code>, then each order: five requests in a row (<b>underfetching</b>). One could build an address for exactly this screen, but the next screen wants something else.</p>
+{{M:under}}
+{{Q:over}}
+{{Q:trips}}
+</section>
+<section id="gql">
+<h2>GraphQL</h2>
+<h3 id="ask">Ask for exactly what you need</h3>
+<p>There is <b>one</b> address, usually <code>POST /graphql</code>. The client sends a query that has the shape of the wanted answer:</p>
+<pre data-js><code>const { graphql, buildSchema } = require('graphql');
+const schema = buildSchema(`
+  type User { id: ID!, name: String!, city: String, orders(last: Int): [Order!]! }
+  type Order { id: ID!, title: String!, total: Int!, user: User! }
+  type Query { user(id: ID!): User, users: [User!]! }
+  type Mutation { rename(id: ID!, name: String!): User }
+`);
+let calls = 0;
+const orders = [{ id: 1, title: 'tea', total: 60, u: 7 }, { id: 2, title: 'cup', total: 90, u: 7 }, { id: 3, title: 'pot', total: 400, u: 7 }];
+const wrap = u => ({ ...u, orders: ({ last = 99 }) => { calls++; return orders.filter(o => o.u === u.id).slice(-last); } });
+const db = [{ id: 7, name: 'Asha', city: null }, { id: 8, name: 'Ravi', city: 'Goa' }];
+const root = {
+  user: ({ id }) => { const u = db.find(u => u.id == id); return u &amp;&amp; wrap(u); },
+  users: () => db.map(wrap),
+  rename: ({ id, name }) => { const u = db.find(u => u.id == id); u.name = name; return wrap(u); }
+};
+const ask = async source => console.log(JSON.stringify(await graphql({ schema, source, rootValue: root })));
+(async () => {
+  await ask('{ user(id: 7) { name orders(last: 2) { title } } }');
+  await ask('mutation { rename(id: 8, name: "Ravi K") { id name } }');
+  await ask('{ user(id: 99) { name } }');
+  await ask('{ user(id: 7) { nam } }');
+  calls = 0; await ask('{ users { name orders { total } } }'); console.log('order queries:', calls);
+})();</code></pre>
+<pre class="out"><code>{"data":{"user":{"name":"Asha","orders":[{"title":"cup"},{"title":"pot"}]}}}
+{"data":{"rename":{"id":"8","name":"Ravi K"}}}
+{"data":{"user":null}}
+{"errors":[{"message":"Cannot query field \"nam\" on type \"User\". Did you mean \"name\"?","locations":[{"line":1,"column":17}]}]}
+{"data":{"users":[{"name":"Asha","orders":[{"total":60},{"total":90},{"total":400}]},{"name":"Ravi K","orders":[]}]}}
+order queries: 2</code></pre>
+<div class="scroll"><table><thead><tr><th>Word</th><th>Meaning</th></tr></thead><tbody><tr><td><b>schema</b></td><td>all types and fields, the contract</td></tr><tr><td><code>String!</code></td><td>never null. <code>[Order!]!</code>: a list, without holes, never null</td></tr><tr><td><b>query</b></td><td>read</td></tr><tr><td><b>mutation</b></td><td>change, and ask for the result in the same request</td></tr><tr><td><b>subscription</b></td><td>be told about changes, over a lasting connection</td></tr><tr><td><b>resolver</b></td><td>the function that fetches one field, from any source</td></tr></tbody></table></div>
+<p>Look at the fourth answer: a typing error is found before anything runs, and the message even suggests the right name.</p>
+<div class="demo" id="d-gql"><h4>Shape in, shape out</h4><p class="hint">Tick fields and compare with REST.</p><div class="body"></div></div>
+{{M:ask}}
+{{Q:shape}}
+{{Q:bang}}
+{{Q:verb}}
+<h3 id="cost">What it costs</h3>
+<ul><li>The status is mostly <b>200</b>, even with an error. Errors stand in <code>errors</code>.</li><li>All queries go by POST to one address, so ordinary HTTP caches cannot help.</li><li>A client may ask deeply: <code>user { orders { user { orders ... } } }</code>. The server needs limits.</li><li>The N + 1 problem returns: see "order queries" above, one per user. A data loader collects them.</li><li>No versions needed: new fields are added, old ones marked as deprecated.</li></ul>
+<p>GraphQL does not replace the database, and it is no better REST for all cases. It fits many different clients and closely linked data. For a small app REST is simpler.</p>
+{{M:cost}}
+{{Q:code}}
+{{Q:when}}
+<adv><h3 id="grpc">Between servers: gRPC</h3><p>If both sides are your own programs, speed often counts more than readability. <b>gRPC</b> describes services in a file, generates client and server code from it, and sends compact binary data over HTTP/2, also as streams in both directions. Browsers cannot use it directly. A common mixture: gRPC inside, REST or GraphQL outside.</p></adv>
+</section>
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-query">Write the query</h3>
+<p>For the schema above: names of all users, and for each the number and title of the last order. What does the answer look like?</p>
+<details class="more"><summary>Solution</summary><pre><code>{
+  users {
+    name
+    orders(last: 1) { id title }
+  }
+}</code></pre><pre><code>{ "data": { "users": [
+  { "name": "Asha", "orders": [{ "id": "3", "title": "pot" }] },
+  { "name": "Ravi", "orders": [] }
+] } }</code></pre><p>An <code>ID</code> is always sent as text.</p></details>
+{{Q:p_query}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>REST or GraphQL?</summary><p>"REST if the things are clear and caching counts. GraphQL if several clients need different views of linked data. It moves work from the client to the server: limits, caching and rights per field."</p></details>
+<details class="more"><summary>How do you change an API that others use?</summary><p>"Add, never remove silently. Mark old parts, look at who still uses them, give time, and only then switch off."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

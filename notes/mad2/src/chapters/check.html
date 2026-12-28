@@ -1,0 +1,93 @@
+<!-- Sources: slides week 6 (form validation, custom validation, testing Vue applications, test mechanisms). Checked in Chromium and node. Examples own. -->
+<section id="forms">
+<h2>Check a form</h2>
+<h3 id="own">Errors as data</h3>
+<p>The browser can check simple things by itself (<code>required</code>, <code>pattern</code>). In Vue you usually do it yourself: the errors are a <b>computed</b> value of the form. Then they are always up to date, and the button knows by itself whether it may be pressed.</p>
+<div class="demo" id="d-form"><h4>Rules in one place</h4><p class="hint">Type nonsense, then something sensible. Change the rules.</p><div class="body"></div></div>
+<ul><li>Show an error only after the field was left or the form was sent. Nobody likes a red field before typing the first letter.</li><li><code>novalidate</code> on the form turns the checks of the browser off, so that your own messages appear.</li><li>Rules that need the server (is the name free?) are asked with a debounce, and are checked again when saving.</li><li>The server checks everything again. The browser checks are only comfort.</li></ul>
+{{M:own}}
+{{Q:compq}}
+{{Q:touch}}
+{{Q:serverq}}
+</section>
+<section id="tst">
+<h2>Test a frontend</h2>
+<h3 id="unit">Functions first</h3>
+<p>What does not touch the page is easy to test. So take the rules out of the component:</p>
+<pre data-js><code>const test = require('node:test'), assert = require('node:assert');
+const check = f => ({
+  ...(f.name.trim() ? {} : { name: 'missing' }),
+  ...(f.cups &gt;= 1 &amp;&amp; f.cups &lt;= 9 ? {} : { cups: '1 to 9' })
+});
+const rows = [[{ name: 'Asha', cups: 3 }, []], [{ name: ' ', cups: 3 }, ['name']], [{ name: 'x', cups: 0 }, ['cups']], [{ name: '', cups: 10 }, ['name', 'cups']]];
+for (const [form, want] of rows) {
+  assert.deepStrictEqual(Object.keys(check(form)), want);
+  console.log(JSON.stringify(form), 'ok');
+}</code></pre>
+<pre class="out"><code>{"name":"Asha","cups":3} ok
+{"name":" ","cups":3} ok
+{"name":"x","cups":0} ok
+{"name":"","cups":10} ok</code></pre>
+<h3 id="compt">Then components</h3>
+<p>A test of a component behaves like a user: draw it, do something, look at the result. With <b>Vue Test Utils</b> and <b>Vitest</b> or <b>Jest</b>:</p>
+<pre><code>test('adds a cup', async () =&gt; {
+  const w = mount(CupCounter, { propsData: { start: 2 } });   // Vue 3: props
+  await w.find('button').trigger('click');
+  expect(w.text()).toContain('3');
+  expect(w.emitted('change')[0]).toEqual([3]);
+});</code></pre>
+<ul><li><code>mount</code> draws all children, <code>shallowMount</code> replaces them by empty shells.</li><li><code>await</code> after a change, because Vue draws a moment later.</li><li>Test what goes <b>in</b> (props, clicks) and what comes <b>out</b> (page, events), not the inner variables. Then you can rebuild the inside without touching the tests.</li><li>The server is replaced by a stand-in (mock): <code>global.fetch = async () =&gt; new Response('[]')</code>.</li></ul>
+<div class="scroll"><table><thead><tr><th>Kind</th><th>Tests</th><th>Tool</th></tr></thead><tbody><tr><td>unit</td><td>a function, a component</td><td>Vitest, Jest</td></tr><tr><td>end to end</td><td>real browser, real server, one whole task</td><td>Cypress, Playwright</td></tr><tr><td>snapshot</td><td>is the HTML the same as last time?</td><td>Jest, Vitest</td></tr></tbody></table></div>
+{{M:compt}}
+{{Q:awaitq}}
+{{Q:inside}}
+{{Q:e2e}}
+<adv><h3 id="tl">Find elements as people do</h3><p>A test that looks for <code>.btn-3 &gt; span</code> breaks at each change of the design. Testing Library looks for what a user perceives: <code>getByRole('button', { name: 'Save' })</code>. If the test cannot find the button by its role and name, a screen reader cannot either. So a bad test shows you a bad page.</p></adv>
+</section>
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What is on the page?</h3>
+<div class="demo" id="d-l7"><h4>Forms on paper</h4><p class="hint">Which rule fails, and which message is shown?</p><div class="body"></div></div>
+<h3 id="p-pass">Two passwords</h3>
+<p>A form has a password (at least 8 characters, one digit) and its repetition. Write the errors as a computed object.</p>
+<details class="more"><summary>Solution</summary><pre data-js><code>const errors = ({ pw, again }) => {
+  const e = {};
+  if (pw.length &lt; 8) e.pw = 'at least 8 characters';
+  else if (!/\d/.test(pw)) e.pw = 'at least one digit';
+  if (again !== pw) e.again = 'not the same';
+  return e;
+};
+console.log(errors({ pw: 'tea', again: 'tea' }), errors({ pw: 'teateatea', again: 'tea' }), errors({ pw: 'teatea42', again: 'teatea42' }));</code></pre>
+<pre class="out"><code>{ pw: 'at least 8 characters' } { pw: 'at least one digit', again: 'not the same' } {}</code></pre></details>
+{{Q:p_pass}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>How do you validate a form in Vue?</summary><p>"The errors are a computed object of the form data. The template shows them once the field was touched. And the server has the last word, its errors are shown beside the same fields."</p></details>
+<details class="more"><summary>What do you test in a component?</summary><p>"Its contract: for these props and clicks, this text and these events. Not the names of its data."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

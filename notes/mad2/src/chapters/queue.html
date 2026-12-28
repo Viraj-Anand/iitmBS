@@ -1,0 +1,90 @@
+<!-- Sources: slides week 9 (web servers, blocking connections, threads, long running tasks, message queues, brokers, AMQP). Times run with Flask. Examples own. -->
+<section id="slow">
+<h2>When a request takes long</h2>
+<h3 id="block">One waiter, many guests</h3>
+<p>A server with one worker answers one request at a time. While it makes a report of 10 seconds, all others wait. With <b>threads</b> or several <b>processes</b> it can serve some at once:</p>
+<pre data-py><code>import threading, time, urllib.request, logging
+from flask import Flask
+from werkzeug.serving import make_server
+logging.getLogger('werkzeug').disabled = True
+app = Flask(__name__)
+@app.route('/slow')
+def slow(): time.sleep(0&#46;4); return 'done'
+
+def measure(threaded, n=3):
+    s = make_server('127&#46;0&#46;0&#46;1', 0, app, threaded=threaded)
+    threading.Thread(target=s.serve_forever, daemon=True).start()
+    ask = lambda: urllib.request.urlopen(f'http://127&#46;0&#46;0&#46;1:{s.port}/slow').read()
+    t = time.time(); T = [threading.Thread(target=ask) for _ in range(n)]
+    [x.start() for x in T]; [x.join() for x in T]
+    s.shutdown(); return round((time.time() - t) / 0&#46;4)
+print('one thread:', measure(False), 'x 0&#46;4 s;  threads:', measure(True), 'x 0&#46;4 s')</code></pre>
+<pre class="out"><code>one thread: 3 x 0&#46;4 s;  threads: 1 x 0&#46;4 s</code></pre>
+<p>Three requests in a row, or side by side. But threads are no cure for everything: each needs memory, all share the processor, and if a request waits for <b>itself</b> it can still hang. A server with one thread that calls its own API while answering waits for ever: a <b>deadlock</b>.</p>
+{{M:block}}
+{{Q:wait}}
+{{Q:self}}
+<h3 id="give">Give the work away</h3>
+<p>Sending a mail, making a video, a report over a million rows: the user need not wait for that. So:</p>
+<ol class="steps"><li>The web server writes a note, "report for user 7", into a <b>queue</b>.</li><li>It answers at once: <b>202 Accepted</b>, with a number for asking later.</li><li>A <b>worker</b>, another process, takes the note and does the work.</li><li>The page asks for the state now and then, or is told.</li></ol>
+<p>Do it if the work takes longer than about a second, if it uses unreliable services, or if it should run at fixed times. Do <b>not</b> do it if the user needs the result right now to go on.</p>
+{{M:give}}
+{{Q:c202}}
+{{Q:whichjob}}
+</section>
+<section id="mq">
+<h2>Message queues</h2>
+<h3 id="brok">Producer, broker, consumer</h3>
+<p>The <b>producer</b> sends messages, the <b>broker</b> keeps them, the <b>consumer</b> fetches them. Neither knows the other. What is gained:</p>
+<ul><li><b>Decoupled</b>: one side can be exchanged, restarted or written in another language.</li><li><b>Buffer</b>: a rush of orders fills the queue instead of breaking the server.</li><li><b>Growing</b>: more workers, less waiting, without touching the producer.</li><li><b>Safe</b>: if a worker dies before it has confirmed, the message goes to another one.</li></ul>
+<div class="demo" id="d-q"><h4>Fill and empty</h4><p class="hint">Change how fast work comes and how many workers there are.</p><div class="body"></div></div>
+<p>If $\lambda$ tasks arrive per second and each of $w$ workers does $\mu$ per second, the queue stays short only if $\lambda&lt;w\mu$. Otherwise it grows by $\lambda-w\mu$ per second, however large it may be. A queue helps against rushes, not against constant overload.</p>
+{{M:brok}}
+{{Q:grow}}
+{{Q:workers}}
+{{Q:dies}}
+<h3 id="kinds">Kinds of delivery</h3>
+<div class="scroll"><table><thead><tr><th>Pattern</th><th>Who gets the message?</th></tr></thead><tbody><tr><td>work queue</td><td>exactly one of the workers</td></tr><tr><td>publish and subscribe</td><td>all who have subscribed</td></tr><tr><td>routing, topics</td><td>those whose pattern fits: <code>order.*.paid</code></td></tr><tr><td>request and reply</td><td>one, and the answer comes back through another queue</td></tr></tbody></table></div>
+<p><b>AMQP</b> is an open protocol for this: messages go to an <b>exchange</b>, which puts them into queues by rules (<b>bindings</b>). RabbitMQ speaks it. <b>Redis</b> is a quick store in memory with lists and pub/sub, often used as a simple broker. Who is not listening at a Redis pub/sub misses the message, while a queue keeps it. <b>Kafka</b> writes everything into a long log that many can read again.</p>
+{{M:kinds}}
+{{Q:pubsub}}
+{{Q:redis}}
+<adv><h3 id="once">Exactly once is hard</h3><p>A worker charges the customer and dies before it can confirm. The broker sends the message again, and the customer pays twice. Brokers usually promise <b>at least once</b>. So the task must stand being repeated: it notes the number of each message done, in the same transaction as the work, and skips what it knows. <b>At most once</b> is the other choice: confirm first, then work, and lose a message now and then.</p></adv>
+</section>
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-rush">After the bell</h3>
+<p>At noon 600 orders arrive within one minute, afterwards 2 per second. Each mail takes 0.5 s, there are 3 workers. How long is the queue at 12:01, and when is it empty?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>3 workers do $3/0.5=6$ mails per second, 360 in the first minute.</li><li>At 12:01: $600-360=240$ are waiting.</li><li>Then 2 come and 6 go: 4 fewer each second.</li><li>$240/4=60$ s, so empty at 12:02.</li></ol></details>
+{{Q:p_rush}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Why a queue and not simply a thread?</summary><p>"A thread dies with the web server, and the work is lost without a trace. A queue survives a restart, can repeat, and I can add workers on other machines."</p></details>
+<details class="more"><summary>The queue gets longer and longer. What do you do?</summary><p>"First compare: how much comes in, how much goes out? If it is constant, I need more workers or faster tasks. If one task blocks, I look at that one."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

@@ -1,0 +1,109 @@
+<!-- Sources: slides week 4 (slot, templates) and week 6 (single file components, separation of concerns, tooling). Vue 2.7, checked in Chromium. Examples own. -->
+<section id="hole">
+<h2>Components with holes</h2>
+<h3 id="slot">Slots</h3>
+<p>Props pass values. A <b>slot</b> passes a piece of page. The child says where the hole is, the parent fills it.</p>
+<pre><code>Vue.component('my-box', { template: `
+  &lt;div class="box"&gt;
+    &lt;header&gt;&lt;slot name="top"&gt;No title&lt;/slot&gt;&lt;/header&gt;
+    &lt;slot&gt;Empty&lt;/slot&gt;
+  &lt;/div&gt;` });</code></pre>
+<pre><code>&lt;my-box&gt;
+  &lt;template v-slot:top&gt;Teas&lt;/template&gt;
+  Assam and Masala
+&lt;/my-box&gt;</code></pre>
+<ul><li>A slot without a name is called <code>default</code>. All content without a template goes there.</li><li>What stands <b>inside</b> the slot tag is shown only if the parent gives nothing.</li><li><code>#top</code> is short for <code>v-slot:top</code>.</li><li>Content for a name that the child does not have is dropped silently.</li><li>If the child has no slot at all, everything between its tags is lost.</li><li>The order is decided by the child, not by the parent.</li></ul>
+<div class="demo" id="d-slot"><h4>Fill the holes</h4><p class="hint">Change parent or child and press Run.</p><div class="body"></div></div>
+{{M:slot}}
+{{Q:fallback}}
+{{Q:lost}}
+{{Q:orderq}}
+<h3 id="scoped">Whose data?</h3>
+<p>Slot content is written by the parent, so it sees the data of the <b>parent</b>. If it should use something from the child, the child hands it out on the slot: a <b>scoped slot</b>.</p>
+<pre><code>child:   &lt;li v-for="t in teas"&gt;&lt;slot :tea="t"&gt;{{ t.name }}&lt;/slot&gt;&lt;/li&gt;
+parent:  &lt;tea-list :teas="all"&gt;&lt;template #default="{ tea }"&gt;&lt;b&gt;{{ tea.name }}&lt;/b&gt; ₹{{ tea.price }}&lt;/template&gt;&lt;/tea-list&gt;</code></pre>
+<p>The child knows how to loop, the parent how an entry looks.</p>
+{{M:scoped}}
+{{Q:whose}}
+</section>
+<section id="dyn">
+<h2>Changing components</h2>
+<h3 id="is">component and keep-alive</h3>
+<p><code>&lt;component :is="tab"&gt;&lt;/component&gt;</code> shows the component whose name is in <code>tab</code>. At a switch the old one is destroyed with all its data. Put <code>&lt;keep-alive&gt;</code> around it, and it is kept: then <code>created</code> runs once, and <code>activated</code> and <code>deactivated</code> at each change.</p>
+<p><b>Mixins</b> were the way in Vue 2 to share options between components: <code>mixins: [clock]</code> mixes data, methods and hooks in. If both have the same name, the component wins. For hooks both run, the mixin first. With several mixins you no longer see where a name comes from. Vue 3 has composables for that.</p>
+{{M:is}}
+{{Q:keep}}
+{{Q:mixq}}
+</section>
+<section id="sfc">
+<h2>One file for each</h2>
+<h3 id="file">Single file components</h3>
+<pre><code>&lt;template&gt;
+  &lt;p class="tea" @click="open = !open"&gt;{{ name }} &lt;slot v-if="open" /&gt;&lt;/p&gt;
+&lt;/template&gt;
+
+&lt;script&gt;
+export default {
+  name: 'TeaCard',
+  props: { name: String },
+  data: () =&gt; ({ open: false })
+}
+&lt;/script&gt;
+
+&lt;style scoped&gt;
+.tea { color: teal }
+&lt;/style&gt;</code></pre>
+<p>Structure, behaviour and look of one piece lie together. This is also separation of concerns, only cut another way: by piece, not by language. <code>scoped</code> limits the styles to this component: Vue adds an attribute such as <code>data-v-7ba5bd90</code> to elements and rules.</p>
+<p>Browsers do not understand <code>.vue</code> files. A <b>build tool</b> (Vite, earlier Vue CLI with webpack) turns them into JavaScript: <code>npm run dev</code> for working, with changes shown at once, <code>npm run build</code> for a small, ready folder <code>dist</code>. Templates are already compiled there, so the smaller Vue without compiler is enough.</p>
+{{M:file}}
+{{Q:scopedq}}
+{{Q:build}}
+<adv><h3 id="func">Render functions</h3><p>A template becomes a function: <code>render(h) { return h('p', { class: 'tea' }, this.name); }</code>. You can write it yourself, if the structure depends on data in a way that templates express badly, for example a heading of level n: <code>h('h' + this.level, this.&#36;slots.default)</code>. JSX is another way to write the same.</p></adv>
+</section>
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What is on the page?</h3>
+<div class="demo" id="d-l5"><h4>Slots on paper</h4><p class="hint">Which hole, which content, in whose order?</p><div class="body"></div></div>
+<h3 id="p-modal">A window with content</h3>
+<p>Write <code>my-modal</code>: a title as prop, any content, own buttons if given, otherwise a Close button. It tells the parent when it should close.</p>
+<details class="more"><summary>Solution</summary><pre><code>Vue.component('my-modal', {
+  props: { title: String },
+  template: `&lt;div role="dialog" :aria-label="title" @keyup.esc="&#36;emit('close')"&gt;
+    &lt;h2&gt;{{ title }}&lt;/h2&gt;
+    &lt;slot&gt;&lt;/slot&gt;
+    &lt;slot name="buttons"&gt;&lt;button @click="&#36;emit('close')"&gt;Close&lt;/button&gt;&lt;/slot&gt;
+  &lt;/div&gt;`
+});
+// &lt;my-modal v-if="open" title="Delete?" @close="open = false"&gt;Really?&lt;/my-modal&gt;</code></pre></details>
+{{Q:p_modal}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Prop or slot?</summary><p>"A prop for a value, a slot for a piece of page. If I start passing HTML as text in a prop, it should have been a slot."</p></details>
+<details class="more"><summary>Isn't it bad to mix HTML, CSS and JavaScript in one file?</summary><p>"The parts of one button belong together more than all CSS rules of the site do. What I separate are the pieces, and each one stays small."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

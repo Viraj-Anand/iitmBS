@@ -1,0 +1,122 @@
+<!-- Sources: slides week 5 (separation of concerns, fetch, axios, existing APIs, building a frontend). fetch run in node against a small server. Examples own. -->
+<section id="get">
+<h2>Ask a server</h2>
+<h3 id="two">Two steps</h3>
+<p>The page is one program, the server another. They exchange JSON. So one server can serve a web page, a phone app and other programs, and each side can be changed alone.</p>
+<pre data-js><code>const http = require('http');
+const teas = [{ id: 1, name: 'Assam' }];
+const server = http.createServer(async (q, a) => {
+  const send = (code, x) => { a.writeHead(code, { 'Content-Type': 'application/json' }); a.end(JSON.stringify(x)); };
+  if (q.url === '/teas' && q.method === 'GET') return send(200, teas);
+  if (q.url === '/teas' && q.method === 'POST') { let b = ''; for await (const c of q) b += c; const t = { id: teas.length + 1, ...JSON.parse(b) }; teas.push(t); return send(201, t); }
+  if (q.url === '/broken') { a.writeHead(200); return a.end('&lt;h1&gt;Oops&lt;/h1&gt;'); }
+  send(404, { message: 'no such page' });
+}).listen(0, async () => {
+  const base = 'http://localhost:' + server.address().port;
+  const r = await fetch(base + '/teas');                       // 1. status and headers are there
+  console.log(r.status, r.ok, r.headers.get('content-type'));
+  console.log(await r.json());                                 // 2. then the body, as an object
+  const p = await fetch(base + '/teas', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: 'Masala' }) });
+  console.log(p.status, await p.json());
+  const n = await fetch(base + '/coffee');
+  console.log(n.ok, n.status, (await n.json()).message);       // no error is thrown
+  try { await (await fetch(base + '/broken')).json(); } catch (e) { console.log(e.name); }
+  try { await fetch('http://localhost:1/'); } catch (e) { console.log(e.name + ':', e.message); }
+  server.close();
+});</code></pre>
+<pre class="out"><code>200 true application/json
+[ { id: 1, name: 'Assam' } ]
+201 { id: 2, name: 'Masala' }
+false 404 no such page
+SyntaxError
+TypeError: fetch failed</code></pre>
+<ul><li><code>fetch</code> returns a promise of a <b>response</b>, and <code>r.json()</code> returns a promise again. So two times <code>await</code>. For text take <code>r.text()</code>. The body can be read only once.</li><li><b>A 404 or 500 is no error for fetch.</b> The promise is fulfilled, and <code>r.ok</code> is false. It is rejected only if no answer comes at all: no network, wrong host, blocked by CORS.</li><li>Without <code>method</code> it is a GET. A JSON body needs <code>JSON.stringify</code> and the header.</li></ul>
+{{M:two}}
+{{Q:awaits}}
+{{Q:okq}}
+{{Q:post}}
+<h3 id="ax">axios</h3>
+<p>A small library many projects use: <code>const { data } = await axios.get(url)</code>. It reads JSON by itself, sends objects as JSON, and <b>throws</b> for 4xx and 5xx. It also runs in old browsers and in node.</p>
+{{M:ax}}
+{{Q:axq}}
+</section>
+<section id="state">
+<h2>In a Vue page</h2>
+<h3 id="four">Four faces of a request</h3>
+<p>Between question and answer, time passes, and the answer may be bad. So a page has four faces: <b>loading, error, empty, data</b>. Beginners draw only the last one.</p>
+<pre><code>data: () =&gt; ({ teas: [], loading: false, error: '' }),
+created() { this.load(); },
+methods: {
+  async load() {
+    this.loading = true; this.error = '';
+    try {
+      const r = await fetch('/api/teas');
+      if (!r.ok) throw new Error('Server says ' + r.status);
+      this.teas = await r.json();
+    } catch (e) { this.error = e.message; }
+    finally { this.loading = false; }
+  }
+}</code></pre>
+<div class="demo" id="d-fetch"><h4>A server with moods</h4><p class="hint">Choose what the server does and load. Read the four faces in the template.</p><div class="body"></div></div>
+{{M:four}}
+{{Q:finally}}
+{{Q:hook}}
+<h3 id="race">The wrong answer comes last</h3>
+<p>You type "te", then "tea". Two requests are on their way. If the answer for "te" arrives later, the page shows the wrong list. Cures: ask only after a pause (debounce), remember the last question and ignore older answers, or cancel the old request with an <code>AbortController</code>:</p>
+<pre><code>this.ctl?.abort();
+this.ctl = new AbortController();
+const r = await fetch(url, { signal: this.ctl.signal });</code></pre>
+<p>Values in an address must be encoded: <code>'/search?q=' + encodeURIComponent(this.q)</code>. Otherwise "tea &amp; milk" breaks in two.</p>
+{{M:race}}
+{{Q:raceq}}
+{{Q:enc}}
+<adv><h3 id="retry">Trying again</h3><p>For a GET that fails because of the network, a second try is harmless. Wait longer each time, 1, 2, 4 seconds with a little chance added (<b>exponential backoff</b>), so that a thousand browsers do not all hit a server that has just come back. A POST may be repeated only if the server can recognise it, for example by a key in the header.</p></adv>
+</section>
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-t6"><h4>Answers on paper</h4><p class="hint">Here fetch is replaced by a small copy that behaves the same.</p><div class="body"></div></div>
+<h3 id="p-wrap">One function for all requests</h3>
+<p>In every component you write the same: JSON, header, check of ok. Write <code>api(path, method, data)</code> that returns the data or throws an error with the message of the server.</p>
+<details class="more"><summary>Solution</summary><pre><code>async function api(path, method = 'GET', data) {
+  const r = await fetch('/api' + path, {
+    method,
+    headers: { 'Content-Type': 'application/json' },
+    body: data === undefined ? undefined : JSON.stringify(data)
+  });
+  const x = r.status === 204 ? null : await r.json().catch(() =&gt; null);
+  if (!r.ok) throw new Error(x?.message || 'Error ' + r.status);
+  return x;
+}</code></pre><p>204 has no body, so <code>json()</code> would fail there.</p></details>
+{{Q:p_wrap}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>What is surprising about fetch?</summary><p>"It does not throw for 404 or 500. One must check ok. And the body is a second promise."</p></details>
+<details class="more"><summary>How do you show data from a server?</summary><p>"With four states: loading, error, empty, data. I load in created, and I make sure that a late old answer cannot overwrite a new one."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

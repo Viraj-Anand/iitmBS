@@ -1,0 +1,98 @@
+<!-- Sources: slides week 3 and 4 (frontend, state, declarative programming, Vue directives, looping, conditional rendering). Vue 2.7, pages checked in Chromium. Examples own. -->
+<section id="why">
+<h2>Describe, do not steer</h2>
+<h3 id="stt">State</h3>
+<p><b>State</b> is everything the app has to remember. There are three layers:</p>
+<div class="scroll"><table><thead><tr><th>Kind</th><th>Example</th><th>Where</th></tr></thead><tbody><tr><td>system state</td><td>all users, all orders</td><td>the database on the server</td></tr><tr><td>application state</td><td>my cart, who is logged in</td><td>server and browser, one user</td></tr><tr><td>UI state, short-lived</td><td>which tab is open, a spinner</td><td>only the browser</td></tr></tbody></table></div>
+<p><b>Imperative</b> code says how: find the element, change the text. <b>Declarative</b> code says what: this place shows the number of items. Vue is declarative. You change the data, and the page follows. This is called <b>reactivity</b>.</p>
+{{M:stt}}
+{{Q:kind}}
+<h3 id="app">The first app</h3>
+<pre><code>&lt;div id="app"&gt;
+  &lt;p&gt;{{ name }} has {{ n * 2 }} hands&lt;/p&gt;
+  &lt;button @click="n++"&gt;One more&lt;/button&gt;
+&lt;/div&gt;
+&lt;script&gt;
+new Vue({
+  el: '#app',
+  data: { name: 'The team', n: 1 }
+});
+&lt;/script&gt;</code></pre>
+<p><code>el</code> is a CSS selector: Vue takes over this element and all inside. Outside of it, <code>{{ }}</code> stays plain text. Between the braces stands <b>one expression</b>: <code>ok ? 'yes' : 'no'</code> works, <code>if</code> and <code>let</code> do not. Every key of <code>data</code> can be reached as <code>this.key</code>.</p>
+<p>These notes use Vue 2, as many projects do. Vue 3 starts with <code>Vue.createApp({ data() { return { ... } } }).mount('#app')</code>. Almost everything below is the same there, and one of the last chapters lists the differences.</p>
+{{M:app}}
+{{Q:expr}}
+{{Q:outside}}
+</section>
+<section id="dirs">
+<h2>Directives</h2>
+<h3 id="bind">Bind and listen</h3>
+<div class="scroll"><table><thead><tr><th>Directive</th><th>Short</th><th>Does</th></tr></thead><tbody><tr><td><code>v-bind:href="url"</code></td><td><code>:href="url"</code></td><td>sets an attribute from data</td></tr><tr><td><code>v-on:click="save"</code></td><td><code>@click="save"</code></td><td>listens to an event</td></tr><tr><td><code>v-model="name"</code></td><td></td><td>field and data follow each other</td></tr><tr><td><code>v-if, v-else-if, v-else</code></td><td></td><td>element exists or not</td></tr><tr><td><code>v-show="ok"</code></td><td></td><td>exists always, hidden with CSS</td></tr><tr><td><code>v-for="t in teas"</code></td><td></td><td>repeats the element</td></tr><tr><td><code>v-text, v-html</code></td><td></td><td>content as text, as HTML</td></tr><tr><td><code>v-once</code></td><td></td><td>drawn only once</td></tr></tbody></table></div>
+<ul><li>Inside an attribute, <code>{{ }}</code> does <b>not</b> work. Use <code>:title="text"</code>.</li><li><code>:disabled="false"</code> removes the attribute. <code>disabled="false"</code> without the colon is a text, and the button <b>is</b> disabled.</li><li><code>@click="save"</code> passes the event, <code>@click="save(3)"</code> passes 3, and <code>@click="save(3, &#36;event)"</code> both.</li><li>Endings for events: <code>.prevent, .stop, .once, .enter</code>, as in <code>@submit.prevent</code> and <code>@keyup.enter</code>. For <code>v-model</code>: <code>.number, .trim, .lazy</code>.</li></ul>
+<p><code>v-model="x"</code> on a text field is short for <code>:value="x" @input="x = &#36;event.target.value"</code>. On a checkbox it holds true or false, or, if x is a list, all ticked values.</p>
+<div class="demo" id="d-vue"><h4>Your workshop</h4><p class="hint">Change data or template and press Run.</p><div class="body"></div></div>
+{{M:bind}}
+{{Q:colon}}
+{{Q:model}}
+{{Q:number}}
+<h3 id="iff">Show, hide, repeat</h3>
+<p><code>v-if</code> builds and destroys, <code>v-show</code> only sets <code>display: none</code>. What is switched often gets <code>v-show</code>, what is rarely needed gets <code>v-if</code>. <code>v-else</code> must stand directly behind it. An invisible <code>&lt;template v-if="ok"&gt;</code> joins several elements.</p>
+<pre><code>&lt;li v-for="(tea, i) in teas" :key="tea.id"&gt;{{ i + 1 }}. {{ tea.name }}&lt;/li&gt;
+&lt;li v-for="(value, key, i) in cup"&gt;{{ key }}: {{ value }}&lt;/li&gt;
+&lt;b v-for="n in 3"&gt;{{ n }}&lt;/b&gt;</code></pre>
+<p>For a list: element, place. For an object: value, key, place. For a number: from <b>1</b>. The <b>key</b> tells Vue which element belongs to which entry when the list changes. Take an id, not the place: if the first entry is removed, all places shift, and typed text ends up in the wrong row.</p>
+{{M:iff}}
+{{Q:ifshow}}
+{{Q:keyq}}
+{{Q:vfor}}
+<adv><h3 id="vdom">What happens at a change</h3><p>Vue turns the template into a function that returns a tree of plain objects, the <b>virtual DOM</b>. After a change it runs the function again, compares the new tree with the old one, and touches only what differs. All changes of one moment are collected first. So <code>this.n = 5; this.&#36;el.textContent</code> still shows the old text. After <code>await this.&#36;nextTick()</code> the page is up to date.</p></adv>
+</section>
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What is on the page?</h3>
+<div class="demo" id="d-l2"><h4>Vue on paper</h4><p class="hint">Decide first. After the right answer you see the page at work.</p><div class="body"></div></div>
+<h3 id="p-todo">A list of things to do</h3>
+<p>Field, Add button, list, and each entry can be removed. An empty text is not added. Which data, which directives?</p>
+<details class="more"><summary>Solution</summary><pre><code>&lt;div id="app"&gt;
+  &lt;form @submit.prevent="add"&gt;&lt;input v-model.trim="text"&gt;&lt;button&gt;Add&lt;/button&gt;&lt;/form&gt;
+  &lt;p v-if="!items.length"&gt;Nothing to do&lt;/p&gt;
+  &lt;ul v-else&gt;&lt;li v-for="x in items" :key="x.id"&gt;{{ x.t }} &lt;button @click="drop(x)"&gt;done&lt;/button&gt;&lt;/li&gt;&lt;/ul&gt;
+&lt;/div&gt;
+&lt;script&gt;
+new Vue({ el: '#app', data: { text: '', items: [], next: 1 }, methods: {
+  add() { if (!this.text) return; this.items.push({ id: this.next++, t: this.text }); this.text = ''; },
+  drop(x) { this.items = this.items.filter(y =&gt; y !== x); }
+} });
+&lt;/script&gt;</code></pre></details>
+{{Q:p_todo}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>What does a framework like Vue give you over plain JavaScript?</summary><p>"The page is described as a function of the data. I change data at one place and cannot forget a place on the page. And components let me cut the page into pieces."</p></details>
+<details class="more"><summary>Why does a list need keys?</summary><p>"So that the framework can match old and new entries. Without a stable key it reuses elements by position, and typed text or animations stick to the wrong entry."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

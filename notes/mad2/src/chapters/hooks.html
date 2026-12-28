@@ -1,0 +1,124 @@
+<!-- Sources: slides week 10 (webhooks, message contents and response, polling, server-sent events, push notifications, web push). SSE run with Flask. Examples own. -->
+<section id="srv">
+<h2>Servers that call each other</h2>
+<h3 id="web">Webhooks</h3>
+<p>You want to know when somebody pushes to your repository. You could ask every minute. Or you leave an address: "when it happens, call me here". That is a <b>webhook</b>: a normal HTTP POST, sent by the other server at an event, to an address you have given.</p>
+<pre data-py><code>import hmac, hashlib, json
+from flask import Flask, request
+app = Flask(__name__)
+SECRET = b'only we two know this'
+seen = set()
+
+@app.post('/hooks/payment')
+def payment():
+    want = hmac.new(SECRET, request.data, hashlib.sha256).hexdigest()
+    if not hmac.compare_digest(want, request.headers.get('X-Signature', '')): return 'who are you?', 403
+    e = request.get_json()
+    if e['id'] in seen: return '', 204                 # already known, sent again
+    seen.add(e['id'])
+    print('queue:', e['type'], e['data'])              # the long work goes into a queue
+    return '', 204
+
+web = app.test_client()
+body = json.dumps({'id': 'e1', 'type': 'paid', 'data': {'order': 7}}).encode()
+sig = hmac.new(SECRET, body, hashlib.sha256).hexdigest()
+send = lambda b, s: web.post('/hooks/payment', data=b, headers={'X-Signature': s, 'Content-Type': 'application/json'}).status_code
+print(send(body, sig), send(body, sig), send(body.replace(b'7', b'8'), sig))</code></pre>
+<pre class="out"><code>queue: paid {'order': 7}
+204 204 403</code></pre>
+<p>Rules for the receiver:</p>
+<ul><li><b>Answer quickly</b> with 2xx, and do the work later. Otherwise the sender gives up and tries again.</li><li><b>Check the sender</b>: the address is public. A signature over the body with a shared secret proves who it was.</li><li><b>Expect repeats</b>, and messages in the wrong order.</li><li>It must be reachable from outside. For tests on a laptop you need a tunnel.</li></ul>
+{{M:web}}
+{{Q:whocalls}}
+{{Q:quick}}
+{{Q:fake}}
+</section>
+<section id="cli">
+<h2>News for the browser</h2>
+<h3 id="poll">Asking again and again</h3>
+<p>HTTP begins with the client. How does news from the server get into an open page?</p>
+<div class="scroll"><table><thead><tr><th>Way</th><th>How</th><th>Good</th><th>Weak</th></tr></thead><tbody><tr><td><b>short polling</b></td><td>ask every few seconds, the answer comes at once, mostly "nothing new"</td><td>very simple</td><td>many useless requests, news come late</td></tr><tr><td><b>long polling</b></td><td>the server holds the answer back until there is news, or time is up, then ask again</td><td>news come at once</td><td>occupies a connection per user</td></tr><tr><td><b>server-sent events</b></td><td>one answer that never ends, text by text</td><td>simple, reconnects by itself</td><td>only from server to browser</td></tr><tr><td><b>WebSocket</b></td><td>a lasting line in both directions</td><td>chat, games</td><td>own protocol, more work</td></tr><tr><td><b>push message</b></td><td>through a service of the browser maker</td><td>also if the page is closed</td><td>needs permission and a service worker</td></tr></tbody></table></div>
+<div class="demo" id="d-poll"><h4>The price of news</h4><p class="hint">Change the pause and see delay and requests.</p><div class="body"></div></div>
+<p>With a pause of $T$ seconds, news arrives $T/2$ late on average, and $n$ users make $n/T$ requests per second.</p>
+{{M:poll}}
+{{Q:late}}
+{{Q:load}}
+{{Q:longq}}
+<h3 id="sse">Server-sent events</h3>
+<pre data-py><code>import time
+from flask import Response
+app2 = Flask('sse')
+
+@app2.get('/news')
+def news():
+    def stream():
+        for i in range(1, 4):
+            time.sleep(0&#46;05)
+            yield f'id: {i}\ndata: {{"cups": {i * 10}}}\n\n'          # the empty line ends a message
+        yield 'event: end\ndata: bye\n\n'
+    return Response(stream(), mimetype='text/event-stream')
+r = app2.test_client().get('/news')
+print(r.content_type); print(r.get_data(as_text=True).strip())</code></pre>
+<pre class="out"><code>text/event-stream; charset=utf-8
+id: 1
+data: {"cups": 10}
+
+id: 2
+data: {"cups": 20}
+
+id: 3
+data: {"cups": 30}
+
+event: end
+data: bye</code></pre>
+<pre><code>const s = new EventSource('/news');                     // always a GET
+s.onmessage = e =&gt; this.cups = JSON.parse(e.data).cups;
+s.addEventListener('end', () =&gt; s.close());             // otherwise the browser connects again</code></pre>
+<p>If the line breaks, the browser connects again by itself and sends <code>Last-Event-ID</code>. So the server can go on where it stopped. For many users you need a server that can hold many open lines, not one thread for each.</p>
+{{M:sse}}
+{{Q:dir}}
+{{Q:fmt}}
+{{Q:which}}
+<h3 id="push">Push messages</h3>
+<p>For a message while the page is closed, three parties are needed: your server, the <b>push service</b> of the browser maker, and a <b>service worker</b> in the browser. The page asks the user, subscribes and gives your server an address. Your server signs its messages with its key (VAPID) and sends them there. In phone apps, Firebase Cloud Messaging does this. Ask for permission only when the user sees the use, not at the first visit.</p>
+{{M:push}}
+{{Q:closed}}
+<adv><h3 id="ws">Inside a WebSocket</h3><p>It begins as an HTTP request with <code>Upgrade: websocket</code>. The server answers <b>101 Switching Protocols</b>, and from then on both sides send small frames whenever they like. An open connection stays at the server that accepted it. So messages for users at other servers go through a broker (Redis pub/sub). Libraries such as Socket.IO add rooms, reconnecting and a fallback to long polling. Long polling sends many requests, so there a load balancer must keep each user at the same server.</p></adv>
+</section>
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-fit">Which way?</h3>
+<p>Choose: a payment service reports "paid" to your shop. The progress of a video conversion on the page. A chat. "Your parcel has arrived" on the phone. Stock prices on a wall display.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Payment: webhook, server to server.</li><li>Progress: short polling every 2 s is quite enough, or SSE.</li><li>Chat: WebSocket, both sides speak.</li><li>Parcel: push message.</li><li>Prices: SSE, one direction, all the time.</li></ol></details>
+{{Q:p_fit}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Webhook or polling?</summary><p>"Webhook if the other side offers it: at once, and no useless requests. Polling in addition once an hour as a safety net, because a webhook can get lost."</p></details>
+<details class="more"><summary>SSE or WebSocket?</summary><p>"If only the server speaks, SSE: it is plain HTTP and reconnects by itself. WebSocket if the browser must also send often."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

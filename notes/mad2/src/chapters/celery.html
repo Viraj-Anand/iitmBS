@@ -1,0 +1,148 @@
+<!-- Sources: slides and screencasts week 9 (Celery, Redis, beat, tasks, results). Run with Celery 5 and a broker in memory. Examples own. -->
+<section id="first1">
+<h2>Celery</h2>
+<h3 id="task">Task, broker, worker</h3>
+<p><b>Celery</b> is a task queue for Python. Four parts: your app (calls), the broker (Redis or RabbitMQ, keeps the notes), the worker (works), the <b>result backend</b> (keeps state and result, often Redis too).</p>
+<pre data-py><code>from celery import Celery
+from celery.contrib.testing.worker import start_worker
+import time
+cel = Celery('shop', broker='memory://', backend='cache+memory://')     # really: redis://localhost:6379/0
+cel.conf.update(broker_connection_retry_on_startup=True, worker_hijack_root_logger=False)
+
+@cel.task
+def report(n):
+    time.sleep(0&#46;2)
+    return n * n
+
+with start_worker(cel, perform_ping_check=False, loglevel='CRITICAL'):   # really: a process of its own
+    t = time.time()
+    r = report.delay(7)                       # puts a note into the queue
+    print('after', round(time.time() - t, 1), 's:', r.state, r.ready())
+    print('result', r.get(timeout=5), r.state)
+print('called directly:', report(3))          # no queue, runs right here</code></pre>
+<pre class="out"><code>after 0&#46;0 s: PENDING False
+result 49 SUCCESS
+called directly: 9</code></pre>
+<p><code>.delay(7)</code> returns at once an <code>AsyncResult</code> with an <code>id</code>. The worker is a process of its own: <code>celery -A app.cel worker</code>. If it does not run, tasks pile up in the queue and stay <code>PENDING</code>. <code>r.get()</code> <b>waits</b>. Inside a web request that would make the queue pointless.</p>
+{{M:task}}
+{{Q:delay}}
+{{Q:pend}}
+{{Q:getq}}
+<h3 id="states">States</h3>
+<div class="key">$$\text{PENDING}\to\text{STARTED}\to\text{SUCCESS}\ \text{or}\ \text{FAILURE},\qquad\text{RETRY in between}$$</div>
+<p><code>PENDING</code> also means "never heard of it": an invented id is pending too. <code>STARTED</code> is reported only with <code>task_track_started=True</code>.</p>
+{{M:states}}
+{{Q:unknown}}
+</section>
+<section id="web">
+<h2>In a Flask app</h2>
+<h3 id="poll">Start, ask, fetch</h3>
+<pre data-py><code>from flask import Flask
+app = Flask(__name__)
+
+@app.post('/reports/&lt;int:n&gt;')
+def start(n): return {'id': report.delay(n).id}, 202
+
+@app.get('/reports/&lt;id&gt;')
+def state(id):
+    r = cel.AsyncResult(id)
+    if r.failed(): return {'state': 'failed'}, 500
+    return {'state': r.state, 'result': r.result if r.successful() else None}
+
+web = app.test_client()
+with start_worker(cel, perform_ping_check=False, loglevel='CRITICAL'):
+    a = web.post('/reports/12'); id = a.get_json()['id']
+    print(a.status_code, web.get('/reports/' + id).get_json())
+    cel.AsyncResult(id).get(timeout=9)                 # only here, to wait for the end
+    print(web.get('/reports/' + id).get_json())</code></pre>
+<pre class="out"><code>202 {'result': None, 'state': 'PENDING'}
+{'result': 144, 'state': 'SUCCESS'}</code></pre>
+<p>Pass <b>ids</b>, not objects: arguments travel as JSON, and a database object can be out of date when the worker looks at it. A task that uses the database needs the context of the app: <code>with app.app_context():</code>.</p>
+{{M:poll}}
+{{Q:idq}}
+{{Q:ctx}}
+<h3 id="opts">Later, again, in order</h3>
+<div class="scroll"><table><thead><tr><th>Call</th><th>Effect</th></tr></thead><tbody><tr><td><code>f.delay(1, 2)</code></td><td>short for <code>f.apply_async(args=[1, 2])</code></td></tr><tr><td><code>f.apply_async(args=[1], countdown=60)</code></td><td>not before 60 s from now</td></tr><tr><td><code>f.apply_async(eta=..., queue='mail', expires=300)</code></td><td>not before a time, in a certain queue, useless after 5 min</td></tr><tr><td><code>chain(a.s(1), b.s())</code></td><td>b gets the result of a</td></tr><tr><td><code>group(f.s(i) for i in range(9))</code></td><td>all side by side</td></tr><tr><td><code>chord(group, end.s())</code></td><td>end gets all results</td></tr></tbody></table></div>
+<pre data-py><code>from celery import chain, group
+tries = []
+@cel.task(bind=True, max_retries=3)
+def send(self, to):
+    tries.append(self.request.retries)
+    try:
+        if len(tries) &lt; 3: raise ConnectionError('mail server is asleep')
+        return 'sent to ' + to
+    except ConnectionError as e:
+        raise self.retry(exc=e, countdown=0&#46;01 * 2 ** self.request.retries)      # wait longer each time
+@cel.task
+def add(a, b): return a + b
+
+with start_worker(cel, perform_ping_check=False, loglevel='CRITICAL'):
+    print(send.delay('asha').get(timeout=10), tries)
+    print(chain(add.s(1, 2), add.s(10), add.s(100)).delay().get(timeout=10), group(add.s(i, i) for i in range(4)).delay().get(timeout=10))</code></pre>
+<pre class="out"><code>sent to asha [0, 1, 2]
+113 [0, 2, 4, 6]</code></pre>
+{{M:opts}}
+{{Q:chainq}}
+{{Q:retryq}}
+</section>
+<section id="clock">
+<h2>At fixed times</h2>
+<h3 id="beat">Celery Beat</h3>
+<pre><code>from celery.schedules import crontab
+cel.conf.beat_schedule = {
+  'remind': {'task': 'app.remind', 'schedule': crontab(hour=18, minute=0)},
+  'clean':  {'task': 'app.clean',  'schedule': 600&#46;0, 'args': (30,)},        # every 10 minutes
+}
+cel.conf.timezone = 'Asia/Kolkata'</code></pre>
+<div class="scroll"><table><thead><tr><th>crontab(...)</th><th>When</th></tr></thead><tbody><tr><td><code>minute=0, hour=0</code></td><td>daily at midnight</td></tr><tr><td><code>minute='*/15'</code></td><td>every quarter of an hour</td></tr><tr><td><code>minute=30, hour=9, day_of_week=1</code></td><td>Mondays at 9:30</td></tr><tr><td><code>minute=0, hour=8, day_of_month=1</code></td><td>on the first of the month at 8</td></tr></tbody></table></div>
+<p><b>Beat</b> is a third process: <code>celery -A app.cel beat</code>. It does not work itself, it only puts tasks into the queue. Exactly <b>one</b> beat may run, otherwise everything comes twice. Without a worker nothing happens. Give no minute, and <code>crontab(hour=18)</code> means every minute from 18:00 to 18:59, because the default is <code>*</code>.</p>
+<div class="demo" id="d-cron"><h4>Read a crontab</h4><p class="hint">Choose the fields and see the next times.</p><div class="body"></div></div>
+{{M:beat}}
+{{Q:proc}}
+{{Q:cronq}}
+{{Q:star}}
+<h3 id="red">Redis</h3>
+<p>A store in memory, one thread, very quick. It knows texts, lists, sets, hashes and sorted sets, and keys with an end time: <code>SET cart:7 '[...]' EX 3600</code>. It is used as broker, as cache and for sessions. It writes to disk now and then, so a crash can cost the last seconds. The numbers behind the address, <code>/0</code> and <code>/1</code>, are separate databases: broker and results should not share one with the cache.</p>
+{{M:red}}
+{{Q:redq}}
+<adv><h3 id="prod">Traps in real life</h3><p>Commit <b>before</b> <code>delay</code>: otherwise the worker looks for a row that is not there yet. Restart the workers after each change of code, they hold the old one in memory. Set <code>task_time_limit</code>, or one hanging task blocks a worker for ever. Put long and short tasks into separate queues, so that mails do not wait behind videos. And watch the length of the queue, with Flower for example.</p></adv>
+</section>
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-t10"><h4>Tasks on paper</h4><p class="hint">These examples run tasks directly in place (eager), so that the order is clear.</p><div class="body"></div></div>
+<h3 id="p-month">A monthly report</h3>
+<p>On the first of each month, every user should get a mail with a report. 5000 users, one report takes 2 s. How do you build it?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Beat: one task at <code>crontab(minute=0, hour=1, day_of_month=1)</code>.</li><li>It only fetches the ids and calls <code>report_for.delay(id)</code> for each.</li><li>So 5000 small tasks: one failure hurts one user, not all, and it is retried.</li><li>With 8 workers: $5000\cdot2/8=1250$ s, about 21 minutes.</li><li>Note the month in the table, so that a repeated task sends no second mail.</li></ol></details>
+{{Q:p_month}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>What are broker and result backend?</summary><p>"The broker holds tasks that wait. The backend holds what became of them. Redis can do both. If nobody asks for results, I leave the backend out."</p></details>
+<details class="more"><summary>How do you make sure that a mail is not sent twice?</summary><p>"A task can always run twice. So before sending I note its key in the database with a unique rule. If it is there already, I stop."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

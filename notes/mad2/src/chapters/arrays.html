@@ -1,0 +1,128 @@
+<!-- Sources: slides week 2 (arrays, iteration, transformations, other collections, destructuring, generators). Run in node. Examples own. -->
+<section id="lists">
+<h2>Lists</h2>
+<h3 id="chg">Who changes the list?</h3>
+<div class="scroll"><table><thead><tr><th>Changes the list itself</th><th>Gives something new</th></tr></thead><tbody><tr><td><code>push, pop</code> at the end</td><td><code>slice(from, to)</code>, without <code>to</code></td></tr><tr><td><code>unshift, shift</code> at the front</td><td><code>concat</code>, <code>[...a, 4]</code></td></tr><tr><td><code>splice(from, count, ...new)</code></td><td><code>map, filter</code>, <code>flat</code></td></tr><tr><td><code>sort, reverse, fill</code></td><td><code>toSorted, toReversed</code> (newer)</td></tr></tbody></table></div>
+<pre data-js><code>const a = [5, 1, 10];
+console.log(a.push(2), a);                 // push returns the new length
+console.log(a.splice(1, 2, 'x'), a);       // returns what was cut out
+console.log(a.slice(-2), a.indexOf('x'), a.includes(7), a.at(-1));
+console.log([5, 1, 10].sort(), [5, 1, 10].sort((p, q) => p - q));
+const b = a; b.push('!');                  // the same list with two names
+console.log(a.length, [1, 2] === [1, 2]);
+const holes = [1, , 3]; holes[5] = 6;
+console.log(holes, holes.length);</code></pre>
+<pre class="out"><code>4 [ 5, 1, 10, 2 ]
+[ 1, 10 ] [ 5, 'x', 2 ]
+[ 'x', 2 ] 1 false 2
+[ 1, 10, 5 ] [ 1, 5, 10 ]
+4 false
+[ 1, &lt;1 empty item&gt;, 3, &lt;2 empty items&gt;, 6 ] 6</code></pre>
+<p><code>sort()</code> compares as <b>text</b>, so 10 comes before 5. Give it a function: negative means p first. And <code>const b = a</code> copies nothing. A copy is <code>[...a]</code>, but only one level deep. For all levels there is <code>structuredClone(a)</code>.</p>
+{{M:chg}}
+{{Q:sortq}}
+{{Q:alias}}
+{{Q:splice}}
+<h3 id="hof">map, filter, reduce</h3>
+<pre data-js><code>const cart = [{ n: 'tea', p: 20, q: 3 }, { n: 'cup', p: 90, q: 1 }, { n: 'rice', p: 60, q: 2 }];
+console.log(cart.map(x => x.p * x.q));
+console.log(cart.filter(x => x.p > 50).map(x => x.n));
+console.log(cart.reduce((sum, x) => sum + x.p * x.q, 0));
+console.log(cart.find(x => x.p > 50).n, cart.find(x => x.p > 500), cart.findIndex(x => x.n === 'cup'));
+console.log(cart.some(x => x.q > 2), cart.every(x => x.q > 2));
+console.log(cart.forEach(x => x.n), ['1', '2', '3'].map(Number), ['1', '2', '3'].map(parseInt));</code></pre>
+<pre class="out"><code>[ 60, 90, 120 ]
+[ 'cup', 'rice' ]
+270
+cup undefined 1
+true false
+undefined [ 1, 2, 3 ] [ 1, NaN, NaN ]</code></pre>
+<ul><li><code>map</code>: same length, each one changed. <code>filter</code>: a part, unchanged. <code>reduce</code>: one value from all.</li><li><code>find</code> gives the first element or <code>undefined</code>, <code>filter</code> always a list.</li><li><code>forEach</code> returns nothing. A <code>return</code> inside only ends this round.</li><li>The function gets element, place and list. That is why <code>map(parseInt)</code> goes wrong: the place becomes the number base.</li><li>Without a start value, <code>reduce</code> begins with the first element.</li></ul>
+<div class="demo" id="d-pipe"><h4>Build a pipeline</h4><p class="hint">Choose the steps and see the list after each one.</p><div class="body"></div></div>
+{{M:hof}}
+{{Q:red}}
+{{Q:foreach}}
+{{Q:findq}}
+</section>
+<section id="unpack">
+<h2>Take apart, put together</h2>
+<h3 id="des">Destructuring and spread</h3>
+<pre data-js><code>const [x, , z = 9, ...rest] = [1, 2, undefined, 4, 5];
+console.log(x, z, rest);
+const tea = { name: 'Assam', price: 20, shop: { city: 'Pune' } };
+const { name, price: cost, milk = 'no', shop: { city } } = tea;
+console.log(name, cost, milk, city);
+let p = 1, q = 2; [p, q] = [q, p]; console.log(p, q);
+const show = ({ name, price = 0 }) => `&#36;{name}: &#36;{price}`;
+console.log(show(tea), show({ name: 'water' }));
+const more = { ...tea, price: 25 }; more.shop.city = 'Goa';
+console.log(more.price, tea.price, tea.shop.city);</code></pre>
+<pre class="out"><code>1 9 [ 4, 5 ]
+Assam 20 no Pune
+2 1
+Assam: 20 water: 0
+25 20 Goa</code></pre>
+<p>The last line shows the trap: spread copies only the first level. The inner <code>shop</code> is shared. If two parts have the same key, the <b>later</b> one wins.</p>
+{{M:des}}
+{{Q:swap}}
+{{Q:shallow}}
+<h3 id="coll">Map, Set and generators</h3>
+<pre data-js><code>const s = new Set([3, 1, 3, 1]); s.add(7);
+console.log(s.size, [...s], s.has(3));
+const m = new Map([['tea', 2]]); m.set({ id: 1 }, 'an object as key'); m.set(1, 'number').set('1', 'text');
+console.log(m.size, m.get('tea'), m.get(1), m.get({ id: 1 }));
+function* ids(n) { while (true) { const back = yield n++; if (back) n = back; } }
+const g = ids(5);
+console.log(g.next().value, g.next().value, g.next(20).value, g.next());
+console.log([...'tea'], Array.from({ length: 3 }, (_, i) => i * i));</code></pre>
+<pre class="out"><code>3 [ 3, 1, 7 ] true
+4 2 number undefined
+5 6 20 { value: 21, done: false }
+[ 't', 'e', 'a' ] [ 0, 1, 4 ]</code></pre>
+<p>A <code>Set</code> holds each value once. A <code>Map</code> allows any key and keeps the order, while the keys of plain objects are always text. A <b>generator</b> stops at each <code>yield</code> and goes on at the next <code>next()</code>: values are made only when somebody asks.</p>
+{{M:coll}}
+{{Q:setq}}
+{{Q:gen}}
+<adv><h3 id="iter">What makes something loopable?</h3><p><code>for...of</code>, spread and destructuring work with everything that has a method <code>[Symbol.iterator]</code> returning an object with <code>next()</code>. A generator is the shortest way to write one: <code>class Shelf { *[Symbol.iterator]() { yield* this.books; } }</code>, and <code>[...shelf]</code> works. Plain objects are not iterable. Use <code>Object.entries(o)</code>.</p></adv>
+</section>
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-t3"><h4>Lists on paper</h4><p class="hint">After each step, write down the list.</p><div class="body"></div></div>
+<h3 id="p-group">Count by city</h3>
+<p>From <code>[{n:'Asha', c:'Pune'}, {n:'Ravi', c:'Goa'}, {n:'Mina', c:'Pune'}]</code> make <code>{ Pune: 2, Goa: 1 }</code>.</p>
+<details class="more"><summary>Solution</summary><pre data-js><code>const people = [{ n: 'Asha', c: 'Pune' }, { n: 'Ravi', c: 'Goa' }, { n: 'Mina', c: 'Pune' }];
+console.log(people.reduce((o, { c }) => ({ ...o, [c]: (o[c] ?? 0) + 1 }), {}));</code></pre>
+<pre class="out"><code>{ Pune: 2, Goa: 1 }</code></pre><p><code>[c]</code> in brackets uses the value of c as the key.</p></details>
+{{Q:p_group}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>When do you use map, when forEach?</summary><p>"map if I need the new list, forEach if I only want to do something with each one. If the result of map is not used, it was the wrong choice."</p></details>
+<details class="more"><summary>How do you copy an object?</summary><p>"With spread if one level is enough. For nested data structuredClone. JSON back and forth loses dates, undefined and functions."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

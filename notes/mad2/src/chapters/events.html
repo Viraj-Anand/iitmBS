@@ -1,0 +1,90 @@
+<!-- Sources: slides week 1 (DOM API, using JS, basic frontend usage). Checked in Chromium. Examples own. -->
+<section id="script">
+<h2>JavaScript in a page</h2>
+<h3 id="put">Three ways in</h3>
+<p>Inline in an attribute (<code>onclick="..."</code>, avoid it), in a <code>&lt;script&gt;</code> element, or in a file with <code>&lt;script src="app.js" defer&gt;</code>. With <code>defer</code> the script waits until the page has been read, and several keep their order. With <code>async</code> it runs as soon as it has arrived, in any order. <code>type="module"</code> behaves like <code>defer</code> and allows <code>import</code>.</p>
+<p>In the browser the global object is <code>window</code>, and <code>document</code> is the page. In <b>node</b>, JavaScript without a browser, neither exists. There you have files and servers instead.</p>
+{{M:put}}
+{{Q:defer}}
+<h3 id="domapi">Find, read, change</h3>
+<div class="scroll"><table><thead><tr><th>Line</th><th>Gives</th></tr></thead><tbody><tr><td><code>document.querySelector('.a')</code></td><td>the first one, or null</td></tr><tr><td><code>document.querySelectorAll('.a')</code></td><td>a fixed list, with forEach</td></tr><tr><td><code>document.getElementsByClassName('a')</code></td><td>a <b>live</b> collection that changes with the page</td></tr><tr><td><code>e.innerHTML, e.textContent</code></td><td>content with tags, content as plain text</td></tr><tr><td><code>e.getAttribute('href')</code>, <code>e.dataset.id</code></td><td>attributes, and <code>data-id="..."</code></td></tr><tr><td><code>e.parentElement, e.children, e.closest('li')</code></td><td>neighbours in the tree</td></tr><tr><td><code>e.style.backgroundColor</code></td><td>CSS names without hyphen</td></tr></tbody></table></div>
+{{M:domapi}}
+{{Q:live}}
+</section>
+<section id="ev">
+<h2>Events</h2>
+<h3 id="listen">Listen</h3>
+<div class="demo" id="d-ev"><h4>Try events</h4><p class="hint">Change the code and press Run. What is printed stands below the page.</p><div class="body"></div></div>
+<ul><li><code>addEventListener</code> can be used many times for one event, and all listeners run in order. <code>e.onclick = f</code> has only one place: the second assignment replaces the first.</li><li>The event object tells <code>e.target</code> (where it happened) and <code>e.currentTarget</code> (whose listener is running).</li><li><code>e.preventDefault()</code> stops what the browser would do, for example send the form. <code>{ once: true }</code> removes the listener after the first time.</li></ul>
+{{M:listen}}
+{{Q:two}}
+{{Q:prevent}}
+<h3 id="bub">Bubbling</h3>
+<p>A click on a button inside a <code>div</code> is also a click on the <code>div</code>. The event starts at the innermost element and rises to the top: <b>bubbling</b>. <code>e.stopPropagation()</code> stops the way up.</p>
+<p>This is useful: one listener on the list serves all its items, also those added later. It is called <b>event delegation</b>.</p>
+<pre><code>list.addEventListener('click', e => {
+  const li = e.target.closest('li');
+  if (li) li.remove();
+});</code></pre>
+<div class="demo" id="d-bub"><h4>Watch it rise</h4><p class="hint">Click one of the three boxes.</p><div class="body"></div></div>
+{{M:bub}}
+{{Q:order}}
+{{Q:deleg}}
+</section>
+<section id="time">
+<h2>Later and again</h2>
+<h3 id="timers">Timers</h3>
+<p><code>setTimeout(f, ms)</code> calls f once, not earlier than after ms. <code>setInterval(f, ms)</code> calls it again and again. Both return a number, and <code>clearTimeout(n)</code> or <code>clearInterval(n)</code> stops it.</p>
+<pre data-js><code>let k = 0;
+const id = setInterval(() => { k++; console.log('tick', k); if (k === 3) clearInterval(id); }, 5);
+setTimeout(console.log, 0, 'first the rest of the file');
+console.log('here');</code></pre>
+<pre class="out"><code>here
+first the rest of the file
+tick 1
+tick 2
+tick 3</code></pre>
+{{M:timers}}
+{{Q:inter}}
+{{Q:tcall}}
+<adv><h3 id="cap">Capture, passive and custom events</h3><p>Before it rises, an event sinks from the top to its target: the <b>capture</b> phase. With <code>addEventListener('click', f, true)</code> you listen there. <code>{ passive: true }</code> promises not to call <code>preventDefault</code>, so the browser can scroll without waiting. And you can send events of your own: <code>e.dispatchEvent(new CustomEvent('paid', { detail: 20, bubbles: true }))</code>.</p></adv>
+</section>
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What happens?</h3>
+<div class="demo" id="d-l1"><h4>Clicks on paper</h4><p class="hint">Decide first. After the right answer you see the page.</p><div class="body"></div></div>
+<h3 id="p-clock">A stop watch</h3>
+<p>Two buttons, Start and Stop. If you press Start three times, the watch must not run three times as fast. What do you need?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Keep the number of the interval in a variable: <code>let id = null</code>.</li><li>Start: <code>if (id === null) id = setInterval(tick, 1000)</code>.</li><li>Stop: <code>clearInterval(id); id = null</code>.</li><li>Do not count ticks for the time, they may come late. Compare with <code>Date.now()</code>.</li></ol></details>
+{{Q:p_clock}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>A table has 5000 rows with a Delete button each. How do you listen?</summary><p>"One listener on the table. At a click I look with closest which row was meant. That saves 5000 listeners, and new rows work at once."</p></details>
+<details class="more"><summary>Is setTimeout(f, 0) immediate?</summary><p>"No. It runs after the present code has finished, and after waiting promises. I can use it to let the browser draw in between."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

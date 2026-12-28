@@ -1,0 +1,30 @@
+<body class="land">
+<a class="skip" href="#content">Skip to the page</a>
+{{GLYPHS}}
+<header class="top"><nav aria-label="Shortcuts">{{LINKS}}</nav><button type="button" id="theme"></button></header>
+<main id="content">
+<div class="hero">
+<div class="l-in v-head"><h1>{{SITE}}</h1></div>
+<section class="v-split" aria-labelledby="vq">
+<div class="v-code"><h2 id="vq">Change a line of code</h2><div id="vc"></div>
+<p class="ctl" id="vt"></p></div>
+<div class="v-page"><p class="l-lab">The page</p><div id="vp"></div><p class="l-say" id="vw" role="status"></p></div>
+</section>
+<div class="l-in v-foot"><p class="l-lead">{{INTRO}}</p><p class="ctl l-go"><a class="btn" id="go" href="{{FIRST}}">Start the first chapter</a><a class="btn quiet" href="#chapters">See the weeks</a></p><p class="stop" id="stop" hidden></p></div>
+</div>
+<section class="pic" aria-labelledby="pt"><h2 id="pt">The course as components</h2>
+<div class="v-tree"><h3>&lt;App&gt;</h3><div class="v-kids"><div><h3>&lt;JavaScript&gt;</h3><p><a href="vars.html" data-c="vars">Values and names</a><a href="func.html" data-c="func">Functions, closures and this</a><a href="events.html" data-c="events">Pages, events and timers</a><a href="arrays.html" data-c="arrays">Lists, Map and Set</a><a href="objects.html" data-c="objects">Objects, classes and modules</a><a href="async.html" data-c="async">Promises and the event loop</a></p></div>
+<div><h3>&lt;Page&gt;</h3><p><a href="vue.html" data-c="vue">First steps with Vue</a><a href="computed.html" data-c="computed">Computed values and watchers</a><a href="comp.html" data-c="comp">Components, props and events</a><a href="slots.html" data-c="slots">Slots and single files</a><a href="life.html" data-c="life">The life of a component</a><a href="store.html" data-c="store">Browser storage</a><a href="check.html" data-c="check">Forms and tests</a><a href="router.html" data-c="router">Routing</a><a href="state.html" data-c="state">Shared state with Vuex</a><a href="spa.html" data-c="spa">One page or many</a></p></div>
+<div><h3>&lt;Server&gt;</h3><p><a href="fetch.html" data-c="fetch">Fetching data</a><a href="graph.html" data-c="graph">API design and GraphQL</a><a href="token.html" data-c="token">Tokens and login</a><a href="queue.html" data-c="queue">Slow work and queues</a><a href="celery.html" data-c="celery">Celery and Redis</a><a href="hooks.html" data-c="hooks">Webhooks, polling and push</a><a href="perf.html" data-c="perf">Performance</a><a href="cache.html" data-c="cache">Caching</a><a href="cors.html" data-c="cors">Origins and CORS</a><a href="secure.html" data-c="secure">Security and privacy</a></p></div>
+<div><h3>&lt;Next&gt;</h3><p><a href="vue3.html" data-c="vue3">Vue 3 and Pinia</a><a href="types.html" data-c="types">TypeScript</a><a href="run.html" data-c="run">Practice run</a></p></div></div></div></section>
+<section id="chapters" aria-labelledby="ct"><div class="ch-h"><h2 id="ct">Week by week</h2>
+<div class="srch"><label for="q" class="vh">Search all topics</label><input type="search" id="q" placeholder="Search all topics" autocomplete="off" spellcheck="false"></div></div>
+<div class="all" id="all" data-n="{{TOTAL}}" hidden></div>
+<div id="res" hidden></div>
+<div id="list">
+{{LIST}}</div></section>
+</main>
+<script>const TOPICS={{TOPICS}};
+{{JS}}</script>
+</body>
+</html>

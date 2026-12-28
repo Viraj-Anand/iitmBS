@@ -1,0 +1,83 @@
+<!-- Sources: slides week 7 (SPA, PWA, hash and history mode), week 8 (markup, static site generation, JAM stack). Examples own. -->
+<section id="one">
+<h2>One page for everything</h2>
+<h3 id="mspa">Many pages or one</h3>
+<div class="scroll"><table><thead><tr><th></th><th>Many pages (server builds HTML)</th><th>Single page application</th></tr></thead><tbody><tr><td>first visit</td><td>quick, finished HTML</td><td>slower: load the app, then the data</td></tr><tr><td>each click</td><td>a whole new page</td><td>only data, feels like a program</td></tr><tr><td>state</td><td>lost at each page</td><td>stays in memory</td></tr><tr><td>server</td><td>builds pages</td><td>gives files once, then JSON</td></tr><tr><td>search engines</td><td>see everything</td><td>need extra work</td></tr><tr><td>back button, links</td><td>by themselves</td><td>the router must do it</td></tr></tbody></table></div>
+<p>An SPA fits what is used like a tool: mail, maps, an editor. For what is mostly read, pages from the server are better.</p>
+<div class="demo" id="d-spa"><h4>When does the SPA pay off?</h4><p class="hint">Change the sizes and the number of clicks.</p><div class="body"></div></div>
+{{M:mspa}}
+{{Q:first1}}
+{{Q:kb}}
+<h3 id="hash">Hash or history</h3>
+<div class="scroll"><table><thead><tr><th></th><th>hash (default in Vue Router 3)</th><th>history</th></tr></thead><tbody><tr><td>address</td><td><code>example.org/#/teas/7</code></td><td><code>example.org/teas/7</code></td></tr><tr><td>sent to the server</td><td>only <code>/</code></td><td><code>/teas/7</code></td></tr><tr><td>reload</td><td>always works</td><td>404, unless the server answers every address with index.html</td></tr></tbody></table></div>
+<p>The part behind <code>#</code> is never sent to the server. In history mode the server needs a rule. In Flask:</p>
+<pre data-py><code>from flask import Flask
+app = Flask(__name__)
+@app.route('/api/teas')
+def teas(): return ['Assam']
+@app.route('/', defaults={'path': ''})
+@app.route('/&lt;path:path&gt;')
+def all_others(path): return '&lt;div id="app"&gt;&lt;/div&gt;'          # index.html of the Vue app
+web = app.test_client()
+for u in ['/', '/teas/7', '/api/teas', '/api/typo']: print(u, web.get(u).status_code, web.get(u).text.strip()[:12])</code></pre>
+<pre class="out"><code>/ 200 &lt;div id="app
+/teas/7 200 &lt;div id="app
+/api/teas 200 ["Assam"]
+/api/typo 200 &lt;div id="app</code></pre>
+<p>Look at the last line: a wrong API address now gives HTML with the code 200, and <code>r.json()</code> fails strangely. So answer unknown addresses under <code>/api/</code> with 404 yourself.</p>
+{{M:hash}}
+{{Q:sent}}
+{{Q:reload}}
+</section>
+<section id="mix">
+<h2>Between the two</h2>
+<h3 id="ssg">Built before, on demand, or in the browser</h3>
+<ul><li><b>Static site generation</b>: all pages are built once, before anybody asks. Fast, cheap, safe. For blogs, manuals, shops with few changes.</li><li><b>Server-side rendering</b> with hydration: the server sends finished HTML for the first page, then the script takes over (Nuxt for Vue, Next for React).</li><li><b>In the browser</b>: the pure SPA.</li></ul>
+<h3 id="jam">JAM</h3>
+<p><b>J</b>avaScript, <b>A</b>PIs, <b>M</b>arkup. The pages are ready files on a delivery network. What changes comes by JavaScript from APIs: your own or bought ones (login, payment, search). There is no server that builds pages, so little can break, and it grows easily. The texts are often written in <b>Markdown</b>: <code># Title</code>, <code>**bold**</code>, easy to read even as plain text, and a program turns it into HTML.</p>
+{{M:jam}}
+{{Q:jamq}}
+{{Q:ssgq}}
+<h3 id="pwa">Installable: PWA</h3>
+<p>A <b>progressive web app</b> is a web page with three additions: https, a manifest (name, icon, colours) and a <b>service worker</b> that answers when there is no network. It can be put on the home screen and get push messages. Chrome installs a page without a service worker too, but then it does not work offline. An SPA is a way to build, a PWA a way to behave. A page can be both, one, or neither.</p>
+{{M:pwa}}
+{{Q:pwaq}}
+<adv><h3 id="hyd">The price of hydration</h3><p>With server-side rendering the page appears early, but buttons are dead until the script has loaded and has connected itself to the HTML. On slow phones that can take seconds. New ideas reduce it: load script only for the parts that need it (<b>islands</b>), or let the server send small pieces of HTML at each click (htmx). The pendulum swings back a little towards the server.</p></adv>
+</section>
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-pick">Which way of building?</h3>
+<p>Choose for each: a school timetable that changes twice a year, a chat, a news site with 2 million visitors, a drawing program.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Timetable: static pages, built anew at each change.</li><li>Chat: SPA, state and connection must stay alive. As a PWA with messages.</li><li>News: static or server-rendered and cached, because of search engines and the first visit.</li><li>Drawing program: SPA, hardly any server at all.</li></ol></details>
+{{Q:p_pick}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>What are the drawbacks of an SPA?</summary><p>"A heavier first load, more work for search engines, and things the browser did for free: back button, title, focus, loading signs. I choose it if the app is used like a tool."</p></details>
+<details class="more"><summary>After a reload at /teas/7 the server says 404. Why?</summary><p>"History mode. The route exists only in the browser. The server must answer all page addresses with index.html."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

@@ -1,0 +1,4 @@
+const mem={web:'They call you. Answer fast, check the signature, expect repeats.',poll:'Half the pause late, n over T requests.',sse:'One way, plain text, an empty line ends it.',push:'Reaches a closed page, with permission.'};
+module.exports={mem,sheet:[['News',[['Webhook','server to server','\\text{POST at an event}','web','web'],['Delay','pause T','T/2','poll','poll'],['Requests per second','n users','n/T','poll','poll'],['SSE message','text/event-stream','\\texttt{data: ...} + \\text{empty line}','sse','sse'],['In the browser','GET','\\texttt{new EventSource(url)}','sse','sse'],['Both ways','code 101','\\text{WebSocket}','sse','poll']]]],
+mistakes:['Long work inside a webhook.','No signature.','Forgetting the empty line.','WebSocket where polling is enough.'],
+map:['News',[['l','Servers','srv',[['webhooks','web']]],['r','Browser','cli',[['polling','poll'],['SSE','sse'],['push','push']]],['l','Practice','practice',[['which way?','p-fit']]]]]};

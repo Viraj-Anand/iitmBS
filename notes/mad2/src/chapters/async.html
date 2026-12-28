@@ -1,0 +1,133 @@
+<!-- Sources: slides week 2 and 5 (asynchrony, call stack, event loop, callbacks, promises, async/await, concurrency vs parallelism). Orders and times run in node. Examples own. -->
+<section id="loop">
+<h2>One thing at a time</h2>
+<h3 id="stack">Call stack and queues</h3>
+<p>JavaScript has <b>one</b> thread. While a function runs, nothing else happens: no click, no drawing. Work that takes long is given away (timers, network, files). When it is done, its callback waits in a <b>queue</b>.</p>
+<ol class="steps"><li>Run the present code to its end, until the call stack is empty.</li><li>Then all waiting <b>microtasks</b>: <code>then</code> callbacks, and code after an <code>await</code>. Also those that arrive meanwhile.</li><li>Then <b>one</b> task: a timer, a click, a message. Then again step 2, and so on.</li></ol>
+<pre data-js><code>console.log('A');
+setTimeout(() => console.log('B timer'), 0);
+Promise.resolve().then(() => console.log('C then')).then(() => console.log('D then'));
+queueMicrotask(() => console.log('E micro'));
+console.log('F');</code></pre>
+<pre class="out"><code>A
+F
+C then
+E micro
+D then
+B timer</code></pre>
+<div class="demo" id="d-loop"><h4>Play the event loop</h4><p class="hint">Which line is printed next? Choose, and see the queues.</p><div class="body"></div></div>
+{{M:stack}}
+{{Q:zero}}
+{{Q:block}}
+</section>
+<section id="prom">
+<h2>Promises</h2>
+<h3 id="states">Three states</h3>
+<p>A <b>promise</b> stands for a value that comes later. It is <i>pending</i>, then either <i>fulfilled</i> with a value or <i>rejected</i> with a reason. After that it never changes again.</p>
+<pre data-js><code>const wait = (ms, v, bad) => new Promise((ok, no) => setTimeout(() => bad ? no(new Error(v)) : ok(v), ms));
+wait(10, 2).then(x => x * 3).then(x => { console.log('got', x); throw new Error('oh'); })
+  .then(() => console.log('skipped'))
+  .catch(e => { console.log('caught', e.message); return 'fine'; })
+  .finally(() => console.log('always'))
+  .then(x => console.log('goes on with', x));
+new Promise((ok, no) => { console.log('the inside runs at once'); ok(1); ok(2); no(3); }).then(console.log);</code></pre>
+<pre class="out"><code>the inside runs at once
+1
+got 6
+caught oh
+always
+goes on with fine</code></pre>
+<ul><li><code>then</code> returns a <b>new</b> promise with what the callback returns. If it returns a promise, the chain waits for it.</li><li>An error jumps to the next <code>catch</code>. After that the chain goes on normally.</li><li>Forget the <code>return</code> in <code>then</code>, and the next one gets <code>undefined</code>.</li></ul>
+{{M:states}}
+{{Q:chain}}
+{{Q:afterc}}
+<h3 id="aw">async and await</h3>
+<p>The same, but it reads like ordinary code. An <code>async</code> function <b>always</b> returns a promise. <code>await</code> pauses this function, not the program.</p>
+<pre data-js><code>const wait = (ms, v) => new Promise(ok => setTimeout(ok, ms, v));
+async function work() {
+  console.log(2);
+  const x = await wait(5, 'data');
+  console.log(4, x);
+  return 'result';
+}
+console.log(1);
+const p = work();
+console.log(3, p);
+p.then(r => console.log(5, r));
+(async () => { try { await Promise.reject(new Error('no net')); } catch (e) { console.log('caught:', e.message); } })();</code></pre>
+<pre class="out"><code>1
+2
+3 Promise { &lt;pending&gt; }
+caught: no net
+4 data
+5 result</code></pre>
+<p>Up to the first <code>await</code>, an async function runs at once like any other. Errors are caught with <code>try</code> and <code>catch</code>.</p>
+{{M:aw}}
+{{Q:returns}}
+{{Q:pause}}
+</section>
+<section id="many">
+<h2>Several at once</h2>
+<h3 id="comb">In a row or together</h3>
+<pre data-js><code>const wait = (ms, v, bad) => new Promise((ok, no) => setTimeout(bad ? no : ok, ms, v));
+const about = t => Math.round((Date.now() - t) / 50) * 50;
+(async () => {
+  let t = Date.now(); await wait(100); await wait(150); console.log('in a row', about(t));
+  t = Date.now(); await Promise.all([wait(100), wait(150)]); console.log('together', about(t));
+  console.log(await Promise.all([wait(20, 'slow'), wait(1, 'quick')]));
+  console.log(await Promise.race([wait(20, 'slow'), wait(1, 'quick', true)]).catch(e => 'race lost: ' + e));
+  console.log(await Promise.any([wait(20, 'slow'), wait(1, 'quick', true)]));
+  console.log((await Promise.allSettled([wait(1, 'a'), wait(1, 'b', true)])).map(x => x.status));
+})();</code></pre>
+<pre class="out"><code>in a row 250
+together 150
+[ 'slow', 'quick' ]
+race lost: quick
+slow
+[ 'fulfilled', 'rejected' ]</code></pre>
+<div class="scroll"><table><thead><tr><th>Function</th><th>Ready when</th><th>Fails when</th></tr></thead><tbody><tr><td><code>Promise.all</code></td><td>all are fulfilled, results in the order of the list</td><td>one fails, at once</td></tr><tr><td><code>Promise.allSettled</code></td><td>all are finished, however</td><td>never</td></tr><tr><td><code>Promise.race</code></td><td>the first is finished, good or bad</td><td>if that first one failed</td></tr><tr><td><code>Promise.any</code></td><td>the first is <b>fulfilled</b></td><td>all fail</td></tr></tbody></table></div>
+<p>Waiting for several things at the same time is <b>concurrency</b>. <b>Parallelism</b> would be calculating at the same time, on several cores. JavaScript does the first with its one thread. For the second it needs workers.</p>
+{{M:comb}}
+{{Q:time}}
+{{Q:anyrace}}
+<adv><h3 id="starve">Microtasks can starve the page</h3><p>All microtasks are done before the next task or drawing. A function that keeps adding new ones, such as <code>const f = () => Promise.resolve().then(f)</code>, freezes the page, although each step is tiny. With <code>setTimeout(f, 0)</code> the browser gets a chance in between. For heavy calculations use a <b>Web Worker</b>: a thread of its own, without access to the page, that exchanges messages.</p></adv>
+</section>
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">In which order?</h3>
+<div class="demo" id="d-t5"><h4>Orders on paper</h4><p class="hint">First the present code, then microtasks, then timers.</p><div class="body"></div></div>
+<h3 id="p-map">A loop with await</h3>
+<p>Five pages are to be fetched, each takes 200 ms. <code>for (const u of urls) await get(u)</code> or <code>await Promise.all(urls.map(get))</code>: how long does each take? And why does <code>urls.forEach(async u => await get(u))</code> not wait at all?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>One after the other: $5\cdot200=1000$ ms.</li><li>Together: as long as the slowest, about 200 ms.</li><li><code>forEach</code> ignores the promises it gets back. The line after it runs at once.</li></ol></details>
+{{Q:p_map}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>JavaScript has one thread. How can it serve many requests?</summary><p>"It does not wait. Network and disk are done by the system, and the callback runs when the data are there. That works well as long as no single piece of code calculates for long."</p></details>
+<details class="more"><summary>What comes first, a promise or a timer with 0 ms?</summary><p>"The promise. Microtasks are emptied before the next task from the timer queue."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

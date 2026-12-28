@@ -1,0 +1,4 @@
+const mem={tab:'createApp, several roots, Proxy.',refs:'ref: .value in the script. reactive: do not take apart.',use:'use... is logic to share.',pinia:'state, getters, actions. No mutations.'};
+module.exports={mem,sheet:[['Vue 3',[['Start','no new Vue','\\texttt{createApp(App).mount("\\#app")}','tab','tab'],['Value','with .value','\\texttt{const n = ref(1); n.value++}','refs','refs'],['Derived','cached','\\texttt{computed(() => n.value * 2)}','refs','refs'],['v-model','prop, event','\\texttt{modelValue, update:modelValue}','tab','tab'],['Store','Pinia','\\texttt{const cart = useCart()}','pinia','pinia']]]],
+mistakes:['Forgetting .value in the script.','Taking a reactive object apart.','Old hook names.'],
+map:['Vue 3',[['l','Changes','diff3',[['2 and 3','tab']]],['r','Composition','compo',[['ref, reactive','refs'],['composables','use']]],['r','Store','pin',[['Pinia','pinia']]],['l','Practice','practice',[['what is shown?','prints'],['translate','p-move']]]]]};

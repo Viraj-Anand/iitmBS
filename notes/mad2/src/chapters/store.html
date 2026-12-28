@@ -1,0 +1,79 @@
+<!-- Sources: slides week 6 (persistent storage, localStorage). Behaviour checked in Chromium and with the storage of the demo. Examples own. -->
+<section id="keep">
+<h2>Data that survive a reload</h2>
+<h3 id="ls">localStorage</h3>
+<p>All data of a Vue app live in memory. Reload, and they are gone. The browser offers a small store for each <b>origin</b> (scheme, host and port):</p>
+<pre><code>localStorage.setItem('name', 'Asha');
+localStorage.getItem('name');        // 'Asha', or null if there is none
+localStorage.removeItem('name');
+localStorage.clear();</code></pre>
+<p>It stores only <b>text</b>. Everything else is turned into text, often badly: 5 becomes <code>'5'</code>, a list <code>'1,2'</code>, an object <code>'[object Object]'</code>. So:</p>
+<div class="key">$$\texttt{setItem(k, JSON.stringify(x))}\qquad\texttt{x = JSON.parse(getItem(k))}$$</div>
+<div class="demo" id="d-store"><h4>Reload, new tab, empty</h4><p class="hint">Click, then reload the small page with the button below the code. Watch the storage.</p><div class="body"></div></div>
+{{M:ls}}
+{{Q:textq}}
+{{Q:nullq}}
+<h3 id="cmp">Which store for what?</h3>
+<div class="scroll"><table><thead><tr><th></th><th>localStorage</th><th>sessionStorage</th><th>cookie</th></tr></thead><tbody><tr><td>lives</td><td>until it is deleted</td><td>until the tab is closed</td><td>until its date, or the end of the browser</td></tr><tr><td>seen by</td><td>all tabs of the origin</td><td>only this tab</td><td>browser and server</td></tr><tr><td>survives a reload</td><td>yes</td><td>yes</td><td>yes</td></tr><tr><td>size</td><td>about 5 MB</td><td>about 5 MB</td><td>about 4 KB</td></tr><tr><td>sent to the server</td><td>no</td><td>no</td><td>with <b>each</b> request</td></tr></tbody></table></div>
+<p>For larger or structured data there is <b>IndexedDB</b>, a small database in the browser.</p>
+<p>Good for: theme, language, a half-filled form, a cache. Bad for: anything that must not be lost or must not be read. The user can open and change it, another device knows nothing of it, and every script on the page can read it. <b>No passwords.</b></p>
+{{M:cmp}}
+{{Q:tabs}}
+{{Q:sent}}
+{{Q:fit}}
+</section>
+<section id="vuest">
+<h2>Together with Vue</h2>
+<h3 id="sync">Read at the start, write at each change</h3>
+<pre><code>data: { items: [] },
+created() {
+  this.items = JSON.parse(localStorage.getItem('items')) || [];
+},
+watch: {
+  items: { deep: true, handler(v) { localStorage.setItem('items', JSON.stringify(v)); } }
+}</code></pre>
+<ul><li>localStorage is <b>not reactive</b>. If you change it, the page does not follow. A computed value that reads it never changes.</li><li>Without <code>deep: true</code>, a change inside an entry is not saved.</li><li><code>JSON.parse(null)</code> is <code>null</code>, therefore the <code>|| []</code>. Broken text throws an error: use <code>try</code>.</li><li>Another tab hears of a change through the event <code>storage</code>. The tab that wrote does not.</li></ul>
+{{M:sync}}
+{{Q:reactq}}
+{{Q:deepq}}
+<adv><h3 id="offl">Offline</h3><p>A <b>service worker</b> is a script that stands between page and network, even when the page is closed. It can keep files in its own cache and answer without a network. Together with a manifest (name, icon) the page can be installed: a progressive web app. Hard part: changes made offline must later be brought together with those on the server.</p></adv>
+</section>
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What is shown after a reload?</h3>
+<div class="demo" id="d-t7"><h4>Storage on paper</h4><p class="hint">A small copy of localStorage is used here. Each block between the lines is one visit.</p><div class="body"></div></div>
+<h3 id="p-draft">Save a draft</h3>
+<p>A long form should survive an accidental reload, but be empty after sending. What do you save, when, and where?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>One object <code>form</code> with all fields.</li><li>A deep watcher writes it, with a short debounce.</li><li><code>created</code> reads it, if there is one.</li><li>After a successful send: <code>removeItem</code>, and reset the form <b>before</b>, or the watcher writes it again.</li><li>sessionStorage, if two tabs should have separate drafts.</li></ol></details>
+{{Q:p_draft}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Where do you store a login token?</summary><p>"Best in an HttpOnly cookie, because no script can read it. In localStorage it is easy, but one XSS hole is enough to steal it."</p></details>
+<details class="more"><summary>localStorage or a database?</summary><p>"localStorage belongs to one browser on one device. What the user would miss on another device goes to the server."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

@@ -1,0 +1,145 @@
+<!-- Sources: slides week 1 (JavaScript, syntax, data types, variables and scoping, control flow). All code run in node. Examples own. -->
+<section id="values">
+<h2>Values and their types</h2>
+<h3 id="types">Seven simple types, and objects</h3>
+<p>JavaScript was made in ten days in 1995 for small scripts in the browser. The language is standardised as <b>ECMAScript</b>, with a new edition each year. Its early haste left some odd corners, and never breaking old pages means they stay.</p>
+<pre data-js><code>console.log(typeof 'tea', typeof 3, typeof 3&#46;5, typeof true, typeof undefined, typeof 5n, typeof Symbol());
+console.log(typeof null, typeof [1, 2], typeof {}, typeof function () {});
+console.log(0&#46;1 + 0&#46;2, 7 / 2, 7 % 3, 2 ** 5, 1 / 0, 'x' * 2);</code></pre>
+<pre class="out"><code>string number number boolean undefined bigint symbol
+object object object function
+0&#46;30000000000000004 3&#46;5 1 32 Infinity NaN</code></pre>
+<p>There is only one kind of number. <code>typeof null</code> is <code>'object'</code>, an old mistake. A list is an object too, so ask with <code>Array.isArray(x)</code>. <code>NaN</code>, "not a number", is not equal to anything, not even to itself: test it with <code>Number.isNaN(x)</code>.</p>
+<p><code>undefined</code> means: never set. <code>null</code> means: empty on purpose.</p>
+{{M:types}}
+{{Q:tnull}}
+{{Q:nan}}
+<h3 id="conv">Conversions</h3>
+<p><code>+</code> joins as soon as one side is text. All other signs make numbers.</p>
+<pre data-js><code>console.log('5' + 2, 5 + 2 + 'x', 'x' + 5 + 2, '5' * '2', '5' - 2);
+console.log(true + 1, null + 1, undefined + 1, [] + 1, +'', +'4px');
+console.log(1 == '1', 1 === '1', null == undefined, null === undefined, null == 0, '' == 0);
+console.log(parseInt('4px'), Number('4px'), String(12) + 1, `&#36;{2 + 3} cups`);</code></pre>
+<pre class="out"><code>52 7x x52 10 3
+2 1 NaN 1 0 NaN
+true false true false false true
+4 NaN 121 5 cups</code></pre>
+<p><code>==</code> converts first, <code>===</code> does not. Use <code>===</code>.</p>
+<p>In an <code>if</code>, exactly these count as false: <code>false</code>, <code>0</code>, <code>''</code>, <code>null</code>, <code>undefined</code>, <code>NaN</code> (and <code>0n</code>). Everything else is true, also <code>'0'</code>, <code>[]</code> and <code>{}</code>. <code>a || b</code> gives the first true-like value, <code>a &amp;&amp; b</code> the first false-like one or the last. <code>a ?? b</code> gives b only if a is null or undefined.</p>
+<div class="demo" id="d-conv"><h4>What will it become?</h4><p class="hint">Choose two values and a sign. Guess before you look.</p><div class="body"></div></div>
+{{M:conv}}
+{{Q:join}}
+{{Q:falsy}}
+{{Q:nullish}}
+</section>
+<section id="scope">
+<h2>Where does a name live?</h2>
+<h3 id="let">var, let and const</h3>
+<div class="scroll"><table><thead><tr><th></th><th>var</th><th>let</th><th>const</th></tr></thead><tbody><tr><td>lives in</td><td>the whole function</td><td>the block { }</td><td>the block { }</td></tr><tr><td>assign again</td><td>yes</td><td>yes</td><td>no</td></tr><tr><td>declare twice</td><td>yes</td><td>error</td><td>error</td></tr><tr><td>before its line</td><td>undefined</td><td>error</td><td>error</td></tr></tbody></table></div>
+<pre data-js><code>var a = 1; let b = 1;
+{
+  var a = 2;                  // the same a
+  let b = 2;                  // a new b, only in here
+  console.log('inside', a, b);
+}
+console.log('outside', a, b);
+const cup = { size: 'S' };
+cup.size = 'L';               // the object may change
+console.log(cup.size);
+try { cup = {}; } catch (e) { console.log(e.name + ': ' + e.message); }</code></pre>
+<pre class="out"><code>inside 2 2
+outside 2 1
+L
+TypeError: Assignment to constant variable.</code></pre>
+<p><code>const</code> protects the <b>name</b>, not the content. For the content there is <code>Object.freeze(cup)</code>.</p>
+<p>If you assign to a name that was never declared, old-style code creates a global variable. In strict mode (<code>'use strict'</code>, and always in modules and classes) it is an error.</p>
+{{M:let}}
+{{Q:block}}
+{{Q:cobj}}
+<h3 id="hoist">Hoisting</h3>
+<p>Before the first line runs, the engine reads the whole scope and notes all names. Function declarations are ready at once, with their body. A <code>var</code> exists, but is <code>undefined</code>. <code>let</code> and <code>const</code> are known, but locked until their line: the <b>temporal dead zone</b>.</p>
+<pre data-js><code>console.log(v, typeof ready);
+console.log(ready());
+var v = 5;
+function ready() { return 'I am ready'; }
+try { console.log(l); } catch (e) { console.log(e.message); }
+let l = 5;
+try { early(); } catch (e) { console.log(e.message); }
+var early = () => 'hi';</code></pre>
+<pre class="out"><code>undefined function
+I am ready
+Cannot access 'l' before initialization
+early is not a function</code></pre>
+<p>The last one is typical: <code>early</code> is a <code>var</code>. It exists, but is still <code>undefined</code>, and that is no function.</p>
+{{M:hoist}}
+{{Q:hvar}}
+{{Q:harrow}}
+</section>
+<section id="flow">
+<h2>Loops</h2>
+<h3 id="loops">of and in</h3>
+<pre data-js><code>const list = ['tea', 'cup'];
+for (const x of list) console.log('of', x);
+for (const k in list) console.log('in', k, typeof k);
+for (const k in { size: 'S', price: 20 }) console.log(k);
+let n = 0;
+outer: for (let i = 0; i &lt; 5; i++) for (let j = 0; j &lt; 5; j++) { if (j === 2) continue outer; if (i === 3) break outer; n++; }
+console.log(n);</code></pre>
+<pre class="out"><code>of tea
+of cup
+in 0 string
+in 1 string
+size
+price
+6</code></pre>
+<p><code>of</code> gives the values, <code>in</code> the keys, and keys are always text. For lists take <code>of</code>.</p>
+{{M:loops}}
+{{Q:ofin}}
+<adv><h3 id="num">Large and exact numbers</h3><p>All numbers are 64-bit floating point. Whole numbers are exact only up to $2^{53}-1$, <code>Number.MAX_SAFE_INTEGER</code>. Above that, <code>9007199254740993</code> is stored as <code>9007199254740992</code>. Large ids from a database should therefore travel as text. For large whole numbers there is <code>BigInt</code>: <code>5n * 2n</code>. And money is best counted in the smallest unit, in whole numbers.</p></adv>
+</section>
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-t1"><h4>Scopes on paper</h4><p class="hint">Which name is meant, and what does it hold at this moment?</p><div class="body"></div></div>
+<h3 id="p-loop">The famous loop</h3>
+<p>Three timers are started in a loop, and each prints <code>i</code>. What appears with <code>var</code>, what with <code>let</code>?</p>
+<details class="more"><summary>Solution, step by step</summary><pre data-js><code>for (var i = 0; i &lt; 3; i++) setTimeout(() => console.log('var', i), 0);
+for (let j = 0; j &lt; 3; j++) setTimeout(() => console.log('let', j), 0);</code></pre>
+<pre class="out"><code>var 3
+var 3
+var 3
+let 0
+let 1
+let 2</code></pre><ol class="steps"><li>The timers run only after the loop has finished.</li><li>There is only one <code>var i</code>, and it is 3 by then.</li><li><code>let</code> makes a new <code>j</code> for each round, and each function keeps its own.</li></ol></details>
+{{Q:p_loop}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Which of var, let and const do you use?</summary><p>"const by default, let if the name must get a new value, var not at all in new code. Then a reader sees at once what can change."</p></details>
+<details class="more"><summary>What is hoisting?</summary><p>"Names are registered before the code runs. Functions can be called above their line, var is undefined there, let and const throw an error."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

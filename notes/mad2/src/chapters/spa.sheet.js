@@ -1,0 +1,4 @@
+const mem={mspa:'Heavy first, light later.',hash:'Behind # nothing is sent.',jam:'Files plus APIs.',pwa:'Manifest, service worker, https.'};
+module.exports={mem,sheet:[['Ways to build',[['Single page','p once, j per view','p+n\\cdot j','mspa','mspa'],['Many pages','a per view','n\\cdot a','mspa','mspa'],['Hash mode','server sees /','\\texttt{/\\#/teas/7}','hash','hash'],['History mode','server needs a rule','\\texttt{/teas/7}','hash','hash'],['JAM','parts','\\text{JavaScript, APIs, Markup}','jam','jam'],['PWA','parts','\\text{https, manifest, service worker}','pwa','pwa']]]],
+mistakes:['History mode without a rule on the server.','An SPA for a page that is only read.','Taking PWA and SPA for the same.'],
+map:['Ways to build',[['l','One page','one',[['many or one','mspa'],['hash, history','hash']]],['r','Between','mix',[['static, server','ssg'],['JAM','jam'],['PWA','pwa']]],['l','Practice','practice',[['which way?','p-pick']]]]]};

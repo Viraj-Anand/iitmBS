@@ -1,0 +1,117 @@
+<!-- Sources: slides week 11 (caching, server support, Flask caching, cache key, non-view functions, memoize); RFC 9111; Flask-Caching documentation. Run. Examples own. -->
+<section id="http">
+<h2>Do not do it twice</h2>
+<h3 id="idea">The idea and its price</h3>
+<p>A <b>cache</b> keeps a result for the next one who asks. It is in the browser, in the proxy, in the CDN, in the server, in the database. What is gained depends on the <b>hit rate</b> $h$:</p>
+<div class="key">$$\bar t=h\,t_{\text{cache}}+(1-h)\,t_{\text{full}}$$</div>
+<p>With $h=0.9$, 2 ms and 200 ms: $1.8+20=21.8$ ms instead of 200. The price: the copy can be <b>old</b>. The question is always: how old may it be, and who throws it away?</p>
+{{M:idea}}
+{{Q:mean}}
+{{Q:may}}
+<h3 id="head">Rules in the header</h3>
+<div class="scroll"><table><thead><tr><th>Cache-Control</th><th>Means</th></tr></thead><tbody><tr><td><code>max-age=3600</code></td><td>may be used for an hour without asking</td></tr><tr><td><code>no-cache</code></td><td>may be stored, but <b>ask</b> before each use</td></tr><tr><td><code>no-store</code></td><td>never store</td></tr><tr><td><code>private</code></td><td>only in the browser of this user, not in a shared proxy</td></tr><tr><td><code>public</code></td><td>everybody on the way may store it</td></tr><tr><td><code>s-maxage=60</code></td><td>for shared caches only</td></tr></tbody></table></div>
+<p>When the time is over, the browser asks: "I have version <b>ETag</b> abc, is it still good?" If yes, the server answers <b>304 Not Modified</b> without a body.</p>
+<pre data-py><code>from flask import Flask, make_response, request
+app = Flask(__name__)
+text = {'v': 'Assam, Masala'}
+
+@app.get('/teas')
+def teas():
+    r = make_response(text['v'])
+    r.headers['Cache-Control'] = 'no-cache'
+    r.add_etag()
+    return r.make_conditional(request)
+
+web = app.test_client()
+a = web.get('/teas'); tag = a.headers['ETag']
+b = web.get('/teas', headers={'If-None-Match': tag})
+text['v'] = 'Assam'
+c = web.get('/teas', headers={'If-None-Match': tag})
+for r in (a, b, c): print(r.status_code, len(r.data), 'bytes')</code></pre>
+<pre class="out"><code>200 13 bytes
+304 0 bytes
+200 5 bytes</code></pre>
+<p>Files of a build have a fingerprint in the name: <code>app.4f9a1c.js</code>. They may be kept for a year, because a new version has a new name. Only <code>index.html</code> gets <code>no-cache</code>.</p>
+<div class="demo" id="d-cache"><h4>Browser, clock, server</h4><p class="hint">Ask, let time pass, change the file. When is the server asked, when is the copy wrong?</p><div class="body"></div></div>
+{{M:head}}
+{{Q:nocache}}
+{{Q:c304}}
+{{Q:finger}}
+</section>
+<section id="fl">
+<h2>In the server</h2>
+<h3 id="cached">Flask-Caching</h3>
+<pre data-py><code>from flask_caching import Cache
+app = Flask('two'); app.config['CACHE_TYPE'] = 'SimpleCache'            # really: RedisCache
+cache = Cache(app); ran = []
+
+@app.get('/view/&lt;x&gt;')
+@cache.cached(timeout=60)
+def view(x): ran.append('view ' + x); return x + request.args.get('q', '')
+
+@app.get('/find')
+@cache.cached(timeout=60, query_string=True)
+def find(): ran.append('find'); return request.args.get('q', '')
+
+@cache.memoize(60)
+def price(n, kind): ran.append(f'price {n} {kind}'); return n * 10
+
+web = app.test_client()
+print([web.get(u).text for u in ['/view/a', '/view/a?q=1', '/view/b', '/find?q=1', '/find?q=2', '/find?q=1']])
+with app.app_context():
+    price(2, 'S'); price(2, 'S'); price(3, 'S'); cache.delete_memoized(price, 2, 'S'); price(2, 'S')
+print(ran)</code></pre>
+<pre class="out"><code>['a', 'a', 'b', '1', '2', '1']
+['view a', 'view b', 'find', 'find', 'price 2 S', 'price 3 S', 'price 2 S']</code></pre>
+<ul><li><code>@cached</code>: the key is the <b>path</b>. Look at <code>/view/a?q=1</code>: the query is ignored, and the wrong page comes. With <code>query_string=True</code> it belongs to the key.</li><li><code>@memoize</code>: the key is the function with its <b>arguments</b>. For functions that are no views.</li><li><code>@cached</code> on an ordinary function with arguments is a mistake: it does not see them.</li><li>The order: <code>@app.route</code> on top, <code>@cache.cached</code> below.</li><li><b>Never</b> cache personal pages by path alone: the next user would see the cart of the first one.</li><li><code>cache.delete(key)</code>, <code>cache.delete_memoized(f, args)</code>, <code>cache.clear()</code> throw away.</li></ul>
+{{M:cached}}
+{{Q:qs}}
+{{Q:memo}}
+{{Q:personal}}
+<h3 id="inval">When does it go?</h3>
+<p>Two ways: by <b>time</b> (simple, a bit old now and then), or at a <b>change</b> (exact, easily forgotten somewhere). Mostly both: delete at a change, and an end time as a safety net. <code>SimpleCache</code> lives in the memory of one process. With four workers there are four different caches, so take Redis.</p>
+<p>The usual pattern is <b>cache aside</b>: look into the cache. If it is there, good. If not, ask the database, store it, return it.</p>
+{{M:inval}}
+{{Q:four}}
+{{Q:change}}
+<adv><h3 id="stamp">Stampede</h3><p>A popular entry expires. In the same second 500 requests find nothing, and all 500 start the slow query. The database goes down at the very moment when the cache should help. Cures: only the first one calculates, the others wait (a lock), or get the old value meanwhile (<b>stale-while-revalidate</b>, also a header). And spread the end times a little by chance, so that not all entries expire together.</p></adv>
+</section>
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-t11"><h4>Keys on paper</h4><p class="hint">What is the key, and is it already there?</p><div class="body"></div></div>
+<h3 id="p-time">Two users, one slow page</h3>
+<p>A view takes 20 s and is cached with <code>timeout=30</code>. User 1 asks at second 0, user 2 at second 25, user 3 at second 55. How long does each wait? The end time counts from the moment of storing.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>User 1: 20 s. Stored at 20, valid until 50.</li><li>User 2 at 25: at once.</li><li>User 3 at 55: expired, 20 s again.</li></ol></details>
+{{Q:p_time}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>What would you cache first?</summary><p>"What is asked often, changes rarely, is expensive and is the same for all. I look into the logs for the pages where all four are true."</p></details>
+<details class="more"><summary>What is the difference between no-cache and no-store?</summary><p>"no-cache may be stored, but must be checked before each use. no-store must not be kept at all, right for bank data."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

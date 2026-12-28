@@ -1,0 +1,180 @@
+<!-- Sources: practice tasks of the course (Vue frontend, Flask API, token, cache, task queue). App, tasks and data own. Functions run in node, the API with Flask 3, the finished page in Chromium. -->
+<section id="start2">
+<h2>One small app, front and back</h2>
+<h3 id="how">How to use this page</h3>
+<p>You build <b>Habits</b>: a page where you tick what you have done each day, with an API behind it. You need a text editor, Python with <code>flask flask-jwt-extended</code>, and a browser. Load Vue in the page with a script tag, or use Vite if you like.</p>
+<p>Solve the tasks in order, type in your result, and open the solution only afterwards. At the end you find the whole page, running.</p>
+<h3 id="base">The data</h3>
+<pre><code>{ "id": 1, "name": "walk", "days": ["2026-03-02", "2026-03-03", "2026-03-04"] }</code></pre>
+<p>A habit has a name and the days on which it was done. Dates are texts in the form year, month, day: they sort correctly and survive JSON.</p>
+{{M:how}}
+</section>
+<section id="logic">
+<h2>First the rules, without a page</h2>
+<h3 id="t1">Task 1: how many in a row?</h3>
+<p>Write <code>streak(days, today)</code>: the number of days in a row up to today. If today is not ticked yet, count up to yesterday. The list may be unsorted and hold doubles. What is the result for the days 1, 2, 4, 5, 6 March and today = 7 March 2026?</p>
+{{Q:t1}}
+<details class="more"><summary>Solution</summary><pre data-js><code>const before = d => new Date(Date.parse(d) - 864e5).toISOString().slice(0, 10);
+function streak(days, today) {
+  const done = new Set(days);
+  let d = done.has(today) ? today : before(today), n = 0;
+  while (done.has(d)) { n++; d = before(d); }
+  return n;
+}
+const m = (...a) => a.map(x => '2026-03-0' + x);
+console.log(streak(m(6, 5, 4, 2, 1, 5), '2026-03-07'), streak(m(1), '2026-03-07'), streak(['2026-02-28', ...m(1)], '2026-03-01'));</code></pre>
+<pre class="out"><code>3 0 2</code></pre><p>With a <code>Set</code>, order and doubles do not matter. And the change of month works, because the date is calculated and not the text.</p></details>
+<h3 id="t2">Task 2: tick and untick</h3>
+<p>Write <code>toggle(habit, day)</code>, which returns a <b>new</b> habit: with the day if it was missing, without it if it was there. The old object must not change. After toggling 5 March twice on a habit with 3 days: how many days has the result?</p>
+{{Q:t2}}
+<details class="more"><summary>Solution</summary><pre data-js><code>const toggle = (h, d) => ({ ...h, days: h.days.includes(d) ? h.days.filter(x => x !== d) : [...h.days, d].sort() });
+const h = { id: 1, name: 'walk', days: ['2026-03-02', '2026-03-03', '2026-03-04'] };
+const once = toggle(h, '2026-03-05'), twice = toggle(once, '2026-03-05');
+console.log(once.days.length, twice.days.length, h.days.length, h === twice);</code></pre>
+<pre class="out"><code>4 3 3 false</code></pre></details>
+</section>
+<section id="api2">
+<h2>The API</h2>
+<h3 id="t3">Task 3: routes</h3>
+<p>Flask, data in a dictionary for now: <code>GET /api/habits</code>, <code>POST /api/habits</code> (name with 1 to 30 characters, otherwise 400), <code>PUT /api/habits/&lt;id&gt;/days/&lt;day&gt;</code> and <code>DELETE</code> on the same address. Why PUT and not POST for a day? Because twice must be like once. The day 2026-03-05 is sent three times by PUT, and deleted twice. Which code does the <b>second</b> DELETE give, if you answer 204 each time the day is not there afterwards?</p>
+{{Q:t3}}
+<details class="more"><summary>Solution</summary><pre data-py><code>from flask import Flask, request, abort
+from datetime import date
+
+def create_app():
+    app = Flask(__name__); habits = {}
+
+    @app.get('/api/habits')
+    def all_habits(): return list(habits.values())
+
+    @app.post('/api/habits')
+    def add():
+        name = (request.get_json(silent=True) or {}).get('name', '')
+        if not isinstance(name, str) or not 1 &lt;= len(name.strip()) &lt;= 30: return {'message': 'name: 1 to 30 characters'}, 400
+        h = {'id': max(habits, default=0) + 1, 'name': name.strip(), 'days': []}
+        habits[h['id']] = h
+        return h, 201
+
+    @app.route('/api/habits/&lt;int:id&gt;/days/&lt;day&gt;', methods=['PUT', 'DELETE'])
+    def tick(id, day):
+        if id not in habits: abort(404)
+        try: date.fromisoformat(day)
+        except ValueError: return {'message': 'no date'}, 400
+        days = set(habits[id]['days'])
+        days.add(day) if request.method == 'PUT' else days.discard(day)
+        habits[id]['days'] = sorted(days)
+        return '', 204
+    return app
+
+web = create_app().test_client()
+print(web.post('/api/habits', json={'name': ' walk '}).get_json(), web.post('/api/habits', json={}).status_code)
+u = '/api/habits/1/days/2026-03-05'
+print([web.put(u).status_code for _ in range(3)], web.get('/api/habits').get_json()[0]['days'])
+print([web.delete(u).status_code for _ in range(2)], web.put('/api/habits/1/days/soon').status_code, web.put('/api/habits/9/days/2026-03-05').status_code)</code></pre>
+<pre class="out"><code>{'days': [], 'id': 1, 'name': 'walk'} 400
+[204, 204, 204] ['2026-03-05']
+[204, 204] 400 404</code></pre></details>
+<h3 id="t4">Task 4: whose habits?</h3>
+<p>Add a login with a JWT. Each user sees only their own habits. Asha creates 2 habits, Ravi 1. How many does Ravi get from <code>GET /api/habits</code>? And which code does he get when he ticks a habit of Asha?</p>
+{{Q:t4}}
+<details class="more"><summary>Solution</summary><pre data-py><code>from flask_jwt_extended import JWTManager, create_access_token, jwt_required, get_jwt_identity
+def create_safe_app():
+    app = Flask('safe'); app.config['JWT_SECRET_KEY'] = 'x' * 40; JWTManager(app)
+    habits, users = {}, {'asha': 'pw1', 'ravi': 'pw2'}                   # hashes in real life
+
+    @app.post('/api/login')
+    def login():
+        d = request.get_json()
+        if users.get(d.get('name')) != d.get('pw'): return {'message': 'wrong name or password'}, 401
+        return {'token': create_access_token(d['name'])}
+
+    @app.route('/api/habits', methods=['GET', 'POST'])
+    @jwt_required()
+    def many():
+        me = get_jwt_identity()
+        if request.method == 'POST':
+            id = max(habits, default=0) + 1
+            habits[id] = {'id': id, 'owner': me, 'name': request.get_json()['name'], 'days': []}
+            return habits[id], 201
+        return [h for h in habits.values() if h['owner'] == me]
+
+    @app.put('/api/habits/&lt;int:id&gt;/days/&lt;day&gt;')
+    @jwt_required()
+    def tick(id, day):
+        h = habits.get(id)
+        if not h or h['owner'] != get_jwt_identity(): abort(404)          # do not tell that it exists
+        h['days'].append(day); return '', 204
+    return app
+
+web = create_safe_app().test_client()
+H = {n: {'Authorization': 'Bearer ' + web.post('/api/login', json={'name': n, 'pw': p}).get_json()['token']} for n, p in [('asha', 'pw1'), ('ravi', 'pw2')]}
+for n, x in [('asha', 'walk'), ('asha', 'read'), ('ravi', 'tea')]: web.post('/api/habits', json={'name': x}, headers=H[n])
+print(len(web.get('/api/habits', headers=H['ravi']).get_json()), web.put('/api/habits/1/days/2026-03-05', headers=H['ravi']).status_code, web.get('/api/habits').status_code)</code></pre>
+<pre class="out"><code>1 404 401</code></pre><p>404 instead of 403 hides that this number exists. Both are defensible.</p></details>
+</section>
+<section id="page2">
+<h2>The page</h2>
+<h3 id="t5">Task 5: a component</h3>
+<p><code>habit-row</code> gets a habit and the last 7 days, shows the name, 7 boxes and the streak, and emits <code>toggle</code> with the day. It changes nothing itself. The habit has the days 2, 3 and 4 March, today is 5 March. Which number does the row show as streak?</p>
+{{Q:t5}}
+<h3 id="t6">Task 6: load, and be quick</h3>
+<p>At the start the page loads the habits (loading, error, empty, data). At a click the box changes <b>at once</b>, then the request is sent, and if it fails, the box jumps back and a message appears. A user clicks one box five times quickly while the server is off. In which state is the box in the end, compared with the beginning, if each failure takes back its own click?</p>
+{{Q:t6}}
+<h3 id="t7">Task 7: remember without a network</h3>
+<p>Save the last known habits in localStorage. At the start show them first, then load. Why is that no danger here, but would be with an account balance?</p>
+{{Q:t7}}
+<h3 id="whole">The whole page</h3>
+<p>Here it is, with a pretended server in the page. Switch the server off and click.</p>
+<div class="demo" id="d-app"><h4>Habits</h4><p class="hint">Read the code from top to bottom, then change something.</p><div class="body"></div></div>
+</section>
+<section id="behind">
+<h2>Behind the scenes</h2>
+<h3 id="t8">Task 8: a reminder in the evening</h3>
+<p>At 20:00 every user who has not ticked anything today gets a mail. Which processes do you need besides Flask and Redis? Write the entry for the schedule. What happens with <code>crontab(hour=20)</code>?</p>
+{{Q:t8}}
+<details class="more"><summary>Solution</summary><pre><code>cel.conf.beat_schedule = {'remind': {'task': 'app.remind_all', 'schedule': crontab(hour=20, minute=0)}}
+cel.conf.timezone = 'Asia/Kolkata'
+
+@cel.task
+def remind_all():
+    for id in ids_without_tick(date.today()): remind.delay(id)
+
+@cel.task(bind=True, max_retries=3)
+def remind(self, id): ...            # one mail, tried again if it fails</code></pre><p>A worker and one beat. Without the minute, the task would run 60 times between 20:00 and 20:59.</p></details>
+<h3 id="t9">Task 9: a statistic that is slow</h3>
+<p>"All users together have walked on ... days" takes 3 s to calculate and may be ten minutes old. It is asked 50 times per minute. How many times per <b>hour</b> is it calculated with <code>@cache.cached(timeout=600)</code>, about?</p>
+{{Q:t9}}
+<details class="more"><summary>Solution</summary><p>Once every ten minutes, so about 6 times instead of 3000. Take Redis as the cache if several workers are running. This number is the same for all users, so the path is enough as a key.</p></details>
+</section>
+<section id="kit">
+<h2>What to know by heart</h2>
+<h3 id="order">The order of work</h3>
+<ol class="steps"><li>Data: what does one thing look like?</li><li>Rules as plain functions, tested without a page.</li><li>API: addresses, methods, codes, owner of each thing.</li><li>Components: props down, events up. Shared state in one place.</li><li>Four faces of each request.</li><li>Slow and timed things into a queue, expensive ones into a cache.</li><li>Before going live: origins, headers, packages, no secrets in the JavaScript.</li></ol>
+<h3 id="traps">Where time is lost</h3>
+<ul><li>A missing <code>await</code>.</li><li>Not checking <code>r.ok</code>.</li><li>Text from a field or an address used as a number.</li><li>New keys in Vue 2, and data that are no function.</li><li>The same component with another address: <code>created</code> does not run again.</li><li>A worker that was not restarted.</li></ul>
+{{M:traps}}
+{{Q:trap}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

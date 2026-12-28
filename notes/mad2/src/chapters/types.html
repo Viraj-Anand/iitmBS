@@ -1,0 +1,126 @@
+<!-- Out of syllabus. Sources: TypeScript handbook. All messages come from the TypeScript compiler in strict mode. Examples own. -->
+<section id="why2">
+<h2>Mistakes found while typing</h2>
+<h3 id="idea2">JavaScript with types</h3>
+<p><b>TypeScript</b> is JavaScript plus notes about what kind of value belongs where. A checker reads them and complains <b>before</b> the program runs. Then all types are removed, and ordinary JavaScript is left. At run time they do not exist.</p>
+<pre data-ts><code>type Tea = { name: string; price: number; shop?: string };
+function total(teas: Tea[], n = 1): number {
+  return teas.reduce((s, t) => s + t.price, 0) * n;
+}
+total([{ name: 'Assam', price: '20' }]);
+total([{ name: 'Masala' }]);
+const t: Tea = { name: 'Nilgiri', price: 30 };
+t.shop.toUpperCase();
+t.colour = 'green';
+const x = total([t]) + '!';
+x.toFixed(2);</code></pre>
+<pre class="out"><code>line 5: Type 'string' is not assignable to type 'number'.
+line 6: Property 'price' is missing in type '{ name: string; }' but required in type 'Tea'.
+line 8: 't.shop' is possibly 'undefined'.
+line 9: Property 'colour' does not exist on type 'Tea'.
+line 11: Property 'toFixed' does not exist on type 'string'. Did you mean 'fixed'?</code></pre>
+<p>Five faults, without running a line. The one with <code>shop?</code> is worth most: the question mark says "may be missing", and the checker insists that you deal with it.</p>
+{{M:idea2}}
+{{Q:when}}
+{{Q:opt}}
+</section>
+<section id="basics">
+<h2>The most useful types</h2>
+<h3 id="ty">Writing types</h3>
+<div class="scroll"><table><thead><tr><th>Type</th><th>Means</th></tr></thead><tbody><tr><td><code>string, number, boolean</code></td><td>small letters</td></tr><tr><td><code>number[]</code>, <code>Array&lt;number&gt;</code></td><td>a list of numbers</td></tr><tr><td><code>[string, number]</code></td><td>exactly two entries</td></tr><tr><td><code>'S' | 'M' | 'L'</code></td><td>one of these texts</td></tr><tr><td><code>string | null</code></td><td>text or nothing</td></tr><tr><td><code>(n: number) =&gt; string</code></td><td>a function</td></tr><tr><td><code>Record&lt;string, number&gt;</code></td><td>an object used as a table</td></tr><tr><td><code>unknown</code></td><td>could be anything, check before use</td></tr><tr><td><code>any</code></td><td>switches the checking off</td></tr></tbody></table></div>
+<p>Often you need not write anything: from <code>const n = 5</code> the checker knows the type. Write types for parameters, for data from outside, and where it helps the reader. <code>interface Tea { ... }</code> is another way to name an object type, and can be extended.</p>
+{{M:ty}}
+{{Q:union}}
+{{Q:anyq}}
+<h3 id="nar">Narrowing</h3>
+<pre data-ts><code>type State = { kind: 'loading' } | { kind: 'error'; message: string } | { kind: 'done'; teas: string[] };
+function show(s: State): string {
+  switch (s.kind) {
+    case 'loading': return '...';
+    case 'error': return 'Sorry: ' + s.message;      // here s has a message
+    case 'done': return s.teas.join(', ');           // and here teas
+  }
+}
+console.log(show({ kind: 'done', teas: ['Assam', 'Masala'] }), show({ kind: 'error', message: 'no net' }));
+function len(x: string | string[] | null) { return x ? x.length : 0; }
+console.log(len('tea'), len(['a']), len(null));</code></pre>
+<pre class="out"><code>Assam, Masala Sorry: no net
+3 1 0</code></pre>
+<p>After a check, the type gets narrower. With such a <b>union with a label</b> impossible states cannot even be written: "loading and with an error" does not exist.</p>
+{{M:nar}}
+{{Q:label}}
+<h3 id="gen">Generics</h3>
+<pre data-ts><code>function first&lt;T&gt;(a: T[]): T | undefined { return a[0]; }
+const n = first([3, 4]), s = first(['x']);
+n.toFixed(1);
+s?.toUpperCase();
+async function get&lt;T&gt;(url: string): Promise&lt;T&gt; { return (await fetch(url)).json(); }
+type Tea = { id: number; name: string };
+async function run() { const teas = await get&lt;Tea[]&gt;('/api/teas'); teas[0].nme; }</code></pre>
+<pre class="out"><code>line 3: 'n' is possibly 'undefined'.
+line 7: Property 'nme' does not exist on type 'Tea'. Did you mean 'name'?</code></pre>
+<p><code>T</code> is a placeholder for a type: what goes in comes out. But careful with the last one: <code>get&lt;Tea[]&gt;</code> is only a <b>claim</b>. If the server sends something else, nobody notices. Check data from outside at run time, by hand or with a library such as Zod.</p>
+{{M:gen}}
+{{Q:claim}}
+<adv><h3 id="util">Types from types</h3><p>From one type you can make others: <code>Partial&lt;Tea&gt;</code> (all may be missing), <code>Pick&lt;Tea, 'id'&gt;</code>, <code>Omit&lt;Tea, 'id'&gt;</code> (for new ones that have no id yet), <code>keyof Tea</code>, <code>ReturnType&lt;typeof f&gt;</code>. And with <code>as const</code>, a list of values becomes the source: <code>const SIZES = ['S', 'M', 'L'] as const; type Size = typeof SIZES[number];</code>. One truth, for code and checker.</p></adv>
+</section>
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">Does the checker complain?</h3>
+<p>Go through the lines. Which ones are refused?</p>
+<pre><code>let size: 'S' | 'L' = 'S';
+size = 'L';                          // 1
+size = 'M';                          // 2
+const list: number[] = [];
+list.push('4');                      // 3
+const word = document.querySelector('#x').textContent;      // 4
+const cup = { ml: 200 }; cup.ml = 250;                      // 5</code></pre>
+<details class="more"><summary>Solution, checked</summary><pre data-ts><code>let size: 'S' | 'L' = 'S';
+size = 'L';                          // 1
+size = 'M';                          // 2
+const list: number[] = [];
+list.push('4');                      // 3
+const word = document.querySelector('#x').textContent;      // 4
+const cup = { ml: 200 }; cup.ml = 250;                      // 5</code></pre>
+<pre class="out"><code>line 3: Type '"M"' is not assignable to type '"S" | "L"'.
+line 5: Argument of type 'string' is not assignable to parameter of type 'number'.
+line 6: Object is possibly 'null'.</code></pre><p>2, 3 and 4. In 4, <code>querySelector</code> may give null.</p></details>
+{{Q:p_lines}}
+<h3 id="p-prop">Types in a component</h3>
+<p>Write the props of a tea card in Vue 3: name (text), price (number), size S or L (may be missing).</p>
+<details class="more"><summary>Solution</summary><pre><code>&lt;script setup lang="ts"&gt;
+const props = defineProps&lt;{ name: string; price: number; size?: 'S' | 'L' }&gt;()
+const emit = defineEmits&lt;{ buy: [price: number] }&gt;()
+&lt;/script&gt;</code></pre></details>
+{{Q:p_prop}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>What does TypeScript give a team?</summary><p>"It finds typing errors and forgotten nulls while writing, the editor can complete and rename safely, and types are documentation that cannot go out of date."</p></details>
+<details class="more"><summary>What does it not give?</summary><p>"No protection at run time. Data from a server or a form still have to be checked. And correct types do not mean correct logic, so tests are still needed."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

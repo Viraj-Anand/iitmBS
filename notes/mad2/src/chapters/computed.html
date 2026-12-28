@@ -1,0 +1,111 @@
+<!-- Sources: slides week 4 (class binding, computed properties, watcher, MVVM, how reactivity works). Vue 2.7, checked in Chromium. Examples own. -->
+<section id="three">
+<h2>Three ways to react</h2>
+<h3 id="comp">Computed, method, watcher</h3>
+<div class="scroll"><table><thead><tr><th></th><th>computed</th><th>method</th><th>watch</th></tr></thead><tbody><tr><td>Use</td><td>a value made from others</td><td>do something, at a click</td><td>do something when a value changes</td></tr><tr><td>In the template</td><td><code>{{ total }}</code>, no brackets</td><td><code>{{ total() }}</code></td><td>not used there</td></tr><tr><td>Runs</td><td>only if something it uses has changed</td><td>at each drawing</td><td>after the change</td></tr><tr><td>Returns</td><td>must return a value</td><td>may</td><td>nothing</td></tr></tbody></table></div>
+<p>A computed value is <b>cached</b>. If the page draws three times and nothing it depends on has changed, it is worked out once. A method is worked out each time.</p>
+<div class="demo" id="d-cmp"><h4>Who works how often?</h4><p class="hint">Change the numbers or an unrelated value and count.</p><div class="body"></div></div>
+<pre><code>computed: {
+  total() { return this.price * this.n; }
+},
+methods: {
+  add() { this.n++; }
+},
+watch: {
+  n(now, before) { console.log(before, '→', now); }
+}</code></pre>
+{{M:comp}}
+{{Q:brackets}}
+{{Q:cache}}
+{{Q:which}}
+<h3 id="wat">Watchers in detail</h3>
+<ul><li>The watcher gets <b>new, old</b>, in this order. It does not run at the start, unless you say <code>immediate: true</code>.</li><li>Several changes in one moment give <b>one</b> call, with the last value.</li><li>For objects and lists, <code>deep: true</code> also looks inside. New and old value are then the same object.</li><li>A single key can be watched with <code>'user.name'(v) { ... }</code>.</li></ul>
+<p>If a watcher only calculates another value, it should be a computed one. Watchers are for <b>effects</b>: save, ask a server, start a timer.</p>
+{{M:wat}}
+{{Q:once}}
+{{Q:deepq}}
+</section>
+<section id="styl">
+<h2>Classes and styles</h2>
+<h3 id="klass">Binding classes</h3>
+<pre><code>&lt;p class="box" :class="{ red: n &lt; 0, big: isBig }"&gt;      names whose value is true
+&lt;p :class="[kind, n &gt; 5 ? 'hot' : 'cold']"&gt;             a list of names
+&lt;p :style="{ fontSize: size + 'px', color }"&gt;             styles, without hyphen</code></pre>
+<p>Fixed <code>class</code> and <code>:class</code> are joined. In the object, the <b>key</b> is the name of the class, in the list the <b>value</b> of a variable is. A class name with a hyphen needs quotation marks: <code>{ 'is-new': fresh }</code>.</p>
+{{M:klass}}
+{{Q:clsobj}}
+</section>
+<section id="how">
+<h2>How Vue notices</h2>
+<h3 id="react">Getters and setters</h3>
+<p>Vue 2 walks through <code>data</code> at the start and turns each key into a getter and a setter. While the page is drawn, the getter notes: this place uses <code>n</code>. When <code>n</code> is set, the setter tells all who have been noted. In 20 lines:</p>
+<pre data-js><code>let active = null;
+function reactive(o) {
+  for (const k of Object.keys(o)) {
+    let v = o[k]; const users = new Set();
+    Object.defineProperty(o, k, {
+      get() { if (active) users.add(active); return v; },
+      set(x) { if (x === v) return; v = x; users.forEach(f => f()); }
+    });
+  }
+  return o;
+}
+function effect(f) { active = f; f(); active = null; }
+
+const d = reactive({ price: 20, n: 1, note: '' });
+effect(() => console.log('total', d.price * d.n));
+d.n = 3;
+d.note = 'nobody uses this';
+d.price = 25;
+d.tax = 5;               // added later: no setter, nobody notices</code></pre>
+<pre class="out"><code>total 20
+total 60
+total 75</code></pre>
+<p>That explains the rules of Vue 2:</p>
+<ul><li>A key that is <b>added later</b> is not reactive. Use <code>Vue.set(this.user, 'age', 30)</code>, or put it into <code>data</code> from the start.</li><li><code>this.list[0] = 'x'</code> and <code>this.list.length = 0</code> are not noticed. Use <code>splice</code> or a new list. <code>push, pop, shift, unshift, splice, sort, reverse</code> are noticed, because Vue wraps them.</li></ul>
+<p>The pattern is called <b>MVVM</b>: model (the data), view (the page), and between them the <b>view model</b>, the Vue instance, that keeps both in step. In MVC a controller does this by hand.</p>
+{{M:react}}
+{{Q:later}}
+{{Q:listset}}
+{{Q:mvvm}}
+<adv><h3 id="setc">Computed values you can write to</h3><p>A computed value can have a setter: <code>full: { get() { return this.a + ' ' + this.b; }, set(v) { [this.a, this.b] = v.split(' '); } }</code>. So <code>v-model="full"</code> works. The same form is the clean way to bind a field to a store or to a prop: <code>get</code> reads it, <code>set</code> sends an event.</p></adv>
+</section>
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What is on the page?</h3>
+<div class="demo" id="d-l3"><h4>Who reacts?</h4><p class="hint">Follow the change: computed first, then watchers, then the page.</p><div class="body"></div></div>
+<h3 id="p-bill">A bill</h3>
+<p>Data: a list with price and number, and a discount code. Shown are the sum, the discount (10% from ₹200 on, or with the code TEA) and the rest. When the code is entered, it should be sent to the server. What is computed, what is watched?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li><code>sum</code>: computed from the list.</li><li><code>discount</code>: computed from sum and code.</li><li><code>rest</code>: computed from both. Chains are fine.</li><li>Only the code is watched, because sending is an effect. Better still with a debounce.</li></ol></details>
+{{Q:p_bill}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Computed or method?</summary><p>"Computed for values that follow from other values: it is cached and reads like data. A method for actions, or if I need an argument."</p></details>
+<details class="more"><summary>Explain reactivity in two sentences.</summary><p>"While drawing, the framework notes which data are read. When one of them is set, it runs again exactly what has read it."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

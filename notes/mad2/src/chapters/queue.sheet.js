@@ -1,0 +1,4 @@
+const mem={block:'One worker, one guest.',give:'Note it, say 202, work later.',brok:'In less than out, or it grows.',kinds:'Queue: one gets it. Pub/sub: all who listen.'};
+module.exports={mem,sheet:[['Queues',[['Last answer','n requests, w threads','\\lceil n/w\\rceil\\cdot t','block','block'],['Accepted','not yet done','202','give','give'],['Stable','in less than out','\\lambda<w\\mu','brok','brok'],['Growth','per second','\\lambda-w\\mu','brok','brok'],['Workers','t seconds per task','w\\ge\\lambda t','brok','brok']]]],
+mistakes:['Long work inside a request.','Taking a queue for a cure of overload.','Tasks that must not be repeated.','Redis pub/sub for important messages.'],
+map:['Queues',[['l','Slow requests','slow',[['one waiter','block'],['give it away','give']]],['r','Messages','mq',[['broker','brok'],['kinds','kinds']]],['l','Practice','practice',[['after the bell','p-rush']]]]]};

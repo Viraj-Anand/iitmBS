@@ -1,0 +1,109 @@
+<!-- Sources: slides week 1 and 2 (functions, notation, closures, objects, this, bind). Run in node. Examples own. -->
+<section id="write">
+<h2>Functions are values</h2>
+<h3 id="forms">Ways to write one</h3>
+<pre data-js><code>function add(a, b = 10) { return a + b; }            // declaration
+const sub = function (a, b) { return a - b; };        // expression
+const mul = (a, b) => a * b;                          // arrow: returns the value
+const box = n => ({ size: n });                       // an object needs brackets
+const none = n => { n * 2; };                         // braces without return
+console.log(add(1), add(1, 2), add(1, 2, 3), sub(5, 2), mul(3, 4), box(1), none(4));
+const all = (first, ...rest) => rest.length;
+console.log(all(1, 2, 3, 4), Math.max(...[3, 9, 4]));
+(function () { console.log('run at once'); })();
+const twice = f => x => f(f(x));                       // takes and gives functions
+console.log(twice(x => x + 3)(10));</code></pre>
+<pre class="out"><code>11 3 3 3 12 { size: 1 } undefined
+3 9
+run at once
+16</code></pre>
+<p>Too few arguments are <code>undefined</code>, too many are ignored. A function without <code>return</code> gives <code>undefined</code>. The form in brackets that is called at once is an <b>IIFE</b>: it was the old way to keep names out of the global space.</p>
+{{M:forms}}
+{{Q:arrow}}
+{{Q:args}}
+<h3 id="clo">Closures</h3>
+<p>A function remembers the names around the place where it was <b>written</b>. It takes them along, even when the outer function has long finished.</p>
+<pre data-js><code>function counter(start = 0) {
+  let n = start;
+  return { up: () => ++n, now: () => n };
+}
+const a = counter(), b = counter(10);
+a.up(); a.up(); b.up();
+console.log(a.now(), b.now(), a.n);</code></pre>
+<pre class="out"><code>2 11 undefined</code></pre>
+<p>Each call of <code>counter</code> creates a new <code>n</code>. From outside nobody can reach it, only through the two functions. That is a private variable.</p>
+<div class="demo" id="d-clo"><h4>Two backpacks</h4><p class="hint">Each counter carries its own n. Click and watch.</p><div class="body"></div></div>
+{{M:clo}}
+{{Q:own}}
+{{Q:lex}}
+</section>
+<section id="thiss">
+<h2>this</h2>
+<h3 id="how">It depends on the call</h3>
+<div class="scroll"><table><thead><tr><th>Call</th><th>this is</th></tr></thead><tbody><tr><td><code>obj.f()</code></td><td><code>obj</code>, what stands before the point</td></tr><tr><td><code>f()</code></td><td><code>undefined</code> in strict mode, otherwise the global object</td></tr><tr><td><code>f.call(x, 1, 2)</code>, <code>f.apply(x, [1, 2])</code></td><td><code>x</code>, called at once</td></tr><tr><td><code>f.bind(x)</code></td><td>a new function that always has <code>x</code></td></tr><tr><td><code>new F()</code></td><td>the new object</td></tr><tr><td>arrow function</td><td>none of its own: that of the surrounding code</td></tr></tbody></table></div>
+<pre data-js><code>'use strict';
+const cup = { size: 'S', tell() { return this ? this.size : 'lost'; }, arrow: () => typeof this };
+const loose = cup.tell;                                // without calling it
+console.log(cup.tell(), loose(), loose.call({ size: 'L' }), loose.bind({ size: 'M' })());
+console.log(cup.arrow());
+const team = { name: 'Red', who: ['Asha', 'Ravi'],
+  bad() { return this.who.map(function (w) { return w + (this ? this.name : '?'); }); },
+  good() { return this.who.map(w => w + this.name); } };
+console.log(team.bad(), team.good());</code></pre>
+<pre class="out"><code>S lost L M
+object
+[ 'Asha?', 'Ravi?' ] [ 'AshaRed', 'RaviRed' ]</code></pre>
+<p>So: methods with the short form <code>tell() {}</code>, and arrows for the small functions <b>inside</b> them. An arrow as a method is a mistake, because it does not see the object.</p>
+{{M:how}}
+{{Q:dot}}
+{{Q:bind}}
+{{Q:cba}}
+<adv><h3 id="deb">Closures at work: debounce</h3><p>A search field should ask the server only when you stop typing. The timer lives in a closure:</p><pre><code>function debounce(f, ms) {
+  let t;
+  return (...a) => { clearTimeout(t); t = setTimeout(() => f(...a), ms); };
+}
+field.addEventListener('input', debounce(search, 300));</code></pre><p>Each letter cancels the last timer. Only after 300 ms of silence does <code>search</code> run, with the newest text. Its sister <b>throttle</b> lets a call through at most every so many milliseconds, good for scrolling.</p></adv>
+</section>
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-t2"><h4>Who is this?</h4><p class="hint">Look at the call, not at the place where the function is written.</p><div class="body"></div></div>
+<h3 id="p-once">Only once</h3>
+<p>Write <code>once(f)</code>: a function that calls <code>f</code> at the first call and afterwards only repeats the first result.</p>
+<details class="more"><summary>Solution</summary><pre data-js><code>const once = f => { let done = false, r; return (...a) => { if (!done) { r = f(...a); done = true; } return r; }; };
+const start = once(x => { console.log('working'); return x * 2; });
+console.log(start(4), start(9), start(1));</code></pre>
+<pre class="out"><code>working
+8 8 8</code></pre></details>
+{{Q:p_once}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>What is a closure?</summary><p>"A function together with the variables that surrounded it when it was created. I use it for private data and for functions that need a memory, like a debounce."</p></details>
+<details class="more"><summary>What is the difference between an arrow and a normal function?</summary><p>"An arrow has no this, no arguments object, and cannot be used with new. That makes it right for callbacks inside methods, and wrong as a method."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

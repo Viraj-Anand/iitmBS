@@ -1,0 +1,84 @@
+<!-- Sources: slides week 12 (cookies, CORS, content security policy, secure contexts, sandbox); Fetch standard; flask-cors. Run. Examples own. -->
+<section id="orig">
+<h2>Same origin</h2>
+<h3 id="three">Scheme, host, port</h3>
+<p>Two addresses have the same <b>origin</b> if scheme, host and port are equal. The path does not count. Compared with <code>https://shop.example/a</code>:</p>
+<div class="scroll"><table><thead><tr><th>Address</th><th>Same?</th><th>Why</th></tr></thead><tbody><tr><td><code>https://shop.example/b?x=1</code></td><td>yes</td><td>only path and query differ</td></tr><tr><td><code>http://shop.example/a</code></td><td>no</td><td>scheme</td></tr><tr><td><code>https://api.shop.example/a</code></td><td>no</td><td>host</td></tr><tr><td><code>https://shop.example:8443/a</code></td><td>no</td><td>port</td></tr><tr><td><code>https://shop.example:443/a</code></td><td>yes</td><td>443 is the default</td></tr></tbody></table></div>
+<p>The <b>same-origin policy</b> of the browser: a script may <b>read</b> answers only from its own origin. Otherwise any page could read your mail in another tab, with your cookies. Pictures, styles and scripts from elsewhere may be shown and run, and forms may be sent there. Only reading is forbidden.</p>
+{{M:three}}
+{{Q:same}}
+{{Q:read}}
+</section>
+<section id="cors">
+<h2>CORS</h2>
+<h3 id="allow">The server gives permission</h3>
+<p>Your Vue app runs at <code>localhost:5173</code>, Flask at <code>localhost:5000</code>: two ports, two origins. The API must say who may read:</p>
+<pre data-py><code>from flask import Flask
+from flask_cors import CORS
+app = Flask(__name__)
+CORS(app, resources={r'/api/*': {'origins': 'http://localhost:5173'}}, supports_credentials=True)
+@app.route('/api/teas', methods=['GET', 'PUT'])
+def teas(): return ['Assam']
+web = app.test_client()
+def show(r): print(r.status_code, {k: v for k, v in r.headers.items() if k.startswith('Access')})
+show(web.get('/api/teas', headers={'Origin': 'http://localhost:5173'}))
+show(web.get('/api/teas', headers={'Origin': 'http://evil.example'}))
+show(web.options('/api/teas', headers={'Origin': 'http://localhost:5173', 'Access-Control-Request-Method': 'PUT', 'Access-Control-Request-Headers': 'content-type'}))</code></pre>
+<pre class="out"><code>200 {'Access-Control-Allow-Origin': 'http://localhost:5173', 'Access-Control-Allow-Credentials': 'true'}
+200 {}
+200 {'Access-Control-Allow-Origin': 'http://localhost:5173', 'Access-Control-Allow-Credentials': 'true', 'Access-Control-Allow-Headers': 'content-type', 'Access-Control-Allow-Methods': 'DELETE, GET, HEAD, OPTIONS, PATCH, POST, PUT'}</code></pre>
+<p>Look at the second answer: status 200. The server <b>did answer</b>. The browser gets it, does not find the permission, and hides it from the script: "blocked by CORS policy". So the request has reached the server and may have had an effect.</p>
+<p>CORS is a rule for <b>browsers</b>. <code>curl</code>, Python or another server ignore it. It protects users, not your API.</p>
+{{M:allow}}
+{{Q:who}}
+{{Q:curl}}
+<h3 id="pre">First a question: the preflight</h3>
+<p><b>Simple</b> requests go out directly: GET, HEAD, POST with form data or plain text, and no special headers. For everything else (<b>PUT, DELETE, PATCH, JSON, an Authorization header</b>) the browser first sends <code>OPTIONS</code>: "may I?" Only after a yes does the real request follow. <code>Access-Control-Max-Age</code> lets it remember the answer.</p>
+<div class="demo" id="d-cors"><h4>Does the script get the answer?</h4><p class="hint">Choose page, request and the header of the server.</p><div class="body"></div></div>
+<p><b>With cookies</b>: the script must say <code>fetch(url, { credentials: 'include' })</code>, the server <code>Access-Control-Allow-Credentials: true</code>, and the origin must be named. A star <code>*</code> is then not allowed.</p>
+{{M:pre}}
+{{Q:opt}}
+{{Q:cred}}
+<h3 id="around">Do without it</h3>
+<p>If page and API have the same origin, there is no CORS at all. In development the build tool passes requests on: in Vite <code>server: { proxy: { '/api': 'http://localhost:5000' } }</code>. In production nginx does the same. And never answer <code>*</code> only to make the message go away, if the API is not meant for everybody.</p>
+{{M:around}}
+{{Q:prox}}
+<adv><h3 id="csp">What may this page load?</h3><p>CORS decides who may read my answers. <b>Content-Security-Policy</b> decides what <b>my page</b> may load and run: <code>Content-Security-Policy: default-src 'self'; img-src *; script-src 'self' https://cdn.example</code>. Inline scripts are then forbidden too, and that stops most XSS. Start with <code>Content-Security-Policy-Report-Only</code> and read what would break. An <code>iframe</code> with <code>sandbox</code> limits foreign content in a similar way. The small pages in these notes run in exactly such a frame.</p></adv>
+</section>
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-msg">Read the message</h3>
+<p>"Access to fetch at 'https://api.shop.example/cart' from origin 'https://shop.example' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present." What happened, and where do you repair it?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Two origins: the host differs.</li><li>"Preflight": the request was not simple, perhaps JSON or a token.</li><li>The answer to OPTIONS had no permission. Often the login check has answered 401 to it, because OPTIONS carries no token.</li><li>Repair at the <b>server</b>: allow this origin, and let OPTIONS through before the login check. In the script nothing can be done.</li></ol></details>
+{{Q:p_msg}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>What is CORS?</summary><p>"A way for a server to tell browsers which foreign pages may read its answers. It relaxes the same-origin policy, it does not add protection to the server."</p></details>
+<details class="more"><summary>It works with curl, but not in the browser. Why?</summary><p>"curl knows no origins. The browser misses the permission in the answer. I look at the OPTIONS request in the Network tab."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

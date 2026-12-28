@@ -1,0 +1,99 @@
+<!-- Sources: slides week 7 (state management pattern, hierarchy, Flux, Redux, Elm, Vuex: mutations, actions, getters, modules). Vuex 3, checked in Chromium and node. Examples own. -->
+<section id="prob">
+<h2>Who owns the cart?</h2>
+<h3 id="far">State far apart</h3>
+<p>The cart is shown at the top right, filled in the list, and paid at the bottom. With props and events the state would have to live in the common ancestor and be handed through many components that do not need it. A global variable would be easy, but then anybody can change it at any time, and nobody knows who did.</p>
+<p>The way out: <b>one</b> store for shared state, that everybody can read, but that can only be changed in fixed ways. The idea comes from <b>Flux</b> and <b>Redux</b> (React) and the language <b>Elm</b>. Data flow in one direction:</p>
+<div class="key">$$\text{page}\to\text{action}\to\text{mutation}\to\text{state}\to\text{page}$$</div>
+{{M:far}}
+{{Q:why}}
+</section>
+<section id="vx">
+<h2>Vuex</h2>
+<h3 id="parts">Five parts</h3>
+<pre><code>const store = new Vuex.Store({
+  state: { items: [], user: null },
+  getters: {
+    count: s =&gt; s.items.length,
+    byKind: s =&gt; kind =&gt; s.items.filter(x =&gt; x.kind === kind)
+  },
+  mutations: {
+    add(state, item) { state.items.push(item); }
+  },
+  actions: {
+    async load({ commit }, id) {
+      const r = await fetch('/api/teas/' + id);
+      commit('add', await r.json());
+    }
+  }
+});
+new Vue({ el: '#app', store });</code></pre>
+<div class="scroll"><table><thead><tr><th>Part</th><th>Like</th><th>Call</th><th>Rule</th></tr></thead><tbody><tr><td>state</td><td>data</td><td><code>&#36;store.state.items</code></td><td>read only from outside</td></tr><tr><td>getter</td><td>computed</td><td><code>&#36;store.getters.count</code></td><td>cached, no brackets</td></tr><tr><td>mutation</td><td>the only door</td><td><code>&#36;store.commit('add', x)</code></td><td>must be <b>synchronous</b></td></tr><tr><td>action</td><td>method</td><td><code>&#36;store.dispatch('load', 7)</code></td><td>may wait, changes state only by commit</td></tr><tr><td>module</td><td>a room</td><td><code>&#36;store.state.cart.items</code></td><td>divides a large store</td></tr></tbody></table></div>
+<p>Both, commit and dispatch, take <b>one</b> further value, the <b>payload</b>. If you need more, pass an object. <code>dispatch</code> returns a promise, <code>commit</code> nothing.</p>
+<div class="demo" id="d-vx"><h4>A cart for three components</h4><p class="hint">Click and read the log of mutations. Then change the code.</p><div class="body"></div></div>
+{{M:parts}}
+{{Q:door}}
+{{Q:payload}}
+{{Q:getq}}
+<h3 id="sync">Why must mutations be synchronous?</h3>
+<p>The developer tools write down each mutation with the state before and after. So you can go back in time. If a mutation waited for a server, the note would be written before the change happens, and the history would be wrong. Therefore the double work: the action waits, the mutation changes.</p>
+{{M:sync}}
+{{Q:asyncq}}
+{{Q:orderq}}
+<h3 id="helpers">Short forms</h3>
+<pre><code>computed: { ...mapState(['user']), ...mapGetters(['count']) },
+methods: { ...mapMutations(['add']), ...mapActions({ fetchTea: 'load' }) }</code></pre>
+<p>Fields with <code>v-model</code> must not write into the state directly. Take a computed value with <code>get</code> and <code>set</code>, and commit in <code>set</code>. Modules can be <code>namespaced: true</code>, then the names become <code>cart/add</code>. Without it, all modules share their names, and two mutations called <code>add</code> would both run.</p>
+{{M:helpers}}
+{{Q:vmod}}
+{{Q:ns}}
+</section>
+<section id="when">
+<h2>When is it worth it?</h2>
+<h3 id="need">Not everything belongs in the store</h3>
+<ul><li>Text in a search field, an open menu: into the component.</li><li>Parent and child: props and events.</li><li>Shared by distant parts, or needed after a change of page: into the store.</li></ul>
+<p>A reload empties the store. It is memory, not storage. The successor of Vuex is called <b>Pinia</b>: no mutations any more, less to write. You will meet it in the chapter on Vue 3.</p>
+{{M:need}}
+{{Q:whereq}}
+{{Q:reload}}
+<adv><h3 id="opt">Optimistic changes</h3><p>When somebody clicks a heart, it should turn red at once, not after the answer of the server. So the action commits first, then sends, and takes it back if the server refuses: <code>commit('like', id); try { await send(id); } catch { commit('unlike', id); }</code>. It feels fast and is right almost always. For payments do not do it.</p></adv>
+</section>
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What is the state?</h3>
+<div class="demo" id="d-t8"><h4>Stores on paper</h4><p class="hint">Which changes are immediate, which come later?</p><div class="body"></div></div>
+<h3 id="p-login">A store for the login</h3>
+<p>Name of the user, a flag "is logged in", an action that asks the server, errors for the form. What is state, getter, mutation, action?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>state: <code>user: null</code>.</li><li>getter: <code>loggedIn: s =&gt; s.user !== null</code>. Do not store it separately.</li><li>mutation: <code>setUser(s, u) { s.user = u }</code>, for login and logout.</li><li>action <code>login({ commit }, form)</code>: ask the server, on success commit, on failure throw.</li><li>The error is shown by the form component, it is nobody else's business.</li></ol></details>
+{{Q:p_login}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>What is the difference between a mutation and an action?</summary><p>"The mutation changes the state, at once. The action does the work before: ask the server, decide, and then commit one or several mutations."</p></details>
+<details class="more"><summary>When would you not use a store?</summary><p>"In small apps, and for state that only one component needs. A store costs code and hides where data come from."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

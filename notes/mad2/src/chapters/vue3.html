@@ -1,0 +1,130 @@
+<!-- Out of syllabus. Sources: Vue 3, Pinia and Vue Router 4 documentation. Run with Vue 3 in Chromium and node. Examples own. -->
+<section id="diff3">
+<h2>From Vue 2 to Vue 3</h2>
+<h3 id="tab">What changes</h3>
+<div class="scroll"><table><thead><tr><th>Vue 2</th><th>Vue 3</th></tr></thead><tbody><tr><td><code>new Vue({ el: '#app', data: {...} })</code></td><td><code>createApp({ data() {...} }).mount('#app')</code></td></tr><tr><td><code>Vue.component, Vue.use</code></td><td><code>app.component, app.use</code>, for this app only</td></tr><tr><td>one outer element</td><td>as many as you like</td></tr><tr><td><code>value</code>, <code>input</code> for v-model</td><td><code>modelValue</code>, <code>update:modelValue</code>, also several: <code>v-model:title</code></td></tr><tr><td><code>beforeDestroy, destroyed</code></td><td><code>beforeUnmount, unmounted</code></td></tr><tr><td>new keys need <code>Vue.set</code></td><td>noticed by themselves (Proxy)</td></tr><tr><td><code>filters</code>, <code>&#36;on</code> as event bus</td><td>gone</td></tr><tr><td><code>v-if</code> and <code>v-for</code> on one element: for first</td><td>if first. Do not combine them</td></tr><tr><td>Vuex, Router 3</td><td>Pinia, Router 4: <code>createRouter({ history: createWebHashHistory(), routes })</code></td></tr></tbody></table></div>
+<p>The Options API with <code>data</code>, <code>computed</code>, <code>methods</code> and <code>watch</code> works on. All you have learned stays useful. Vue 2 itself has had no updates since the end of 2023.</p>
+{{M:tab}}
+{{Q:setq}}
+{{Q:roots}}
+</section>
+<section id="compo">
+<h2>The Composition API</h2>
+<h3 id="refs">ref, reactive, computed</h3>
+<p>Instead of sorting by kind (all data here, all methods there), you sort by <b>subject</b>. In a <code>.vue</code> file:</p>
+<pre><code>&lt;script setup&gt;
+import { ref, computed, watch, onMounted } from 'vue'
+const props = defineProps({ price: Number })
+const emit = defineEmits(['buy'])
+const n = ref(1)
+const total = computed(() =&gt; props.price * n.value)
+watch(n, (now, old) =&gt; console.log(old, now))
+onMounted(() =&gt; console.log('here'))
+&lt;/script&gt;
+&lt;template&gt;&lt;button @click="n++; emit('buy', total)"&gt;{{ total }}&lt;/button&gt;&lt;/template&gt;</code></pre>
+<pre data-js><code>const { ref, reactive, computed, watch, nextTick, toRefs } = require('vue');
+(async () => {
+  const n = ref(1), cup = reactive({ size: 'S', tags: [] });
+  const text = computed(() => n.value + ' x ' + cup.size + ' ' + cup.tags.length);
+  watch(n, (now, old) => console.log('n', old, '->', now));
+  console.log(text.value);
+  n.value++; cup.size = 'L'; cup.tags.push('new'); cup.price = 90;      // new key: noticed
+  console.log(text.value);
+  await nextTick();
+  let { size } = cup;  cup.size = 'M';                                  // loses the connection
+  const kept = toRefs(cup).size;  cup.size = 'XL';
+  console.log(size, kept.value);
+})();</code></pre>
+<pre class="out"><code>1 x S 0
+2 x L 1
+n 1 -&gt; 2
+L XL</code></pre>
+<ul><li><code>ref(x)</code> holds any value. In the script you write <code>.value</code>, in the template not.</li><li><code>reactive(o)</code> is for objects, without <code>.value</code>. Do not take it apart and do not replace it as a whole: the connection is lost.</li><li>There is no <code>this</code>.</li></ul>
+<div class="demo" id="d-v3"><h4>Vue 3 to try out</h4><p class="hint">The same thing in two styles, and a function that can be shared.</p><div class="body"></div></div>
+{{M:refs}}
+{{Q:val}}
+{{Q:destr}}
+<h3 id="use">Composables</h3>
+<p>Logic with state goes into a function whose name begins with <code>use</code>. Every component that calls it gets its own state. That replaces mixins, and you always see where a name comes from:</p>
+<pre><code>function useSeconds() {
+  const s = ref(0);
+  const t = setInterval(() =&gt; s.value++, 1000);
+  onUnmounted(() =&gt; clearInterval(t));
+  return { s };
+}</code></pre>
+{{M:use}}
+{{Q:compq}}
+</section>
+<section id="pin">
+<h2>Pinia</h2>
+<h3 id="pinia">A store without mutations</h3>
+<pre data-js><code>const { createPinia, setActivePinia, defineStore } = require('pinia');
+setActivePinia(createPinia());                                  // in an app: app.use(createPinia())
+const useCart = defineStore('cart', {
+  state: () => ({ items: [] }),
+  getters: { sum: s => s.items.reduce((a, x) => a + x.p, 0) },
+  actions: { async add(x) { await null; this.items.push(x); return this.items.length; } }
+});
+(async () => {
+  const a = useCart(), b = useCart();
+  console.log(await a.add({ n: 'tea', p: 20 }), await b.add({ n: 'cup', p: 90 }));
+  console.log(a === b, a.sum);
+  a.items = []; console.log(b.sum);
+  b.&#36;patch({ items: [{ n: 'pot', p: 400 }] }); console.log(a.sum);
+  a.&#36;reset(); console.log(b.items.length);
+})();</code></pre>
+<pre class="out"><code>1 2
+true 110
+0
+400
+0</code></pre>
+<p>Actions change the state directly and may wait. There are many small stores instead of one large one with modules. The developer tools still record everything. If you take a store apart, use <code>storeToRefs(cart)</code>.</p>
+{{M:pinia}}
+{{Q:mut}}
+{{Q:samest}}
+</section>
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What is shown?</h3>
+<div class="demo" id="d-l10"><h4>Vue 3 on paper</h4><p class="hint">Where is .value needed, and who is still connected?</p><div class="body"></div></div>
+<h3 id="p-move">Translate a component</h3>
+<p>Write in the Composition API: <code>props: ['start'], data() { return { n: this.start } }, computed: { twice() { return this.n * 2 } }, methods: { up() { this.n++ } }</code>.</p>
+<details class="more"><summary>Solution</summary><pre><code>&lt;script setup&gt;
+import { ref, computed } from 'vue'
+const props = defineProps(['start'])
+const n = ref(props.start)
+const twice = computed(() =&gt; n.value * 2)
+const up = () =&gt; { n.value++ }
+&lt;/script&gt;</code></pre></details>
+{{Q:p_move}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Options or Composition API?</summary><p>"Both are fine. Options for small components and beginners. Composition when a component has several subjects or shares logic, and with TypeScript."</p></details>
+<details class="more"><summary>Why did Vue 3 change the reactivity?</summary><p>"Getters and setters see only keys that exist at the start. A Proxy sees every access, so new keys, deleted keys and list places work too."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

@@ -1,0 +1,4 @@
+const mem={idea2:'Checked before, gone when run.',ty:'Unions of texts, ? for missing, never any.',nar:'After a check the type is narrower.',gen:'What goes in comes out. Data from outside are only claimed.'};
+module.exports={mem,sheet:[['TypeScript',[['Object','may be missing: ?','\\texttt{type T = (name: string; shop?: string)}','idea2','idea2'],['One of','texts','\\text{"S" | "M" | "L"}','ty','ty'],['Function','parameters, result','\\texttt{(n: number) => string}','ty','ty'],['Label','narrowing','\\texttt{switch (s.kind)}','nar','nar'],['Placeholder','generic','\\texttt{function first<T>(a: T[]): T}','gen','gen']]]],
+mistakes:['any instead of unknown.','Believing in types of data from outside.','Checking without strict.'],
+map:['TypeScript',[['l','Idea','why2',[['with types','idea2']]],['r','Types','basics',[['writing','ty'],['narrowing','nar'],['generics','gen']]],['l','Practice','practice',[['five lines','prints'],['props','p-prop']]]]]};

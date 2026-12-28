@@ -1,0 +1,106 @@
+<!-- Sources: slides and screencasts weeks 6 and 7 (Vue Router: routes, router-link, router-view, params, nested routes, redirect, hash mode). Vue Router 3, checked in Chromium. Examples own. -->
+<section id="basic">
+<h2>An address for each view</h2>
+<h3 id="routes">Routes, link, view</h3>
+<pre><code>const router = new VueRouter({
+  routes: [
+    { path: '/', component: Home },
+    { path: '/teas/:id', component: Tea, name: 'tea', props: true },
+    { path: '/old', redirect: '/' },
+    { path: '*', component: NotFound }
+  ]
+});
+new Vue({ el: '#app', router });</code></pre>
+<pre><code>&lt;router-link to="/"&gt;Home&lt;/router-link&gt;
+&lt;router-link :to="{ name: 'tea', params: { id: 3 } }"&gt;Tea 3&lt;/router-link&gt;
+&lt;router-view&gt;&lt;/router-view&gt;</code></pre>
+<p><code>router-view</code> is the place where the component of the present address appears. <code>router-link</code> becomes an <code>&lt;a&gt;</code> that changes the address without loading a page. The link to the present address gets the class <code>router-link-active</code>.</p>
+<div class="demo" id="d-rout"><h4>Walk through an app</h4><p class="hint">Use the links or type an address in the line above the page.</p><div class="body"></div></div>
+{{M:routes}}
+{{Q:view}}
+{{Q:star}}
+<h3 id="par">Parameters and query</h3>
+<p>For <code>/teas/7?size=L</code>:</p>
+<div class="scroll"><table><thead><tr><th>Expression</th><th>Value</th></tr></thead><tbody><tr><td><code>this.&#36;route.params.id</code></td><td><code>'7'</code>, always text</td></tr><tr><td><code>this.&#36;route.query.size</code></td><td><code>'L'</code></td></tr><tr><td><code>this.&#36;route.path</code></td><td><code>'/teas/7'</code></td></tr><tr><td><code>this.&#36;route.fullPath</code></td><td><code>'/teas/7?size=L'</code></td></tr></tbody></table></div>
+<p><code>&#36;route</code> is the present address, <code>&#36;router</code> the tool that changes it: <code>this.&#36;router.push('/teas/8')</code>, <code>.replace(...)</code> without an entry in the history, <code>.go(-1)</code> back.</p>
+<p><b>The trap:</b> from <code>/teas/7</code> to <code>/teas/8</code> the same component is <b>reused</b>. <code>created</code> does not run again, and the page shows the old tea. Watch the address, or give the view a key:</p>
+<pre><code>watch: { '&#36;route.params.id': { immediate: true, handler: 'load' } }
+&lt;router-view :key="&#36;route.fullPath"&gt;&lt;/router-view&gt;</code></pre>
+<p>With <code>props: true</code> the parameters arrive as props. Then the component also works without a router, and is easy to test.</p>
+{{M:par}}
+{{Q:type}}
+{{Q:reuse}}
+{{Q:rr}}
+</section>
+<section id="more">
+<h2>Views in views</h2>
+<h3 id="nest">Nested routes</h3>
+<pre><code>{ path: '/user/:name', component: User, children: [
+  { path: '', component: Overview },        //  /user/asha
+  { path: 'posts', component: Posts },      //  /user/asha/posts
+  { path: '/help', component: Help }        //  /help, a slash starts at the root
+] }</code></pre>
+<p>The template of <code>User</code> needs a <code>&lt;router-view&gt;</code> <b>of its own</b>. There the child appears. Without it, the child is matched but never seen.</p>
+{{M:nest}}
+{{Q:childq}}
+{{Q:slash}}
+<h3 id="guard">Guards</h3>
+<p>Some pages are only for users who are logged in:</p>
+<pre><code>router.beforeEach((to, from, next) =&gt; {
+  if (to.matched.some(r =&gt; r.meta.login) &amp;&amp; !store.user) next({ path: '/login', query: { back: to.fullPath } });
+  else next();
+});</code></pre>
+<p><code>next()</code> goes on, <code>next(false)</code> stays, <code>next('/login')</code> goes elsewhere. Call it exactly once, otherwise the page hangs. In a component there is also <code>beforeRouteLeave</code>, for example "You have unsaved changes".</p>
+<p>A guard is <b>no protection of the data</b>. It runs in the browser of the visitor. The server must refuse too.</p>
+{{M:guard}}
+{{Q:guardq}}
+{{Q:nextq}}
+<adv><h3 id="lazy">Load a view only when it is needed</h3><p><code>{ path: '/admin', component: () =&gt; import('./Admin.vue') }</code>: the build tool puts this view into a file of its own, and it is fetched at the first visit. The start page becomes smaller for all who never go there. Combine it with a loading component, because now a click can take a moment.</p></adv>
+</section>
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does the view show?</h3>
+<div class="demo" id="d-l8"><h4>Addresses on paper</h4><p class="hint">First find the route, then the views.</p><div class="body"></div></div>
+<h3 id="p-shop">Routes for a shop</h3>
+<p>Start page, list with a filter by kind, one product with tabs for details and reviews, cart, and an order page only after login. Write the routes.</p>
+<details class="more"><summary>Solution</summary><pre><code>[
+  { path: '/', component: Home },
+  { path: '/products', component: List },                      // ?kind=green
+  { path: '/products/:id', component: Product, props: true, children: [
+    { path: '', component: Details }, { path: 'reviews', component: Reviews } ] },
+  { path: '/cart', component: Cart },
+  { path: '/order', component: Order, meta: { login: true } },
+  { path: '*', component: NotFound }
+]</code></pre><p>The filter is a query: it is optional, and the link can be shared.</p></details>
+{{Q:p_shop}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Why does an app without page loads need addresses?</summary><p>"So that users can save a link, share it, reload and go back. The address is part of the state, only the user can see it."</p></details>
+<details class="more"><summary>params or query?</summary><p>"params for what the page is about, /teas/7. query for optional things such as filter, sorting and page number."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

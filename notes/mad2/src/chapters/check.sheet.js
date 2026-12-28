@@ -1,0 +1,4 @@
+const mem={own:'Errors are computed, shown after blur.',compt:'In and out, not the inside.'};
+module.exports={mem,sheet:[['Forms and tests',[['Errors','from the form','\\texttt{computed: errors()}','own','own'],['May be sent','no keys','\\texttt{Object.keys(errors).length === 0}','own','own'],['Draw in a test','with children; without','\\texttt{mount; shallowMount}','compt','compt'],['Click, wait','then check','\\texttt{await b.trigger("click")}','compt','compt'],['Whole way','real browser','\\text{Cypress, Playwright}','compt','compt']]]],
+mistakes:['Checking only in the browser.','Red fields before typing.','Tests on inner names.','Forgetting await after a click.'],
+map:['Forms and tests',[['l','Forms','forms',[['errors as data','own']]],['r','Tests','tst',[['functions','unit'],['components','compt']]],['l','Practice','practice',[['which message?','prints'],['two passwords','p-pass']]]]]};

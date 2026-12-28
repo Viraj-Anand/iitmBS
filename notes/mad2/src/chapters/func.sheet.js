@@ -1,0 +1,4 @@
+const mem={forms:'Braces need return, objects need brackets.',clo:'A function carries its birthplace in a backpack.',how:'Look left of the point. Arrows have no this.'};
+module.exports={mem,sheet:[['Functions',[['Arrow','returns at once','\\texttt{x => x * 2}','forms','forms'],['Rest, spread','collect, hand out','\\texttt{(...a) => f(...a)}','forms','forms'],['Closure','own n for each call','\\texttt{let n = 0; return () => ++n}','clo','clo'],['Call now','arguments; list','\\texttt{f.call(o, 1, 2); f.apply(o, [1, 2])}','how','how'],['Call later','fixed this','\\texttt{f.bind(o)}','how','how']]]],
+mistakes:['An arrow function as a method.','Passing obj.method as a callback.','Forgetting return inside braces.'],
+map:['Functions',[['l','Writing','write',[['forms','forms'],['closures','clo']]],['r','this','thiss',[['who calls?','how']]],['l','Practice','practice',[['who is this?','prints'],['only once','p-once']]]]]};

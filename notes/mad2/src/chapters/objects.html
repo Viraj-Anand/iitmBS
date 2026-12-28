@@ -1,0 +1,142 @@
+<!-- Sources: slides week 2 (objects, prototype based inheritance, class, modularity, modules, npm, JSON). Run in node. Examples own. -->
+<section id="obj">
+<h2>Objects</h2>
+<h3 id="keys">Keys and values</h3>
+<pre data-js><code>const size = 'L', cup = { size, 'full name': 'Blue cup', wash() { return this.size + ' is clean'; } };
+cup.price = 90; delete cup.size;
+console.log(cup['full name'], cup.size, cup.wash(), 'price' in cup);
+console.log(Object.keys(cup), Object.entries({ a: 1, b: 2 }));
+console.log(cup.owner?.name, cup.owner?.name ?? 'nobody');
+const t = { low: 20, get high() { return this.low * 2; }, set high(v) { this.low = v / 2; } };
+t.high = 100; console.log(t.low, t.high);
+const f = Object.freeze({ n: 1, in: { m: 1 } }); f.n = 5; f.in.m = 5; console.log(f);</code></pre>
+<pre class="out"><code>Blue cup undefined undefined is clean true
+[ 'full name', 'wash', 'price' ] [ [ 'a', 1 ], [ 'b', 2 ] ]
+undefined nobody
+50 100
+{ n: 1, in: { m: 5 } }</code></pre>
+<p>A missing key gives <code>undefined</code>, one step further is an error. <code>?.</code> stops there and gives <code>undefined</code>. A <b>getter</b> looks like a value, but is worked out each time. Vue uses exactly this to notice changes, as you will see.</p>
+{{M:keys}}
+{{Q:opt}}
+{{Q:getset}}
+<h3 id="json">JSON</h3>
+<pre data-js><code>const o = { n: 1, d: new Date(0), u: undefined, f() {}, x: null, big: NaN, list: [undefined, 2] };
+console.log(JSON.stringify(o));
+const back = JSON.parse(JSON.stringify(o));
+console.log(typeof back.d, 'u' in back);
+console.log(JSON.stringify({ a: [1, { b: 2 }] }, null, 2));
+try { JSON.parse("{'a': 1}"); } catch (e) { console.log(e.name); }</code></pre>
+<pre class="out"><code>{"n":1,"d":"1970-01-01T00:00:00&#46;000Z","x":null,"big":null,"list":[null,2]}
+string false
+{
+  "a": [
+    1,
+    {
+      "b": 2
+    }
+  ]
+}
+SyntaxError</code></pre>
+<p>JSON is <b>text</b>. Functions and <code>undefined</code> vanish, dates become text, <code>NaN</code> becomes <code>null</code>.</p>
+{{M:json}}
+{{Q:lost}}
+</section>
+<section id="cls">
+<h2>Inheritance</h2>
+<h3 id="proto">The prototype chain</h3>
+<p>Each object has a hidden link to another one, its <b>prototype</b>. If a key is not found in the object, JavaScript looks in the prototype, then in the prototype of that one, up to <code>null</code>. Writing always happens in the object itself.</p>
+<pre data-js><code>const base = { kind: 'drink', tell() { return 'a ' + this.kind; } };
+const tea = Object.create(base);
+console.log(tea.kind, Object.keys(tea), tea.tell());
+tea.kind = 'tea';                           // a key of its own, hides the other
+console.log(tea.tell(), base.kind, Object.hasOwn(tea, 'tell'));
+delete tea.kind; console.log(tea.kind);
+console.log(Object.getPrototypeOf([]) === Array.prototype);</code></pre>
+<pre class="out"><code>drink [] a drink
+a tea drink false
+drink
+true</code></pre>
+<div class="demo" id="d-proto"><h4>Climb the chain</h4><p class="hint">Ask for a key and follow the search.</p><div class="body"></div></div>
+{{M:proto}}
+{{Q:hide}}
+{{Q:where}}
+<h3 id="klass">class</h3>
+<pre data-js><code>class Tea {
+  static made = 0;
+  #secret = 'cardamom';                     // private
+  constructor(name, price) { this.name = name; this.price = price; Tea.made++; }
+  tell() { return `&#36;{this.name} ₹&#36;{this.price}`; }
+  hint() { return this.#secret[0]; }
+}
+class Iced extends Tea {
+  constructor(name) { super(name, 50); this.ice = 3; }
+  tell() { return super.tell() + ', cold'; }
+}
+const i = new Iced('Lemon');
+console.log(i.tell(), i.hint(), Tea.made, i instanceof Tea, typeof Tea);
+console.log(Object.hasOwn(i, 'tell'), Object.keys(i));</code></pre>
+<pre class="out"><code>Lemon ₹50, cold c 1 true function
+false [ 'name', 'price', 'ice' ]</code></pre>
+<p>A class is a nicer way to write prototypes. The methods lie <b>once</b> in <code>Tea.prototype</code>, the values in each object. In a child, <code>super(...)</code> must be called before <code>this</code> is used. Without a constructor of its own, the child uses that of the parent. Static things belong to the class, not to the objects. Calling a class without <code>new</code> is an error.</p>
+{{M:klass}}
+{{Q:sup}}
+{{Q:stat}}
+</section>
+<section id="mod">
+<h2>Several files</h2>
+<h3 id="imp">Modules</h3>
+<div class="scroll"><table><thead><tr><th>Export</th><th>Import</th></tr></thead><tbody><tr><td><code>export const TAX = 5;</code> (named, many)</td><td><code>import { TAX } from './shop.js'</code></td></tr><tr><td><code>export default class Shop {}</code> (at most one)</td><td><code>import AnyName from './shop.js'</code></td></tr><tr><td></td><td><code>import * as shop from './shop.js'</code></td></tr><tr><td></td><td><code>import { TAX as t } from './shop.js'</code></td></tr></tbody></table></div>
+<p>Each file has its own names, runs only once however often it is imported, and is always in strict mode. Imports are read-only. In the page you need <code>&lt;script type="module"&gt;</code>. Older code for node uses <b>CommonJS</b>: <code>const x = require('./x')</code> and <code>module.exports = ...</code>.</p>
+<p><b>npm</b> fetches packages. <code>package.json</code> lists what you want (<code>^3&#46;4&#46;1</code> means 3.4.1 or any later 3.x), <code>package-lock.json</code> notes exactly what you got. <code>node_modules</code> never goes into Git.</p>
+{{M:imp}}
+{{Q:defq}}
+{{Q:lock}}
+<adv><h3 id="proxy">Proxy: listen to an object</h3><p>A <b>Proxy</b> stands in front of an object and catches every access: <code>new Proxy(o, { get(t, k) { ... }, set(t, k, v) { ... } })</code>. Vue 3 builds its reactivity on it. Vue 2 uses getters and setters for each key instead, and therefore cannot see keys that are added later. That single difference explains a whole list of rules in Vue 2.</p></adv>
+</section>
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-t4"><h4>Objects and classes</h4><p class="hint">In the object itself, or in the chain?</p><div class="body"></div></div>
+<h3 id="p-stack">A small class</h3>
+<p>Write <code>Stack</code> with <code>push</code>, <code>pop</code> and a getter <code>size</code>. Nobody outside may reach the list.</p>
+<details class="more"><summary>Solution</summary><pre data-js><code>class Stack {
+  #a = [];
+  push(x) { this.#a.push(x); return this; }
+  pop() { return this.#a.pop(); }
+  get size() { return this.#a.length; }
+}
+const s = new Stack().push(1).push(2);
+console.log(s.pop(), s.size, s);</code></pre>
+<pre class="out"><code>2 1 Stack {}</code></pre><p><code>return this</code> allows chains.</p></details>
+{{Q:p_stack}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>How does inheritance work in JavaScript?</summary><p>"Through the prototype chain: objects point to other objects, and missing keys are searched there. class is a more readable form of it, not another mechanism."</p></details>
+<details class="more"><summary>Why commit package-lock.json?</summary><p>"So that everybody and the server install exactly the same versions, also of the packages of packages. npm ci then uses only this file."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

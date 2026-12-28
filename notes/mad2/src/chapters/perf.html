@@ -1,0 +1,73 @@
+<!-- Sources: slides week 11 (speed, user experience, Lighthouse, metrics, scaling, load balancing, proxy, database, language, monitoring); web.dev for thresholds. Examples own. -->
+<section id="feel">
+<h2>What does the user feel?</h2>
+<h3 id="met">Metrics</h3>
+<div class="scroll"><table><thead><tr><th>Name</th><th>Question</th><th>Good</th></tr></thead><tbody><tr><td>TTFB, time to first byte</td><td>how long until the server answers?</td><td>under 0.8 s</td></tr><tr><td><b>FCP</b>, first contentful paint</td><td>when do I see anything?</td><td>under 1.8 s</td></tr><tr><td><b>LCP</b>, largest contentful paint</td><td>when do I see the main thing?</td><td>under 2.5 s</td></tr><tr><td><b>TBT</b>, total blocking time</td><td>how long is the page stuck while loading?</td><td>under 200 ms</td></tr><tr><td><b>INP</b>, interaction to next paint</td><td>how soon does it react to a click?</td><td>under 200 ms</td></tr><tr><td><b>CLS</b>, cumulative layout shift</td><td>does the text jump?</td><td>under 0.1</td></tr><tr><td>Speed Index, time to interactive</td><td>how quickly does it fill, when can I use it?</td><td></td></tr></tbody></table></div>
+<p><b>Lighthouse</b>, in the developer tools of Chrome, loads the page once on a simulated slow phone and gives scores for performance, accessibility, best practices and SEO, with advice. That is a <b>laboratory</b> value. What real users experience is measured in their browsers (<b>field</b> data), and there you look at the 75th percentile, not at the mean.</p>
+<p><b>TBT</b>: tasks longer than 50 ms block. Only the part above 50 counts. Tasks of 30, 90 and 250 ms give $0+40+200=240$ ms.</p>
+{{M:met}}
+{{Q:lcp}}
+{{Q:tbt}}
+{{Q:cls}}
+<h3 id="less">Load less, load later</h3>
+<ul><li><b>Pictures</b>: the right size, modern formats (WebP, AVIF), <code>loading="lazy"</code> for those further down, and <code>width</code> and <code>height</code>, so that nothing jumps.</li><li><b>Scripts</b>: only what this page needs (code splitting), <code>defer</code>, compressed (gzip, brotli).</li><li><b>Fewer round trips</b>: join small files, load the most important first.</li><li><b>Closer</b>: a <b>CDN</b> has copies of files in many cities.</li><li><b>Not again</b>: caching, the next chapter.</li></ul>
+<div class="demo" id="d-perf"><h4>Which measure helps most?</h4><p class="hint">Switch measures on and off. The numbers are a simple model of one page.</p><div class="body"></div></div>
+{{M:less}}
+{{Q:pic}}
+{{Q:cdn}}
+</section>
+<section id="serv">
+<h2>The server side</h2>
+<h3 id="load">Share the load</h3>
+<p>A <b>load balancer</b> stands in front of several equal servers and hands out the requests: in turn (<b>round robin</b>), to the one with the fewest open connections, or by the address of the user. It leaves out servers that do not answer. A <b>reverse proxy</b> such as nginx can do this, and more: https, compression, static files, caching. The user sees only the proxy.</p>
+<p>A <b>forward proxy</b> stands on the other side, in front of the users, for example in a school: it asks the internet in their name and may block pages.</p>
+{{M:load}}
+{{Q:proxy}}
+{{Q:avail}}
+<h3 id="where">Find the brake</h3>
+<p>Improve only what you have measured. If a page takes 1000 ms, of which 700 in the database, then a language that is twice as fast for the remaining 300 brings you to 850. An index that makes the database ten times faster brings you to 370. This is <b>Amdahl's law</b>:</p>
+<div class="key">$$\text{new time}=T\left((1-p)+\frac{p}{s}\right)$$</div>
+<p>where $p$ is the share that gets faster, and $s$ how many times. Even if one part takes no time at all, the rest stays.</p>
+<p>For measuring: the Network tab of the browser, logs with times, a profiler, and monitoring that keeps the values over weeks (Prometheus, Grafana). Look at percentiles: with a mean of 200 ms, 1% of the users may wait 5 seconds, and they are the ones who complain.</p>
+{{M:where}}
+{{Q:amdahl}}
+{{Q:pct}}
+<adv><h3 id="edge">Closer still: HTTP/2, preload, edge</h3><p>With HTTP/2 many files travel at the same time over one connection, so joining all scripts into one file is less important than it was. <code>&lt;link rel="preload"&gt;</code> tells the browser early about a font or picture that it would otherwise discover late. And some providers run small functions in their CDN nodes (<b>edge</b>), so that even personal answers come from nearby. The database, however, is still far away, and often it is the real brake.</p></adv>
+</section>
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-page">Repair a slow page</h3>
+<p>A start page needs 6 s: TTFB 0.3 s, one script of 2 MB that is needed only in the editor, a picture of 4 MB shown at 400 px, 60 products each with a request of its own. Line: 10 Mbps, round trip 80 ms. What do you do first?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Picture: 4 MB need $4\cdot8/10=3.2$ s. In the right size about 40 KB. The largest gain.</li><li>Script: 2 MB need 1.6 s. Load it only in the editor.</li><li>60 requests: one address with all 60, or with pages of 20.</li><li>The server answers in 0.3 s. There is nothing to gain there.</li></ol></details>
+{{Q:p_page}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>A user says the site is slow. What do you do?</summary><p>"I ask where and on what device, and measure: first byte, largest element, size, number of requests. Then I know whether it is the server, the line or the script."</p></details>
+<details class="more"><summary>What does a load balancer need from the application?</summary><p>"That any server can answer any request: no sessions or files on one machine. And an address for a health check."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

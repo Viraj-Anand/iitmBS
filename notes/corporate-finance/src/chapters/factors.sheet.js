@@ -1,0 +1,4 @@
+const mem={model:'Expected plus beta times surprise plus own story.',apt:'Safe rate plus beta times premium, for each factor.',ff:'Market, size, value. Beware of chance finds.',forms:'Past prices, public, secret.'};
+module.exports={mem,sheet:[['Factors and efficiency',[['Factor model','surprises F','r=E(r)+\\sum\\beta_kF_k+\\varepsilon','model','model'],['APT','premiums λ','E(r)=r_f+\\sum\\beta_k\\lambda_k','apt','apt'],['Premium','factor portfolio','\\lambda_k=E(r_k)-r_f','apt','apt'],['Luck','k years, n managers','n/2^k','forms','say']]]],
+mistakes:['Subtracting the safe rate from a premium.','Using a factor surprise as a premium.','Reading efficiency as: prices are always right.'],
+map:['Factors and efficiency',[['l','Factors','fac',[['the model','model'],['arbitrage pricing','apt'],['which ones','ff']]],['r','Efficiency','emh',[['three forms','forms'],['what it does not say','say']]],['l','Practice','practice',[['use a gap','p-apt']]]]]};

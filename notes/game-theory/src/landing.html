@@ -1,0 +1,38 @@
+<body class="land">
+<a class="skip" href="#content">Skip to the page</a>
+{{GLYPHS}}
+<header class="top"><nav aria-label="Shortcuts">{{LINKS}}</nav><button type="button" id="theme"></button></header>
+<main id="content">
+<div class="hero">
+<div class="l-in g-head"><h1>{{SITE}}</h1><p class="l-lead">{{INTRO}}</p>
+<p class="ctl l-go"><a class="btn" id="go" href="{{FIRST}}">Start the first chapter</a><a class="btn quiet" href="#chapters">See the weeks</a></p><p class="stop" id="stop" hidden></p></div>
+<section class="g-stage" aria-labelledby="gq">
+<div class="g-txt l-in"><h2 id="gq">Ten days next to a stranger</h2><p>Two tea stalls, one street. Each morning both choose a price without seeing the other. Both high: ₹4 hundred each. If only one is low, he gets 6 and the other 0. Both low: 1 each. The stranger follows a fixed rule. Find it out.</p></div>
+<svg id="gs" viewBox="50 48 800 222" role="img" aria-label="Two tea stalls on one street"><path class="road" d="M0 236H900"/>
+<g class="you"><path class="pole" d="M92 92V236M298 92V236"/><path class="awn" d="M74 60H316L326 96H64Z"/><path class="str" d="M122 60L114 96M170 60L166 96M220 60L222 96M268 60L276 96"/><rect class="desk" x="82" y="170" width="226" height="66"/><text x="195" y="210">You</text><g class="sign"><rect x="140" y="112" width="110" height="42" rx="4"/><text x="195" y="140" id="g1">?</text></g><g id="gc1"></g></g>
+<g class="oth"><path class="pole" d="M602 92V236M808 92V236"/><path class="awn" d="M584 60H826L836 96H574Z"/><path class="str" d="M632 60L624 96M680 60L676 96M730 60L732 96M778 60L786 96"/><rect class="desk" x="592" y="170" width="226" height="66"/><text x="705" y="210" id="gn">Stranger</text><g class="sign"><rect x="650" y="112" width="110" height="42" rx="4"/><text x="705" y="140" id="g2">?</text></g><g id="gc2"></g></g>
+<g id="gh"></g></svg>
+<div class="g-low l-in"><div class="g-btn"><button type="button" class="btn" id="ghi">High price</button><button type="button" class="btn quiet" id="glo">Low price</button></div>
+<p class="l-say" id="gw" role="status"></p>
+<div class="g-guess"><p class="l-lab">Which rule does the stranger follow?</p><div id="gg"></div></div></div>
+</section>
+</div>
+<section class="pic" aria-labelledby="pt"><h2 id="pt">What kind of game are you in?</h2>
+<ol class="g-tree"><li><h3>All choose at once<span>Nobody sees the other move</span></h3><p><a href="games.html" data-c="games">What is a game?</a><a href="dominance.html" data-c="dominance">Dominance</a><a href="nash.html" data-c="nash">Nash equilibrium</a><a href="response.html" data-c="response">Best responses</a><a href="mixed.html" data-c="mixed">Mixed strategies</a><a href="entry.html" data-c="entry">Entry, exit and bystanders</a></p></li>
+<li><h3>One moves, the other answers<span>Look ahead, think back</span></h3><p><a href="trees.html" data-c="trees">Game trees</a><a href="subgame.html" data-c="subgame">Subgames and hidden moves</a><a href="repeated.html" data-c="repeated">Repeated games</a></p></li>
+<li><h3>You do not know everything<span>Types, hints, and what others do</span></h3><p><a href="bayesgame.html" data-c="bayesgame">Games with unknown types</a><a href="herd.html" data-c="herd">Beliefs and herds</a><a href="jury.html" data-c="jury">Crowds and juries</a></p></li>
+<li><h3>Many meet many<span>What spreads, what wins</span></h3><p><a href="evolve.html" data-c="evolve">Evolution</a><a href="network.html" data-c="network">Network effects</a></p></li>
+<li><h3>Somebody writes the rules<span>How to match, count and sell</span></h3><p><a href="match.html" data-c="match">Stable matching</a><a href="vote.html" data-c="vote">Voting</a><a href="auction.html" data-c="auction">Auctions</a><a href="revenue.html" data-c="revenue">The seller's side</a><a href="ads.html" data-c="ads">Ads on a page</a></p></li>
+<li><h3>You may sign a contract<span>What each brings, what each gets</span></h3><p><a href="coop.html" data-c="coop">Cooperate and compete</a><a href="shapley.html" data-c="shapley">The Shapley value</a><a href="power.html" data-c="power">Voting power</a><a href="share.html" data-c="share">Partners and shared costs</a><a href="core.html" data-c="core">The core and old debts</a><a href="bargain.html" data-c="bargain">Bargaining</a></p></li>
+<li><h3>You do not know which it is<span>Twelve tasks from one street</span></h3><p><a href="run.html" data-c="run">Practice run</a></p></li></ol></section>
+<section id="chapters" aria-labelledby="ct"><div class="ch-h"><h2 id="ct">Week by week</h2>
+<div class="srch"><label for="q" class="vh">Search all topics</label><input type="search" id="q" placeholder="Search all topics" autocomplete="off" spellcheck="false"></div></div>
+<div class="all" id="all" data-n="{{TOTAL}}" hidden></div>
+<div id="res" hidden></div>
+<div id="list">
+{{LIST}}</div></section>
+</main>
+<script>const TOPICS={{TOPICS}};
+{{JS}}</script>
+</body>
+</html>

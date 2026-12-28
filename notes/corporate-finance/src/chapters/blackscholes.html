@@ -1,0 +1,91 @@
+<!-- Sources: lecture title 11.5, past papers, Black and Scholes 1973, Merton 1973. No slides existed. Own numbers, checked by code. -->
+<section id="form">
+<h2>From a tree to a formula</h2>
+<h3 id="bs">The formula</h3>
+<p>Cut the time into more and more steps. The tree becomes a smooth random path, and the price of a European call (no dividend) becomes</p>
+<div class="key">$$c=S_0\,N(d_1)-K e^{-rT}N(d_2)\qquad p=K e^{-rT}N(-d_2)-S_0\,N(-d_1)$$ $$d_1=\frac{\ln(S_0/K)+(r+\frac12\sigma^2)\,T}{\sigma\sqrt T}\qquad d_2=d_1-\sigma\sqrt T$$</div>
+<p>$N(x)$ is the chance that a standard normal number is below $x$. Read it like the copy in the tree: hold $N(d_1)$ shares and borrow $Ke^{-rT}N(d_2)$. And $N(d_2)$ is the risk-neutral chance that the call ends in the money.</p>
+<h3 id="ex">With numbers</h3>
+<p>$S_0=100$, $K=100$, $r=5\%$, $\sigma=20\%$, one year.</p>
+<ol class="steps"><li>$d_1=\dfrac{0+(0.05+0.02)\cdot1}{0.2}=0.35$, $d_2=0.15$.</li><li>$N(0.35)=0.6368$, $N(0.15)=0.5596$.</li><li>$c=100\cdot0.6368-95.12\cdot0.5596$ $=63.68-53.23=10.45$.</li><li>Put by parity: $10.45-100+95.12=5.57$.</li></ol>
+<div class="demo" id="d-bs"><h4>Today's price above the corner</h4><p class="hint">Dashed: what the call pays at the end. Blue: what it is worth now. Let time run out.</p><div class="body"></div></div>
+{{M:bs}}
+{{Q:d1q}}
+{{Q:cq}}
+<h3 id="ass">What it assumes</h3>
+<ul><li>Share prices are <b>lognormal</b>: the <b>returns</b> (logarithms) are normal, the prices are not. A price cannot fall below zero.</li><li>Volatility and interest rate stay constant and are known.</li><li>No dividend, European option.</li><li>One can trade at any time, without costs, and borrow and sell short.</li><li>No jumps.</li></ul>
+<p>The <b>expected return</b> of the share does not appear. As in the tree, it is not needed.</p>
+{{M:ass}}
+{{Q:logn}}
+{{Q:drift}}
+</section>
+
+<section id="use">
+<h2>Using it</h2>
+<h3 id="dhedge">Delta</h3>
+<p>If the share rises by 1, the call rises by about $N(d_1)$, and the put changes by $N(d_1)-1$ (it falls).</p>
+<div class="key">$$\Delta_{call}=N(d_1)\in(0,1)\qquad\Delta_{put}=N(d_1)-1\in(-1,0)$$</div>
+<p>You sold 10 calls with $\Delta=0.3$: hold 3 shares. After a move of the price $\Delta$ is different, and you adjust (<b>dynamic hedging</b>). Far in the money $\Delta\to1$, far out $\Delta\to0$.</p>
+<div class="demo" id="d-hedge"><h4>Hedge a sold call for a year</h4><p class="hint">Each run is a new random path. Compare: adjust the shares often, or never.</p><div class="body"></div></div>
+{{M:dhedge}}
+{{Q:dput}}
+{{Q:shares}}
+<h3 id="iv">The volatility that the market believes</h3>
+<p>$S_0,K,r,T$ are known. Only $\sigma$ is a guess. So one turns the formula round: which $\sigma$ gives the market price? That is the <b>implied volatility</b>. If the formula were perfectly true, it would be the same for all strikes. In fact puts far below the price have a higher one (the <b>volatility smile</b> or skew): people pay extra for protection against a crash. This has been so since the crash of October 1987.</p>
+<pre data-py><code>from math import log, sqrt, exp, erf
+N = lambda x: (1 + erf(x / sqrt(2))) / 2
+def call(S, K, r, s, T):
+    d1 = (log(S / K) + (r + s * s / 2) * T) / (s * sqrt(T))
+    return S * N(d1) - K * exp(-r * T) * N(d1 - s * sqrt(T))
+print("price", round(call(100, 100, .05, .2, 1), 2))
+lo, hi = .01, 2                      # which volatility gives a price of 12?
+for _ in range(50):
+    mid = (lo + hi) / 2
+    lo, hi = (mid, hi) if call(100, 100, .05, mid, 1) &lt; 12 else (lo, mid)
+print("implied volatility", f"{mid:.1%}")</code></pre>
+<pre class="out"><code>price 10.45
+implied volatility 24.1%</code></pre>
+{{M:iv}}
+{{Q:ivq}}
+<adv><h3 id="greeks">The other Greek letters</h3><div class="scroll"><table><thead><tr><th>Name</th><th>Change of the price with</th><th>Formula (call)</th></tr></thead><tbody><tr><td>gamma</td><td>how fast delta changes</td><td>$\dfrac{n(d_1)}{S\sigma\sqrt T}$</td></tr><tr><td>vega</td><td>volatility</td><td>$S\,n(d_1)\sqrt T$</td></tr><tr><td>theta</td><td>passing time</td><td>mostly negative</td></tr><tr><td>rho</td><td>interest rate</td><td>$KTe^{-rT}N(d_2)$</td></tr></tbody></table></div><p>$n$ is the normal density. The holder of an option has gamma (large moves help) and pays for it with theta (each quiet day costs). The equation of Black, Scholes and Merton says that in a hedged position both must fit together: $\theta+\tfrac12\sigma^2S^2\,\Gamma+rS\Delta=rc$.</p></adv>
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-bs">By hand, with a table</h3>
+<p>$S_0=60$, $K=65$, $r=4\%$ (continuous), $\sigma=30\%$, $T=0.25$. Find call and put. Use $N(-0.39)=0.348$ and $N(-0.54)=0.295$.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$\sigma\sqrt T=0.15$. $\ln(60/65)=-0.0800$. $(0.04+0.045)\cdot0.25=0.02125$.</li><li>$d_1=(-0.0800+0.0213)/0.15=-0.39$, $d_2=-0.54$.</li><li>$c=60\cdot0.348-65e^{-0.01}\cdot0.295$ $=20.88-18.98=1.90$.</li><li>$p=1.90-60+64.35=6.25$.</li></ol><p>A computer without rounded table values says 1.94 and 6.29. Small errors in $N$ are multiplied by the share price.</p></details>
+{{Q:p_bs}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>What does N(d1) mean?</summary><p>"The hedge ratio: how many shares I need to copy one call. $N(d_2)$ is the risk-neutral chance that it is used. People often mix them up."</p></details>
+<details class="more"><summary>The formula is wrong in several points. Why does everybody use it?</summary><p>"As a common language. Traders quote implied volatility instead of prices, and put everything the formula misses into that number."</p></details>
+<details class="more"><summary>A call and a coin throw: 50 percent chance to end above the strike. What is its delta?</summary><p>"A little above one half. $N(d_1)$ is larger than $N(d_2)$, because in the good cases the share is worth more."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

@@ -1,0 +1,86 @@
+<!-- Sources: slides week 5A, lectures 5.1, 5.2. Own numbers. -->
+<section id="odds">
+<h2>Payments that may not come</h2>
+<h3 id="mean">Average and spread</h3>
+<p>A bet pays 20, 50 or 90 with chances 20%, 50% and 30%. On average</p>
+<div class="key">$$E(X)=\sum p_iX_i=4+25+27=56\qquad\sigma=\sqrt{\sum p_i\,(X_i-E)^2}=25.0$$</div>
+<p>A bet is <b>fair</b> if it costs its expected value, here 56. Somebody who only looks at the average is <b>risk-neutral</b>. In this chapter everybody is. (What happens if they are not comes in the <a href="utility.html">chapter on risk</a>.)</p>
+{{M:mean}}
+{{Q:fair}}
+<h3 id="prom">Promised is not expected</h3>
+<p>The state pays 5% for a year. You lend 200 to a friend. With 90% he pays everything, with 10% nothing. What must he promise, so that you also earn 5% <b>on average</b>?</p>
+<p>$$0.9\cdot x+0.1\cdot0=200\cdot1.05\ \Rightarrow\ x=233.33\ \Rightarrow\ \text{promised }16.67\%$$</p>
+<div class="key">$$\text{promised rate}=\underbrace{\text{time premium}}_{5\%}+\underbrace{\text{default premium}}_{11.67\%}$$</div>
+<p>The default premium is no extra profit. It pays for the times when nothing comes. (If lenders dislike risk, a <b>risk premium</b> comes on top. Then even the expected rate is above 5%.)</p>
+<p>If 40% come back in the bad case: $0.9x+0.1\cdot80=210$, $x=224.44$, so 12.22%. If the bad state still pays a fixed part of the loan, less must be promised.</p>
+<div class="demo" id="d-friend"><h4>Lend to a hundred friends</h4><p class="hint">Set the chance that they pay and the promised rate. Each square is one friend. What do you earn in all?</p><div class="body"></div></div>
+{{M:prom}}
+{{Q:prem}}
+{{Q:part}}
+</section>
+
+<section id="state">
+<h2>Projects with several futures</h2>
+<h3 id="table">A table of states</h3>
+<p>List the possible futures, the chance of each, and what you get. Then discount the <b>expected</b> payment with the <b>expected</b> rate.</p>
+<div class="key">$$PV=\frac{E(C)}{1+E(r)}$$</div>
+<p>A farm is worth 80 if it floods (20%) or 280 if not (80%). The expected rate is 10%. $E=16+224=240$, so its value today is $240/1.1=218.18$.</p>
+<h3 id="mistake">The classic mistake</h3>
+<p>A bond costs 100, the principal is insured, but the interest of 25 comes only with 50%. Similar risky bonds promise 31.4%, the safe expected rate is 20%.</p>
+<ul><li><b>Wrong:</b> $-100+\dfrac{100}{1.2}+\dfrac{25}{1.314}=2.36$. Promised payments and a promised rate from <b>another</b> bond.</li><li><b>Right:</b> $-100+\dfrac{100+12.5}{1.2}=-6.25$. Keep away.</li></ul>
+<p>Two mistakes do not cancel. Never discount a promise with a promised rate.</p>
+{{M:state}}
+{{Q:pv}}
+{{Q:wrong}}
+</section>
+
+<section id="many">
+<h2>More than two futures</h2>
+<h3 id="lad">What a promise is worth</h3>
+<p>A building will be worth 60, 70, 80, 90 or 100, all equally likely. A loan promises $x$. How much comes on average?</p>
+<div class="scroll"><table><thead><tr><th>Promise $x$</th><th>Paid in full with</th><th>Expected payment</th></tr></thead><tbody><tr><td>up to 60</td><td>100%</td><td>$x$</td></tr><tr><td>60 to 70</td><td>80%</td><td>$60+0.8(x-60)$</td></tr><tr><td>70 to 80</td><td>60%</td><td>$68+0.6(x-70)$</td></tr><tr><td>80 to 90</td><td>40%</td><td>$74+0.4(x-80)$</td></tr><tr><td>90 to 100</td><td>20%</td><td>$78+0.2(x-90)$</td></tr></tbody></table></div>
+<p>Each step brings less, and at 80 it ends: more than the average value of the house nobody can pay. At an expected rate of 20% you can borrow at most $80/1.2=66.67$ today, whatever you promise.</p>
+<div class="demo" id="d-promise"><h4>Promise more, borrow more?</h4><p class="hint">Move the promise. The curve becomes flatter, and the promised rate rises quickly.</p><div class="body"></div></div>
+{{M:lad}}
+{{Q:lad1}}
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-film">A film with a loan</h3>
+<p>A film brings 30 (flop, 25%), 60 (fair, 50%) or 120 (hit, 25%) next year. The expected rate is 8%. The producer needs a loan of 50 today. What must he promise?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>The bank wants $50\cdot1.08=54$ on average.</li><li>Try a promise $x$ between 30 and 60: only the flop fails. $0.25\cdot30+0.75x=54$, $x=62$. That is above 60, so the guess was wrong.</li><li>Then also the fair film cannot pay all: $0.25\cdot30+0.5\cdot60+0.25x=54$, $x=66$. It lies between 60 and 120. Fine.</li><li>Promised rate: $66/50-1=32\%$. Expected: 8%.</li></ol></details>
+{{Q:p_film}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>A bond of a weak firm offers 14%. The state pays 7%. Is it a good deal?</summary><p>"I first ask what I get on average. If one of twenty such firms fails completely, the expected rate is $1.14\cdot0.95-1=8.3\%$. The rest of the gap only pays for the failures."</p></details>
+<details class="more"><summary>Which rate do you use for a risky project?</summary><p>"The expected rate of something equally risky, together with expected payments. Not the rate that a bank would write into the contract."</p></details>
+<details class="more"><summary>What does a credit rating tell you?</summary><p>"An opinion on the chance of default. Better rating, lower promised rate. It says nothing about price moves from interest rates."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

@@ -1,0 +1,81 @@
+<!-- Sources: slides week 1D and practice problems, lectures 1.5 to 1.8. Own numbers, checked by code. -->
+<section id="cut">
+<h2>Safe pieces from risky loans</h2>
+<h3 id="pool">Pool, then cut</h3>
+<p>Two loans, each promises 1, each fails with probability $p=10\%$, independent of each other. Nobody who wants safety buys one. Now put both in a pot (<b>pooling</b>) and sell two new papers (<b>tranching</b>):</p>
+<ul><li>the <b>junior</b> piece bears the first loss: it fails if <b>at least one</b> loan fails,</li><li>the <b>senior</b> piece fails only if <b>both</b> fail.</li></ul>
+<div class="key">$$P(\text{senior fails})=p^2=1\%\qquad P(\text{junior fails})=1-(1-p)^2=19\%$$</div>
+<p>Half of the pot is now ten times safer than the loans in it. No risk has disappeared: it was moved into the junior piece. On average $1\%+19\%=20\%$, exactly what two loans had before.</p>
+<div class="demo" id="d-cut"><h4>Pool more loans and cut them</h4><p class="hint">Each bar is one piece, the safest on the left. Then let the loans fail together.</p><div class="body"></div></div>
+{{M:pool}}
+{{Q:two}}
+<h3 id="three">Three loans, three pieces</h3>
+<p>With $n$ loans the piece number $k$ (counted from the junior one) fails if at least $k$ loans fail. For three loans with $p=10\%$:</p>
+<div class="scroll"><table><thead><tr><th>Piece</th><th>Fails if</th><th>Probability</th></tr></thead><tbody><tr><td>junior</td><td>at least 1 fails</td><td>$1-0.9^3=27.1\%$</td></tr><tr><td>mezzanine</td><td>at least 2 fail</td><td>$3\cdot0.1^2\cdot0.9+0.1^3=2.8\%$</td></tr><tr><td>senior</td><td>all 3 fail</td><td>$0.1^3=0.1\%$</td></tr></tbody></table></div>
+{{M:three}}
+{{Q:mezz}}
+</section>
+
+<section id="again">
+<h2>And once more</h2>
+<h3 id="square">Packages of packages</h3>
+<p>The junior pieces were hard to sell. So people pooled two of <b>them</b> from different pots and cut again. The senior piece of this second pot fails if both junior pieces fail: $0.19^2=3.6\%$. From bad paper that fails with 19% one got a paper that fails with 3.6%. It was called a <b>CDO squared</b> (a collateralised debt obligation made of others).</p>
+{{Q:sq}}
+<h3 id="corr">The weak point: independence</h3>
+<p>All this rests on one word: <b>independent</b>. If all loans fail together, because house prices fall in the whole country, there is no difference between the pieces: senior and junior fail with 10% each.</p>
+<div class="scroll"><table><thead><tr><th>Two loans, $p=10\%$</th><th>independent</th><th>always together</th></tr></thead><tbody><tr><td>senior fails</td><td>1%</td><td>10%</td></tr><tr><td>junior fails</td><td>19%</td><td>10%</td></tr></tbody></table></div>
+<p>The junior piece gets <b>better</b> when loans move together, the senior one worse. The pot as a whole keeps its expected loss.</p>
+{{M:corr}}
+{{Q:together}}
+</section>
+
+<section id="rate">
+<h2>Why the ratings failed</h2>
+<h3 id="aaa">Too much weight on two numbers</h3>
+<p>A normal company bond is judged on one firm. A senior piece is judged on a <b>model</b> with two guessed numbers: the chance $p$ and the correlation. Small mistakes in them become large mistakes in the tail.</p>
+<p>If $p$ is really 20% and not 10%, the senior piece of three loans fails with $0.2^3=0.8\%$, eight times as often. Add some correlation, and the calculation is worthless.</p>
+<ul><li>About <b>60%</b> of all structured products had the best rating, AAA. Of company bonds it was less than 1%.</li><li>The data came from years with rising house prices.</li><li>The seller of the paper paid the agency.</li><li>Banks needed less capital for AAA paper, so they bought it gladly.</li></ul>
+<div class="demo" id="d-wrong"><h4>What if the guess was wrong?</h4><p class="hint">The rating assumed 5% and independent loans. Set the truth.</p><div class="body"></div></div>
+{{M:aaa}}
+{{Q:sens}}
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-pay">Payoff of each piece</h3>
+<p>Two independent loans promise 100 each and pay 0 if they fail, $p=10\%$. The senior piece gets the first 100 that come in, the junior piece the rest. What does each pay on average, and how much does the whole pot vary?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Senior: gets 100 unless both fail: $0.99\cdot100=99$.</li><li>Junior: gets 100 only if both pay: $0.81\cdot100=81$.</li><li>Pot: $99+81=180=2\cdot90$. Nothing is lost or won by cutting.</li><li>Variance of one loan: $100^2\cdot0.1\cdot0.9=900$. Two independent ones: <b>1800</b>, standard deviation 42.4.</li><li>If they always fail together: each piece pays 90 on average, and the variance is $200^2\cdot0.09=3600$.</li></ol></details>
+{{Q:p_pay}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Does tranching reduce risk?</summary><p>"No, it moves it. The senior piece becomes safer because the junior piece takes the first loss. The sum of the expected losses stays the same."</p></details>
+<details class="more"><summary>Why is correlation so important for the senior piece?</summary><p>"It fails only if many loans fail together. With independent loans that almost never happens. With a common cause, such as falling house prices, it happens as often as the cause."</p></details>
+<details class="more"><summary>What would you test in such a model?</summary><p>"I would raise the default rate and the correlation at the same time and watch the senior piece. If its rating changes with a small step, I do not trust it."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

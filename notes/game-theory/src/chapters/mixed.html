@@ -1,0 +1,115 @@
+<!-- Sources: slides week 3, lectures 3.x, assignment 3, Osborne ch. 4, Watson ch. 11. Own numbers. -->
+<section id="need">
+<h2>Sometimes you must not be predictable</h2>
+<h3 id="pennies">No resting place</h3>
+<p>A ticket inspector chooses each evening between the bus and the metro. A passenger without a ticket chooses too. The number is the fine (in tens of rupees) that the inspector collects, or the fare the passenger saves.</p>
+<div class="gmw"><table class="gm"><caption><b class="p1">Inspector</b> chooses the row, <b class="p2">Passenger</b> the column</caption><thead><tr><td></td><th scope="col">Bus</th><th scope="col">Metro</th></tr></thead><tbody><tr><th scope="row">Bus</th><td><span class="p1 br">9</span>, <span class="p2">1</span></td><td><span class="p1">0</span>, <span class="p2 br">6</span></td></tr><tr><th scope="row">Metro</th><td><span class="p1">1</span>, <span class="p2 br">5</span></td><td><span class="p1 br">6</span>, <span class="p2">2</span></td></tr></tbody></table></div>
+<p>Go round the table: from (Bus, Bus) the passenger wants to change, from (Bus, Metro) the inspector, from (Metro, Metro) the passenger, from (Metro, Bus) the inspector. It never stops. There is no equilibrium in pure strategies.</p>
+<p>The way out: each one lets chance decide. A <b>mixed strategy</b> gives every action a probability. Playing one action for sure is the special case with probability 1.</p>
+{{Q:noeq}}
+<h3 id="indiff">The trick: make the other indifferent</h3>
+<p>Someone who mixes must get the <b>same</b> from both actions. Otherwise he would only play the better one. So:</p>
+<ol class="steps"><li>Let the inspector go to the bus with probability $p$.</li><li>What does the passenger get? Bus: $1p+5(1-p)=5-4p$. Metro: $6p+2(1-p)=2+4p$.</li><li>Equal: $5-4p=2+4p$, so $p=\tfrac38$.</li><li>Let the passenger take the bus with probability $q$. The inspector gets $9q$ from the bus and $q+6(1-q)=6-5q$ from the metro. Equal: $q=\tfrac{6}{14}=\tfrac37$.</li></ol>
+<div class="key">$$\text{My probabilities come from the payoffs of the }\textbf{other}\text{ player.}$$</div>
+<p>In equilibrium the inspector gets $9\cdot\tfrac37=3.86$ and the passenger $5-4\cdot\tfrac38=3.5$.</p>
+<p>A surprise follows. If the fine on the bus rises (9 becomes 18), the inspector does <b>not</b> go there more often. His $p$ comes from the passenger's numbers. It is the passenger who changes: he takes the bus less.</p>
+<div class="demo" id="d-pq"><h4>Two staircases that cross</h4><p class="hint">Blue: best answer of player 1 to each q. Orange: best answer of player 2 to each p. Change a payoff and see which line moves.</p><div class="body"></div></div>
+{{M:indiff}}
+{{Q:pq}}
+{{Q:whose}}
+{{Q:value}}
+</section>
+
+<section id="how">
+<h2>Work with mixed equilibria</h2>
+<h3 id="test">How to check one</h3>
+<ol class="steps"><li>All actions that are played with positive probability give the same payoff against the mixture of the others.</li><li>All actions that are not played give <b>at most</b> that much.</li></ol>
+<p>The second line is often forgotten. It is why you must test the actions you left out.</p>
+<h3 id="bos">Three equilibria in one game</h3>
+<p>Coordination games have a mixed equilibrium too. Film or match, (3, 2) if both see the film, (2, 3) if both see the match, 0 if apart. Player 1 goes to the film with $p$: player 2 gets $2p$ and $3(1-p)$, so $p=0.6$. In the same way player 2 goes to the film with $q=0.4$. They meet only with probability $0.6\cdot0.4+0.4\cdot0.6=0.48$, and each gets 1.2. Both would prefer either pure equilibrium.</p>
+<p>Without ties the number of equilibria is odd in almost every game: here 3, in the prisoner's dilemma 1.</p>
+{{Q:bosq}}
+<h3 id="more">More than two actions</h3>
+<p>First delete what is never a best response, then solve the rest. An example: a courier can take road a, b, c or d. A rival can block (B) or wait (W).</p>
+<div class="gmw"><table class="gm"><caption><b class="p1">Courier</b> chooses the row, <b class="p2">Rival</b> the column</caption><thead><tr><td></td><th scope="col">W</th><th scope="col">B</th></tr></thead><tbody><tr><th scope="row">a</th><td><span class="p1">10</span>, <span class="p2">0</span></td><td><span class="p1">0</span>, <span class="p2">6</span></td></tr><tr><th scope="row">b</th><td><span class="p1">9</span>, <span class="p2">1</span></td><td><span class="p1">1</span>, <span class="p2">5</span></td></tr><tr><th scope="row">c</th><td><span class="p1">7</span>, <span class="p2">2</span></td><td><span class="p1">5</span>, <span class="p2">3</span></td></tr><tr><th scope="row">d</th><td><span class="p1">6</span>, <span class="p2">3</span></td><td><span class="p1">6</span>, <span class="p2">1</span></td></tr></tbody></table></div>
+<ol class="steps"><li>Let $q$ be the probability of B. The roads pay $10-10q$, $9-8q$, $7-2q$ and $6$.</li><li>Road b: is it ever the best? $a\ge b$ for $q\le\tfrac12$, $c\ge b$ for $q\ge\tfrac13$. One of them is always at least as good, and at $q=\tfrac25$ even both are better (6 and 6.2 against 5.8). So b is <b>never a best response</b>.</li><li>Without b: a is best for $q\le\tfrac38$, c for $\tfrac38\le q\le\tfrac12$, d above that.</li><li>The rival answers a and c with B, and d with W. Pure equilibria: none (d and W: then a is better).</li><li>The rival must be indifferent. A mixture of a and c always makes him choose B. A mixture of c and d with weight $x$ on c: W gives $2x+3(1-x)$, B gives $3x+(1-x)$. Equal: $x=\tfrac23$. The courier is indifferent between c and d at $q=\tfrac12$, and there a gives only 5. So the equilibrium is $\left(\tfrac23c+\tfrac13d,\ \tfrac12W+\tfrac12B\right)$.</li></ol>
+<div class="demo" id="d-env"><h4>Which road is best for which belief?</h4><p class="hint">Move the chance that the road is blocked. The highest line wins. One road never does.</p><div class="body"></div></div>
+{{M:support}}
+{{Q:neverq}}
+{{Q:rps}}
+<h3 id="nashthm">There is always one</h3>
+<p><b>Nash's theorem:</b> every game with finitely many players and finitely many actions has at least one equilibrium, perhaps in mixed strategies. The theorem says that one exists, not how to find it. "Finite" is enough, but not necessary: Cournot has infinitely many quantities and still an equilibrium.</p>
+{{M:exist}}
+{{Q:thm}}
+</section>
+
+<section id="mean">
+<h2>What does it mean to mix?</h2>
+<h3 id="readings">Three readings</h3>
+<ul><li><b>Really random:</b> a goalkeeper, a tax office, a spot check. Being predictable would cost something.</li><li><b>A population:</b> nobody rolls dice, but 3 of 8 people do one thing and 5 of 8 the other. If you meet somebody by chance, it looks like a mixture.</li><li><b>A belief:</b> small private reasons decide (mood, traffic). For the others it looks random.</li></ul>
+<p>People are bad at being random. They change too often. In a run of coin throws, three equal ones in a row are normal, but few people write that down.</p>
+<div class="demo" id="d-rps"><h4>Can you be random?</h4><p class="hint">Rock, paper, scissors against a program that looks for patterns in your last moves. Play at least 20 rounds.</p><div class="body"></div></div>
+{{M:mean}}
+{{Q:readq}}
+<h3 id="audit">Inspect how much?</h3>
+<p>An office can check with effort $a$ between 0 and 1. It costs $50a^2$. A citizen who cheats is caught with probability $a$ and then loses 80, otherwise he gains 20. The office gets 60 for each one caught.</p>
+<ol class="steps"><li>Suppose the citizen cheats with probability $z$. The office maximises $60za-50a^2$, so $a=0.6z$.</li><li>Cheating pays $-80a+20(1-a)=20-100a$, honesty 0. Equal at $a=0.2$.</li><li>So $z=0.2/0.6=\tfrac13$. No pure equilibrium: without cheats nobody checks, and without checks all cheat.</li></ol>
+{{Q:auditq}}
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-kick">Penalty kick</h3>
+<p>The striker shoots left or right, the keeper jumps left or right. The table shows the chance of a goal in percent. The keeper gets the rest.</p>
+<div class="gmw"><table class="gm"><caption><b class="p1">Striker</b> chooses the row, <b class="p2">Keeper</b> the column</caption><thead><tr><td></td><th scope="col">Left</th><th scope="col">Right</th></tr></thead><tbody><tr><th scope="row">Left</th><td><span class="p1">50</span>, <span class="p2">50</span></td><td><span class="p1">90</span>, <span class="p2">10</span></td></tr><tr><th scope="row">Right</th><td><span class="p1">80</span>, <span class="p2">20</span></td><td><span class="p1">60</span>, <span class="p2">40</span></td></tr></tbody></table></div>
+<p>Find both mixtures and the chance of a goal.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Striker left with $p$. Keeper: left gives $50p+20(1-p)$, right $10p+40(1-p)$. Equal: $20+30p=40-30p$, $p=\tfrac13$.</li><li>Keeper left with $q$. Striker: left $50q+90(1-q)$, right $80q+60(1-q)$. Equal: $90-40q=60+20q$, $q=\tfrac12$.</li><li>Goal: $90-20=70$ percent, wherever he shoots.</li></ol></details>
+{{Q:p_kick}}
+<details class="more"><summary>Check it with a few lines of Python</summary>
+<pre data-py><code>from fractions import Fraction as F
+
+def mixed(A, B):
+    """2 by 2: probability of the first row and of the first column"""
+    p = F(B[1][1] - B[1][0], B[0][0] - B[1][0] - B[0][1] + B[1][1])
+    q = F(A[1][1] - A[0][1], A[0][0] - A[0][1] - A[1][0] + A[1][1])
+    return p, q
+
+A = [[50, 90], [80, 60]]
+B = [[100 - x for x in r] for r in A]
+p, q = mixed(A, B)
+print('p =', p, ' q =', q, ' goal =', q * A[0][0] + (1 - q) * A[0][1])
+print('inspector', *mixed([[9, 0], [1, 6]], [[1, 6], [5, 2]]))</code></pre>
+<pre class="out"><code>p = 1/3  q = 1/2  goal = 70
+inspector 3/8 3/7</code></pre></details>
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>When should a company act at random?</summary><p>"When being predictable can be used against it: audits, security checks, the dates of sales. The right frequencies follow from what the other side gains, not from what I gain."</p></details>
+<details class="more"><summary>The fine for cheating is doubled. Will people cheat less?</summary><p>"In the simple inspection game the rate of cheating depends on the payoffs of the inspector, the rate of checks on the payoffs of the cheater. So a higher fine leads to fewer checks with about the same cheating. That is the model. In reality both may move, so I would test it."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

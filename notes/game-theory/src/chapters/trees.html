@@ -1,0 +1,110 @@
+<!-- Sources: slides week 4, assignment 4, Osborne ch. 5, Schelling. Own numbers. -->
+<section id="draw">
+<h2>One after the other</h2>
+<h3 id="nodes">Draw the game</h3>
+<p>Firm 1 can enter a town (In) or not (Out). Firm 2 sees this. After "In" it can share the market or start a price war.</p>
+<div class="fig tree"><svg viewBox="-20 0 340 216" style="max-width:340px" role="img" aria-label="Entry game"><path d="M125.0 26L50.0 104" class="tl"/><text x="76.8" y="68.9" text-anchor="end" class="lab">Out</text><text x="50.0" y="122" text-anchor="middle" class="lab pv"><tspan class="p1">0</tspan>, <tspan class="p2">5</tspan></text><path d="M125.0 26L200.0 104" class="tb"/><text x="173.2" y="68.9" text-anchor="start" class="lab strong">In</text><path d="M200.0 104L150.0 182" class="tb"/><text x="165.5" y="146.9" text-anchor="end" class="lab strong">share</text><text x="150.0" y="200" text-anchor="middle" class="lab pv"><tspan class="p1">2</tspan>, <tspan class="p2">3</tspan></text><path d="M200.0 104L250.0 182" class="tl"/><text x="234.5" y="146.9" text-anchor="start" class="lab">war</text><text x="250.0" y="200" text-anchor="middle" class="lab pv"><tspan class="p1">−1</tspan>, <tspan class="p2">1</tspan></text><circle cx="200.0" cy="104" r="5" class="nd p2"/><text x="211.0" y="101" text-anchor="start" class="lab strong p2">Firm 2</text><circle cx="125.0" cy="26" r="5" class="nd p1"/><text x="125.0" y="16" text-anchor="middle" class="lab strong p1">Firm 1</text></svg></div>
+<ul><li><b>Nodes</b> where somebody decides. The first is the root.</li><li><b>Branches:</b> the actions.</li><li><b>Terminal nodes:</b> the ends, with one payoff for each player in the order of the players.</li></ul>
+<p>A tree has one root, no circles, and exactly one way from the root to each end. If chance decides something (a coin, the weather), chance gets a node too, with probabilities on the branches.</p>
+{{Q:ends}}
+<h3 id="back">Think from the end</h3>
+<ol class="steps"><li>Go to the last decisions. What does the player do there? Firm 2 compares its own numbers: $3>1$, share.</li><li>Replace this node by its result $(2,3)$.</li><li>One step back: firm 1 compares 2 (In) with 0 (Out). It enters.</li></ol>
+<p>This is <b>backward induction</b>. The thick lines show what is chosen at each node, also where the play never comes. Without equal payoffs it gives exactly one solution.</p>
+<div class="demo" id="d-draw"><h4>Build a tree and solve it</h4><p class="hint">Type in payoffs. Press "One step back" and see which branches survive.</p><div class="body"></div></div>
+{{M:back}}
+{{Q:backq}}
+</section>
+
+<section id="plan">
+<h2>A strategy is a complete plan</h2>
+<h3 id="count">Count the plans</h3>
+<p>A <b>strategy</b> says what a player does at <b>every</b> node where he might have to decide. Also at nodes that his own first move rules out.</p>
+<div class="fig tree"><svg viewBox="-20 0 408 294" style="max-width:408px" role="img" aria-label="Three moves"><path d="M126.5 26L46.0 104" class="tb"/><text x="75.2" y="68.9" text-anchor="end" class="lab strong">Stop</text><text x="46.0" y="122" text-anchor="middle" class="lab pv"><tspan class="p1">3</tspan>, <tspan class="p2">1</tspan></text><path d="M126.5 26L207.0 104" class="tl"/><text x="177.8" y="68.9" text-anchor="start" class="lab">Go</text><path d="M207.0 104L138.0 182" class="tb"/><text x="162.1" y="146.9" text-anchor="end" class="lab strong">Left</text><text x="138.0" y="200" text-anchor="middle" class="lab pv"><tspan class="p1">1</tspan>, <tspan class="p2">4</tspan></text><path d="M207.0 104L276.0 182" class="tl"/><text x="252.0" y="146.9" text-anchor="start" class="lab">Right</text><path d="M276.0 182L230.0 260" class="tl"/><text x="243.7" y="224.9" text-anchor="end" class="lab">Up</text><text x="230.0" y="278" text-anchor="middle" class="lab pv"><tspan class="p1">2</tspan>, <tspan class="p2">2</tspan></text><path d="M276.0 182L322.0 260" class="tb"/><text x="308.3" y="224.9" text-anchor="start" class="lab strong">Down</text><text x="322.0" y="278" text-anchor="middle" class="lab pv"><tspan class="p1">5</tspan>, <tspan class="p2">0</tspan></text><circle cx="276.0" cy="182" r="5" class="nd p1"/><text x="287.0" y="179" text-anchor="start" class="lab strong p1">P1</text><circle cx="207.0" cy="104" r="5" class="nd p2"/><text x="218.0" y="101" text-anchor="start" class="lab strong p2">P2</text><circle cx="126.5" cy="26" r="5" class="nd p1"/><text x="126.5" y="16" text-anchor="middle" class="lab strong p1">P1</text></svg></div>
+<p>P1 decides at two nodes, with 2 actions at each. So he has $2\cdot2=4$ strategies: (Stop, Up), (Stop, Down), (Go, Up), (Go, Down). P2 has 2.</p>
+<div class="key">$$\text{number of strategies}=\text{product of the numbers of actions at all of his nodes}$$</div>
+<p>Backward induction gives: Down, because $5>2$. Left, because $4>0$. Stop, because $3>1$. Solution: <b>(Stop Down, Left)</b>. "Stop" alone is not a complete answer.</p>
+<p>Why the plan for a node that is never reached? Because the other one asks himself: "What would happen if I went right?" Only the plan answers that.</p>
+{{M:plan}}
+{{Q:strat}}
+{{Q:strat2}}
+<h3 id="normal">From the tree to the table</h3>
+<p>Put the strategies of P1 into the rows and those of P2 into the columns. For each cell walk through the tree.</p>
+<div class="gmw"><table class="gm"><caption><b class="p1">P1</b> chooses the row, <b class="p2">P2</b> the column</caption><thead><tr><td></td><th scope="col">Left</th><th scope="col">Right</th></tr></thead><tbody><tr><th scope="row">Stop Up</th><td class=ne><span class="p1 br">3</span>, <span class="p2 br">1</span></td><td><span class="p1">3</span>, <span class="p2 br">1</span></td></tr><tr><th scope="row">Stop Down</th><td class=ne><span class="p1 br">3</span>, <span class="p2 br">1</span></td><td><span class="p1">3</span>, <span class="p2 br">1</span></td></tr><tr><th scope="row">Go Up</th><td><span class="p1">1</span>, <span class="p2 br">4</span></td><td><span class="p1">2</span>, <span class="p2">2</span></td></tr><tr><th scope="row">Go Down</th><td><span class="p1">1</span>, <span class="p2 br">4</span></td><td><span class="p1 br">5</span>, <span class="p2">0</span></td></tr></tbody></table></div>
+<p>There are two Nash equilibria: (Stop Up, Left) and (Stop Down, Left). Backward induction keeps only the second. The next chapter says why.</p>
+{{Q:tabq}}
+</section>
+
+<section id="first">
+<h2>Is it good to be first?</h2>
+<h3 id="stack">Stackelberg: the leader produces more</h3>
+<p>The two mango farms again: $P=24-Q$, cost 6. Now farm 1 sows first, and farm 2 sees how much.</p>
+<ol class="steps"><li>Last step first: farm 2 answers with $q_2=(18-q_1)/2$.</li><li>Farm 1 knows this and maximises $(18-q_1-\tfrac{18-q_1}2)\,q_1=\tfrac12(18-q_1)\,q_1$.</li><li>So $q_1=9$, $q_2=4.5$. Price $10.5$. Profits $40.5$ and $20.25$, instead of 36 each.</li></ol>
+<div class="key">$$q_1=\frac{a-c}{2b}\qquad q_2=\frac{a-c}{4b}$$</div>
+<p>Being first helps here, because the move is <b>seen</b> and cannot be <b>taken back</b>. In other games it hurts: whoever starts in rock, paper, scissors loses. With prices the second one can undercut.</p>
+{{M:leader}}
+{{Q:stackq}}
+<h3 id="share">Dividing</h3>
+<p><b>I cut, you choose.</b> You will take the larger piece. So I cut exactly in half. One solution, and it is fair.</p>
+<p><b>Take it or leave it</b> (ultimatum game). I offer you $x$ of 100. If you refuse, both get nothing. In theory you accept any amount above 0, so I offer almost nothing. In experiments most offers lie between 40 and 50, and low offers are often refused. People also care about being treated fairly. Then the payoffs in the tree are wrong, not the method.</p>
+<div class="demo" id="d-ulti"><h4>Ten partners say yes or no</h4><p class="hint">Choose your offer out of 100. Each partner has a lowest amount he accepts. Find the best offer.</p><div class="body"></div></div>
+{{Q:ultq}}
+<h3 id="agenda">Who sets the order wins</h3>
+<p>Three members vote on three plans A, B, C. First A against B, then the winner against C.</p>
+<div class="scroll"><table><thead><tr><th>Member</th><th>1st</th><th>2nd</th><th>3rd</th></tr></thead><tbody><tr><td>1</td><td>A</td><td>B</td><td>C</td></tr><tr><td>2</td><td>B</td><td>C</td><td>A</td></tr><tr><td>3</td><td>C</td><td>A</td><td>B</td></tr></tbody></table></div>
+<p>In pairs: A beats B, B beats C, C beats A. Whoever votes honestly gets C at the end. But member 1 can look ahead: if A wins the first vote, C wins the second. So he votes for B in the first round, although he likes A more. Then B meets C, and B wins. He gets his second choice instead of his third.</p>
+{{Q:agendaq}}
+<h3 id="bridge">Burn your own bridge</h3>
+<p>An army stands on an island and can go back over a bridge. If it is attacked, it goes back, because fighting is worst. So it is attacked. If it burns the bridge first, it has to fight, and nobody attacks. Giving up a choice made it stronger. That works only if the other side sees it. The general name is <b>commitment</b>.</p>
+<div class="fig tree"><svg viewBox="-20 0 340 216" style="max-width:340px" role="img" aria-label="War and bridge"><path d="M175.0 26L100.0 104" class="tb"/><text x="126.8" y="68.9" text-anchor="end" class="lab strong">attack</text><path d="M100.0 104L50.0 182" class="tl"/><text x="65.5" y="146.9" text-anchor="end" class="lab">fight</text><text x="50.0" y="200" text-anchor="middle" class="lab pv"><tspan class="p1">−2</tspan>, <tspan class="p2">−2</tspan></text><path d="M100.0 104L150.0 182" class="tb"/><text x="134.5" y="146.9" text-anchor="start" class="lab strong">go back</text><text x="150.0" y="200" text-anchor="middle" class="lab pv"><tspan class="p1">2</tspan>, <tspan class="p2">0</tspan></text><circle cx="100.0" cy="104" r="5" class="nd p2"/><text x="89.0" y="101" text-anchor="end" class="lab strong p2">Army 2</text><path d="M175.0 26L250.0 104" class="tl"/><text x="223.2" y="68.9" text-anchor="start" class="lab">wait</text><text x="250.0" y="122" text-anchor="middle" class="lab pv"><tspan class="p1">0</tspan>, <tspan class="p2">2</tspan></text><circle cx="175.0" cy="26" r="5" class="nd p1"/><text x="175.0" y="16" text-anchor="middle" class="lab strong p1">Army 1</text></svg></div>
+{{M:commit}}
+{{Q:bridgeq}}
+</section>
+
+<section id="limits">
+<h2>How far do people look ahead?</h2>
+<h3 id="centi">The centipede</h3>
+<p>Two people in turn can take the larger pile or pass. When someone passes, the money doubles. Backward induction says: take at once, because in the last round it will be taken, so also in the one before, and so on. In experiments hardly anybody takes in the first round. A few steps of trust pay for both.</p>
+<div class="demo" id="d-centi"><h4>Take or pass?</h4><p class="hint">You start. The partner passes with some probability, as people do.</p><div class="body"></div></div>
+{{Q:centiq}}
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-two">Two and two</h3>
+<div class="fig tree"><svg viewBox="-20 0 408 216" style="max-width:408px" role="img" aria-label="Practice tree"><path d="M184.0 26L92.0 104" class="tl"/><text x="126.4" y="68.9" text-anchor="end" class="lab">A</text><path d="M92.0 104L46.0 182" class="tl"/><text x="59.7" y="146.9" text-anchor="end" class="lab">c</text><text x="46.0" y="200" text-anchor="middle" class="lab pv"><tspan class="p1">4</tspan>, <tspan class="p2">2</tspan></text><path d="M92.0 104L138.0 182" class="tl"/><text x="124.3" y="146.9" text-anchor="start" class="lab">d</text><text x="138.0" y="200" text-anchor="middle" class="lab pv"><tspan class="p1">1</tspan>, <tspan class="p2">3</tspan></text><circle cx="92.0" cy="104" r="5" class="nd p2"/><text x="81.0" y="101" text-anchor="end" class="lab strong p2">P2</text><path d="M184.0 26L276.0 104" class="tl"/><text x="241.6" y="68.9" text-anchor="start" class="lab">B</text><path d="M276.0 104L230.0 182" class="tl"/><text x="243.7" y="146.9" text-anchor="end" class="lab">e</text><text x="230.0" y="200" text-anchor="middle" class="lab pv"><tspan class="p1">3</tspan>, <tspan class="p2">1</tspan></text><path d="M276.0 104L322.0 182" class="tl"/><text x="308.3" y="146.9" text-anchor="start" class="lab">f</text><text x="322.0" y="200" text-anchor="middle" class="lab pv"><tspan class="p1">2</tspan>, <tspan class="p2">0</tspan></text><circle cx="276.0" cy="104" r="5" class="nd p2"/><text x="287.0" y="101" text-anchor="start" class="lab strong p2">P2</text><circle cx="184.0" cy="26" r="5" class="nd p1"/><text x="184.0" y="16" text-anchor="middle" class="lab strong p1">P1</text></svg></div>
+<p>Solve it backwards. Write the solution as a pair of complete plans. How many strategies does P2 have?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>After A: P2 compares 2 and 3, so d. After B: 1 and 0, so e.</li><li>P1 compares 1 (A) with 3 (B): B.</li><li>Solution: <b>(B, d e)</b> with payoffs (3, 1). P2 has $2\cdot2=4$ strategies.</li></ol><p>Both would like (4, 2) more. But P2 cannot promise to play c.</p></details>
+{{Q:p_two}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>How do you plan against a competitor who will react?</summary><p>"I start at the end. What will he do after each of my moves, with his own interest in mind? Then I choose the move whose answer suits me best."</p></details>
+<details class="more"><summary>Is moving first an advantage?</summary><p>"It depends. With capacity or a location it often is, if everybody sees it and it cannot be undone. With prices the second mover can undercut. So I ask: does my early move change his best answer in my favour?"</p></details>
+<details class="more"><summary>When does it help to have fewer options?</summary><p>"When my threat or promise would not be believed otherwise. A signed contract or a public price guarantee takes my way back away, and that is why others believe it."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

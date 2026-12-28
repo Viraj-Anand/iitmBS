@@ -1,0 +1,98 @@
+<!-- Sources: slides week 2 and 3, assignment 2 D, Easley/Kleinberg ch. 8, Osborne ch. 3. Numbers own. -->
+<section id="fun">
+<h2>When there are too many actions for a table</h2>
+<h3 id="foc">The best-response function</h3>
+<p>Two shops hand out leaflets. Shop 1 chooses $a_1$ hours, shop 2 chooses $a_2$, any amount from 0 to 5. The own leaflets help, those of the other hurt, and leaflets of both make the street better known:</p>
+<div class="key">$$u_1=2a_1-3a_2+a_1a_2-a_1^2$$</div>
+<ol class="steps"><li>Keep $a_2$ fixed. Take the derivative for the <b>own</b> action: $2+a_2-2a_1$.</li><li>Set it to zero: $a_1=\dfrac{2+a_2}{2}$. This is the <b>best response</b> of shop 1. (The second derivative is $-2$: a maximum.)</li><li>Shop 2 is the same with the names swapped: $a_2=\dfrac{2+a_1}{2}$.</li><li>In equilibrium both hold. Both shops are alike, so try $a_1=a_2=a$: $a=(2+a)/2$, so $a=2$.</li></ol>
+<p>The payoff is $4-6+4-4=-2$ each. With no leaflets at all it would be 0 each. A prisoner's dilemma with real numbers.</p>
+<p>The term $-3a_2$ has vanished from the calculation. Shop 1 cannot change it, so it plays no part in the best response. It does count in the payoff.</p>
+<div class="demo" id="d-lines"><h4>Two best responses cross</h4><p class="hint">Change the numbers. Then press "Answer in turn" and watch how the players walk to the crossing.</p><div class="body"></div></div>
+{{M:foc}}
+{{Q:br0}}
+{{Q:sym}}
+{{Q:payq}}
+<h3 id="substitutes">Do I follow or do I give way?</h3>
+<p>If the other does more, do I want more too? Look at the sign of the product term $a_1a_2$.</p>
+<ul><li>Plus: <b>complements</b>. The line rises. Prices of rivals work like this.</li><li>Minus: <b>substitutes</b>. The line falls. If my flatmate cleans more, I clean less.</li></ul>
+{{Q:signq}}
+</section>
+
+<section id="market">
+<h2>Firms in one market</h2>
+<h3 id="cournot">Cournot: choose quantities</h3>
+<p>Two farms sell the same mangoes. The price falls with the total: $P=24-Q$ with $Q=q_1+q_2$. A box costs $c=6$ to produce.</p>
+<ol class="steps"><li>Profit of farm 1: $(24-q_1-q_2-6)\,q_1$.</li><li>Derivative: $18-2q_1-q_2=0$, so $q_1=\dfrac{18-q_2}{2}$.</li><li>Both alike: $q=18/3=6$. Price $24-12=12$, profit $6\cdot6=36$ each.</li></ol>
+<div class="key">$$q_i^*=\frac{a-c}{(n+1)\,b}\qquad\text{for }P=a-bQ\text{ and }n\text{ firms with the same cost }c$$</div>
+<p>One firm alone would produce 9 and earn 81. Two rivals produce 12 together and earn 72. With more firms the price falls towards the cost.</p>
+<div class="demo" id="d-cour"><h4>Let more firms in</h4><p class="hint">Raise the number of firms. What happens to the price and to the profit of each?</p><div class="body"></div></div>
+<h3 id="bertrand">Bertrand: choose prices</h3>
+<p>Same good, same cost, but now they choose prices, and all customers go to the cheaper one. Any price above cost will be undercut. In equilibrium both ask <b>the cost</b>, and nobody earns anything. Two firms are enough. That is surprising, and in practice it is softened by different products, limited capacity and repetition.</p>
+{{M:cournot}}
+{{Q:courq}}
+{{Q:pricq}}
+</section>
+
+<section id="place">
+<h2>Where to stand</h2>
+<h3 id="beach">Two ice-cream carts on one beach</h3>
+<p>A beach is 1 km long. Bathers lie everywhere equally. All pay the same price and walk to the nearer cart. Two carts choose their place at the same time and want as many customers as possible.</p>
+<p>Whoever stands further inside gets everybody on his side. So both move inwards until they stand together <b>in the middle</b>. With 1/4 and 3/4 all would walk less, but either cart could gain by moving. The same thought explains why two parties sound alike before an election.</p>
+<div class="demo" id="d-beach"><h4>Move the carts</h4><p class="hint">Slide both carts, or let one after the other take the best place.</p><div class="body"></div></div>
+{{M:beach}}
+{{Q:beachq}}
+</section>
+
+<section id="braess">
+<h2>A new road makes all slower</h2>
+<h3 id="paradox">Braess's paradox</h3>
+<p>4000 cars drive from A to B. Over C: the first part takes $x/100$ minutes with $x$ cars, the second always 45. Over D: first 45, then $x/100$.</p>
+<ol class="steps"><li>In equilibrium both ways take the same time, so 2000 cars each: $20+45=65$ minutes.</li><li>Now a very fast road is opened from C to D (0 minutes). For each driver A–C is now never slower than A–D ($4000/100=40<45$), and D–B never slower than C–B.</li><li>All take A–C–D–B: $40+0+40=80$ minutes. Whoever changes alone needs 85.</li></ol>
+<div class="demo" id="d-road"><h4>Open the road</h4><p class="hint">Change the number of cars and open or close the short cut.</p><div class="body"></div></div>
+<p>More choice, and all are worse off. In Stuttgart in 1969 traffic got better when a new street was closed again. In Seoul a highway in the centre was removed in the 2000s, and the feared traffic jam did not come.</p>
+<p>The reason: a driver counts his own minutes but not those he adds for others. That is an <b>externality</b>.</p>
+{{M:braess}}
+{{Q:roadq}}
+{{Q:road2}}
+<adv><h3 id="poa">How bad can it get?</h3><p>Compare the total time in equilibrium with the best possible total. The ratio is called the <b>price of anarchy</b>. For roads whose time grows as a straight line it is never more than $4/3$ (Roughgarden and Tardos 2002). Selfish driving costs at most a third more, whatever the map looks like. With steeper times there is no such limit. A toll equal to the delay you cause for others brings drivers to the best split.</p></adv>
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-clean">Two flatmates clean</h3>
+<p>Each chooses hours $t_i\ge0$. The payoff is $u_i=(12-t_j)\,t_i-t_i^2$. Find the best response, the equilibrium and the payoff. Which $t_i$ can never be a best response?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Derivative: $12-t_j-2t_i=0$, so $t_i=6-t_j/2$.</li><li>Against 0 the best is 6. More than 6 is never best, whatever the other does: such hours are strictly dominated by 6.</li><li>Alike: $t=6-t/2$, so $t=4$. Payoff $8\cdot4-16=16$.</li></ol></details>
+{{Q:p_clean}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>How do you find an equilibrium when prices can be any number?</summary><p>"Write each player's profit, take the derivative for his own decision only, set it to zero. That gives one equation per player. I solve them together and check that it is a maximum."</p></details>
+<details class="more"><summary>Would you add a road to fix a traffic jam?</summary><p>"Not before I simulate how drivers will react. A short cut can draw everybody to the same narrow parts. Braess's paradox shows that travel times can rise for all."</p></details>
+<details class="more"><summary>Why do petrol stations stand next to each other?</summary><p>"With equal prices each gains customers by moving towards the other. The middle is the only stable place for two. If they compete on price, they would rather keep a distance."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

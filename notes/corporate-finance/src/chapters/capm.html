@@ -1,0 +1,89 @@
+<!-- Sources: slides week 6C (CAPM equation), lecture titles 12.1 to 12.4, past papers, standard theory. Own numbers. -->
+<section id="beta">
+<h2>Which risk is paid?</h2>
+<h3 id="mk">Everybody holds the market</h3>
+<p>Suppose all investors see the same returns and risks. Then all want the <a href="sharpe.html#sep2">same risky mixture</a>. But all shares together must be held by somebody. So this mixture can only be the <b>market portfolio</b>: every share, in proportion to its value.</p>
+<p>Now a single share is no longer judged alone. What counts is how much risk it <b>adds</b> to the market portfolio. That is its <b>beta</b>:</p>
+<div class="key">$$\beta_i=\frac{\operatorname{cov}(r_i,r_M)}{\sigma_M^2}=\rho_{iM}\,\frac{\sigma_i}{\sigma_M}$$</div>
+<ul><li>$\beta=1$: moves with the market. $\beta=1.5$: when the market rises by 1%, on average 1.5%. $\beta&lt;0$: rises when the rest falls, like an insurance.</li><li>The safe asset has $\beta=0$, the market $\beta=1$.</li><li>A wild share can have a small beta: a gold digger with $\sigma=60\%$ and $\rho=0.1$ has, in a market with $\sigma_M=20\%$, only $\beta=0.1\cdot60/20=0.3$. Its risk is mostly its own, and that can be spread away.</li></ul>
+<div class="demo" id="d-beta"><h4>Read beta from a cloud</h4><p class="hint">Each dot is one month: market to the right, share upwards. The slope of the line is beta. The rest is own risk.</p><div class="body"></div></div>
+{{M:mk}}
+{{Q:betaq}}
+{{Q:wild}}
+<h3 id="mixb">Betas can be averaged</h3>
+<p>The beta of a portfolio is the weighted average of the betas. 75% in a share with 1.6 and 25% safe: $1.2$. A firm with divisions works the same way. And a firm with debt too:</p>
+<div class="key">$$\beta_{assets}=\frac{D}{D+E}\,\beta_{debt}+\frac{E}{D+E}\,\beta_{equity}$$</div>
+<p>40% debt with beta 0.2, equity 2.5: $0.08+1.5=1.58$. The equity is wilder than the business itself, because of the <a href="leverage.html">leverage</a>.</p>
+{{M:mixb}}
+{{Q:div}}
+{{Q:asset}}
+</section>
+
+<section id="line3">
+<h2>The price of risk</h2>
+<h3 id="sml">The CAPM</h3>
+<div class="key">$$E(r_i)=r_f+\beta_i\,\big(E(r_M)-r_f\big)$$</div>
+<p>This is the <b>Capital Asset Pricing Model</b>. The safe rate for waiting, plus beta times the <b>market risk premium</b> for the risk that cannot be avoided. With $r_f=4\%$ and $E(r_M)=10\%$ a share with $\beta=1.5$ must earn $4+1.5\cdot6=13\%$.</p>
+<p>Drawn against beta it is a straight line, the <b>security market line</b> (SML), with the slope $E(r_M)-r_f$, here 6%. Do not mix it up with the <b>capital market line</b>, the CAL through the market portfolio. There risk is $\sigma$ and the slope is $\dfrac{E(r_M)-r_f}{\sigma_M}$. On that line lie only the best mixtures. On the SML lies <b>every</b> correctly priced asset.</p>
+{{M:sml}}
+{{Q:req}}
+{{Q:slope2}}
+<h3 id="alpha">Alpha</h3>
+<div class="key">$$\alpha_i=\underbrace{E(r_i)}_{\text{what you expect}}-\underbrace{\big[r_f+\beta_i(E(r_M)-r_f)\big]}_{\text{what CAPM demands}}$$</div>
+<p>You expect 16% from a share with $\beta=1.5$ in the market above. $\alpha=16-13=+3\%$. It lies <b>above</b> the line, it is <b>too cheap</b>: buy. If many buy, the price rises and the expected return falls until $\alpha=0$. With $\alpha&lt;0$ it lies below the line and is too dear.</p>
+<div class="demo" id="d-sml"><h4>Above or below the line?</h4><p class="hint">Move a share and the market. Read off the demanded return, alpha, and what to do.</p><div class="body"></div></div>
+{{M:alpha}}
+{{Q:al}}
+{{Q:above}}
+</section>
+
+<section id="useit">
+<h2>Pricing with it</h2>
+<h3 id="proj">A rate for each project</h3>
+<p>A project pays on average 5000 in a year and has $\beta=1.5$. $r=4+1.5\cdot6=13\%$, so it is worth $5000/1.13=4425$. The rate belongs to the <b>project</b>, not to the firm: if a calm food company digs for oil, the oil project needs the rate of oil firms.</p>
+<h3 id="test">Is it true?</h3>
+<p>In past data shares with high betas did earn more, but less than the line demands: the real line is <b>flatter</b>. Small firms and firms with a low price against their book value earned more than their beta explains. One problem is deep (Richard Roll, 1977): the true market portfolio contains everything, also houses and your education, and nobody can measure it. Still most firms use the CAPM for their cost of capital, because it is simple and the best-known.</p>
+{{M:proj}}
+{{Q:pr}}
+<adv><h3 id="derive">Where the line comes from</h3><p>You hold the market and move a tiny amount $\varepsilon$ from the safe asset to share $i$. Your return rises by $\varepsilon\,(E(r_i)-r_f)$, your variance by $2\varepsilon\operatorname{cov}(r_i,r_M)$. For every share the ratio of both must be the same, otherwise you could do better by swapping. So it must equal that of the market itself:</p><p>$$\frac{E(r_i)-r_f}{\operatorname{cov}(r_i,r_M)}=\frac{E(r_M)-r_f}{\sigma_M^2}$$</p><p>Multiply out, and the CAPM stands there. The own variance of share $i$ appears only with $\varepsilon^2$. That is why nobody pays for it.</p></adv>
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-gulf">A water company buys a hotel</h3>
+<p>$r_f=5\%$, $E(r_M)=11\%$, $\sigma_M=18\%$. The hotel business has $\sigma=36\%$ and a correlation of 0.7 with the market. It should bring 240 a year for ever, on average. The seller wants 1900. The water company itself has $\beta=0.5$. Buy?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$\beta=0.7\cdot36/18=1.4$.</li><li>Rate $5+1.4\cdot6=13.4\%$.</li><li>Value $240/0.134=1791$. Less than 1900: <b>no</b>, NPV $-109$.</li><li>With its own rate of 8% it would get 3000 and buy happily. That is the classic mistake.</li></ol></details>
+{{Q:p_gulf}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>What does a beta of 1.3 mean?</summary><p>"When the market moves by one percent, the share moves by 1.3 percent on average. So it adds more risk to a broad portfolio than an average share, and must earn more."</p></details>
+<details class="more"><summary>Share A swings more than share B. Must A earn more?</summary><p>"Not necessarily. If A swings for reasons of its own, that disappears in a portfolio. I compare the betas."</p></details>
+<details class="more"><summary>What do you do if the firm is not listed?</summary><p>"I take listed firms in the same business, remove the effect of their debt from the betas, average, and put in the debt of my firm."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

@@ -1,0 +1,108 @@
+<!-- Sources: slides week 7, assignment 7, Gura/Maschler ch. 1, Gale and Shapley 1962, Roth. Own preferences, checked with code. -->
+<section id="pair">
+<h2>Pairs that last</h2>
+<h3 id="stable">When is a matching stable?</h3>
+<p>Four interns (a, b, c, d) and four clinics (A, B, C, D). Each intern goes to one clinic, each clinic takes one intern. Everybody has a list, best first. In many books the same story is told with men and women who marry.</p>
+<div class="split"><div class="scroll"><table><thead><tr><th>Intern</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th></tr></thead><tbody><tr><td>a</td><td>D</td><td>C</td><td>B</td><td>A</td></tr><tr><td>b</td><td>B</td><td>C</td><td>D</td><td>A</td></tr><tr><td>c</td><td>D</td><td>B</td><td>A</td><td>C</td></tr><tr><td>d</td><td>B</td><td>A</td><td>D</td><td>C</td></tr></tbody></table></div><div class="scroll"><table><thead><tr><th>Clinic</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th></tr></thead><tbody><tr><td>A</td><td>c</td><td>d</td><td>a</td><td>b</td></tr><tr><td>B</td><td>d</td><td>c</td><td>b</td><td>a</td></tr><tr><td>C</td><td>d</td><td>a</td><td>c</td><td>b</td></tr><tr><td>D</td><td>b</td><td>a</td><td>d</td><td>c</td></tr></tbody></table></div></div>
+<p>Take a–A, b–B, c–C, d–D. Look at intern d and clinic B. He likes B more than D. B likes d more than b. They would leave their partners and work together. Such a pair is a <b>blocking pair</b>. A matching without a blocking pair is <b>stable</b>.</p>
+<div class="key">$$\text{blocking pair}: \text{ both prefer each other to their present partners}$$</div>
+<p>Stable does not mean that all are happy. It means that no two can improve <b>together</b>. Somebody may dream of another partner, but that one does not want to change.</p>
+{{M:stable}}
+{{Q:blockq}}
+{{Q:happy}}
+<h3 id="read">Two kinds of tables</h3>
+<p>Often you get ranks instead of lists. In row a, column C stands 2: for a, C is number two. Turn it into a list first. Watch out which table belongs to whom. In a table with the ranks of the <b>clinics</b>, one <b>column</b> is the list of one clinic.</p>
+{{Q:readq}}
+</section>
+
+<section id="algo">
+<h2>The Gale-Shapley algorithm</h2>
+<h3 id="steps">Ask, hold, refuse</h3>
+<ol class="steps"><li>Every free intern applies to the best clinic on his list that has not refused him yet.</li><li>Every clinic looks at its new applicants <b>and</b> at the one it holds. It keeps the best and refuses the others. Nothing is final.</li><li>Repeat until nobody is refused any more.</li></ol>
+<div class="scroll"><table><thead><tr><th>Round</th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead><tbody><tr><td>1</td><td></td><td><s>b</s>, d</td><td></td><td>a, <s>c</s></td></tr><tr><td>2</td><td></td><td>d, <s>c</s></td><td>b</td><td>a</td></tr><tr><td>3</td><td>c</td><td>d</td><td>b</td><td>a</td></tr></tbody></table></div>
+<p>Result: <b>a–D, b–C, c–A, d–B</b> after 3 rounds.</p>
+<div class="demo" id="d-gs"><h4>Run it step by step</h4><p class="hint">Who asks? Press "Next round" and compare the two results. "New lists" gives other wishes.</p><div class="body"></div></div>
+{{M:steps}}
+{{Q:roundq}}
+{{Q:holdq}}
+<h3 id="why">Why it always works</h3>
+<ul><li><b>It ends.</b> Nobody asks the same clinic twice. With $n$ on each side there are at most $n^2-n+1$ applications.</li><li><b>The result is stable.</b> If a likes B more than his place, he has asked B and was refused. So B has somebody it likes more. No blocking pair.</li><li><b>Numbers may differ.</b> With more interns than clinics some stay without a place. If a name is missing on a list, it means "rather nobody".</li></ul>
+{{M:why}}
+{{Q:unequal}}
+</section>
+
+<section id="who">
+<h2>Who asks is better off</h2>
+<h3 id="opt">Two results from the same lists</h3>
+<p>Now the clinics ask. Round 1: A asks c, B asks d, C asks d, D asks b. Intern d keeps B and refuses C. Round 2: C asks a. Done: <b>a–C, b–D, c–A, d–B</b>.</p>
+<div class="scroll"><table><thead><tr><th></th><th>interns ask</th><th>clinics ask</th></tr></thead><tbody><tr><td>intern a</td><td>D, his 1st</td><td>C, his 2nd</td></tr><tr><td>intern b</td><td>C, his 2nd</td><td>D, his 3rd</td></tr><tr><td>clinic C</td><td>b, its 4th</td><td>a, its 2nd</td></tr><tr><td>clinic D</td><td>a, its 2nd</td><td>b, its 1st</td></tr></tbody></table></div>
+<p>Both matchings are stable. Among all stable matchings, the side that <b>asks</b> gets the best possible one for <b>each</b> of its members, and the other side the worst. If both ways lead to the same result, there is only one stable matching.</p>
+{{M:opt}}
+{{Q:optq}}
+{{Q:sameq}}
+<h3 id="truth">Is it worth lying?</h3>
+<p>For the side that asks, no: the honest list is a dominant strategy. The side that is asked can sometimes gain by naming fewer or by changing the order. Therefore the big systems let the <b>applicants</b> ask. The match of young doctors with hospitals in the United States has worked this way since 1998. Alvin Roth and Lloyd Shapley received the Nobel prize in economics in 2012, partly for this work.</p>
+{{Q:lieq}}
+<adv><h3 id="room">Four people, two rooms</h3><p>With only one group a stable solution may not exist. Four students share two double rooms. a likes b most, b likes c most, c likes a most, and all put d last. Whoever lives with d can always find somebody who prefers him: if a lives with d, then b and c live together, and c would rather live with a. So they move, and it goes round for ever. Two separate sides are what makes the theorem true. An algorithm by Irving (1985) finds a stable solution for rooms if there is one.</p></adv>
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-gs">Both directions</h3>
+<div class="split"><p><b>Interns:</b><br>a: C, D, A, B<br>b: A, C, B, D<br>c: D, A, B, C<br>d: D, C, B, A</p><p><b>Clinics:</b><br>A: b, d, c, a<br>B: b, a, c, d<br>C: c, a, d, b<br>D: b, d, c, a</p></div>
+<p>Find the result when the interns ask, and when the clinics ask.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Interns, round 1: a asks C, b asks A, c and d ask D. D keeps d. Round 2: c asks A, which keeps b. Round 3: c asks B. Result: a–C, b–A, c–B, d–D.</li><li>Clinics, round 1: A, B and D ask b, C asks c. b keeps A. Round 2: B asks a, D asks d. Result: a–B, b–A, c–C, d–D.</li><li>a and c do better when they ask themselves.</li></ol></details>
+{{Q:p_gs}}
+<details class="more"><summary>The algorithm in Python</summary>
+<pre data-py><code>def gale_shapley(asks, asked):
+    free, held, nxt = list(asks), {}, {x: 0 for x in asks}
+    while free:
+        x = free.pop(0)
+        y = asks[x][nxt[x]]          # best one who has not refused yet
+        nxt[x] += 1
+        if y not in held:
+            held[y] = x
+        elif asked[y].index(x) &lt; asked[y].index(held[y]):
+            free.append(held[y]); held[y] = x
+        else:
+            free.append(x)
+    return dict(sorted(held.items()))
+
+interns = dict(a='DCBA', b='BCDA', c='DBAC', d='BADC')
+clinics = dict(A='cdab', B='dcba', C='dacb', D='badc')
+print(gale_shapley(interns, clinics))
+print(gale_shapley(clinics, interns))</code></pre>
+<pre class="out"><code>{'A': 'c', 'B': 'd', 'C': 'b', 'D': 'a'}
+{'a': 'C', 'b': 'D', 'c': 'A', 'd': 'B'}</code></pre></details>
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>How would you give 500 students places in 20 schools?</summary><p>"With deferred acceptance: students apply in the order of their list, schools hold the best up to their capacity and refuse the rest. It ends, no student and school want to leave together, and for the students an honest list is best."</p></details>
+<details class="more"><summary>Does stable mean fair?</summary><p>"No. The side that asks gets its best stable result, the other its worst. If fairness matters, I have to decide which side should ask, and say so openly."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

@@ -1,0 +1,110 @@
+<!-- Sources: slides week 11, assignment 11, papers, Gura/Maschler ch. 4, Shapley/Shubik 1954, Banzhaf 1965. Computed with code. -->
+<section id="games">
+<h2>Votes are not power</h2>
+<h3 id="weights">Weighted majority games</h3>
+<p>Three parties have 45, 35 and 20 seats. To pass a law 51 are needed. Who has the most power?</p>
+<p>Write $[q;\,w_1,w_2,\dots]$: first the <b>quota</b>, then the weights. Here $[51;\,45,35,20]$. A group wins if its weights add up to at least $q$. Its worth is 1 if it wins, 0 if not.</p>
+<ol class="steps"><li>Nobody wins alone.</li><li>$45+35=80$, $45+20=65$, $35+20=55$: every pair wins.</li></ol>
+<p>So all three are in the same position. The party with 20 seats is as strong as the one with 45. Power does not come from the number, but from being <b>needed</b>.</p>
+{{M:weights}}
+{{Q:winq}}
+<h3 id="roles">Three special roles</h3>
+<ul><li><b>Dictator:</b> wins alone, and nobody wins without him. $[9;\,9,5,2]$.</li><li><b>Veto player:</b> nothing passes without him, but he may need others. $[60;\,45,35,20]$: $35+20=55$ is not enough, so nothing goes without the first.</li><li><b>Null player:</b> he never makes a losing group win. $[61;\,40,40,30,10]$: the last one. $40+10$ and $30+10$ are too little, and $40+30$ wins without him.</li></ul>
+<p>And two players with <b>different</b> weights can be symmetric, as above.</p>
+<p>If the quota is a share, compute it first: two thirds of 120 votes are 80.</p>
+{{M:roles}}
+{{Q:quotaq}}
+{{Q:roleq}}
+<h3 id="strong">Can both sides win?</h3>
+<p>If $q$ is more than half of all weights, two groups without a common member can never both win. That is why quotas below one half are not used. But both can lose: with $[80;\,50,40,30]$, $\{2,3\}$ has 70 and loses, and 1 alone loses too. Then nothing is decided.</p>
+{{Q:bothq}}
+</section>
+
+<section id="index">
+<h2>Measure the power</h2>
+<h3 id="pivot">The Shapley-Shubik index</h3>
+<p>It is the Shapley value of the voting game. In words: the members join one after the other. The one who turns the group from losing into winning is the <b>pivot</b>. The power of a member is the share of orders in which he is the pivot.</p>
+<div class="key">$$\text{power of }i=\frac{\text{number of orders in which }i\text{ is the pivot}}{n!}$$</div>
+<p>Example $[60;\,45,35,20]$:</p>
+<div class="scroll"><table><thead><tr><th>Order</th><th>Sums</th><th>Pivot</th></tr></thead><tbody><tr><td>1 2 3</td><td>45, <b>80</b></td><td>2</td></tr><tr><td>1 3 2</td><td>45, <b>65</b></td><td>3</td></tr><tr><td>2 1 3</td><td>35, <b>80</b></td><td>1</td></tr><tr><td>2 3 1</td><td>35, 55, <b>100</b></td><td>1</td></tr><tr><td>3 1 2</td><td>20, <b>65</b></td><td>1</td></tr><tr><td>3 2 1</td><td>20, 55, <b>100</b></td><td>1</td></tr></tbody></table></div>
+<p>Power: $\left(\tfrac46,\tfrac16,\tfrac16\right)$. Always check: the shares add up to 1.</p>
+<div class="demo" id="d-power"><h4>Seats and power</h4><p class="hint">Change seats and quota. When does a party become powerless although it has seats?</p><div class="body"></div></div>
+{{M:pivot}}
+{{Q:pivq}}
+{{Q:ssq}}
+{{Q:equalq}}
+<h3 id="four">Four members, 24 orders</h3>
+<p>$[61;\,40,40,30,10]$. Writing down 24 orders takes long. Use what you know:</p>
+<ol class="steps"><li>Member 4 is a null player: power 0.</li><li>Without him: $[61;\,40,40,30]$. Every pair wins ($80$, $70$, $70$), nobody alone.</li><li>So the three are symmetric: $\tfrac13$ each.</li></ol>
+<p>A second one: $[6;\,4,3,2,1]$. Count for each member the groups that lose without him and win with him.</p>
+<ol class="steps"><li>Member 4 (weight 1) must join a sum of exactly 5: only $\{2,3\}$, since $3+2=5$. He is third: $2!\cdot1!=2$ orders of 24, so $\tfrac1{12}$.</li><li>Members 2 and 3 are symmetric (weights 3 and 2): both win with the first one, and in no group without the first does it matter which of the two is there. $\tfrac14$ each.</li><li>The rest for member 1: $1-\tfrac1{12}-\tfrac14-\tfrac14=\tfrac5{12}$.</li></ol>
+<p>The second has 30% of the votes, the third 20%. Their power is the same.</p>
+{{M:four}}
+{{Q:fourq}}
+{{Q:nullq}}
+<adv><h3 id="banz">Another index, and a famous council</h3><p>The <b>Banzhaf index</b> does not look at orders but at groups: in how many winning groups is $i$ critical, that is, the group loses without him? For $[60;45,35,20]$ the winning groups are {1,2}, {1,3}, {1,2,3}. Member 1 is critical in all three, 2 and 3 in one each: $\left(\tfrac35,\tfrac15,\tfrac15\right)$ after dividing by the sum. Shapley-Shubik gives $\left(\tfrac23,\tfrac16,\tfrac16\right)$. Both agree on who is powerful, not on the numbers.</p><p>In the Security Council of the United Nations a decision needs 9 of 15 votes, and none of the 5 permanent members may say no. A member without veto is the pivot only if he comes ninth and exactly the five permanent ones and three others stand before him. That gives $\binom93\cdot8!\cdot6!/15!=0.0019$. Each permanent member has $0.196$, about a hundred times as much. Together they hold 98% of the power.</p></adv>
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-firm">Shares in a firm</h3>
+<p>Four owners hold 48, 28, 14 and 10 percent. More than half is needed: $[51;\,48,28,14,10]$. Find the power of each.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>With the first owner any other one is enough: $58$, $62$, $76$. Without him: $28+14+10=52$, all three together.</li><li>So the three small ones are symmetric.</li><li>The first is the pivot unless he comes first (the next one is the pivot) or last (the three have already won). In second and third place he is the pivot: $\tfrac24=\tfrac12$.</li><li>The others share the rest: $\tfrac16$ each. 28% and 10% have the same power.</li></ol></details>
+{{Q:p_firm}}
+<details class="more"><summary>Count the orders in Python</summary>
+<pre data-py><code>from itertools import permutations
+from fractions import Fraction
+from math import comb, factorial
+
+def power(q, w):
+    hits, orders = [0] * len(w), list(permutations(range(len(w))))
+    for order in orders:
+        s = 0
+        for i in order:
+            s += w[i]
+            if s &gt;= q:
+                hits[i] += 1
+                break
+    return [str(Fraction(h, len(orders))) for h in hits]
+
+for q, w in [(60, [45, 35, 20]), (61, [40, 40, 30, 10]), (6, [4, 3, 2, 1]), (51, [48, 28, 14, 10])]:
+    print(q, w, power(q, w))
+small = comb(9, 3) * factorial(8) * factorial(6) / factorial(15)
+print('council', round(small, 5), round((1 - 10 * small) / 5, 4))</code></pre>
+<pre class="out"><code>60 [45, 35, 20] ['2/3', '1/6', '1/6']
+61 [40, 40, 30, 10] ['1/3', '1/3', '1/3', '0']
+6 [4, 3, 2, 1] ['5/12', '1/4', '1/4', '1/12']
+51 [48, 28, 14, 10] ['1/2', '1/6', '1/6', '1/6']
+council 0.00186 0.1963</code></pre></details>
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>You are offered 10% of a firm. How much say does that give you?</summary><p>"That depends on the other shares. With 45, 45 and 10 I am needed as much as the big ones. With 60, 30 and 10 I have no say at all. I look at the votes in which my share turns the result."</p></details>
+<details class="more"><summary>Two parties have nearly the same number of seats. Do they have the same power?</summary><p>"Not always. What counts is which majorities they can form. One seat can make somebody necessary or useless. The Shapley-Shubik index measures that."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

@@ -1,0 +1,4 @@
+const mem={mm1:'The cut does not change the cake.',wacc:'Weighted, debt after tax.',trade2:'Tax saving against the cost of danger.'};
+module.exports={mem,sheet:[['Capital structure',[['Cost of equity','no tax','r_E=r_A+\\frac DE(r_A-r_D)','mm1','mm1'],['WACC','tax τ','\\frac E{D+E}r_E+\\frac D{D+E}r_D(1-\\tau)','wacc','wacc'],['Tax shield','debt for ever','\\tau D','wacc','wacc'],['Equity beta','safe debt','\\beta_E=\\beta_A\\Big(1+\\frac DE\\Big)','mm1','p-lever']]]],
+mistakes:['Subtracting interest and using the WACC.','Using debt over total instead of debt over equity.'],
+map:['Capital structure',[['l','Without tax','mm',[['Modigliani, Miller','mm1'],['average cost','wacc']]],['r','Limits','limit',[['trade-off','trade2'],['dividends','div2']]],['l','Practice','practice',[['find your WACC','p-lever']]]]]};

@@ -1,0 +1,68 @@
+<!-- Beyond the course. Sources: Modigliani and Miller 1958, 1963, standard theory. Own numbers. -->
+<section id="mm">
+<h2>Does the cut change the cake?</h2>
+<h3 id="mm1">Modigliani and Miller</h3>
+<p>A firm earns 100 a year for ever, on average. Owners of such a business want 10%. Without debt it is worth 1000. Now it borrows 400 at 5% and pays the money to its owners. Is the firm worth more, because 5% is cheaper than 10%?</p>
+<p>No. In a perfect market without taxes <b>the value of the firm does not depend on its debt</b>. The debt has only cut the payments into a calm and a wild piece. The owners now bear all the risk with less money, so they demand more:</p>
+<div class="key">$$r_E=r_A+\frac DE\,(r_A-r_D)=10+\frac{400}{600}\cdot5=13.33\%$$</div>
+<p>Check: equity gets $100-20=80$, and $80/600=13.33\%$. The proof: if the firm with debt were dearer, one could buy the one without debt, borrow oneself, and have the same payments for less.</p>
+{{M:mm1}}
+{{Q:re}}
+<h3 id="wacc">The average cost of capital</h3>
+<div class="key">$$WACC=\frac{E}{D+E}\,r_E+\frac D{D+E}\,r_D\,(1-\tau)$$</div>
+<p>Without tax ($\tau=0$) it stays at 10% whatever the debt. In reality interest reduces the tax: each year $\tau r_DD$. For debt for ever this <b>tax shield</b> is worth $\tau D$. With $\tau=25\%$ and $D=400$: 100 more value.</p>
+<div class="demo" id="d-wacc"><h4>More debt, step by step</h4><p class="hint">Blue: cost of equity. Orange: average cost. First without tax, then with tax, then with the danger of failure.</p><div class="body"></div></div>
+{{M:wacc}}
+{{Q:wq}}
+{{Q:ts}}
+</section>
+
+<section id="limit">
+<h2>Why not only debt?</h2>
+<h3 id="trade2">The other side</h3>
+<ul><li><b>Failure costs:</b> lawyers, lost customers, sales at bad prices. Already the danger costs money. The <b>trade-off theory</b>: take debt until one more rupee costs as much in danger as it saves in tax.</li><li><b>Conflicts:</b> with much debt the owners like wild bets (the gain is theirs, the loss the bank's) and refuse good projects that mostly help the bank (<b>debt overhang</b>).</li><li><b>Discipline:</b> interest must be paid. Managers waste less.</li><li><b>Signals:</b> managers know more. They sell new shares rather when these are too dear, so the price falls when they announce it. Firms therefore first use own profits, then debt, and new shares last (<b>pecking order</b>).</li></ul>
+<h3 id="div2">Dividends</h3>
+<p>The same thought once more: whether profit is paid out or used to buy back shares does not change the value in a perfect market. A share at 100 pays a dividend of 5: afterwards it costs 95. You have the same as before. Taxes and signals make a difference.</p>
+{{M:trade2}}
+{{Q:bet}}
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-lever">Which rate for which firm?</h3>
+<p>A listed competitor has $\beta_E=1.5$, $D/E=0.5$, its debt is almost safe ($\beta_D=0$). Your firm wants $D/E=1$ at 6%. $r_f=5\%$, market premium 6%, tax 30% (ignore tax in the betas). Find your WACC.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Business risk: $\beta_A=1.5\cdot\frac{1}{1.5}=1.0$.</li><li>Your equity (debt again nearly safe): $\beta_E=1.0\cdot(1+1)=2.0$, $r_E=5+2\cdot6=17\%$.</li><li>$WACC=0.5\cdot17+0.5\cdot6\cdot0.7=10.6\%$.</li><li>Use it only for projects with the same business risk and the same share of debt.</li></ol></details>
+{{Q:p_lever}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>What is the WACC used for?</summary><p>"To discount the free cash flow of the whole firm, before interest. The debt is already in the rate, so I must not subtract interest from the cash flow as well."</p></details>
+<details class="more"><summary>Debt is cheaper than equity. Why not finance everything with debt?</summary><p>"With each rupee of debt the equity becomes riskier and dearer. Only the tax saving is a real gain, and against it stands the cost of failure."</p></details>
+<details class="more"><summary>How would you value a company?</summary><p>"Plan the free cash flows for five to ten years, add a final value with a modest growth rate, discount all with the WACC, subtract the debt. Then I compare with what similar firms cost."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

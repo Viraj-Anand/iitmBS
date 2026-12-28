@@ -1,0 +1,74 @@
+<!-- Sources: lecture title 10.6, past papers, standard theory. No slides existed. Own numbers. -->
+<section id="same">
+<h2>Two baskets with the same end</h2>
+<h3 id="pcp">Put-call parity</h3>
+<p>Basket A: one European <b>call</b> and enough cash to have $K$ at the end, that is $Ke^{-rT}$ now. Basket B: one European <b>put</b> and the <b>share</b>. Same strike, same date, no dividend.</p>
+<div class="scroll"><table><thead><tr><th>At the end</th><th>$S_T&gt;K$</th><th>$S_T\le K$</th></tr></thead><tbody><tr><td>A: call + cash</td><td>$(S_T-K)+K=S_T$</td><td>$0+K=K$</td></tr><tr><td>B: put + share</td><td>$0+S_T=S_T$</td><td>$(K-S_T)+S_T=K$</td></tr></tbody></table></div>
+<p>Both always end with $\max(S_T,K)$. So they must cost the same today:</p>
+<div class="key">$$c+Ke^{-rT}=p+S_0$$</div>
+<p>No assumption about where the share will go. If interest is counted once per period, use $\dfrac{K}{1+r}$ instead of $Ke^{-rT}$. Read the task for this.</p>
+<p>Example: $S_0=430$, $K=450$, half a year, 10% continuously, put 35. $c=35+430-450e^{-0.05}=465-428.05=36.95$.</p>
+<div class="demo" id="d-bask"><h4>Two baskets, any ending</h4><p class="hint">Move the share price at the end. The heights stay equal.</p><div class="body"></div></div>
+{{M:pcp}}
+{{Q:putp}}
+{{Q:callp}}
+<h3 id="make">Everything can be built from the others</h3>
+<ul><li>A put: $p=c-S_0+Ke^{-rT}$: buy a call, sell the share short, lend.</li><li>A share: $S_0=c-p+Ke^{-rT}$. A call bought and a put sold behave like a share on credit (<b>synthetic</b> share).</li><li>A sure bond: $Ke^{-rT}=S_0+p-c$: share, put, and a call sold always end at $K$ (a <b>conversion</b>).</li></ul>
+<p>At the money ($S_0=K$) the call is dearer than the put if $r&gt;0$: $c-p=K(1-e^{-rT})$.</p>
+{{Q:synth}}
+</section>
+
+<section id="broken">
+<h2>If it does not hold</h2>
+<h3 id="arbp">Buy cheap, sell dear</h3>
+<p>$S_0=100$, $K=100$, one year, 5% (once a year), call 10, put 4. Call side: $10+95.24=105.24$. Put side: $4+100=104$. The put side is cheaper by 1.24.</p>
+<div class="scroll"><table><thead><tr><th>Today</th><th></th><th>End, $S_T&gt;100$</th><th>End, $S_T\le100$</th></tr></thead><tbody><tr><td>sell the call</td><td>+10</td><td>$-(S_T-100)$</td><td>0</td></tr><tr><td>borrow 95.24</td><td>+95.24</td><td>−100</td><td>−100</td></tr><tr><td>buy the put</td><td>−4</td><td>0</td><td>$100-S_T$</td></tr><tr><td>buy the share</td><td>−100</td><td>$S_T$</td><td>$S_T$</td></tr><tr><td><b>sum</b></td><td><b>+1.24</b></td><td><b>0</b></td><td><b>0</b></td></tr></tbody></table></div>
+<p>1.24 now, and nothing to pay later. Computers find such gaps within a fraction of a second. For normal people they are eaten up by costs.</p>
+<div class="demo" id="d-arb"><h4>Find the gap</h4><p class="hint">Set prices for call and put. The table tells what to buy and what to sell.</p><div class="body"></div></div>
+{{M:arbp}}
+{{Q:which2}}
+<h3 id="when">When it does not hold exactly</h3>
+<ul><li><b>Dividends:</b> the holder of the option does not get them. Subtract their present value: $c+Ke^{-rT}=p+S_0-PV(D)$.</li><li><b>American options:</b> only bounds, $S_0-K\le C-P\le S_0-Ke^{-rT}$.</li><li><b>Different strikes or dates:</b> no parity at all.</li></ul>
+{{M:when}}
+{{Q:amer}}
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-rate">Read the interest rate from options</h3>
+<p>A share costs 240. European options with strike 250 and half a year: call 14, put 18. Which yearly rate (continuous) is hidden in these prices?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$250\,e^{-0.5r}=p+S_0-c=18+240-14=244$.</li><li>$e^{-0.5r}=0.976$, so $r=-2\ln0.976=4.86\%$.</li><li>If you can borrow for less, you earn on it: buy the bond made of share, put and sold call.</li></ol></details>
+{{Q:p_rate}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Does parity depend on the volatility?</summary><p>"No. Volatility changes the call and the put by the same amount. The difference stays."</p></details>
+<details class="more"><summary>You think a share will rise. Does the call then deserve a higher price than parity says?</summary><p>"No. My opinion does not matter, because the two baskets end alike whatever the share does."</p></details>
+<details class="more"><summary>How do you test option data for errors?</summary><p>"I compute $c-p-S+Ke^{-rT}$ for each pair. Large gaps mostly mean old prices, dividends I forgot, or American options."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

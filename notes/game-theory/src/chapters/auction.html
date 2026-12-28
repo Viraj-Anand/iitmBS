@@ -1,0 +1,100 @@
+<!-- Sources: slides week 10A and 10B, assignment 10, papers, Easley/Kleinberg ch. 9. Own numbers. -->
+<section id="forms">
+<h2>Four ways to sell one thing</h2>
+<h3 id="four">Rising, falling, sealed</h3>
+<p>If the seller knew what everybody would pay, he would just name the highest price. He does not. So he lets the buyers compete.</p>
+<div class="scroll"><table><thead><tr><th>Form</th><th>How</th><th>Same as</th></tr></thead><tbody><tr><td><b>English</b> (rising)</td><td>the price goes up until one is left</td><td rowspan="2">second price: the last rival leaves at his value, and the winner pays that</td></tr><tr><td><b>second price</b>, sealed (Vickrey)</td><td>highest bid wins and pays the second highest</td></tr><tr><td><b>Dutch</b> (falling)</td><td>the price goes down until one says "mine"</td><td rowspan="2">first price: you decide in advance at which price you stop, and pay it</td></tr><tr><td><b>first price</b>, sealed</td><td>highest bid wins and pays its own bid</td></tr></tbody></table></div>
+<p>If a firm wants to <b>buy</b>, it turns round: the lowest bid wins (procurement auction).</p>
+<p>We begin with <b>private values</b>: each knows what the thing is worth to him, and the values of others would not change it.</p>
+{{M:four}}
+{{Q:formq}}
+</section>
+
+<section id="second">
+<h2>Second price: say the truth</h2>
+<h3 id="truth">Why honest is best</h3>
+<p>Your value is $v$. Let $h$ be the highest bid of the others. You decide only <b>whether</b> you win, not what you pay.</p>
+<ul><li><b>Bid more than $v$?</b> It changes something only if $h$ lies between $v$ and your bid. Then you win and pay $h>v$: a loss.</li><li><b>Bid less?</b> It changes something only if $h$ lies between your bid and $v$. Then you miss a gain $v-h$.</li></ul>
+<div class="key">$$\text{Bid } b=v:\ \text{a weakly dominant strategy.}\qquad \text{Payoff if you win}: v-h$$</div>
+<p>You need to know nothing about the others. That also holds for the automatic bidding on auction websites: you enter your highest price, and the system bids only as much as needed.</p>
+<div class="demo" id="d-vick"><h4>Try to do better than the truth</h4><p class="hint">Your value is 60. Four others bid at random. Compare your bid with the honest one over many rounds.</p><div class="body"></div></div>
+{{M:second}}
+{{Q:payq}}
+{{Q:whyq}}
+<h3 id="many">Truth is not the only equilibrium</h3>
+<p>Two bidders with values 4 and 6, allowed bids 2, 4, 6, a coin decides ties. Second price.</p>
+<div class="gmw"><table class="gm"><caption><b class="p1">P1 (value 4)</b> chooses the row, <b class="p2">P2 (value 6)</b> the column</caption><thead><tr><td></td><th scope="col">2</th><th scope="col">4</th><th scope="col">6</th></tr></thead><tbody><tr><th scope="row">2</th><td><span class="p1">1</span>, <span class="p2">2</span></td><td class=ne><span class="p1 br">0</span>, <span class="p2 br">4</span></td><td class=ne><span class="p1 br">0</span>, <span class="p2 br">4</span></td></tr><tr><th scope="row">4</th><td><span class="p1 br">2</span>, <span class="p2">0</span></td><td><span class="p1 br">0</span>, <span class="p2">1</span></td><td class=ne><span class="p1 br">0</span>, <span class="p2 br">2</span></td></tr><tr><th scope="row">6</th><td class=ne><span class="p1 br">2</span>, <span class="p2 br">0</span></td><td class=ne><span class="p1 br">0</span>, <span class="p2 br">0</span></td><td><span class="p1">−1</span>, <span class="p2 br">0</span></td></tr></tbody></table></div>
+<p>There are <b>five</b> equilibria in pure strategies. In (6, 2) P1 bids wildly, and P2 gives up. P1 even wins with the lower value. Such equilibria use weakly dominated bids. (4, 6) is the honest one.</p>
+{{Q:fiveq}}
+</section>
+
+<section id="first1">
+<h2>First price: hide something</h2>
+<h3 id="shade">How much less?</h3>
+<p>Now you pay your own bid. With $b=v$ you gain nothing even if you win. If you bid less, you gain more but win less often. The best mixture depends on how many others there are.</p>
+<p>Take $n$ bidders with values spread evenly on $[0,1]$. Suppose all others bid the share $s$ of their value.</p>
+<ol class="steps"><li>With bid $b$ you beat one other if his value is below $b/s$. You beat all $n-1$ with probability $(b/s)^{n-1}$.</li><li>You expect $(b/s)^{n-1}(v-b)$.</li><li>Derivative: $(n-1)(v-b)=b$, so $b=\dfrac{n-1}n\,v$. The share $s$ has vanished.</li></ol>
+<div class="key">$$b(v)=\frac{n-1}{n}\,v$$</div>
+<p>Two bidders: half. Five: 80%. Many: almost the full value. More rivals force you to be honest.</p>
+<div class="demo" id="d-shade"><h4>Find your best bid</h4><p class="hint">The curve shows your expected gain for each bid. Change your value and the number of rivals.</p><div class="body"></div></div>
+<p>This rule holds for values that are independent and spread evenly. If they run from 0 to 100, it is the same share. With other distributions the formula changes, but the idea stays: bid what you expect the second highest value to be, given that yours is the highest.</p>
+{{M:shade}}
+{{Q:bidq}}
+{{Q:nq}}
+{{Q:gainq}}
+<h3 id="all">All pay</h3>
+<p>The highest bid wins, but <b>everybody</b> pays. That looks strange, but it is common: athletes train, firms develop a drug, architects draw for a contest. The effort is gone, also for the losers. With even values:</p>
+<div class="key">$$b(v)=\frac{n-1}n\,v^n$$</div>
+<p>Because $v<1$, that is much less than with a first price. For $n=3$ and $v=0.9$: $0.486$ instead of $0.6$. With $v=0.2$: nearly nothing.</p>
+{{M:all}}
+{{Q:allq}}
+</section>
+
+<section id="common">
+<h2>The winner's curse</h2>
+<h3 id="curse">When the thing is worth the same to all</h3>
+<p>An oil field, a used car for resale, a jar of coins: here there is <b>one</b> true value, but everybody only estimates it. The estimates are right on average. But who wins? The one with the <b>highest</b> estimate, probably too high.</p>
+<p>So winning is bad news: "All others thought it is worth less." Whoever does not reckon with that pays too much. The advice: imagine you have won, and ask what the thing is worth <b>then</b>. Bid less, and the more rivals there are, the more careful. This holds for the second price too. The rule "bid your estimate" is no longer safe.</p>
+<div class="demo" id="d-jar"><h4>A jar with ₹500</h4><p class="hint">Everybody guesses, off by up to 200 in both directions, and bids a share of the guess. How does the winner do on average?</p><div class="body"></div></div>
+{{M:curse}}
+{{Q:curseq}}
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-lamp">Four bidders for a lamp</h3>
+<p>The values are spread evenly between 0 and 100 rupees. The real ones are 84, 60, 48 and 20. Who wins, and what does the winner pay with first price, second price, and all-pay?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>The person with 84 wins in every form.</li><li>First price: $\tfrac34\cdot84=63$.</li><li>Second price: 60.</li><li>All-pay: bid $\tfrac34\cdot0.84^4\cdot100=37.3$. The others also pay: $9.7$, $4.0$ and $0.1$.</li></ol></details>
+{{Q:p_lamp}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Why would a seller take only the second highest bid?</summary><p>"Because people bid more openly then. With a first price they hold back. On average both bring the same under simple assumptions. And honest bids save everybody the guessing."</p></details>
+<details class="more"><summary>We want to buy a company, and five others are bidding. What do you watch out for?</summary><p>"The winner's curse. If we win, five others valued it less. I would reckon from the start with a value under this condition and set a limit before the bidding begins."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

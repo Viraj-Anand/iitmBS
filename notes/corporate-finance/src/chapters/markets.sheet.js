@@ -1,0 +1,4 @@
+const mem={cash:'How much, when, how sure. Rate up, price down.',risks:'Paid only for what you cannot spread away.',orders:'Best price first, at the price in the book.',bub:'Resale, trading, borrowing.',chain:'Bad loans, packed, on debt, with short money, then all sell.'};
+module.exports={mem,sheet:[['Markets',[['One-year bond','face value F, price P','i=\\frac{F-P}{P}','cash','cash'],['Price','rate i','P=\\frac{F}{1+i}','cash','cash'],['Spread','book','\\text{best ask}-\\text{best bid}','orders','orders']]]],
+mistakes:['Dividing the gain by the face value.','Letting a limit order trade above its limit.','Calling every fall of a share systematic risk.'],
+map:['Markets',[['l','Value','value',[['cash later','cash'],['two risks','risks']]],['r','Order book','book',[['bids and asks','orders']]],['r','Bubbles','bubble',[['what feeds them','grow'],['two opinions','debate']]],['l','2008','crisis',[['six links','chain'],['practice','p-book']]]]]};

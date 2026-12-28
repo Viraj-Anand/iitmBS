@@ -1,0 +1,7 @@
+/* six orders */
+(()=>{const v={1:12,2:18,3:0,12:60,13:30,23:54,123:120},K=[1,2,3,12,13,23,123],O=[[1,2,3],[1,3,2],[2,1,3],[2,3,1],[3,1,2],[3,2,1]];let s=6;const f=el('div',{class:'ctl'}),h=el('div',{class:'scroll'}),m=say();
+  const add=o=>{let k='',a={};for(const p of o){const n=[...k+p].sort().join('');a[p]=v[n]-(k?v[k]:0);k=n}return a};
+  function draw(){const R=O.map(add),T=[1,2,3].map(p=>R.slice(0,s).reduce((x,a)=>x+a[p],0));h.replaceChildren(el('table',{},el('thead',{},el('tr',{},...['Order','1 adds','2 adds','3 adds'].map(x=>el('th',{text:x})))),el('tbody',{},...O.slice(0,s).map((o,i)=>el('tr',{},el('td',{text:o.join(' ')}),...[1,2,3].map(p=>el('td',{text:neg(R[i][p],0)})))),...(s===6?[el('tr',{},el('td',{text:'average'}),...T.map(t=>el('td',{},el('b',{text:neg(t/6)}))))]:[]))));
+    const sup=v[12]>=v[1]+v[2]&&v[13]>=v[1]+v[3]&&v[23]>=v[2]+v[3]&&v[123]>=Math.max(v[12]+v[3],v[13]+v[2],v[23]+v[1]);m.textContent=s===6?`Shapley value: ${T.map(t=>neg(t/6)).join(', ')}. Sum ${v[123]}. The game is ${sup?'':'not '}superadditive.`:`${s} of 6 orders.`}
+  f.append(...K.map(k=>el('span',{},el('label',{text:`v(${[...String(k)].join(', ')}) `}),el('input',{type:'number',value:v[k],'aria-label':'worth of '+[...String(k)].join(' and '),on:{input:e=>{if(e.target.value!==''){v[k]=+e.target.value;draw()}}}}))));
+  body('d-shap').append(f,row(btn('From the beginning',()=>{s=1;draw()}),btn('Next order',()=>{s=s%6+1;draw()})),h,m);draw()})();

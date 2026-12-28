@@ -1,0 +1,105 @@
+<!-- Sources: slides week 7B, lectures 7.1 to 7.6; 9_3 for the two countries. Own numbers. -->
+<section id="port">
+<h2>A basket of assets</h2>
+<h3 id="weights">Weights</h3>
+<p>You put 3000 in A, 5000 in B, 2000 in C. The <b>weights</b> are 0.3, 0.5, 0.2, and they always add up to 1. The return of the basket is the weighted average:</p>
+<div class="key">$$r_P=\sum w_i r_i\qquad E(r_P)=\sum w_iE(r_i)\qquad\sum w_i=1$$</div>
+<h3 id="short">Selling what you do not own</h3>
+<p>You think a share is too dear. You <b>borrow</b> 200 of them, sell at 250, buy them back later at 220 and return them. Gain $200\cdot30=6000$. This is a <b>short sale</b>. Its weight is <b>negative</b>. If the price rises instead, there is no limit to your loss.</p>
+<p>With short selling you can go beyond the assets: A earns 8%, B 20%. For 23% take $w_A=-25\%$ and $w_B=125\%$: $-2+25=23$.</p>
+{{M:weights}}
+{{Q:mix}}
+{{Q:shorty}}
+</section>
+
+<section id="two">
+<h2>Two assets</h2>
+<h3 id="cov">Do they move together?</h3>
+<p>The <b>covariance</b> $\sigma_{12}=E\big[(r_1-\bar r_1)(r_2-\bar r_2)\big]$ is positive if both tend to be high at the same time. The <b>correlation</b> puts it on a scale from $-1$ to $+1$:</p>
+<div class="key">$$\rho=\frac{\sigma_{12}}{\sigma_1\sigma_2}\qquad\sigma_P^2=w_1^2\sigma_1^2+w_2^2\sigma_2^2+2w_1w_2\,\rho\,\sigma_1\sigma_2$$</div>
+<p>X: 20% return, 20% spread. Y: 15% return, 25% spread. $\rho=0.2$. Nobody seems to need Y. But 60% X and 40% Y: return 18%, and</p>
+<p>$$\sigma_P=\sqrt{0.6^2\cdot0.04+0.4^2\cdot0.0625+2\cdot0.6\cdot0.4\cdot0.2\cdot0.2\cdot0.25}=17.1\%$$</p>
+<p>Less spread than X <b>and</b> less than Y. The ups and downs partly cancel. That is <b>diversification</b>, and it works for every $\rho&lt;1$: the spread is then below the weighted average of the spreads.</p>
+<div class="demo" id="d-two"><h4>Pull the line with the correlation</h4><p class="hint">Each point of the curve is a mixture of X and Y. Set the correlation and the weight.</p><div class="body"></div></div>
+{{M:cov}}
+{{Q:covq}}
+{{Q:sd}}
+<h3 id="gmv">The calmest mixture</h3>
+<div class="key">$$w_1^{*}=\frac{\sigma_2^2-\sigma_{12}}{\sigma_1^2+\sigma_2^2-2\sigma_{12}}\qquad\text{uncorrelated: }w_i\propto\frac1{\sigma_i^2}$$</div>
+<p>This is the <b>global minimum variance portfolio</b>. Two special cases:</p>
+<ul><li>$\rho=1$: a straight line, no gain. $\sigma_P=w_1\sigma_1+w_2\sigma_2$.</li><li>$\rho=-1$: all risk can be removed with $w_1=\dfrac{\sigma_2}{\sigma_1+\sigma_2}$. For spreads 12% and 18%: 60% and 40%.</li></ul>
+{{M:gmv}}
+{{Q:gm}}
+{{Q:perfect}}
+</section>
+
+<section id="many">
+<h2>Many assets</h2>
+<h3 id="n">How far can you go?</h3>
+<p>$n$ shares, each with variance $\sigma^2$, equal weights $1/n$:</p>
+<div class="key">$$\text{uncorrelated: }\ \sigma_P^2=\frac{\sigma^2}n\qquad\text{correlation }\rho:\ \sigma_P^2=\rho\,\sigma^2+\frac{(1-\rho)\,\sigma^2}n$$</div>
+<p>25 uncorrelated shares with 25% spread: $25/\sqrt{25}=5\%$. But with $\rho=0.5$ the variance never falls below half, however many you buy. This floor is the <b>systematic</b> risk. What disappears is the <b>idiosyncratic</b> part.</p>
+<div class="demo" id="d-n"><h4>Buy one more share</h4><p class="hint">How much does each new one help? Look at the floor.</p><div class="body"></div></div>
+{{M:n}}
+{{Q:nq}}
+<h3 id="front">The frontier</h3>
+<p>Plot all mixtures of many assets with $\sigma$ to the right and $E(r)$ upwards. They fill a region, the <b>feasible set</b>. Its left edge is the <b>minimum variance set</b>: least risk for each return. The upper half of it, from the calmest point on, is the <b>efficient frontier</b>. Whoever dislikes risk and likes money chooses only there.</p>
+<p>The <b>Markowitz problem</b> finds the edge:</p>
+<p>$$\min_w\ \tfrac12\sum_i\sum_jw_iw_j\sigma_{ij}\quad\text{with}\quad\sum w_i\bar r_i=\bar r,\ \ \sum w_i=1$$</p>
+<p>With Lagrange and short selling allowed: $\sum_j\sigma_{ij}w_j-\lambda\bar r_i-\mu=0$ for each asset. These are only linear equations. Without short selling ($w_i\ge0$) a computer must do it, and many weights become zero.</p>
+<pre data-py><code>import numpy as np
+r = np.array([.06, .10, .15]); S = np.diag([.01, .04, .09]); S[0, 1] = S[1, 0] = .004
+def frontier(goal):
+    n = len(r); M = np.zeros((n + 2, n + 2))
+    M[:n, :n] = S; M[:n, n] = M[n, :n] = r; M[:n, n + 1] = M[n + 1, :n] = 1
+    return np.linalg.solve(M, [0] * n + [goal, 1])[:n]
+for goal in (.07, .10, .13):
+    w = frontier(goal)
+    print(f"{goal:.0%}: weights {w.round(2)}, spread {np.sqrt(w @ S @ w):.1%}")</code></pre>
+<pre class="out"><code>7%: weights [0.83 0.1  0.07], spread 9.2%
+10%: weights [0.37 0.33 0.3 ], spread 12.1%
+13%: weights [-0.09  0.56  0.53], spread 19.3%</code></pre>
+{{M:front}}
+{{Q:frontq}}
+<adv><h3 id="est">Garbage in, garbage out</h3><p>For 100 shares you need 100 returns, 100 variances and 4950 covariances, all guessed from the past. The optimiser then loads up on the shares whose return was <b>overestimated</b>. In practice simple equal weights are hard to beat. Remedies: pull all estimates towards the mean (<b>shrinkage</b>), limit the weights, or use a <a href="factors.html">factor model</a> for the covariances.</p></adv>
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-oranges">Two villages</h3>
+<p>Village A harvests 900 kg in a wet year and 300 in a dry one, village B 400 and 800. Wet and dry are equally likely. A buys a share $s$ of the fields of B and gives the same share of its own. For which $s$ does A have no risk?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Wet: $900(1-s)+400s=900-500s$. Dry: $300(1-s)+800s=300+500s$.</li><li>Equal if $900-500s=300+500s$: $s=0.6$.</li><li>Then A has 600 kg in each year, its old average. B has $900\cdot0.6+400\cdot0.4=700$ in a wet and $180+320=500$ in a dry year: now B bears risk, but more of the good kind for whoever is less averse. With $s=0.5$ A has 650 and 550, B the same.</li></ol></details>
+{{Q:p_oranges}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Why should I ever buy a share with less return and more risk?</summary><p>"Because it does not move like the others. A little of it can make the whole basket calmer. What counts is its covariance with what I already have."</p></details>
+<details class="more"><summary>You own 50 bank shares. Are you diversified?</summary><p>"In number yes, in risk no. They all suffer from the same things."</p></details>
+<details class="more"><summary>What is wrong with the Markowitz model in practice?</summary><p>"The mathematics is fine, the inputs are not. Small errors in the expected returns turn the weights upside down."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

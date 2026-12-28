@@ -1,0 +1,94 @@
+<!-- Sources: slides week 4, assignment 4, papers, Osborne ch. 5 and 10, Selten. Own numbers. -->
+<section id="threat">
+<h2>Threats nobody would carry out</h2>
+<h3 id="two">Two equilibria, one of them strange</h3>
+<p>A chain has the only shop in a village. A newcomer thinks about opening. After the opening the chain can fight with low prices or accept the newcomer.</p>
+<div class="fig tree"><svg viewBox="-20 0 340 216" style="max-width:340px" role="img" aria-label="Village shop"><path d="M125.0 26L50.0 104" class="tl"/><text x="76.8" y="68.9" text-anchor="end" class="lab">stay out</text><text x="50.0" y="122" text-anchor="middle" class="lab pv"><tspan class="p1">1</tspan>, <tspan class="p2">6</tspan></text><path d="M125.0 26L200.0 104" class="tb"/><text x="173.2" y="68.9" text-anchor="start" class="lab strong">open</text><path d="M200.0 104L150.0 182" class="tb"/><text x="165.5" y="146.9" text-anchor="end" class="lab strong">accept</text><text x="150.0" y="200" text-anchor="middle" class="lab pv"><tspan class="p1">3</tspan>, <tspan class="p2">3</tspan></text><path d="M200.0 104L250.0 182" class="tl"/><text x="234.5" y="146.9" text-anchor="start" class="lab">fight</text><text x="250.0" y="200" text-anchor="middle" class="lab pv"><tspan class="p1">0</tspan>, <tspan class="p2">0</tspan></text><circle cx="200.0" cy="104" r="5" class="nd p2"/><text x="211.0" y="101" text-anchor="start" class="lab strong p2">Chain</text><circle cx="125.0" cy="26" r="5" class="nd p1"/><text x="125.0" y="16" text-anchor="middle" class="lab strong p1">New</text></svg></div>
+<div class="gmw"><table class="gm"><caption><b class="p1">New</b> chooses the row, <b class="p2">Chain</b> the column</caption><thead><tr><td></td><th scope="col">Accept</th><th scope="col">Fight</th></tr></thead><tbody><tr><th scope="row">Stay out</th><td><span class="p1">1</span>, <span class="p2 br">6</span></td><td class=ne><span class="p1 br">1</span>, <span class="p2 br">6</span></td></tr><tr><th scope="row">Open</th><td class=ne><span class="p1 br">3</span>, <span class="p2 br">3</span></td><td><span class="p1">0</span>, <span class="p2">0</span></td></tr></tbody></table></div>
+<p>The table shows two Nash equilibria: (Open, Accept) and (Stay out, Fight). In the second one the chain says: "If you come, I will fight." The newcomer believes it and stays away. The chain never has to fight, so its plan costs nothing.</p>
+<p>But what if the newcomer opens all the same? Then fighting brings 0 and accepting 3. The chain would <b>not</b> fight. Its threat is <b>not credible</b>. The table cannot see that, because it hides who moves when.</p>
+{{M:cred}}
+{{Q:credq}}
+<h3 id="spe">Subgame perfect</h3>
+<p>A strategy profile is <b>subgame perfect</b> if it is a Nash equilibrium in <b>every</b> subgame, also in those that are never reached. (Open, Accept) passes. (Stay out, Fight) fails in the subgame after "open".</p>
+<div class="key">$$\text{subgame perfect}\ \Rightarrow\ \text{Nash equilibrium, but not the other way round}$$</div>
+<p>In a finite game where everybody sees everything, backward induction finds exactly the subgame perfect equilibria.</p>
+<div class="demo" id="d-threat"><h4>When does the threat become real?</h4><p class="hint">Change what the chain gets from a price war. Which equilibria are subgame perfect?</p><div class="body"></div></div>
+{{M:spe}}
+{{Q:speq}}
+</section>
+
+<section id="info">
+<h2>What do I know when I move?</h2>
+<h3 id="sets">Information sets</h3>
+<p>Sometimes a player must choose without knowing at which node he stands. Nodes that he cannot tell apart form one <b>information set</b>. In the drawing they are joined by a dashed line.</p>
+<div class="fig tree"><svg viewBox="-20 0 408 216" style="max-width:408px" role="img" aria-label="Matching pennies as a tree"><path class="is" d="M92.0 104L276.0 104"/><path d="M184.0 26L92.0 104" class="tl"/><text x="126.4" y="68.9" text-anchor="end" class="lab">Head</text><path d="M92.0 104L46.0 182" class="tl"/><text x="59.7" y="146.9" text-anchor="end" class="lab">head</text><text x="46.0" y="200" text-anchor="middle" class="lab pv"><tspan class="p1">1</tspan>, <tspan class="p2">−1</tspan></text><path d="M92.0 104L138.0 182" class="tl"/><text x="124.3" y="146.9" text-anchor="start" class="lab">tail</text><text x="138.0" y="200" text-anchor="middle" class="lab pv"><tspan class="p1">−1</tspan>, <tspan class="p2">1</tspan></text><circle cx="92.0" cy="104" r="5" class="nd p2"/><text x="81.0" y="101" text-anchor="end" class="lab strong p2">P2</text><path d="M184.0 26L276.0 104" class="tl"/><text x="241.6" y="68.9" text-anchor="start" class="lab">Tail</text><path d="M276.0 104L230.0 182" class="tl"/><text x="243.7" y="146.9" text-anchor="end" class="lab">head</text><text x="230.0" y="200" text-anchor="middle" class="lab pv"><tspan class="p1">−1</tspan>, <tspan class="p2">1</tspan></text><path d="M276.0 104L322.0 182" class="tl"/><text x="308.3" y="146.9" text-anchor="start" class="lab">tail</text><text x="322.0" y="200" text-anchor="middle" class="lab pv"><tspan class="p1">1</tspan>, <tspan class="p2">−1</tspan></text><circle cx="276.0" cy="104" r="5" class="nd p2"/><text x="287.0" y="101" text-anchor="start" class="lab strong p2">P2</text><circle cx="184.0" cy="26" r="5" class="nd p1"/><text x="184.0" y="16" text-anchor="middle" class="lab strong p1">P1</text></svg></div>
+<p>That is how simultaneous moves look in a tree. At all nodes of one set the player must have the same actions. Otherwise he would recognise the node.</p>
+<ul><li><b>Perfect information:</b> every information set has just one node. Chess.</li><li><b>Imperfect information:</b> at least one set has several nodes. Card games, sealed bids.</li></ul>
+<p>A strategy gives one action for each <b>information set</b>, not for each node. In the picture P2 has only 2 strategies. If he saw the coin, he would have 4.</p>
+<div class="demo" id="d-info"><h4>Join and separate the nodes</h4><p class="hint">What does P2 see? Look how the number of strategies and subgames changes.</p><div class="body"></div></div>
+{{M:sets}}
+{{Q:setq}}
+{{Q:setstr}}
+<h3 id="sub">Count subgames</h3>
+<p>A subgame starts at a node $x$ and contains everything after it, if two things hold:</p>
+<ol class="steps"><li>$x$ stands alone in its information set.</li><li>No information set is cut: whoever cannot tell two nodes apart has both inside or both outside.</li></ol>
+<p>The whole game is a subgame too. The others are called <b>proper</b> subgames. Read whether the question asks for proper ones.</p>
+<p>Three people vote openly, one after the other, yes or no: nodes $1+2+4=7$, all alone in their sets. So 7 subgames, 6 of them proper. The voters have $2$, $2^2=4$ and $2^4=16$ strategies. If they put their votes into a hat, only the whole game is a subgame, and each has 2 strategies.</p>
+{{M:sub}}
+{{Q:subq}}
+{{Q:hatq}}
+</section>
+
+<section id="mixed">
+<h2>Games inside games</h2>
+<h3 id="inside">Solve the small one first</h3>
+<p>Two studios can stay with their old shows, and P1 decides this: "Old" gives $(3,3)$. With "New" both choose at the same time between comedy and drama:</p>
+<div class="gmw"><table class="gm"><caption><b class="p1">P1</b> chooses the row, <b class="p2">P2</b> the column</caption><thead><tr><td></td><th scope="col">Comedy</th><th scope="col">Drama</th></tr></thead><tbody><tr><th scope="row">Comedy</th><td class=ne><span class="p1 br">5</span>, <span class="p2 br">2</span></td><td><span class="p1">0</span>, <span class="p2">0</span></td></tr><tr><th scope="row">Drama</th><td><span class="p1">0</span>, <span class="p2">0</span></td><td class=ne><span class="p1 br">2</span>, <span class="p2 br">5</span></td></tr></tbody></table></div>
+<ol class="steps"><li>The subgame has three equilibria: $(5,2)$, $(2,5)$, and a mixed one. In that one P1 plays comedy with $\tfrac57$, and both get $\tfrac{10}7=1.43$.</li><li>If both expect (Comedy, Comedy), P1 compares 5 with 3 and says <b>New</b>.</li><li>If both expect (Drama, Drama), 2 with 3: <b>Old</b>. The same with the mixed one.</li></ol>
+<p>So there are three subgame perfect equilibria. What people expect later decides what they do now.</p>
+<p>There is one more thought. If P1 says "New" although "Old" would have brought 3, what does he expect? Only 5 makes sense. So P2 should choose comedy. This is called <b>forward induction</b>.</p>
+{{M:inside}}
+{{Q:insideq}}
+{{Q:xq}}
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-big">Count everything</h3>
+<div class="fig tree"><svg viewBox="-20 0 680 294" style="max-width:680px" role="img" aria-label="A game with a hidden move"><path class="is" d="M365.7 104L548.6 104"/><path d="M331.4 26L114.3 104" class="tl"/><text x="205.0" y="68.9" text-anchor="end" class="lab">a</text><path d="M114.3 104L45.7 182" class="tl"/><text x="69.6" y="146.9" text-anchor="end" class="lab">c</text><text x="45.7" y="200" text-anchor="middle" class="lab pv"><tspan class="p1">2</tspan>, <tspan class="p2">2</tspan></text><path d="M114.3 104L182.9 182" class="tl"/><text x="159.0" y="146.9" text-anchor="start" class="lab">d</text><path d="M182.9 182L137.1 260" class="tl"/><text x="150.7" y="224.9" text-anchor="end" class="lab">g</text><text x="137.1" y="278" text-anchor="middle" class="lab pv"><tspan class="p1">5</tspan>, <tspan class="p2">1</tspan></text><path d="M182.9 182L228.6 260" class="tl"/><text x="215.0" y="224.9" text-anchor="start" class="lab">h</text><text x="228.6" y="278" text-anchor="middle" class="lab pv"><tspan class="p1">0</tspan>, <tspan class="p2">3</tspan></text><circle cx="182.9" cy="182" r="5" class="nd p1"/><text x="193.9" y="179" text-anchor="start" class="lab strong p1">P1</text><circle cx="114.3" cy="104" r="5" class="nd p2"/><text x="103.3" y="101" text-anchor="end" class="lab strong p2">P2</text><path d="M331.4 26L365.7 104" class="tl"/><text x="357.3" y="68.9" text-anchor="start" class="lab">b</text><path d="M365.7 104L320.0 182" class="tl"/><text x="333.6" y="146.9" text-anchor="end" class="lab">e</text><text x="320.0" y="200" text-anchor="middle" class="lab pv"><tspan class="p1">3</tspan>, <tspan class="p2">0</tspan></text><path d="M365.7 104L411.4 182" class="tl"/><text x="397.8" y="146.9" text-anchor="start" class="lab">f</text><text x="411.4" y="200" text-anchor="middle" class="lab pv"><tspan class="p1">1</tspan>, <tspan class="p2">4</tspan></text><circle cx="365.7" cy="104" r="5" class="nd p2"/><text x="376.7" y="101" text-anchor="start" class="lab strong p2">P2</text><path d="M331.4 26L548.6 104" class="tl"/><text x="457.9" y="68.9" text-anchor="start" class="lab">k</text><path d="M548.6 104L502.9 182" class="tl"/><text x="516.5" y="146.9" text-anchor="end" class="lab">e</text><text x="502.9" y="200" text-anchor="middle" class="lab pv"><tspan class="p1">0</tspan>, <tspan class="p2">2</tspan></text><path d="M548.6 104L594.3 182" class="tl"/><text x="580.7" y="146.9" text-anchor="start" class="lab">f</text><text x="594.3" y="200" text-anchor="middle" class="lab pv"><tspan class="p1">4</tspan>, <tspan class="p2">1</tspan></text><circle cx="548.6" cy="104" r="5" class="nd p2"/><text x="559.6" y="101" text-anchor="start" class="lab strong p2">P2</text><circle cx="331.4" cy="26" r="5" class="nd p1"/><text x="331.4" y="16" text-anchor="middle" class="lab strong p1">P1</text></svg></div>
+<p>How many terminal nodes, information sets and subgames are there? How many strategies has each player?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Terminal nodes: $1+2+2+2=7$.</li><li>Information sets: P1 has 2 (the root and the node after d). P2 has 2 (after a, and the joined one after b or k). Together 4.</li><li>Subgames: the whole game, the one after a, the one after d. The nodes after b and k do not stand alone. So 3.</li><li>P1: $3\cdot2=6$. P2: $2\cdot2=4$.</li></ol></details>
+{{Q:p_big}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>A rival threatens a price war if you enter. How do you react?</summary><p>"I ask what the war would cost him once I am inside. If accepting is better for him at that moment, the threat is empty. It becomes serious if he has spare capacity, low costs, or other markets where he wants to look tough."</p></details>
+<details class="more"><summary>What is a subgame perfect equilibrium?</summary><p>"A set of plans that is an equilibrium at every point of the game, also at points nobody reaches. That sorts out empty threats and empty promises."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

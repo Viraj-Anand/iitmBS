@@ -1,0 +1,4 @@
+const mem={nbs:'My alternative plus half of the gain.',rub:'One over one plus δ for the first.'};
+module.exports={mem,sheet:[['Bargaining',[['Nash solution','money as it is','x_1=d_1+\\tfrac12(T-d_1-d_2)','nbs','nbs'],['Endless offers','same patience','\\frac1{1+\\delta},\\ \\frac\\delta{1+\\delta}','rub','rub'],['Different patience','the first one','\\frac{1-\\delta_2}{1-\\delta_1\\delta_2}','rub','rub'],['Two rounds','the first one','1-\\delta','rub','last']]]],
+mistakes:['Splitting the total in half without looking at the alternatives.','Swapping first and second in the endless game.'],
+map:['Bargaining',[['l','One cake','split',[['Nash solution','nbs'],['fear of risk','risk']]],['r','Offers','time',[['patience','rub'],['a last day','last']]],['l','Practice','practice',[['a shop for rent','p-rent']]]]]};

@@ -1,0 +1,4 @@
+const mem={how:'What, when, how sure, promised or expected?',which:'The words of the question name the tool.'};
+module.exports={mem,sheet:[['The most needed lines',[['Annuity','T payments','\\frac Cr\\Big[1-\\frac1{(1+r)^T}\\Big]','which','which'],['Promise','two states','p\\,V_{bad}+(1-p)x=L(1+r)','which','which'],['Two assets','variance','w_1^2\\sigma_1^2+w_2^2\\sigma_2^2+2w_1w_2\\rho\\sigma_1\\sigma_2','which','which'],['Parity','options','c+Ke^{-rT}=p+S_0','which','which'],['Risk-neutral','one step','q=\\frac{(1+r)S_0-S_d}{S_u-S_d}','which','which'],['CAPM','','r_f+\\beta(E(r_M)-r_f)','which','which']]]],
+mistakes:['Starting to calculate before it is clear whether a number is promised or expected.'],
+map:['Practice run',[['l','Start','start2',[['how to use it','how']]],['r','Tasks','dairy',[['the dairy','t1'],['risk','t5'],['rights and foreign money','t9']]],['l','Tools','kit',[['which idea','which'],['traps','traps']]]]]};

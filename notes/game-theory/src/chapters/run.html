@@ -1,0 +1,122 @@
+<!-- All tasks and numbers own, answers checked with code. -->
+<section id="start2">
+<h2>Twelve tasks from one street</h2>
+<h3 id="how">How to use this page</h3>
+<p>One street, two pharmacies, a few other shops. Every task needs one idea from one chapter, but it does not say which. Take paper, set a clock to 75 minutes, and type each result into its box. Open the solution only afterwards.</p>
+<p>First ask each time: Who decides? At the same time or one after the other? What do they know? Can they make contracts?</p>
+{{M:how}}
+</section>
+
+<section id="two">
+<h2>Two rivals</h2>
+<h3 id="t1">Task 1: Two pharmacies</h3>
+<p>Two pharmacies choose long (L) or short (S) opening hours at the same time. Profits per day: </p>
+<div class="gmw"><table class="gm"><caption><b class="p1">P1</b> chooses the row, <b class="p2">P2</b> the column</caption><thead><tr><td></td><th scope="col">L</th><th scope="col">S</th></tr></thead><tbody><tr><th scope="row">L</th><td><span class="p1">3</span>, <span class="p2">4</span></td><td><span class="p1">7</span>, <span class="p2">2</span></td></tr><tr><th scope="row">S</th><td><span class="p1">2</span>, <span class="p2">6</span></td><td><span class="p1">5</span>, <span class="p2">5</span></td></tr></tbody></table></div>
+<p>How many equilibria in pure strategies are there, and what does pharmacy 1 earn in one? Type its profit.</p>
+{{Q:t1}}
+<details class="more"><summary>Solution</summary><p>L is better for 1 in both columns ($3>2$, $7>5$). Against L, pharmacy 2 has 4 or 2: L. Only equilibrium: <b>(L, L)</b> with $(3,4)$. A dilemma: (S, S) pays $(5,5)$.</p></details>
+<h3 id="t2">Task 2: How much advertising</h3>
+<p>The two also choose hours of advertising $a_i\ge0$ with $u_i=6a_i-2a_j+\tfrac12a_ia_j-a_i^2$. What does each choose in equilibrium?</p>
+{{Q:t2}}
+<details class="more"><summary>Solution</summary><p>Derivative for the own action: $6+\tfrac12a_j-2a_i=0$. Alike: $6=1.5a$, so $a=4$. Payoff $24-8+8-16=8$.</p></details>
+<h3 id="t3">Task 3: The inspector</h3>
+<p>A health inspector has time for one room. The owner has hidden old goods either in the cellar or in the attic. The numbers are for (inspector, owner). </p>
+<div class="gmw"><table class="gm"><caption><b class="p1">Inspector</b> chooses the row, <b class="p2">Owner</b> the column</caption><thead><tr><td></td><th scope="col">Cellar</th><th scope="col">Attic</th></tr></thead><tbody><tr><th scope="row">Cellar</th><td><span class="p1">8</span>, <span class="p2">0</span></td><td><span class="p1">1</span>, <span class="p2">6</span></td></tr><tr><th scope="row">Attic</th><td><span class="p1">2</span>, <span class="p2">5</span></td><td><span class="p1">6</span>, <span class="p2">1</span></td></tr></tbody></table></div>
+<p>With which probability does the inspector look into the cellar?</p>
+{{Q:t3}}
+<details class="more"><summary>Solution</summary><p>Owner: cellar $0p+5(1-p)$, attic $6p+1(1-p)$. Equal: $5-5p=1+5p$, so $p=0.4$. The owner uses the cellar with $q$: $8q+(1-q)=2q+6(1-q)$, $q=\tfrac5{11}=0.45$.</p></details>
+</section>
+
+<section id="one">
+<h2>Time and knowledge</h2>
+<h3 id="t4">Task 4: Who opens first</h3>
+<p>A new shop N decides: open (O) or not (X). Then P1 sees it and chooses: cut prices (c) or not (n). </p>
+<div class="fig tree"><svg viewBox="-20 0 340 216" style="max-width:340px" role="img" aria-label="New shop"><path d="M175.0 26L100.0 104" class="tl"/><text x="126.8" y="68.9" text-anchor="end" class="lab">O</text><path d="M100.0 104L50.0 182" class="tl"/><text x="65.5" y="146.9" text-anchor="end" class="lab">c</text><text x="50.0" y="200" text-anchor="middle" class="lab pv"><tspan class="p1">−2</tspan>, <tspan class="p2">1</tspan></text><path d="M100.0 104L150.0 182" class="tl"/><text x="134.5" y="146.9" text-anchor="start" class="lab">n</text><text x="150.0" y="200" text-anchor="middle" class="lab pv"><tspan class="p1">4</tspan>, <tspan class="p2">3</tspan></text><circle cx="100.0" cy="104" r="5" class="nd p2"/><text x="89.0" y="101" text-anchor="end" class="lab strong p2">P2</text><path d="M175.0 26L250.0 104" class="tl"/><text x="223.2" y="68.9" text-anchor="start" class="lab">X</text><text x="250.0" y="122" text-anchor="middle" class="lab pv"><tspan class="p1">0</tspan>, <tspan class="p2">6</tspan></text><circle cx="175.0" cy="26" r="5" class="nd p1"/><text x="175.0" y="16" text-anchor="middle" class="lab strong p1">N</text></svg></div>
+<p>What does N get in the subgame perfect equilibrium?</p>
+{{Q:t4}}
+<details class="more"><summary>Solution</summary><p>After O, P1 compares 1 with 3: n. N compares 4 with 0: O. Solution <b>(O, n)</b>. (X, c) is a Nash equilibrium too, but its threat is empty.</p></details>
+<h3 id="t5">Task 5: A long friendship</h3>
+<p>P1 and P2 meet every week for ever. Cooperation pays 5 each, cheating 8 once, the punishment 3 each week. From which $\delta$ on does the grim trigger hold?</p>
+{{Q:t5}}
+<details class="more"><summary>Solution</summary><p>$\delta\ge\dfrac{8-5}{8-3}=\tfrac35$.</p></details>
+<h3 id="t6">Task 6: A crowd at one door</h3>
+<p>People see how many went into a shop before them. The shop is good or bad with one half each. A private hint is right with 0.8. The first two went in, and both followed their own hint. You have a bad hint. How likely is the shop good?</p>
+{{Q:t6}}
+<details class="more"><summary>Solution</summary><p>$\dfrac{0.8^2\cdot0.2}{0.8^2\cdot0.2+0.2^2\cdot0.8}=\dfrac{0.128}{0.16}=0.8$. You go in as well: a cascade.</p></details>
+</section>
+
+<section id="group">
+<h2>The whole street</h2>
+<h3 id="t7">Task 7: Name of the street</h3>
+<p>Nine shops vote on a name: 4 have Rose, Lotus, Jasmin. 3 have Jasmin, Lotus, Rose. 2 have Lotus, Jasmin, Rose. How many Borda points does Lotus get?</p>
+{{Q:t7}}
+<details class="more"><summary>Solution</summary><p>Lotus $4+3+4=11$, Rose 8, Jasmin $6+2=8$. Lotus wins with Borda and in both duels (5:4 against Rose, 6:3 against Jasmin). With plurality Rose wins, with a runoff Jasmin.</p></details>
+<h3 id="t8">Task 8: A place to let</h3>
+<p>The town auctions a stall, sealed first price. Four bidders, values independent and even between 0 and 200. What does a bidder with value 160 offer in equilibrium?</p>
+{{Q:t8}}
+<details class="more"><summary>Solution</summary><p>$\tfrac{4-1}4\cdot160=120$. The town expects $\tfrac{4-1}{4+1}\cdot200=120$ in all standard forms.</p></details>
+<h3 id="t9">Task 9: Common delivery</h3>
+<p>Three shops can deliver together. Savings: $v(1,2)=12$, $v(1,3)=18$, $v(2,3)=6$, $v(1,2,3)=30$, alone 0. What does shop 1 get by Shapley?</p>
+{{Q:t9}}
+<details class="more"><summary>Solution</summary><p>$2+3+8=13$. Shop 2: $2+1+4=7$. Shop 3: $3+1+6=10$. Sum 30.</p></details>
+<h3 id="t10">Task 10: The street council</h3>
+<p>The shops have 5, 4, 2 and 2 votes, 7 are needed: $[7;\,5,4,2,2]$. What is the Shapley-Shubik index of the first shop?</p>
+{{Q:t10}}
+<details class="more"><summary>Solution</summary><p>The first turns: {2} (4 to 9), {3} (2 to 7), {4} (2 to 7), {2, 3} (6 to 11), {2, 4} (6 to 11), {3, 4} (4 to 9). It does not turn {2, 3, 4} (8). One other before it: $3\cdot\tfrac{1!\,2!}{24}=\tfrac6{24}$. Two others: $3\cdot\tfrac{2!\,1!}{24}=\tfrac6{24}$. Together $\tfrac{12}{24}$.</p></details>
+<h3 id="t11">Task 11: A water pipe</h3>
+<p>A pipe leads from the main to shop 1 (cost 15), on to shop 2 (cost 8), and from shop 1 also to shop 3 (cost 6). What does shop 2 pay?</p>
+{{Q:t11}}
+<details class="more"><summary>Solution</summary><p>First piece $15/3=5$ each. Shop 1: 5, shop 2: 13, shop 3: 11. Sum 29.</p></details>
+<h3 id="t12">Task 12: One shop closes</h3>
+<p>A shop leaves 300 and owes 240 and 120. How much does the one with 240 get by the contested garment?</p>
+{{Q:t12}}
+<details class="more"><summary>Solution</summary><p>Left to the first $300-120=180$, to the second $300-240=60$. Contested 60, half each. So <b>210 and 90</b>. Each loses 30.</p></details>
+</section>
+
+<section id="kit">
+<h2>Which idea for which question?</h2>
+<h3 id="which">Look at the words</h3>
+<div class="scroll"><table><thead><tr><th>You read</th><th>You need</th><th>Chapter</th></tr></thead><tbody>
+<tr><td>a table, "at the same time"</td><td>underline best responses</td><td><a href="nash.html">Nash equilibrium</a></td></tr>
+<tr><td>"any amount", a formula with squares</td><td>derivative for the own action</td><td><a href="response.html">Best responses</a></td></tr>
+<tr><td>no resting cell, "with which probability"</td><td>make the other indifferent</td><td><a href="mixed.html">Mixed strategies</a></td></tr>
+<tr><td>"then", "sees", "after that"</td><td>tree, from the end</td><td><a href="trees.html">Game trees</a></td></tr>
+<tr><td>"does not see", "in a hat"</td><td>information sets</td><td><a href="subgame.html">Subgames</a></td></tr>
+<tr><td>"every week", $\delta$</td><td>honest against cheating</td><td><a href="repeated.html">Repeated games</a></td></tr>
+<tr><td>"population", "mutants"</td><td>compare in the column</td><td><a href="evolve.html">Evolution</a></td></tr>
+<tr><td>"with probability 1/2 he is"</td><td>average over types</td><td><a href="bayesgame.html">Bayesian games</a></td></tr>
+<tr><td>two tables of wishes</td><td>ask, hold, refuse</td><td><a href="match.html">Matching</a></td></tr>
+<tr><td>"given that", an urn</td><td>Bayes' rule</td><td><a href="herd.html">Herds</a></td></tr>
+<tr><td>"values uniform", bids</td><td>$(n-1)/n$, $k/(n+1)$</td><td><a href="auction.html">Auctions</a></td></tr>
+<tr><td>$v(1,2)=\dots$</td><td>average of what each adds</td><td><a href="shapley.html">Shapley value</a></td></tr>
+<tr><td>$[q;\,w_1,w_2]$</td><td>count the pivots</td><td><a href="power.html">Voting power</a></td></tr>
+<tr><td>a tree with costs, partners who part</td><td>users pay, claims</td><td><a href="share.html">Sharing</a></td></tr>
+<tr><td>an estate and claims</td><td>contested garment</td><td><a href="core.html">Core and claims</a></td></tr>
+<tr><td>clicks and places</td><td>harm to the others</td><td><a href="ads.html">Ads</a></td></tr></tbody></table></div>
+<h3 id="traps">Traps that cost points</h3>
+<ul><li>Which number belongs to whom? First number: row player.</li><li>An equilibrium is a list of actions, not a payoff.</li><li>A strategy in a tree covers all own information sets.</li><li>"Strictly" needs every column, "at least" includes equality.</li><li>Shares must add up. Probabilities and power add up to 1.</li></ul>
+{{M:which}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

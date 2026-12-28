@@ -1,0 +1,85 @@
+<!-- Sources: slides week 5AA, 6A, 6B, 6C, lectures 5.5, 5.6, 6.1 to 6.7. Own numbers. -->
+<section id="sure">
+<h2>First without any risk</h2>
+<h3 id="budget">What you can buy, what you like</h3>
+<p>Income 1200, good 1 costs 20, good 2 costs 30. All bundles with $20x_1+30x_2=1200$ lie on the <b>budget line</b>, slope $-20/30$. Your taste is a utility function, for example $u=x_1x_2$. All bundles you like equally form an <b>indifference curve</b>. Its slope is the <b>marginal rate of substitution</b>: $MRS=-\dfrac{\partial u/\partial x_1}{\partial u/\partial x_2}$.</p>
+<p>At the best point both slopes are equal:</p>
+<div class="key">$$\frac{\partial u/\partial x_1}{\partial u/\partial x_2}=\frac{p_1}{p_2}\qquad u=x_1^a x_2^b\ \Rightarrow\ x_1=\frac{a}{a+b}\cdot\frac m{p_1},\quad x_2=\frac b{a+b}\cdot\frac m{p_2}$$</div>
+<p>With $u=x_1x_2$ you spend half on each: $(30,20)$. This picture will return again and again: with consumption now and later, with money in rain and in sun, with return and risk.</p>
+{{M:budget}}
+{{Q:cobb}}
+</section>
+
+<section id="eu">
+<h2>Then with chances</h2>
+<h3 id="petersburg">Why the average is not enough</h3>
+<p>A coin is thrown until heads comes. If it comes in throw $n$, you get $2^n$. The expected value is $\tfrac12\cdot2+\tfrac14\cdot4+\tfrac18\cdot8+\dots=1+1+1+\dots$, without end. How much would you pay to play? Most people say less than 20. This <b>St Petersburg paradox</b> shows that people do not look at average money. Daniel Bernoulli's answer from 1738: each additional rupee is worth less than the one before.</p>
+<h3 id="exp">Expected utility</h3>
+<div class="key">$$U=\pi_1\,u(c_1)+\pi_2\,u(c_2)$$</div>
+<p>Take the utility of each result first, then the average. Not the other way round.</p>
+<p>Mira has 100 and $u(c)=\sqrt c$. She may bet: 196 or 36 with one half each. Average 116, more than 100. But $\tfrac12\cdot14+\tfrac12\cdot6=10=\sqrt{100}$. She does not care. The sure amount that is as good as the bet is the <b>certainty equivalent</b>, here 100. The difference $116-100=16$ is her <b>risk premium</b>.</p>
+<div class="demo" id="d-ce"><h4>The bent curve</h4><p class="hint">Set the two results and the bend. The chord gives the expected utility, the curve below it the sure amount that is just as good.</p><div class="body"></div></div>
+{{M:exp}}
+{{Q:euq}}
+{{Q:ceq}}
+<h3 id="types">Three kinds of people</h3>
+<div class="scroll"><table><thead><tr><th></th><th>Curve</th><th>Compared with the sure average</th><th>Example</th></tr></thead><tbody><tr><td><b>risk-averse</b></td><td>concave, $u''&lt;0$</td><td>prefers the sure average</td><td>$\sqrt c$, $\ln c$</td></tr><tr><td><b>risk-neutral</b></td><td>straight</td><td>does not care</td><td>$c$, $3c+5$</td></tr><tr><td><b>risk-loving</b></td><td>convex, $u''&gt;0$</td><td>prefers the bet</td><td>$c^2$</td></tr></tbody></table></div>
+<p>A risk-averse person does <b>not</b> refuse every bet. If it is good enough, he takes it: with $\sqrt c$ and 144, a bet of 324 or 36 has $12=\tfrac12\cdot18+\tfrac12\cdot6$, again equal. With 400 or 36 he accepts.</p>
+{{M:types}}
+{{Q:kind}}
+</section>
+
+<section id="mv">
+<h2>The short way: average and spread</h2>
+<h3 id="mean2">Mean-variance preferences</h3>
+<p>For investments one often uses only two numbers: the expected return $E(r)$ (good) and the standard deviation $\sigma$ (bad).</p>
+<div class="key">$$U=E(r)-\tfrac12A\,\sigma^2$$</div>
+<p>$A$ measures how much you dislike risk: $A&gt;0$ averse, $A=0$ neutral, $A&lt;0$ loving. All numbers as decimals, not in percent. <b>Careful:</b> some texts write $U=E(r)-A\sigma^2$ without the half. Then the same person has half the $A$. Always use the formula that is given.</p>
+<p>X pays 5% for sure. Y pays $+20\%$ with 0.8 and $-10\%$ with 0.2. $E=14\%$, $\sigma=\sqrt{0.8\cdot0.06^2+0.2\cdot0.24^2}=12\%$. With $A=4$: $U(Y)=0.14-2\cdot0.0144=0.111$. That is more than 0.05. So $U$ reads as a rate: Y is as good as a sure 11.1%.</p>
+<p>In a picture with $\sigma$ to the right and $E(r)$ upwards, indifference curves <b>rise</b>: more risk needs more return. Their slope is $A\sigma$.</p>
+<div class="demo" id="d-mv"><h4>Which asset would you take?</h4><p class="hint">Curves of equal utility for your A. The best asset touches the highest curve.</p><div class="body"></div></div>
+{{M:mv}}
+{{Q:mvq}}
+{{Q:aq}}
+<adv><h3 id="crra">How averse are people?</h3><p>The <b>absolute risk aversion</b> is $-u''/u'$. For small risks the premium is about $\tfrac12\cdot(-u''/u')\cdot\sigma^2$. This is where the formula with the half comes from. For $u=\ln c$ the relative one, $-c\,u''/u'$, is 1 at every wealth. Share prices in the past look as if people had a value far above that, a riddle called the <b>equity premium puzzle</b>.</p></adv>
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-job">Safe job or start-up</h3>
+<p>Dev has $u=\sqrt c$ (c in thousand). The safe job pays 400. The start-up pays 1600 with probability 0.3 and 100 otherwise. What does he take? From which probability on would he change?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Average of the start-up: $480+70=550$, more than 400.</li><li>Utility: $0.3\cdot40+0.7\cdot10=19$. Safe: $\sqrt{400}=20$. He takes the <b>job</b>.</li><li>Certainty equivalent $19^2=361$, risk premium $550-361=189$.</li><li>Equal if $40p+10(1-p)=20$: $p=\tfrac13$.</li></ol></details>
+{{Q:p_job}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>What does risk-averse mean?</summary><p>"Of a bet and its average for sure, he takes the sure one. It does not mean that he never takes a risk. He wants to be paid for it."</p></details>
+<details class="more"><summary>Would you take a coin throw: win 1100, lose 1000?</summary><p>"Once, perhaps not, although the average is plus 50. A thousand times, gladly. The answer depends on the size compared with my wealth and on how often I may play."</p></details>
+<details class="more"><summary>Is the variance a good measure of risk?</summary><p>"It counts surprises on both sides, also the good ones. For returns that are nearly symmetric that is fine. For options or insurance I would look at the bad end alone."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

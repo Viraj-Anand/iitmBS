@@ -1,0 +1,95 @@
+<!-- Sources: lecture titles 11.1 to 11.4, past papers, standard theory (Cox, Ross, Rubinstein). No slides existed. Own numbers. -->
+<section id="one">
+<h2>Two futures</h2>
+<h3 id="rep">Copy the option</h3>
+<p>A share costs 80. In six months it is worth 100 or 70. The rate for these six months is 5%. What is a call with strike 90 worth? It pays 10 or 0.</p>
+<p>Build something that pays the same: $\Delta$ shares and a loan.</p>
+<div class="key">$$\Delta=\frac{C_u-C_d}{S_u-S_d}=\frac{10-0}{100-70}=\frac13$$</div>
+<ol class="steps"><li>$\frac13$ share is worth 33.33 or 23.33.</li><li>That is always 23.33 more than the call. So borrow what grows to 23.33: $23.33/1.05=22.22$.</li><li>Cost: $\frac13\cdot80-22.22=26.667-22.222=4.44$. The call must cost <b>4.44</b>.</li></ol>
+<p>$\Delta$ is the <b>hedge ratio</b>: so many shares does one option need. The other way round: one share is hedged by <b>selling</b> $1/\Delta=3$ calls.</p>
+<p>Did you miss something? Nobody told us how likely the 100 are. We did not need it. Whoever thinks the share will surely rise must still not pay more than 4.44, because the copy costs no more.</p>
+{{M:rep}}
+{{Q:delta}}
+{{Q:hedge}}
+<h3 id="rn">The short way: risk-neutral probability</h3>
+<p>Find the probability $q$ with which the share would earn exactly the safe rate:</p>
+<div class="key">$$q=\frac{(1+r)S_0-S_d}{S_u-S_d}=\frac{84-70}{30}=0.467\qquad C=\frac{q\,C_u+(1-q)\,C_d}{1+r}=\frac{4.667}{1.05}=4.44$$</div>
+<p>The same answer. $q$ is <b>not</b> the true chance. It is a tool: pretend that nobody cares about risk, and then only averages count. With $u=S_u/S_0$ and $d=S_d/S_0$ one writes $q=\dfrac{(1+r)-d}{u-d}$. For a continuous rate put $e^{r\,\Delta t}$ in place of $1+r$.</p>
+<p>It must hold that $d&lt;1+r&lt;u$. Otherwise share or bond would always be better, and there would be free money.</p>
+<div class="demo" id="d-one"><h4>Change the two futures</h4><p class="hint">Both ways are computed next to each other. Also try a put.</p><div class="body"></div></div>
+{{M:rn}}
+{{Q:qq}}
+{{Q:opin}}
+</section>
+
+<section id="more">
+<h2>More steps</h2>
+<h3 id="twostep">Go back from the end</h3>
+<p>$S_0=100$, each step up 20% or down 10%, rate 5% per step. $q=\dfrac{1.05-0.9}{0.3}=0.5$. Call with strike 100 after two steps:</p>
+<div class="scroll"><table><thead><tr><th>Path</th><th>Share</th><th>Call</th><th>Weight</th></tr></thead><tbody><tr><td>up, up</td><td>144</td><td>44</td><td>$0.25$</td></tr><tr><td>one of each</td><td>108</td><td>8</td><td>$0.5$</td></tr><tr><td>down, down</td><td>81</td><td>0</td><td>$0.25$</td></tr></tbody></table></div>
+<div class="key">$$C=\frac{0.25\cdot44+0.5\cdot8+0}{1.05^2}=\frac{15}{1.1025}=13.61$$</div>
+<p>Or node by node: after up $\frac{0.5\cdot44+0.5\cdot8}{1.05}=24.76$, after down $\frac{4}{1.05}=3.81$, today $\frac{0.5\,(24.76+3.81)}{1.05}=13.61$. The hedge ratio changes on the way: $\frac{24.76-3.81}{30}=0.70$ now, 1 after up, 0.30 after down. You must <b>adjust</b> the copy at each step.</p>
+<div class="demo" id="d-treeb"><h4>A tree with up to six steps</h4><p class="hint">Each node shows the share above and the option below. American options are marked where using them early pays.</p><div class="body"></div></div>
+{{M:twostep}}
+{{Q:two2}}
+<h3 id="amerp">American options in the tree</h3>
+<p>At each node compare: <b>use it now</b> or <b>wait</b>. Take the larger value and go on. A put with strike 100 in the tree above: after two downs it pays 19. After one down waiting is worth $\frac{0.5\cdot0+0.5\cdot19}{1.05}=9.05$, using it now $100-90=10$. So use it. The American put costs $\frac{0.5\cdot0+0.5\cdot10}{1.05}=4.76$, the European one $\frac{0.25\cdot19}{1.1025}=4.31$.</p>
+{{M:amerp}}
+{{Q:amp}}
+<pre data-py><code>def tree(S, K, u, d, r, n, kind="call", american=False):
+    pay = (lambda s: max(s - K, 0)) if kind == "call" else (lambda s: max(K - s, 0))
+    q = (1 + r - d) / (u - d)
+    V = [pay(S * u**j * d**(n - j)) for j in range(n + 1)]
+    for t in range(n - 1, -1, -1):
+        V = [(q * V[j + 1] + (1 - q) * V[j]) / (1 + r) for j in range(t + 1)]
+        if american:
+            V = [max(v, pay(S * u**j * d**(t - j))) for j, v in enumerate(V)]
+    return V[0]
+print("call        ", round(tree(100, 100, 1.2, .9, .05, 2), 2))
+print("put         ", round(tree(100, 100, 1.2, .9, .05, 2, "put"), 2))
+print("American put", round(tree(100, 100, 1.2, .9, .05, 2, "put", True), 2))</code></pre>
+<pre class="out"><code>call         13.61
+put          4.31
+American put 4.76</code></pre>
+<adv><h3 id="crr">Where do u and d come from?</h3><p>From the volatility: $u=e^{\sigma\sqrt{\Delta t}}$ and $d=1/u$ (Cox, Ross and Rubinstein, 1979). With more and shorter steps the price settles down, and in the limit you get the <a href="blackscholes.html">Black-Scholes formula</a>. In a small tree it jumps up and down between even and odd numbers of steps.</p></adv>
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-hedge">Protect a shop full of shares</h3>
+<p>You own 50 shares at 60. In half a year each is worth 75 or 50, the safe rate is zero. Calls with strike 70 cost 3. How many calls must you sell to have no risk, and what do you have in the end? Is 3 a fair price?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>The call pays 5 or 0. $\Delta=5/25=0.2$. For 50 shares sell $50/0.2=250$ calls.</li><li>Up: $50\cdot75-250\cdot5=2500$. Down: $50\cdot50=2500$. No risk.</li><li>Today you put in $3000-250\cdot3=2250$. A sure gain of 250 at a rate of zero: so 3 is <b>too dear</b>.</li><li>Fair: $q=\frac{60-50}{25}=0.4$, $C=0.4\cdot5=2$.</li></ol></details>
+{{Q:p_hedge}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Why does the true probability not matter?</summary><p>"Because I can copy the option with shares and a loan. The copy pays the same in both cases, so the chance of each case is irrelevant. It is already in the price of the share."</p></details>
+<details class="more"><summary>What is a risk-neutral probability?</summary><p>"The weight that makes the share earn the safe rate. With it every price is a discounted average. It is not a forecast."</p></details>
+<details class="more"><summary>When does the copy fail in reality?</summary><p>"If the price jumps to a value that was not in the tree, if trading costs a lot, or if I cannot borrow. Then the hedge has holes."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

@@ -1,0 +1,16 @@
+/* the output of a code cell stands under it */
+pre.out{margin-top:-12px;background:none;border-left:3px solid var(--a);border-radius:0;padding:4px 16px}
+/* payoff tables: player 1 in blue, player 2 in orange; a best response is underlined, an equilibrium has a frame */
+.gmw{overflow-x:auto;margin:18px 0}.gm{border-collapse:separate;border-spacing:3px;margin:0 auto;width:auto;font-family:"Plex Sans","Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+.gm caption{font-size:14.5px;padding-bottom:6px;color:var(--mut);caption-side:top}.gm th{border:0;background:none;padding:6px 12px;font-weight:600;font-size:15px;text-align:center}.gm tbody th{text-align:right}
+.gm td{border:0;padding:9px 14px;background:var(--pane);text-align:center;min-width:76px;border-radius:4px;white-space:nowrap}.gm thead td{background:none}
+.gm td.ne{box-shadow:inset 0 0 0 2px var(--a)}.gm td.cur{box-shadow:inset 0 0 0 2px var(--ink)}.gm .br{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;font-weight:700}
+.p1{color:var(--b)}.p2{color:var(--o)}.gm td button{all:unset;cursor:pointer;display:block;margin:-9px -14px;padding:9px 14px;border-radius:4px;min-height:26px}.gm td button:hover{background:var(--rule)}.gm td button:focus-visible{outline:2px solid var(--a);outline-offset:1px}
+.opt .gmw{margin:6px 0}
+/* game trees */
+.tree{overflow-x:auto}.tree svg{margin:0 auto;display:block;width:100%}.tl{stroke:var(--mut);stroke-width:1.4;fill:none}.tb{stroke:var(--a);stroke-width:3.4;fill:none}.is{stroke:var(--ink);stroke-width:1.6;stroke-dasharray:3 4;fill:none}
+svg .nd{fill:var(--ink)}svg .nd.p1{fill:var(--b)}svg .nd.p2{fill:var(--o)}svg text.p1,svg tspan.p1{fill:var(--b)}svg text.p2,svg tspan.p2{fill:var(--o)}
+.demo .body input[type=text],.demo .body input[type=number],.demo .body select{border:1px solid var(--rule);border-radius:var(--rad);background:var(--bg);color:var(--ink);font-size:15px;padding:7px 9px}.demo .body input[type=number]{width:74px}
+.demo .body .ctl label{font-family:"Plex Sans","Segoe UI",sans-serif;font-size:15px}
+@media (max-width:640px){.gm th{padding:5px 6px;font-size:14px}.gm td{padding:9px 8px;min-width:52px}.gm td button{margin:-9px -8px;padding:9px 8px}}
+.fig.tree svg{min-width:0!important}

@@ -1,0 +1,89 @@
+<!-- Sources: slides week 8B, assignment 8, papers, Easley/Kleinberg ch. 23, Arrow 1951. Own profiles, checked. -->
+<section id="many">
+<h2>Same votes, different winners</h2>
+<h3 id="sys">Fifteen people choose a destination</h3>
+<p>Fifteen colleagues want one trip: Agra, Bhuj or Coorg. Each has a complete ranking. Six have the first, five the second, four the third:</p>
+<div class="scroll"><table><thead><tr><th></th><th>6 people</th><th>5 people</th><th>4 people</th></tr></thead><tbody><tr><td>1st</td><td>Agra</td><td>Coorg</td><td>Bhuj</td></tr><tr><td>2nd</td><td>Bhuj</td><td>Bhuj</td><td>Coorg</td></tr><tr><td>3rd</td><td>Coorg</td><td>Agra</td><td>Agra</td></tr></tbody></table></div>
+<ol class="steps"><li><b>Plurality</b> (most first places): Agra 6, Coorg 5, Bhuj 4. <b>Agra</b> wins, although 9 of 15 have it last.</li><li><b>Instant runoff</b> (nobody above half: drop the last, count again): Bhuj goes out, its 4 votes go to Coorg. Coorg 9, Agra 6. <b>Coorg</b> wins.</li><li><b>Borda</b> (2 points for the 1st, 1 for the 2nd, 0 for the 3rd): Agra $12$, Bhuj $6+5+8=19$, Coorg $10+4=14$. <b>Bhuj</b> wins.</li></ol>
+<p>Nobody changed his mind. Only the counting changed. With $k$ options Borda gives $k-1$ points for the first place, down to 0 for the last.</p>
+<div class="demo" id="d-vote"><h4>Move the voters</h4><p class="hint">Change the size of the three groups. How often do all methods agree?</p><div class="body"></div></div>
+{{M:sys}}
+{{Q:plurq}}
+{{Q:bordaq}}
+<h3 id="duel">Duels in pairs</h3>
+<p>Compare two at a time. Bhuj against Agra: 9 to 6. Bhuj against Coorg: 10 to 5. Bhuj wins every duel. Such an option is the <b>Condorcet winner</b>. The method of Copeland counts the duels won. Bhuj had the <b>fewest</b> first places and still beats each of the others.</p>
+<p>If you add up the <b>votes</b> of all duels instead of the duels won, you get exactly the Borda points. For Bhuj: $9+10=19$.</p>
+{{M:duel}}
+{{Q:duelq}}
+</section>
+
+<section id="circle">
+<h2>When the group goes round in a circle</h2>
+<h3 id="cond">Condorcet's paradox</h3>
+<div class="scroll"><table><thead><tr><th></th><th>1st</th><th>2nd</th><th>3rd</th></tr></thead><tbody><tr><td>Voter 1</td><td>X</td><td>Y</td><td>Z</td></tr><tr><td>Voter 2</td><td>Y</td><td>Z</td><td>X</td></tr><tr><td>Voter 3</td><td>Z</td><td>X</td><td>Y</td></tr></tbody></table></div>
+<p>X beats Y by 2 to 1, Y beats Z by 2 to 1, and Z beats X by 2 to 1. Each voter is transitive, the group is not. There is no best option, although every single vote is clear.</p>
+<h3 id="agenda">Who writes the agenda</h3>
+<p>Then the order decides. First two against each other, then the winner against the third. If you want X: it beats only Y. So Y must be left at the end. Begin with Y against Z: Y wins, then X beats Y. The general rule: work backwards from your favourite. It has to meet somebody it beats at the end, and that one must win the round before.</p>
+<div class="demo" id="d-agenda"><h4>Set the agenda</h4><p class="hint">Choose which two meet first. Can you make each option win?</p><div class="body"></div></div>
+{{M:agenda}}
+{{Q:cycleq}}
+{{Q:agendaq}}
+</section>
+
+<section id="trick">
+<h2>Can we trust the counting?</h2>
+<h3 id="irr">A third option turns the result</h3>
+<p>Seven judges. Four have X, Y, Z, three have Y, Z, X. Between X and Y alone, X wins 4 to 3. With Borda and three options: X $4\cdot2=8$, Y $4\cdot1+3\cdot2=10$, Z $3$. Now Y wins. Nobody changed his mind about X and Y. Option Z, which nobody wanted, turned the result.</p>
+<p>The demand that this must not happen is called <b>independence of irrelevant alternatives</b> (IIA): the order of X and Y may depend only on how the voters rank X and Y.</p>
+<p>Now suppose the three really think Y, X, Z. Honestly X would get $8+3=11$ and Y 10. By putting X last, they make Y win. <b>Borda rewards lying.</b> Plurality does too: whoever likes a small party best often votes for a larger one.</p>
+{{M:irr}}
+{{Q:irrq}}
+{{Q:lieq}}
+<h3 id="arrow">Arrow's theorem</h3>
+<p>We would like two properties of a system that turns rankings into one ranking:</p>
+<ul><li><b>Unanimity:</b> if all prefer X to Y, so does the group.</li><li><b>IIA:</b> as above.</li></ul>
+<div class="key">With three or more options only one kind of system has both: a dictatorship. One person's ranking is always the ranking of the group.</div>
+<p>With two options majority rule is fine. With three or more you must give something up. That does not mean that voting is useless. It means that every method has a price, and one should know which.</p>
+{{M:arrow}}
+{{Q:arrowq}}
+<adv><h3 id="median">When all stand on one line</h3><p>Often options lie on a line, for example how warm the office should be. Suppose each has a favourite point and likes other points less the further away they are (single-peaked preferences). Then there are no circles. The favourite of the <b>median</b> voter wins every duel (Black 1948), and nobody gains by lying about his favourite point if the median is chosen. Five people want 19, 20, 22, 25 and 26 degrees: the median is 22. If the one with 26 says 40, it is still 22. With the average he would have moved the result.</p></adv>
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-poll">Twelve people, three sweets</h3>
+<p>5 people: Ladoo, Barfi, Peda. 4 people: Peda, Barfi, Ladoo. 3 people: Barfi, Peda, Ladoo. Who wins with plurality, runoff, Borda and duels?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Plurality: Ladoo 5, Peda 4, Barfi 3. <b>Ladoo</b>.</li><li>Runoff: Barfi goes out. Peda 7, Ladoo 5. <b>Peda</b>.</li><li>Borda: Ladoo 10, Barfi $5+4+6=15$, Peda $8+3=11$. <b>Barfi</b>.</li><li>Duels: Barfi against Ladoo 7:5, Barfi against Peda 8:4. <b>Barfi</b> is the Condorcet winner.</li></ol></details>
+{{Q:p_poll}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Your team must choose one of five product ideas. How do you vote?</summary><p>"Not by first places only, because five ideas split the votes. I would let everybody rank and compare in pairs. If one idea wins all duels, that is it. And I would write down the rule before the vote."</p></details>
+<details class="more"><summary>What does Arrow's theorem say?</summary><p>"With three or more options no way of combining rankings has all properties we would like at the same time. So the choice of the method is a decision, not a detail."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

@@ -1,0 +1,92 @@
+<!-- Sources: slides week 6D practice, 8A, lectures 8.1 to 8.6. Own numbers. -->
+<section id="cal">
+<h2>One safe, one risky asset</h2>
+<h3 id="line2">A straight line</h3>
+<p>Put the share $w$ of your money in a risky portfolio P ($E=13\%$, $\sigma=20\%$) and the rest in the safe asset ($r_f=5\%$). The safe one has no spread, so</p>
+<div class="key">$$E(r_C)=r_f+w\,\big(E(r_P)-r_f\big)\qquad\sigma_C=w\,\sigma_P$$</div>
+<p>$E(r_P)-r_f=8\%$ is the <b>risk premium</b>. All mixtures lie on a straight line, the <b>capital allocation line</b> (CAL). Its slope says how much more return you get for one point of risk:</p>
+<div class="key">$$S=\frac{E(r_P)-r_f}{\sigma_P}=\frac{8}{20}=0.4\qquad\text{(Sharpe ratio)}$$</div>
+<p>$w=0.5$: 9% with 10% spread. $w=1.4$: you <b>borrow</b> 40% of your money at the safe rate and put 140% in P. $E=5+1.4\cdot8=16.2\%$, spread 28%. The Sharpe ratio is the same everywhere on the line.</p>
+<p>If you must pay 7% for a loan, the line has a kink: beyond P its slope is only $(13-7)/20=0.3$.</p>
+{{M:line}}
+{{Q:cal1}}
+{{Q:sh}}
+<h3 id="own">Where on the line?</h3>
+<p>That depends on you. Maximise $U=E(r_C)-\tfrac12A\sigma_C^2$:</p>
+<div class="key">$$w^*=\frac{E(r_P)-r_f}{A\,\sigma_P^2}$$</div>
+<p>With $A=4$: $w^*=0.08/(4\cdot0.04)=0.5$. Twice the premium doubles the share. Twice the spread cuts it to a quarter. (If the utility is written without the half, there is $2A$ below.)</p>
+<div class="demo" id="d-cal"><h4>Find your place on the line</h4><p class="hint">Set how much you dislike risk. The curve is your best reachable indifference curve.</p><div class="body"></div></div>
+{{M:own}}
+{{Q:wstar}}
+</section>
+
+<section id="tang">
+<h2>Which risky portfolio?</h2>
+<h3 id="steep">The steepest line</h3>
+<p>There are many risky mixtures. For each one draw the line from the safe asset. The <b>steepest</b> line that still touches the frontier is the best for everybody, because it gives more return at every risk. It touches in the <b>tangency portfolio</b>, the mixture with the highest Sharpe ratio.</p>
+<p>For two risky assets, with the extra returns $R=E(r)-r_f$:</p>
+<div class="key">$$w_1^*=\frac{R_1\sigma_2^2-R_2\sigma_{12}}{R_1\sigma_2^2+R_2\sigma_1^2-(R_1+R_2)\,\sigma_{12}}$$</div>
+<p>Bond fund D: 8%, spread 12%. Share fund E: 13%, spread 20%. Covariance 0.0072, $r_f=5\%$. So $R_D=0.03$, $R_E=0.08$ and $w_D=\dfrac{0.0012-0.000576}{0.0012+0.001152-0.000792}=0.4$. The portfolio has 11% with a spread of 14.2%, $S=0.42$. More than each fund alone (0.25 and 0.40).</p>
+<div class="demo" id="d-tan"><h4>Turn the line until it touches</h4><p class="hint">Move the mixture of bonds and shares. Watch the slope of the line.</p><div class="body"></div></div>
+{{M:steep}}
+{{Q:tq}}
+<h3 id="sep2">Two steps, one of them the same for all</h3>
+<ol class="steps"><li>Find the tangency portfolio. It does <b>not</b> depend on your taste.</li><li>Decide how much of your money goes there and how much is safe. Only here your $A$ counts.</li></ol>
+<p>This is the <b>separation property</b>. In theory two funds are enough for everybody: a safe one and the right risky one.</p>
+<p>With $A=4$ in the example: $w=0.06/(4\cdot0.02016)=0.744$. So bonds $0.4\cdot74.4=29.8\%$, shares $44.6\%$, safe $25.6\%$.</p>
+{{M:sep}}
+{{Q:who}}
+{{Q:full}}
+</section>
+
+<section id="pool">
+<h2>Pooling is not enough</h2>
+<h3 id="poolshare">More bets or smaller bets?</h3>
+<p>Siraj has the share $w$ in a risky asset with spread $\sigma$ and premium $R$. He finds a second one, just as good and uncorrelated.</p>
+<div class="scroll"><table><thead><tr><th></th><th>Premium</th><th>Spread</th><th>Sharpe ratio</th></tr></thead><tbody><tr><td>one asset, share $w$</td><td>$wR$</td><td>$w\sigma$</td><td>$R/\sigma$</td></tr><tr><td><b>pooling</b>: $w$ in each</td><td>$2wR$</td><td>$\sqrt2\,w\sigma$</td><td>$\sqrt2\,R/\sigma$</td></tr><tr><td><b>sharing</b> as well: $w/2$ in each</td><td>$wR$</td><td>$w\sigma/\sqrt2$</td><td>$\sqrt2\,R/\sigma$</td></tr></tbody></table></div>
+<p>Pooling alone makes the total risk <b>larger</b>. The gambler who bets more often knows his average better, but his possible loss grows. Only when he sells a part of each bet to others does his risk fall. That is why insurance companies have many shareholders and <b>reinsure</b> large risks.</p>
+<p>With $n$ assets: pooling $\sqrt n\,w\sigma$, sharing $w\sigma/\sqrt n$. The Sharpe ratio is $\sqrt n\,R/\sigma$ in both cases.</p>
+{{M:pool}}
+{{Q:poolq}}
+<adv><h3 id="limits">What the Sharpe ratio hides</h3><p>It uses only average and spread. Who sells insurance against crashes earns a small premium each month with almost no spread, for years. His Sharpe ratio looks wonderful until the crash comes. It also depends on the length of time: from months to years multiply by $\sqrt{12}$. And from only a few years it cannot be measured well: with a true ratio of 0.4 you need about 25 years to be fairly sure that it is not zero.</p></adv>
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-ngo">A savings fund</h3>
+<p>Safe rate 4%. Two <b>uncorrelated</b> funds: G with 10% and spread 20%, H with 7% and spread 10%. Find the best risky mixture, its Sharpe ratio, and the plan for somebody with $A=5$.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Without covariance the weights are in proportion to $R/\sigma^2$: G $0.06/0.04=1.5$, H $0.03/0.01=3$. So one third and two thirds.</li><li>Return $\frac{10}3+\frac{14}3=8\%$. Variance $\frac{0.04}9+\frac{4\cdot0.01}9=0.00889$, spread 9.43%.</li><li>$S=4/9.43=0.424$. Check: $\sqrt{0.3^2+0.3^2}=0.424$. For uncorrelated assets the squares of the Sharpe ratios add up.</li><li>$w^*=0.04/(5\cdot0.00889)=0.9$: G 30%, H 60%, safe 10%.</li></ol></details>
+{{Q:p_ngo}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Fund A made 18%, fund B 11%. Which one is better?</summary><p>"I need the risk. If B has a third of the spread and I may borrow, I can take B with leverage and have more return than A at the same risk. I compare Sharpe ratios."</p></details>
+<details class="more"><summary>A careful and a bold customer. Do they need different share funds?</summary><p>"In theory the same one, in different amounts. The careful one keeps more in the safe asset."</p></details>
+<details class="more"><summary>Does an insurer lower its risk with more customers?</summary><p>"Per customer yes, in total no. In total it falls only if the owners are also many, or a reinsurer takes a part."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

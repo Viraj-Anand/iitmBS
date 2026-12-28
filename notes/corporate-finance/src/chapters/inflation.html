@@ -1,0 +1,90 @@
+<!-- Sources: slides week 4, lectures 4.2 to 4.7. Own numbers. -->
+<section id="measure">
+<h2>How fast do prices rise?</h2>
+<h3 id="cpi">A basket and an index</h3>
+<p>The <b>consumer price index</b> (CPI) asks each year: what does the same basket cost? In a small village the basket holds 4 kg of rice and 2 shirts.</p>
+<div class="scroll"><table><thead><tr><th>Year</th><th>Rice</th><th>Shirt</th><th>Basket</th><th>CPI</th><th>Inflation</th></tr></thead><tbody><tr><td>1 (base)</td><td>50</td><td>300</td><td>800</td><td>100</td><td></td></tr><tr><td>2</td><td>55</td><td>320</td><td>860</td><td>107.5</td><td>7.5%</td></tr><tr><td>3</td><td>60</td><td>330</td><td>900</td><td>112.5</td><td>4.65%</td></tr></tbody></table></div>
+<div class="key">$$CPI_t=\frac{\text{cost of the basket in }t}{\text{cost in the base year}}\cdot100\qquad\pi_t=\frac{CPI_t-CPI_{t-1}}{CPI_{t-1}}$$</div>
+<p>Inflation is the change against <b>last year</b>, not against the base year.</p>
+<p>The CPI makes life look dearer than it is, for three reasons: people <b>switch</b> to what has become cheaper, <b>new goods</b> come late into the basket, and better <b>quality</b> looks like a higher price.</p>
+<h3 id="defl">The GDP deflator</h3>
+<p><b>Nominal GDP</b> counts all goods with the prices of today, <b>real GDP</b> with those of a base year.</p>
+<div class="key">$$\text{deflator}=\frac{\text{nominal GDP}}{\text{real GDP}}\cdot100$$</div>
+<p>It covers all goods made at home, also machines, and its weights change every year. The CPI also covers imported goods that people buy. The <b>wholesale price index</b> (WPI) looks at trade between firms, without services. <b>Core inflation</b> leaves out food and energy, because they jump.</p>
+{{M:cpi}}
+{{Q:infl}}
+{{Q:gdp}}
+</section>
+
+<section id="real">
+<h2>Rates in rupees, rates in goods</h2>
+<h3 id="fisher">Nominal and real</h3>
+<div class="key">$$1+r=\frac{1+i}{1+\pi^e}\qquad r\approx i-\pi^e$$</div>
+<p>Here $i$ is the nominal rate, $r$ the real one, $\pi^e$ the inflation that people <b>expect</b>. The simple difference is good only while both are small. With $i=60\%$ and $\pi^e=50\%$ it says 10%, but the truth is 6.7%.</p>
+<h3 id="rule">Do not mix</h3>
+<p>Nominal payments with the nominal rate, real payments with the real rate. Both ways lead to the same value. A project gives 5 sacks of rice next year. A sack costs 100 now, prices rise by 25%, $i=40\%$.</p>
+<ul><li>Nominal: $5\cdot125/1.4=446.43$.</li><li>Real: $1+r=1.4/1.25=1.12$, so $5/1.12=4.464$ sacks of today, worth 446.43.</li><li><b>Wrong:</b> $500/1.4=357$. Real payments, nominal rate.</li></ul>
+<div class="demo" id="d-real"><h4>What does your bank balance buy?</h4><p class="hint">100 in the bank: blue the rupees, orange what they buy at the prices of today.</p><div class="body"></div></div>
+{{M:fisher}}
+{{Q:fish}}
+{{Q:mix}}
+</section>
+
+<section id="curve">
+<h2>The yield curve</h2>
+<h3 id="shape">One rate for each length</h3>
+<p>The <b>yield curve</b> shows the yearly rate of safe bonds against their maturity. Normally it goes <b>up</b>. Sometimes it is flat, humped, or goes <b>down</b> (inverted). An inverted curve often comes before a recession, because markets then expect lower rates.</p>
+<h3 id="fwd">What the curve says about later</h3>
+<p>One year at 6%, two years at 7% a year. Then the rate for the second year is hidden in the curve:</p>
+<div class="key">$$1+f_{1,2}=\frac{(1+r_2)^2}{1+r_1}=\frac{1.07^2}{1.06}\ \Rightarrow\ f_{1,2}=8.01\%$$</div>
+<p>This <b>forward rate</b> can be fixed today: borrow 100 for one year and lend 100 for two years. Nothing is paid today, you pay 106 in year 1 and receive 114.49 in year 2. That is a loan from year 1 to year 2 at 8.01%.</p>
+<div class="demo" id="d-curve"><h4>Bend the curve, read the forward rates</h4><p class="hint">Blue: yearly rate for each length. Orange: the forward rate for each single year.</p><div class="body"></div></div>
+{{M:fwd}}
+{{Q:fw}}
+<h3 id="why">Why does it slope?</h3>
+<p>Three explanations, and usually a bit of each:</p>
+<ol><li><b>Expectations:</b> people expect higher rates later. Higher inflation would be one reason.</li><li><b>Term premium:</b> long bonds swing more (see <a href="bonds.html">duration</a>). Investors want to be paid for it. Then the forward rate lies above the expected rate.</li><li><b>Real rates:</b> real rates later may be higher, for example because of growth.</li></ol>
+<p>What it is <b>not</b>: free money. Who borrows short and lends long earns the gap, but loses when short rates rise. To see what markets think of inflation, compare a normal bond with one that is protected against inflation (in the USA these are called TIPS): the gap is about the expected inflation.</p>
+{{M:why}}
+{{Q:inv}}
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-tips">Two bonds, one opinion</h3>
+<p>A normal one-year bond pays 7%, an inflation-protected one 2% plus inflation. Prices will be 3% or 6% higher, each with one half. Which inflation makes both equal? Which bond pays more on average (approximately)?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Equal if $1.07=1.02\cdot(1+\pi)$: $\pi=4.90\%$. This is the <b>break-even inflation</b>.</li><li>You expect 4.5%. That is less, so the normal bond pays a little more: 7% against $1.02\cdot1.045-1=6.59\%$.</li><li>But in the year with 6% the normal bond loses in goods against the other: real 0.94% instead of 2%. The small extra is the price for this risk.</li></ol></details>
+{{Q:p_tips}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>CPI or GDP deflator?</summary><p>"For wages and rents the CPI, because it follows what people buy. For the whole economy the deflator, because it contains all goods made in the country."</p></details>
+<details class="more"><summary>What does an inverted yield curve tell you?</summary><p>"The market expects lower short rates, usually because it expects a weak economy. It is a hint, not a proof."</p></details>
+<details class="more"><summary>Your cash flow plan has no inflation in it. Which rate do you use?</summary><p>"The real one. Or I put inflation into the plan and use the nominal rate. Only mixing is wrong."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

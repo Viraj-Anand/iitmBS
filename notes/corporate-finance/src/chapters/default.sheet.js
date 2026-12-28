@@ -1,0 +1,4 @@
+const mem={mean:'Weigh with the chances. Fair price: the average.',prom:'Safe factor over the chance to pay.',state:'Expected with expected.',lad:'In each state the smaller of value and promise.'};
+module.exports={mem,sheet:[['Default',[['Expected value','chances p','\\sum p_iX_i','mean','mean'],['Spread','standard deviation','\\sqrt{\\sum p_i(X_i-E)^2}','mean','mean'],['Promised rate','nothing in default','\\frac{1+r}{p}-1','prom','prom'],['Risky value','','\\frac{E(C)}{1+E(r)}','state','table'],['Loan on V','promise x','\\sum p_i\\min(V_i,x)','lad','lad']]]],
+mistakes:['Discounting a promise with a promised rate.','Adding the default chance to the rate.','Promising more than the project can bring.'],
+map:['Default',[['l','Odds','odds',[['average','mean'],['promised rate','prom']]],['r','States','state',[['table','table'],['the mistake','mistake']]],['r','Many states','many',[['value of a promise','lad']]],['l','Practice','practice',[['a film','p-film']]]]]};

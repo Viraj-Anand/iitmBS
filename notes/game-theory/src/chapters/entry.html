@@ -1,0 +1,89 @@
+<!-- Sources: slides week 3 part 3 and 4b, papers on entry and exit, Osborne 4.8. Own numbers. -->
+<section id="enter">
+<h2>Too many want the same market</h2>
+<h3 id="pure">Who goes in?</h3>
+<p>Three firms think about a new town. The town brings 180 in all, shared equally by those who enter. Entering costs 70.</p>
+<div class="scroll"><table><thead><tr><th>Firms that enter</th><th>Each gets</th></tr></thead><tbody><tr><td>1</td><td>$180-70=110$</td></tr><tr><td>2</td><td>$90-70=20$</td></tr><tr><td>3</td><td>$60-70=-10$</td></tr></tbody></table></div>
+<ol class="steps"><li>Nobody or one inside: an outsider would enter and earn at least 20. No equilibrium.</li><li>Two inside: they earn 20 and stay. The third would get $-10$ and stays out. <b>Equilibrium.</b></li><li>Three inside: each would like to leave. No equilibrium.</li></ol>
+<p>Which two? The rules do not say. There are $\binom32=3$ equilibria in pure strategies. The firms are alike, and yet each equilibrium treats them differently.</p>
+<div class="key">$$k\text{ enter}\iff\frac Vk-K\ge0\ \text{ and }\ \frac V{k+1}-K\le0,\qquad\text{number of ways }\binom nk$$</div>
+{{M:enter}}
+{{Q:enterq}}
+{{Q:ways}}
+<h3 id="mixe">The fair one is mixed</h3>
+<p>Let every firm enter with probability $p$. Then entering has to be worth exactly 0, as much as staying out:</p>
+<p>$$110(1-p)^2+20\cdot2p(1-p)-10p^2=0$$</p>
+<p>The solution is $p=0.85$. On average nobody earns anything, sometimes nobody comes, and often all three do. That is what a market without agreement looks like.</p>
+<div class="demo" id="d-enter"><h4>Twenty towns</h4><p class="hint">Each firm throws its own coin. Change the probability and look at the average profit of those who enter.</p><div class="body"></div></div>
+{{Q:mixe}}
+</section>
+
+<section id="exit">
+<h2>Who gives up first?</h2>
+<h3 id="war">Two pumps on one road</h3>
+<p>Two petrol pumps stand side by side, and there is work for only one. In a quarter in which both are open, each loses 2. A pump alone earns 3. Each decides now: close at once (E), after one quarter (T), or after two (N).</p>
+<p>Example: 1 chooses T, 2 chooses N. In the first quarter both lose 2. In the second, pump 2 is alone and earns 3. Payoffs: $(-2,1)$.</p>
+<div class="gmw"><table class="gm"><caption><b class="p1">Pump 1</b> chooses the row, <b class="p2">Pump 2</b> the column</caption><thead><tr><td></td><th scope="col">E</th><th scope="col">T</th><th scope="col">N</th></tr></thead><tbody><tr><th scope="row">E</th><td><span class="p1">0</span>, <span class="p2">0</span></td><td><span class="p1">0</span>, <span class="p2">3</span></td><td class=ne><span class="p1 br">0</span>, <span class="p2 br">6</span></td></tr><tr><th scope="row">T</th><td><span class="p1">3</span>, <span class="p2">0</span></td><td><span class="p1">−2</span>, <span class="p2">−2</span></td><td><span class="p1">−2</span>, <span class="p2 br">1</span></td></tr><tr><th scope="row">N</th><td class=ne><span class="p1 br">6</span>, <span class="p2 br">0</span></td><td><span class="p1 br">1</span>, <span class="p2">−2</span></td><td><span class="p1">−4</span>, <span class="p2">−4</span></td></tr></tbody></table></div>
+<ol class="steps"><li>Best answers: against E and T it is N, against N it is E.</li><li>Equilibria in pure strategies: <b>(E, N)</b> and <b>(N, E)</b>. One leaves at once, the other stays.</li><li>T is never better than a coin between E and N: that gives $3,\ 0.5,\ -2$ against $3,-2,-2$. T is <b>weakly dominated</b>. Not strictly, because of the two ties.</li><li>Mixed: play N with probability $y$. N is worth $6(1-y)-4y$, E is worth 0. So $y=0.6$.</li></ol>
+<p>Such a fight is called a <b>war of attrition</b>. The loser would have liked to leave earlier. In the mixed equilibrium both expect 0: the prize is eaten up by the fight.</p>
+<div class="demo" id="d-war"><h4>Change the prize and the loss</h4><p class="hint">What makes the fight longer: a larger prize or a smaller loss?</p><div class="body"></div></div>
+{{M:exit}}
+{{Q:cellq}}
+{{Q:yq}}
+</section>
+
+<section id="help">
+<h2>Thirty people saw it, nobody called</h2>
+<h3 id="call">The volunteer's dilemma</h3>
+<p>There is an accident. Each of $n$ witnesses is glad (worth $v$) if somebody calls for help. The call costs the caller $c$, with $c<v$. One call is enough. Everybody would rather let someone else do it.</p>
+<ol class="steps"><li>Pure equilibria: exactly one person calls. There are $n$ of them. But who is it?</li><li>If all are alike, look for the mixed one. Each calls with probability $p$. Calling pays $v-c$ for sure. Waiting pays $v$ if at least one of the others calls.</li><li>Equal: $v-c=v\left(1-(1-p)^{n-1}\right)$, so $(1-p)^{n-1}=c/v$.</li></ol>
+<div class="key">$$p=1-\left(\frac cv\right)^{\frac1{n-1}}\qquad P(\text{nobody calls})=\left(\frac cv\right)^{\frac n{n-1}}$$</div>
+<p>With more witnesses each one calls less often. That is no surprise. The surprise is the second formula: even the chance that <b>nobody</b> calls grows with $n$. For $c/v=0.2$: with two witnesses $0.04$, with very many $0.2$.</p>
+<p>Nobody in this model is heartless. The benefit and the cost stay the same. Psychologists also speak of divided responsibility. The model shows that the effect appears without it.</p>
+<div class="demo" id="d-call"><h4>More witnesses, less help</h4><p class="hint">Move the number of witnesses and the cost of the call.</p><div class="body"></div></div>
+<p>What helps in practice: speak to one person directly. "You in the red jacket, please call." This picks one of the pure equilibria.</p>
+{{M:call}}
+{{Q:callp}}
+{{Q:nobody}}
+{{Q:practiceq}}
+<adv><h3 id="kitty">The famous case, corrected</h3><p>The theory became known after the murder of Kitty Genovese in New York in 1964. Newspapers wrote that 38 neighbours watched and did nothing. Later research (Manning, Levine and Collins 2007) found that the story was wrong in important points: far fewer people saw what happened, and at least one call to the police was reported. The experiments that followed, by Darley and Latané in 1968, do show that people help less often when they think that others are there too. A large study of 2020 with recordings of real street fights (Philpot and others) found that in about nine of ten conflicts at least one bystander stepped in.</p></adv>
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-town">Four firms, one town</h3>
+<p>The town brings 200, entry costs 60, four firms are interested. How many enter in a pure equilibrium, what does each one earn, and how many such equilibria are there?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Profit with $k$ firms: $140,\ 40,\ 6.\overline6,\ -10$.</li><li>Three enter: each earns 6.67. The fourth would lose 10.</li><li>$\binom43=4$ equilibria.</li></ol></details>
+{{Q:p_town}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Should we enter a market that is just big enough for two?</summary><p>"The number alone does not decide it. I want to know who else is ready and whether we can commit first and visibly, for example with a signed lease. The first one inside changes the best answer of the others."</p></details>
+<details class="more"><summary>In a team chat nobody answers a customer. Why?</summary><p>"Everybody hopes that somebody else will. With more readers each one feels less need, and even the chance that nobody answers can rise. So I name one person for each case."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

@@ -1,0 +1,105 @@
+<!-- Sources: slides week 9, assignment 9, Easley/Kleinberg ch. 17, Belleflamme/Peitz ch. 20 and 21. Own numbers. -->
+<section id="effect">
+<h2>Worth more because others use it</h2>
+<h3 id="kinds">Direct and indirect</h3>
+<p>An onion tastes the same, however many people eat onions. A messenger without friends on it is useless. A product has a <b>network effect</b> if its value for me grows with the number of other users.</p>
+<ul><li><b>Direct:</b> I can reach more people. Phone, messenger, language.</li><li><b>Indirect:</b> more users bring more developers, and more programs are worth something to me. Game consoles, phones, payment cards.</li></ul>
+<p>Do not mix it up with <b>switching costs</b>. There I am bound to my <b>own</b> earlier purchases: my files, my habits, my printer cartridges. Network effects bind me to the purchases of <b>others</b>. Both can lock me in.</p>
+{{M:kinds}}
+{{Q:kindq}}
+<h3 id="lang">Learn the other language?</h3>
+<p>In a town live 900 people of language A and 600 of language B. Being able to talk with a person is worth 1 to each. Learning the other language costs $C_A$ for an A person and $C_B$ for a B person.</p>
+<ol class="steps"><li><b>Nobody learns</b> is an equilibrium if learning does not pay for anyone: $C_A\ge600$ and $C_B\ge900$. You gain the size of the <b>other</b> group.</li><li><b>All A learn, no B learns:</b> A gains 600, so $C_A\le600$. The B people can already talk with all. They learn nothing.</li><li><b>Good for all?</b> If all A learn, everybody on both sides gains: $900\cdot600+600\cdot900=2\cdot540\,000$. It costs $900\,C_A$. So it is worth it up to $C_A\le1200$, twice the limit of the single person. And it should be the A people only if that is cheaper in total: $900\,C_A\le600\,C_B$.</li></ol>
+<p>Between $C_A=600$ and $1200$ nobody learns, although it would be good for all together. The learner pays, and the others gain with him. This is a <b>positive externality</b>.</p>
+{{M:lang}}
+{{Q:langq}}
+{{Q:effq}}
+</section>
+
+<section id="demand">
+<h2>A demand curve with a hump</h2>
+<h3 id="without">First without network effects</h3>
+<p>Consumers are lined up from 0 to 1, the keenest first. The consumer at $x$ pays at most $r(x)$. If the price is $p$, all up to the point $r(x)=p$ buy. With a constant cost $c$ and much competition the price is $c$. The result is also the best for society: exactly those buy who value the thing more than it costs.</p>
+<h3 id="hump">Now with them</h3>
+<p>A person with taste $\theta$ (spread evenly over $[0,1]$) gets</p>
+<div class="key">$$U=a+\theta\,v\,n^e-p$$</div>
+<p>$a$: worth without others. $v$: strength of the network effect. $n^e$: the share of users he <b>expects</b>. $p$: price.</p>
+<ol class="steps"><li>The person at the edge has $U=0$: $\hat\theta=\dfrac{p-a}{v\,n^e}$. All above him buy: $n=1-\hat\theta$.</li><li>So $p=a+v\,n^e(1-n)$.</li><li>In the end the expectation must come true, $n^e=n$:</li></ol>
+<div class="key">$$p=a+v\,n(1-n)$$</div>
+<p>This is the <b>fulfilled-expectations demand</b>. It rises first and falls later, highest at $n=\tfrac12$ with $p=a+\tfrac v4$.</p>
+<p>Take $a=2$, $v=24$. At the price $6.5$: $24n(1-n)=4.5$, so $n=0.25$ or $n=0.75$. And $n=0$ fits as well: if nobody expects others, nobody buys above $a$. <b>Three equilibria</b> at one price.</p>
+<div class="demo" id="d-hump"><h4>Start with a guess, see where it ends</h4><p class="hint">Choose a price and how many users people expect at first. Then expectations follow what they see.</p><div class="body"></div></div>
+{{M:hump}}
+{{Q:humpq}}
+{{Q:maxp}}
+<h3 id="tip">The critical mass</h3>
+<p>Which of the three will it be? Suppose 30% use it. Then the person at the edge is ready to pay $2+24\cdot0.3\cdot0.7=7.04$. The price is 6.5. More people come. The number climbs to <b>0.75</b>. With 20%: only $5.84$. People leave, and it falls to <b>0</b>.</p>
+<ul><li>$n=0$ and the <b>large</b> $n$ are stable.</li><li>The <b>small</b> $n$ in between is unstable. It is the <b>tipping point</b>, the critical mass.</li></ul>
+<p>So a new network must get over 25% somehow: free offers, a small group first (one university, one town), or programs of its own that are worth something without others.</p>
+{{M:tip}}
+{{Q:tipq}}
+{{Q:priceq}}
+<h3 id="under">The market builds networks that are too small</h3>
+<p>With cost $c$ and competition, $p=c$. If $c>a$, only $n=\tfrac12+\sqrt{\tfrac14-\tfrac{c-a}v}$ join, in the example 75%. But each new user also makes it better for all the others. The total welfare is $W(n)=n(a+vn-c)-\tfrac12vn^3$, and as long as a price with buyers exists ($c<a+\tfrac v4$), it is largest at $n=1$. The person at the edge does not count what he gives to the others.</p>
+{{Q:welfare}}
+</section>
+
+<section id="lock">
+<h2>One of two will win</h2>
+<h3 id="path">Small beginnings decide</h3>
+<p>Two products, A and B, do not fit together. Buyers come one after the other. A coin decides whether the next one is an A fan or a B fan. An A fan gets an extra 5 from A, a B fan an extra 5 from B. In addition each user of a product is worth 1.</p>
+<ol class="steps"><li>Let $\delta=n_A-n_B$ be the lead of A.</li><li>A B fan buys B as long as $n_B+5\ge n_A$, so $\delta\le5$.</li><li>Once A leads by more than 5, even the B fans buy A. From there on it never comes back.</li></ol>
+<p>Without network effects the shares would go to one half each. With them the lead walks around like a drunk man between two ditches. Sooner or later it falls into one, with probability 1. Four consequences: <b>one winner</b>, <b>early luck counts</b>, <b>nobody can say in advance who</b>, and the winner <b>need not be the better one</b>.</p>
+<div class="demo" id="d-path"><h4>Let the buyers come</h4><p class="hint">Run it several times. How strong must the preference be to keep both alive for a long time?</p><div class="body"></div></div>
+{{M:path}}
+{{Q:lockq}}
+<h3 id="switch">Too slow or too fast</h3>
+<p>Two users have the old product and may switch to a new one. The old pays $a_A+n\,v_A$, the new $a_B+n\,v_B$, with $n$ users of the same kind. Let $a_A=2$, $a_B=5$, $v_A=v_B=4$.</p>
+<div class="gmw"><table class="gm"><caption><b class="p1">User 1</b> chooses the row, <b class="p2">User 2</b> the column</caption><thead><tr><td></td><th scope="col">Old</th><th scope="col">New</th></tr></thead><tbody><tr><th scope="row">Old</th><td class=ne><span class="p1 br">10</span>, <span class="p2 br">10</span></td><td><span class="p1">6</span>, <span class="p2">9</span></td></tr><tr><th scope="row">New</th><td><span class="p1">9</span>, <span class="p2">6</span></td><td class=ne><span class="p1 br">13</span>, <span class="p2 br">13</span></td></tr></tbody></table></div>
+<p>Both would be better off with the new one. But whoever switches alone gets 9 instead of 10. So staying is an equilibrium too. If they get stuck there, it is called <b>excess inertia</b>. The opposite exists as well: both switch only from fear of being left alone with the old one, <b>excess momentum</b>.</p>
+{{Q:inertq}}
+<h3 id="firms">What firms do with it</h3>
+<ul><li><b>Expectations:</b> announce early, show large numbers, promise support for years. An announcement can come true because it was made. Spreading doubt about the rival works the same way. (In the trade: fear, uncertainty, doubt.)</li><li><b>Compatible or not?</b> Fight <b>for</b> the market with your own standard, or share a standard and compete <b>in</b> the market. The strong with many users prefers to stay alone, the small wants to connect.</li><li><b>Platforms</b> bring groups together: buyers and sellers, riders and drivers. The group that attracts the other one is often served for free.</li></ul>
+<p>A company in the middle can play four roles: it buys and sells itself (<b>dealer</b>), it lets others meet (<b>platform</b>), it sorts information (<b>infomediary</b>), it vouches for quality (<b>trusted third party</b>). A large online shop often does all four.</p>
+{{M:firms}}
+{{Q:roleq}}
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-both">When the keen ones want both</h3>
+<p>Now people with a high $\theta$ value the product itself more <b>and</b> the network more: $U=\theta\,(a+v\,n^e)-p$, with $a=4$, $v=12$. (1) Which demand results if expectations come true? (2) What is the highest price with buyers?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Edge: $\hat\theta=\dfrac p{a+vn^e}$, so $n=1-\dfrac p{a+vn^e}$.</li><li>With $n^e=n$: $p=(1-n)(4+12n)$.</li><li>Derivative: $-4-12n+12-12n=0$, so $n=\tfrac13$.</li><li>$p=\tfrac23\cdot8=5.33$. In general $p_{\max}=\dfrac{(a+v)^2}{4v}$ for $v>a$.</li></ol></details>
+{{Q:p_both}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>How would you start a new messenger against a giant?</summary><p>"Not everywhere at once. The critical mass is a share of the people I want to reach. In one school or one company I can pass it quickly. From there I grow to neighbouring groups."</p></details>
+<details class="more"><summary>Do network effects always lead to a monopoly?</summary><p>"No. If products work together, if people use several at once, or if tastes differ strongly, several can live side by side. The pressure towards one is strong when they are closed and the effect is large."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

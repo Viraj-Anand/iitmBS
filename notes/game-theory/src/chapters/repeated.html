@@ -1,0 +1,115 @@
+<!-- Sources: slides week 5 part 1, assignment 5, Axelrod 1984, Osborne ch. 14. Own numbers. -->
+<section id="again">
+<h2>We will meet again</h2>
+<h3 id="stage">The same game, many times</h3>
+<p>Two tea stalls choose every day between a high price (cooperate, C) and a low one (defect, D).</p>
+<div class="gmw"><table class="gm"><caption><b class="p1">Stall 1</b> chooses the row, <b class="p2">Stall 2</b> the column</caption><thead><tr><td></td><th scope="col">C</th><th scope="col">D</th></tr></thead><tbody><tr><th scope="row">C</th><td><span class="p1">4</span>, <span class="p2">4</span></td><td><span class="p1">0</span>, <span class="p2 br">6</span></td></tr><tr><th scope="row">D</th><td><span class="p1 br">6</span>, <span class="p2">0</span></td><td class=ne><span class="p1 br">1</span>, <span class="p2 br">1</span></td></tr></tbody></table></div>
+<p>Once, both choose D. But they meet every day. One round is called the <b>stage game</b>. Before each round everybody has seen all rounds before. So a strategy may depend on the past: "I stay high as long as you do."</p>
+<h3 id="finite">If the end is known</h3>
+<p>Suppose they meet exactly 100 times.</p>
+<ol class="steps"><li>Day 100: no tomorrow. D is dominant, whatever happened before.</li><li>Day 99: what I do today does not change day 100. So D.</li><li>And so on back to day 1.</li></ol>
+<p>If the stage game has <b>only one</b> equilibrium, the finitely repeated game has only one subgame perfect equilibrium: this one, every time. Knowing the last day destroys everything.</p>
+<p>What has been earned is only added on. After two rounds of (D, D) the table of round 3 shows the total: every number is higher by $1+1=2$. The best responses stay the same.</p>
+{{M:finite}}
+{{Q:third}}
+{{Q:lastq}}
+<h3 id="multi">Two equilibria can reward</h3>
+<p>If the stage game has <b>several</b> equilibria, a good one can be the reward and a bad one the punishment.</p>
+<div class="gmw"><table class="gm"><caption><b class="p1">P1</b> chooses the row, <b class="p2">P2</b> the column</caption><thead><tr><td></td><th scope="col">L</th><th scope="col">R</th><th scope="col">C</th></tr></thead><tbody><tr><th scope="row">U</th><td><span class="p1 br">5</span>, <span class="p2">4</span></td><td><span class="p1">0</span>, <span class="p2">0</span></td><td class=ne><span class="p1 br">1</span>, <span class="p2 br">6</span></td></tr><tr><th scope="row">D</th><td><span class="p1">0</span>, <span class="p2">0</span></td><td class=ne><span class="p1 br">3</span>, <span class="p2 br">2</span></td><td><span class="p1">0</span>, <span class="p2">0</span></td></tr></tbody></table></div>
+<p>Here (U, C) is an equilibrium with $(1,6)$ and (D, R) with $(3,2)$. (U, L) with $(5,4)$ is none: P2 would go to C and get 6. Play twice: "Today (U, L). If P2 obeys, tomorrow (U, C). Otherwise (D, R)." P2 gains 2 today by cheating and loses $6-2=4$ tomorrow. So he obeys.</p>
+{{Q:rewardq}}
+</section>
+
+<section id="forever">
+<h2>If there may always be a tomorrow</h2>
+<h3 id="disc">What is tomorrow worth?</h3>
+<p>A payment tomorrow counts only $\delta$ times as much as today, with $0<\delta<1$. The <b>discount factor</b> $\delta$ has two sources: impatience, and the chance that there is a next round at all. If the shops meet again with probability 0.9, that alone gives $\delta=0.9$.</p>
+<div class="key">$$x+\delta x+\delta^2x+\dots=\frac{x}{1-\delta}$$</div>
+<p>Starting tomorrow: $\dfrac{\delta x}{1-\delta}$. The average per round is $(1-\delta)$ times the sum.</p>
+{{M:disc}}
+{{Q:sumq}}
+<h3 id="grim">The grim trigger</h3>
+<p>"I cooperate until you cheat once. After that I defect for ever." Is it worth cheating?</p>
+<div class="scroll"><table><thead><tr><th></th><th>today</th><th>every day after</th><th>worth</th></tr></thead><tbody><tr><td>stay honest</td><td>$R=4$</td><td>4</td><td>$\dfrac{4}{1-\delta}$</td></tr><tr><td>cheat</td><td>$T=6$</td><td>$P=1$</td><td>$6+\dfrac{\delta\cdot1}{1-\delta}$</td></tr></tbody></table></div>
+<p>Honest is at least as good if $4\ge6(1-\delta)+\delta$, so $\delta\ge\tfrac25$.</p>
+<div class="key">$$\delta\ \ge\ \frac{T-R}{T-P}=\frac{\text{gain from cheating}}{\text{gain from cheating}+\text{loss each day after}}$$</div>
+<p>$T$ is the payoff for cheating, $R$ for cooperating, $P$ for the punishment. The threat is credible: (D, D) for ever is an equilibrium itself. So the grim trigger is subgame perfect.</p>
+<div class="demo" id="d-grim"><h4>Honest or cheat?</h4><p class="hint">Each bar is one day, already discounted. Move δ until both ways are worth the same.</p><div class="body"></div></div>
+{{M:grim}}
+{{Q:grimq}}
+{{Q:grim2}}
+{{Q:whatif}}
+<h3 id="tft">Tit for tat</h3>
+<p>"Start with C. Then do what the other one did last time." The punishment is short. After one bad day you can make peace by bearing one bad day yourself.</p>
+<ol class="steps"><li>Against tit for tat you may cheat once and then return: $6,0,4,4,\dots$ instead of $4,4,4,\dots$. Worth it if $6>4+4\delta$, so for $\delta<\tfrac12$.</li><li>Or cheat for ever: $6,1,1,\dots$. That is the condition of the grim trigger, $\delta<\tfrac25$.</li><li>So cooperation holds for $\delta\ge\tfrac12$, the stricter of the two.</li></ol>
+<p>Tit for tat is an equilibrium then, but in general <b>not subgame perfect</b>. After one mistake both would take turns: (C, D), (D, C), (C, D) and so on. Whoever has to punish would often rather forgive.</p>
+{{M:tft}}
+{{Q:tftq}}
+</section>
+
+<section id="play">
+<h2>A tournament</h2>
+<h3 id="axel">What wins against many?</h3>
+<p>In 1980 Robert Axelrod invited scientists to send in programs for the repeated dilemma. Each played against each. The shortest one won: tit for tat, sent by Anatol Rapoport. It won a second, larger tournament as well.</p>
+<p>It never does better than its partner in a single match. It wins because it gets along with many. Axelrod named four properties of the good ones: <b>nice</b> (never cheats first), <b>answers</b> at once, <b>forgives</b>, and is <b>clear</b>.</p>
+<div class="demo" id="d-tour"><h4>Run a tournament</h4><p class="hint">Choose who takes part and how often a move goes wrong by accident. Does tit for tat still win?</p><div class="body"></div></div>
+<p>With mistakes, tit for tat suffers from long feuds. Then programs that sometimes forgive do better. The winner depends on who takes part. There is no best strategy for all opponents.</p>
+{{M:axel}}
+{{Q:axelq}}
+<h3 id="folk">Almost anything can happen</h3>
+<p>The <b>folk theorem</b>: if the players are patient enough, every average payoff can come out of an equilibrium that is</p>
+<ul><li><b>feasible:</b> an average of cells of the table, and</li><li><b>enforceable:</b> each gets more than the amount he can guarantee himself.</li></ul>
+<p>At the tea stalls everybody can secure 1 (by D). An average of 0.8 for one of them can never last, 1.2 can. So the theory does not predict <b>that</b> people cooperate. It says that they <b>can</b>.</p>
+{{M:folk}}
+{{Q:folkq}}
+<adv><h3 id="collusion">What makes a cartel hold</h3><p>The formula tells an authority where to look. Secret price agreements last more easily with few firms (each has more to lose), quick orders in small portions ($\delta$ close to 1), and prices that everybody can see (cheating is noticed at once). They break with large single orders (one big chance), falling demand (little to lose later) and secret discounts. With $n$ equal firms and Bertrand prices a cheat takes the whole market once: he gains $n$ times his share. The condition becomes $\delta\ge1-\tfrac1n$. Two firms need $\delta\ge0.5$, ten need 0.9. Such agreements are illegal in most countries.</p></adv>
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-ads">Leaflets for ever</h3>
+<p>The shops from the leaflet game have $u_i=2a_i-3a_j+a_ia_j-a_i^2$. In the one-time equilibrium each hands out for 2 hours and gets $-2$. (1) Which common amount is best for both? (2) For which $\delta$ can a grim trigger hold it?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Both choose $a$: $2a-3a+a^2-a^2=-a$. Best is $a=0$ with payoff 0. So $R=0$.</li><li>Best cheating against 0: $a_i=(2+0)/2=1$, payoff $2-1=1$. So $T=1$.</li><li>Punishment $P=-2$.</li><li>$\delta\ge\dfrac{1-0}{1-(-2)}=\tfrac13$.</li></ol></details>
+{{Q:p_ads}}
+<details class="more"><summary>Check it with a few lines of Python</summary>
+<pre data-py><code>def worth(first, later, d, days=2000):
+    return first + sum(later * d**t for t in range(1, days))
+
+for d in (0.3, 1/3, 0.4):
+    honest, cheat = worth(0, 0, d), worth(1, -2, d)
+    print(round(d, 3), 'honest', round(honest, 3), 'cheat', round(cheat, 3))</code></pre>
+<pre class="out"><code>0.3 honest 0.0 cheat 0.143
+0.333 honest 0.0 cheat 0.0
+0.4 honest 0.0 cheat -0.333</code></pre></details>
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Why do firms often not undercut each other, although it would pay today?</summary><p>"Because they meet again tomorrow. The gain today is smaller than the profit they would lose in a long price war. It needs patience, prices that all can see, and no known end."</p></details>
+<details class="more"><summary>A supplier relationship ends in three months. What do you expect?</summary><p>"The reason to behave well gets weaker, because there is no future to lose. I would add something that lasts: a last payment after the final check, or his reputation with other customers."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

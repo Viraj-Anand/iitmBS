@@ -1,0 +1,80 @@
+<!-- Sources: slides week 8A, assignment 8, papers, Easley/Kleinberg ch. 16, Anderson/Holt 1997. Own numbers. -->
+<section id="rule">
+<h2>Update what you believe</h2>
+<h3 id="bayes">Bayes' rule</h3>
+<p>A lab test for a rare plant disease. 10% of the plants are ill. The test shows red for 80% of the ill and for 5% of the healthy ones. A plant shows red. How likely is it ill?</p>
+<ol class="steps"><li>Ill and red: $0.1\cdot0.8=0.08$.</li><li>Healthy and red: $0.9\cdot0.05=0.045$.</li><li>Red in total: $0.125$. This is the <b>total probability</b>.</li><li>Ill among the red ones: $0.08/0.125=0.64$.</li></ol>
+<div class="key">$$P(A\mid B)=\frac{P(A)\,P(B\mid A)}{P(A)\,P(B\mid A)+P(\bar A)\,P(B\mid\bar A)}$$</div>
+<p>Write one line for each possible cause: how common it is, times how often it gives this sign. The answer is the own line divided by the sum of all lines. With three machines there are three lines.</p>
+<div class="demo" id="d-by"><h4>One thousand cases</h4><p class="hint">Change how rare the cause is. What happens to a very good test?</p><div class="body"></div></div>
+{{M:bayes}}
+{{Q:totalq}}
+{{Q:postq}}
+{{Q:taxi}}
+</section>
+
+<section id="casc">
+<h2>Why everybody follows</h2>
+<h3 id="urn">The experiment with the urn</h3>
+<p>There is an urn on the table. With probability one half it is mostly <b>blue</b> (7 blue, 3 red balls), otherwise mostly <b>red</b> (3 blue, 7 red). One person after the other draws a ball, looks at it in secret, puts it back, and says aloud: "blue urn" or "red urn". Everybody hears it. Whoever guesses right gets a prize.</p>
+<ol class="steps"><li><b>First person:</b> sees blue. $P(\text{blue urn}\mid\text{blue})=\dfrac{0.5\cdot0.7}{0.5\cdot0.7+0.5\cdot0.3}=0.7$. He says what he sees.</li><li><b>Second:</b> knows the ball of the first from his words. With two equal balls it is clear. With two different ones it is 50:50, and he goes by his own.</li><li><b>Third:</b> has heard "blue, blue" and draws <b>red</b>. What should he say?</li></ol>
+<p>$$P(\text{b, b, r}\mid\text{blue urn})=0.7\cdot0.7\cdot0.3=0.147\qquad P(\text{b, b, r}\mid\text{red urn})=0.3\cdot0.3\cdot0.7=0.063$$</p>
+<p>So $P(\text{blue urn}\mid\text{b, b, r})=\dfrac{0.147}{0.147+0.063}=0.7$. He should say "blue" although he has red in his hand. The fourth hears three times blue, but learns <b>nothing</b> from the third. So he stands where the third stood, and he also says blue. From now on everybody does. This is an <b>information cascade</b>.</p>
+{{M:urn}}
+{{Q:firstq}}
+{{Q:seqq}}
+{{Q:seqpost}}
+<h3 id="shortcut">A shortcut: count</h3>
+<p>If both urns are equally likely and mirror images, equal numbers of blue and red cancel out. Only the <b>difference</b> counts. After "b, b, r" one blue is left: as if you had seen one blue ball, 0.7. With a difference $d$:</p>
+<div class="key">$$P(\text{blue urn})=\frac{q^d}{q^d+(1-q)^d}$$</div>
+<p>A cascade starts as soon as the <b>readable</b> announcements differ by 2. Then your own single ball cannot turn the balance.</p>
+{{M:count}}
+{{Q:diffq}}
+{{Q:casq}}
+<h3 id="fragile">Often right, sometimes wrong, easily broken</h3>
+<ul><li><b>A cascade can be wrong.</b> If the urn is blue, the first two still draw red, red with probability $0.3^2=0.09$. Then all others say red.</li><li><b>It rests on little.</b> A thousand people have said "red", but only two balls stand behind it.</li><li><b>It is fragile.</b> If one person shows his ball or has better information, it can turn at once.</li></ul>
+<p>So a long queue says less than you think. Did all of them test the restaurant, or did they join the queue?</p>
+<div class="demo" id="d-casc"><h4>Forty people and an urn</h4><p class="hint">Small dot: the ball in the hand. Large square: what the person says. How often does the herd run the wrong way?</p><div class="body"></div></div>
+{{M:fragile}}
+{{Q:thousand}}
+<adv><h3 id="indep">How to avoid it</h3><p>Let everybody write down an opinion before anybody speaks. In a meeting the most junior speaks first. Peer reviews are sent in separately. Then a hundred opinions are really a hundred signals. The price: the first ones cannot learn from others. Laboratory experiments (Anderson and Holt 1997) saw cascades in most of the sessions where they were possible. But people also trust their own ball more often than Bayes would allow, which makes cascades shorter than in theory.</p></adv>
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-mach">Three printers</h3>
+<p>Printer A prints 50% of all pages, B 30%, C 20%. Smeared pages: A 2%, B 3%, C 6%. (1) What share of all pages is smeared? (2) A page is smeared. How likely is it from C?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Lines: $0.5\cdot0.02=0.010$, $0.3\cdot0.03=0.009$, $0.2\cdot0.06=0.012$.</li><li>Sum: $0.031$, so 3.1%.</li><li>C: $0.012/0.031=0.387$. The smallest printer is the most likely cause.</li></ol></details>
+{{Q:p_mach}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Ten thousand people have bought this. Is it good?</summary><p>"It is a hint, but I want to know how independent the buyers were. If most of them only followed the number, the information of a few stands behind it. Reviews written before seeing others are worth more."</p></details>
+<details class="more"><summary>How do you run a meeting so that people do not just agree with the first speaker?</summary><p>"Everybody writes down an opinion first, then we collect. And the boss speaks last. That way I get all signals, not only the first two."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

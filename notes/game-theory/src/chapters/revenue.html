@@ -1,0 +1,100 @@
+<!-- Sources: slides week 10A and 10B, assignment 10, Easley/Kleinberg ch. 9, Myerson 1981, Bulow/Klemperer 1996. Own numbers. -->
+<section id="expect">
+<h2>What will the seller get?</h2>
+<h3 id="order">The k-th smallest of n</h3>
+<p>Throw $n$ points at random on a line from 0 to 1. On average they cut it into $n+1$ equal parts. So the $k$-th smallest lies at</p>
+<div class="key">$$E[\text{k-th smallest}]=\frac{k}{n+1}$$</div>
+<p>With four points: 0.2, 0.4, 0.6, 0.8. The <b>largest</b> is number $n$: $\frac n{n+1}$. The <b>second largest</b> is number $n-1$: $\frac{n-1}{n+1}$.</p>
+<div class="demo" id="d-order"><h4>Throw points on a line</h4><p class="hint">Small marks: single throws. Large marks: the average of all throws so far.</p><div class="body"></div></div>
+{{M:order}}
+{{Q:kthq}}
+<h3 id="rev">Revenue of both forms</h3>
+<ol class="steps"><li><b>Second price:</b> the seller gets the second highest value, on average $\dfrac{n-1}{n+1}$.</li><li><b>First price:</b> he gets the highest bid, $\dfrac{n-1}n$ times the highest value, on average $\dfrac{n-1}n\cdot\dfrac n{n+1}=\dfrac{n-1}{n+1}$.</li></ol>
+<p>The same! With all-pay it is the same once more: each expects to pay $\frac{n-1}n\cdot\frac1{n+1}$, times $n$ bidders. This is an example of the <b>revenue equivalence theorem</b>: if values are private and independent, bidders are risk neutral and alike, the highest value wins and the lowest type expects 0, then all forms bring the same <b>on average</b>.</p>
+<p>In a single auction the results differ, of course. With the values 0.9, 0.7, 0.2, the second price brings 0.7, the first price 0.6. That does not contradict the theorem.</p>
+<div class="demo" id="d-rev"><h4>Three forms, many sales</h4><p class="hint">Watch the averages come together.</p><div class="body"></div></div>
+{{M:rev}}
+{{Q:revq}}
+{{Q:oneq}}
+{{Q:equivq}}
+</section>
+
+<section id="better">
+<h2>Can the seller do more?</h2>
+<h3 id="reserve">A lowest price</h3>
+<p>The seller announces in advance: "Below $r$ I do not sell." This <b>reserve price</b> brings two things: sometimes no sale, although somebody would have paid a little. But if only one strong bidder is there, he has to pay $r$ instead of a small second price.</p>
+<p>One single buyer, value even on $[0,1]$, thing worth nothing to the seller: the price $r$ sells with probability $1-r$. $r(1-r)$ is largest at $r=\tfrac12$. The remarkable thing: with <b>any</b> number of bidders the best reserve price stays $\tfrac12$. If the thing is worth $u$ to the seller himself:</p>
+<div class="key">$$r^*=\frac{1+u}2\qquad(\text{even values on }[0,1])$$</div>
+<p>With two bidders it raises the revenue from 0.333 to 0.417. With ten hardly at all. One more bidder is worth more than the best reserve price: three bidders without reserve bring 0.5.</p>
+<p>Bidding honestly stays best with a second price and a reserve.</p>
+<div class="demo" id="d-res"><h4>Find the best lowest price</h4><p class="hint">Move the reserve price and the number of bidders.</p><div class="body"></div></div>
+{{M:reserve}}
+{{Q:resq}}
+<h3 id="post">Price tag or auction?</h3>
+<p>Tara sells an old camera. A dealer gives her 10 for it at any time (in hundreds of rupees). Two interested people come. Each is a collector with probability one half and pays up to 50, otherwise a hobby photographer who pays up to 40.</p>
+<div class="scroll"><table><thead><tr><th>Way to sell</th><th>Expected result</th></tr></thead><tbody><tr><td>price tag 50, otherwise the dealer</td><td>$\tfrac34\cdot50+\tfrac14\cdot10=40$</td></tr><tr><td>price tag 40</td><td>always 40</td></tr><tr><td>second-price auction</td><td>two collectors ($\tfrac14$): 50, otherwise 40: $42.5$</td></tr></tbody></table></div>
+<p>The auction is best. It uses the competition when there is some, and does not need to know who is there.</p>
+{{M:post}}
+{{Q:tagq}}
+{{Q:aucq}}
+<h3 id="buy">When you buy</h3>
+<p>A town wants a bridge. Two builders, each has cost 6, 8 or 10 with probability one third, independently, known only to himself. The lowest bid wins and is paid the <b>second lowest</b>, here the higher of the two. Honest bidding is best again.</p>
+<p>The town pays the <b>larger</b> of the two costs. Both at most 6: $\tfrac19$. Both at most 8: $\tfrac49$. So the larger one is 6 with $\tfrac19$, 8 with $\tfrac39$, 10 with $\tfrac59$: $\tfrac{6+24+50}9=8.89$ on average.</p>
+{{Q:bridgeq}}
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-watch">Three buyers, one watch</h3>
+<p>Values independent and even on $[0,1]$. Real values: 0.8, 0.5, 0.3. (1) What does the seller get with first price, second price and all-pay? (2) What does he expect before he knows the values?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>First price: $\tfrac23\cdot0.8=0.533$. Second price: 0.5.</li><li>All-pay: $\tfrac23(0.8^3+0.5^3+0.3^3)=\tfrac23\cdot0.664=0.443$.</li><li>Expected in all three: $\tfrac{3-1}{3+1}=0.5$.</li></ol></details>
+{{Q:p_watch}}
+<details class="more"><summary>Check the averages in Python</summary>
+<pre data-py><code>import numpy as np
+rng = np.random.default_rng(1)
+n = 3
+v = np.sort(rng.random((400_000, n)), axis=1)
+print('expected  ', (n - 1) / (n + 1))
+print('first     ', round(((n - 1) / n * v[:, -1]).mean(), 3))
+print('second    ', round(v[:, -2].mean(), 3))
+print('all pay   ', round(((n - 1) / n * v**n).sum(axis=1).mean(), 3))
+r = 0.5
+pay = np.where(v[:, -1] &lt; r, 0, np.maximum(v[:, -2], r))
+print('second with reserve 0.5', round(pay.mean(), 3))</code></pre>
+<pre class="out"><code>expected   0.5
+first      0.5
+second     0.5
+all pay    0.5
+second with reserve 0.5 0.531</code></pre></details>
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Which auction form brings the most money?</summary><p>"Under simple assumptions all bring the same on average. So I look at what breaks the assumptions: risk-averse bidders favour the first price, linked estimates favour the open one. And I would first work on getting more bidders."</p></details>
+<details class="more"><summary>Why set a lowest price if it can stop a sale?</summary><p>"Because it matters most when only one strong bidder comes. Then it replaces the missing rival. I give up a few cheap sales for that."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

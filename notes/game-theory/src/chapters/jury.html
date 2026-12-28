@@ -1,0 +1,89 @@
+<!-- Sources: slides week 8B last part, Easley/Kleinberg 23.6 to 23.9, Condorcet 1785, Feddersen/Pesendorfer 1998. Own numbers. -->
+<section id="crowd">
+<h2>Many small hints, one good answer</h2>
+<h3 id="setting">There is a right answer</h3>
+<p>In the last chapter people <b>wanted</b> different things. Now they want the same: the right answer. Will the bridge hold? Is the picture real? They disagree only because each has seen something else.</p>
+<p>Two options, X and Y, equally likely to be right. Each person gets a private hint that points to the right one with probability $q>\tfrac12$. By Bayes, after a hint for X, X is right with probability $q$. So each votes as the hint says. That is called a <b>sincere</b> vote.</p>
+{{M:setting}}
+{{Q:hintq}}
+<h3 id="cjt">Condorcet's jury theorem</h3>
+<p>Three people with $q=0.7$. The majority is right if all three or exactly two are right:</p>
+<p>$$0.7^3+3\cdot0.7^2\cdot0.3=0.343+0.441=0.784$$</p>
+<p>Better than each alone. With 11 people it is 0.92, with 51 it is 0.999. If the number grows without end, the probability goes to <b>1</b>.</p>
+<div class="key">$$P(\text{majority right})=\sum_{k>n/2}\binom nk q^k(1-q)^{n-k}\ \longrightarrow\ 1\qquad(q>\tfrac12)$$</div>
+<p>Two conditions are easily forgotten.</p>
+<ul><li>$q>\tfrac12$. With $q<\tfrac12$ the crowd is almost certainly <b>wrong</b>.</li><li>The hints are <b>independent</b>. If all have read the same article, there is only one hint.</li></ul>
+<div class="demo" id="d-jury"><h4>How large must the jury be?</h4><p class="hint">Move q across one half. Then let a part of the people copy from one source.</p><div class="body"></div></div>
+{{M:cjt}}
+{{Q:three}}
+{{Q:condq}}
+<h3 id="avg">Guessing a number</h3>
+<p>The same works with numbers. In 1906 about 800 visitors of a cattle fair guessed the weight of an ox. Francis Galton looked at the cards: the middle guess was 1207 pounds, the true weight 1198. Errors in both directions cancel out, as long as people do not talk to each other first.</p>
+</section>
+
+<section id="against">
+<h2>When it is wise to vote against your own view</h2>
+<h3 id="urn2">Three people and an urn</h3>
+<p>One urn is <b>pure</b>: 10 white balls. The other is <b>mixed</b>: 9 green, 1 white. Each has probability one half. Three people draw one ball each, in secret, and put it back. Then all vote at the same time: pure or mixed? If the majority is right, all three win. Otherwise nobody gets anything.</p>
+<ol class="steps"><li>You draw white. $P(\text{pure}\mid\text{white})=\dfrac{0.5\cdot1}{0.5\cdot1+0.5\cdot0.1}=0.91$. So "pure" is much more likely.</li><li>But when does your vote <b>matter</b>? Only if the two others disagree.</li><li>If the others vote by their ball, one of them has seen <b>green</b>. Then the urn is mixed for sure.</li><li>So in the only case that counts, "mixed" is right. Vote <b>mixed</b>, although your own ball says pure.</li></ol>
+<p>Check it: if all vote by their ball, the group is right with 0.986. If one always votes "mixed" and the others by their ball, with 0.995.</p>
+<div class="key">$$\text{Ask not "What do I believe?" but "What is true in the case in which my vote decides?"}$$</div>
+<div class="demo" id="d-urn"><h4>Test the three ways to vote</h4><p class="hint">How many of the three always say "mixed"? Run it a few thousand times.</p><div class="body"></div></div>
+{{M:pivot}}
+{{Q:whiteq}}
+{{Q:pivotq}}
+<h3 id="una">Must all twelve agree?</h3>
+<p>In some courts a person is found guilty only if all twelve jurors say so. It sounds safe for the innocent. But think like above: your vote matters only if the eleven others have voted guilty. Eleven signals for guilt are strong. So a careful juror may vote guilty even against his own hint. If all think so, the innocent are in <b>more</b> danger than with a simple majority. Timothy Feddersen and Wolfgang Pesendorfer showed this in 1998. In real juries people talk before they vote, which softens the effect.</p>
+{{Q:unaq}}
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-panel">One expert or three laymen?</h3>
+<p>An expert is right with 0.8. Three people are each right with $q$, independently, and vote. For $q=0.7$, is the group better? And for $q=0.75$?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$q=0.7$: 0.784. A little worse than the expert.</li><li>$q=0.75$: $0.4219+3\cdot0.5625\cdot0.25=0.4219+0.4219=0.844$. Better.</li><li>The limit lies near $q=0.713$.</li></ol></details>
+{{Q:p_panel}}
+<details class="more"><summary>Compute it for any size in Python</summary>
+<pre data-py><code>from math import comb
+
+def majority(n, q):
+    return sum(comb(n, k) * q**k * (1 - q)**(n - k) for k in range(n // 2 + 1, n + 1))
+
+for n in (1, 3, 11, 51):
+    print(n, round(majority(n, 0.7), 4), round(majority(n, 0.45), 4))</code></pre>
+<pre class="out"><code>1 0.7 0.45
+3 0.784 0.4253
+11 0.9218 0.3669
+51 0.9986 0.2359</code></pre></details>
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>When is a crowd smarter than an expert?</summary><p>"When each person is right more often than wrong, and when they judge independently. If they influence each other, a thousand opinions can be worth as much as two."</p></details>
+<details class="more"><summary>Several models vote on one prediction. Why does that help?</summary><p>"It is the jury theorem with programs. The errors of the models must differ. So one trains them on different data or with different features. Ten copies of one model help nothing."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

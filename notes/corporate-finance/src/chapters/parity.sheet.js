@@ -1,0 +1,4 @@
+const mem={pcp:'Call and cash equal put and share.',arbp:'Sell the dear basket, buy the cheap one.',when:'European, same strike, same date, no dividend.'};
+module.exports={mem,sheet:[['Put-call parity',[['Parity','continuous rate','c+Ke^{-rT}=p+S_0','pcp','pcp'],['Once per period','rate r','c+\\frac K{1+r}=p+S_0','pcp','pcp'],['Dividends','present value D','c+Ke^{-rT}=p+S_0-D','when','when'],['American','range','S_0-K\\le C-P\\le S_0-Ke^{-rT}','when','when']]]],
+mistakes:['Forgetting to discount the strike.','Using a continuous rate where it is counted once.','Turning call and put round.'],
+map:['Put-call parity',[['l','Two baskets','same',[['the equation','pcp'],['build one from others','make']]],['r','If broken','broken',[['the arbitrage','arbp'],['conditions','when']]],['l','Practice','practice',[['hidden rate','p-rate']]]]]};

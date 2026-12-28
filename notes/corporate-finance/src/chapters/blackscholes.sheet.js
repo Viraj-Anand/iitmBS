@@ -1,0 +1,4 @@
+const mem={bs:'Shares times N(d1) minus discounted strike times N(d2).',ass:'Returns normal, prices lognormal, volatility constant.',dhedge:'Call: N(d1). Put: N(d1) minus 1.',iv:'Turn the formula round for sigma.'};
+module.exports={mem,sheet:[['Black-Scholes',[['Call','European','S_0N(d_1)-Ke^{-rT}N(d_2)','bs','bs'],['Put','European','Ke^{-rT}N(-d_2)-S_0N(-d_1)','bs','bs'],['d1','','\\frac{\\ln(S_0/K)+(r+\\sigma^2/2)T}{\\sigma\\sqrt T}','bs','bs'],['d2','','d_1-\\sigma\\sqrt T','bs','bs'],['Delta','call, put','N(d_1),\\quad N(d_1)-1','dhedge','dhedge']]]],
+mistakes:['Swapping N(d1) and N(d2).','Saying that prices are normal.','Using months without turning them into years.','Giving the put a positive delta.'],
+map:['Black-Scholes',[['l','Formula','form',[['the formula','bs'],['numbers','ex'],['assumptions','ass']]],['r','Use','use',[['delta','dhedge'],['implied volatility','iv']]],['l','Practice','practice',[['by hand','p-bs']]]]]};

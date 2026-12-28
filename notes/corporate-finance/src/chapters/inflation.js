@@ -1,0 +1,16 @@
+// numbers with thousands separators and a proper minus
+const mon=(x,d=0)=>(x<0?'−':'')+Math.abs(x).toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d});
+// share as a percentage
+const pct=(x,d=1)=>neg(x*100,d)+'%';
+// a line plot: plot(svg, {x:[lo,hi], y:[lo,hi], lines:[[class, f or points]], xl, yl}) gives the two scales
+const plot=(P,o)=>{const[w,h]=o.size||[620,240],L=o.left||56,X=v=>L+(v-o.x[0])/(o.x[1]-o.x[0])*(w-L-24),Y=v=>h-34-(v-o.y[0])/(o.y[1]-o.y[0])*(h-58),k=o.x[1]-o.x[0],d=f=>typeof f==='function'?Array.from({length:101},(_,i)=>[o.x[0]+k*i/100,f(o.x[0]+k*i/100)]):f,z=Math.max(o.y[0],Math.min(o.y[1],0));P.replaceChildren(S('path',{d:`M${L} 18V${h-34}M${L} ${Y(z)}H${w-20}`,class:'axis'}),...o.lines.map(([c,f,s])=>S('path',{d:d(f).filter(p=>Number.isFinite(p[1])).map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(Math.max(o.y[0],Math.min(o.y[1],p[1]))).toFixed(1)).join(''),class:c,style:s||''})),...(o.xl||[]).map(([v,t],i,a)=>S('text',{x:X(v),y:h-14,class:'lab','text-anchor':i===0?'start':i===a.length-1?'end':'middle'},t)),...(o.yl||[]).map(([v,t])=>S('text',{x:L-7,y:Y(v)+5,class:'lab','text-anchor':'end'},t)));return[X,Y]};
+
+/* real balance */
+(()=>{let i=.07,p=.05;const P=svg(620,240,'Rupees and what they buy over 30 years'),m=say();
+  function draw(){const N=t=>100*(1+i)**t,G=t=>100*((1+i)/(1+p))**t,M=Math.max(N(30),G(30),120);const[X,Y]=plot(P,{x:[0,30],y:[0,M*1.08],lines:[['c-b',N,'stroke-width:3'],['c-o',G,'stroke-width:3']],xl:[[0,'0'],[10,'10'],[20,'20'],[30,'30 years']],yl:[[100,'100']]});m.textContent=`After 30 years: ₹${mon(N(30))}, which buy what ₹${mon(G(30))} buy today. Real rate ${neg(((1+i)/(1+p)-1)*100,2)}% a year${p>i?': the balance grows and still buys less.':'.'}`}
+  body('d-real').append(row(slider('Bank pays',0,.15,.005,i,v=>(v*100).toFixed(1)+'%',v=>{i=v;draw()}),slider('Prices rise by',0,.15,.005,p,v=>(v*100).toFixed(1)+'%',v=>{p=v;draw()})),P,m);draw()})();
+/* curve */
+(()=>{const G={'Up':[.05,.03,0],'Flat':[.06,0,0],'Down':[.08,-.03,0],'Humped':[.05,0,.03]};let g='Up';const P=svg(620,250,'Yields and forward rates by year'),m=say();
+  function draw(){const[a,b,h]=G[g],y=t=>a+b*(1-Math.exp(-t/4))+h*(t/4)*Math.exp(1-t/4),F=Array.from({length:10},(_,k)=>k?(1+y(k+1))**(k+1)/(1+y(k))**k-1:y(1)),pts=F.flatMap((f,k)=>[[k+.02,f],[k+1,f]]);const all=[...F,...Array.from({length:10},(_,k)=>y(k+1))],lo=Math.min(...all)-.01,hi=Math.max(...all)+.01;const[X,Y]=plot(P,{size:[620,250],x:[0,10],y:[lo,hi],lines:[['c-o',pts,'stroke-width:2.5'],['c-b',Array.from({length:10},(_,k)=>[k+1,y(k+1)]),'stroke-width:3']],xl:[[0,'0'],[2,'2'],[4,'4'],[6,'6'],[8,'8'],[10,'10 years']],yl:[[lo+.01,pct(lo+.01)],[hi-.01,pct(hi-.01)]]});
+   m.textContent=`One year ${pct(y(1),2)}, two years ${pct(y(2),2)}, ten years ${pct(y(10),2)}. Hidden rate for year two: ${pct(F[1],2)}, for year ten: ${pct(F[9],2)}. ${g==='Up'?'While the curve rises, the forward rates lie above it.':g==='Down'?'While the curve falls, the forward rates lie below it.':g==='Flat'?'Flat curve: all the same.':'Behind the hump the forward rates fall below the curve.'}`}
+  body('d-curve').append(row(choice('Shape',Object.keys(G).map(k=>[k,k]),g,v=>{g=v;draw()})),P,m);draw()})();

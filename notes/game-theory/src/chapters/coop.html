@@ -1,0 +1,97 @@
+<!-- Sources: slides week 6 parts 2 and 3, Brandenburger notes, Brandenburger/Nalebuff Co-opetition 1996 and HBR 1995. Numbers own. -->
+<section id="value">
+<h2>Who brings what to the table?</h2>
+<h3 id="vn">A game about groups</h3>
+<p>Now contracts are allowed. We no longer ask who does what. We ask what each <b>group</b> can earn together, and how it is shared. A <b>cooperative game</b> is a pair $(N,v)$: the players $N$, and a number $v(S)$ for each group $S$.</p>
+<p>Ira sells a used drone. She would keep it for anything below 300. Buyer Bo would pay up to 700, buyer Cem up to 900.</p>
+<div class="scroll"><table><thead><tr><th>Group</th><th>Value created</th><th>Why</th></tr></thead><tbody><tr><td>one person</td><td>0</td><td>no trade</td></tr><tr><td>Ira and Bo</td><td>$700-300=400$</td><td>worth more to Bo</td></tr><tr><td>Ira and Cem</td><td>$900-300=600$</td><td></td></tr><tr><td>Bo and Cem</td><td>0</td><td>no drone</td></tr><tr><td>all three</td><td>600</td><td>there is only one drone, and it goes to Cem</td></tr></tbody></table></div>
+<p>The price does not appear in the value. It only divides it.</p>
+{{Q:vq}}
+<h3 id="mc">Marginal contribution</h3>
+<p>What is missing if you are missing?</p>
+<div class="key">$$MC_i=v(N)-v(N\setminus\{i\})$$</div>
+<ul><li>Ira: $600-0=600$.</li><li>Bo: $600-600=0$.</li><li>Cem: $600-400=200$.</li></ul>
+<p>Nobody can expect more than his marginal contribution. Otherwise the others would do better without him. Bo gets nothing. Cem gets at most 200. So Ira gets at least 400: the price lies between 700 and 900.</p>
+<p>Bo buys nothing and earns nothing, and still he is worth a lot to Ira. Without him the price could fall to 300. Ira could even pay him to come.</p>
+<div class="demo" id="d-drone"><h4>Value and power</h4><p class="hint">Change the limits of the two buyers. Who gains when the weaker buyer gets stronger?</p><div class="body"></div></div>
+{{M:mc}}
+{{Q:mcq2}}
+{{Q:priceq}}
+<h3 id="alloc">Which divisions are reasonable?</h3>
+<p>An <b>allocation</b> gives each player an amount $x_i$. It is</p>
+<ul><li><b>efficient</b> if all of it is given away: $\sum x_i=v(N)$,</li><li><b>individually rational</b> if nobody gets less than alone: $x_i\ge v(\{i\})$,</li><li>in the <b>core</b> if also no group does better alone: $\sum_{i\in S}x_i\ge v(S)$ for every $S$.</li></ul>
+<p>In the example the core is: Bo 0, Cem between 0 and 200, Ira the rest. The later chapters on coalitions go deeper.</p>
+{{M:alloc}}
+{{Q:allocq}}
+</section>
+
+<section id="net">
+<h2>Friend and foe at once</h2>
+<h3 id="valuenet">The value net</h3>
+<p>A firm stands in the middle. Above are its <b>customers</b>, below its <b>suppliers</b>. On the sides stand two kinds of others:</p>
+<ul><li><b>Competitor</b> (substitutor): customers value you <b>less</b> when they also have his product. A second taxi app.</li><li><b>Complementor:</b> customers value you <b>more</b> when they also have his product. Printer and paper, phone and apps.</li></ul>
+<div class="key">$$\text{complementor}\iff \text{WTP}(A\text{ and }B)>\text{WTP}(A)+\text{WTP}(B)$$</div>
+<p>WTP is the willingness to pay. The same test works on the side of the suppliers: if it is easier for them to serve you when they also serve the other firm, he is a complementor. Two airlines compete for passengers. For the maker of planes a large common order makes the development cheaper.</p>
+<p>So one and the same firm can be both. Working together to make the cake bigger, competing when it is cut: the authors Brandenburger and Nalebuff call that <b>co-opetition</b>.</p>
+{{M:net}}
+{{Q:compq}}
+{{Q:rolesq}}
+<h3 id="paarts">Do not only play the game, change it</h3>
+<p>First write down the game as it is. Then ask which part you can change. Six parts:</p>
+<div class="scroll"><table><thead><tr><th>Part</th><th>Question</th><th>Example</th></tr></thead><tbody><tr><td><b>P</b>layers</td><td>Whom should I bring in?</td><td>a second supplier, so that the first gets cheaper</td></tr><tr><td><b>A</b>ctions</td><td>Which moves can be added or removed?</td><td>burning the bridge</td></tr><tr><td><b>A</b>dded values</td><td>Raise mine, lower that of others?</td><td>loyalty points, or keeping a product scarce</td></tr><tr><td><b>R</b>ules</td><td>Which contracts, which order?</td><td>"we match every price"</td></tr><tr><td><b>T</b>actics</td><td>What do others believe?</td><td>guarantee, announcement, silence</td></tr><tr><td><b>S</b>cope</td><td>Which games are linked?</td><td>a new product that does not hurt the old one of the rival</td></tr></tbody></table></div>
+<p>The first letters give the word PAARTS.</p>
+{{M:paarts}}
+{{Q:partq}}
+<h3 id="cards">Tear up your own cards</h3>
+<p>You hold 20 black cards. Twenty people each hold one red card. A black and a red one together can be sold for ₹100.</p>
+<ol class="steps"><li>All cards: value $20\cdot100=2000$. If one person is missing, 100 are missing. So each can demand up to 100, and you talk with each about 100. Equal strength gives 50 each, 1000 for you.</li><li>You tear up 3 black cards, and all can see it. Now 17 pairs are possible. If one person is missing, still 17. The marginal contribution of each person is <b>0</b>.</li><li>You can offer each one a little. Three will get nothing, and nobody wants to be among them. You can get close to 1700.</li></ol>
+<p>The cake became smaller and your piece larger. In the late 1980s Nintendo delivered fewer game cartridges than the shops ordered. Whoever is short of goods has a strong hand against big retailers.</p>
+<div class="demo" id="d-cards"><h4>How many cards would you tear up?</h4><p class="hint">Assume that with a contribution of 100 people get half of it, and with 0 only ₹5.</p><div class="body"></div></div>
+{{M:cards}}
+{{Q:cardq}}
+<h3 id="players">Paid to play</h3>
+<p>The sweetener aspartame was under patent, and one firm, Monsanto, sold it under the name NutraSweet. When the patent was about to end, a second firm, Holland Sweetener, built a factory. Coke and Pepsi then signed new long contracts, but with Monsanto, and at a much lower price. The newcomer had changed the game for the customers and earned little from that. The lesson: if your entry is worth so much to others, ask for something <b>before</b> you enter, for example a fixed order.</p>
+{{Q:payq}}
+<h3 id="match">Rules: "We match every price"</h3>
+<p>That sounds like hard competition. But think about the rival: if he cuts his price, he wins no customers, because you match at once. So he does not cut. The promise to the customers can keep prices <b>high</b>. A small rule, a different game.</p>
+{{Q:matchq}}
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-flat">One flat, three tenants</h3>
+<p>Meera would keep her flat empty for anything below 10 (thousand rupees). Three people would pay up to 14, 18 and 23. Find $v(N)$, all marginal contributions and the possible prices.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$v(N)=23-10=13$.</li><li>Without Meera 0, so $MC=13$. Without the third: $18-10=8$, so $MC=5$. Without one of the other two still 13: $MC=0$.</li><li>The third gets at most 5. The rent lies between 18 and 23.</li></ol></details>
+{{Q:p_flat}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>How strong is your position in a negotiation?</summary><p>"I ask what the others lose if I am not there. That is my marginal contribution, the most I can expect. Then I ask what I could do without them. That is the least I should accept."</p></details>
+<details class="more"><summary>Your competitor offers to develop a common standard. Do you agree?</summary><p>"Possibly. We would compete for customers and still both gain from a larger market. I would separate the two: which part makes the cake bigger, and which part do we keep to ourselves?"</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

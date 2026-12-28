@@ -1,0 +1,113 @@
+<!-- Sources: slides week 11, assignment 11, papers, Gura/Maschler ch. 4, Shapley 1953. Own numbers, checked with code. -->
+<section id="game">
+<h2>Write down what each group can earn</h2>
+<h3 id="coalition">The coalition function</h3>
+<p>Three freelancers can work alone or together. A client pays (in thousand rupees):</p>
+<div class="scroll"><table><thead><tr><th>Group $S$</th><th>{1}</th><th>{2}</th><th>{3}</th><th>{1, 2}</th><th>{1, 3}</th><th>{2, 3}</th><th>{1, 2, 3}</th></tr></thead><tbody><tr><td>$v(S)$</td><td>12</td><td>18</td><td>0</td><td>60</td><td>30</td><td>54</td><td>120</td></tr></tbody></table></div>
+<p>The function $v$ gives a number to each group, and $v(\emptyset)=0$. Instead of $v(\{1,2\})$ one writes $v(1,2)$. With $n$ players there are $2^n$ groups, the empty one included.</p>
+<h3 id="market">From a story to numbers</h3>
+<p>A bicycle is worth 100 to its owner (1) and 160 to a buyer (2). A second buyer (3) would pay 130. What is the worth of a group? <b>The worth of everything it owns, in the hands of the member who values it most.</b> Money that moves inside the group cancels out.</p>
+<ul><li>$v(1)=100$, he keeps it. $v(2)=v(3)=0$, they have no bicycle.</li><li>$v(1,2)=160$, $v(1,3)=130$, $v(2,3)=0$.</li><li>$v(1,2,3)=160$.</li></ul>
+<p>With two sellers and two buyers you put the best pairs together. Two sellers (100 each), two buyers (150 each): all four $=300$. Both sellers and one buyer: $150+100=250$.</p>
+<p>Shoes: 1 and 2 have a left shoe each, 3 has a right one. A pair brings 500. $v(1,3)=v(2,3)=v(1,2,3)=500$, all others 0.</p>
+{{M:coalition}}
+{{Q:marketq}}
+{{Q:shoeq}}
+<h3 id="kinds">Is it worth joining?</h3>
+<ul><li><b>Additive:</b> $v(S\cup T)=v(S)+v(T)$ for all groups without a common member. Working together brings nothing.</li><li><b>Superadditive:</b> $v(S\cup T)\ge v(S)+v(T)$. Joining never hurts. Then we expect that all work together.</li></ul>
+<p>Test every pair of groups without a common member. One counterexample is enough. In the example: $60\ge12+18$, $30\ge12$, $54\ge18$, $120\ge60+0$, $30+18$, $54+12$. Superadditive.</p>
+{{M:kinds}}
+{{Q:superq}}
+<h3 id="special">Symmetric and null players</h3>
+<ul><li>$i$ and $j$ are <b>symmetric</b> if you can swap them everywhere: $v(S\cup i)=v(S\cup j)$ for every $S$ without both.</li><li>$i$ is a <b>null player</b> if he never changes anything: $v(S\cup i)=v(S)$ for every $S$.</li></ul>
+<p>Example: $v(1,2)=v(1,3)=v(1,2,3)=40$, everything else 0. Players 2 and 3 are symmetric. Neither is null, because each adds 40 to player 1.</p>
+{{M:special}}
+{{Q:nullq}}
+</section>
+
+<section id="value">
+<h2>A fair share for everybody</h2>
+<h3 id="axioms">Four demands</h3>
+<p>A judge is to divide $v(N)$. She accepts four rules:</p>
+<ol><li><b>Efficiency:</b> everything is given away.</li><li><b>Symmetry:</b> symmetric players get the same.</li><li><b>Null player:</b> who adds nothing gets nothing.</li><li><b>Additivity:</b> if a game is the sum of two games, the shares are the sums too.</li></ol>
+<p>Lloyd Shapley proved in 1953: only <b>one</b> division satisfies all four. It is called the <b>Shapley value</b>.</p>
+<h3 id="orders">Count over all orders</h3>
+<p>The players enter a room one after the other. Each gets what he <b>adds</b> at that moment. Then take the average over all $n!$ orders.</p>
+<div class="scroll"><table><thead><tr><th>Order</th><th>1 adds</th><th>2 adds</th><th>3 adds</th></tr></thead><tbody><tr><td>1 2 3</td><td>12</td><td>$60-12=48$</td><td>$120-60=60$</td></tr><tr><td>1 3 2</td><td>12</td><td>$120-30=90$</td><td>$30-12=18$</td></tr><tr><td>2 1 3</td><td>$60-18=42$</td><td>18</td><td>60</td></tr><tr><td>2 3 1</td><td>$120-54=66$</td><td>18</td><td>$54-18=36$</td></tr><tr><td>3 1 2</td><td>$30-0=30$</td><td>90</td><td>0</td></tr><tr><td>3 2 1</td><td>66</td><td>54</td><td>0</td></tr><tr><td>average</td><td><b>38</b></td><td><b>53</b></td><td><b>29</b></td></tr></tbody></table></div>
+<p>Each row adds up to 120, so the averages do as well: $38+53+29=120$. That is a good check.</p>
+<div class="key">$$\phi_i=\sum_{S\not\ni i}\frac{|S|!\,(n-|S|-1)!}{n!}\,\bigl(v(S\cup i)-v(S)\bigr)$$</div>
+<p>For three players the weights are $\tfrac13$ (first), $\tfrac16$ and $\tfrac16$ (second), $\tfrac13$ (last):</p>
+<p>$$\phi_1=\tfrac13v(1)+\tfrac16\bigl(v(1,2)-v(2)\bigr)+\tfrac16\bigl(v(1,3)-v(3)\bigr)+\tfrac13\bigl(v(N)-v(2,3)\bigr)$$</p>
+<p>For player 1: $4+7+5+22=38$.</p>
+<div class="demo" id="d-shap"><h4>Let them enter</h4><p class="hint">Change the numbers. Step through the six orders and see who adds what.</p><div class="body"></div></div>
+{{M:orders}}
+{{Q:addsq}}
+{{Q:phiq}}
+{{Q:gloveq}}
+<h3 id="split">The other way: split the game</h3>
+<p>Take the game apart into simple ones. In each simple game one group $S$ has an extra amount $d(S)$, and every group that contains $S$ gets it. By symmetry the members of $S$ share it equally.</p>
+<ol class="steps"><li>Singles: $d(1)=12$, $d(2)=18$, $d(3)=0$.</li><li>Pairs, what goes beyond the singles: $d(1,2)=60-12-18=30$, $d(1,3)=30-12=18$, $d(2,3)=54-18=36$.</li><li>All: $120-(12+18+0+30+18+36)=6$.</li><li>Player 1: $12+\tfrac{30}2+\tfrac{18}2+\tfrac63=38$. As before.</li></ol>
+<p>This is often quicker, and it helps when somebody hands you a table with a sum of two games and a hole: in every column the parts must add up.</p>
+{{M:split}}
+{{Q:divq}}
+{{Q:holeq}}
+{{Q:twoq}}
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-three">A driver and two owners</h3>
+<p>Player 1 drives a van, 2 and 3 have goods. $v(1)=20$, $v(2)=v(3)=0$, $v(1,2)=50$, $v(1,3)=60$, $v(2,3)=0$, $v(1,2,3)=60$. Find the Shapley value. Is anybody a null player?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$\phi_1=\tfrac{20}3+\tfrac{50}6+\tfrac{60}6+\tfrac{60}3=6.67+8.33+10+20=45$.</li><li>$\phi_2=0+\tfrac{50-20}6+0+\tfrac{60-60}3=5$.</li><li>$\phi_3=0+\tfrac{60-20}6+0+\tfrac{60-50}3=6.67+3.33=10$. Sum 60.</li><li>Nobody is null: 2 adds 30 to player 1.</li></ol></details>
+{{Q:p_three}}
+<details class="more"><summary>For any number of players in Python</summary>
+<pre data-py><code>from itertools import permutations
+
+def shapley(players, v):
+    total, orders = dict.fromkeys(players, 0), list(permutations(players))
+    for order in orders:
+        inside = ''
+        for p in order:
+            after = ''.join(sorted(inside + p))
+            total[p] += v.get(after, 0) - v.get(inside, 0)
+            inside = after
+    return {p: round(t / len(orders), 3) for p, t in total.items()}
+
+print(shapley('123', {'1': 12, '2': 18, '12': 60, '13': 30, '23': 54, '123': 120}))
+print(shapley('123', {'1': 20, '12': 50, '13': 60, '123': 60}))
+print(shapley('123', {'13': 500, '23': 500, '123': 500}))</code></pre>
+<pre class="out"><code>{'1': 38.0, '2': 53.0, '3': 29.0}
+{'1': 45.0, '2': 5.0, '3': 10.0}
+{'1': 83.333, '2': 83.333, '3': 333.333}</code></pre></details>
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Three teams worked on a product. How do you divide the bonus?</summary><p>"I ask what each group of teams could have reached without the others. Then each team gets the average of what it adds, over all orders of joining. That is the Shapley value. It rewards contribution and leaves nothing over."</p></details>
+<details class="more"><summary>Where do you meet Shapley values in machine learning?</summary><p>"When explaining a prediction. The features are the players, the prediction is the worth. SHAP divides the difference from the average prediction among the features. Because there are $2^n$ groups, it is computed approximately or with tricks for trees."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

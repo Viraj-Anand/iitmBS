@@ -1,0 +1,4 @@
+const mem={coupon:'Annuity of coupons plus discounted face value.',avg:'Average time of the money, weighted with present values.',sens:'Minus duration over one plus r, times the change.'};
+module.exports={mem,sheet:[['Bonds',[['Price','coupon c, face F','\\frac cr\\Big[1-\\frac1{(1+r)^T}\\Big]+\\frac F{(1+r)^T}','coupon','coupon'],['Duration','payments as weights','\\frac{\\sum t\\,C_t}{\\sum C_t}','avg','avg'],['Macaulay','present values as weights','\\frac{\\sum t\\,PV(C_t)}{\\sum PV(C_t)}','avg','avg'],['Price change','small step','\\frac{\\Delta P}P\\approx-\\frac D{1+r}\\Delta r','sens','sens']]]],
+mistakes:['Taking the maturity for the duration.','Weighing with the payments when Macaulay is asked.','Reading 25 basis points as 25 percent.'],
+map:['Bonds',[['l','Promise','kinds',[['coupon and price','coupon']]],['r','Duration','dur',[['average time','avg']]],['r','Rate risk','risk',[['the rule','sens']]],['l','Practice','practice',[['two bonds','p-two']]]]]};

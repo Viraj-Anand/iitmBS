@@ -1,0 +1,79 @@
+<!-- Sources: slides week 2A (coupon bonds), 3B (YTM), 4 (maturity, duration, interest rate risk), lectures 4.1, 4.5 to 4.7. Own numbers. -->
+<section id="kinds">
+<h2>What a bond promises</h2>
+<h3 id="coupon">Coupons and face value</h3>
+<p>A bond is a loan cut into pieces that can be sold. A <b>zero-coupon bond</b> pays once, at the end. A <b>coupon bond</b> pays interest on the way and the face value at the end. "3% semiannual coupon bond" with face value 1000 means: 15 every half year, and 1000 at the end.</p>
+<div class="fig flow"><svg viewBox="0 0 420 152" style="max-width:420px" role="img" aria-label="A five-year bond with 6% yearly coupon"><path class="axis" d="M10 108H410"/><rect x="33.0" y="103.6" width="34" height="4.4" class="f-b"/><text x="50.0" y="96.6" text-anchor="middle" class="lab strong">60</text><text x="50.0" y="125.0" text-anchor="middle" class="lab tm">1</text><rect x="113.0" y="103.6" width="34" height="4.4" class="f-b"/><text x="130.0" y="96.6" text-anchor="middle" class="lab strong">60</text><text x="130.0" y="125.0" text-anchor="middle" class="lab tm">2</text><rect x="193.0" y="103.6" width="34" height="4.4" class="f-b"/><text x="210.0" y="96.6" text-anchor="middle" class="lab strong">60</text><text x="210.0" y="125.0" text-anchor="middle" class="lab tm">3</text><rect x="273.0" y="103.6" width="34" height="4.4" class="f-b"/><text x="290.0" y="96.6" text-anchor="middle" class="lab strong">60</text><text x="290.0" y="125.0" text-anchor="middle" class="lab tm">4</text><rect x="353.0" y="30.0" width="34" height="78.0" class="f-b"/><text x="370.0" y="23.0" text-anchor="middle" class="lab strong">1,060</text><text x="370.0" y="125.0" text-anchor="middle" class="lab tm">5</text></svg></div>
+<div class="key">$$P=\underbrace{\frac cr\Big[1-\frac1{(1+r)^T}\Big]}_{\text{coupons}}+\underbrace{\frac{F}{(1+r)^T}}_{\text{face value}}$$</div>
+<p>At a market rate of 6% this bond costs exactly 1000 (<b>at par</b>). If the market wants more than the coupon, it costs less (<b>at a discount</b>), if it wants less, more (<b>at a premium</b>). The coupon itself is only a promise in the contract and never changes. The <b>yield to maturity</b> is the one rate that turns all payments into today's price.</p>
+{{M:coupon}}
+{{Q:price}}
+{{Q:par}}
+</section>
+
+<section id="dur">
+<h2>How long is it really?</h2>
+<h3 id="avg">Maturity and duration</h3>
+<p><b>Maturity</b> is the date of the last payment. It ignores all others. <b>Duration</b> is the average time you wait, weighted with the payments. A bond pays 400 in 3 years and 600 in 5 years:</p>
+<p>$$\text{maturity }5\qquad\text{duration }\frac{400\cdot3+600\cdot5}{1000}=4.2\text{ years}$$</p>
+<p>The <b>Macaulay duration</b> weighs with the <b>present values</b> instead. At 10% they are 300.5 and 372.6:</p>
+<div class="key">$$D=\frac{\sum t\cdot PV(C_t)}{\sum PV(C_t)}=\frac{300.5\cdot3+372.6\cdot5}{673.1}=4.11\text{ years}$$</div>
+<p>It is a little shorter, because late payments shrink more. For a zero-coupon bond both are equal to the maturity.</p>
+<div class="demo" id="d-seesaw"><h4>Balance the payments</h4><p class="hint">The bars are the present values of the payments. The triangle is the point where they balance: the Macaulay duration.</p><div class="body"></div></div>
+{{M:avg}}
+{{Q:mac}}
+</section>
+
+<section id="risk">
+<h2>When rates move</h2>
+<h3 id="sens">Long bonds swing more</h3>
+<p>A 10-year zero pays 1000. The rate falls from 8% to 7.9%, that is 10 basis points. The price rises from 463.19 to 467.50, by 0.93%. Rule of thumb:</p>
+<div class="key">$$\frac{\Delta P}{P}\approx-\frac{D}{1+r}\cdot\Delta r\qquad\text{here }-\frac{10}{1.08}\cdot(-0.1\%)=0.93\%$$</div>
+<p>$D/(1+r)$ is called <b>modified duration</b>. With a one-year bond the same step changes the price by 0.09%. So a state bond without any default risk can still lose a lot of value within a year, if it is long.</p>
+<div class="demo" id="d-rate"><h4>Shock the interest rate</h4><p class="hint">Four bonds, one shock. Which one loses the most?</p><div class="body"></div></div>
+<p>If you hold it to the end, you get what was promised. But in the meantime you miss the new, higher rate. That is the same loss in another form.</p>
+{{M:sens}}
+{{Q:zero}}
+{{Q:hold}}
+<adv><h3 id="conv">The curve is bent</h3><p>The rule with duration is a straight line, the true price is a curve that lies above it. If rates fall by 3 points, the 30-year zero at 6% gains 137%, the line says 85%. If they rise by 3 points, it loses 57%, not 85%. This bend is called <b>convexity</b>, and it always helps the holder. A bank can choose assets and debts with the same duration (<b>immunisation</b>), so that a small move of the rate hurts nobody.</p></adv>
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-two">Same maturity, other risk</h3>
+<p>Two bonds, both end in 4 years, the rate is 5%. Z pays 1000 at the end. K pays 250 each year. The rate jumps to 6%. Which one loses more?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Z: $1000/1.05^4=822.70$, then $1000/1.06^4=792.09$: <b>−3.72%</b>.</li><li>K: $\frac{250}{0.05}(1-1.05^{-4})=886.49$, then $\frac{250}{0.06}(1-1.06^{-4})=866.28$: <b>−2.28%</b>.</li><li>Durations: Z 4 years, K $\frac{1\cdot238.1+2\cdot226.8+3\cdot216.0+4\cdot205.7}{886.5}=2.44$ years. The rule says $-3.81\%$ and $-2.32\%$. Good enough.</li></ol></details>
+{{Q:p_two}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>What is duration, without a formula?</summary><p>"The average time until I have my money back, and at the same time the measure of how strongly the price reacts when rates move."</p></details>
+<details class="more"><summary>Are state bonds safe?</summary><p>"Safe from default, not from price moves. A bond of 30 years can lose a quarter of its value if rates rise by one or two points."</p></details>
+<details class="more"><summary>You expect rates to fall. What do you buy?</summary><p>"Long bonds, best without coupons, because their duration is the highest. If I am wrong, I lose the most with them."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

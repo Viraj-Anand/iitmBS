@@ -1,0 +1,102 @@
+<!-- Sources: slides week 1, lectures 1.1 to 1.6, Osborne ch. 1. Stories and numbers own. -->
+<section id="what">
+<h2>From a decision to a game</h2>
+<h3 id="decide">One person decides</h3>
+<p>You are hungry. The thali is worth ₹240 to you and costs ₹150. The buffet is worth ₹500 and costs ₹460. Take the thali: 90 left over against 40. Three things were enough for this: a <b>set of actions</b>, an <b>outcome</b> for each action, and a <b>preference</b> over the outcomes.</p>
+<p>A preference has to pass two tests before a number can stand for it.</p>
+<div class="scroll"><table><thead><tr><th>Property</th><th>Means</th><th>Broken when</th></tr></thead><tbody><tr><td>complete</td><td>any two outcomes can be compared</td><td>"I really cannot say which I prefer"</td></tr><tr><td>transitive</td><td>A over B and B over C gives A over C</td><td>tea over coffee, coffee over juice, juice over tea</td></tr></tbody></table></div>
+<p>"I like both the same" breaks nothing. Being indifferent is a comparison too.</p>
+{{M:pref}}
+{{Q:pref}}
+<h3 id="split">Now two people share the bill</h3>
+<p>Two friends go together and split the bill in half. If you order the buffet, you pay only half of the extra ₹310. Your friend pays the other half.</p>
+<div class="gmw"><table class="gm"><caption><b class="p1">You</b> chooses the row, <b class="p2">Friend</b> the column</caption><thead><tr><td></td><th scope="col">Thali</th><th scope="col">Buffet</th></tr></thead><tbody><tr><th scope="row">Thali</th><td><span class="p1">90</span>, <span class="p2">90</span></td><td><span class="p1">−65</span>, <span class="p2 br">195</span></td></tr><tr><th scope="row">Buffet</th><td><span class="p1 br">195</span>, <span class="p2">−65</span></td><td class=ne><span class="p1 br">40</span>, <span class="p2 br">40</span></td></tr></tbody></table></div>
+<p>Read the first number as yours. Against a thali you now get $500-(460+150)/2=195$ with the buffet, and 90 without. Against a buffet: 40 with it, $240-305=-65$ without. So you order the buffet, whatever the friend does. The friend thinks the same. Both end at 40 instead of 90.</p>
+<p>Nobody was stupid. The rules did it. That is a <b>game</b>: my result depends on my action <b>and</b> on the actions of others.</p>
+<div class="demo" id="d-bill"><h4>How many share the bill?</h4><p class="hint">Move the number of friends at the table. When does the buffet start to pay for each of them?</p><div class="body"></div></div>
+{{Q:bill}}
+</section>
+
+<section id="describe">
+<h2>Write a game down</h2>
+<h3 id="parts">Players, actions, payoffs</h3>
+<ol class="steps"><li><b>Players:</b> everybody whose choice changes the result. The judge who only applies the law is not a player.</li><li><b>Actions:</b> what each player can do. One action for each player together is an <b>action profile</b>.</li><li><b>Payoffs:</b> for each profile one number for each player. More is better.</li></ol>
+<p>With two players and few actions all this fits in a table, the <b>normal form</b>. Player 1 chooses the row and gets the first number. Player 2 chooses the column and gets the second.</p>
+<p>Payoffs may be money, marks or years in prison with a minus. If only the order matters, any numbers in the right order will do.</p>
+<h3 id="pd">The prisoner's dilemma</h3>
+<p>Two people copied the same homework. Each is asked alone. If both keep silent, each loses 1 mark. If one tells, the teller loses nothing and the other loses 9. If both tell, each loses 6.</p>
+<div class="gmw"><table class="gm"><caption><b class="p1">Asha</b> chooses the row, <b class="p2">Ravi</b> the column</caption><thead><tr><td></td><th scope="col">Silent</th><th scope="col">Tell</th></tr></thead><tbody><tr><th scope="row">Silent</th><td><span class="p1">−1</span>, <span class="p2">−1</span></td><td><span class="p1">−9</span>, <span class="p2 br">0</span></td></tr><tr><th scope="row">Tell</th><td><span class="p1 br">0</span>, <span class="p2">−9</span></td><td class=ne><span class="p1 br">−6</span>, <span class="p2 br">−6</span></td></tr></tbody></table></div>
+<p>Telling is better against both columns: $0>-1$ and $-6>-9$. Both tell, and both lose 6, although $-1$ was possible for both. The pattern stands behind price wars, overfishing and doping.</p>
+{{M:pd}}
+{{Q:pdq}}
+{{Q:profiles}}
+</section>
+
+<section id="kinds">
+<h2>What kind of game is it?</h2>
+<h3 id="class">Four questions</h3>
+<div class="scroll"><table><thead><tr><th>Ask</th><th>One side</th><th>Other side</th></tr></thead><tbody><tr><td>When do they move?</td><td><b>static:</b> at the same time, or without seeing the other move</td><td><b>dynamic:</b> one after another, moves are seen</td></tr><tr><td>What do they know?</td><td><b>complete</b> information: everybody knows all payoffs</td><td><b>incomplete:</b> somebody knows more about himself</td></tr><tr><td>Can they sign a contract?</td><td><b>non-cooperative:</b> every agreement must hold by itself</td><td><b>cooperative:</b> groups can bind themselves</td></tr><tr><td>What is won?</td><td><b>zero-sum:</b> my gain is your loss</td><td>both can win or lose</td></tr></tbody></table></div>
+<p>The question of time is really a question of knowledge. Two sealed bids handed in on different days are still a static game.</p>
+<p>The question changes with the kind. Non-cooperative: <b>what will each one do?</b> Cooperative: <b>which groups form, and how do they share?</b> With $n$ players there are $2^n-1$ groups with at least one member. They are called <b>coalitions</b>.</p>
+{{M:kinds}}
+{{Q:coal}}
+{{Q:static}}
+<h3 id="know">Rational, and everybody knows it</h3>
+<p>Two assumptions stand behind almost every result.</p>
+<ul><li><b>Rationality:</b> each player has a preference and picks the best action, without errors in calculation.</li><li><b>Common knowledge:</b> I know it, you know that I know it, I know that you know that I know it, and so on without end.</li></ul>
+<p>If everybody only knows a fact, it is <b>mutual</b> knowledge. That is weaker. Everybody in the lift may know that the joke was bad. After somebody says it aloud, everybody also knows that the others know. A public announcement can change behaviour even if it tells nobody anything new.</p>
+{{M:common}}
+{{Q:common}}
+<adv><h3 id="muddy">Three children with chalk on the forehead</h3><p>Three children each have a white mark on the forehead. Each sees the others but not himself. The teacher says: "At least one of you has a mark." Everybody could already see that. She asks again and again: "Who knows whether he has a mark?" Twice nobody answers. The third time all three do.</p><p>Why? With one mark, that child would see none and answer at once. With two marks, each of them sees one, waits one round, and then knows. With three, two silent rounds are needed. Without the announcement the chain cannot start, because it needs common knowledge of "at least one".</p></adv>
+</section>
+
+<section id="hidden">
+<h2>When the other side knows more</h2>
+<h3 id="takeover">Buy a firm you cannot see into</h3>
+<p>A small firm is worth between 0 and 100 (million rupees) to its owner. All values are equally likely. Only the owner knows the value $x$. You would run it better: for you it is worth $1.5x$. You make one offer $y$. What should you offer?</p>
+<ol class="steps"><li>The owner accepts only if $x\le y$.</li><li>So an accepted firm is worth $y/2$ on average, not 50.</li><li>To you it is worth $1.5\cdot y/2=0.75y$.</li><li>You pay $y$. On average you lose $0.25y$. The best offer is <b>0</b>.</li></ol>
+<p>Each single firm would be better off with you, and still there is no trade. This is <b>adverse selection</b>: the yes of the other side is bad news. It works the same way with used cars and with insurance.</p>
+<div class="demo" id="d-take"><h4>Make an offer to 200 owners</h4><p class="hint">Change the offer and how much better you run a firm. From which factor on does it pay?</p><div class="body"></div></div>
+{{M:adverse}}
+{{Q:takeq}}
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-model">Turn a story into a table</h3>
+<p>Two food carts, A and B, choose each morning between the station and the park. At the station 90 people buy, in the park 60. If both are at the same place, they share the customers equally. Write the table. Which profile gives the largest total?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Players: the two carts. Actions: station, park. Payoffs: customers.</li><li>Both at the station: 45 each. Both in the park: 30 each. Apart: 90 for the one at the station, 60 for the other.</li><li>The total is 150 when they are apart, 90 or 60 when they are together.</li></ol><div class="gmw"><table class="gm"><caption><b class="p1">A</b> chooses the row, <b class="p2">B</b> the column</caption><thead><tr><td></td><th scope="col">Station</th><th scope="col">Park</th></tr></thead><tbody><tr><th scope="row">Station</th><td><span class="p1">45</span>, <span class="p2">45</span></td><td class=ne><span class="p1 br">90</span>, <span class="p2 br">60</span></td></tr><tr><th scope="row">Park</th><td class=ne><span class="p1 br">60</span>, <span class="p2 br">90</span></td><td><span class="p1">30</span>, <span class="p2">30</span></td></tr></tbody></table></div></details>
+{{Q:p_model}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>What makes a situation a game?</summary><p>"At least two decision makers, and the result of each depends on what the others do. If only nature decides besides me, it is a decision under risk, not a game."</p></details>
+<details class="more"><summary>Explain the prisoner's dilemma without prisoners.</summary><p>"Two shops can keep the price or cut it. Cutting is better for each one, whatever the other does. So both cut and both earn less than before. The individual incentive and the common interest point in different directions."</p></details>
+<details class="more"><summary>What is adverse selection?</summary><p>"The other side knows more, and exactly the bad cases agree to my offer. If I set one price for insurance, the healthy leave and the ill stay. So I must ask what a yes tells me."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

@@ -1,0 +1,112 @@
+<!-- Sources: slides week 12A, assignment 12 C to E, papers, Aumann/Maschler 1985. Own numbers, checked with code. -->
+<section id="leave">
+<h2>Nobody wants to walk out</h2>
+<h3 id="core">The core</h3>
+<p>Three villages need a clinic (cost in lakh rupees):</p>
+<div class="scroll"><table><thead><tr><th>Who builds</th><th>A</th><th>B</th><th>C</th><th>A, B</th><th>A, C</th><th>B, C</th><th>all</th></tr></thead><tbody><tr><td>cost</td><td>12</td><td>9</td><td>10</td><td>17</td><td>18</td><td>14</td><td>24</td></tr></tbody></table></div>
+<p>One clinic for all is cheapest. Equal shares would be 8 each. But B and C would pay 16, and alone they need only 14. They walk out.</p>
+<p>A division is in the <b>core</b> if it covers everything and no group pays more than it would alone:</p>
+<ol class="steps"><li>$a+b+c=24$</li><li>$a\le12$, $b\le9$, $c\le10$</li><li>$a+b\le17$, $a+c\le18$, $b+c\le14$</li></ol>
+<p>Put 1 into 3: $a+b\le17$ means $c\ge7$. In the same way $b\ge6$ and $a\ge10$. So $10\le a\le12$, $6\le b\le9$, $7\le c\le10$. For example $(10.5,\ 6.5,\ 7)$.</p>
+<div class="key">$$\text{Gains}:\ \sum_{i\in S}x_i\ge v(S)\qquad\text{Costs}:\ \sum_{i\in S}x_i\le c(S)\qquad\text{for every group }S,\text{ and }\sum_{i\in N}x_i=v(N)\text{ or }c(N)$$</div>
+<p>With gains nobody wants to get less, with costs nobody wants to pay more.</p>
+<div class="demo" id="d-core"><h4>Find a division that lasts</h4><p class="hint">Move the shares of A and B, C pays the rest. Every group that would leave speaks up.</p><div class="body"></div></div>
+{{M:core}}
+{{Q:rangeq}}
+{{Q:whoq}}
+<h3 id="empty">When there is none</h3>
+<p>Three people get 100 rupees if at least two agree on how to divide it. $v=100$ for every pair and for all. Then $x_1+x_2\ge100$, $x_1+x_3\ge100$, $x_2+x_3\ge100$. Add up: $x_1+x_2+x_3\ge150$. But there are only 100. The core is <b>empty</b>. Every agreement can be outbid.</p>
+<p>Another one: heavy boxes, two people are needed for each. $v(S)=\lfloor|S|/2\rfloor$. With an <b>even</b> number everybody gets $\tfrac12$, and nothing else is in the core. With an <b>odd</b> number, one is always left over and offers himself for less: the core is empty.</p>
+<p>The core can also be <b>large</b>. Then it does not say which division it will be. And it can be harsh: two people with a left shoe, one with a right shoe. The only core division gives everything to the right shoe. The Shapley value gives him two thirds.</p>
+{{M:empty}}
+{{Q:emptyq}}
+{{Q:boxq}}
+{{Q:shoeq}}
+</section>
+
+<section id="debt">
+<h2>Too little money for all claims</h2>
+<h3 id="garment">The contested garment</h3>
+<p>A man leaves 200. Two creditors demand 90 and 150. Together 240. An old rule from the Talmud speaks about two people who hold one cloak. One says "it is all mine", the other "half of it is mine". The first gets three quarters, the second one quarter. Why? Half of it is not disputed at all. Only the other half is contested, and that is shared.</p>
+<ol class="steps"><li>What does creditor 1 leave to the other without a fight? $200-90=110$. That goes to 2.</li><li>What does 2 leave to 1? $200-150=50$. That goes to 1.</li><li>Contested: $200-110-50=40$. Half each: 20.</li><li>1 gets $50+20=70$, 2 gets $110+20=130$.</li></ol>
+<div class="key">$$x_1=\underbrace{\max(0,E-c_2)}_{\text{left to 1}}+\tfrac12\bigl(E-\max(0,E-c_1)-\max(0,E-c_2)\bigr)$$</div>
+<p>If a claim is larger than the estate $E$, it leaves nothing to the other. With $E=60$ and claims 90 and 150 both get 30.</p>
+<p>Two views of the same thing. When there is <b>enough</b> money (as here), both <b>lose</b> the same: 20 each. When there is <b>little</b>, both <b>gain</b> the same.</p>
+<div class="demo" id="d-garment"><h4>How much is there?</h4><p class="hint">Change the estate. Compare with a division in proportion to the claims.</p><div class="body"></div></div>
+{{M:garment}}
+{{Q:cgq}}
+{{Q:cg2q}}
+{{Q:lossq}}
+<h3 id="many">Three and more creditors</h3>
+<p>The Talmud gives a table for three claims and three estates, without a formula. For two thousand years it was a riddle. Robert Aumann and Michael Maschler found the key in 1985: every <b>pair</b> divides what the two get together by the rule of the garment. Exactly one division does that. You find it so:</p>
+<ol class="steps"><li>If the estate is at most <b>half</b> of all claims: give all the same amount, but nobody more than half of his claim.</li><li>If it is more: first everybody gets half. Then divide the <b>losses</b> in the same way: all lose the same, but nobody more than half of his claim.</li></ol>
+<p>Claims 60, 120, 180, half of the sum is 180.</p>
+<div class="scroll"><table><thead><tr><th>Estate</th><th>60</th><th>120</th><th>180</th><th>Rule</th></tr></thead><tbody><tr><td>60</td><td>20</td><td>20</td><td>20</td><td>equal</td></tr><tr><td>120</td><td>30</td><td>45</td><td>45</td><td>first one stops at half</td></tr><tr><td>180</td><td>30</td><td>60</td><td>90</td><td>half for each</td></tr><tr><td>240</td><td>30</td><td>75</td><td>135</td><td>losses 30, 45, 45</td></tr></tbody></table></div>
+<p>Test a pair in the second row: 1 and 2 have 75 together, claims 60 and 120. Left to 2: $75-60=15$, rest 60 in halves: 30 and 45. Correct.</p>
+{{M:many}}
+{{Q:manyq}}
+{{Q:many2q}}
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-both">A core and an estate</h3>
+<p>(1) $v(1,2)=50$, $v(1,3)=40$, $v(2,3)=30$, $v(1,2,3)=70$, alone 0. How much can player 1 get at most and at least in the core? (2) An estate of 400, claims 250 and 330.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Player 1 gets at most $70-30=40$, because {2, 3} must have 30. In the same way player 2 at most 30, player 3 at most 20.</li><li>So player 1 gets at least $70-30-20=20$. Check $(20,30,20)$: $50$, $40$, $50$. All fine.</li><li>Estate: left to the first $400-330=70$, to the second $400-250=150$. Contested 180. So <b>160 and 240</b>. Each loses 90.</li></ol></details>
+{{Q:p_both}}
+<details class="more"><summary>The rule for any number of creditors in Python</summary>
+<pre data-py><code>def equal(total, caps):
+    """same amount for all, nobody above his cap"""
+    got, left = dict.fromkeys(range(len(caps)), 0), total
+    for k, i in enumerate(sorted(got, key=lambda i: caps[i])):
+        got[i] = min(caps[i], left / (len(caps) - k))
+        left -= got[i]
+    return [got[i] for i in range(len(caps))]
+
+def talmud(estate, claims):
+    half = [c / 2 for c in claims]
+    if estate &lt;= sum(half):
+        return equal(estate, half)
+    return [c - x for c, x in zip(claims, equal(sum(claims) - estate, half))]
+
+for e in (60, 120, 180, 240, 300):
+    print(e, talmud(e, [60, 120, 180]))
+print(talmud(200, [90, 150]), talmud(400, [250, 330]))</code></pre>
+<pre class="out"><code>60 [20.0, 20.0, 20.0]
+120 [30.0, 45.0, 45.0]
+180 [30.0, 60.0, 90.0]
+240 [30.0, 75.0, 135.0]
+300 [40.0, 100.0, 160.0]
+[70.0, 130.0] [160.0, 240.0]</code></pre></details>
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>When does an alliance of firms last?</summary><p>"When no smaller group could do better by itself. I would check every subgroup. If the agreement gives some pair less than it can earn alone, that pair will leave sooner or later."</p></details>
+<details class="more"><summary>Core or Shapley value: what is the difference?</summary><p>"The core asks what is stable, the Shapley value what is fair. The core may be empty or contain many divisions. The Shapley value always gives exactly one, but it need not be stable."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

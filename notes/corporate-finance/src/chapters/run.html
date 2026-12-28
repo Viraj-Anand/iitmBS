@@ -1,0 +1,119 @@
+<!-- All tasks and numbers own, answers checked with code. -->
+<section id="start2">
+<h2>Twelve tasks from one dairy</h2>
+<h3 id="how">How to use this page</h3>
+<p>Meera has a small dairy, a loan, some savings, and a buyer abroad. Every task needs one idea from one chapter, but it does not say which. Take paper and a calculator, set a clock to 75 minutes, and type each result into its box. Open the solution only afterwards.</p>
+<p>First ask each time: What is paid, and when? Is it sure? Is the number promised or expected? Is the rate per year or per period?</p>
+{{M:how}}
+</section>
+
+<section id="dairy">
+<h2>The dairy</h2>
+<h3 id="t1">Task 1: The cooling room</h3>
+<p>Meera runs a dairy. A cooling room costs 500 today and brings 200, 220 and 210 in the next three years. Money costs 9%. What is the NPV?</p>
+{{Q:t1}}
+<details class="more"><summary>Solution</summary><p>$\dfrac{200}{1.09}+\dfrac{220}{1.09^2}+\dfrac{210}{1.09^3}=183.49+185.17+162.16\approx530.8$. NPV <b>30.8</b>. Build it.</p></details>
+<h3 id="t2">Task 2: The delivery van</h3>
+<p>She borrows ₹9,00,000 for a van at a quoted 10% for 5 years, equal monthly instalments. How much is one instalment (whole rupees)?</p>
+{{Q:t2}}
+<details class="more"><summary>Solution</summary><p>$r=0.8333\%$, $n=60$: $\dfrac{900000\cdot0.008333}{1-1.008333^{-60}}=$ <b>19,122</b>.</p></details>
+<h3 id="t3">Task 3: A bond in the drawer</h3>
+<p>Her savings are in a zero-coupon bond that pays 1000 in 6 years. The rate rises from 7% to 7.5%. By how many percent does the price change? (Exact, with sign.)</p>
+{{Q:t3}}
+<details class="more"><summary>Solution</summary><p>$(1.07/1.075)^6-1=$ <b>−2.76%</b>. The rule of thumb says $-\tfrac6{1.07}\cdot0.5=-2.80\%$.</p></details>
+<h3 id="t4">Task 4: The bank asks more</h3>
+<p>The dairy will be worth 300 (bad summer, 20%) or 800 next year. The bank lends 450 and wants 8% on average. It gets everything in the bad case. Which rate must she promise, in percent?</p>
+{{Q:t4}}
+<details class="more"><summary>Solution</summary><p>$0.2\cdot300+0.8x=450\cdot1.08=486$, $x=532.5$, rate <b>18.3%</b>.</p></details>
+</section>
+
+<section id="risk">
+<h2>Risk</h2>
+<h3 id="t5">Task 5: Fire insurance</h3>
+<p>Her utility is $\sqrt c$. She has 1600, after a fire only 900 (probability 0.1). What is the most she would pay for full insurance?</p>
+{{Q:t5}}
+<details class="more"><summary>Solution</summary><p>$0.9\cdot40+0.1\cdot30=39$, $39^2=1521$, price <b>79</b>. The fair price would be 70.</p></details>
+<h3 id="t6">Task 6: Two suppliers of milk shares</h3>
+<p>She buys shares of two firms: spreads 24% and 16%, correlation 0.25. Which weight (in percent) must the first one have for the smallest risk?</p>
+{{Q:t6}}
+<details class="more"><summary>Solution</summary><p>$\sigma_{12}=0.25\cdot0.24\cdot0.16=0.0096$. $w_1=\dfrac{0.0256-0.0096}{0.0576+0.0256-0.0192}=\dfrac{0.016}{0.064}=$ <b>25%</b>.</p></details>
+<h3 id="t7">Task 7: How much in the fund?</h3>
+<p>A fund earns 11% with a spread of 18%, the safe rate is 5%. She has $U=E(r)-\tfrac12A\sigma^2$ with $A=3$. How many percent of her savings go into the fund?</p>
+{{Q:t7}}
+<details class="more"><summary>Solution</summary><p>$\dfrac{0.11-0.05}{3\cdot0.18^2}=\dfrac{0.06}{0.0972}=$ <b>61.7%</b>. The rest is safe.</p></details>
+<h3 id="t8">Task 8: A cheese shop</h3>
+<p>A cheese shop has beta 1.4. Safe rate 5%, market 11%. She expects to get 670 from it in a year. What is it worth today?</p>
+{{Q:t8}}
+<details class="more"><summary>Solution</summary><p>Rate $5+1.4\cdot6=13.4\%$, value $670/1.134=$ <b>590.8</b>.</p></details>
+</section>
+
+<section id="abroad">
+<h2>Rights and foreign money</h2>
+<h3 id="t9">Task 9: Selling to Dubai</h3>
+<p>A buyer abroad pays 100,000 dollars in a year. Today a dollar costs ₹88. Rupee rate 7%, dollar rate 5%. What is the fair forward price of a dollar in rupees?</p>
+{{Q:t9}}
+<details class="more"><summary>Solution</summary><p>$88\cdot\dfrac{1.07}{1.05}=$ <b>89.68</b>.</p></details>
+<h3 id="t10">Task 10: Protect the savings</h3>
+<p>A share costs 150. Calls with strike 150 cost 12, one year, the safe rate is 6% (continuous). What should the European put cost?</p>
+{{Q:t10}}
+<details class="more"><summary>Solution</summary><p>$p=12-150+150e^{-0.06}=12-150+141.26=$ <b>3.26</b>.</p></details>
+<h3 id="t11">Task 11: A share with two futures</h3>
+<p>A share at 40 becomes 50 or 35 in three months. The rate for these three months is 1%. What is a call with strike 44 worth?</p>
+{{Q:t11}}
+<details class="more"><summary>Solution</summary><p>$q=\dfrac{40.4-35}{15}=0.36$, $C=\dfrac{0.36\cdot6}{1.01}=$ <b>2.14</b>. Hedge ratio $6/15=0.4$.</p></details>
+<h3 id="t12">Task 12: Something will happen</h3>
+<p>She expects a big move but does not know which way, and buys one call (6) and one put (5), both with strike 120. The share ends at 103. What is her profit?</p>
+{{Q:t12}}
+<details class="more"><summary>Solution</summary><p>The put pays $120-103=17$, the call nothing. $17-11=$ <b>6</b>. Break-even at 109 and 131.</p></details>
+</section>
+
+<section id="kit">
+<h2>Which idea for which question?</h2>
+<h3 id="which">Look at the words</h3>
+<div class="scroll"><table><thead><tr><th>You read</th><th>You need</th><th>Chapter</th></tr></thead><tbody>
+<tr><td>payments in several years, a cost today</td><td>discount and add</td><td><a href="value.html">Present value</a></td></tr>
+<tr><td>"for ever", "every year for 20 years", "instalment"</td><td>perpetuity, annuity</td><td><a href="value.html">Present value</a></td></tr>
+<tr><td>"which project", IRR, payback</td><td>NPV decides</td><td><a href="projects.html">Choosing projects</a></td></tr>
+<tr><td>"basis points", "duration", coupon</td><td>price against rate</td><td><a href="bonds.html">Bonds</a></td></tr>
+<tr><td>CPI, "real", 1-year and 2-year rates</td><td>divide the factors</td><td><a href="inflation.html">Inflation</a></td></tr>
+<tr><td>"promises", "default"</td><td>expected with expected</td><td><a href="default.html">Default</a></td></tr>
+<tr><td>a loan on a house with two futures</td><td>bank first, then the owner</td><td><a href="leverage.html">Debt and equity</a></td></tr>
+<tr><td>$u=\sqrt c$, "indifferent"</td><td>expected utility</td><td><a href="utility.html">Risk and utility</a></td></tr>
+<tr><td>"largest premium"</td><td>sure amount with the same utility</td><td><a href="insurance.html">Insurance</a></td></tr>
+<tr><td>spreads and a correlation</td><td>variance formula</td><td><a href="diversify.html">Diversification</a></td></tr>
+<tr><td>$A$, "Sharpe ratio", "borrows to invest"</td><td>the straight line</td><td><a href="sharpe.html">Best portfolio</a></td></tr>
+<tr><td>two interest rates, two currencies</td><td>parity</td><td><a href="fx.html">Exchange rates</a></td></tr>
+<tr><td>"profit if the share ends at"</td><td>payoff minus premium</td><td><a href="options.html">Options</a></td></tr>
+<tr><td>a call and a put with the same strike</td><td>parity</td><td><a href="parity.html">Put-call parity</a></td></tr>
+<tr><td>"can rise to or fall to"</td><td>hedge ratio, risk-neutral</td><td><a href="binomial.html">Binomial</a></td></tr>
+<tr><td>$N(d_1)$, delta</td><td>the formula</td><td><a href="blackscholes.html">Black-Scholes</a></td></tr>
+<tr><td>beta, alpha, market return</td><td>the line</td><td><a href="capm.html">CAPM</a></td></tr>
+<tr><td>two factors with premiums</td><td>add beta times premium</td><td><a href="factors.html">Factors</a></td></tr>
+</tbody></table></div>
+<h3 id="traps">Traps that cost points</h3>
+<ul><li>Percent or decimal? In a variance always decimals.</li><li>Rate per year, per month, or for the whole period? Compounded once or continuously?</li><li>First payment today or in one year?</li><li>Payoff or profit? Subtract the premium.</li><li>Market return or market <b>premium</b>? Does the task give a factor portfolio or its premium?</li><li>Utility with the half in front of $A$, or without?</li></ul>
+{{M:which}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

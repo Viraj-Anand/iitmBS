@@ -1,0 +1,94 @@
+<!-- Sources: slides week 5 part 2, Easley/Kleinberg ch. 7, assignment 5, Maynard Smith. Own numbers. -->
+<section id="nobody">
+<h2>Games without thinking</h2>
+<h3 id="fit">Behaviour that spreads</h3>
+<p>A plant does not think, and still it "plays". Tall plants get more light, but they need more energy. What does well has more offspring. What does badly becomes rare. So:</p>
+<div class="scroll"><table><thead><tr><th>Usual game theory</th><th>Evolutionary game theory</th></tr></thead><tbody><tr><td>player</td><td>living being</td></tr><tr><td>strategy, chosen</td><td>inherited behaviour or body</td></tr><tr><td>payoff</td><td>fitness: number of offspring</td></tr><tr><td>equilibrium: nobody wants to change</td><td>stable: no rare newcomer can spread</td></tr></tbody></table></div>
+<p>The same thought works for habits, apps and business models: what works is copied.</p>
+<h3 id="plants">Short and tall plants</h3>
+<div class="gmw"><table class="gm"><caption><b class="p1">Plant 1</b> chooses the row, <b class="p2">Plant 2</b> the column</caption><thead><tr><td></td><th scope="col">Short</th><th scope="col">Tall</th></tr></thead><tbody><tr><th scope="row">Short</th><td><span class="p1">5</span>, <span class="p2">5</span></td><td><span class="p1">1</span>, <span class="p2 br">7</span></td></tr><tr><th scope="row">Tall</th><td><span class="p1 br">7</span>, <span class="p2">1</span></td><td class=ne><span class="p1 br">3</span>, <span class="p2 br">3</span></td></tr></tbody></table></div>
+<p>Two short ones share the light: 5 each. Two tall ones share the same light but spend more: 3 each. Everybody meets a random other plant.</p>
+<ol class="steps"><li>Nearly all are short. A small share $x$ is tall. A short one expects $5(1-x)+1x=5-4x$. A tall one $7(1-x)+3x=7-4x$. The tall ones spread. <b>Short is not stable.</b></li><li>Nearly all are tall, a small share $x$ is short. Tall: $3(1-x)+7x=3+4x$. Short: $1(1-x)+5x=1+4x$. The short ones disappear. <b>Tall is stable.</b></li></ol>
+<p>At the end all have 3 instead of 5. Evolution does not make everybody better off, because the environment of each plant is the other plants.</p>
+<div class="demo" id="d-invade"><h4>Let newcomers in</h4><p class="hint">Choose a game and the starting share. Each step is a generation: what does better than the average grows.</p><div class="body"></div></div>
+{{M:fit}}
+{{Q:mutq}}
+{{Q:stableq}}
+</section>
+
+<section id="ess">
+<h2>The test for stability</h2>
+<h3 id="cond">Two lines</h3>
+<div class="gmw"><table class="gm"><caption><b class="p1">P1</b> chooses the row, <b class="p2">P2</b> the column</caption><thead><tr><td></td><th scope="col">S</th><th scope="col">T</th></tr></thead><tbody><tr><th scope="row">S</th><td><span class="p1">a</span>, <span class="p2">a</span></td><td><span class="p1">b</span>, <span class="p2">c</span></td></tr><tr><th scope="row">T</th><td><span class="p1">c</span>, <span class="p2">b</span></td><td><span class="p1">d</span>, <span class="p2">d</span></td></tr></tbody></table></div>
+<p>$S$ is an <b>evolutionarily stable strategy</b> (ESS) if, for every small share of newcomers $T$, $S$ does strictly better: $a(1-x)+bx>c(1-x)+dx$. For tiny $x$ this means:</p>
+<div class="key">$$a>c\qquad\textbf{or}\qquad a=c\ \text{ and }\ b>d$$</div>
+<p>First line: against the many $S$ around, $S$ is better than $T$. Second line, only with a tie: then the rare meetings with $T$ decide.</p>
+<ol class="steps"><li>To test $S$, go into the <b>column</b> $S$: compare $a$ with $c$.</li><li>If equal, go into the column $T$: compare $b$ with $d$.</li></ol>
+{{M:cond}}
+{{Q:tieq}}
+{{Q:both}}
+<h3 id="nash">ESS and Nash</h3>
+<p>If $S$ is stable, then $a\ge c$, so $(S,S)$ is a Nash equilibrium. The other way round it fails: with $a=c$ and $b\le d$, $(S,S)$ is a Nash equilibrium, but newcomers can spread or stay.</p>
+<ul><li>A <b>strict</b> symmetric Nash equilibrium ($a>c$) is always stable.</li><li>A game can have two stable strategies (stag hunt), one, or none in pure strategies.</li></ul>
+{{Q:nashq}}
+{{Q:twoq}}
+</section>
+
+<section id="hawk">
+<h2>Hawks and doves</h2>
+<h3 id="hd">Why not everybody fights</h3>
+<p>Two animals meet at food worth $V$. A <b>hawk</b> fights, a <b>dove</b> only threatens and gives way. Two hawks fight: one half wins $V$, the other half pays the cost $C$ of injuries. Two doves share.</p>
+<div class="gmw"><table class="gm"><thead><tr><td></td><th scope="col">Hawk</th><th scope="col">Dove</th></tr></thead><tbody><tr><th scope="row">Hawk</th><td>$\frac{V-C}2$</td><td>$V$</td></tr><tr><th scope="row">Dove</th><td>$0$</td><td>$\frac V2$</td></tr></tbody></table></div>
+<p>The table shows the payoff of the row animal.</p>
+<ol class="steps"><li>If $V>C$: hawk is better in both columns. All fight. A dilemma.</li><li>If $V<C$: among hawks a dove does better ($0>\frac{V-C}2$), among doves a hawk ($V>\frac V2$). Neither is stable.</li><li>With a share $p$ of hawks both do equally well at $\frac{V-C}2p+V(1-p)=\frac V2(1-p)$. That gives:</li></ol>
+<div class="key">$$p^*=\frac VC$$</div>
+<p>With $V=4$ and $C=10$: 40% hawks. If there are more, doves do better, if fewer, hawks. So the mixture is stable. The more a fight costs, the rarer it is. That is why animals with dangerous weapons mostly threaten.</p>
+<div class="demo" id="d-hawk"><h4>Find the share of hawks</h4><p class="hint">Change value and cost. The crossing of the two lines is where the population settles.</p><div class="body"></div></div>
+{{M:hawk}}
+{{Q:hawkq}}
+{{Q:hawkpay}}
+<h3 id="sex">Why about as many males as females?</h3>
+<p>Suppose fewer females are born. Then a daughter finds a partner more easily than a son and has more offspring on average. Parents who tend to have daughters get more grandchildren. This tendency spreads, until both are equally common. The same holds the other way round. So one to one is the stable ratio, even where few males have most of the offspring.</p>
+{{M:sex}}
+{{Q:sexq}}
+<adv><h3 id="repl">The equation behind the demo</h3><p>Let $x$ be the share of $S$, $f_S$ and $f_T$ the fitness, and $\bar f$ the average. The <b>replicator equation</b> says $\dot x=x(f_S-\bar f)=x(1-x)(f_S-f_T)$. Shares at rest are 0, 1, and every $x$ with $f_S=f_T$. An ESS is always a point to which the population returns after a small push. The reverse fails in games with three strategies: in some forms of rock, paper, scissors the shares run in circles. A lizard in California shows such a cycle with three colours of throat (Sinervo and Lively 1996).</p></adv>
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-tech">Two standards</h3>
+<p>People pass on files in format X or Y. (X, X) pays 6 each, (Y, Y) pays 4 each, different formats pay 0. Which are stable? From which share of X users on does X spread?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>X: $6>0$, stable. Y: $4>0$, stable too, although X is better for all.</li><li>With a share $x$ of X: X gets $6x$, Y gets $4(1-x)$. Equal at $x=0.4$.</li><li>Above 40% X takes over, below 40% it dies out. The point 0.4 is at rest but not stable.</li></ol></details>
+{{Q:p_tech}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>What is an evolutionarily stable strategy?</summary><p>"A behaviour that, once nearly everybody has it, cannot be driven out by a small group that does something else. It is a bit stricter than a Nash equilibrium."</p></details>
+<details class="more"><summary>What does evolution have to do with business?</summary><p>"Firms copy what works. So I ask not only what is best now, but what a small newcomer could do against it. A free product, for example, can invade a market of paid ones, even if afterwards all earn less."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

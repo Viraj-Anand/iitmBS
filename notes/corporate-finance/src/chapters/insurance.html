@@ -1,0 +1,84 @@
+<!-- Sources: slides week 5AA, 6A, 6B, lectures 5.6, 6.3, 6.4. Own numbers. -->
+<section id="states">
+<h2>Money in rain, money in sun</h2>
+<h3 id="con">A contract that moves money</h3>
+<p>Farid owns a boat worth 100. With $\pi=10\%$ a storm destroys 60 of it. Without insurance he has 40 in the storm and 100 otherwise. An insurer offers cover $K$ at the premium $\gamma$ per unit: he pays $\gamma K$ in any case and gets $K$ after a storm.</p>
+<div class="key">$$c_{\text{storm}}=100-60-\gamma K+K\qquad c_{\text{calm}}=100-\gamma K$$</div>
+<p>So insurance moves money from the good state to the bad one. One unit more in the storm costs $\dfrac{\gamma}{1-\gamma}$ in calm weather. That is the slope of his budget line.</p>
+{{M:con}}
+{{Q:both}}
+<h3 id="fair">Fair or not</h3>
+<p>The insurer earns $\gamma K-\pi K$ on average. The premium is <b>fair</b> if this is zero, $\gamma=\pi$. Then</p>
+<ul><li>at a <b>fair</b> premium everybody who is risk-averse buys <b>full cover</b>, $K=60$, whatever his curve looks like. He has 94 in both states.</li><li>at an <b>unfair</b> one, $\gamma&gt;\pi$, he buys <b>less</b> and bears a part himself.</li></ul>
+<p>Why? At the best point</p>
+<div class="key">$$\frac{\pi\,u'(c_{\text{storm}})}{(1-\pi)\,u'(c_{\text{calm}})}=\frac{\gamma}{1-\gamma}$$</div>
+<p>With $\gamma=\pi$ both marginal utilities must be equal, and that means equal consumption.</p>
+<p>With $u=\ln c$ and $\gamma=0.15$ instead of 0.10 the formula gives $K=24.3$. At 0.20 it is only 5.</p>
+<div class="demo" id="d-ins"><h4>How much cover would you buy?</h4><p class="hint">Move the cover. The curve shows the expected utility, the dot is your choice. Then change the premium.</p><div class="body"></div></div>
+{{M:fair}}
+{{Q:full}}
+{{Q:unfair}}
+</section>
+
+<section id="most">
+<h2>The most you would pay</h2>
+<h3 id="max">Compare with the sure amount</h3>
+<p>$u=\sqrt c$. A seller has 900 in a good season (75%) and 100 in a bad one (25%). Insurance pays the 800 that are missing. How much is it worth to her?</p>
+<ol class="steps"><li>Without: $0.75\cdot30+0.25\cdot10=25$.</li><li>With: always $900-P$. So $\sqrt{900-P}=25$.</li><li>$P=900-625=275$.</li></ol>
+<p>The fair price would be $0.25\cdot800=200$. The 75 more are her risk premium. Between 200 and 275 both sides gain. That is why insurance exists.</p>
+{{M:max}}
+{{Q:maxp}}
+<h3 id="pool2">Where does the risk go?</h3>
+<p>An insurer with one customer has the same risk as she had. With ten thousand <b>independent</b> customers the share of losses is almost sure. And its shareholders each bear only a tiny part. Spreading over many shoulders is what makes the risk small, see <a href="sharpe.html">pooling and sharing</a>. A flood or an epidemic hits all at once, and there it does not work.</p>
+{{Q:epi}}
+</section>
+
+<section id="hidden">
+<h2>What spoils it</h2>
+<h3 id="hazard">Two problems with information</h3>
+<ul><li><b>Moral hazard:</b> with full cover Farid leaves the boat outside in a storm. The insurance <b>changes</b> how he behaves, and the insurer cannot see it. Remedy: a <b>deductible</b>. He pays the first part of each loss himself, so care still pays.</li><li><b>Adverse selection:</b> those who know that their risk is high buy first. The average gets worse, the premium rises, and good risks leave. Remedy: offer different contracts, or insurance for all.</li></ul>
+<p>The first comes <b>after</b> signing, the second <b>before</b>. Because of moral hazard, full cover for a bicycle in a city is hard to get, even if you would pay for it.</p>
+<div class="demo" id="d-lemon"><h4>A premium for everybody</h4><p class="hint">Twenty people with different risks. All see the same premium. Who stays?</p><div class="body"></div></div>
+{{M:hazard}}
+{{Q:whichp}}
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-ln">Half a cover</h3>
+<p>Wealth 200, loss 100 with probability 0.2, $u=\ln c$. The premium is 0.25 per unit. How much cover?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$c_b=100+0.75K$, $c_g=200-0.25K$. For the logarithm $u'=1/c$.</li><li>$\dfrac{0.2\,c_g}{0.8\,c_b}=\dfrac{0.25}{0.75}$, so $\dfrac{c_g}{c_b}=\dfrac43$.</li><li>$3(200-0.25K)=4(100+0.75K)$, $600-0.75K=400+3K$, $K=53.3$.</li><li>He has 140 after the loss and 186.7 without. At the fair price of 0.20 it would be 180 and 180.</li></ol></details>
+{{Q:p_ln}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Insurance costs more than it pays on average. Why buy it?</summary><p>"Because losing my house hurts far more than the premium. I pay a small known amount to avoid a large unknown one. For my phone I would not do it, that loss I can bear."</p></details>
+<details class="more"><summary>What is a deductible good for?</summary><p>"It keeps me careful, and it saves the insurer thousands of tiny claims. Customers who choose a high one also show that they expect few losses."</p></details>
+<details class="more"><summary>Moral hazard and adverse selection, what is the difference?</summary><p>"Hidden action after the contract, hidden type before it."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

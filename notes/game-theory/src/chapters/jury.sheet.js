@@ -1,0 +1,4 @@
+const mem={setting:'Same goal, different hints.',cjt:'Better than a coin, independent: the crowd gets it right.',pivot:'Think of the case in which your vote decides.'};
+module.exports={mem,sheet:[['Crowds and juries',[['Three votes','each right with q','q^3+3q^2(1-q)','cjt','cjt'],['Large jury','q above one half','P\\to1','cjt','cjt'],['Large jury','q below one half','P\\to0','cjt','cjt'],['White ball','share w in the mixed urn','\\frac1{1+w}','pivot','urn2']]]],
+mistakes:['Forgetting the three ways to have exactly two right votes.','Using the theorem for people who copy each other.','Voting by your own hint without asking when your vote counts.'],
+map:['Crowds and juries',[['l','Crowd','crowd',[['one right answer','setting'],['the theorem','cjt'],['the ox','avg']]],['r','Against your view','against',[['the urn','urn2'],['all twelve','una']]],['l','Practice','practice',[['expert or three','p-panel']]]]]};

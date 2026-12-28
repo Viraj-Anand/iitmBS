@@ -1,0 +1,81 @@
+<!-- Sources: lecture titles 12.5, 12.6, past papers, standard theory (Ross 1976, Fama 1970, Fama and French 1993). No slides existed. Own numbers. -->
+<section id="fac">
+<h2>More than one common risk</h2>
+<h3 id="model">Factor models</h3>
+<p>The market is not the only thing that moves many shares together. Oil, interest rates and the weather do too. A <b>factor model</b> writes each return as</p>
+<div class="key">$$r_i=E(r_i)+\beta_{i1}F_1+\beta_{i2}F_2+\varepsilon_i$$</div>
+<p>$F_1,F_2$ are <b>surprises</b> in the factors (average zero), the $\beta$ say how strongly share $i$ reacts, and $\varepsilon_i$ is its own story, independent of all others.</p>
+<p>An airline has $\beta=-0.8$ to oil and $1.2$ to the economy. Oil surprises with $+10\%$, the economy with $+2\%$, and there is no own news. Then its return is $-8+2.4=-5.6$ points below what was expected.</p>
+<p>Use: for 100 shares you need 4950 covariances. With three factors 300 betas, the variances of the factors and one own variance per share are enough: about 400 numbers.</p>
+{{M:model}}
+{{Q:surp}}
+<h3 id="apt">Arbitrage pricing theory</h3>
+<p>In a large portfolio the own stories cancel. What is left are the factor risks. If two such portfolios had the <b>same</b> betas but different expected returns, one could buy one and sell the other: free money. So (Stephen Ross, 1976):</p>
+<div class="key">$$E(r_i)=r_f+\beta_{i1}\lambda_1+\beta_{i2}\lambda_2+\dots$$</div>
+<p>$\lambda_k$ is the <b>risk premium</b> of factor $k$: what one earns above the safe rate for a beta of 1 to this factor. With $r_f=4\%$, premiums 3% and 6%, betas 1.1 and 1.8: $4+3.3+10.8=18.1\%$. If a task gives the expected return of a <b>factor portfolio</b> instead, subtract $r_f$ first.</p>
+<div class="scroll"><table><thead><tr><th></th><th>CAPM</th><th>APT</th></tr></thead><tbody><tr><td>rests on</td><td>what investors want (mean and variance)</td><td>no free money</td></tr><tr><td>factors</td><td>one: the market</td><td>several, it does not say which</td></tr><tr><td>holds for</td><td>every share</td><td>large mixtures exactly, single shares nearly</td></tr></tbody></table></div>
+<div class="demo" id="d-apt"><h4>Free money between three portfolios</h4><p class="hint">One factor. The safe asset and B are given. Move C and see whether you can build it cheaper.</p><div class="body"></div></div>
+{{M:apt}}
+{{Q:aptq}}
+{{Q:arb3}}
+<h3 id="ff">Which factors?</h3>
+<p>Eugene Fama and Kenneth French added two to the market in 1993: <b>small minus big</b> firms (SMB) and <b>high minus low</b> book value against price (HML). Later came <b>momentum</b>, profits and investment. Index funds that lean towards such factors are sold as "smart beta". Be careful: hundreds of factors have been published, and many of them work only in the data in which they were found.</p>
+{{M:ff}}
+{{Q:mine}}
+</section>
+
+<section id="emh">
+<h2>Is the price right?</h2>
+<h3 id="forms">Three forms of market efficiency</h3>
+<p>A market is <b>efficient</b> if prices already contain all information. Then new prices move only with <b>news</b>, and news cannot be foreseen. So nobody can <b>regularly</b> earn more than the risk deserves.</p>
+<div class="scroll"><table><thead><tr><th>Form</th><th>Contains</th><th>Then this does not help</th></tr></thead><tbody><tr><td><b>weak</b></td><td>all past prices</td><td>charts</td></tr><tr><td><b>semi-strong</b></td><td>all public information</td><td>reading annual reports as well</td></tr><tr><td><b>strong</b></td><td>secret information as well</td><td>nothing helps, not even insider knowledge</td></tr></tbody></table></div>
+<p>Each form contains the one above it. The strong form is surely not quite true: insiders do win, and so it is forbidden.</p>
+<h3 id="say">What it does not say</h3>
+<ul><li>Not that prices are always right, only that the errors cannot be foreseen.</li><li>Not that nobody beats the market. By luck, half of all do so each year.</li><li>Not that all shares earn the same. Riskier ones earn more.</li></ul>
+<div class="demo" id="d-luck"><h4>A thousand managers without any talent</h4><p class="hint">Each throws a coin every year: better or worse than the market. How many winners in a row are left?</p><div class="body"></div></div>
+<p>A riddle remains (Grossman and Stiglitz, 1980): if prices contained everything, nobody would pay for research, and then who would bring the information into the prices? So markets can only be <b>nearly</b> efficient: just so much that research pays for its costs.</p>
+<p>In practice most active funds do worse than a cheap index fund after costs, over ten years and more. That is the strongest argument for the idea, and for index funds.</p>
+{{M:forms}}
+{{Q:which3}}
+{{Q:luck}}
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-apt">Two factors, one mistake</h3>
+<p>$r_f=5\%$. Premium of factor 1: 4%, of factor 2: 2%. A well-mixed portfolio P has betas 1.5 and 0.5 and is expected to earn 10%. What should it earn, and how do you use the gap?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Fair: $5+1.5\cdot4+0.5\cdot2=12\%$. P earns 2 points too little: it is too dear.</li><li>Build a copy Q: 1.5 in factor portfolio 1, 0.5 in factor portfolio 2, and $1-1.5-0.5=-1$ safe, that is a loan. It earns $1.5\cdot9+0.5\cdot7-5=12\%$.</li><li>Sell P short, buy Q. Both have the same betas, so all factor risk cancels. For each 100 you earn 2 without risk and without own money.</li></ol></details>
+{{Q:p_apt}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Do you believe in efficient markets?</summary><p>"As a starting point, yes. When I find a pattern, I first ask who loses money on the other side, whether it survives the costs, and why it has not disappeared yet."</p></details>
+<details class="more"><summary>A fund beat the market five years in a row. Impressed?</summary><p>"Of a thousand funds about thirty do that by pure luck. I would look at the risk it took, the factors it leaned on, and the costs."</p></details>
+<details class="more"><summary>CAPM or APT?</summary><p>"The CAPM is simple and names its factor. The APT needs fewer assumptions, but does not tell me the factors. For a cost of capital I start with the CAPM and check with a three-factor model."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

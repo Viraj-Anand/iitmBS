@@ -1,0 +1,77 @@
+<!-- Sources: slides week 5A, lectures 5.3, 5.4. Own numbers. -->
+<section id="claims">
+<h2>Two claims on one thing</h2>
+<h3 id="first1">Who is paid first?</h3>
+<p>A building is worth 60 (rain, 25%) or 100 (sun, 75%) next year. The expected rate is 12.5% for everybody. Expected value $15+75=90$, so today it is worth $90/1.125=80$.</p>
+<p>A buyer borrows $L=70$ and puts in 10 himself. The bank is paid <b>first</b>, he gets the <b>rest</b>.</p>
+<ol class="steps"><li>The bank wants $70\cdot1.125=78.75$ on average.</li><li>In the rain it takes all 60. So $0.25\cdot60+0.75x=78.75$, $x=85$. Promised rate $85/70-1=21.4\%$.</li><li>He gets $0$ or $100-85=15$. On average $11.25=10\cdot1.125$. He too expects 12.5%.</li></ol>
+<div class="scroll"><table><thead><tr><th></th><th>Rain</th><th>Sun</th><th>Expected</th><th>Price today</th><th>Return rain</th><th>Return sun</th></tr></thead><tbody><tr><td>building</td><td>60</td><td>100</td><td>90</td><td>80</td><td>−25%</td><td>+25%</td></tr><tr><td>debt</td><td>60</td><td>85</td><td>78.75</td><td>70</td><td>−14.3%</td><td>+21.4%</td></tr><tr><td>equity</td><td>0</td><td>15</td><td>11.25</td><td>10</td><td>−100%</td><td>+50%</td></tr></tbody></table></div>
+<p>Same building, same expected rate, and three completely different risks. <b>Debt</b> is the calm claim, <b>equity</b> the wild one, the whole lies between.</p>
+{{M:claims}}
+{{Q:prate}}
+{{Q:eq}}
+<h3 id="lev">What debt does</h3>
+<p>The more debt, the wilder the equity. This is <b>leverage</b>. With risk-neutral people the expected return does not change. If people want to be paid for risk, the expected return of equity rises as well, and so does its risk.</p>
+<div class="demo" id="d-lev"><h4>Buy the building with more and more debt</h4><p class="hint">Move the loan. The bars show the return in rain and in sun.</p><div class="body"></div></div>
+{{M:lev}}
+{{Q:more}}
+</section>
+
+<section id="bank">
+<h2>A bank is a house with much debt</h2>
+<h3 id="sheet1">Its balance sheet</h3>
+<div class="scroll"><table><thead><tr><th>Assets</th><th></th><th>Liabilities</th><th></th></tr></thead><tbody><tr><td>loans, bonds, cash</td><td>100</td><td>deposits, borrowed money</td><td>80</td></tr><tr><td></td><td></td><td><b>capital</b> (what belongs to the owners)</td><td>20</td></tr></tbody></table></div>
+<div class="key">$$\text{capital ratio}=\frac{\text{capital}}{\text{assets}}=20\%\qquad\text{leverage ratio}=\frac{\text{assets}}{\text{capital}}=5$$</div>
+<p>One is the inverse of the other. The word <b>leverage</b> alone has more than one use, so always look at the definition.</p>
+<h3 id="profit">Why banks like it</h3>
+<p>Assets earn 5%, liabilities cost 4%. Profit per unit of capital:</p>
+<ul><li>80 debt, 20 capital: $5-3.2=1.8$, so $1.8/20=9\%$.</li><li>90 debt, 10 capital: $5-3.6=1.4$, so $1.4/10=14\%$.</li></ul>
+<div class="key">$$\text{return on capital}=i_A+(\text{leverage ratio}-1)(i_A-i_L)$$</div>
+<h3 id="solv">And why it is dangerous</h3>
+<p>If the assets fall below the liabilities, the bank is <b>insolvent</b>. With ratio 5 it can stand a loss of 20% of its assets, with 10 only 10%.</p>
+<p>Now the assets fall from 100 to 90. Capital falls from 20 to 10, and the ratio jumps from 5 to 9. To come back to 5, the bank finds new capital, or it calls in loans of 40: assets 50, debt 40, capital 10. A loss of 10 has cut lending by 40. If all banks do that at once, the whole economy feels it.</p>
+<div class="demo" id="d-bank"><h4>Let the assets of a bank fall</h4><p class="hint">Choose how much debt it has, then let the assets lose value.</p><div class="body"></div></div>
+{{M:bank}}
+{{Q:ratio}}
+{{Q:cut}}
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-vine">An orchard on credit</h3>
+<p>An orchard brings 200 after a frost (10%) or 700 without (90%). The expected rate is 8%. It is bought at its fair value with a loan of 400. Find the price, the promised rate, and the return of the owner in both states.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Expected $20+630=650$, price $650/1.08=601.85$. Own money: 201.85.</li><li>Bank: $400\cdot1.08=432=0.1\cdot200+0.9x$, $x=457.78$. Promised rate <b>14.4%</b>.</li><li>Owner: 0 or $700-457.78=242.22$. On average 218, that is $201.85\cdot1.08$. Correct.</li><li>His return: −100% or $242.22/201.85-1=+20\%$.</li></ol></details>
+{{Q:p_vine}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Is debt cheaper than equity?</summary><p>"Its rate is lower because it is paid first. But every rupee of debt makes the equity riskier and so more expensive. The whole does not become cheaper only because it is cut in another way."</p></details>
+<details class="more"><summary>Why do regulators demand capital from banks?</summary><p>"Capital is the cushion for losses. With 3 percent a loss of 3 percent of the assets is the end. And banks hurt others when they fail, which they do not count themselves."</p></details>
+<details class="more"><summary>A firm doubles its return on equity. Good news?</summary><p>"First I look at the debt. More leverage does the same without any better business."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

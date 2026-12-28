@@ -1,0 +1,68 @@
+<!-- Outside the syllabus. Nash 1950, Rubinstein 1982, standard textbook results. Own numbers. -->
+<section id="split">
+<h2>Two people, one cake</h2>
+<h3 id="nbs">The Nash bargaining solution</h3>
+<p>Two people can share 100 if they agree. Without agreement the first has $d_1$ and the second $d_2$. What is a reasonable division? John Nash wrote down four demands: nothing is wasted, equal positions get equal shares, the unit of measurement does not matter, and options that are not chosen do not matter. Only one solution satisfies them all:</p>
+<div class="key">$$\max_{x_1+x_2=100}\ (u_1(x_1)-d_1)(u_2(x_2)-d_2)$$</div>
+<p>If money counts as it is ($u=x$), everybody gets his own $d$ and <b>half of the gain</b>. With $d_1=30$, $d_2=10$: the gain is 60, so 60 and 40. It is the Shapley value for two.</p>
+<p>So you improve your result <b>before</b> the talk: a better alternative of 10 more brings you 5 more.</p>
+<h3 id="risk">Who is afraid gets less</h3>
+<p>Let the first be afraid of risk, with $u_1=\sqrt x$, and the second not, $u_2=x$. Both have nothing without agreement. Maximise $\sqrt x\,(100-x)$: the derivative gives $x=33.3$. The careful one gets only a third, because the breakdown would hurt him more.</p>
+<div class="demo" id="d-nash"><h4>Alternative and fear</h4><p class="hint">Change what each has without agreement and how careful the first one is.</p><div class="body"></div></div>
+{{M:nbs}}
+{{Q:gainq}}
+{{Q:betterq}}
+</section>
+
+<section id="time">
+<h2>Offer and counter-offer</h2>
+<h3 id="rub">Patience is power</h3>
+<p>Player 1 offers a division of 100. Player 2 accepts or makes a counter-offer the next day, and so on, without end. Each day the cake is worth only $\delta$ times as much to them.</p>
+<ol class="steps"><li>Let the one who offers get $x$ in equilibrium.</li><li>The other accepts if he gets at least what he could have tomorrow as the one who offers: $\delta x$.</li><li>So $x=100-\delta x$, that is $x=\dfrac{100}{1+\delta}$.</li></ol>
+<div class="key">$$\text{first}:\ \frac1{1+\delta}\qquad\text{second}:\ \frac\delta{1+\delta}$$</div>
+<p>With $\delta=0.9$: 52.6 and 47.4. If offers follow quickly ($\delta\to1$), it becomes one half each. If the patience differs, the first gets $\dfrac{1-\delta_2}{1-\delta_1\delta_2}$. The more patient one gets more. And in this model they agree at once: waiting would only make the cake smaller.</p>
+{{M:rub}}
+{{Q:rubq}}
+{{Q:patq}}
+<h3 id="last">With a known last day</h3>
+<p>With exactly one offer the first takes everything (ultimatum). With two rounds the second has the last word: tomorrow he takes all, worth $\delta\cdot100$ today. So he must get that today, and the first keeps $100(1-\delta)$. With three rounds: $100(1-\delta+\delta^2)$. The more rounds, the closer it comes to $\frac{100}{1+\delta}$.</p>
+{{Q:twoq}}
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-rent">A shop for rent</h3>
+<p>The landlord has another offer of 40 a month. The shop is worth 70 to the tenant, who could go elsewhere with a gain of 10. (1) What is the total gain of an agreement? (2) Which rent does the Nash solution give?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Together 70. Without agreement $40+10=50$. Gain 20.</li><li>Landlord $40+10=50$, tenant $10+10=20$. The rent is <b>50</b>, and $70-50=20$ fits.</li></ol></details>
+{{Q:p_rent}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>How do you prepare for a salary talk?</summary><p>"I improve my alternative, because every good second offer moves the middle in my direction. And I find out how urgent it is for the other side. Whoever is in a hurry gets less."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

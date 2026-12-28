@@ -1,0 +1,107 @@
+<!-- Sources: slides week 1 and 2, assignment 2, Osborne ch. 2, Moulin beauty contest. Numbers own. -->
+<section id="better">
+<h2>Better, whatever the others do</h2>
+<h3 id="strict">Strictly dominated</h3>
+<p>Two delivery apps choose their advertising: low, middle or high. The table shows the profit in crores.</p>
+<div class="gmw"><table class="gm"><caption><b class="p1">Dash</b> chooses the row, <b class="p2">Zip</b> the column</caption><thead><tr><td></td><th scope="col">Low</th><th scope="col">Middle</th><th scope="col">High</th></tr></thead><tbody><tr><th scope="row">Low</th><td><span class="p1">5</span>, <span class="p2">5</span></td><td><span class="p1">2</span>, <span class="p2">6</span></td><td><span class="p1">1</span>, <span class="p2">4</span></td></tr><tr><th scope="row">Middle</th><td><span class="p1">6</span>, <span class="p2">2</span></td><td><span class="p1">4</span>, <span class="p2">4</span></td><td><span class="p1">2</span>, <span class="p2">3</span></td></tr><tr><th scope="row">High</th><td><span class="p1">4</span>, <span class="p2">1</span></td><td><span class="p1">3</span>, <span class="p2">2</span></td><td><span class="p1">1</span>, <span class="p2">1</span></td></tr></tbody></table></div>
+<p>Compare the rows <b>Middle</b> and <b>High</b> for Dash, column by column: $6>4$, $4>3$, $2>1$. Middle is better in every column. So Middle <b>strictly dominates</b> High, and Dash should never play High.</p>
+<div class="key">$$a\text{ strictly dominates }b\iff u_1(a,s_2)>u_1(b,s_2)\ \text{ for every }s_2$$</div>
+<p>You need no idea about what the other one does. That makes dominance the safest argument in game theory.</p>
+<h3 id="weak">Weakly dominated</h3>
+<p><b>Weakly</b> means: never worse, and better at least once.</p>
+<div class="gmw"><table class="gm"><caption><b class="p1">P1</b> chooses the row, <b class="p2">P2</b> the column</caption><thead><tr><td></td><th scope="col">L</th><th scope="col">R</th></tr></thead><tbody><tr><th scope="row">U</th><td><span class="p1">2</span>, <span class="p2">1</span></td><td><span class="p1">2</span>, <span class="p2">1</span></td></tr><tr><th scope="row">D</th><td><span class="p1">2</span>, <span class="p2">1</span></td><td><span class="p1">3</span>, <span class="p2">2</span></td></tr></tbody></table></div>
+<p>For P1: against L both rows give 2, against R row D gives more. D weakly dominates U. But if P1 is certain of L, U is no mistake.</p>
+{{M:weak}}
+{{Q:which}}
+{{Q:weakq}}
+<h3 id="dse">Equilibrium in dominant strategies</h3>
+<p>An action that dominates <b>all</b> others of the player is <b>dominant</b>. If every player has one, we know the solution: each plays it. In the prisoner's dilemma this is (Tell, Tell). A game has at most one equilibrium in strictly dominant strategies. Most games have none.</p>
+{{Q:dseq}}
+</section>
+
+<section id="iterate">
+<h2>Delete again and again</h2>
+<h3 id="iesds">Iterated elimination</h3>
+<p>If Zip knows that Dash is rational, Zip knows that High will not come. So Zip may delete that row and look again. Then Dash may think about what Zip has just thought.</p>
+<ol class="steps"><li>Dash: Middle dominates High. Delete the row High.</li><li>What is left for Zip: Low 5 or 2, Middle 6 or 4, High 4 or 3. Middle is best in both rows. Delete the columns Low and High.</li><li>Dash against Middle: 2 or 4. Delete Low.</li><li>Left: <b>(Middle, Middle)</b>. The game is <b>dominance solvable</b>.</li></ol>
+<div class="demo" id="d-ie"><h4>Cross out what nobody rational plays</h4><p class="hint">Press the name of a row or column that is strictly dominated in what is left. Which one can go first?</p><div class="body"></div></div>
+{{M:iter}}
+{{Q:left}}
+<h3 id="order">Does the order matter?</h3>
+<p>With <b>strict</b> dominance never: you always end at the same table. With <b>weak</b> dominance it can.</p>
+<div class="gmw"><table class="gm"><caption><b class="p1">P1</b> chooses the row, <b class="p2">P2</b> the column</caption><thead><tr><td></td><th scope="col">L</th><th scope="col">R</th></tr></thead><tbody><tr><th scope="row">T</th><td><span class="p1">1</span>, <span class="p2">1</span></td><td><span class="p1">0</span>, <span class="p2">0</span></td></tr><tr><th scope="row">M</th><td><span class="p1">1</span>, <span class="p2">1</span></td><td><span class="p1">2</span>, <span class="p2">1</span></td></tr><tr><th scope="row">B</th><td><span class="p1">0</span>, <span class="p2">0</span></td><td><span class="p1">2</span>, <span class="p2">1</span></td></tr></tbody></table></div>
+<p>M weakly dominates T and also B. Delete T first: then R is weakly better than L, delete L, and P1 gets 2 with M or B. Delete B first: then L is weakly better than R, and P1 gets 1. Two orders, two results.</p>
+<p>More bad news: weak elimination can throw away an equilibrium. Strict elimination never does.</p>
+{{M:order}}
+{{Q:orderq}}
+<h3 id="guess">Two thirds of the average</h3>
+<p>Everybody names a number from 0 to 100. The one nearest to two thirds of the average wins. Nobody can ever need more than $66.\overline6$. If all know that, nobody needs more than $44.\overline4$. Then 29.6, 19.8, and so on. The end is <b>0</b>.</p>
+<p>When people really play it, the winning number is usually far above 0. Most think one or two steps ahead, not infinitely many. The theory tells you where the reasoning leads, not how far the others go.</p>
+<div class="demo" id="d-guess"><h4>How far do the others think?</h4><p class="hint">A group of 100. Choose how many steps they think. Which number would win?</p><div class="body"></div></div>
+{{Q:guessq}}
+</section>
+
+<section id="bid">
+<h2>A small auction as a table</h2>
+<h3 id="bidm">Fill in the table, then delete</h3>
+<p>A signed bat is for sale. Mira values it at 4, Dev at 6. Each writes down 0, 1, 2 or 3. The higher bid wins and is paid. With equal bids a coin decides, and only the winner pays.</p>
+<p>If both bid 1, Mira gets $\tfrac12(4-1)=1.5$ and Dev $\tfrac12(6-1)=2.5$. If Mira bids 2 and Dev 1: $(2,0)$.</p>
+<div class="gmw"><table class="gm"><caption><b class="p1">Mira</b> chooses the row, <b class="p2">Dev</b> the column</caption><thead><tr><td></td><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th></tr></thead><tbody><tr><th scope="row">0</th><td><span class="p1">2</span>, <span class="p2">3</span></td><td><span class="p1">0</span>, <span class="p2">5</span></td><td><span class="p1">0</span>, <span class="p2">4</span></td><td><span class="p1">0</span>, <span class="p2">3</span></td></tr><tr><th scope="row">1</th><td><span class="p1">3</span>, <span class="p2">0</span></td><td><span class="p1">1.5</span>, <span class="p2">2.5</span></td><td><span class="p1">0</span>, <span class="p2">4</span></td><td><span class="p1">0</span>, <span class="p2">3</span></td></tr><tr><th scope="row">2</th><td><span class="p1">2</span>, <span class="p2">0</span></td><td><span class="p1">2</span>, <span class="p2">0</span></td><td><span class="p1">1</span>, <span class="p2">2</span></td><td><span class="p1">0</span>, <span class="p2">3</span></td></tr><tr><th scope="row">3</th><td><span class="p1">1</span>, <span class="p2">0</span></td><td><span class="p1">1</span>, <span class="p2">0</span></td><td><span class="p1">1</span>, <span class="p2">0</span></td><td><span class="p1">0.5</span>, <span class="p2">1.5</span></td></tr></tbody></table></div>
+<ol class="steps"><li>Dev: bid 1 gives $5,2.5,0,0$ and bid 0 gives $3,0,0,0$. Not strict, because of the zeros. Bid 2 gives $4,4,2,0$ and also only weakly beats bid 0.</li><li>Dev: bid 3 gives $3,3,3,1.5$. It beats 0 strictly in the last three rows, but in the first row both give 3. So there is no strictly dominated bid here.</li><li>Mark the best responses. Dev against 0, 1, 2, 3: 1, 2, 3, 3. Mira against 0, 1, 2, 3: 1, 2, 2 or 3, 3. Only <b>(3, 3)</b> is a best response on both sides.</li></ol>
+<p>Always check each column. A single tie turns "strictly" into "weakly".</p>
+{{Q:tie}}
+{{Q:bidq}}
+</section>
+
+<section id="mix">
+<h2>Beaten by a mixture</h2>
+<h3 id="mixdom">No single row wins, but a coin does</h3>
+<div class="gmw"><table class="gm"><caption><b class="p1">P1</b> chooses the row, <b class="p2">P2</b> the column</caption><thead><tr><td></td><th scope="col">L</th><th scope="col">R</th></tr></thead><tbody><tr><th scope="row">U</th><td><span class="p1">10</span>, <span class="p2">1</span></td><td><span class="p1">0</span>, <span class="p2">4</span></td></tr><tr><th scope="row">M</th><td><span class="p1">4</span>, <span class="p2">2</span></td><td><span class="p1">4</span>, <span class="p2">3</span></td></tr><tr><th scope="row">D</th><td><span class="p1">0</span>, <span class="p2">5</span></td><td><span class="p1">10</span>, <span class="p2">2</span></td></tr></tbody></table></div>
+<p>M is not dominated by U (because of R) and not by D (because of L). But play U and D with a coin: 5 against L and 5 against R. Both are more than 4. So M <b>is</b> strictly dominated, by a mixture.</p>
+<p>An action that is best against no belief at all is called <b>never a best response</b>. In games with two players this is exactly the same as being strictly dominated, if mixtures are allowed.</p>
+<div class="demo" id="d-mix"><h4>Can a mixture beat the middle row?</h4><p class="hint">Move the weight on U and the payoff of M. For which values of M is there no weight that beats it?</p><div class="body"></div></div>
+{{M:mixm}}
+{{Q:mixq}}
+{{Q:range}}
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-solve">Three by three</h3>
+<div class="gmw"><table class="gm"><caption><b class="p1">P1</b> chooses the row, <b class="p2">P2</b> the column</caption><thead><tr><td></td><th scope="col">L</th><th scope="col">C</th><th scope="col">R</th></tr></thead><tbody><tr><th scope="row">U</th><td><span class="p1">3</span>, <span class="p2">1</span></td><td><span class="p1">0</span>, <span class="p2">2</span></td><td><span class="p1">1</span>, <span class="p2">0</span></td></tr><tr><th scope="row">M</th><td><span class="p1">1</span>, <span class="p2">4</span></td><td><span class="p1">1</span>, <span class="p2">3</span></td><td><span class="p1">0</span>, <span class="p2">5</span></td></tr><tr><th scope="row">D</th><td><span class="p1">0</span>, <span class="p2">2</span></td><td><span class="p1">2</span>, <span class="p2">6</span></td><td><span class="p1">0</span>, <span class="p2">1</span></td></tr></tbody></table></div>
+<p>Find what is left after deleting strictly dominated actions. Which rows and columns go?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>P2: C against L is $2>1$, $3<4$: no. R against C: $0<2$, $5>3$: no. No column is beaten by a single other one yet.</li><li>P1: M gives $1,1,0$. Mix U and D half and half: $1.5,1,0.5$. The second number is a tie. Take 0.45 of U and 0.55 of D: $1.35,1.1,0.45$. All larger. Delete <b>M</b>.</li><li>P2 with rows U and D: C gives $2,6$, L gives $1,2$, R gives $0,1$. Delete <b>L</b> and <b>R</b>.</li><li>P1 against C: 0 or 2. Delete <b>U</b>. Left: <b>(D, C)</b> with $(2,6)$.</li></ol></details>
+{{Q:p_solve}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>What is a dominant strategy? Give an example from business.</summary><p>"It is best whatever the others do. In a sealed second-price auction it is to bid exactly what the thing is worth to me. I need no guess about the other bidders."</p></details>
+<details class="more"><summary>In the game "two thirds of the average", would you write 0?</summary><p>"Not against real people. 0 is right if everybody is rational and everybody knows it. I would estimate how many steps the group thinks and stay one step ahead."</p></details>
+<details class="more"><summary>Why is weak dominance dangerous to iterate?</summary><p>"The result can depend on the order, and equilibria can disappear. With strict dominance neither happens."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

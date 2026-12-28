@@ -1,0 +1,92 @@
+<!-- Sources: slides week 2A (intertemporal choice, asset markets), lectures 2.4 to 2.7; 3B separation. Own numbers. -->
+<section id="line">
+<h2>Eat now or eat later</h2>
+<h3 id="bud">The budget line over time</h3>
+<p>Asha earns $m_1=200$ this year and $m_2=330$ next year. She can lend and borrow at $r=10\%$. What can she consume in each year?</p>
+<ul><li>All later: $200\cdot1.1+330=550$ next year.</li><li>All now: $200+330/1.1=500$ this year.</li><li>Everything on the straight line between them.</li></ul>
+<div class="key">$$c_1+\frac{c_2}{1+r}=m_1+\frac{m_2}{1+r}\qquad\text{slope}=-(1+r)$$</div>
+<p>One unit less today gives $1+r$ units more tomorrow. The line always goes through her income (200, 330), because she may simply do nothing.</p>
+<div class="demo" id="d-line"><h4>Turn the line with the interest rate</h4><p class="hint">The dot is the income of the two years. Move the choice along the line: is she a lender or a borrower?</p><div class="body"></div></div>
+{{M:bud}}
+{{Q:maxi}}
+{{Q:who}}
+<h3 id="better">When the rate rises</h3>
+<p>The line turns round the income point. A <b>lender</b> gains: she stays a lender and is better off. A <b>borrower</b> who goes on borrowing is worse off. She may even turn into a lender.</p>
+{{Q:turn}}
+</section>
+
+<section id="infl">
+<h2>When prices rise</h2>
+<h3 id="real">The real rate</h3>
+<p>Now the good costs 1 this year and $1+\pi$ next year. One unit less today gives $1+r$ rupees, and they buy only $\dfrac{1+r}{1+\pi}$ units. So</p>
+<div class="key">$$1+\rho=\frac{1+r}{1+\pi}\qquad\text{slope}=-\frac{1+r}{1+\pi}=-(1+\rho)$$</div>
+<p>With $r=15\%$ and $\pi=2\%$ the slope is $-1.127$. For small numbers $\rho\approx r-\pi$, here 13% instead of 12.7%.</p>
+{{M:real}}
+{{Q:slope}}
+</section>
+
+<section id="arb">
+<h2>Free money does not last</h2>
+<h3 id="noarb">One price for the same payment</h3>
+<p>An asset is sure to be worth $p_1$ next year and pays nothing else. Then its price today must be</p>
+<div class="key">$$p_0=\frac{p_1}{1+r}$$</div>
+<p>Suppose it costs 400, will be worth 440, and the bank pays 12%. The fair price is $440/1.12=392.86$. Holders sell for 400, put the money in the bank and have 448 next year: 8 more than the asset, without risk. All sell, the price falls to 392.86. If it is too <b>cheap</b>, borrow and buy. Such a sure gain without own money is called <b>arbitrage</b>.</p>
+<p>If the asset is also useful (you live in the house, rent $T$), the rent counts as well: $\dfrac{T+(p_1-p_0)}{p_0}=r$. After tax compare rates after tax.</p>
+{{M:noarb}}
+{{Q:arbq}}
+<h3 id="oil">Oil, wood and wine</h3>
+<ul><li><b>Oil in the ground</b> is like money in the bank: its price must rise with $r$. If it rose more slowly, all would pump today. If something else replaces oil in $T$ years at cost $C$, then $p_0=\dfrac{C}{(1+r)^T}$.</li><li><b>A forest</b> grows fast at first, later slowly. Cut it when its growth rate has fallen to the interest rate: $\dfrac{F'(T)}{F(T)}=r$.</li></ul>
+<div class="demo" id="d-wood"><h4>When do you cut the forest?</h4><p class="hint">The curve is the value of the wood, discounted to today. Move the year of cutting and the rate.</p><div class="body"></div></div>
+{{M:oil}}
+{{Q:cut}}
+</section>
+
+<section id="sep">
+<h2>Two decisions, kept apart</h2>
+<h3 id="fisher">Invest first, then consume</h3>
+<p>Two sisters own a workshop. One wants money now, the other later. Must they argue about the investment plan? No. With a bank that lends and borrows at the same rate, both first choose the plan with the <b>highest present value</b>. That pushes both budget lines out as far as possible. Then each borrows or lends as she likes.</p>
+<p>This is the <b>separation</b> of investment and consumption, and it is the reason why a manager can serve thousands of shareholders with one rule: maximise NPV.</p>
+{{M:fisher}}
+{{Q:sis}}
+<adv><h3 id="kink">If borrowing costs more than lending</h3><p>Real banks take 12% and give 5%. Then the budget line has a kink at the income point: flat to the left ($-1.05$), steep to the right ($-1.12$). The present value is no longer one number, and the sisters may honestly disagree about projects with returns between 5% and 12%. The separation needs a perfect market.</p></adv>
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-cons">Equal parts</h3>
+<p>Karan earns 100 this year and 154 next year, the rate is 10%, prices are stable. He wants to consume the same amount in both years. How much, and does he borrow?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Present value of income: $100+154/1.1=240$.</li><li>Same $c$ in both years: $c+c/1.1=240$, so $c=240\cdot\dfrac{1.1}{2.1}=125.7$.</li><li>He consumes 125.7 but earns 100: he <b>borrows</b> 25.7 and pays back $28.3$. Check: $154-28.3=125.7$.</li></ol></details>
+{{Q:p_cons}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>What is arbitrage?</summary><p>"A sure gain without own money, from two prices for the same payment. It disappears as soon as somebody uses it, and that is why we can compute prices at all."</p></details>
+<details class="more"><summary>Shareholders have different wishes. Whom should the manager serve?</summary><p>"All of them, by choosing the highest present value. Who wants the money earlier can sell some shares or borrow."</p></details>
+<details class="more"><summary>The rate is 6%, inflation 7%. Is saving pointless?</summary><p>"In goods I lose about one percent. But not saving can be worse: cash loses seven. The question is what else I can do with the money."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

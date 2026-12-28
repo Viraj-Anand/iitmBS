@@ -1,0 +1,82 @@
+<!-- Sources: slides week 12A, assignment 12 A and B, papers, Gura/Maschler ch. 4. Own numbers, checked with code. -->
+<section id="part">
+<h2>Friends give up the shop together</h2>
+<h3 id="own">Who owns what?</h3>
+<p>Anu (1) brings a bakery, Ben (2) a café, Chitra (3) a delivery bike. Anu and Ben later bought an oven together, and all three opened a restaurant. Now they part and sell everything. A buyer pays for the things of each group (in lakh rupees):</p>
+<div class="scroll"><table><thead><tr><th>Group</th><th>{1}</th><th>{2}</th><th>{3}</th><th>{1, 2}</th><th>{1, 3}</th><th>{2, 3}</th><th>all</th></tr></thead><tbody><tr><td>$v$</td><td>30</td><td>18</td><td>6</td><td>66</td><td>42</td><td>36</td><td>108</td></tr></tbody></table></div>
+<p>$v(S)$ is the price for everything that belongs to $S$ or to a part of $S$. How should they divide the 108?</p>
+<h3 id="claim">The rule: claim, share, write off</h3>
+<ol class="steps"><li>Some group whose number is not 0 claims it. The amount is shared <b>equally</b> among its members.</li><li>Subtract this amount from <b>every</b> group that contains the claiming one, itself included.</li><li>Repeat until all numbers are 0. Negative numbers are possible: then the members pay back.</li></ol>
+<p>The simplest order: first the single ones, then the pairs, then all.</p>
+<div class="scroll"><table><thead><tr><th>Who claims</th><th>1</th><th>2</th><th>3</th><th>12</th><th>13</th><th>23</th><th>all</th><th>Anu</th><th>Ben</th><th>Chitra</th></tr></thead><tbody><tr><td>start</td><td>30</td><td>18</td><td>6</td><td>66</td><td>42</td><td>36</td><td>108</td><td></td><td></td><td></td></tr><tr><td>1, 2, 3 alone</td><td>0</td><td>0</td><td>0</td><td>18</td><td>6</td><td>12</td><td>54</td><td>30</td><td>18</td><td>6</td></tr><tr><td>{1, 2}: 18</td><td></td><td></td><td></td><td>0</td><td>6</td><td>12</td><td>36</td><td>9</td><td>9</td><td></td></tr><tr><td>{1, 3}: 6</td><td></td><td></td><td></td><td></td><td>0</td><td>12</td><td>30</td><td>3</td><td></td><td>3</td></tr><tr><td>{2, 3}: 12</td><td></td><td></td><td></td><td></td><td></td><td>0</td><td>18</td><td></td><td>6</td><td>6</td></tr><tr><td>all: 18</td><td></td><td></td><td></td><td></td><td></td><td></td><td>0</td><td>6</td><td>6</td><td>6</td></tr><tr><td><b>together</b></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td><b>48</b></td><td><b>39</b></td><td><b>21</b></td></tr></tbody></table></div>
+<p>Two facts make the rule good. It always <b>ends</b>. And in <b>whatever order</b> they claim, the result is the same: the Shapley value of the game. So nobody has to argue about who goes first.</p>
+<div class="demo" id="d-claim"><h4>Claim in any order</h4><p class="hint">Click a group. Try to reach another result.</p><div class="body"></div></div>
+{{M:claim}}
+{{Q:leftq}}
+{{Q:partq}}
+{{Q:negq}}
+</section>
+
+<section id="cost">
+<h2>Share a cost</h2>
+<h3 id="cable">One cable for all</h3>
+<p>A provider connects four houses. The numbers are the costs of the pieces. House 1 stands at the first crossing.</p>
+<div class="fig"><svg viewBox="0 0 560 210" role="img" aria-label="Tree: station to house 1 costs 12, house 1 to house 2 costs 9, house 1 to house 3 costs 8, house 3 to house 4 costs 5"><path class="axis" style="stroke-width:3" d="M60 105H200M200 105L340 45M200 105L340 165M340 165H480"/><g class="lab"><text x="130" y="96" text-anchor="middle" class="lab strong">12</text><text x="262" y="62" text-anchor="middle" class="lab strong">9</text><text x="262" y="158" text-anchor="middle" class="lab strong">8</text><text x="410" y="156" text-anchor="middle" class="lab strong">5</text></g><rect x="30" y="85" width="40" height="40" rx="4" class="f-m"/><circle cx="200" cy="105" r="17" class="f-b"/><circle cx="340" cy="45" r="17" class="f-b"/><circle cx="340" cy="165" r="17" class="f-b"/><circle cx="480" cy="165" r="17" class="f-b"/><g style="font-weight:600"><text x="200" y="111" text-anchor="middle" style="fill:var(--bg)">1</text><text x="340" y="51" text-anchor="middle" style="fill:var(--bg)">2</text><text x="340" y="171" text-anchor="middle" style="fill:var(--bg)">3</text><text x="480" y="171" text-anchor="middle" style="fill:var(--bg)">4</text></g><text x="50" y="146" text-anchor="middle" class="lab">station</text></svg></div>
+<p>The cost of a group is everything it needs to be connected: $c(4)=12+8+5=25$, $c(2,4)=34$. The Shapley value has a very simple form here:</p>
+<div class="key">Each piece of cable is paid equally by all who <b>use</b> it.</div>
+<ol class="steps"><li>First piece (12): all four use it, 3 each.</li><li>Piece 9: only house 2.</li><li>Piece 8: houses 3 and 4, 4 each.</li><li>Piece 5: only house 4.</li></ol>
+<p>House 1: 3. House 2: $3+9=12$. House 3: $3+4=7$. House 4: $3+4+5=12$. Sum 34, equal to the whole cable. No need for 24 orders.</p>
+<p>Crossings without a house do not pay. Count only houses behind a piece. The house at its end belongs to them.</p>
+<div class="demo" id="d-cable"><h4>Who uses which piece?</h4><p class="hint">Change the costs and switch houses off. What happens to the neighbours?</p><div class="body"></div></div>
+{{M:cable}}
+{{Q:useq}}
+{{Q:houseq}}
+{{Q:offq}}
+<h3 id="runway">Who pays for the runway?</h3>
+<p>The same idea as a line: three kinds of planes need runways that cost 4, 7 and 13. The first piece (4) is used by all: $\tfrac43$ each. The next (3) by two: $1.5$ each. The last (6) only by the largest. So: $1.33$, $2.83$, $8.83$. Nobody pays for a part he does not need.</p>
+{{M:runway}}
+{{Q:runq}}
+<h3 id="service">From a cost to a saving</h3>
+<p>With costs everything turns round. Groups want to pay <b>little</b>. The saving of a group is $v(S)=\sum_{i\in S}c(i)-c(S)$. The Shapley value of the savings, taken off the own cost, gives the Shapley value of the costs. So it does not matter how you count.</p>
+<p>Two flats: a cleaner costs 11 for one, 8 for the other, 15 for both. Saving 4, so 2 each: they pay <b>9 and 6</b>.</p>
+{{Q:twoq}}
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-six">Six houses</h3>
+<p>From the station a piece (24) leads to a crossing without a house. From there: a piece (6) to house 1, a piece (10) to house 2, a piece (15) to house 3. Behind house 2: a piece (8) to house 4. Behind house 3: a piece (4) to house 5 and a piece (7) to house 6. What does each one pay?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>24 for six houses: 4 each.</li><li>6: only house 1. So house 1 pays 10.</li><li>10 for houses 2 and 4: 5 each. House 2: 9. House 4: $4+5+8=17$.</li><li>15 for houses 3, 5 and 6: 5 each. House 3: 9. House 5: $9+4=13$. House 6: $9+7=16$.</li><li>Sum: $10+9+9+17+13+16=74=24+6+10+15+8+4+7$.</li></ol></details>
+{{Q:p_six}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Five teams share one server. Who pays what?</summary><p>"I split the cost into parts and ask for each part who needs it. The base is shared by all, extra memory only by those who need it. For costs that pile up like a tree, this is exactly the Shapley value."</p></details>
+<details class="more"><summary>Two partners split up, and each says he brought more. How do you proceed?</summary><p>"First list what belonged to whom and to which group. Each takes his own, and what was built together is divided among those who built it. The order in which they claim does not change the result."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

@@ -1,0 +1,99 @@
+<!-- Sources: slides week 2 and 3, lectures 2.4 to 3.1, Osborne ch. 2, Dutta. Own stories. -->
+<section id="idea">
+<h2>Nobody wants to move alone</h2>
+<h3 id="def">The definition</h3>
+<p>Two friends want to meet for tea and forgot to say where: the library café or the canteen. Any place is fine, as long as both are there.</p>
+<div class="gmw"><table class="gm"><caption><b class="p1">Leela</b> chooses the row, <b class="p2">Omar</b> the column</caption><thead><tr><td></td><th scope="col">Library</th><th scope="col">Canteen</th></tr></thead><tbody><tr><th scope="row">Library</th><td class=ne><span class="p1 br">2</span>, <span class="p2 br">2</span></td><td><span class="p1">0</span>, <span class="p2">0</span></td></tr><tr><th scope="row">Canteen</th><td><span class="p1">0</span>, <span class="p2">0</span></td><td class=ne><span class="p1 br">1</span>, <span class="p2 br">1</span></td></tr></tbody></table></div>
+<p>If both go to the canteen, nobody gains by going to the library <b>alone</b>. That is a <b>Nash equilibrium</b>: each action is a best answer to the actions of all the others.</p>
+<div class="key">$$u_i(a_i^*,a_{-i}^*)\ \ge\ u_i(a_i,a_{-i}^*)\quad\text{for every player }i\text{ and every action }a_i$$</div>
+<p>Here $a_{-i}$ means: the actions of everybody except $i$. Read the condition word by word. Only <b>one</b> player changes. The others stay. And equal is good enough, because then there is still no reason to move.</p>
+<p>An equilibrium may be bad. (Canteen, Canteen) pays 1 each, although 2 is possible. It holds because leaving alone brings 0.</p>
+{{M:def}}
+{{Q:defq}}
+<h3 id="under">Find all of them: underline</h3>
+<ol class="steps"><li>Go through the <b>columns</b>. In each one underline the largest first number.</li><li>Go through the <b>rows</b>. In each one underline the largest second number. If there is a tie, underline all of them.</li><li>A cell with two lines is an equilibrium.</li></ol>
+<div class="gmw"><table class="gm"><caption><b class="p1">P1</b> chooses the row, <b class="p2">P2</b> the column</caption><thead><tr><td></td><th scope="col">L</th><th scope="col">C</th><th scope="col">R</th></tr></thead><tbody><tr><th scope="row">T</th><td><span class="p1">3</span>, <span class="p2">0</span></td><td><span class="p1">1</span>, <span class="p2 br">4</span></td><td><span class="p1 br">5</span>, <span class="p2">2</span></td></tr><tr><th scope="row">M</th><td class=ne><span class="p1 br">4</span>, <span class="p2 br">3</span></td><td><span class="p1">0</span>, <span class="p2">1</span></td><td><span class="p1">2</span>, <span class="p2 br">3</span></td></tr><tr><th scope="row">B</th><td><span class="p1">2</span>, <span class="p2">5</span></td><td class=ne><span class="p1 br">6</span>, <span class="p2 br">6</span></td><td><span class="p1">3</span>, <span class="p2">1</span></td></tr></tbody></table></div>
+<p>Two cells have both lines: (M, L) and (B, C). Do not stop after the first one.</p>
+<div class="demo" id="d-own"><h4>Type in your own game</h4><p class="hint">Change any number. Best responses are underlined, equilibria get a frame. For two by two you also see the mixed one.</p><div class="body"></div></div>
+{{M:find}}
+{{Q:brq}}
+{{Q:howmany}}
+</section>
+
+<section id="types">
+<h2>Five games you should know by sight</h2>
+<h3 id="five">What they are about</h3>
+<div class="scroll"><table><thead><tr><th>Game</th><th>Question</th><th>Equilibria in pure strategies</th></tr></thead><tbody><tr><td>prisoner's dilemma</td><td>Do I help although cheating pays?</td><td>one, and it is bad for both</td></tr><tr><td>coordination</td><td>Do we choose the same?</td><td>two, one better for both</td></tr><tr><td>battle of the sexes</td><td>The same, but whose wish?</td><td>two, each prefers another one</td></tr><tr><td>stag hunt</td><td>Do I trust the other enough for the big prize?</td><td>two: large but risky, small but safe</td></tr><tr><td>hawk and dove (chicken)</td><td>Who gives way?</td><td>two, in each one gives way</td></tr></tbody></table></div>
+<div class="demo" id="d-five"><h4>Click a cell and see who wants to leave</h4><p class="hint">Choose a game, then a cell. Arrows in words tell you who would move and where that leads.</p><div class="body"></div></div>
+<h3 id="stag">Large and risky, or small and safe</h3>
+<div class="gmw"><table class="gm"><caption><b class="p1">P1</b> chooses the row, <b class="p2">P2</b> the column</caption><thead><tr><td></td><th scope="col">Stag</th><th scope="col">Hare</th></tr></thead><tbody><tr><th scope="row">Stag</th><td class=ne><span class="p1 br">5</span>, <span class="p2 br">5</span></td><td><span class="p1">0</span>, <span class="p2">3</span></td></tr><tr><th scope="row">Hare</th><td><span class="p1">3</span>, <span class="p2">0</span></td><td class=ne><span class="p1 br">3</span>, <span class="p2 br">3</span></td></tr></tbody></table></div>
+<p>Both would like (Stag, Stag). It is <b>better for both</b> (Pareto-dominant). But if you are not sure of the other, the hare is safe. Let $p$ be the chance that the other goes for the stag. Stag pays $5p$, hare pays 3. So you need $p>0.6$.</p>
+{{M:five}}
+{{Q:stagq}}
+{{Q:which}}
+<h3 id="three">Three and more players</h3>
+<p>Then there is one table for each action of player 3. The test stays the same: change one action, leave the others.</p>
+<p>Example: three flatmates can clean (costs 3). If at least two clean, the flat is clean, and everybody gets 5. Who is satisfied when? If nobody cleans: cleaning alone costs 3 and helps nothing. Equilibrium. If exactly two clean: a cleaner has 2, and without him it would be 0. The third has 5. Equilibrium, in three versions. If one or three clean, somebody wants to change.</p>
+{{Q:three}}
+</section>
+
+<section id="link">
+<h2>How it fits with dominance</h2>
+<h3 id="facts">Six facts</h3>
+<ol><li>An equilibrium in dominant strategies is always a Nash equilibrium.</li><li>A Nash equilibrium need not consist of dominant strategies.</li><li>Strict elimination never removes a Nash equilibrium.</li><li>If strict elimination leaves one cell, it is the <b>only</b> equilibrium.</li><li>If weak elimination leaves one cell, it is <b>an</b> equilibrium, but there may be others.</li><li>An equilibrium can contain a weakly dominated action.</li></ol>
+<div class="gmw"><table class="gm"><caption><b class="p1">P1</b> chooses the row, <b class="p2">P2</b> the column</caption><thead><tr><td></td><th scope="col">L</th><th scope="col">R</th></tr></thead><tbody><tr><th scope="row">U</th><td class=ne><span class="p1 br">1</span>, <span class="p2 br">1</span></td><td><span class="p1">1</span>, <span class="p2 br">1</span></td></tr><tr><th scope="row">D</th><td><span class="p1 br">1</span>, <span class="p2">1</span></td><td class=ne><span class="p1 br">2</span>, <span class="p2 br">2</span></td></tr></tbody></table></div>
+<p>In this table D weakly dominates U, and R weakly dominates L. Still (U, L) is an equilibrium: nobody <b>gains</b> by moving alone. Fact 5 and 6 in one picture.</p>
+{{M:facts}}
+{{Q:fact}}
+</section>
+
+<section id="why">
+<h2>Why should anybody play it?</h2>
+<h3 id="reasons">Five stories</h3>
+<ul><li><b>Prescription:</b> somebody proposes a plan. Only an equilibrium is a plan that everybody follows by himself.</li><li><b>Talk before the game:</b> an agreement holds without a contract if it is an equilibrium.</li><li><b>Reasoning:</b> each thinks it through. That works well if there is only one.</li><li><b>Focal point:</b> one of several stands out. Two people who must meet in Paris on the same day without a message will think of the Eiffel Tower and of noon.</li><li><b>Trial and error:</b> after many rounds people stop changing. Which side of the road we drive on is such a result.</li></ul>
+<div class="demo" id="d-focal"><h4>Meet a stranger without a word</h4><p class="hint">You and a stranger win if both pick the same. What stands out?</p><div class="body"></div></div>
+{{M:why}}
+{{Q:focal}}
+<adv><h3 id="ce">A traffic light does more than Nash</h3><p>At a crossing two drivers play chicken. A light tells each one what to do: green or red. Given my signal, and knowing what the other sees, I obey by my own interest. This is a <b>correlated equilibrium</b> (Aumann 1974). Every Nash equilibrium is one, but there are more, and some pay better on average than any mixed one. In the game with (6, 6) if both give way, (2, 7) and (7, 2) if one does, and (0, 0) if none does, the signal may choose the first three cells with probability one third each. Then each gets 5 on average. The mixed equilibrium pays only $14/3$.</p></adv>
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-all">Find them all</h3>
+<div class="gmw"><table class="gm"><caption><b class="p1">P1</b> chooses the row, <b class="p2">P2</b> the column</caption><thead><tr><td></td><th scope="col">W</th><th scope="col">X</th><th scope="col">Y</th></tr></thead><tbody><tr><th scope="row">A</th><td><span class="p1">2</span>, <span class="p2">2</span></td><td><span class="p1">3</span>, <span class="p2">1</span></td><td><span class="p1">0</span>, <span class="p2">2</span></td></tr><tr><th scope="row">B</th><td><span class="p1">2</span>, <span class="p2">4</span></td><td><span class="p1">1</span>, <span class="p2">1</span></td><td><span class="p1">4</span>, <span class="p2">5</span></td></tr><tr><th scope="row">C</th><td><span class="p1">1</span>, <span class="p2">3</span></td><td><span class="p1">3</span>, <span class="p2">3</span></td><td><span class="p1">2</span>, <span class="p2">0</span></td></tr></tbody></table></div>
+<p>Underline all best responses. How many equilibria in pure strategies are there?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>P1, column W: 2 in A and in B. Column X: 3 in A and in C. Column Y: 4 in B.</li><li>P2, row A: 2 in W and in Y. Row B: 5 in Y. Row C: 3 in W and in X.</li><li>Two lines: (A, W), (B, Y), (C, X). <b>Three</b> equilibria. Without the ties you would have found fewer.</li></ol></details>
+{{Q:p_all}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>What is a Nash equilibrium, in one sentence?</summary><p>"A situation in which nobody can do better by changing only his own action."</p></details>
+<details class="more"><summary>Is it the best result for the group?</summary><p>"No. In the prisoner's dilemma the only equilibrium is worse for both than another cell. Equilibrium is about stability, not about quality."</p></details>
+<details class="more"><summary>There are several equilibria. What do you do?</summary><p>"I look for a focal point: history, a round number, a leader. A firm can create one, for example with a public announcement or a standard."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

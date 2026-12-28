@@ -1,0 +1,86 @@
+<!-- Sources: slides week 12B, papers, Easley/Kleinberg ch. 15, Edelman/Ostrovsky/Schwarz 2007. Own numbers. -->
+<section id="slots">
+<h2>Places on a page</h2>
+<h3 id="market">Clicks times value</h3>
+<p>Somebody searches for "running shoes". Above the results there is room for three ads. The higher the place, the more clicks:</p>
+<div class="scroll"><table><thead><tr><th>Place</th><th>Clicks per hour</th></tr></thead><tbody><tr><td>a</td><td>12</td></tr><tr><td>b</td><td>7</td></tr><tr><td>c</td><td>4</td></tr></tbody></table></div>
+<p>Three shops. A click is worth 9 to X, 5 to Y and 2 to Z. A shop's value for a place is <b>clicks times value per click</b>:</p>
+<div class="scroll"><table><thead><tr><th></th><th>a</th><th>b</th><th>c</th></tr></thead><tbody><tr><td>X</td><td><b>108</b></td><td>63</td><td>36</td></tr><tr><td>Y</td><td>60</td><td><b>35</b></td><td>20</td></tr><tr><td>Z</td><td>24</td><td>14</td><td><b>8</b></td></tr></tbody></table></div>
+<p>The largest total comes from the best place for the highest value, and so on: $108+35+8=151$. That is the <b>socially best</b> assignment. Here it is easy, because every row is a multiple of the clicks.</p>
+<p>Shops pay <b>per click</b>, not for being shown. The search engine sells the word by auction, because it does not know what a click is worth to whom.</p>
+{{M:market}}
+{{Q:valq}}
+{{Q:bestq}}
+</section>
+
+<section id="vcg">
+<h2>Pay for the harm you do</h2>
+<h3 id="harm">The VCG price</h3>
+<p>In a second-price auction the winner pays what the best loser would have had from the thing. Seen in another way: he pays for the <b>harm</b> he does to the others by being there. This idea works for several places too. It is named after Vickrey, Clarke and Groves.</p>
+<div class="key">$$\text{price for }X=\bigl(\text{best total of the others without }X\bigr)-\bigl(\text{total of the others with }X\bigr)$$</div>
+<ol class="steps"><li><b>X on place a.</b> With X the others have $35+8=43$. Without X, Y moves to a and Z to b: $60+14=74$. Price: $74-43=31$.</li><li><b>Y on place b.</b> With Y: X has 108, Z has 8. Without Y: X stays, Z moves to b: 14. Price: $14-8=6$.</li><li><b>Z on place c.</b> Nobody is waiting: price 0.</li></ol>
+<p>Per click X pays $31/12=2.58$, Y pays $6/7=0.86$. Total income 37.</p>
+<p>A shortcut: everybody below moves up one place. Add for each of them the value per click times the extra clicks: $5\cdot(12-7)+2\cdot(7-4)=31$.</p>
+<div class="demo" id="d-vcg"><h4>Three shops, three places</h4><p class="hint">Change values and clicks. Take one shop out and see who moves up.</p><div class="body"></div></div>
+{{M:harm}}
+{{Q:pa}}
+{{Q:pb}}
+{{Q:whoq}}
+<h3 id="honest">Honesty pays</h3>
+<p>With VCG prices it is a <b>weakly dominant strategy</b> to give the true value per click. The reason is the same as with the second price: your bid decides only which place you get, not what this place costs you. The price depends only on the others.</p>
+{{M:honest}}
+{{Q:honq}}
+</section>
+
+<section id="gsp">
+<h2>What the search engines did</h2>
+<h3 id="next">Each pays the bid below</h3>
+<p>In practice a simpler rule became common, the <b>generalised second price</b> (GSP): sort by bid, and each pays per click the bid of the next one below. It looks like the second price. But it is <b>not</b> honest.</p>
+<ol class="steps"><li>All bid honestly: 9, 5, 2. X gets place a and pays 5 per click. Gain: $12\cdot(9-5)=48$.</li><li>X bids only 4. Then Y is on a, X on b and pays 2. Gain: $7\cdot(9-2)=49$.</li></ol>
+<p>So X does better with a lie. The place is a little worse but much cheaper. With GSP one must think about the others again: there can be several equilibria, and the bids go up and down. With honest bids GSP would bring more ($60+14=74$) than VCG (37). But people do not bid honestly there.</p>
+<div class="demo" id="d-gsp"><h4>Find the best bid of X</h4><p class="hint">Y bids 5, Z bids 2. Move the bid of X under both rules.</p><div class="body"></div></div>
+<p>Real systems also reckon with the quality of the ad: a poor ad gets fewer clicks on any place. Then bid times expected click rate decides the order.</p>
+{{M:gsp}}
+{{Q:gspq}}
+{{Q:gsp2q}}
+<adv><h3 id="clear">Prices that clear the market</h3><p>There is another way to find prices. Start with 0 for all places. Everybody names the places with the highest gain (value minus price). If several want the same few places, raise the price of these places by 1. Repeat until everybody can get a favourite. Such prices are called <b>market-clearing</b>. They always exist, and each gives the socially best assignment. Of all of them, the smallest ones are exactly the VCG prices. This is true for any values, not only for clicks. So a rule for honest bids and a market that balances itself meet in one point.</p></adv>
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-ads">Two places, three bidders</h3>
+<p>Place a has 10 clicks, place b 6. The values per click are 8, 5 and 3. Find the best total, the VCG prices of both places, and the prices per click.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Best total: $80+30=110$. The third gets nothing.</li><li>Place a: $5\cdot(10-6)+3\cdot(6-0)=38$. Per click 3.8.</li><li>Place b: $3\cdot6=18$. Per click 3.</li></ol></details>
+{{Q:p_ads}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Why do search engines sell ads by auction and not with a price list?</summary><p>"There are millions of search words, and nobody knows what a click on each one is worth. The auction finds that out by itself, and the prices follow when something changes."</p></details>
+<details class="more"><summary>What is the idea behind VCG?</summary><p>"Everybody pays the loss that his presence causes the others. Then his own interest and that of all point in the same direction, and he can say the truth."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

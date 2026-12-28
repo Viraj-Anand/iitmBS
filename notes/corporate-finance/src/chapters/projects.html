@@ -1,0 +1,95 @@
+<!-- Sources: slides week 3A to 3C and practice problems, lectures 3.1 to 3.6. Own numbers. -->
+<section id="npv">
+<h2>One rule for all projects</h2>
+<h3 id="rule">Take what is worth more than it costs</h3>
+<p>Bring all payments to today and add them. If the sum is above zero, do it. If you can choose only one of several, take the one with the <b>highest NPV</b>.</p>
+<div class="key">$$NPV=C_0+\frac{C_1}{1+r}+\frac{C_2}{(1+r)^2}+\dots\qquad\text{accept if }NPV&gt;0$$</div>
+<p>Here $r$ is the <b>opportunity cost of capital</b>: what the same money would earn elsewhere with the same risk. It is not the rate of your own loan.</p>
+{{M:rule}}
+{{Q:pick}}
+<h3 id="err">What if my guesses are wrong?</h3>
+<p>Two errors for a project that pays 100 once, at a true rate of 8%:</p>
+<div class="scroll"><table><thead><tr><th></th><th>Pays after 1 year</th><th>Pays after 25 years</th></tr></thead><tbody><tr><td>true value</td><td>92.59</td><td>14.60</td></tr><tr><td>cash flow 10% too high</td><td>+10%</td><td>+10%</td></tr><tr><td>rate 1 point too high (9%)</td><td>−0.9%</td><td>−20.6%</td></tr></tbody></table></div>
+<p>A wrong cash flow hurts all projects alike. A wrong <b>rate</b> hardly matters for short projects and matters a lot for long ones. For a project of one year, think about the cash. For a bridge, think about the rate too.</p>
+{{M:err}}
+{{Q:errq}}
+</section>
+
+<section id="irr">
+<h2>The internal rate of return</h2>
+<h3 id="zero">The rate at which nothing is left</h3>
+<p>The <b>internal rate of return</b> (IRR) is the rate that makes the NPV zero. A project costs 1000 and pays 600 and 720:</p>
+<p>$$-1000+\frac{600}{1+x}+\frac{720}{(1+x)^2}=0\ \Rightarrow\ x=20\%$$</p>
+<p>If money costs less than 20% (the <b>hurdle rate</b>), accept. For a bond the same number is called <b>yield to maturity</b>. For two periods solve $C_0y^2+C_1y+C_2=0$ with $y=1+x$. For more, a computer tries.</p>
+<h3 id="fail">When it misleads</h3>
+<ul><li><b>Several answers:</b> $-100,\ +230,\ -132$ has two IRRs, 10% and 20%. The sign of the payments changes twice, so there can be two.</li><li><b>No answer:</b> $+100,\ -200,\ +150$ has a positive NPV at every rate.</li><li><b>Upside down:</b> if you first receive and then pay (a loan), a <b>low</b> IRR is good.</li><li><b>Choice between two:</b> a small project may have a higher IRR and still bring less money.</li></ul>
+<div class="demo" id="d-irr"><h4>Follow the NPV from rate to rate</h4><p class="hint">Where the curve crosses zero, there is an IRR. Try the four cases, then your own numbers.</p><div class="body"></div></div>
+{{M:irr}}
+{{Q:irrq}}
+{{Q:two}}
+</section>
+
+<section id="others">
+<h2>Other rules people use</h2>
+<h3 id="pi">Profitability index</h3>
+<div class="key">$$PI=\frac{\text{present value of the later payments}}{\text{cost today}}\qquad\text{accept if }PI&gt;1$$</div>
+<p>It says how much value you get per rupee. That helps when money is short. But it has the same fault as the IRR when you must choose one: paying 1 to get 3 has $PI=3$, paying 100 to get 150 only 1.5. Which one do you prefer?</p>
+<h3 id="pay">Payback</h3>
+<p>How long until the cost is back? Cost 1000, then 200, 300, 400, 500: after three years 900 are back, the missing 100 come in the fourth year after $100/500=0.2$. Payback 3.2 years. The rule ignores interest and <b>everything after</b> that date. People like it because it is simple, and because those who make up good numbers for year 9 cannot hide behind them.</p>
+<div class="demo" id="d-rules"><h4>Which project wins?</h4><p class="hint">Four projects, four rules. Change the rate and see who wins by which rule.</p><div class="body"></div></div>
+{{M:pi}}
+{{Q:piq}}
+{{Q:payq}}
+</section>
+
+<section id="vary">
+<h2>If the rate is not the same each year</h2>
+<h3 id="hold2">Rates in a chain</h3>
+<p>Year one brings 5%, year two 9%, year three 12%. In all: $1.05\cdot1.09\cdot1.12-1=28.2\%$, per year $1.282^{1/3}-1=8.63\%$. Notation: $r_1=5\%$ is the yearly rate for one year, $r_2$ for two years, $r_{1,2}$ the rate <b>from</b> year 1 <b>to</b> year 2.</p>
+<div class="key">$$(1+r_2)^2=(1+r_1)(1+r_{1,2})$$</div>
+<p>Each payment gets its own rate. With $r_1=5\%$ and $r_2=10\%$ a project $-110,\ 56,\ 72$ is worth $-110+\frac{56}{1.05}+\frac{72}{1.1^2}=2.84$.</p>
+{{M:vary}}
+{{Q:chain}}
+{{Q:npv2}}
+<adv><h3 id="eq">Projects of different length</h3><p>Machine A costs 100 and lasts 2 years, B costs 140 and lasts 3. Which one, if you need a machine for ever? Turn each cost into a yearly rent with the annuity formula. At 10%: A $\frac{100\cdot0.1}{1-1.1^{-2}}=57.6$ a year, B $\frac{140\cdot0.1}{1-1.1^{-3}}=56.3$. B is cheaper. This is the <b>equivalent annual cost</b>.</p></adv>
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-cafe">Two ovens</h3>
+<p>A bakery can buy oven S (cost 50, pays 40 and 30) or oven L (cost 120, pays 80 and 80). Its cost of capital is 10%. Compute NPV, IRR and PI of both. Which one?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>S: $-50+36.364+24.793=11.16$. L: $-120+72.727+66.116=18.84$.</li><li>IRR of S: $50y^2-40y-30=0$, $y=1.272$: 27.2%. L: $120y^2-80y-80=0$, $y=1.215$: 21.5%.</li><li>PI: S $61.16/50=1.22$, L $138.84/120=1.16$.</li><li>IRR and PI prefer S, but <b>L makes the bakery richer</b> by 7.69 more. Take L. Check with the difference $L-S$: $-70,\ 40,\ 50$ has an IRR of 17.8%, above 10%. The extra money is well used.</li></ol></details>
+{{Q:p_cafe}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>NPV or IRR?</summary><p>"NPV. It measures how much richer we get. The IRR is a rate without a size, can have several values, and misleads when we choose one of several projects."</p></details>
+<details class="more"><summary>Why do managers still talk about payback?</summary><p>"It is easy to explain and to check. When money is tight, getting it back soon has a value. I would use it as a second look, never as the rule."</p></details>
+<details class="more"><summary>We already spent 5 million on this project. Should that count?</summary><p>"No. It is gone in both cases. Only payments from today on count."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

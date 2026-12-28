@@ -1,0 +1,91 @@
+<!-- Sources: lecture titles 10.2 to 10.5, past papers, standard theory (Hull, Bodie Kane Marcus). No slides existed for this week. Own numbers. -->
+<section id="right">
+<h2>A right, not a duty</h2>
+<h3 id="call">Call and put</h3>
+<p>A <b>derivative</b> is a contract whose value depends on something else, here on a share. A <b>call</b> gives you the right to <b>buy</b> the share at a fixed price $K$ (the <b>strike</b>). A <b>put</b> gives you the right to <b>sell</b> it at $K$.</p>
+<ul><li><b>European:</b> only on the last day. <b>American:</b> on any day until then.</li><li>The buyer pays the <b>premium</b> and is <b>long</b>. The seller (the <b>writer</b>) gets it, is <b>short</b>, and must deliver if the buyer wants.</li></ul>
+<div class="key">$$\text{call at the end}=\max(S_T-K,\,0)\qquad\text{put at the end}=\max(K-S_T,\,0)$$</div>
+<p>That is the <b>payoff</b>. For the <b>profit</b> subtract the premium. A call with $K=50$ for 4, the share ends at 60: payoff 10, profit 6, return $6/4=150\%$. Ends at 52: payoff 2, profit $-2$. You still use it, because 2 are better than nothing. You win only above $50+4=54$ (<b>break-even</b>).</p>
+{{M:call}}
+{{Q:pay1}}
+{{Q:be}}
+<h3 id="four">Four positions</h3>
+<div class="fig pay"><svg viewBox="0 0 476 180" style="max-width:476px" role="img" aria-label="Long call, strike 50, premium 4: loss at most 4, gain without limit"><path class="axis" d="M50 14V156M50 127.8H466"/><path class="c-truth" d="M232.2 122.8v10"/><text x="232.2" y="172" text-anchor="middle" class="lab">50</text><path class="c-b" style="stroke-width:3" d="M50.0 148.0L232.2 148.0L460.0 22.0"/><text x="44" y="132.8" text-anchor="end" class="lab">0</text><text x="44" y="22" text-anchor="end" class="lab">gain</text><text x="466" y="172" text-anchor="end" class="lab">share</text><text x="44" y="153.0" text-anchor="end" class="lab">−4</text></svg><p class="cap">Long call, strike 50, premium 4: loss at most 4, gain without limit</p></div>
+<div class="fig pay"><svg viewBox="0 0 476 180" style="max-width:476px" role="img" aria-label="Short call: gain at most 4, loss without limit"><path class="axis" d="M50 14V156M50 42.2H466"/><path class="c-truth" d="M232.2 37.2v10"/><text x="232.2" y="172" text-anchor="middle" class="lab">50</text><path class="c-b" style="stroke-width:3" d="M50.0 22.0L232.2 22.0L460.0 148.0"/><text x="44" y="47.2" text-anchor="end" class="lab">0</text><text x="44" y="22" text-anchor="end" class="lab">gain</text><text x="466" y="172" text-anchor="end" class="lab">share</text><text x="44" y="153.0" text-anchor="end" class="lab">−21</text></svg><p class="cap">Short call: gain at most 4, loss without limit</p></div>
+<div class="fig pay"><svg viewBox="0 0 476 180" style="max-width:476px" role="img" aria-label="Long put, strike 50, premium 4: gain at most 46"><path class="axis" d="M50 14V156M50 122.8H466"/><path class="c-truth" d="M232.2 117.8v10"/><text x="232.2" y="172" text-anchor="middle" class="lab">50</text><path class="c-b" style="stroke-width:3" d="M50.0 22.0L232.2 148.0L460.0 148.0"/><text x="44" y="127.8" text-anchor="end" class="lab">0</text><text x="44" y="22" text-anchor="end" class="lab">gain</text><text x="466" y="172" text-anchor="end" class="lab">share</text><text x="44" y="153.0" text-anchor="end" class="lab">−4</text></svg><p class="cap">Long put, strike 50, premium 4: gain at most 46</p></div>
+<div class="fig pay"><svg viewBox="0 0 476 180" style="max-width:476px" role="img" aria-label="Short put: gain at most 4, loss at most 46"><path class="axis" d="M50 14V156M50 47.2H466"/><path class="c-truth" d="M232.2 42.2v10"/><text x="232.2" y="172" text-anchor="middle" class="lab">50</text><path class="c-b" style="stroke-width:3" d="M50.0 148.0L232.2 22.0L460.0 22.0"/><text x="44" y="52.2" text-anchor="end" class="lab">0</text><text x="44" y="22" text-anchor="end" class="lab">gain</text><text x="466" y="172" text-anchor="end" class="lab">share</text><text x="44" y="153.0" text-anchor="end" class="lab">−16</text></svg><p class="cap">Short put: gain at most 4, loss at most 46</p></div>
+<p>What one wins, the other loses. The buyer can lose only the premium. The writer of a call can lose without limit.</p>
+{{M:four}}
+{{Q:pos}}
+<h3 id="money">In, at, out of the money</h3>
+<div class="scroll"><table><thead><tr><th></th><th>Call</th><th>Put</th></tr></thead><tbody><tr><td><b>in the money</b> (using it now would pay)</td><td>$S&gt;K$</td><td>$S&lt;K$</td></tr><tr><td><b>at the money</b></td><td>$S=K$</td><td>$S=K$</td></tr><tr><td><b>out of the money</b></td><td>$S&lt;K$</td><td>$S&gt;K$</td></tr></tbody></table></div>
+<p>The words say nothing about your profit, because they ignore the premium.</p>
+{{Q:itm}}
+</section>
+
+<section id="worth">
+<h2>What moves the price of an option?</h2>
+<h3 id="six">Six things</h3>
+<p>Price = <b>intrinsic value</b> (what it would pay now) + <b>time value</b> (what may still happen).</p>
+<div class="scroll"><table><thead><tr><th>If this rises</th><th>Call</th><th>Put</th><th>Because</th></tr></thead><tbody><tr><td>share price $S$</td><td>up</td><td>down</td><td>you buy cheaper, or sell worse</td></tr><tr><td>strike $K$</td><td>down</td><td>up</td><td>the other way round</td></tr><tr><td><b>volatility</b> $\sigma$</td><td>up</td><td>up</td><td>more upside, the downside is cut off</td></tr><tr><td>time $T$ (American)</td><td>up</td><td>up</td><td>more can happen</td></tr><tr><td>interest $r$</td><td>up</td><td>down</td><td>the strike is paid or received later</td></tr><tr><td>dividends until then</td><td>down</td><td>up</td><td>the share loses the dividend</td></tr></tbody></table></div>
+<p>Bounds without any model: a call costs at most $S$, and (European, no dividend) at least $S-Ke^{-rT}$. So an American call on a share without dividends should <b>never</b> be used early: selling it brings more than $S-K$. An American put may be worth using early.</p>
+{{M:six}}
+{{Q:vol}}
+{{Q:early}}
+</section>
+
+<section id="strat">
+<h2>Building with options</h2>
+<h3 id="build">Five well-known mixtures</h3>
+<div class="scroll"><table><thead><tr><th>Name</th><th>What you hold</th><th>You think</th></tr></thead><tbody><tr><td><b>protective put</b></td><td>share + put</td><td>I want to keep it, but not below $K$</td></tr><tr><td><b>covered call</b></td><td>share − call</td><td>it will not rise much, I take the premium</td></tr><tr><td><b>long straddle</b></td><td>call + put, same $K$ and date</td><td>something big will happen, I do not know which way</td></tr><tr><td><b>bull spread</b></td><td>call at $K_1$ − call at $K_2&gt;K_1$</td><td>it rises, but not without end</td></tr><tr><td><b>strangle</b></td><td>put at $K_1$ + call at $K_2$</td><td>like a straddle, cheaper, needs a larger move</td></tr></tbody></table></div>
+<div class="fig pay"><svg viewBox="0 0 476 180" style="max-width:476px" role="img" aria-label="Long straddle, strike 70, call 7, put 4: loss at most 11, at exactly 70"><path class="axis" d="M50 14V156M50 92.6H466"/><path class="c-truth" d="M255.0 87.6v10"/><text x="255.0" y="172" text-anchor="middle" class="lab">70</text><path class="c-b" style="stroke-width:3" d="M50.0 22.0L255.0 148.0L460.0 22.0"/><text x="44" y="97.6" text-anchor="end" class="lab">0</text><text x="44" y="22" text-anchor="end" class="lab">gain</text><text x="466" y="172" text-anchor="end" class="lab">share</text><text x="44" y="153.0" text-anchor="end" class="lab">−11</text></svg><p class="cap">Long straddle, strike 70, call 7, put 4: loss at most 11, at exactly 70</p></div>
+<p>Break-even at $70-11=59$ and $70+11=81$. A <b>short</b> straddle is the mirror image: it bets that nothing happens.</p>
+<div class="demo" id="d-build"><h4>Put your own position together</h4><p class="hint">Choose a ready one or change the numbers. Negative numbers mean: sold.</p><div class="body"></div></div>
+{{M:build}}
+{{Q:strad}}
+{{Q:name}}
+<h3 id="un">One call and two puts</h3>
+<p>Uneven mixtures work the same way: compute the profit at the strike and to both sides. 1 call for 7 and 2 puts for 5 each, all with $K=65$: cost 17. At 65 nothing pays, so you lose 17. Below, you win 2 per rupee: break-even $65-8.5=56.5$. Above, 1 per rupee: $65+17=82$.</p>
+{{Q:uneven}}
+<adv><h3 id="fly">The butterfly</h3><p>Buy a call at 90, sell two at 100, buy one at 110. It pays at most 10, at exactly 100, and nothing outside 90 to 110. Its price tells what the market thinks of the chance that the share ends <b>near 100</b>. With many strikes you can read a whole distribution from option prices (Breeden and Litzenberger, 1978).</p></adv>
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-protect">Insurance for a share</h3>
+<p>You own a share worth 200 and buy a put with $K=190$ for 6. Compare your wealth next year at 150, 190, 200 and 260, with and without the put. What is the worst case?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Without: 150, 190, 200, 260.</li><li>With: at 150 the put pays 40: $150+40-6=184$. At 190: 184. At 200: 194. At 260: 254.</li><li>Worst case <b>184</b>, a loss of 16 against 200: the 10 to the strike and the premium 6. Like a deductible and a premium. The price: 6 less in every good case.</li></ol></details>
+{{Q:p_protect}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>What is the difference between a future and an option?</summary><p>"A future obliges both sides and costs nothing at the start. An option gives one side the choice, and that side pays for it."</p></details>
+<details class="more"><summary>Why do both calls and puts gain from more volatility?</summary><p>"Because the holder takes part in one direction only. Bigger moves make the good cases better, and the bad cases are already at zero."</p></details>
+<details class="more"><summary>A colleague earns every month by selling puts. What do you say?</summary><p>"He is an insurer. Many small gains, and one day a very large loss. I would ask how much capital he has for that day."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

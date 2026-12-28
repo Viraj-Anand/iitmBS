@@ -1,0 +1,94 @@
+<!-- Sources: slides week 6 part 1, assignment 6, Osborne ch. 9, Spence 1973. Own numbers. -->
+<section id="types">
+<h2>I do not know who you are</h2>
+<h3 id="type">Types and beliefs</h3>
+<p>Nina likes films, Karan likes football. Nina does not know whether Karan wants to <b>meet</b> her tonight or to <b>avoid</b> her. She thinks: meeting with probability one half. He knows it, of course. Both choose at the same time.</p>
+<div class="split"><div><p class="lab">Karan wants to meet</p><div class="gmw"><table class="gm"><caption><b class="p1">Nina</b> chooses the row, <b class="p2">Karan</b> the column</caption><thead><tr><td></td><th scope="col">Film</th><th scope="col">Match</th></tr></thead><tbody><tr><th scope="row">Film</th><td class=ne><span class="p1 br">4</span>, <span class="p2 br">2</span></td><td><span class="p1">0</span>, <span class="p2">0</span></td></tr><tr><th scope="row">Match</th><td><span class="p1">0</span>, <span class="p2">0</span></td><td class=ne><span class="p1 br">2</span>, <span class="p2 br">4</span></td></tr></tbody></table></div></div><div><p class="lab">Karan wants to avoid her</p><div class="gmw"><table class="gm"><caption><b class="p1">Nina</b> chooses the row, <b class="p2">Karan</b> the column</caption><thead><tr><td></td><th scope="col">Film</th><th scope="col">Match</th></tr></thead><tbody><tr><th scope="row">Film</th><td><span class="p1 br">4</span>, <span class="p2">0</span></td><td><span class="p1">0</span>, <span class="p2 br">4</span></td></tr><tr><th scope="row">Match</th><td><span class="p1">0</span>, <span class="p2 br">2</span></td><td><span class="p1 br">2</span>, <span class="p2">0</span></td></tr></tbody></table></div></div></div>
+<p>A private fact like this is a <b>type</b>. The other players have a <b>belief</b> about it: a probability for each type. Everybody knows these probabilities. Such a game is called <b>Bayesian</b>.</p>
+<p>Two different kinds of not knowing: you do not know the other's <b>move</b> in every simultaneous game. Here you do not even know his <b>payoffs</b>. That is incomplete information.</p>
+{{M:type}}
+{{Q:kindq}}
+<h3 id="table">Treat each type as a player of its own</h3>
+<p>Karan's strategy says what <b>each</b> type does: (meet type, avoid type). He has $2^2=4$. Nina looks at the average.</p>
+<ol class="steps"><li>Nina: Film against (Film, Match). The meet type comes to the film: 4. The avoid type does not: 0. Average $\tfrac12\cdot4+\tfrac12\cdot0=2$.</li><li>Do that for every cell.</li></ol>
+<div class="gmw"><table class="gm"><caption>What <b class="p1">Nina</b> expects. Karan: (meet type, avoid type)</caption><thead><tr><td></td><th scope="col">(F, F)</th><th scope="col">(F, M)</th><th scope="col">(M, F)</th><th scope="col">(M, M)</th></tr></thead><tbody><tr><th scope="row">Film</th><td>4</td><td class="ne">2</td><td>2</td><td>0</td></tr><tr><th scope="row">Match</th><td>0</td><td>1</td><td>1</td><td>2</td></tr></tbody></table></div>
+<ol class="steps"><li>Suppose Nina goes to the film. The meet type goes to the film (2 instead of 0), the avoid type to the match (4 instead of 0). So (F, M).</li><li>Against (F, M) Nina has 2 from the film and 1 from the match. Film is right. <b>Equilibrium: (Film, (Film, Match)).</b></li><li>Suppose she goes to the match. Then the types choose (M, F). Against it: film 2, match 1. She wants to change. No equilibrium.</li></ol>
+<p>This is a <b>Bayesian Nash equilibrium</b>: every type of every player does the best against the average of the others.</p>
+<div class="demo" id="d-mu"><h4>Change Nina's belief</h4><p class="hint">How sure must she be that he wants to meet her? Watch the equilibria appear and disappear.</p><div class="body"></div></div>
+{{M:table}}
+{{Q:cella}}
+{{Q:cellb}}
+{{Q:avoidq}}
+</section>
+
+<section id="cont">
+<h2>Types as numbers</h2>
+<h3 id="uni">The uniform distribution</h3>
+<p>In auctions the type is a number: how much is the thing worth to the other one? The simplest belief: every value between 0 and 1 is equally likely.</p>
+<ul><li>$P(V\le x)=x$. The probability of an interval is its length.</li><li>The average is $\tfrac12$. For values between $a$ and $b$ it is $\tfrac{a+b}2$.</li><li>Two independent values: multiply the probabilities.</li></ul>
+<p>Example: the chance that both lie between 0.2 and 0.5 is $0.3\cdot0.3=0.09$.</p>
+{{Q:uniq}}
+<h3 id="bid2">Two bidders, sealed offers</h3>
+<p>You value a thing at $v$. The other's value is uniform on $[0,1]$, and he bids half of it. The highest bid wins and is paid.</p>
+<ol class="steps"><li>With bid $b$ you win if his value is below $2b$. The probability is $2b$.</li><li>You expect $2b(v-b)$.</li><li>Derivative: $2v-4b=0$, so $b=\tfrac v2$.</li></ol>
+<p>If he bids half of his value, half is best for you too. So <b>everybody bids half</b> is an equilibrium. Here a strategy is a whole rule: a bid for every possible value. More bidders follow in the chapter on auctions.</p>
+{{M:bid}}
+{{Q:halfq}}
+<h3 id="costs">A rival with unknown costs</h3>
+<p>Mango farms again, $P=24-Q$. Farm 1 has cost 6. Farm 2 has cost 3 or 9, each with one half, and only farm 2 knows which. Farm 1 reckons with the average quantity:</p>
+<ol class="steps"><li>Farm 2: $q_2=(24-c-q_1)/2$ for its real $c$.</li><li>Farm 1: $q_1=(18-\overline{q_2})/2$ with $\overline{q_2}=(18-q_1)/2$. So $q_1=6$.</li><li>Farm 2 produces 7.5 with low and 4.5 with high cost.</li></ol>
+{{Q:costq}}
+</section>
+
+<section id="talk">
+<h2>Can you believe what they say?</h2>
+<h3 id="signal">Signals and screens</h3>
+<p>Why not just ask? Because words cost nothing. Everybody would say "I am good". A message is believed only if the wrong type would not send it.</p>
+<ul><li><b>Signalling:</b> the one who <b>knows</b> acts. A long guarantee, a difficult course, an expensive shop.</li><li><b>Screening:</b> the one who does <b>not</b> know offers a choice, and the choice gives the type away. Insurance with a high or a low share of your own.</li></ul>
+<p>Example: a good worker is worth 50 to a firm, a weak one 30. A course teaches nothing useful, but it costs the good one 12 in effort and the weak one 28. The firm pays 50 with the certificate and 30 without. The good one takes the course: $50-12=38>30$. The weak one does not: $50-28=22<30$. The signal separates them.</p>
+<div class="key">$$\text{cost}_{\text{good}}\ \le\ \text{gain in pay}\ \le\ \text{cost}_{\text{weak}}$$</div>
+<div class="demo" id="d-sig"><h4>Which course separates?</h4><p class="hint">Change the difficulty. Too easy: all take it. Too hard: nobody does.</p><div class="body"></div></div>
+{{M:signal}}
+{{Q:sigq}}
+{{Q:screenq}}
+<adv><h3 id="hurt">Knowing more can hurt</h3><p>Alone, more information never harms you. In a game it can. P1 chooses T or B, P2 chooses L, M or R. There are two equally likely states. B with L always pays (2, 2), T always pays P1 exactly 1. P2 gets a little from M or R in one state and nothing in the other. If P2 does not know the state, L is best on average, P1 relies on it, plays B, and both get 2. If P2 learns the state, and P1 knows that, P2 is tempted by the better of M and R, P1 has to protect himself with T, and P2 gets almost nothing. The harm does not come from knowing. It comes from the other one knowing that you know.</p></adv>
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-type">Tough or soft?</h3>
+<p>A newcomer opens (O) or stays out (S). The shop owner is tough with probability 0.3: he always fights. Otherwise he is soft and gives way. Opening pays 6 against a soft and $-8$ against a tough owner. Staying out pays 0. (1) Does the newcomer open? (2) From which probability of "tough" on does he stay out?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$0.7\cdot6-0.3\cdot8=4.2-2.4=1.8>0$: he opens.</li><li>$6(1-t)-8t=0$ gives $t=\tfrac6{14}=0.43$.</li></ol><p>So a soft owner has a reason to look tough. That is reputation.</p></details>
+{{Q:p_type}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>What is the difference between imperfect and incomplete information?</summary><p>"Imperfect: I do not see a move. Incomplete: I do not know something about the player, his payoffs for example. By letting chance choose the type first, the second can be written as the first."</p></details>
+<details class="more"><summary>How can a start-up show that its product is good?</summary><p>"With something a bad product could not afford: a free test, money back, open numbers. A nice brochure can be printed by anybody."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

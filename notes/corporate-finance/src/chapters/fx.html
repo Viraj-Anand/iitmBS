@@ -1,0 +1,89 @@
+<!-- Sources: slides week 9_1, 9_2, lectures 9.1 to 9.3. Blanchard's definition of E. Own numbers. -->
+<section id="rate2">
+<h2>The price of a currency</h2>
+<h3 id="nominal">Two ways to write it</h3>
+<p>"90 rupees for a dollar" and "0.0111 dollars for a rupee" say the same. Here $E$ is the price of the <b>domestic</b> currency in foreign money: $E=\frac1{90}$ dollars per rupee. Then</p>
+<ul><li>$E$ rises: the rupee gets dearer, it <b>appreciates</b>. Example: from 90 to 85 rupees per dollar.</li><li>$E$ falls: the rupee <b>depreciates</b>. From 90 to 95 rupees per dollar. Foreign goods cost more, our goods get cheaper abroad.</li></ul>
+<p>Newspapers write it the other way round. Always ask first: price <b>of what</b> <b>in what</b>?</p>
+<p>Trades: <b>spot</b> (now), <b>forward</b> (price fixed now, exchange later), and swaps, futures and options.</p>
+{{M:nominal}}
+{{Q:dir}}
+<h3 id="realx">The real exchange rate</h3>
+<p>For trade it matters what goods cost. A bar of chocolate costs 45 rupees here and 2 dollars there. At 90 rupees per dollar ours costs 0.5 dollars: a quarter of theirs. For all goods together, with the price levels $P$ here and $P^*$ abroad:</p>
+<div class="key">$$\varepsilon=\frac{E\,P}{P^*}$$</div>
+<p>The level says little (price levels are indices), the <b>change</b> says a lot. If prices here rise by 6%, abroad by 2%, and $E$ falls by 3%, then $\varepsilon$ changes by $0.97\cdot1.06/1.02-1=+0.8\%$: our goods became slightly dearer, although the rupee fell. Averaged over all trading partners it is the <b>multilateral</b> rate.</p>
+{{M:realx}}
+{{Q:realq}}
+</section>
+
+<section id="uip">
+<h2>Interest and exchange</h2>
+<h3 id="parity">Here or abroad?</h3>
+<p>One rupee in a home bond becomes $1+i_t$. Or: change it into $E_t$ dollars, buy a foreign bond, get $E_t(1+i_t^*)$ dollars, change back at next year's rate $E^e_{t+1}$. If investors look only at the expected return, both must be equal:</p>
+<div class="key">$$1+i_t=(1+i_t^*)\,\frac{E_t}{E^e_{t+1}}\qquad i_t\approx i_t^*-\underbrace{\frac{E^e_{t+1}-E_t}{E_t}}_{\text{expected appreciation}}$$</div>
+<p>This is the <b>uncovered interest parity</b>. Rupee bonds pay 7%, dollar bonds 4%. Then the market expects that the rupee <b>loses</b> about 3%: $\frac{1.04}{1.07}-1=-2.8\%$. A high rate is no gift, it pays for the fall of the currency.</p>
+<div class="demo" id="d-uip"><h4>Send 1 lakh around the world</h4><p class="hint">Compare a home bond with a foreign one. Where does it pay to go?</p><div class="body"></div></div>
+<p>Two assumptions stand behind it: no costs of trading, and nobody cares about the risk of the exchange rate. With a <b>forward</b> contract the risk is gone, and the relation (with the forward rate instead of the expected one) is a true arbitrage: <b>covered</b> parity.</p>
+{{M:parity}}
+{{Q:exp1}}
+{{Q:carry}}
+<h3 id="realp">In real terms</h3>
+<p>Put inflation into the formula and you get $\varepsilon_t=\dfrac{1+r_t}{1+r_t^*}\,\varepsilon^e_{t+1}$. If our real rate rises, our goods and our currency become dearer today.</p>
+</section>
+
+<section id="fix">
+<h2>Fixed or flexible</h2>
+<h3 id="peg">Attack on a fixed rate</h3>
+<p>A country promises a fixed rate. If everybody believes it, $E^e=E$ and $i=i^*$: it has no interest rate of its own any more. Now markets see a 25% chance that the currency will be cut by 20% within the month. Expected change: $-5\%$. To keep the money in the country, the central bank must pay <b>5% more, each month</b>, that is 60% a year. Its choices:</p>
+<ol><li>convince the market that nothing will happen,</li><li>raise the rate a little and lose reserves,</li><li>raise it as much as needed and choke the economy,</li><li>give in and devalue.</li></ol>
+<p>So the fear alone can cause what it fears. In September <b>1992</b> traders sold pounds in masses, because Britain could not keep high rates for long. After one day with rates raised to 12% and announced 15%, it left the European Exchange Rate Mechanism.</p>
+<div class="demo" id="d-peg"><h4>Defend the currency</h4><p class="hint">You are the central bank. Choose the fear in the market and see which rate is needed.</p><div class="body"></div></div>
+{{M:peg}}
+{{Q:pegq}}
+<h3 id="oca">When does a common currency make sense?</h3>
+<p>With one currency nobody can devalue against the others. Robert Mundell: it works well (an <b>optimal currency area</b>) if at least one of these holds: the countries have <b>similar shocks</b>, or <b>wages and prices move easily</b>, or <b>people move</b> to where there is work. The states of the USA are near to it. In the euro area none of the three really holds, and in the debt crisis after 2010 countries such as Greece and Spain had a long and painful way. The gains: no exchange costs, easier comparison of prices, more competition.</p>
+<p><b>Flexible</b> rates jump a lot and are hard to steer. <b>Fixed</b> ones cost you your own interest rate and invite attacks. Most economists advise: flexible, unless you are very closely linked with the others.</p>
+{{M:oca}}
+{{Q:ocaq}}
+<adv><h3 id="tri">Three wishes, two are granted</h3><p>A fixed rate, free movement of money, and an own interest rate: at most two of the three are possible. This is the <b>impossible trinity</b>. The euro countries gave up the own rate, China for a long time the free movement, and the USA the fixed rate.</p></adv>
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-exp">An exporter waits</h3>
+<p>A firm gets 1 million dollars in a year. Today one dollar costs 90 rupees. The rupee rate is 7%, the dollar rate 4%. Which forward price for the dollar is fair? What if the bank offers 94?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>In rupees per dollar the formula turns round: $F=90\cdot\dfrac{1.07}{1.04}=92.60$.</li><li>Own construction: borrow $1/1.04=0.9615$ million dollars now, change them into 86.54 million rupees, lend at 7%: 92.60 million. The loan is paid with the million dollars.</li><li>At 94 the firm gets more than it can build itself. A trader would sell dollars forward to the bank without limit, so this offer does not last.</li></ol></details>
+{{Q:p_exp}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Turkey pays 40 percent interest. Should I invest there?</summary><p>"The market expects the currency to fall by about the difference. If it falls less, I win, if more, I lose. That is a bet on the exchange rate, not a safe gain."</p></details>
+<details class="more"><summary>Is a weak currency good or bad?</summary><p>"Good for those who export, bad for those who import, travel, or have debts in foreign money. For a country with large dollar debts it can be a disaster."</p></details>
+<details class="more"><summary>Why did the pound fall in 1992?</summary><p>"The rate was fixed at a level that needed high interest in a weak economy. Traders saw that the government would not bear it for long, and bet against it."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

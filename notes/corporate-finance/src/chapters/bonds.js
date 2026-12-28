@@ -1,0 +1,12 @@
+// share as a percentage
+const pct=(x,d=1)=>neg(x*100,d)+'%';
+const flows=(c,F,T)=>Array.from({length:T},(_,i)=>c+(i===T-1?F:0)),pvs=(a,q)=>a.map((x,i)=>x/(1+q)**(i+1)),macD=(a,q)=>{const p=pvs(a,q);return p.reduce((s,x,i)=>s+x*(i+1),0)/p.reduce((s,x)=>s+x,0)};
+/* seesaw */
+(()=>{let c=60,T=8,q=.06;const P=svg(620,240,'Present values on a beam'),m=say();
+  function draw(){const a=flows(c,1000,T),p=pvs(a,q),D=macD(a,q),s=p.reduce((x,y)=>x+y,0),X=t=>50+t/T*520,M=Math.max(...p);P.replaceChildren(S('path',{d:'M46 180H580',style:'stroke:var(--ink);stroke-width:4;fill:none'}),...p.flatMap((v,i)=>{const h=Math.max(1,v/M*135),w=Math.min(30,520/T-5);return[S('rect',{x:X(i+1)-w/2,y:178-h,width:w,height:h,class:'f-b'}),S('text',{x:X(i+1),y:22+135-h+9,'text-anchor':'middle',class:'lab'},T<13?Math.round(v):''),...(T<13||(i+1)%5===0?[S('text',{x:X(i+1),y:203,'text-anchor':'middle',class:'lab'},i+1)]:[])]}),S('path',{d:`M${X(D)} 184l-13 24h26z`,class:'f-o'}),S('text',{x:X(D),y:228,'text-anchor':'middle',class:'lab strong'},D.toFixed(2)+' years'));
+   m.textContent=`Price ${s.toFixed(2)}, maturity ${T} years, Macaulay duration ${D.toFixed(2)} years. ${c?'Higher coupons and a higher rate pull the balance point to the left.':'Without coupons the duration equals the maturity.'}`}
+  body('d-seesaw').append(row(slider('Coupon per year',0,200,10,c,v=>v,v=>{c=v;draw()}),slider('Years',2,30,1,T,v=>v,v=>{T=v;draw()}),slider('Rate',0,.15,.005,q,v=>(v*100).toFixed(1)+'%',v=>{q=v;draw()})),P,m);draw()})();
+/* shock */
+(()=>{let d=1;const B=[['1 year, zero',flows(0,1000,1)],['10 years, 8%',flows(80,1000,10)],['10 years, zero',flows(0,1000,10)],['30 years, zero',flows(0,1000,30)]],q=.06,P=svg(620,220,'Price change in percent'),m=say();
+  function draw(){const pr=(a,x)=>pvs(a,x).reduce((s,v)=>s+v,0),o=[S('path',{class:'axis',d:'M330 14V206'})],out=[];B.forEach(([n,a],i)=>{const g=pr(a,q+d/100)/pr(a,q)-1,y=26+i*46,w=Math.min(Math.abs(g)*180,230);out.push(g);o.push(S('text',{x:10,y:y+20,class:'lab'},n),S('rect',{x:g<0?330-w:330,y,width:Math.max(w,1),height:28,class:g<0?'f-o':'f-b'}),S('text',{x:g<0?338:322,y:y+20,'text-anchor':g<0?'start':'end',class:'lab strong'},(g>0?'+':'')+pct(g)))});P.replaceChildren(...o);m.textContent=`The rate goes from 6% to ${(6+d).toFixed(1)}%. The 30-year zero ${d<0?'gains':'loses'} ${Math.abs(out[3]*100).toFixed(0)}%, the one-year bond ${Math.abs(out[0]*100).toFixed(1)}%.`}
+  body('d-rate').append(row(slider('Change in basis points',-3,3,.5,d,v=>(v>0?'+':'')+neg(v*100,0),v=>{d=v;draw()})),P,m);draw()})();

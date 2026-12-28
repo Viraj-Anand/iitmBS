@@ -1,0 +1,35 @@
+<body class="land">
+<a class="skip" href="#content">Skip to the page</a>
+{{GLYPHS}}
+<header class="top"><nav aria-label="Shortcuts">{{LINKS}}</nav><button type="button" id="theme"></button></header>
+<main id="content">
+<div class="hero">
+<div class="l-in f-head"><h1>{{SITE}}</h1><p class="l-lead">{{INTRO}}</p>
+<p class="ctl l-go"><a class="btn" id="go" href="{{FIRST}}">Start the first chapter</a><a class="btn quiet" href="#chapters">See the weeks</a></p><p class="stop" id="stop" hidden></p></div>
+<section class="g-stage" aria-labelledby="gq">
+<div class="f-txt l-in"><h2 id="gq">Same return, less worry</h2><p>Drag the ball: near a corner you hold mostly that one. On the right you see what the mixture earns and how much it swings. Can you reach the edge, where nobody gets the same return with less risk?</p></div>
+<div class="f-two l-in"><svg id="ft" viewBox="0 0 440 380" role="group" aria-label="Mix bonds, shares and gold"></svg>
+<svg id="fr" viewBox="0 0 520 380" role="img" aria-label="Return against risk of your mixture"></svg></div>
+<div class="f-low l-in"><p class="l-say" id="fw" role="status"></p><div class="f-btn"><button type="button" class="btn" id="fy">Live 20 years with it</button><button type="button" class="btn quiet" id="fb">Show the best one</button></div></div>
+</section>
+</div>
+<section class="pic" aria-labelledby="pt"><h2 id="pt">What do you want to know?</h2>
+<ol class="f-book"><li><h3>What is it worth today?<span>Bring every payment back to now</span></h3><p><a href="value.html" data-c="value">Present value</a><a href="time.html" data-c="time">Now or later</a><a href="projects.html" data-c="projects">Choosing projects</a></p></li>
+<li><h3>What if rates or prices move?<span>Time makes a bond fragile</span></h3><p><a href="bonds.html" data-c="bonds">Bonds and duration</a><a href="inflation.html" data-c="inflation">Inflation and the yield curve</a></p></li>
+<li><h3>What if somebody does not pay?<span>First the bank, then the owner</span></h3><p><a href="default.html" data-c="default">Default</a><a href="leverage.html" data-c="leverage">Debt and equity</a><a href="structure.html" data-c="structure">Capital structure</a></p></li>
+<li><h3>How much risk do I want?<span>A curve that bends</span></h3><p><a href="utility.html" data-c="utility">Risk and utility</a><a href="insurance.html" data-c="insurance">Insurance</a></p></li>
+<li><h3>How do I mix?<span>What counts is how things move together</span></h3><p><a href="diversify.html" data-c="diversify">Diversification</a><a href="sharpe.html" data-c="sharpe">The best portfolio</a><a href="capm.html" data-c="capm">CAPM and beta</a><a href="factors.html" data-c="factors">Factors and efficient markets</a></p></li>
+<li><h3>What is a right worth?<span>Copy it and see what the copy costs</span></h3><p><a href="options.html" data-c="options">Options</a><a href="parity.html" data-c="parity">Put-call parity</a><a href="binomial.html" data-c="binomial">Binomial pricing</a><a href="blackscholes.html" data-c="blackscholes">Black-Scholes</a></p></li>
+<li><h3>What holds the markets together?<span>And what tears them apart</span></h3><p><a href="markets.html" data-c="markets">Markets and bubbles</a><a href="tranches.html" data-c="tranches">Safe pieces from risky loans</a><a href="fx.html" data-c="fx">Exchange rates</a><a href="crises.html" data-c="crises">Capital flows and crises</a></p></li>
+<li><h3>You do not know which it is<span>Twelve tasks from one dairy</span></h3><p><a href="run.html" data-c="run">Practice run</a></p></li></ol></section>
+<section id="chapters" aria-labelledby="ct"><div class="ch-h"><h2 id="ct">Week by week</h2>
+<div class="srch"><label for="q" class="vh">Search all topics</label><input type="search" id="q" placeholder="Search all topics" autocomplete="off" spellcheck="false"></div></div>
+<div class="all" id="all" data-n="{{TOTAL}}" hidden></div>
+<div id="res" hidden></div>
+<div id="list">
+{{LIST}}</div></section>
+</main>
+<script>const TOPICS={{TOPICS}};
+{{JS}}</script>
+</body>
+</html>

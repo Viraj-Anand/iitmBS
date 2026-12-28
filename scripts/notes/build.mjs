@@ -24,7 +24,7 @@ function courseBar(course) {
   const tabs = [
     ["Dashboard", home], ["Syllabus", `${home}#syllabus`], ["Resources", `${home}#resources`],
     ...(pyq ? [["PYQs", `${home}#pyq`]] : []),
-    ["Notes", "%R%./#chapters"], ["Reviews", `${home}#reviews`],
+    ["Notes", "%R%./"], ["Reviews", `${home}#reviews`],
     ...(course.extra_tabs || []).map((t) => [t.label, `${home}#tab-${t.id}`]),
     ...(course.tips?.length ? [["Common problems", `${home}#problems`]] : []),
   ];
@@ -66,17 +66,27 @@ for (const { slug, code } of sets) {
   fs.cpSync(ENGINE, work, { recursive: true });
   const run = spawnSync(process.execPath, ["build.js"], {
     cwd: work, encoding: "utf8",
-    env: { ...process.env, OUT: out, NOTES_HOME: `../../courses/${code.toLowerCase()}/`, NOTES_HOME_NAME: "IITMBS", NOTES_BAR: bar, NOTES_REPORT: REPORT, NOTES_THEME: "companion-theme", NOTES_CLEAN: "1" },
+    env: {
+      ...process.env, OUT: out, NOTES_HOME: `../../courses/${code.toLowerCase()}/`, NOTES_HOME_NAME: "IITMBS", NOTES_BAR: bar, NOTES_REPORT: REPORT, NOTES_THEME: "companion-theme", NOTES_CLEAN: "1",
+      NOTES_COURSE_CODE: code, NOTES_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL || "", NOTES_SUPABASE_ANON_KEY: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "",
+    },
   });
   if (run.status !== 0) {
     console.error(run.stderr || run.stdout);
     process.exit(1);
   }
+  // Each chapter's own built page has its real question count (class="qz"),
+  // counted after the engine has resolved every {{Q:key}} marker.
+  const nq = (slug) => {
+    const file = path.join(out, slug, "index.html");
+    if (!fs.existsSync(file)) return 0;
+    return (fs.readFileSync(file, "utf8").match(/class="qz/g) || []).length;
+  };
   let part = "";
   const chapters = [];
   for (const c of require(path.join(work, "src", "chapters.js"))) {
     if (c.part) part = c.part;
-    else if (c.ready) chapters.push({ slug: c.slug, title: c.title, line: c.line, part, cheat: fs.existsSync(path.join(work, "src", "chapters", `${c.slug}.sheet.js`)) && fs.readFileSync(path.join(work, "src", "chapters", `${c.slug}.html`), "utf8").includes("{{SHEET}}") });
+    else if (c.ready) chapters.push({ slug: c.slug, title: c.title, line: c.line, part, nq: nq(c.slug), cheat: fs.existsSync(path.join(work, "src", "chapters", `${c.slug}.sheet.js`)) && fs.readFileSync(path.join(work, "src", "chapters", `${c.slug}.html`), "utf8").includes("{{SHEET}}") });
   }
   // Notes that put their chapters under weeks have these pages for the whole course.
   const pages = Object.entries({ "cheat-all": "Cheat sheet", interview: "Interview", advanced: "Advanced" }).flatMap(([slug, title]) => (require(path.join(work, "src", "site.js")).weeks && fs.existsSync(path.join(out, slug)) ? [{ slug, title }] : []));
@@ -86,9 +96,9 @@ for (const { slug, code } of sets) {
   const weeks = inWeeks
     ? Object.fromEntries(inWeeks.map(([week, list]) => [week, list.map((entry) => {
       const [at, name] = entry.split("|"), [chapter, place] = at.split(":");
-      return { slug: chapter, title: name || chapters.find((c) => c.slug === chapter).title, ...(place ? { place } : {}), cheat: cheat(chapter) };
+      return { slug: chapter, title: name || chapters.find((c) => c.slug === chapter).title, ...(place ? { place } : {}), cheat: cheat(chapter), nq: chapters.find((c2) => c2.slug === chapter)?.nq || 0 };
     })]))
-    : Object.fromEntries(chapters.flatMap((c) => { const week = /^week-(\d+)$/.exec(c.slug)?.[1]; return week ? [[week, [{ slug: c.slug, title: c.title, cheat: c.cheat }]]] : []; }));
+    : Object.fromEntries(chapters.flatMap((c) => { const week = /^week-(\d+)$/.exec(c.slug)?.[1]; return week ? [[week, [{ slug: c.slug, title: c.title, cheat: c.cheat, nq: c.nq }]]] : []; }));
   fs.writeFileSync(path.join(out, "chapters.json"), JSON.stringify({ key: require(path.join(work, "src", "site.js")).key, chapters, pages, weeks }));
   fs.mkdirSync(path.dirname(stamp), { recursive: true });
   fs.writeFileSync(stamp, key);

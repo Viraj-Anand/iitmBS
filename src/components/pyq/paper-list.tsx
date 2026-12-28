@@ -130,8 +130,8 @@ export function PaperList({ papers }: { papers: CatalogPaper[] }) {
   );
 }
 
-/** Practice papers for one course, used on the course page PYQs tab. */
-export function CoursePracticePapers({ code }: { code: string }) {
+/** Practice papers for one course, used on the course page PYQs tab. `hasWeekwise` adds a Week wise choice alongside the real exam types; it opens the separate weekwise practice page since those questions are not grouped as papers here. */
+export function CoursePracticePapers({ code, hasWeekwise = false }: { code: string; hasWeekwise?: boolean }) {
   const catalog = usePyqCatalog();
   const papers = catalog ? catalog.filter((paper) => paper.code === code) : [];
   const exams = examsOf(papers);
@@ -156,7 +156,10 @@ export function CoursePracticePapers({ code }: { code: string }) {
         <h3 id="course-practice" className="font-sans text-lg font-semibold text-heading">Practice papers</h3>
         <Link href={`/practice?code=${code}`} className="-my-1.5 inline-block py-1.5 text-sm text-accent hover:underline">Open in PYQ practice</Link>
       </div>
-      <div className="mt-2.5"><ExamChoices exams={exams} value={chosen} onChange={setExam} /></div>
+      <div className="mt-2.5 flex flex-wrap items-center gap-2">
+        <ExamChoices exams={exams} value={chosen} onChange={setExam} />
+        {hasWeekwise && <Link href={`/practice/?code=${code}&exam=weekwise`} className={`${CHOICE} border-line bg-surface text-ink hover:bg-hover`}>Week wise</Link>}
+      </div>
       <div className="mt-3"><PaperList papers={shown} /></div>
     </section>
   );

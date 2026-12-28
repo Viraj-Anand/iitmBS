@@ -79,8 +79,12 @@
   const K='rl-solved-'+document.body.dataset.chapter,qs=$$('.qz'),name=q=>$('input',q).id||$('input',q).name;let done=new Set();try{done=new Set(JSON.parse(localStorage.getItem(K)||'[]'))}catch(e){}
   const bar=el('p',{class:'pg qp',role:'status'});$('#quiz')?.before(bar);
   const paint=()=>{let any=false;secs.forEach(s=>{const S0=document.getElementById($('a',s).hash.slice(1)),q=$$('.qz',S0),ok=q.length>0&&q.every(x=>done.has(name(x)));any=any||ok;s.classList.toggle('solved',ok);let t=$('.row .sr',s);if(ok&&!t)$('.row a',s).append(el('span',{class:'sr',text:', all questions solved'}));else if(!ok&&t)t.remove()});$('#prog').hidden=!any;const z=$$('#quiz .qz'),k=z.filter(x=>done.has(name(x))).length;bar.hidden=!k;bar.replaceChildren(el('i',{'aria-hidden':'true',style:`--p:${k/z.length}`}),`${k} of ${z.length} questions solved`)};
-  document.addEventListener('solved',e=>{done.add(name(e.target));try{localStorage.setItem(K,JSON.stringify([...done]))}catch(x){}paint()});
-  $('#clear').addEventListener('click',()=>{done.clear();try{localStorage.removeItem(K)}catch(e){}paint()});paint();
+  /* so these solves also count on the PYQ leaderboard; silently does nothing without a signed-in person or a configured project */
+  const syncNotes=()=>{if(!SB_URL||!COURSE)return;try{const ref=new URL(SB_URL).hostname.split('.')[0],raw=localStorage.getItem('sb-'+ref+'-auth-token');if(!raw)return;const tok=JSON.parse(raw)?.access_token;if(!tok)return;
+    const z=$$('#quiz .qz'),k=z.filter(x=>done.has(name(x))).length;
+    fetch(SB_URL+'/rest/v1/rpc/submit_notes_quiz_progress',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+tok},body:JSON.stringify({p_chapter_key:COURSE+':'+document.body.dataset.chapter,p_course_code:COURSE,p_solved:k,p_total:z.length})}).catch(()=>{})}catch(e){}};
+  document.addEventListener('solved',e=>{done.add(name(e.target));try{localStorage.setItem(K,JSON.stringify([...done]))}catch(x){}paint();syncNotes()});
+  $('#clear').addEventListener('click',()=>{done.clear();try{localStorage.removeItem(K)}catch(e){}paint();syncNotes()});paint();
 })();
 
 /* formulas shrink a little to fit narrow screens; what is still too wide can be scrolled, also with the keyboard */

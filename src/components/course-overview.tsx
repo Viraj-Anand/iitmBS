@@ -10,6 +10,7 @@ import { decodeText } from "@/lib/utils";
 import { AiExplain } from "./ai-explain";
 import { useCompanion } from "./companion-provider";
 import { noteUrl, useLastRead } from "./notes/use-last-read";
+import { useQuizProgress, weekQuizTotal } from "./notes/use-quiz-progress";
 import { TermSource } from "./page-heading";
 
 type Cal = { held?: boolean; weeks?: string; mode?: string } | undefined;
@@ -59,6 +60,7 @@ export function CourseOverview({ course, flat, notes, topics, questionWeeks, has
   const { isDone, watchedCount } = useCompanion();
   const [asking, setAsking] = useState(false);
   const at = useLastRead(useMemo(() => (notes ? [notes] : []), [notes]))[notes?.slug || ""];
+  const quizSolved = useQuizProgress(notes?.key || "", notes?.chapters || []);
   const done = watchedCount(course.code, flat.map((row) => row.key));
   const percent = flat.length ? Math.round((done / flat.length) * 100) : 0;
   const code = course.code.toLowerCase();
@@ -153,6 +155,7 @@ export function CourseOverview({ course, flat, notes, topics, questionWeeks, has
               const target = rows.find((row) => !isDone(course.code, row.key)) || rows[0];
               const here = next?.wi === wi && started;
               const chapters = (num && notes?.weeks?.[num]) || [];
+              const quiz = weekQuizTotal(chapters, quizSolved);
               const topic = num ? topics[num] || short(syllabus.get(num)) || decodeText(rows[0].t) : decodeText(week.w);
               const cheat = chapters.length === 1 && chapters[0].cheat && !cheats ? chapters[0] : null;
               return (
@@ -172,6 +175,12 @@ export function CourseOverview({ course, flat, notes, topics, questionWeeks, has
                     <span role="img" aria-label={`${seen} of ${rows.length} lectures watched`} className="mt-2.5 flex max-w-xs gap-1">
                       {rows.map((row) => <span key={row.key} className={`h-1.5 max-w-6 flex-1 rounded-full ${isDone(course.code, row.key) ? (seen === rows.length ? "bg-good" : "bg-accent") : "bg-line"}`} />)}
                     </span>
+                    {chapters.length > 0 && notes && quiz.total > 0 && (
+                      <p className="mt-1.5 flex items-center gap-2 text-xs text-muted">
+                        <span className="bar-track h-1.5 w-16"><span className="bar-fill" style={{ width: `${Math.round((quiz.done / quiz.total) * 100)}%` }} /></span>
+                        {quiz.done} of {quiz.total} questions solved
+                      </p>
+                    )}
                   </div>
                   <div className="flex flex-wrap gap-1.5 sm:justify-end">
                     {chapters.length > 0 && notes && chapters[0].slug === `week-${num}` && <a href={noteUrl(notes.slug, chapters[0].slug)} className={PILL}>Notes</a>}

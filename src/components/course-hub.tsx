@@ -310,7 +310,7 @@ export function CourseHub({ course, calendar, termName, examDates, oppes = [], e
 
   function showSection(id: string) {
     // The notes are pages of their own, with this same bar on top.
-    if (id === "notes" && notes) { window.location.href = noteUrl(notes.slug, "", "chapters"); return; }
+    if (id === "notes" && notes) { window.location.href = noteUrl(notes.slug); return; }
     setLectureListOpen(false);
     if (id === "lecture" && current) {
       setWatching(true);
@@ -487,7 +487,7 @@ export function CourseHub({ course, calendar, termName, examDates, oppes = [], e
               </div>
               <p className="mt-1 text-sm text-muted">Past quiz, end term and OPPE papers for {course.code}.</p>
               <PyqLeaderboard code={course.code} user={user} />
-              <CoursePracticePapers code={course.code} />
+              <CoursePracticePapers code={course.code} hasWeekwise={questions.weeks.length > 0} />
               <h3 className="mt-6 font-sans text-lg font-semibold text-heading">Past paper sources</h3>
               <div className="mt-3 grid gap-3 sm:grid-cols-2">
                 {pyqs.map((resource) => (

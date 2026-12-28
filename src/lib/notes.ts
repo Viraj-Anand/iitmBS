@@ -1,9 +1,9 @@
 import fs from "fs";
 import path from "path";
 
-export type NoteChapter = { slug: string; title: string; line: string; part: string; cheat?: boolean };
-/** key: prefix the pages use in localStorage, e.g. `rl-last`. */
-export type NoteSet = { slug: string; code: string; title: string; line: string; key: string; chapters: NoteChapter[]; pages?: { slug: string; title: string }[]; weeks?: Record<string, { slug: string; title: string; place?: string; cheat?: boolean }[]> };
+export type NoteChapter = { slug: string; title: string; line: string; part: string; cheat?: boolean; nq?: number };
+/** key: prefix the pages use in localStorage, e.g. `rl-last`. nq on a week's chapter: its question count, for `${key}-solved-<slug>` in localStorage. */
+export type NoteSet = { slug: string; code: string; title: string; line: string; key: string; chapters: NoteChapter[]; pages?: { slug: string; title: string }[]; weeks?: Record<string, { slug: string; title: string; place?: string; cheat?: boolean; nq?: number }[]> };
 
 let sets: NoteSet[] | null = null;
 

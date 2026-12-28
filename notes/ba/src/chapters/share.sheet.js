@@ -1,0 +1,4 @@
+const mem={rules2:'e to the worth, over the sum.',scale:'Large factor: always the best. Zero: chance.',price2:'Margin times share.',iia:'Twins take from each other.'};
+module.exports={mem,sheet:[['Market shares',[['Logit share','product j','\\frac{e^{V_j}}{\\sum_ke^{V_k}}','rules2','rules2'],['Scale','sure or not','\\mu V_j','scale','scale'],['Best price','logit','(p-c)\\beta(1-P)=1','price2','price2'],['Weak point','near twins','P_i/P_j\\text{ is fixed}','iia','iia']]]],
+mistakes:['Dividing the worths themselves.','Reading simulated shares as a sales forecast.','Adding a twin and expecting new customers.'],
+map:['Market shares',[['l','Rules','soft',[['two rules','rules2'],['scale','scale']]],['r','Play','sim',[['price','price2'],['red and blue bus','iia']]],['l','Practice','practice',[['stay at home','p-three']]]]]};

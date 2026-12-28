@@ -1,0 +1,6 @@
+/* observed bars and Poisson expectations for a movable mean */
+(()=>{const O=[14,27,28,18,9,4];let l=2.6;const p=svg(620,250,'Observed and expected counts'),m=say(),F=[1,1,2,6,24];
+  function draw(){const q=F.map((f,k)=>Math.exp(-l)*l**k/f);q.push(1-q.reduce((a,b)=>a+b,0));const E=q.map(v=>v*100),c=O.map((o,i)=>(o-E[i])**2/E[i]),x=c.reduce((a,b)=>a+b,0),Y=v=>205-v*4.1;
+    p.replaceChildren(S('path',{d:'M40 205H600',class:'axis'}),...O.flatMap((o,i)=>[S('rect',{x:58+i*92,y:Y(o),width:32,height:205-Y(o),class:'f-m'}),S('rect',{x:92+i*92,y:Y(Math.min(E[i],46)),width:32,height:205-Y(Math.min(E[i],46)),class:'f-b'}),S('text',{x:91+i*92,y:223,class:'lab','text-anchor':'middle'},i<5?i:'5 or more'),S('text',{x:91+i*92,y:242,class:'lab strong','text-anchor':'middle'},c[i].toFixed(2))]));
+    m.textContent=`Grey observed, blue expected. The numbers below are the shares of each class. Sum ${x.toFixed(2)}. ${x>9.488?'Above 9.49, the critical value for 4 degrees of freedom: this mean does not fit.':'Below 9.49: no reason to reject.'}`}
+  body('d-gof').append(row(slider('Mean of the model',.6,4,.01,l,v=>v.toFixed(2),v=>{l=v;draw()}),btn('Mean of the data',()=>{l=1.93;$('#d-gof input').value=l;$('#d-gof output').textContent='1.93';draw()})),p,m);draw()})();

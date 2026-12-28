@@ -1,0 +1,5 @@
+/* logit share and profit for a movable price */
+(()=>{let x=10000;const f=p=>{const v=5.4+(10000-p)/1000*.75,e=[v,5,4.6].map(Math.exp),s=e.reduce((a,b)=>a+b);return e.map(z=>z/s)},g=p=>(p-6000)*f(p)[0],p=svg(620,230,'Shares and profit'),m=say(),G=Array.from({length:81},(_,i)=>6000+i*100),M=Math.max(...G.map(g)),X=v=>60+(v-6000)/8000*520,Y=v=>200-v/M*150;
+  function draw(){const s=f(x);p.replaceChildren(S('path',{d:'M60 14V200H600',class:'axis'}),S('path',{d:G.map((v,i)=>(i?'L':'M')+X(v).toFixed(1)+' '+Y(g(v)).toFixed(1)).join(''),class:'c-b'}),S('circle',{cx:X(x),cy:Y(g(x)),r:7,class:'f-o'}),S('text',{x:66,y:22,class:'lab'},'profit'),...[6000,8000,10000,12000,14000].map(v=>S('text',{x:X(v),y:219,class:'lab','text-anchor':'middle'},v)));
+    m.textContent=`Shares: we ${(s[0]*100).toFixed(0)}%, rivals ${(s[1]*100).toFixed(0)}% and ${(s[2]*100).toFixed(0)}%. Profit for 1000 customers ${(g(x)).toFixed(0)} thousand rupees. ${g(x)>M*.9995?'This is the top of the hill.':x<8400?'Many customers, little profit on each.':'Fewer customers than would be best.'}`}
+  body('d-share').append(row(slider('Our price',6000,14000,100,x,v=>'₹'+v,v=>{x=v;draw()})),p,m);draw()})();

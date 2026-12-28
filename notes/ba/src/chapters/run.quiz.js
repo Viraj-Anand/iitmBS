@@ -1,0 +1,22 @@
+module.exports=({group,num,mcq,multiq,mc,multi,nm,r})=>{const code=t=>`<code>${t}</code>`,tab=(h,R)=>`<div class="scroll"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${R.map(q=>`<tr>${q.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const T=(k,q,a,tol,h,w)=>nm(k,[[a]],x=>({q,a:x,tol,h,w:w||[[-9e9,'']],s:'Open the solution below to see each step.'}));
+group('Compute');
+num('p-value and level','t2',[[.032,.05],[.2,.1],[.004,.01]],(p,a)=>({q:`<p>${code('CHISQ.TEST')} returns ${p}, and your level is ${a}. Type 1 if you reject independence, 0 if not.</p>`,a:p<a?1:0,w:[[p<a?0:1,'Reject if the p-value is below the level.']],h:'Compare the two numbers.',s:`<p>${p} is ${p<a?'below':'above'} ${a}.</p>`}));
+group('Understand');
+mcq('Two slopes','t7','Alone the price has the slope −4.6, with adverts and rain −2.9. Which do you use for "What if we only raise the price?"',[['−2.9',1,'Right. Adverts and rain stay as they are.'],['−4.6',0,'It includes the effect of fewer adverts.'],['The mean of both',0,'It answers no question.'],['Neither, they contradict each other',0,'They answer two different questions.']],'What else changed in dear weeks?','The partial slope holds the others fixed.');
+multiq('Before the first model','order','What do you check first?',[['Gaps and impossible values',1],['Which columns are numbers and which are categories',1],['A plot of the target against each variable',1],['The adjusted R²',0],['The third decimal of the coefficients',0]],'What can go wrong before any model?','Models come after looking.');
+
+T('t1','What is the coefficient of variation? Three decimals.',.2267,.0011,'Standard deviation over mean.',[[.2229,'Use the sample form, STDEV.S.']]);
+T('t2','What is the statistic? Two decimals.',1.697,.011,'Row sums 17 and 13, column sums 10 and 20.',[[.193,'That is the p-value.']]);
+T('t3','What is the slope? Two decimals.',-4.625,.011,'Sales on price, not the other way round.',[[585.82,'That is the intercept.'],[4.625,'Demand falls.']]);
+T('t4','What is the elasticity? Two decimals.',1.452,.011,'Predicted demand at 75: about 239.');
+T('t5','What is the best price for profit? One decimal.',78.326,.06,'Halfway between cost and satiating price.',[[63.326,'That is the price for revenue.']]);
+T('t6','What is the elasticity? Two decimals.',1.5525,.006,'Slope of the logarithms, sign turned.');
+T('t7','What is the slope of the price? Two decimals.',-2.907,.006,'Three variables in one regression.',[[-4.625,'That is the slope without the others.']]);
+T('t8','How many cakes? One decimal.',32.659,.06,'The coefficient of rain.',[[-32.659,'Give a positive number.']]);
+T('t9','What is the VIF? Two decimals.',2.051,.006,'Explain the price by the other two.',[[28.31,'Do not use the R² of the main model.']]);
+T('t10','At which price is the chance one half? One decimal.',84.0,.11,'Where is z = 0?');
+T('t11','What is the recall for good weeks? Two decimals.',.95,.001,'Found good weeks over all good weeks.',[[1,'That is the precision.']]);
+T('t12','What is the largest income?',12500,.5,'Try the corners. Which limits bind?');
+mc('fn','You have the statistic 9.2 with 4 degrees of freedom and want the p-value. Which function?',[['CHISQ.DIST.RT(9.2, 4)',1,'Right. It gives 0.056.'],['CHISQ.INV.RT(9.2, 4)',0,'That turns a probability into a critical value.'],['CHISQ.TEST(9.2, 4)',0,'That needs two tables of counts.'],['T.DIST.2T(9.2, 4)',0,'That is for t.']],'DIST: from value to probability. INV: back.','RT means the right tail.');
+};

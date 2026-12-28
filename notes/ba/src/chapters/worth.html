@@ -1,0 +1,91 @@
+<!-- Sources: lecture 11.2, slides Conjoint_analysis-Regression (dummy coding, part-worths, importance). Data own. -->
+<section id="reg">
+<h2>Conjoint is a regression</h2>
+<h3 id="code">Levels become dummies</h3>
+<p>Coffee machines with three attributes: brand (Alba, Fina, Nero), price (₹8000, 10 000, 12 000) and milk (frother or none). A person rates all $3\cdot3\cdot2=18$ profiles from 0 to 10. The rating is $y$, the levels are 0 and 1 columns, one fewer than levels for each attribute.</p>
+<pre data-py><code>import numpy as np
+import pandas as pd
+import statsmodels.formula.api as smf
+from itertools import product
+rng = np.random.default_rng(4)
+d = pd.DataFrame(product(['Nero', 'Alba', 'Fina'], [12000, 10000, 8000], ['none', 'frother']),
+                 columns=['brand', 'price', 'milk'])
+true = (2 + d.brand.map({'Nero': 0, 'Alba': 1.5, 'Fina': 0.6})
+        + d.price.map({12000: 0, 10000: 1.8, 8000: 3}) + 1.5 * (d.milk == 'frother'))
+d['rating'] = (true + rng.normal(0, 0.3, 18)).round(1)
+m = smf.ols("rating ~ C(brand, Treatment('Nero')) + C(price, Treatment(12000)) + C(milk, Treatment('none'))", d).fit()
+print([round(float(b), 2) for b in m.params], 'R2', round(m.rsquared, 3), 'residual df', int(m.df_resid))</code></pre>
+<pre class="out"><code>[1.74, 1.52, 0.67, 3.0, 1.93, 1.9] R2 0.972 residual df 12</code></pre>
+<p>The order is: intercept, Alba, Fina, ₹8000, ₹10 000, frother. For the rest of the chapter we use the round values behind the data:</p>
+<div class="key">$$\hat y=2+1.5\,\text{Alba}+0.6\,\text{Fina}+3\,p_{8000}+1.8\,p_{10000}+1.5\,\text{frother}$$</div>
+{{M:code}}
+{{Q:dum}}
+{{Q:resid}}
+<h3 id="part">Part-worths and total worth</h3>
+<p>A coefficient is the <b>part-worth</b> (part utility) of its level. The level without a column is the base and has the part-worth 0. That does not mean that it is worthless. It is only the zero of the scale.</p>
+<p>Total worth of a profile: intercept plus the part-worths. Alba, ₹10 000, frother: $2+1.5+1.8+1.5=6.8$. Fina, ₹8000, none: $2+0.6+3=5.6$.</p>
+<div class="demo" id="d-worth"><h4>Build a machine</h4><p class="hint">Choose the levels, and change what a frother is worth.</p><div class="body"></div></div>
+<div class="warn">If the answers are <b>ranks</b> with 1 as the best, a good level gets a negative coefficient. Turn the ranks round first, for example 19 minus rank for 18 profiles.</div>
+{{M:part}}
+{{Q:total}}
+{{Q:base}}
+{{Q:ranks}}
+</section>
+
+<section id="imp">
+<h2>What counts most?</h2>
+<h3 id="rng">Importance of an attribute</h3>
+<p>The range of an attribute is its largest part-worth minus its smallest. Do not forget the 0 of the base.</p>
+<div class="key">$$\text{importance}=\frac{\text{range of the attribute}}{\text{sum of all ranges}}$$</div>
+<div class="scroll"><table><thead><tr><th>Attribute</th><th>part-worths</th><th>range</th><th>importance</th></tr></thead><tbody><tr><td>brand</td><td>0, 0.6, 1.5</td><td>1.5</td><td>25%</td></tr><tr><td>price</td><td>0, 1.8, 3</td><td>3</td><td>50%</td></tr><tr><td>milk</td><td>0, 1.5</td><td>1.5</td><td>25%</td></tr></tbody></table></div>
+<p>With negative values the range counts from the lowest to the highest: part-worths 0, −2 and 1 give $1-(-2)=3$. The choice of the base changes the coefficients, but not the ranges.</p>
+<p>Importance depends on the levels you showed. Had the prices gone from ₹9900 to ₹10 100, price would look unimportant.</p>
+{{M:rng}}
+{{Q:range}}
+{{Q:impq}}
+{{Q:levels}}
+<h3 id="wtp">What is it worth in money?</h3>
+<p>From ₹12 000 to 8000 the worth rises by 3. So one point is about $4000/3=1333$ rupees, and the frother with its 1.5 points is worth ₹2000 to this person. If building it in costs ₹900, it pays. The value of a point is not the same over the whole range: between 12 000 and 10 000 it is $2000/1.8=1111$.</p>
+{{M:wtp}}
+{{Q:wtp}}
+<adv><h3 id="eff">Another way of coding</h3><p>In effects coding the part-worths of each attribute add up to 0. For price: 1.4, 0.2, −1.6. Now the zero is the average level, which is easier to explain. Ranges, importances and total worths do not change. Take care when you average people: one loves Alba, another hates it, and the mean says "the brand does not matter". Calculate the part-worths for each person, or use a hierarchical Bayes model.</p></adv>
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-app">A streaming plan</h3>
+<p>Output: intercept 3, HD 1.2, 4K 2 (base SD), no adverts 2.5 (base with adverts), price ₹299 −1 and ₹399 −2.5 (base ₹199). Which plan has the highest worth? Which attribute counts most? Is 4K without adverts for ₹399 better than SD without adverts for ₹199?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Best: 4K, no adverts, ₹199: $3+2+2.5=7.5$.</li><li>Ranges: picture 2, adverts 2.5, price 2.5. Sum 7. Adverts and price share the first place with 35.7% each, picture has 28.6%.</li><li>4K for ₹399: $3+2+2.5-2.5=5$. SD for ₹199: $3+2.5=5.5$. The simple plan wins.</li></ol></details>
+{{Q:p_app}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>The brand has an importance of 40%. What does that mean?</summary><p>"Among the levels we showed, switching from the weakest to the strongest brand moves the worth by 40% of everything the attributes can move. With other levels the number would be different, so I would not quote it alone."</p></details>
+<details class="more"><summary>How do you check a conjoint result?</summary><p>"I keep one or two choice tasks out of the estimation and see whether the model predicts them. And the signs must make sense: a higher price should not raise the worth."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

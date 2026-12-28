@@ -1,0 +1,5 @@
+/* five points and a line with two sliders */
+(()=>{const xs=[10,12,14,16,18],ys=[205,178,165,138,114];let b=-6,a=165;const p=svg(620,270,'Points and a line'),m=say(),X=v=>60+(v-8)*45,Y=v=>250-(v-80)*1.5,cl=v=>Math.max(6,Math.min(262,v));
+  function draw(){const f=x=>a+b*(x-14),e=xs.map((x,i)=>ys[i]-f(x)),s=e.reduce((q,v)=>q+v*v,0);p.replaceChildren(S('path',{d:'M60 10V250H600',class:'axis'}),...xs.map((x,i)=>S('path',{d:`M${X(x)} ${cl(Y(ys[i]))}V${cl(Y(f(x)))}`,class:'c-o'})),S('path',{d:`M${X(9)} ${cl(Y(f(9)))}L${X(19)} ${cl(Y(f(19)))}`,class:'c-b'}),...xs.map((x,i)=>S('circle',{cx:X(x),cy:Y(ys[i]),r:6,class:'f-b'})),...xs.map(x=>S('text',{x:X(x),y:267,class:'lab','text-anchor':'middle'},x)));
+    m.textContent=`Line: ${neg(a-14*b,1)} ${b<0?'−':'+'} ${Math.abs(b).toFixed(1)} · price. Sum of squares ${s.toFixed(1)}. ${s<45.7?'You found it. No line does better.':s<150?'Very close.':'The best possible is 45.6.'}`}
+  const A=slider('Slope',-20,5,.1,b,v=>neg(v,1),v=>{b=v;draw()}),B=slider('Height at price 14',100,220,1,a,v=>v,v=>{a=v;draw()});body('d-line').append(row(A,B,btn('Show the best line',()=>{b=-11.1;a=160;A.set(b);B.set(a);draw()})),p,m);draw()})();

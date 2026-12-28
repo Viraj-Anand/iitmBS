@@ -1,0 +1,85 @@
+<!-- Sources: lectures 4.1 to 4.3 and 5.1, slides Demand response curve, formula sheet W4. The course writes elasticity as a positive number and measures percent changes from the first price. Data own. -->
+<section id="curve">
+<h2>How price moves demand</h2>
+<h3 id="four">The demand response curve</h3>
+<p>The demand response curve $D(p)$ says how much <b>one seller</b> sells at the price $p$. The demand curve of economics speaks about a whole market. The usual assumptions: $D$ is never negative, it has no jumps and no corners, and it falls when the price rises.</p>
+<h3 id="lin">The linear curve</h3>
+<div class="key">$$D(p)=D_0-m\,p\qquad p_{sat}=\frac{D_0}{m}$$</div>
+<p>$D_0$ is the <b>market size</b>, the demand at the price 0. $m$ is the slope, written as a positive number. At the <b>satiating price</b> nobody buys any more.</p>
+<p>Example for the whole chapter: a stall sells juice with $D(p)=1200-40p$. Market size 1200, satiating price $1200/40=30$. Each rupee more costs 40 glasses.</p>
+{{M:lin}}
+{{Q:sat}}
+{{Q:two}}
+</section>
+
+<section id="elast">
+<h2>Elasticity</h2>
+<h3 id="el">Percent against percent</h3>
+<p>The slope depends on the units: rupees or dollars, glasses or litres. Elasticity does not.</p>
+<div class="key">$$\epsilon=-\frac{(D_2-D_1)/D_1}{(p_2-p_1)/p_1}\qquad\text{linear curve: }\epsilon(p)=\frac{m\,p}{D(p)}$$</div>
+<p>An elasticity of 2 means: 1% more price, 2% less demand. The minus sign makes the number positive. Some books leave it out and write −2.</p>
+<p>At $p=12$: $D=720$, so $\epsilon=40\cdot12/720=0.67$. From 12 to 15 rupees: demand falls from 720 to 600, that is 16.7%, the price rises by 25%. $16.7/25=0.67$ again. On a straight line both ways give the same if you measure from the first price.</p>
+<div class="scroll"><table><thead><tr><th>$\epsilon$</th><th>Name</th><th>Raise the price a little</th></tr></thead><tbody><tr><td>below 1</td><td>inelastic</td><td>revenue rises</td></tr><tr><td>1</td><td>unit elastic</td><td>revenue is at its maximum</td></tr><tr><td>above 1</td><td>elastic</td><td>revenue falls</td></tr></tbody></table></div>
+<div class="demo" id="d-el"><h4>Walk along the line</h4><p class="hint">The area of the rectangle is the revenue.</p><div class="body"></div></div>
+<p>On a line the elasticity runs from 0 (price 0) to infinity (satiating price). It is 1 exactly in the middle, here at 15.</p>
+{{M:el}}
+{{Q:point}}
+{{Q:arc}}
+{{Q:rev}}
+<h3 id="use">What makes demand elastic?</h3>
+<p>Substitutes nearby, a large share of the budget, and time. Petrol hardly reacts within a week, but over years people buy other cars. So the long-term elasticity is usually the larger one. Durable goods can be the exception: a purchase can be put off for a while, not for ever.</p>
+{{M:use}}
+{{Q:time}}
+<adv><h3 id="cross">Two products: cross elasticity</h3><p>If another product changes its price $q$, look at $\epsilon_{x}=\frac{\Delta D/D}{\Delta q/q}$, now without the minus sign. Positive: substitutes, like tea and coffee. Negative: complements, like printers and ink. For a pricing decision with several own products you need the whole table of elasticities, because a cheaper tea may eat the sales of your coffee.</p></adv>
+</section>
+
+<section id="const">
+<h2>Constant elasticity</h2>
+<h3 id="ce">A curve with one elasticity</h3>
+<div class="key">$$D(p)=C\,p^{-\epsilon}\qquad R(p)=C\,p^{1-\epsilon}$$</div>
+<p>$C$ is the demand at the price 1. If the price doubles, demand is divided by $2^\epsilon$, wherever you start. This curve has no market size and no satiating price: demand never reaches 0, and for prices near 0 it grows without limit.</p>
+<p>Example: at ₹10 you sell 800, and $\epsilon=1.5$. Then $C=800\cdot10^{1.5}=25298$, and at ₹20 demand is $800/2^{1.5}=283$.</p>
+<p>So with $\epsilon\lt1$ revenue rises with every price increase, with $\epsilon\gt1$ it rises with every decrease. A price with maximum revenue does not exist. That is a hint that the model holds only near the prices you have tried.</p>
+{{M:ce}}
+{{Q:c}}
+{{Q:dbl}}
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-line">Two prices, one line</h3>
+<p>At ₹20 a shop sells 300 pens, at ₹25 it sells 240. Assume a straight line. Find $m$, the market size, the satiating price and the elasticity at ₹20.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$m=(300-240)/(25-20)=12$.</li><li>$D_0=300+12\cdot20=540$.</li><li>$p_{sat}=540/12=45$.</li><li>$\epsilon(20)=12\cdot20/300=0.8$. Inelastic: a little more price brings more revenue.</li></ol></details>
+{{Q:p_line}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Should we raise the price by 5%?</summary><p>"With an elasticity of 0.8 demand falls by about 4%, so revenue rises by nearly 1%, and we also save the cost of the pieces we no longer make. I would check how the competitors react and test it in a few places first."</p></details>
+<details class="more"><summary>How do you measure elasticity?</summary><p>"Best with a price test. Old sales data are tempting but dangerous: prices were often raised when demand was strong, and then demand seems to like high prices."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

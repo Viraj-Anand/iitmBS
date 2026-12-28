@@ -1,0 +1,109 @@
+<!-- Sources: lectures 2.1 to 2.6, slides Distribution fitting, notes Kurtosis and Identifying distributions; Law, Simulation Modeling, for the Lexis ratio. Data own. -->
+<section id="models">
+<h2>A shape for the data</h2>
+<h3 id="why">Why fit a distribution?</h3>
+<p>You measured 200 waiting times. What is the chance that somebody waits longer than anyone you have seen? The raw data cannot answer that. A <b>distribution</b> can: it is a formula for how likely each value is.</p>
+<div class="scroll"><table><thead><tr><th>Way</th><th>What you use</th><th>Weak point</th></tr></thead><tbody>
+<tr><td>trace</td><td>the measured values themselves</td><td>only repeats the past</td></tr>
+<tr><td>empirical distribution</td><td>steps built from the data</td><td>nothing outside the measured range</td></tr>
+<tr><td>fitted distribution</td><td>a known formula with estimated parameters</td><td>the shape has to be right</td></tr>
+</tbody></table></div>
+{{M:why}}
+{{Q:ways}}
+<h3 id="five">Five shapes to know</h3>
+<div class="scroll"><table><thead><tr><th>Name</th><th>Typical for</th><th>Mean</th><th>Variance</th></tr></thead><tbody>
+<tr><td>uniform on $[a,b]$</td><td>all values equally likely</td><td>$(a+b)/2$</td><td>$(b-a)^2/12$</td></tr>
+<tr><td>normal $(\mu,\sigma)$</td><td>sums of many small effects</td><td>$\mu$</td><td>$\sigma^2$</td></tr>
+<tr><td>exponential $(\lambda)$</td><td>time until the next event</td><td>$1/\lambda$</td><td>$1/\lambda^2$</td></tr>
+<tr><td>Poisson $(\lambda)$</td><td>number of events in a period</td><td>$\lambda$</td><td>$\lambda$</td></tr>
+<tr><td>binomial $(n,p)$</td><td>successes in $n$ trials</td><td>$np$</td><td>$np(1-p)$</td></tr>
+</tbody></table></div>
+<div class="key">$$P(X=k)=\frac{e^{-\lambda}\lambda^k}{k!}\ \text{(Poisson)}\qquad P(X\gt t)=e^{-\lambda t}\ \text{(exponential)}$$</div>
+<p>Uniform, normal and exponential are <b>continuous</b>: any value in a range. Poisson and binomial are <b>discrete</b>: they count. The binomial is symmetric only for $p=\frac12$, which some books call the standard binomial.</p>
+{{M:five}}
+{{Q:pois}}
+{{Q:expo}}
+</section>
+
+<section id="clues">
+<h2>Clues from the numbers</h2>
+<h3 id="cv">Four numbers narrow it down</h3>
+<div class="demo" id="d-dist"><h4>Which shape is it?</h4><p class="hint">Draw samples and compare the four numbers.</p><div class="body"></div></div>
+<ul>
+<li><b>Mean and median</b> close together: probably symmetric. Mean clearly above the median: a long tail to the right.</li>
+<li><b>Coefficient of variation</b> $cv=s/\bar x$: about 1 for the exponential.</li>
+<li><b>Lexis ratio</b> $s^2/\bar x$ for counts: about 1 for the Poisson, below 1 for the binomial.</li>
+<li><b>Skewness</b>: 0 for symmetric shapes, 2 for the exponential, negative for a tail to the left.</li>
+</ul>
+<pre data-py><code>import numpy as np
+from scipy import stats
+wait = np.array([1, 2, 2, 3, 4, 5, 7, 9, 14, 23])
+print('mean', wait.mean(), 'median', np.median(wait))
+print('cv', round(wait.std(ddof=1) / wait.mean(), 2))
+print('skewness', round(stats.skew(wait), 2))</code></pre>
+<pre class="out"><code>mean 7.0 median 4.5
+cv 0.98
+skewness 1.41</code></pre>
+<p>The mean lies above the median, the cv is close to 1 and the skewness is positive. Exponential is a good first guess for these waiting times.</p>
+{{M:cv}}
+{{Q:skew}}
+{{Q:lexis}}
+<h3 id="kurt">Kurtosis: the tails</h3>
+<p>Kurtosis measures how heavy the tails are. The normal distribution has 3. Above 3 there are more extreme values than in a normal distribution, below 3 fewer. It says little about the peak. Many programs print the <b>excess</b>, that is kurtosis minus 3. Check which one you see.</p>
+{{M:kurt}}
+{{Q:kurt}}
+</section>
+
+<section id="plots">
+<h2>Guess, estimate, compare</h2>
+<h3 id="est">Estimate the parameters</h3>
+<p>After the shape come its parameters. The usual method is <b>maximum likelihood</b>: take the values under which the data you have seen would be most likely. For the shapes above that gives simple rules.</p>
+<div class="key">$$\text{Poisson: }\hat\lambda=\bar x\qquad\text{exponential: }\hat\lambda=1/\bar x\qquad\text{normal: }\hat\mu=\bar x$$</div>
+{{M:est}}
+{{Q:est}}
+<h3 id="qq">Q-Q plot and P-P plot</h3>
+<p>A <b>Q-Q plot</b> draws the quantiles of the data against the quantiles of the fitted distribution. If the shape is right, the points lie near the line $y=x$. Many programs compare with the <i>standard</i> normal: then the points still lie on a straight line, but its slope is the spread and its height the mean.</p>
+<ul><li>The Q-Q plot shows differences in the <b>tails</b> clearly.</li><li>The P-P plot compares cumulative probabilities and shows differences in the <b>middle</b>.</li></ul>
+{{M:qq}}
+{{Q:qq}}
+<adv><h3 id="ks">Without bins: Kolmogorov and Smirnov</h3><p>The chi-square test of the next chapter needs bins. The Kolmogorov-Smirnov test does not. It takes the largest vertical distance $D$ between the steps of the data and the cumulative curve of the model. A warning: the usual table is only valid if the parameters were not estimated from the same data. If they were, the true p-value is smaller than the printed one. Lilliefors tables or a simulation repair that.</p></adv>
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-calls">A quiet hour</h3>
+<p>A hotline gets 3 calls per hour on average. What is the chance of at most one call in an hour? And what is the chance that the next call comes only after 30 minutes or more?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Count per hour: Poisson with $\lambda=3$. $P(0)+P(1)=e^{-3}(1+3)=0.199$.</li><li>Waiting time: exponential with 3 per hour. Half an hour: $e^{-3\cdot0.5}=e^{-1.5}=0.223$.</li></ol></details>
+{{Q:p_calls}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>How do you find out which distribution fits?</summary><p>"I look at the histogram, then at mean, median, spread and skewness. I think about where the data come from: counts, times, sums. Then I estimate the parameters, draw a Q-Q plot and test the fit."</p></details>
+<details class="more"><summary>When would you not fit a distribution?</summary><p>"When I have very many values and only need what happens inside their range. Then the empirical distribution is safer than a wrong formula."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

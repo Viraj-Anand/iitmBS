@@ -1,0 +1,5 @@
+/* bars with a movable start of the axis */
+(()=>{const D=[['Q1',480],['Q2',500],['Q3',520],['Q4',540]];let z=460;const p=svg(620,260,'Four bars'),m=say();
+  function draw(){const Y=v=>222-(v-z)/(560-z)*190;p.replaceChildren(S('path',{d:'M60 20V222H600',class:'axis'}),S('text',{x:52,y:226,class:'lab','text-anchor':'end'},z),S('text',{x:52,y:34,class:'lab','text-anchor':'end'},560),...D.flatMap(([n,v],i)=>[S('rect',{x:95+i*125,y:Y(v),width:80,height:222-Y(v),class:i===3?'f-b':'f-m'}),S('text',{x:135+i*125,y:Y(v)-7,class:'lab strong','text-anchor':'middle'},v),S('text',{x:135+i*125,y:244,class:'lab','text-anchor':'middle'},n)]));
+    const k=(540-z)/(480-z),f=(k-1)/.125;m.textContent=`The last bar is ${k.toFixed(k<10?2:0)} times as long as the first. The value is 1.13 times as large. Lie factor ${f.toFixed(1)}. ${z===0?'Honest.':f>3?'The picture tells another story than the numbers.':'Still close to the truth.'}`}
+  body('d-axis').append(row(slider('Axis starts at',0,475,5,z,v=>v,v=>{z=v;draw()})),p,m);draw()})();

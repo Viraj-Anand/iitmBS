@@ -1,0 +1,101 @@
+<!-- Sources: lectures 9.1 to 9.4, slides DEA-RRM (dual, target inputs and outputs). Data own. -->
+<section id="peers">
+<h2>Learn from the peers</h2>
+<h3 id="ref">Who beats you?</h3>
+<p>DEA does more than give marks. The dual of the program gives each unit $l$ one number $\lambda_l\ge0$. For an efficient unit usually only its own is above 0. For an inefficient unit those with $\lambda_l\gt0$ are its <b>peers</b>, also called the reference set: efficient units with a similar mix.</p>
+<p>For branch D of the last two chapters: $\lambda_B=0.788$, $\lambda_C=0.212$, all others 0. A mix of B and C beats D.</p>
+<div class="key">$$\text{target input}_i=\sum_l\lambda_l I_{il}\qquad\text{target output}_j=\sum_l\lambda_l O_{jl}$$</div>
+<ol class="steps"><li>Staff: $0.788\cdot3+0.212\cdot6=3.64$ instead of 5.</li><li>Rent: $0.788\cdot5+0.212\cdot2=4.36$ instead of 6.</li><li>Output: $0.788+0.212=1$, as before.</li></ol>
+<p>This is again the point where the ray meets the frontier.</p>
+<div class="warn">Read the question: which side stays? The sums above keep the output and cut the inputs. If the unit keeps its <b>input</b> and should make more, divide the mixed outputs by the efficiency: $\frac{1}{\theta}\sum_l\lambda_lO_{jl}$. For D that is $1/0.727=1.375$ times the present orders.</div>
+<div class="demo" id="d-target"><h4>Mix the peers</h4><p class="hint">Change the two shares. Which mix keeps the output and needs least?</p><div class="body"></div></div>
+{{M:ref}}
+{{Q:target}}
+{{Q:save}}
+<h3 id="dualp">The program behind it</h3>
+<div class="key">$$\begin{aligned}\min\ &\theta\\ &\sum_l\lambda_lI_{il}\le\theta\,I_{ik}&&\text{for each input }i\\ &\sum_l\lambda_lO_{jl}\ge O_{jk}&&\text{for each output }j\\ &\lambda_l\ge0\end{aligned}$$</div>
+<p>In words: find a mix of real units that makes at least as much as unit $k$, with the smallest possible share $\theta$ of its inputs. By strong duality $\theta$ equals the efficiency. In a spreadsheet you need not solve it again. The $\lambda$ stand in the sensitivity report as shadow prices of the rows of the units.</p>
+{{M:dualp}}
+{{Q:nonzero}}
+{{Q:eff}}
+</section>
+
+<section id="multi">
+<h2>Several inputs and outputs</h2>
+<h3 id="five">Five branches</h3>
+<div class="scroll"><table><thead><tr><th></th><th>staff</th><th>rent</th><th>orders</th><th>new customers</th></tr></thead><tbody><tr><td>North</td><td>5</td><td>12</td><td>60</td><td>20</td></tr><tr><td>South</td><td>8</td><td>10</td><td>90</td><td>18</td></tr><tr><td>East</td><td>7</td><td>14</td><td>70</td><td>30</td></tr><tr><td>West</td><td>6</td><td>9</td><td>62</td><td>26</td></tr><tr><td>Port</td><td>9</td><td>16</td><td>88</td><td>24</td></tr></tbody></table></div>
+<pre data-py><code>import numpy as np
+from scipy.optimize import linprog
+names = ['North', 'South', 'East', 'West', 'Port']
+I = np.array([[5, 12], [8, 10], [7, 14], [6, 9], [9, 16]])
+O = np.array([[60, 20], [90, 18], [70, 30], [62, 26], [88, 24]])
+for k, name in enumerate(names):
+    r = linprog(np.r_[1, np.zeros(5)],                       # theta, then the lambdas
+                A_ub=np.r_[np.c_[-I[k], I.T], np.c_[[0, 0], -O.T]],
+                b_ub=np.r_[0, 0, -O[k]])
+    lam = r.x[1:]
+    peers = {n: float(v.round(3)) for n, v in zip(names, lam) if v > 1e-6}
+    print(f'{name:6}{r.fun:.3f}', peers, 'inputs', (lam @ I).round(2), 'outputs', (lam @ O).round(2))</code></pre>
+<pre class="out"><code>North 1.000 {'North': 1.0} inputs [ 5. 12.] outputs [60. 20.]
+South 1.000 {'South': 1.0} inputs [ 8. 10.] outputs [90. 18.]
+East  0.989 {'West': 1.154} inputs [ 6.92 10.38] outputs [71.54 30.  ]
+West  1.000 {'West': 1.0} inputs [6. 9.] outputs [62. 26.]
+Port  0.848 {'North': 0.682, 'South': 0.475, 'West': 0.069} inputs [ 7.63 13.56] outputs [88. 24.]</code></pre>
+<p>North, South and West are efficient. Port has 84.8%: a mix of its three peers makes the same with 7.63 staff and a rent of 13.56.</p>
+{{M:five}}
+{{Q:port}}
+<h3 id="sl">When something is left over</h3>
+<p>East has 98.9% and the single peer West, 1.154 times. Look closely at the target: rent 10.38, although shrinking all inputs to 98.9% would only ask for 13.85. And 71.5 orders instead of 70. The differences are <b>slack</b>. So the full advice for East is: first shrink both inputs by 1.1%, then save 3.46 more on rent. And even so more orders are possible.</p>
+<p>A unit is really efficient only if $\theta=1$ <b>and</b> all slack is 0.</p>
+{{M:sl}}
+{{Q:slack}}
+</section>
+
+<section id="plan">
+<h2>From numbers to a plan</h2>
+<h3 id="adv2">What you may and may not say</h3>
+<ul><li>Save the same output with less (input side), or get more from the same (output side). For East and Port the output side suits if staff cannot be sent home.</li><li>With constant returns to scale the possible growth is $1/\theta$. Port could make $1/0.848=1.18$ times as much.</li><li>The peers are real. Visit them and see what they do differently.</li><li>A target is no order. Perhaps Port has a harbour full of trucks in front of the door, and nobody wrote that into the table.</li></ul>
+{{M:adv2}}
+{{Q:grow}}
+{{Q:ask}}
+<adv><h3 id="malm">Better, or did the others get worse?</h3><p>With data from two years the Malmquist index splits a change into two factors: has the unit come closer to the frontier (catching up), and has the frontier itself moved (progress of the whole field)? A unit can rise from 0.80 to 0.85 although it did nothing, because the best ones became weaker.</p><h3 id="two2">Why the scores?</h3><p>To explain the scores by outside factors, people often regress them on location or age. Take care: the scores depend on each other and end at 1, so the usual standard errors are wrong. A bootstrap made for DEA is the accepted way.</p></adv>
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-lam">Targets from the dual</h3>
+<p>Clinic V uses 28 nurses and 60 beds for 900 patients. The dual weights are 0.5 for clinic R (12, 40, 800) and 0.4 for clinic T (20, 25, 1250), the rest 0. What are the targets? How efficient is V?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Nurses: $6+8=14$. Beds: $20+10=30$. Patients: $400+500=900$.</li><li>Nurses fall to $14/28=50\%$, beds to $30/60=50\%$.</li><li>Both shares agree, so there is no slack and the efficiency is 0.50. If they differ, the <b>larger</b> one counts.</li></ol></details>
+{{Q:p_lam}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>A branch has 70%. Do we cut 30% of the staff?</summary><p>"No. The number says that similar branches need less. First I check the data, then what the peers do differently, and whether something important is missing in the model. Only then do we agree on a target, step by step."</p></details>
+<details class="more"><summary>What does DEA not see?</summary><p>"Errors in the data, luck, and everything that is not in the table, such as quality. It treats every distance to the best as waste."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

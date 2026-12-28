@@ -1,0 +1,103 @@
+<!-- Sources: lecture 5.7, slides Operations Research, notes Primal-Dual. Data own. -->
+<section id="model">
+<h2>The best plan under limits</h2>
+<h3 id="parts">Variables, objective, constraints</h3>
+<p>A bakery makes cakes ($x$) and breads ($y$) for tomorrow. A cake brings ₹60, a bread ₹40.</p>
+<div class="key">$$\begin{aligned}\max\ &60x+40y\\ &x+y\le50&&\text{(places in the oven)}\\ &2x+y\le80&&\text{(kg of flour)}\\ &x\le35&&\text{(cakes that can be sold)}\\ &x,y\ge0\end{aligned}$$</div>
+<ul><li><b>Decision variables:</b> what you may choose. Here 2.</li><li><b>Objective:</b> one number to make large or small.</li><li><b>Constraints:</b> the limits. Here 3. The conditions $x,y\ge0$ are normally counted separately. Read the question carefully.</li></ul>
+<p>Everything must be <b>linear</b>: no $x^2$, no $xy$, no "if". That is why the price problem of the last chapter is no linear program: $p\cdot D(p)$ contains $p^2$.</p>
+{{M:parts}}
+{{Q:count}}
+{{Q:linear}}
+<h3 id="corner">The best plan stands in a corner</h3>
+<p>The allowed plans form an area with straight edges. Move a line of equal income outwards. The last point it touches is a corner.</p>
+<div class="demo" id="d-lp"><h4>Push the line outwards</h4><p class="hint">Change the income from a cake. Which corner wins?</p><div class="body"></div></div>
+<ol class="steps"><li>Corners: $(0,0),(35,0),(35,10),(30,20),(0,50)$.</li><li>Income: 0, 2100, 2500, <b>2600</b>, 2000.</li><li>Best: 30 cakes and 20 breads.</li></ol>
+{{M:corner}}
+{{Q:best}}
+{{Q:feas}}
+<h3 id="odd">Three special cases</h3>
+<div class="scroll"><table><thead><tr><th>Case</th><th>Meaning</th><th>Usual reason</th></tr></thead><tbody><tr><td>infeasible</td><td>no plan meets all limits</td><td>two limits contradict each other</td></tr><tr><td>unbounded</td><td>the objective grows for ever</td><td>a limit was forgotten</td></tr><tr><td>several optima</td><td>a whole edge is best</td><td>the objective is parallel to a limit</td></tr></tbody></table></div>
+{{M:odd}}
+</section>
+
+<section id="dual">
+<h2>The dual: what is a limit worth?</h2>
+<h3 id="shadow">Shadow prices</h3>
+<p>Someone wants to rent out one more place in the oven. How much is it worth to the bakery? Solve again with 51 places: $x=29$, $y=22$, income 2620. So 20 rupees. This is the <b>shadow price</b> of the oven.</p>
+<p>All shadow prices together solve a second linear program, the <b>dual</b>. Each constraint gets one price $u$.</p>
+<div class="key">$$\begin{aligned}\min\ &50u_1+80u_2+35u_3\\ &u_1+2u_2+u_3\ge60\\ &u_1+u_2\ge40\\ &u_1,u_2,u_3\ge0\end{aligned}$$</div>
+<pre data-py><code>from scipy.optimize import linprog
+r = linprog([-60, -40], A_ub=[[1, 1], [2, 1], [1, 0]], b_ub=[50, 80, 35])   # linprog minimises
+print('plan', r.x.tolist(), 'income', -r.fun)
+print('left over', r.slack.tolist())
+print('shadow prices', (-r.ineqlin.marginals).tolist())
+d = linprog([50, 80, 35], A_ub=[[-1, -2, -1], [-1, -1, 0]], b_ub=[-60, -40])
+print('dual', d.x.tolist(), d.fun)</code></pre>
+<pre class="out"><code>plan [30.0, 20.0] income 2600.0
+left over [0.0, 0.0, 5.0]
+shadow prices [20.0, 20.0, 0.0]
+dual [20.0, 20.0, 0.0] 2600.0</code></pre>
+<p>Both programs give 2600. That is no accident.</p>
+{{M:shadow}}
+{{Q:oven}}
+<h3 id="rules">From one to the other</h3>
+<div class="scroll"><table><thead><tr><th>Primal</th><th>Dual</th></tr></thead><tbody><tr><td>maximise, with $\le$</td><td>minimise, with $\ge$</td></tr><tr><td>$n$ variables</td><td>$n$ constraints</td></tr><tr><td>$m$ constraints</td><td>$m$ variables</td></tr><tr><td>right sides</td><td>objective</td></tr><tr><td>columns of the table</td><td>rows</td></tr></tbody></table></div>
+<p>An <b>equality</b> has to be split first: $a=5$ becomes $a\le5$ and $-a\le-5$. So in this standard form it counts as two constraints and brings two dual variables. A constraint $a\ge b$ is written as $-a\le-b$.</p>
+<ul><li><b>Weak duality:</b> every allowed dual plan gives an upper limit for every allowed primal plan (when the primal maximises).</li><li><b>Strong duality:</b> if one of them has a best plan, so has the other, with the same value.</li><li><b>Complementary slackness:</b> if something is left over of a limit, its price is 0. If a price is above 0, the limit is used up completely.</li></ul>
+<p>In the bakery 5 cakes could still be sold. So $u_3=0$. Oven and flour are used up, their prices are 20 and 20.</p>
+{{M:rules}}
+{{Q:dualn}}
+{{Q:eqs}}
+{{Q:slack}}
+{{Q:strong}}
+<adv><h3 id="sens">How far is the plan stable?</h3><p>The plan (30, 20) stays best while the line of equal income is steeper than the oven limit and flatter than the flour limit: $1\le c_x/c_y\le2$. So a cake may bring between ₹40 and ₹80. The shadow price of flour, ₹20, holds from 50 kg to 85 kg. At 85 kg the limit of 35 cakes is reached, and more flour is worthless. A shadow price is a price for small changes, not for a truckload.</p></adv>
+</section>
+
+<section id="tools">
+<h2>In a spreadsheet</h2>
+<h3 id="solv">The Solver</h3>
+<ol class="steps"><li>Cells for the variables, start with 0.</li><li>A cell for the objective: <code>=SUMPRODUCT(values; variables)</code>.</li><li>A cell for the left side of each constraint, beside it the limit.</li><li>Solver: objective, max or min, cells to change, constraints, "make variables non-negative", method <b>Simplex LP</b>.</li><li>Ask for the sensitivity report: it holds the shadow prices.</li></ol>
+<p>Whole numbers only, for example trucks? Add an integer condition. Then it is an integer program: harder to solve, and shadow prices lose their simple meaning.</p>
+{{M:solv}}
+{{Q:method}}
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-dual">Write the dual</h3>
+<p>$\min\ 12a+20b$ with $2a+b\ge8$, $a+3b\ge9$, $a,b\ge0$. Write the dual. Solve the primal by its corners. Which value has the dual?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Dual: $\max\ 8u+9v$ with $2u+v\le12$, $u+3v\le20$, $u,v\ge0$.</li><li>Corners of the primal: $(0,8)$ costs 160, $(9,0)$ costs 108, the crossing $a=3$, $b=2$ costs 76.</li><li>Minimum 76.</li><li>The dual has the same value: $u=3.2$, $v=5.6$, and $8\cdot3.2+9\cdot5.6=76$.</li></ol></details>
+{{Q:p_dual}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>What is a shadow price?</summary><p>"The amount by which the best result improves if one limit is loosened by one unit. It is the most I should pay for that unit. If the limit is not used up, it is zero."</p></details>
+<details class="more"><summary>Where would you use linear programming?</summary><p>"Production plans, transport, rosters, mixing feed or fuel, and data envelopment analysis. The first question is always whether the relations are really linear."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

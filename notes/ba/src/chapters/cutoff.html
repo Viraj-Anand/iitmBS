@@ -1,0 +1,98 @@
+<!-- Sources: lecture 7.4, slides logistics-regression (evaluation), formula sheet W7. Data own. -->
+<section id="matrix">
+<h2>From a probability to a decision</h2>
+<h3 id="cm">The confusion matrix</h3>
+<p>A model gives probabilities. For a decision you need a <b>cut-off</b>: from this value on, predict 1. Twelve customers, sorted, with the truth below (1 = renewed):</p>
+<div class="scroll"><table><tbody><tr><th>$p$</th><td>.92</td><td>.85</td><td>.78</td><td>.74</td><td>.66</td><td>.58</td><td>.45</td><td>.40</td><td>.31</td><td>.22</td><td>.15</td><td>.10</td></tr><tr><th>truth</th><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div>
+<p>With the cut-off 0.5 six are predicted 1:</p>
+<div class="scroll"><table><thead><tr><th></th><th>truth 1</th><th>truth 0</th></tr></thead><tbody><tr><td>predicted 1</td><td>TP = 4</td><td>FP = 2</td></tr><tr><td>predicted 0</td><td>FN = 1</td><td>TN = 5</td></tr></tbody></table></div>
+<div class="warn">Some tables put the truth in the rows, others in the columns. Read the headings before you calculate. FP and FN change places otherwise.</div>
+{{M:cm}}
+{{Q:cell}}
+<h3 id="rates">Two families of rates</h3>
+<div class="scroll"><table><thead><tr><th>Name</th><th>Formula</th><th>Here</th><th>Question</th></tr></thead><tbody>
+<tr><td>accuracy</td><td>$(TP+TN)/n$</td><td>$9/12=0.75$</td><td>how many are right?</td></tr>
+<tr><td>recall for 1 = sensitivity</td><td>$TP/(TP+FN)$</td><td>$4/5=0.80$</td><td>of the true 1, how many were found?</td></tr>
+<tr><td>recall for 0 = specificity</td><td>$TN/(TN+FP)$</td><td>$5/7=0.71$</td><td>of the true 0, how many were found?</td></tr>
+<tr><td>precision for 1</td><td>$TP/(TP+FP)$</td><td>$4/6=0.67$</td><td>of the predicted 1, how many are right?</td></tr>
+<tr><td>precision for 0</td><td>$TN/(TN+FN)$</td><td>$5/6=0.83$</td><td>of the predicted 0, how many are right?</td></tr></tbody></table></div>
+<p>Recall divides by the <b>truth</b>, precision by the <b>prediction</b>. $F_1=2PR/(P+R)$ joins both, here 0.73.</p>
+{{M:rates}}
+{{Q:acc}}
+{{Q:prec}}
+{{Q:spec}}
+<h3 id="rare">Accuracy can deceive</h3>
+<p>If 97% of the customers stay, the model "everybody stays" is 97% accurate and finds nobody who leaves. Compare every accuracy with the share of the larger class.</p>
+{{M:rare}}
+{{Q:lazy}}
+</section>
+
+<section id="roc">
+<h2>Moving the cut-off</h2>
+<h3 id="move">What you win and lose</h3>
+<div class="demo" id="d-cut"><h4>Twelve customers, one line</h4><p class="hint">Move the cut-off. The point on the right walks along the ROC curve.</p><div class="body"></div></div>
+<p>A higher cut-off predicts 1 less often: recall for 1 falls or stays, specificity rises or stays. Precision usually rises, but not at every step.</p>
+<p>Where to put it? Ask what the two errors cost. If a missed customer costs $C_{FN}$ and a needless call $C_{FP}$, and the probabilities can be trusted:</p>
+<div class="key">$$\text{predict 1 if }p\ge\frac{C_{FP}}{C_{FP}+C_{FN}}$$</div>
+<p>A call costs ₹20, a lost customer ₹180: cut-off $20/200=0.1$. The usual 0.5 is only right if both errors cost the same.</p>
+{{M:move}}
+{{Q:cost}}
+{{Q:up}}
+<h3 id="auc">ROC and AUC</h3>
+<p>The ROC curve shows the sensitivity against $1-$ specificity for <b>all</b> cut-offs. The area below it is the AUC. It has a simple meaning: the chance that a random 1 gets a higher probability than a random 0.</p>
+<p>Count the pairs: 5 ones and 7 zeros make 35 pairs. In 30 of them the 1 stands higher. $AUC=30/35=0.857$. A value of 0.5 is guessing, 1 is perfect.</p>
+<pre data-py><code>import numpy as np
+from sklearn.metrics import confusion_matrix, roc_auc_score
+p = np.array([.92, .85, .78, .74, .66, .58, .45, .40, .31, .22, .15, .10])
+y = np.array([1, 1, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0])
+print(confusion_matrix(y, p >= 0.5))          # rows: truth 0, 1
+print(round(roc_auc_score(y, p), 3), round(roc_auc_score(y, p >= 0.5), 3))</code></pre>
+<pre class="out"><code>[[5 2]
+ [1 4]]
+0.857 0.757</code></pre>
+<div class="warn">The second number uses only the finished yes and no. Then the curve has a single corner, and the area is the mean of sensitivity and specificity: $(0.80+0.71)/2$, with exact values 0.757. If only one confusion matrix is given, this is all you can calculate. The AUC of the model needs the probabilities.</div>
+{{M:auc}}
+{{Q:pairs}}
+{{Q:one}}
+{{Q:guess}}
+<adv><h3 id="cal">Are the probabilities honest?</h3><p>AUC looks only at the order. A model can sort perfectly and still say 0.9 where 0.6 would be right. For decisions by cost you need <b>calibrated</b> probabilities: of all customers with $p\approx0.3$ about 30% should be 1. Check it in ten groups by size of $p$, and measure it with the Brier score, the mean of $(p-y)^2$. Oversampling a rare class destroys the calibration. Correct the intercept afterwards.</p><h3 id="lift">Lift: whom do we call first?</h3><p>With money for only 10% of the customers, sort by $p$ and call the top tenth. If 15% of these respond, against 5% of all, the lift is 3. This often says more to a manager than an AUC.</p></adv>
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-mat">From rates to counts</h3>
+<p>200 loans, 40 of them failed (1). A model has a sensitivity of 0.75 and a specificity of 0.90. Fill in the matrix. What are the accuracy and the precision for 1?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$TP=0.75\cdot40=30$, $FN=10$.</li><li>$TN=0.90\cdot160=144$, $FP=16$.</li><li>Accuracy: $174/200=0.87$.</li><li>Precision: $30/46=0.65$.</li><li>"Never fails" would have an accuracy of 0.80. So the model is better, but not by much.</li></ol></details>
+{{Q:p_mat}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Precision or recall?</summary><p>"Which error hurts more? For a cheap reminder mail I want recall. For blocking an account I want precision. I say the cost of both errors aloud and choose the cut-off from that."</p></details>
+<details class="more"><summary>The AUC is 0.9, but the team is not happy. Why could that be?</summary><p>"The class may be rare, so that even with a good order most alarms are false. Or the cut-off does not fit their costs. I would show them precision and recall for the number of cases they can handle."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

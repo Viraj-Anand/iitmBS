@@ -1,0 +1,6 @@
+/* feasible area of the bakery, movable objective */
+(()=>{let c=60;const p=svg(620,300,'Allowed plans and the line of equal income'),m=say(),X=v=>60+v*9,Y=v=>270-v*4.6,K=[[0,0],[35,0],[35,10],[30,20],[0,50]];
+  function draw(){const V=K.map(([x,y])=>c*x+40*y),M=Math.max(...V),B=K.filter((_,i)=>V[i]===M),y0=M/40,x1=M/c,cx=Math.min(x1,60),cy=y0;
+    p.replaceChildren(S('path',{d:'M'+K.map(([x,y])=>X(x)+' '+Y(y)).join('L')+'Z',class:'f-m',style:'opacity:.35'}),S('path',{d:'M60 14V270H610',class:'axis'}),S('path',{d:`M${X(Math.max(0,(M-40*55)/c))} ${Y(Math.min(55,cy))}L${X(cx)} ${Y((M-c*cx)/40)}`,class:'c-o'}),...K.map(([x,y],i)=>S('circle',{cx:X(x),cy:Y(y),r:V[i]===M?8:4,class:V[i]===M?'f-b':'f-m'})),...K.slice(1).map(([x,y],i)=>S('text',{x:X(x)+11,y:Y(y)-7,class:'lab'},V[i+1])),S('text',{x:606,y:290,class:'lab','text-anchor':'end'},'cakes'),S('text',{x:52,y:24,class:'lab','text-anchor':'end'},'breads'));
+    m.textContent=B.length>1?`A whole edge is best: every plan between ${B.map(q=>q[0]+' and '+q[1]).join(', or ')} (cakes and breads) brings ${M}.`:`Best plan: ${B[0][0]} cakes, ${B[0][1]} breads, income ${M}. The numbers at the corners are their incomes.`}
+  body('d-lp').append(row(slider('Income from a cake',10,120,5,c,v=>'₹'+v,v=>{c=v;draw()})),p,m);draw()})();

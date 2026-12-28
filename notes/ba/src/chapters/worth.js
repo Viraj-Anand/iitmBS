@@ -1,0 +1,5 @@
+/* build a profile, see the worth and the importances */
+(()=>{const B={Nero:0,Fina:.6,Alba:1.5},C={12000:0,10000:1.8,8000:3};let b='Alba',c=10000,f=1,w=1.5;const p=svg(620,150,'Importance of the attributes'),m=say();
+  function draw(){const t=2+B[b]+C[c]+(f?w:0),R=[['brand',1.5],['price',3],['milk',Math.abs(w)]],s=R.reduce((a,x)=>a+x[1],0),best=2+1.5+3+Math.max(0,w);p.replaceChildren(...R.flatMap(([n,v],i)=>[S('text',{x:70,y:34+i*44,class:'lab strong','text-anchor':'end'},n),S('rect',{x:82,y:16+i*44,width:v/s*460,height:26,class:'f-b'}),S('text',{x:90+v/s*460,y:34+i*44,class:'lab'},(v/s*100).toFixed(0)+'%')]));
+    m.textContent=`Worth: 2 + ${B[b]} + ${C[c]}${f?` ${w<0?'−':'+'} ${Math.abs(w).toFixed(1)}`:''} = ${neg(t,1)}. The best machine reaches ${best.toFixed(1)}. The bars show the importance of each attribute.`}
+  body('d-worth').append(row(choice('Brand',Object.keys(B).map(k=>[k,k]),b,v=>{b=v;draw()}),choice('Price',Object.keys(C).reverse().map(k=>['₹'+k,k]),String(c),v=>{c=v;draw()}),choice('Milk',[['frother',1],['none',0]],f,v=>{f=+v;draw()}),slider('Worth of a frother',-1,4,.1,w,v=>neg(v,1),v=>{w=v;draw()})),p,m);draw()})();

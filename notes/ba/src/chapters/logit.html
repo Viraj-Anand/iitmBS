@@ -1,0 +1,98 @@
+<!-- Sources: lectures 7.1 to 7.3, 7.5, 7.6, slides logistics-regression, formula sheet W7. Data own. -->
+<section id="why">
+<h2>Yes or no</h2>
+<h3 id="odds">From probability to odds to log odds</h3>
+<p>Will a customer renew the contract? A straight line for this gives nonsense like 130% or −20%. So the line is fitted to something that has no limits: the <b>log odds</b>.</p>
+<div class="key">$$\text{odds}=\frac{p}{1-p}\qquad\ln\frac{p}{1-p}=\beta_0+\beta_1x_1+\dots\qquad p=\frac{e^z}{1+e^z}$$</div>
+<div class="scroll"><table><thead><tr><th>$p$</th><td>0.1</td><td>0.25</td><td>0.5</td><td>0.8</td><td>0.9</td></tr></thead><tbody><tr><th>odds</th><td>0.11</td><td>0.33</td><td>1</td><td>4</td><td>9</td></tr><tr><th>log odds $z$</th><td>−2.20</td><td>−1.10</td><td>0</td><td>1.39</td><td>2.20</td></tr></tbody></table></div>
+<p>Odds of 4 mean: four renew for one who leaves.</p>
+{{M:odds}}
+{{Q:odds}}
+{{Q:toP}}
+<h3 id="calc">Calculate a probability</h3>
+<p>A model for renewal: $z=-3+0.5\cdot\text{visits}+1.2\cdot\text{member}$, with member = 1 or 0.</p>
+<ol class="steps"><li>4 visits and a member: $z=-3+2+1.2=0.2$.</li><li>Odds: $e^{0.2}=1.22$.</li><li>$p=1.22/2.22=0.55$.</li><li>Without membership: $z=-1$, $p=0.27$.</li></ol>
+<div class="demo" id="d-logit"><h4>Bend the curve</h4><p class="hint">Move both coefficients. Where does the probability pass one half?</p><div class="body"></div></div>
+<p>The curve passes 50% where $z=0$. For non-members that is at $3/0.5=6$ visits.</p>
+{{M:calc}}
+{{Q:prob}}
+{{Q:half}}
+</section>
+
+<section id="coef">
+<h2>What the coefficients say</h2>
+<h3 id="or">Odds are multiplied</h3>
+<div class="key">$$x_1\to x_1+1:\quad\text{odds}\to e^{\beta_1}\cdot\text{odds}$$</div>
+<ul><li>One more visit: odds times $e^{0.5}=1.65$, that is 65% higher.</li><li>Member instead of non-member: odds times $e^{1.2}=3.32$.</li><li>Two more visits: $e^{2\cdot0.5}=2.72$, the factors are multiplied.</li><li>A negative coefficient gives a factor below 1. $\beta=-0.4$: $e^{-0.4}=0.67$, odds 33% lower.</li></ul>
+<div class="warn">The odds are 1.65 times as high, not the probability. From $p=0.5$ one more visit leads to 0.62, from $p=0.9$ to 0.94. The probability changes most in the middle, by about $\beta\,p(1-p)$ for a small step.</div>
+{{M:or}}
+{{Q:factor}}
+{{Q:pct}}
+{{Q:mean}}
+<h3 id="fit">How it is fitted</h3>
+<p>No least squares here. The program looks for the coefficients under which the observed answers are most likely: <b>maximum likelihood</b>.</p>
+<div class="key">$$\ln L=\sum_i\big[y_i\ln p_i+(1-y_i)\ln(1-p_i)\big]$$</div>
+<p>Each customer adds the logarithm of the probability the model gave to what really happened. The sum is negative, and closer to 0 is better. In a spreadsheet: one column for $z$, one for $p$, one for this logarithm, and the Solver (GRG Nonlinear) maximises the sum.</p>
+<pre data-py><code>import numpy as np
+import pandas as pd
+import statsmodels.formula.api as smf
+rng = np.random.default_rng(5)
+n = 400
+d = pd.DataFrame({'visits': rng.integers(0, 13, n), 'member': rng.integers(0, 2, n)})
+p = 1 / (1 + np.exp(-(-3 + 0.5 * d.visits + 1.2 * d.member)))
+d['renewed'] = (rng.random(n) < p).astype(int)
+m = smf.logit('renewed ~ visits + member', d).fit(disp=0)
+print(m.summary2().tables[1].iloc[:, :4].round(3))
+print('odds factors', np.exp(m.params[1:]).round(2).to_dict())
+print('log-likelihood', round(m.llf, 1), ' only the mean', round(m.llnull, 1))</code></pre>
+<pre class="out"><code>           Coef.  Std.Err.       z  P&gt;|z|
+Intercept -2.911     0.343  -8.488  0.000
+visits     0.546     0.053  10.271  0.000
+member     0.905     0.281   3.226  0.001
+odds factors {'visits': 1.73, 'member': 2.47}
+log-likelihood -167.3  only the mean -270.7</code></pre>
+<p>The estimates lie near the true values $-3$, $0.5$ and $1.2$, but do not hit them: that is what the standard errors warn of. Here the output shows <b>z</b> instead of t. The meaning is the same: coefficient over standard error.</p>
+{{M:fit}}
+{{Q:ll}}
+{{Q:better}}
+<adv><h3 id="dev">Deviance, pseudo R², AIC</h3><p>Deviance is $-2\ln L$. The drop from the model with only an intercept to yours follows a $\chi^2$ distribution with $k$ degrees of freedom. That is the counterpart of the F-test. McFadden's $R^2=1-\ln L/\ln L_0$ looks like the usual one, but 0.2 to 0.4 already is a very good fit. $AIC=2q-2\ln L$, with $q$ estimated numbers, lets you compare models of different size: smaller is better.</p><h3 id="sep">When the coefficients run away</h3><p>If one variable separates yes and no perfectly, the likelihood grows for ever and the coefficient goes to infinity. The program warns, or prints a huge standard error. A small penalty on the coefficients, or leaving out the variable, helps. Often it is a sign of a leak: the variable was only known after the event.</p></adv>
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-loan">Will the loan be paid back?</h3>
+<p>$z=1.5-0.8\cdot\text{missed}+0.02\cdot\text{income}$, income in thousand rupees. A customer has 2 missed payments and an income of 30. What is $p$? What does one more missed payment do to the odds, and to $p$?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$z=1.5-1.6+0.6=0.5$, $p=1.649/2.649=0.622$.</li><li>Odds times $e^{-0.8}=0.449$, that is 55% lower.</li><li>New odds $1.649\cdot0.449=0.741$, $p=0.741/1.741=0.426$.</li></ol></details>
+{{Q:p_loan}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Explain a coefficient of 0.7 to a manager.</summary><p>"One more unit about doubles the odds, because e to the 0.7 is 2. If we now win one in five, that is odds of 1 to 4, we would then have 1 to 2, so one in three."</p></details>
+<details class="more"><summary>Why not a normal regression for yes or no?</summary><p>"It can predict below 0 and above 1, the spread of the errors depends on the prediction, and a step has the same effect everywhere. Logistic regression repairs all three."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

@@ -1,0 +1,6 @@
+/* logistic curve with two sliders */
+(()=>{let a=-3,b=.5;const p=svg(620,250,'Logistic curve'),m=say(),X=v=>50+v*45,Y=v=>220-v*200;
+  function draw(){const f=x=>1/(1+Math.exp(-(a+b*x)));let d='';for(let x=0;x<=12.01;x+=.1)d+=(x?'L':'M')+X(x).toFixed(1)+' '+Y(f(x)).toFixed(1);const h=-a/b,ok=b&&h>=0&&h<=12;
+    p.replaceChildren(S('path',{d:'M50 14V220H600',class:'axis'}),S('path',{d:`M50 ${Y(.5)}H596`,class:'c-truth'}),S('path',{d,class:'c-b'}),...(ok?[S('circle',{cx:X(h),cy:Y(.5),r:7,class:'f-o'})]:[]),...[0,2,4,6,8,10,12].map(v=>S('text',{x:X(v),y:239,class:'lab','text-anchor':'middle'},v)),S('text',{x:44,y:24,class:'lab','text-anchor':'end'},'1'),S('text',{x:44,y:Y(.5)+4,class:'lab','text-anchor':'end'},'½'),S('text',{x:44,y:223,class:'lab','text-anchor':'end'},'0'));
+    m.textContent=`${ok?`One half at ${h.toFixed(1)} visits.`:'One half is not reached between 0 and 12 visits.'} One more visit multiplies the odds by ${Math.exp(b).toFixed(2)}. At 4 visits p is ${f(4).toFixed(2)}, at 5 visits ${f(5).toFixed(2)}.`}
+  body('d-logit').append(row(slider('Intercept',-8,4,.1,a,v=>neg(v,1),v=>{a=v;draw()}),slider('Coefficient of visits',-1,2,.05,b,v=>neg(v),v=>{b=v;draw()})),p,m);draw()})();

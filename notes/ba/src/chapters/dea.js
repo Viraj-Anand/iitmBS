@@ -1,0 +1,5 @@
+/* D chooses the split of the weights between staff and rent */
+(()=>{const U=[['A',2,8],['B',3,5],['C',6,2],['D',5,6]];let t=.1;const p=svg(620,200,'Scores with these weights'),m=say();
+  function draw(){const c=U.map(([,a,b])=>t*a+(1-t)*b),lo=Math.min(...c),s=c.map(v=>lo/v),top=U.filter((_,i)=>s[i]>.9999).map(u=>u[0]);p.replaceChildren(...U.flatMap(([n],i)=>[S('text',{x:38,y:38+i*42,class:'lab strong','text-anchor':'end'},n),S('rect',{x:50,y:20+i*42,width:s[i]*480,height:26,class:n==='D'?'f-o':'f-b',style:n==='D'?'':'opacity:.55'}),S('text',{x:58+s[i]*480,y:38+i*42,class:'lab'},(s[i]*100).toFixed(1)+'%')]),S('path',{d:'M530 10V182',class:'c-truth'}));
+    m.textContent=`With these weights ${top.join(' and ')} reach${top.length>1?'':'es'} 100%. D gets ${(s[3]*100).toFixed(1)}%. ${s[3]>.7272?'More is not possible: this is the efficiency of D.':'Can you find better weights for D?'}`}
+  body('d-dea').append(row(slider('Weight of staff, the rest on rent',0,1,.01,t,v=>Math.round(v*100)+'%',v=>{t=v;draw()})),p,m);draw()})();

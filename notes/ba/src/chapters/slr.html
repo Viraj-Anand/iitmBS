@@ -1,0 +1,113 @@
+<!-- Sources: lectures 4.4, 5.2, 5.3, 5.8, slides Demand response curve (estimation), formula sheets W4 and W5. Data own. -->
+<section id="fit">
+<h2>A line through points</h2>
+<h3 id="ls">Least squares</h3>
+<p>A café tried five prices in five weeks:</p>
+<div class="scroll"><table><tbody><tr><th>price</th><td>10</td><td>12</td><td>14</td><td>16</td><td>18</td></tr><tr><th>sold</th><td>205</td><td>178</td><td>165</td><td>138</td><td>114</td></tr></tbody></table></div>
+<p>No line hits all points. The best one has the smallest sum of squared vertical distances.</p>
+<div class="key">$$b_1=\frac{\sum(x-\bar x)(y-\bar y)}{\sum(x-\bar x)^2}\qquad b_0=\bar y-b_1\bar x$$</div>
+<ol class="steps"><li>Means: $\bar x=14$, $\bar y=160$.</li><li>Products: $(-4)(45)+(-2)(18)+0+2(-22)+4(-46)=-444$.</li><li>Squares: $16+4+0+4+16=40$.</li><li>$b_1=-444/40=-11.1$ and $b_0=160+11.1\cdot14=315.4$.</li></ol>
+<p>So $D(p)=315.4-11.1p$: market size 315, satiating price $315.4/11.1=28.4$.</p>
+<div class="demo" id="d-line"><h4>Beat the formula</h4><p class="hint">Turn and move the line. How small can the sum become?</p><div class="body"></div></div>
+{{M:ls}}
+{{Q:slope}}
+{{Q:inter}}
+<h3 id="r2">How good is the line?</h3>
+<p>Without a price you would guess the mean, 160, each time. The total variation around it is $SST$. What the line leaves over is $SSE$.</p>
+<div class="key">$$SST=SSR+SSE\qquad R^2=\frac{SSR}{SST}=1-\frac{SSE}{SST}$$</div>
+<p>Here $SSE=45.6$ and $SST=4974$, so $R^2=0.991$: the price explains 99.1% of the variation. With one variable $R^2$ is the square of the correlation $r$, and $r$ has the sign of the slope: $r=-0.995$.</p>
+{{M:r2}}
+{{Q:r2}}
+{{Q:corr}}
+</section>
+
+<section id="output">
+<h2>Reading the output</h2>
+<h3 id="read">Coefficient, error, t, p</h3>
+<pre data-py><code>import numpy as np
+import statsmodels.api as sm
+price = np.array([10, 12, 14, 16, 18])
+sold = np.array([205, 178, 165, 138, 114])
+model = sm.OLS(sold, sm.add_constant(price)).fit()
+print(model.summary().tables[1])
+print(round(model.rsquared, 4), round(model.fvalue, 1))</code></pre>
+<pre class="out"><code>==============================================================================
+                 coef    std err          t      P&gt;|t|      [0.025      0.975]
+------------------------------------------------------------------------------
+const        315.4000      8.805     35.822      0.000     287.380     343.420
+x1           -11.1000      0.616    -18.007      0.000     -13.062      -9.138
+==============================================================================
+0.9908 324.2</code></pre>
+<ul><li><b>Standard error:</b> how much the slope would vary from sample to sample.</li><li><b>t</b> = coefficient over standard error: $-11.1/0.616=-18.0$.</li><li><b>P&gt;|t|</b>: the chance of such a t if the true slope were 0. Below 5% the slope counts as significant.</li><li><b>Interval</b>: with 95% confidence the slope lies between −13.06 and −9.14. It does not contain 0. That says the same as p below 0.05.</li></ul>
+<p>In a spreadsheet: <code>=SLOPE(y; x)</code>, <code>=INTERCEPT(y; x)</code>, <code>=RSQ(y; x)</code>, or the regression tool of the Analysis ToolPak.</p>
+{{M:read}}
+{{Q:tval}}
+{{Q:sig}}
+<h3 id="assume">What the model assumes</h3>
+<p>The errors are independent, have the same spread everywhere, and are roughly normal, with mean 0. Look at the residuals $y-\hat y$ against $x$: a cloud is good, a curve or a funnel is not.</p>
+<p>And stay inside the tried prices. At ₹30 the line gives $315.4-333=-17.6$ cups, which makes no sense.</p>
+{{M:assume}}
+{{Q:pred}}
+</section>
+
+<section id="loglog">
+<h2>A curve becomes a line</h2>
+<h3 id="ll">Log-log regression</h3>
+<p>The constant elasticity curve $D=C\,p^{-\epsilon}$ is bent. Take logarithms on both sides:</p>
+<div class="key">$$\ln D=\ln C-\epsilon\,\ln p$$</div>
+<p>That is a line in $\ln p$. The slope is $-\epsilon$, the intercept is $\ln C$. So $C=e^{b_0}$.</p>
+<pre data-py><code>price = np.array([10, 20, 30, 40])
+sold = np.array([810, 280, 155, 98])
+b1, b0 = np.polyfit(np.log(price), np.log(sold), 1)
+print('elasticity', round(-b1, 3), ' C', round(np.exp(b0)))
+print('sold at 25:', round(np.exp(b0) * 25 ** b1))</code></pre>
+<pre class="out"><code>elasticity 1.517  C 26616
+sold at 25: 201</code></pre>
+<div class="warn">Do not forget the way back. The intercept is a logarithm. With base 10 use $10^{b_0}$, with base $e$ use $e^{b_0}$. The elasticity is the same for both.</div>
+{{M:ll}}
+{{Q:back}}
+{{Q:elas}}
+<h3 id="cmp">Line or curve?</h3>
+<p>Do not compare the $R^2$ of the two outputs: one explains $D$, the other $\ln D$. Turn the predictions of the log model back into pieces, and compare the errors in pieces.</p>
+{{Q:cmp}}
+<adv><h3 id="solver">Fitting the curve directly</h3><p>Least squares on the logarithms minimises <i>relative</i> errors. If large orders matter more, minimise $\sum(D-Cp^{-\epsilon})^2$ itself. That has no formula. A solver does it: start from the log-log result and let <code>scipy.optimize.minimize</code> or the spreadsheet Solver improve it. Also, $e^{\widehat{\ln D}}$ estimates the median rather than the mean. With normal errors the factor $e^{s^2/2}$ corrects it.</p></adv>
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-out">From output to decision</h3>
+<p>A regression of weekly sales on the price gives: intercept 900 (standard error 60), price −30 (standard error 5), $n=22$. Is the price significant? What are the satiating price and the elasticity at ₹12?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$t=-30/5=-6$. Far beyond ±2.09, the limit for 20 degrees of freedom: significant.</li><li>Satiating price: $900/30=30$.</li><li>$D(12)=900-360=540$, $\epsilon=30\cdot12/540=0.67$.</li></ol></details>
+{{Q:p_out}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>What does R² = 0.4 mean? Is it bad?</summary><p>"The model explains 40% of the variation. Whether that is bad depends on the field: for human behaviour it can be a lot. For a price decision I care more about how precise the slope is."</p></details>
+<details class="more"><summary>The slope of price is positive. What do you think?</summary><p>"Probably something is missing. Prices are often raised in the high season. I would add season and advertising, or better run a price test."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

@@ -1,0 +1,9 @@
+/* fill in an ANOVA table; numbers are drawn new */
+(()=>{const m=say(),h=el('div',{class:'scroll'});let A,I;
+  function make(){const k=2+Math.floor(Math.random()*4),n=k+1+[10,16,20,24,25][Math.floor(Math.random()*5)],e=(n-k-1)*(1+Math.floor(Math.random()*9)),s=k*(10+5*Math.floor(Math.random()*30)),v={n,k,e:n-k-1,t:n-1,ssr:s,sse:e,sst:s+e,msr:s/k,mse:e/(n-k-1)};v.f=v.msr/v.mse;v.r2=v.ssr/v.sst;A=v;
+    I={};const q=(id,l)=>{I[id]=el('input',{type:'text',size:7,'aria-label':l,inputmode:'decimal',autocomplete:'off'});return I[id]},T=(...c)=>el('tr',{},...c.map(x=>el('td',{},x instanceof Node?x:String(x))));
+    h.replaceChildren(el('table',{},el('thead',{},el('tr',{},...['','df','SS','MS','F'].map(x=>el('th',{text:x})))),el('tbody',{},T('Regression',q('k','df regression'),v.ssr,q('msr','MS regression'),q('f','F')),T('Residual',v.e,q('sse','SS residual'),q('mse','MS residual'),''),T('Total',v.t,v.sst,'',''),T('R²',q('r2','R squared'),'','',''))));m.textContent=`A regression with ${n} rows. Six cells are missing.`}
+  function check(){const L={k:'df regression',msr:'MS regression',f:'F',sse:'SS residual',mse:'MS residual',r2:'R²'},bad=[],empty=[];for(const i in I){const x=parseFloat(I[i].value.replace(',','.'));if(isNaN(x))empty.push(L[i]);else if(Math.abs(x-A[i])>Math.max(.0101,Math.abs(A[i])*.002))bad.push(L[i])}
+    m.textContent=bad.length?`Look again at: ${bad.join(', ')}. ${bad.includes('df regression')?'Total df minus residual df.':'Is the df column right?'}`:empty.length?`So far right. Still empty: ${empty.join(', ')}.`:'All right.'}
+  function show(){for(const i in I)I[i].value=String(+A[i].toFixed(3));m.textContent=`df ${A.k} and ${A.e}, MS = SS/df, F = ${A.f.toFixed(2)}, R² = ${A.r2.toFixed(3)}.`}
+  body('d-anova').append(h,row(btn('Check',check),btn('Show',show,'btn quiet'),btn('New table',make,'btn quiet')),m);make()})();

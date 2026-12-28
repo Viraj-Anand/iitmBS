@@ -1,0 +1,4 @@
+const mem={turn:'Multiply along the row, add, divide.',base:'Think of 10 000 cases.',cost:'Number, times chance, times price. Then check the size.'};
+module.exports={mem,sheet:[['Bayes',[['Total probability','share times rate','P(L)=\\sum_i P(M_i)P(L\\mid M_i)','turn','turn'],['Posterior','after the evidence','\\frac{P(M_i)P(L\\mid M_i)}{P(L)}','turn','turn'],['Base rate','rare events','\\frac{\\text{true alarms}}{\\text{all alarms}}','base','base'],['Expected cost','money','n\\cdot P(L)\\cdot c','cost','cost']]]],
+mistakes:['Swapping P(A|B) and P(B|A).','Averaging rates without the shares.','Forgetting how rare the event is.','A slip by a factor of ten in the cost.'],
+map:['Bayes',[['l','The rule','rule',[['products and sum','turn'],['good parts','good']]],['r','Rare events','rare',[['base rate','base']]],['r','Money','money',[['expected cost','cost']]],['l','Practice','practice',[['two suppliers','p-sup']]]]]};

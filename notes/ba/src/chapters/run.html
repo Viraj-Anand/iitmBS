@@ -1,0 +1,198 @@
+<!-- Data, questions and numbers own, generated with numpy (seed 21). -->
+<section id="start2">
+<h2>Thirty weeks of a café</h2>
+<h3 id="how">How to use this page</h3>
+<p>Copy the table into a spreadsheet or into Python, set a clock to 90 minutes, and solve the tasks in order. Type your result into the box, and open the solution only afterwards. One product, a cake: the price in rupees, the number of adverts, rain in the week (1 = much rain), and the cakes sold.</p>
+<pre data-py><code>import io
+import numpy as np
+import pandas as pd
+import statsmodels.formula.api as smf
+from scipy import stats
+data = """week,price,adverts,rain,sold
+1,70,7,0,268
+2,85,4,1,164
+3,70,8,1,257
+4,80,7,0,232
+5,75,7,1,212
+6,80,6,0,228
+7,70,10,0,284
+8,60,11,0,347
+9,70,6,1,233
+10,80,9,1,227
+11,80,4,0,207
+12,90,5,0,194
+13,65,8,0,302
+14,70,8,0,280
+15,90,4,1,140
+16,60,7,0,278
+17,80,7,1,211
+18,90,5,0,182
+19,90,5,0,177
+20,80,8,0,254
+21,90,7,1,174
+22,65,8,1,241
+23,85,6,1,175
+24,80,7,0,232
+25,75,7,1,227
+26,90,5,1,131
+27,85,5,1,163
+28,65,9,0,298
+29,90,6,0,211
+30,85,6,0,199"""
+df = pd.read_csv(io.StringIO(data))
+print(df.shape, df['sold'].sum())</code></pre>
+<pre class="out"><code>(30, 5) 6728</code></pre>
+<p>For a spreadsheet copy only the lines between the quotation marks, paste them, and choose "split text to columns" with the comma. Below, the columns are A to E and the data stand in the rows 2 to 31.</p>
+{{M:how}}
+</section>
+<section id="look">
+<h2>Look at the sales</h2>
+<h3 id="t1">Task 1: spread</h3>
+<p>What is the coefficient of variation of <code>sold</code>, with the sample standard deviation?</p>
+{{Q:t1}}
+<details class="more"><summary>Solution</summary>
+<pre data-py><code>print(round(df.sold.mean(), 2), round(df.sold.std() / df.sold.mean(), 4))</code></pre>
+<pre class="out"><code>224.27 0.2267</code></pre>
+<p>In a spreadsheet: <code>=STDEV.S(E2:E31)/AVERAGE(E2:E31)</code></p></details>
+<h3 id="t2">Task 2: rain and good weeks</h3>
+<p>A week is good if at least 200 cakes were sold. Test at 5% whether rain and good weeks are related. What is $\chi^2$, without correction?</p>
+{{Q:t2}}
+<details class="more"><summary>Solution</summary>
+<pre data-py><code>df['good'] = (df.sold &gt;= 200).astype(int)
+t = pd.crosstab(df.rain, df.good)
+chi2, p, dof, exp = stats.chi2_contingency(t, correction=False)
+print(t.values.tolist(), round(chi2, 3), round(p, 3), exp.round(1).tolist())</code></pre>
+<pre class="out"><code>[[4, 13], [6, 7]] 1.697 0.193 [[5.7, 11.3], [4.3, 8.7]]</code></pre>
+<p>In a spreadsheet: <code>=COUNTIFS(D2:D31;1;E2:E31;"&gt;=200")</code> for the cells, then the formula. 1.70 lies below 3.84: no evidence. One expected count is a little below 5, so the result is only rough. The numbers behind the categories will tell more in task 8</p></details>
+</section>
+<section id="price2">
+<h2>Price and demand</h2>
+<h3 id="t3">Task 3: a line</h3>
+<p>Fit a line of <code>sold</code> on <code>price</code>. What is the slope?</p>
+{{Q:t3}}
+<details class="more"><summary>Solution</summary>
+<pre data-py><code>line = smf.ols('sold ~ price', df).fit()
+b0, b1 = line.params
+print(round(b0, 2), round(b1, 3), 'R2', round(line.rsquared, 3))</code></pre>
+<pre class="out"><code>585.82 -4.625 R2 0.777</code></pre>
+<p>In a spreadsheet: <code>=SLOPE(E2:E31;B2:B31)</code>, <code>=INTERCEPT(...)</code>, <code>=RSQ(...)</code></p></details>
+<h3 id="t4">Task 4: elasticity</h3>
+<p>What is the elasticity at ₹75 on this line?</p>
+{{Q:t4}}
+<details class="more"><summary>Solution</summary>
+<pre data-py><code>print(round(-b1 * 75 / (b0 + b1 * 75), 3))</code></pre>
+<pre class="out"><code>1.452</code></pre>
+<p>In a spreadsheet: slope times price over predicted demand, with the sign turned</p></details>
+<h3 id="t5">Task 5: best price</h3>
+<p>A cake costs ₹30 to make. Which price brings the largest profit on this line?</p>
+{{Q:t5}}
+<details class="more"><summary>Solution</summary>
+<pre data-py><code>print('revenue', round(-b0 / b1 / 2, 2), ' profit', round((-b0 / b1 + 30) / 2, 2))</code></pre>
+<pre class="out"><code>revenue 63.33  profit 78.33</code></pre>
+<p>In a spreadsheet: <code>=(-b0/b1+30)/2</code></p></details>
+<h3 id="t6">Task 6: constant elasticity</h3>
+<p>Fit $\ln(\text{sold})$ on $\ln(\text{price})$. What is the elasticity?</p>
+{{Q:t6}}
+<details class="more"><summary>Solution</summary>
+<pre data-py><code>slope, inter = np.polyfit(np.log(df.price), np.log(df.sold), 1)
+print('elasticity', round(-slope, 3), ' C', round(np.exp(inter)))</code></pre>
+<pre class="out"><code>elasticity 1.553  C 187701</code></pre>
+<p>In a spreadsheet: two new columns with <code>=LN(...)</code>, then <code>SLOPE</code></p></details>
+</section>
+<section id="several">
+<h2>Several causes</h2>
+<h3 id="t7">Task 7: the price with the others fixed</h3>
+<p>Fit <code>sold</code> on price, adverts and rain. What is the slope of the price now?</p>
+{{Q:t7}}
+<details class="more"><summary>Solution</summary>
+<pre data-py><code>m = smf.ols('sold ~ price + adverts + rain', df).fit()
+print(m.params.round(3).to_dict())
+print('R2', round(m.rsquared, 4), ' adjusted', round(m.rsquared_adj, 4), ' s', round(m.mse_resid ** 0.5, 2))</code></pre>
+<pre class="out"><code>{'Intercept': 390.545, 'price': -2.907, 'adverts': 11.159, 'rain': -32.659}
+R2 0.9647  adjusted 0.9606  s 10.09</code></pre>
+<p>In a spreadsheet: the regression tool of the Analysis ToolPak, or <code>=LINEST(E2:E31;B2:D31;TRUE;TRUE)</code>. LINEST prints the slopes from right to left</p></details>
+<p>The slope is much weaker than in task 3. In dear weeks there were fewer adverts, and the simple line blamed the price for both. If you change only the price, the slope of task 7 is the right one. Then the best price is higher than in task 5.</p>
+<h3 id="t8">Task 8: rain</h3>
+<p>By how many cakes does a week with much rain lower the sales, if price and adverts stay the same? Give a positive number.</p>
+{{Q:t8}}
+<details class="more"><summary>Solution</summary>
+<pre data-py><code>print(round(-m.params['rain'], 2), 'p-value', format(m.pvalues['rain'], '.1e'))</code></pre>
+<pre class="out"><code>32.66 p-value 4.2e-09</code></pre>
+<p>In a spreadsheet: the coefficient of rain in the same output. Task 2 saw nothing, because it threw away the numbers and the price</p></details>
+<h3 id="t9">Task 9: VIF</h3>
+<p>What is the VIF of the price in this model?</p>
+{{Q:t9}}
+<details class="more"><summary>Solution</summary>
+<pre data-py><code>r2 = smf.ols('price ~ adverts + rain', df).fit().rsquared
+print(round(r2, 3), round(1 / (1 - r2), 3))</code></pre>
+<pre class="out"><code>0.513 2.051</code></pre>
+<p>In a spreadsheet: a second regression, price on adverts and rain, then <code>=1/(1-R2)</code></p></details>
+</section>
+<section id="decide">
+<h2>Decide</h2>
+<h3 id="t10">Task 10: a good week or not</h3>
+<p>Fit a logistic regression of "good" on the price alone. At which price is the chance 50%?</p>
+{{Q:t10}}
+<details class="more"><summary>Solution</summary>
+<pre data-py><code>g = smf.logit('good ~ price', df).fit(disp=0)
+print(g.params.round(3).to_dict(), 'half at', round(-g.params['Intercept'] / g.params['price'], 2))</code></pre>
+<pre class="out"><code>{'Intercept': 45.849, 'price': -0.546} half at 84.0</code></pre>
+<p>In a spreadsheet: columns for z, p and the logarithm, the Solver maximises the sum. Start with 40 and −0.5, or it may get lost</p></details>
+<h3 id="t11">Task 11: confusion matrix</h3>
+<p>Predict "good" from a probability of 0.5 on. What is the recall for good weeks?</p>
+{{Q:t11}}
+<details class="more"><summary>Solution</summary>
+<pre data-py><code>p = g.predict(df)
+table = pd.crosstab(p &gt;= 0.5, df.good)
+print(table.values.tolist(), 'recall', round(table.loc[True, 1] / df.good.sum(), 3))</code></pre>
+<pre class="out"><code>[[10, 1], [0, 19]] recall 0.95</code></pre>
+<p>In a spreadsheet: <code>COUNTIFS</code> on the predicted and the true column</p></details>
+<h3 id="t12">Task 12: a plan</h3>
+<p>The oven gives 300 places a week. A cake needs 1, a pie 2. There is dough for 250 pieces, one for each, and at most 120 pies can be sold. A cake earns ₹45, a pie ₹70. What is the largest income?</p>
+{{Q:t12}}
+<details class="more"><summary>Solution</summary>
+<pre data-py><code>from scipy.optimize import linprog
+r = linprog([-45, -70], A_ub=[[1, 2], [1, 1], [0, 1]], b_ub=[300, 250, 120])
+print(r.x.tolist(), -r.fun, 'shadow prices', (-r.ineqlin.marginals).tolist())</code></pre>
+<pre class="out"><code>[200.0, 50.0] 12500.0 shadow prices [25.0, 20.0, 0.0]</code></pre>
+<p>In a spreadsheet: the Solver with Simplex LP. Oven and dough are used up, the limit of 120 pies is not</p></details>
+</section>
+<section id="kit">
+<h2>By heart</h2>
+<h3 id="order">Order of work</h3>
+<ol class="steps"><li>Look at the columns: numbers, categories, gaps.</li><li>Draw the target against each variable.</li><li>Start with the simplest model, then add variables.</li><li>Check signs, sizes and residuals.</li><li>Turn the result into a decision, with its cost.</li></ol>
+<h3 id="fx">Spreadsheet functions</h3>
+<div class="scroll"><table><thead><tr><th>For</th><th>Function</th></tr></thead><tbody>
+<tr><td>spread, shape</td><td><code>STDEV.S</code>, <code>SKEW</code>, <code>QUARTILE.INC</code></td></tr>
+<tr><td>counts</td><td><code>COUNTIFS</code>, pivot table</td></tr>
+<tr><td>chi-square</td><td><code>CHISQ.TEST</code> (p-value), <code>CHISQ.INV.RT</code> (critical value), <code>CHISQ.DIST.RT</code> (p from the statistic)</td></tr>
+<tr><td>regression</td><td><code>SLOPE</code>, <code>INTERCEPT</code>, <code>RSQ</code>, <code>LINEST</code></td></tr>
+<tr><td>t and F</td><td><code>T.DIST.2T</code>, <code>T.INV.2T</code>, <code>F.DIST.RT</code></td></tr>
+<tr><td>best plan, likelihood</td><td>Solver: Simplex LP, or GRG Nonlinear</td></tr></tbody></table></div>
+<p>Depending on the language of your spreadsheet, the arguments are separated by a comma or a semicolon.</p>
+{{M:fx}}
+{{Q:fn}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

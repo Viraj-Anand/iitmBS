@@ -1,0 +1,102 @@
+<!-- Sources: lectures 1.1 to 1.5, tutorials Misleading Visuals and Building a simple dashboard; Tufte for the lie factor. Data own. -->
+<section id="message">
+<h2>First the message, then the chart</h2>
+<h3 id="msg">What should the reader take away?</h3>
+<p>A chart is an answer. So write the question down first, and then the answer in one sentence: "Online sales overtook the shops in March." That sentence is the title. Everything in the picture that does not support it can go.</p>
+<ol class="steps"><li>Who reads it, and what will they decide with it?</li><li>What is the one message?</li><li>Which comparison shows the message?</li><li>Which chart makes that comparison easy?</li></ol>
+{{M:msg}}
+{{Q:title}}
+<h3 id="which">Which chart for which question?</h3>
+<div class="scroll"><table><thead><tr><th>You compare</th><th>Good choice</th><th>Take care</th></tr></thead><tbody>
+<tr><td>amounts of a few groups</td><td>bar chart, sorted</td><td>the axis starts at 0</td></tr>
+<tr><td>one value over time</td><td>line chart</td><td>equal steps of time on the axis</td></tr>
+<tr><td>parts of a whole</td><td>one stacked bar, or a pie with two or three parts</td><td>the parts add up to 100%</td></tr>
+<tr><td>the shape of one variable</td><td>histogram, box plot</td><td>the width of the bins changes the look</td></tr>
+<tr><td>two numeric variables</td><td>scatter plot</td><td>a pattern is not a cause</td></tr>
+<tr><td>a few exact numbers</td><td>a table, or just the number</td><td>no chart needed</td></tr>
+</tbody></table></div>
+<p>The eye compares <b>positions and lengths</b> well, angles and areas badly, and shades of colour worst. That is why a bar chart beats a pie with seven slices.</p>
+{{M:which}}
+{{Q:which}}
+{{Q:pie}}
+<h3 id="box">Reading a box plot</h3>
+<p>The box runs from the first quartile $Q_1$ to the third quartile $Q_3$. The line inside is the median. The box holds the middle half of the values. Points further away than one and a half boxes are drawn as single dots.</p>
+<div class="key">$$IQR=Q_3-Q_1\qquad Q_1-1.5\,IQR\ \le\ x\ \le\ Q_3+1.5\,IQR$$</div>
+{{M:box}}
+{{Q:fence}}
+</section>
+
+<section id="lies">
+<h2>Pictures that mislead</h2>
+<h3 id="axis">A cut axis</h3>
+<p>Sales grew from 480 to 540, that is 12.5%. If the axis of a bar chart starts at 460, the bars have the lengths 20 and 80. The second bar looks four times as large.</p>
+<div class="demo" id="d-axis"><h4>Cut the axis</h4><p class="hint">Move the start of the axis. The numbers stay the same.</p><div class="body"></div></div>
+<p>The <b>lie factor</b> compares what the picture shows with what the data say.</p>
+<div class="key">$$\text{lie factor}=\frac{\text{size of the effect in the picture}}{\text{size of the effect in the data}}$$</div>
+<p>In the example the picture shows a growth of $(80-20)/20=300\%$, the data 12.5%. The lie factor is 24. An honest picture has a factor near 1.</p>
+{{M:axis}}
+{{Q:lie}}
+<h3 id="more">Other tricks</h3>
+<ul>
+<li><b>Area instead of length:</b> a coin that is twice as wide has four times the area.</li>
+<li><b>Two axes:</b> with two scales any two lines can be made to cross.</li>
+<li><b>A chosen window:</b> the chart starts at the lowest week, so everything after it looks like success.</li>
+<li><b>Running totals:</b> a sum over time never falls, even if sales do.</li>
+<li><b>3D and tilt:</b> the slices in front look larger.</li>
+<li><b>Totals without a base:</b> the largest city has the most complaints because it has the most customers. Divide by the number of customers.</li>
+</ul>
+{{M:more}}
+{{Q:coin}}
+{{Q:base}}
+<h3 id="line0">Must every axis start at zero?</h3>
+<p>For bars yes, because the length carries the value. For lines and points no: there the position and the slope carry the message, and a line of body temperatures starting at 0 would be flat and useless. Say on the axis where it starts.</p>
+</section>
+
+<section id="dash">
+<h2>A dashboard that is used</h2>
+<h3 id="dsh">Few numbers, clear order</h3>
+<p>A dashboard is looked at again and again to make the same kind of decision. A report is read once.</p>
+<ul><li>The most important number stands top left, with a comparison: last month, or the goal.</li><li>Below it the charts that explain it, and filters that act on all charts at once.</li><li>One colour for normal, one for "look here". Red and green alone fail for people who cannot tell them apart.</li><li>If nobody would act differently because of a chart, take it out.</li></ul>
+<p>In a spreadsheet: a pivot table for each chart, slicers for the filters, all charts on one sheet.</p>
+{{M:dsh}}
+{{Q:dash}}
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-ad">Check an advertisement</h3>
+<p>"Our app is far ahead!" The bars show 62 for the app and 58 for the rival. The axis starts at 56. How much larger does the bar look, how much larger is the value, and what is the lie factor?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Lengths: $62-56=6$ and $58-56=2$. The bar looks 200% larger.</li><li>Data: $(62-58)/58=6.9\%$ larger.</li><li>Lie factor: $200/6.9=29$.</li></ol></details>
+{{Q:p_ad}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>How do you choose a chart?</summary><p>"I start with the decision and the comparison behind it. Groups become sorted bars, time becomes a line, a relation becomes points. Then I remove everything that does not help."</p></details>
+<details class="more"><summary>Your manager wants a chart that makes a small rise look big. What do you do?</summary><p>"I keep the axis honest and make the message stronger in another way: I show the rise next to the usual ups and downs, or translate it into money. A chart that is caught cheating costs more trust than it wins."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

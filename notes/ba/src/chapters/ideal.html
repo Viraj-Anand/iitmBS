@@ -1,0 +1,112 @@
+<!-- Sources: lectures 10.1 to 10.3, 11.1, slides Conjoint and Conjoint_analysis-optimization; Srinivasan and Shocker 1973 (LINMAP). Data own. -->
+<section id="choice">
+<h2>What do customers want?</h2>
+<h3 id="conj">Consider jointly</h3>
+<p>Ask people what matters in a phone, and they say: everything. So conjoint analysis does not ask for single features. It shows <b>whole products</b> and lets people rank, rate or choose. From the answers you calculate how much each feature counts.</p>
+<ul><li><b>Attribute:</b> a feature, such as battery.</li><li><b>Level:</b> one of its values, such as 4000 or 6000 mAh.</li><li><b>Profile:</b> one product with a level for each attribute.</li></ul>
+<div class="scroll"><table><thead><tr><th>Form</th><th>The person</th><th>Good for</th></tr></thead><tbody><tr><td>ranking or rating</td><td>orders or marks full profiles</td><td>few attributes, up to about six</td></tr><tr><td>choice-based</td><td>picks one of three or four, or none, again and again</td><td>close to a real purchase, most common today</td></tr><tr><td>adaptive</td><td>gets questions that depend on earlier answers</td><td>many attributes</td></tr></tbody></table></div>
+<p>With 3, 2 and 4 levels there are $3\cdot2\cdot4=24$ profiles, a <b>full factorial</b> design. That is too many for one person, so people see a well-chosen part of it.</p>
+{{M:conj}}
+{{Q:profiles}}
+{{Q:form}}
+</section>
+
+<section id="point">
+<h2>The ideal point</h2>
+<h3 id="dist">Closer is better</h3>
+<p>Place each product on a map with the attributes as axes. Each customer has a point on this map, the <b>ideal point</b>. Of two products the customer prefers the one that lies closer. The attributes can count differently, so each has a weight $w_p\ge0$.</p>
+<div class="key">$$s_j=\sum_p w_p\,(y_{jp}-x_p)^2\qquad j\text{ is preferred to }k\iff s_j\lt s_k$$</div>
+<p>Here $y_{jp}$ is the value of product $j$ on attribute $p$, and $x_p$ the ideal value. Four teas with sweetness and strength from 0 to 10: A (2, 8), B (6, 6), C (9, 3), D (4, 2). Ideal: (5, 7), both weights 1.</p>
+<ol class="steps"><li>A: $9+1=10$. B: $1+1=2$.</li><li>C: $16+16=32$. D: $1+25=26$.</li><li>Order: B, A, D, C.</li></ol>
+<p>The square root does not change the order, so you can leave it out.</p>
+<div class="demo" id="d-ideal"><h4>Move the ideal</h4><p class="hint">Change the taste and the weight of sweetness. Who comes first?</p><div class="body"></div></div>
+<p>This fits attributes with a best middle value, such as sweetness or size. For price it does not: nobody has an ideal price, less is always better. For such attributes the part-worths of the next chapter are the better model.</p>
+{{M:dist}}
+{{Q:sj}}
+{{Q:rank}}
+{{Q:wgt}}
+</section>
+
+<section id="solve">
+<h2>Find the ideal from the answers</h2>
+<h3 id="pairs">Pairs and mistakes</h3>
+<p>In reality you know the products and the preferences, and look for $w$ and $x$. $n$ products give $n(n-1)/2$ pairs. For each pair write $(j,k)$ with the <b>preferred one first</b>. It should hold that $s_k-s_j\ge0$. If not, the size of the violation is</p>
+<div class="key">$$z_{jk}=\max(0,\;s_j-s_k)$$</div>
+<p>The sum of all $z_{jk}$ is the poorness of fit. We make it as small as possible.</p>
+{{M:pairs}}
+{{Q:npairs}}
+{{Q:viol}}
+<h3 id="lin">Make it linear</h3>
+<p>$w_p(y-x_p)^2$ contains $w_px_p$ and $w_px_p^2$. In the difference of two products the last one cancels. With the new variable $v_p=w_px_p$:</p>
+<div class="key">$$s_k-s_j=\sum_p w_p\underbrace{(y_{kp}^2-y_{jp}^2)}_{a_{jkp}}+\sum_p v_p\underbrace{\big(-2(y_{kp}-y_{jp})\big)}_{b_{jkp}}$$</div>
+<p>The $a$ and $b$ are plain numbers. For the pair (B, A), first attribute: $a=2^2-6^2=-32$, $b=-2(2-6)=8$. Now it is a linear program:</p>
+<div class="key">$$\begin{aligned}\min\ &\sum z_{jk}\\ &\sum_pw_pa_{jkp}+\sum_pv_pb_{jkp}+z_{jk}\ge0&&\text{for each pair}\\ &\sum_pw_pA_p+\sum_pv_pD_p=1\\ &w_p\ge0,\ z_{jk}\ge0,\ v_p\text{ free}\end{aligned}$$</div>
+<p>$A_p$ and $D_p$ are the sums of all $a$ and $b$ of an attribute. Without the last equation $w=v=0$ would be a perfect and useless answer. $v_p$ may be negative, because an ideal value can be. At the end $x_p=v_p/w_p$.</p>
+<p>With $t$ attributes and all pairs there are $2t+\frac{n(n-1)}2$ variables and $\frac{n(n-1)}2+1$ constraints, without the sign conditions.</p>
+{{M:lin}}
+{{Q:ab}}
+{{Q:nvar}}
+<h3 id="run2">Let the computer do it</h3>
+<pre data-py><code>import numpy as np
+from itertools import combinations
+from scipy.optimize import linprog
+Y = {'A': (2, 3), 'B': (5, 7), 'C': (8, 5), 'D': (4, 1), 'E': (7, 9)}
+def linmap(pairs):                                   # preferred product first
+    y = np.array([[Y[j], Y[k]] for j, k in pairs], float)
+    ab = np.c_[y[:, 1] ** 2 - y[:, 0] ** 2, -2 * (y[:, 1] - y[:, 0])]
+    n = len(pairs)
+    r = linprog(np.r_[np.zeros(4), np.ones(n)], A_ub=np.c_[-ab, -np.eye(n)], b_ub=np.zeros(n),
+                A_eq=[np.r_[ab.sum(0), np.zeros(n)]], b_eq=[1],
+                bounds=[(0, None)] * 2 + [(None, None)] * 2 + [(0, None)] * n)
+    w, v = r.x[:2], r.x[2:4]
+    return round(r.fun, 3), (w / w.sum()).round(2), (v / w).round(2)
+pairs = list(combinations('BCADE', 2))               # the order B, C, A, D, E
+print('fit, weights, ideal:', *linmap(pairs))
+pairs[3] = ('E', 'B')                                # one answer turned round
+print('fit, weights, ideal:', *linmap(pairs))</code></pre>
+<pre class="out"><code>fit, weights, ideal: 0.0 [0.1 0.9] [1.5  5.17]
+fit, weights, ideal: 0.25 [0.1 0.9] [1.5  5.17]</code></pre>
+<p>A fit of 0 means: all answers agree with this ideal point. Often several points do that, so do not read the numbers too exactly. After one answer is turned round, no point fits all pairs, and the sum of the violations is above 0.</p>
+{{M:run2}}
+{{Q:zero}}
+<adv><h3 id="cyc">Answers that go in a circle</h3><p>If someone prefers A to B, B to C and C to A, no distance model in the world can fit. Count such circles before the analysis. Kendall's coefficient of consistence does this for one person. A few circles are human. Many mean that the products were too similar or the person was tired.</p></adv>
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-tea">Which weight makes A win?</h3>
+<p>Ideal (5, 5). Product A (5, 9), product B (8, 5). The weight of the first attribute is 1. How large may the weight $w$ of the second be, if A is to be preferred?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$s_A=0+16w$, $s_B=9+0$.</li><li>A wins if $16w\lt9$, so $w\lt0.5625$.</li><li>In words: the second attribute must count little enough to forgive A its distance.</li></ol></details>
+{{Q:p_tea}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Why not just ask customers what is important?</summary><p>"They say that everything is important, because it costs them nothing. In conjoint they have to give something up, as in a shop. What they give up last is what counts."</p></details>
+<details class="more"><summary>When would you use an ideal point instead of 'more is better'?</summary><p>"When too much is as bad as too little: sweetness, screen size, loudness. For price or battery life more or less is simply better, so I would use part-worths."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

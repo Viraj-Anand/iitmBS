@@ -1,0 +1,91 @@
+<!-- Sources: epilogue of the course (week 12) and all chapters. Cases own. -->
+<section id="map2">
+<h2>Which tool for which question?</h2>
+<h3 id="qs">Start with the question</h3>
+<p>You now know a dozen tools. In real life nobody tells you which one to take. Two things decide: what kind of answer is needed, and what kind of data you have.</p>
+<div class="scroll"><table><thead><tr><th>The question</th><th>The data</th><th>The tool</th></tr></thead><tbody>
+<tr><td>What does the variable look like?</td><td>one numeric column</td><td><a href="dist.html">histogram, distribution</a></td></tr>
+<tr><td>Does this shape fit?</td><td>counts in classes</td><td><a href="gof.html">goodness of fit</a></td></tr>
+<tr><td>Are two categories related?</td><td>a table of counts</td><td><a href="assoc.html">test of independence</a></td></tr>
+<tr><td>Where does this fault come from?</td><td>shares and fault rates</td><td><a href="bayes.html">Bayes' rule</a></td></tr>
+<tr><td>How does a number depend on others?</td><td>numeric target</td><td><a href="slr.html">simple</a> or <a href="mlr.html">multiple regression</a></td></tr>
+<tr><td>Yes or no?</td><td>target 0 or 1</td><td><a href="logit.html">logistic regression</a></td></tr>
+<tr><td>Which price?</td><td>demand curve and cost</td><td><a href="price.html">price optimisation</a></td></tr>
+<tr><td>What is the best plan?</td><td>limits and linear relations</td><td><a href="lp.html">linear programming</a></td></tr>
+<tr><td>Who works well?</td><td>inputs and outputs of similar units</td><td><a href="dea.html">DEA</a></td></tr>
+<tr><td>What do customers value?</td><td>ranked or chosen products</td><td><a href="worth.html">conjoint analysis</a></td></tr>
+</tbody></table></div>
+<div class="demo" id="d-pick"><h4>Pick the tool</h4><p class="hint">Read the case and choose.</p><div class="body"></div></div>
+{{M:qs}}
+{{Q:t1}}
+{{Q:t2}}
+<h3 id="kind">Describe, predict, prescribe</h3>
+<ul><li><b>Describe:</b> what happened? Charts, tables, dashboards.</li><li><b>Predict:</b> what will probably happen? Regression, logistic regression, distributions.</li><li><b>Prescribe:</b> what should we do? Price optimisation, linear programming, targets from DEA.</li></ul>
+<p>A prediction alone decides nothing. "This customer leaves with 60%" becomes useful only with the cost of a call.</p>
+{{M:kind}}
+{{Q:kindq}}
+</section>
+
+<section id="chain">
+<h2>One case, several tools</h2>
+<h3 id="case">A bakery chain plans a new cake</h3>
+<ol class="steps"><li><b>Conjoint:</b> customers rate cakes. A fruit topping is worth 1.2 points, a price cut of ₹20 is worth 0.8. So the topping is worth $20/0.8\cdot1.2=30$ rupees to them. It costs ₹12. Put it on.</li><li><b>Price test and regression:</b> in four towns the cake is sold at different prices: $D(p)=500-2.5p$ per day. Satiating price 200.</li><li><b>Price:</b> one cake costs ₹80 to make. Best price $(200+80)/2=140$, demand 150, profit $60\cdot150=9000$ a day.</li><li><b>Linear program:</b> the oven must also bake bread. The shadow price of an oven hour is ₹300. If the new cakes need 5 hours, they cost ₹1500 of other income. Still worth it.</li><li><b>DEA:</b> after three months the branches are compared. Two get below 70%. Their peers show how.</li></ol>
+<p>Each step hands a number to the next one. So each number needs a check: is the size plausible, is the unit right, does it rest on enough data?</p>
+{{M:case}}
+{{Q:opp}}
+{{Q:newp}}
+</section>
+
+<section id="tests">
+<h2>All tests in one table</h2>
+<h3 id="tst">The same pattern everywhere</h3>
+<div class="scroll"><table><thead><tr><th>Test</th><th>$H_0$</th><th>Statistic</th><th>df</th></tr></thead><tbody>
+<tr><td>goodness of fit</td><td>the shape fits</td><td>$\chi^2$</td><td>$k-1-p$</td></tr>
+<tr><td>independence</td><td>not related</td><td>$\chi^2$</td><td>$(r-1)(c-1)$</td></tr>
+<tr><td>one slope</td><td>slope is 0</td><td>$t$</td><td>$n-k-1$</td></tr>
+<tr><td>all slopes</td><td>all slopes are 0</td><td>$F$</td><td>$k$ and $n-k-1$</td></tr></tbody></table></div>
+<p>In each: a small p-value speaks against $H_0$. But only in the first test is "no evidence" the result you hope for.</p>
+<p>And one warning for all: $k$ means classes in the first line and variables in the last two.</p>
+{{M:tst}}
+{{Q:dfall}}
+{{Q:hope}}
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-call">Whom do we call?</h3>
+<p>A logistic model gives a customer $z=0.4$ for leaving. A call costs ₹50 and keeps 30% of those who would leave. A lost customer costs ₹2000. Do you call? From which probability on is a call worth it?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$p=e^{0.4}/(1+e^{0.4})=0.599$.</li><li>Expected gain of the call: $0.599\cdot0.3\cdot2000=359$. That is more than 50: call.</li><li>Border: $p\cdot600=50$, so $p=0.083$.</li></ol></details>
+{{Q:p_call}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>You get a spreadsheet and the words "find something interesting". What do you do?</summary><p>"I ask which decision is coming up. If there is none, I spend an hour on an overview, bring three observations with a possible action each, and let them choose."</p></details>
+<details class="more"><summary>Tell me about a complete analysis.</summary><p>"I would tell it in five steps: the decision, the data and their faults, the method and why this one, the result with its uncertainty, and what was done with it. The last step matters most."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

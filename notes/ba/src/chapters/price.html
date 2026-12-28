@@ -1,0 +1,83 @@
+<!-- Sources: lectures 5.4 to 5.6, slides Price Optimization, formula sheets W4 and W5. Data own. -->
+<section id="rev">
+<h2>The price with the most revenue</h2>
+<h3 id="rmax">Revenue is a hill</h3>
+<p>The juice stall again: $D(p)=1200-40p$. Revenue is price times demand:</p>
+<div class="key">$$R(p)=p\,(D_0-mp)\qquad p^*_R=\frac{D_0}{2m}$$</div>
+<ol class="steps"><li>$R(p)=1200p-40p^2$, a parabola open to the bottom.</li><li>At the top the slope is 0: $1200-80p=0$.</li><li>$p=15$, demand 600, revenue 9000.</li></ol>
+<p>That is half the satiating price, and exactly where the elasticity is 1.</p>
+{{M:rmax}}
+{{Q:rprice}}
+{{Q:rrev}}
+</section>
+
+<section id="profit">
+<h2>The price with the most profit</h2>
+<h3 id="pmax">Now every glass costs something</h3>
+<p>One more glass costs ₹6. This is the <b>marginal cost</b> $c$.</p>
+<div class="key">$$\pi(p)=(p-c)(D_0-mp)\qquad p^*_\pi=\frac{D_0+mc}{2m}=\frac{p_{sat}+c}{2}$$</div>
+<ol class="steps"><li>$p^*=(1200+240)/80=18$. Or: halfway between the cost 6 and the satiating price 30.</li><li>Demand $1200-720=480$, revenue 8640, profit $12\cdot480=5760$.</li><li>At the revenue price 15 the profit is only $9\cdot600=5400$.</li></ol>
+<p>With a marginal cost above 0 the profit price is always the <b>higher</b> one, by exactly $c/2$. You sell fewer glasses, but you earn more on each.</p>
+<div class="demo" id="d-price"><h4>Two hills</h4><p class="hint">Change the cost of a glass. Which top moves?</p><div class="body"></div></div>
+<p>A rise of the cost by ₹1 moves the best price by only ₹0.50. The stall and the customer share it.</p>
+{{M:pmax}}
+{{Q:pprice}}
+{{Q:pprof}}
+{{Q:pass}}
+<h3 id="fix">Fixed costs</h3>
+<p>Rent and the licence, say ₹2000, do not depend on the number of glasses. They lower the profit to $5760-2000=3760$, but they do not move the best price. They only decide whether the stall opens at all.</p>
+{{M:fix}}
+{{Q:fixed}}
+<h3 id="when">When would you want revenue instead?</h3>
+<ul><li>The marginal cost is nearly 0: software, films, empty hotel rooms. Then both prices agree.</li><li>You want to grow quickly and win customers for later.</li><li>In all other cases profit is the goal, and a price that maximises revenue gives money away.</li></ul>
+</section>
+
+<section id="ceprice">
+<h2>With constant elasticity</h2>
+<h3 id="mark">A fixed markup</h3>
+<p>For $D=C\,p^{-\epsilon}$ there is no price with the largest revenue. For profit there is one, if $\epsilon\gt1$:</p>
+<div class="key">$$p^*=\frac{\epsilon}{\epsilon-1}\,c$$</div>
+<p>With $\epsilon=3$ and a cost of 40: $p^*=\frac32\cdot40=60$. With $\epsilon=1.5$ it is $3\cdot40=120$. The less the customers react, the larger the markup. For $\epsilon\le1$ the formula breaks down: every higher price would be better, so the model cannot hold there.</p>
+{{M:mark}}
+{{Q:mark}}
+<adv><h3 id="cap">Only 400 glasses</h3><p>With a limit on what can be made, the best price is the larger of two: $p^*_\pi$, and the price at which demand equals the capacity, $(D_0-K)/m$. With $K=400$: $\max(18,\,20)=20$. The shadow price of one more glass is the marginal profit there: $\frac{d\pi}{dD}=\frac{D_0-2K}{m}-c=\frac{400}{40}-6=4$ rupees.</p><h3 id="seg">Two groups of customers</h3><p>If students and tourists can be told apart, set a price for each from their own demand lines. If not, add the two lines first and find one price. The sum of two best profits is never smaller than the profit from one price. That is the reason for student tickets. Whether customers find it fair is another question.</p></adv>
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-two">From two sales figures to the best price</h3>
+<p>At ₹40 you sell 600 meals, at ₹50 you sell 450. A meal costs ₹20 to make. What is the best price for profit, and how much more profit does it bring than ₹40?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$m=150/10=15$, $D_0=600+15\cdot40=1200$, satiating price 80.</li><li>$p^*=(80+20)/2=50$.</li><li>Profit at 50: $30\cdot450=13500$. At 40: $20\cdot600=12000$. So 1500 more.</li></ol></details>
+{{Q:p_two}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Our costs rose by 10 rupees. Should we raise the price by 10?</summary><p>"With a linear demand only by 5. With constant elasticity by more than 10, namely ε/(ε − 1) times 10. So it depends on the shape of demand, and I would estimate that first."</p></details>
+<details class="more"><summary>Why not simply add 30% to the cost?</summary><p>"Cost-plus is easy, but it ignores what the customer is willing to pay. Two products with the same cost can have very different best prices."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

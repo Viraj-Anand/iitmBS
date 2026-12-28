@@ -1,0 +1,106 @@
+<!-- Sources: slides Distribution fitting (goodness-of-fit tests), lectures 2.4 to 2.6, supplementary videos on uniform and Poisson; notes Identifying distributions (df = k - p - 1). Data own. -->
+<section id="idea">
+<h2>Does the shape fit?</h2>
+<h3 id="oe">Observed against expected</h3>
+<p>A shop counts its customers from Monday to Saturday: 16, 24, 18, 22, 17, 23, together 120. Is every day equally busy? If so, you would <b>expect</b> $120/6=20$ on each day. The question is whether the differences are larger than chance.</p>
+<div class="key">$$\chi^2=\sum\frac{(O-E)^2}{E}$$</div>
+<ol class="steps"><li>Squares over 20: $(16+16+4+4+9+9)/20=58/20=2.9$.</li><li>Degrees of freedom: 6 classes minus 1 = 5.</li><li>Critical value at 5%: 11.07.</li><li>$2.9\lt11.07$, so the data do not speak against equal days.</li></ol>
+<div class="warn">Use counts, never percentages. The same percentages from 1200 customers would give a ten times larger value.</div>
+{{M:oe}}
+{{Q:chi}}
+<h3 id="hyp">Which hypothesis is which?</h3>
+<div class="scroll"><table><thead><tr><th></th><th>Statement</th></tr></thead><tbody><tr><td>$H_0$</td><td>the data follow the distribution</td></tr><tr><td>$H_1$</td><td>they do not</td></tr></tbody></table></div>
+<p>So here you usually <b>hope</b> for a small $\chi^2$ and a large p-value. The p-value is the chance of a $\chi^2$ at least this large if $H_0$ is true.</p>
+<ul><li>$\chi^2$ above the critical value, or p-value below $\alpha$: reject $H_0$.</li><li>Otherwise: do not reject $H_0$. Many courses write "accept". Careful wording is better: a small sample can hide a bad fit.</li></ul>
+{{M:hyp}}
+{{Q:hyp}}
+{{Q:pval}}
+</section>
+
+<section id="df">
+<h2>Counting the degrees of freedom</h2>
+<h3 id="dfr">Classes, minus one, minus estimates</h3>
+<div class="key">$$df=k-1-p$$</div>
+<p>Here $k$ is the number of classes and $p$ the number of parameters you <b>estimated from the same data</b>. If someone gives you the parameter, $p$ stays 0.</p>
+<div class="scroll"><table><thead><tr><th>Test</th><th>$p$</th><th>$df$ with 6 classes</th></tr></thead><tbody>
+<tr><td>uniform over 6 given classes</td><td>0</td><td>5</td></tr>
+<tr><td>Poisson, mean given as 2</td><td>0</td><td>5</td></tr>
+<tr><td>Poisson, mean calculated from the data</td><td>1</td><td>4</td></tr>
+<tr><td>normal, mean and spread calculated</td><td>2</td><td>3</td></tr>
+</tbody></table></div>
+<p>This is the place where solutions most often go wrong. Look in the text for "mean known" or "from the sample".</p>
+{{M:dfr}}
+{{Q:df}}
+{{Q:dfgiven}}
+<h3 id="tail">The last class is open</h3>
+<p>A Poisson count has no upper end. So the last class must be "5 or more", and its probability is what is left to 1. Then the expected counts add up to the number of observations.</p>
+<p>If an expected count is below 5, put neighbouring classes together, and count $k$ <b>afterwards</b>.</p>
+{{M:tail}}
+{{Q:merge}}
+</section>
+
+<section id="pois">
+<h2>A Poisson test from start to end</h2>
+<h3 id="run1">Calls per minute</h3>
+<p>In 100 minutes a desk counted its calls. Do the calls follow a Poisson distribution?</p>
+<pre data-py><code>import numpy as np
+from scipy import stats
+calls = np.arange(6)                          # the last class is "5 or more"
+observed = np.array([14, 27, 28, 18, 9, 4])
+n = observed.sum()
+mean = (calls * observed).sum() / n           # counts the last class as 5
+prob = stats.poisson.pmf(calls, mean)
+prob[-1] = 1 - prob[:-1].sum()
+expected = n * prob
+print(mean, expected.round(2))
+chi2 = ((observed - expected) ** 2 / expected).sum()
+df = 6 - 1 - 1
+print(round(chi2, 3), round(stats.chi2.ppf(0.95, df), 3), round(stats.chi2.sf(chi2, df), 3))</code></pre>
+<pre class="out"><code>1.93 [14.51 28.01 27.03 17.39  8.39  4.66]
+0.247 9.488 0.993</code></pre>
+<p>0.247 is far below 9.488, the p-value is 0.993. The Poisson shape fits very well. The last expected count is 4.66, just below 5. A strict reader would join the last two classes.</p>
+<div class="demo" id="d-gof"><h4>Find the best mean</h4><p class="hint">Move the mean and watch the statistic.</p><div class="body"></div></div>
+<p>In a spreadsheet: <code>=POISSON.DIST(2;1.93;FALSE)</code> for a probability, <code>=CHISQ.INV.RT(0.05;4)</code> for the critical value, <code>=CHISQ.DIST.RT(0.247;4)</code> for the p-value.</p>
+{{M:run1}}
+{{Q:exp}}
+<adv><h3 id="big">With enough data every model fails</h3><p>$\chi^2$ grows with the number of observations if the shape is only nearly right. With a million rows any simple distribution is rejected, although it may be good enough for the decision. So look at the size of the misfit too, for example Cohen's $w=\sqrt{\chi^2/n}$: about 0.1 is small, 0.5 is large. In the example above $w=\sqrt{0.247/100}=0.05$.</p></adv>
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-uni">Uniform with bins</h3>
+<p>Arrival times of 80 trucks within an hour, in four quarters: 26, 14, 22, 18. Test for a uniform distribution at 10%. The critical value for 3 degrees of freedom is 6.251.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$E=80/4=20$.</li><li>$(36+36+4+4)/20=4$.</li><li>$df=4-1=3$. The limits 0 and 60 were given, nothing was estimated.</li><li>$4\lt6.251$: do not reject the uniform distribution.</li></ol></details>
+{{Q:p_uni}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>What does a p-value of 0.4 in this test tell you?</summary><p>"If the model were true, I would see a misfit this large in 40% of all samples. So there is no reason to doubt it. It is not the probability that the model is true."</p></details>
+<details class="more"><summary>Why do you lose a degree of freedom for an estimated mean?</summary><p>"The mean was chosen to fit these data. So the misfit is smaller than it would be with a mean from outside, and the test has to be stricter."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

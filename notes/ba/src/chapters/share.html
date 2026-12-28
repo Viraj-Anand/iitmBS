@@ -1,0 +1,68 @@
+<!-- Outside the course: conditional logit and market simulation. Sources: Train, Discrete Choice Methods with Simulation, ch. 3. Data own. -->
+<section id="soft">
+<h2>From worth to market share</h2>
+<h3 id="rules2">Two rules</h3>
+<p>Three machines have the total worths 6.8, 5.6 and 5.0 for a customer. What will the customer buy?</p>
+<ul><li><b>First choice:</b> always the best one. Simple, and right for rare, expensive purchases. But a tiny change of the worth can move 100%.</li><li><b>Share of preference:</b> the better one more often, but not always.</li></ul>
+<div class="key">$$P_j=\frac{e^{V_j}}{\sum_ke^{V_k}}$$</div>
+<p>$e^{6.8}=898$, $e^{5.6}=270$, $e^{5.0}=148$, sum 1316. Shares: 68%, 21%, 11%. This is the <b>multinomial logit</b>, logistic regression for more than two answers. Only differences count: adding 1 to all worths changes nothing.</p>
+{{M:rules2}}
+{{Q:logit3}}
+{{Q:shift}}
+<h3 id="scale">How sure are they?</h3>
+<p>Worths from ratings have no natural scale for this formula. Multiply them by a factor $\mu$: with a large one everyone takes the best, with a small one they choose almost by chance. $\mu$ is set so that the known shares of today come out right. Choice-based conjoint estimates worths that already have the right scale for the experiment.</p>
+{{M:scale}}
+{{Q:mu}}
+</section>
+
+<section id="sim">
+<h2>Play through a decision</h2>
+<h3 id="price2">What happens if we change the price?</h3>
+<p>Our machine has the worth 5.4 at ₹10 000, two rivals have 5.0 and 4.6. Each ₹1000 less adds 0.75. Making it costs ₹6000.</p>
+<div class="demo" id="d-share"><h4>Find the best price</h4><p class="hint">Change our price. When is the profit for 1000 customers highest?</p><div class="body"></div></div>
+<p>For the logit there is a neat rule: at the best price $(p-c)\cdot\beta\cdot(1-P)=1$, where $\beta$ is the loss of worth per rupee.</p>
+{{M:price2}}
+{{Q:gain}}
+<h3 id="iia">The red bus and the blue bus</h3>
+<p>Half take the car, half the red bus. Now a blue bus comes, the same in all but colour. The formula gives a third to each. In truth the car keeps its half, and the buses share the rest. The logit assumes that the ratio of two shares does not depend on what else is offered. If two products are near twins, this fails. Nested or mixed logit models repair it.</p>
+{{M:iia}}
+{{Q:iiaq}}
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-three">Two products and staying at home</h3>
+<p>Worths: X 1.0, Y 0.5, buying nothing 0. What are the shares? What does X have if Y disappears?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$e^1=2.718$, $e^{0.5}=1.649$, $e^0=1$. Sum 5.367.</li><li>Shares: 0.507, 0.307, 0.186.</li><li>Without Y: $2.718/3.718=0.731$.</li></ol></details>
+{{Q:p_three}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Will your simulated share come true?</summary><p>"Not as such. In the simulation everyone knows every product and finds it in the shop. I use it to compare our options, not as a forecast of sales."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

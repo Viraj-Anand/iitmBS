@@ -1,0 +1,102 @@
+<!-- Sources: lectures 8.3, 8.4, slides DEA-RRM (formulation: x_ik input weight, y_jk output weight), formula sheet W8; Charnes, Cooper, Rhodes 1978. Data own. -->
+<section id="idea">
+<h2>Everyone may choose the weights</h2>
+<h3 id="fair">The idea of DEA</h3>
+<p>With three or more inputs and outputs there is no picture. Data envelopment analysis replaces it by a question to each unit:</p>
+<p><b>Choose the weights of the inputs and outputs so that you look as good as possible. The same weights are then used for everyone, and nobody may get more than 100%.</b></p>
+<p>If a unit cannot reach 100% even with its own best weights, it really is inefficient. A unit under comparison is called a <b>DMU</b>, a decision making unit: a branch, a hospital, a school.</p>
+<div class="demo" id="d-dea"><h4>Be the lawyer of branch D</h4><p class="hint">Find the weights that make D look best.</p><div class="body"></div></div>
+{{M:fair}}
+{{Q:notion}}
+</section>
+
+<section id="lp">
+<h2>From the ratio to a linear program</h2>
+<h3 id="form">The formulation</h3>
+<p>$I_{ik}$ is the amount of input $i$ of unit $k$, $O_{jk}$ the amount of output $j$. $x_{ik}$ and $y_{jk}$ are the weights that unit $k$ chooses. For unit $k$:</p>
+<div class="key">$$\max\ \frac{\sum_j y_{jk}O_{jk}}{\sum_i x_{ik}I_{ik}}\quad\text{with}\quad\frac{\sum_j y_{jk}O_{jl}}{\sum_i x_{ik}I_{il}}\le1\text{ for every unit }l$$</div>
+<p>That is a fraction, so not linear. Now use a trick: if all weights are doubled, no fraction changes. So we may fix the lower part of our own fraction at 1.</p>
+<div class="key">$$\begin{aligned}\max\ &\sum_j y_{jk}O_{jk}\\ &\sum_i x_{ik}I_{ik}=1\\ &\sum_j y_{jk}O_{jl}-\sum_i x_{ik}I_{il}\le0\quad\text{for every }l\\ &x_{ik},\,y_{jk}\ge0\end{aligned}$$</div>
+{{M:form}}
+{{Q:norm}}
+<h3 id="ex">Branch D, written out</h3>
+<p>Staff (2, 3, 6, 5), rent (8, 5, 2, 6), output 1 for each (one means 100 orders). D is unit 4, so all weights carry the 4 at the end:</p>
+<div class="key">$$\begin{aligned}\max\ &1\,y_{14}\\ &5x_{14}+6x_{24}=1\\ &y_{14}-2x_{14}-8x_{24}\le0\\ &y_{14}-3x_{14}-5x_{24}\le0\\ &y_{14}-6x_{14}-2x_{24}\le0\\ &y_{14}-5x_{14}-6x_{24}\le0\end{aligned}$$</div>
+<pre data-py><code>import numpy as np
+from scipy.optimize import linprog
+staff_rent = np.array([[2, 8], [3, 5], [6, 2], [5, 6]])
+orders = np.array([[1], [1], [1], [1]])
+def dea(k, I, O):
+    m, n = O.shape[1], I.shape[1]
+    r = linprog(np.r_[-O[k], np.zeros(n)],
+                A_ub=np.c_[O, -I], b_ub=np.zeros(len(I)),
+                A_eq=[np.r_[np.zeros(m), I[k]]], b_eq=[1])
+    return -r.fun, r.x[:m], r.x[m:]
+for k, name in enumerate('ABCD'):
+    e, y, x = dea(k, staff_rent, orders)
+    print(name, 'efficiency', round(e, 3), ' weights', y.round(3), x.round(3))</code></pre>
+<pre class="out"><code>A efficiency 1.0  weights [1.] [0.5 0. ]
+B efficiency 1.0  weights [1.] [0.125 0.125]
+C efficiency 1.0  weights [1.] [0.  0.5]
+D efficiency 0.727  weights [0.727] [0.091 0.091]</code></pre>
+<p>D gets 0.727, the same as in the picture. Its weights are equal for staff and rent, because the edge from B to C falls by 1 for each step of 1. The efficient units may have several best sets of weights. Your program may print others.</p>
+{{M:ex}}
+{{Q:coef}}
+{{Q:rowq}}
+<h3 id="countd">Count the model</h3>
+<p>For <b>one</b> unit, with $K$ units, $N$ inputs and $M$ outputs:</p>
+<div class="scroll"><table><tbody><tr><td>variables</td><td>$N+M$</td></tr><tr><td>constraints</td><td>$K$ ratios + 1 for the fixed sum, plus the conditions $\ge0$ if they are asked for</td></tr><tr><td>programs to solve</td><td>$K$, one for each unit</td></tr></tbody></table></div>
+<p>Rule of thumb: $K$ should be at least three times $N+M$. With few units and many criteria nearly everyone finds a way to 100%.</p>
+{{M:countd}}
+{{Q:vars}}
+{{Q:cons}}
+{{Q:many}}
+</section>
+
+<section id="read">
+<h2>Read the weights</h2>
+<h3 id="wgt">What a weight of 0 means</h3>
+<p>A unit that gives one of its inputs the weight 0 hides it. It says: please do not look at my rent. That is allowed, and it is a hint where to look. Weights of different units must not be compared directly, because they depend on the units of measurement. Compare the products instead: $x_{ik}I_{ik}$ is the share of input $i$ in the judgement.</p>
+{{M:wgt}}
+{{Q:zero}}
+<adv><h3 id="limits">Limits for the weights, and a ranking</h3><p><b>Assurance regions</b> forbid absurd weights, for example $1\le x_1/x_2\le4$. The scores can only fall. <b>Super-efficiency</b> leaves the unit itself out of the constraints. Then an efficient unit can get more than 1, and the best ones can be ranked. For branch B: without B the edge runs from A to C, $6x+4y=44$, and B has $44/(18+20)=1.158$. It could use 15.8% more and still be as good as the others.</p><h3 id="vrs">Is size an excuse?</h3><p>The model above (CCR) assumes constant returns to scale: half the input, half the output. The BCC model adds a free number to the numerator and compares only with units of similar size. Its score is never lower. The ratio of both scores is the <b>scale efficiency</b>.</p></adv>
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-check">Check given weights</h3>
+<p>Two clinics. K1: 10 doctors, 40 beds, 500 patients. K2: 8 doctors, 60 beds, 480 patients. K1 chooses the weights $x_1=0.02$ (doctors), $x_2=0.02$ (beds), $y_1=0.002$ (patients). Are they allowed? Which efficiency does K1 get?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Own inputs: $0.2+0.8=1$. Right.</li><li>K1: $500\cdot0.002=1$, so $1-1\le0$. Allowed.</li><li>K2: $480\cdot0.002=0.96$, inputs $0.16+1.2=1.36$. $0.96-1.36\le0$. Allowed.</li><li>K1 gets 100%, so these weights are already the best possible.</li></ol></details>
+{{Q:p_check}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Explain DEA in two sentences.</summary><p>"Every unit picks the weights that make it look best, and the same weights are applied to all others. Who still does not reach 100% is beaten by a mix of other units, and we can say by how much."</p></details>
+<details class="more"><summary>Half of our units have 100%. Is the method useless?</summary><p>"There are probably too many criteria for too few units. I would join similar inputs, set limits for the weights, or add units from other years."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

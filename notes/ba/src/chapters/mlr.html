@@ -1,0 +1,102 @@
+<!-- Sources: lectures 6.1, 6.2, formula sheet W6, slides MLR. Data own. -->
+<section id="model">
+<h2>Several causes at once</h2>
+<h3 id="eq">The equation</h3>
+<div class="key">$$y=\beta_0+\beta_1x_1+\beta_2x_2+\dots+\beta_kx_k+\varepsilon$$</div>
+<p>The coefficient $\beta_1$ says by how much $y$ changes when $x_1$ grows by one unit <b>and all other variables stay the same</b>. This half sentence belongs in every interpretation.</p>
+<p>Example: monthly sales of a shop (in thousand rupees) = $50+4\cdot\text{staff}+0.8\cdot\text{adverts}-6\cdot\text{rivals}$. One more rival nearby costs 6 thousand, with the same staff and adverts. The intercept 50 would be a shop without staff, adverts and rivals. It has no meaning of its own here.</p>
+{{M:eq}}
+{{Q:pred}}
+{{Q:interp}}
+<h3 id="dummy">Categories: dummy variables</h3>
+<p>A category with $c$ levels becomes $c-1$ columns of 0 and 1. The level without a column is the <b>base</b>. Its value is hidden in the intercept, and every coefficient is a difference from the base. With all $c$ columns plus an intercept, the columns would add up to 1 in every row, and the coefficients would not be unique. This is the dummy variable trap.</p>
+{{M:dummy}}
+{{Q:dummy}}
+</section>
+
+<section id="anova">
+<h2>The output table</h2>
+<h3 id="tab">Six cells that belong together</h3>
+<p>A regression with $n=30$ rows and $k=3$ variables:</p>
+<div class="scroll"><table><thead><tr><th></th><th>df</th><th>SS</th><th>MS</th><th>F</th></tr></thead><tbody><tr><td>Regression</td><td>$k=3$</td><td>840</td><td>$840/3=280$</td><td>$280/13.85=20.2$</td></tr><tr><td>Residual</td><td>$n-k-1=26$</td><td>360</td><td>$360/26=13.85$</td><td></td></tr><tr><td>Total</td><td>$n-1=29$</td><td>1200</td><td></td><td></td></tr></tbody></table></div>
+<div class="key">$$R^2=\frac{SSR}{SST}\qquad F=\frac{SSR/k}{SSE/(n-k-1)}\qquad s=\sqrt{MSE}$$</div>
+<p>If some cells are missing, fill in the df column first, then use that the column SS adds up. The rest follows.</p>
+<div class="demo" id="d-anova"><h4>Fill in the table</h4><p class="hint">Type the missing cells, two decimals are enough.</p><div class="body"></div></div>
+{{M:tab}}
+{{Q:dfr}}
+{{Q:fval}}
+{{Q:se}}
+<h3 id="adj">Adjusted R²</h3>
+<p>$R^2$ never falls when you add a variable, even if it is pure noise. The adjusted form asks for a price for each variable:</p>
+<div class="key">$$R^2_{adj}=1-(1-R^2)\frac{n-1}{n-k-1}$$</div>
+<p>Here $1-0.3\cdot29/26=0.665$, a little below 0.7. It rises only if a new variable brings more than chance would. Use it to compare models with different numbers of variables. For very weak models it can even be negative.</p>
+{{M:adj}}
+{{Q:adj}}
+{{Q:noise}}
+<h3 id="ft">F and t ask different questions</h3>
+<ul><li><b>F:</b> are <i>all</i> slopes 0? $H_0:\beta_1=\dots=\beta_k=0$. The output calls its p-value "Significance F".</li><li><b>t:</b> is <i>this one</i> slope 0, given the others in the model? $t=b/SE(b)$ with $n-k-1$ degrees of freedom.</li></ul>
+<pre data-py><code>import numpy as np
+import pandas as pd
+import statsmodels.formula.api as smf
+rng = np.random.default_rng(3)
+n = 40
+d = pd.DataFrame({'staff': rng.integers(2, 12, n), 'adverts': rng.uniform(0, 50, n).round(),
+                  'city': rng.choice(['A', 'B', 'C'], n), 'noise': rng.normal(size=n).round(2)})
+d['sales'] = (50 + 4 * d.staff + 0.8 * d.adverts + d.city.map({'A': 0, 'B': 10, 'C': -5})
+              + rng.normal(0, 6, n)).round(1)
+m = smf.ols('sales ~ staff + adverts + C(city) + noise', d).fit()
+print(m.summary2().tables[1].iloc[:, :4].round(3))
+print('R2', round(m.rsquared, 3), ' adjusted', round(m.rsquared_adj, 3), ' df', m.df_model, m.df_resid)</code></pre>
+<pre class="out"><code>               Coef.  Std.Err.       t  P&gt;|t|
+Intercept     46.639     3.495  13.344  0.000
+C(city)[T.B]  10.772     2.530   4.258  0.000
+C(city)[T.C]  -5.161     2.323  -2.221  0.033
+staff          4.293     0.371  11.575  0.000
+adverts        0.874     0.071  12.240  0.000
+noise         -0.223     0.970  -0.230  0.820
+R2 0.909  adjusted 0.896  df 5.0 34.0</code></pre>
+<p>Staff and adverts come out close to 4 and 0.8. The base of <code>city</code> is A. The column <code>noise</code> has a large p-value, as it should.</p>
+{{M:ft}}
+{{Q:sig}}
+{{Q:joint}}
+<adv><h3 id="inter">When one effect depends on another</h3><p>Perhaps adverts help only where there is enough staff. Then add the product: $y=\beta_0+\beta_1x_1+\beta_2x_2+\beta_3x_1x_2$. The effect of $x_1$ is now $\beta_1+\beta_3x_2$. With $\beta_1=0.2$ and $\beta_3=0.1$ an advert brings 0.4 with 2 staff and 1.2 with 10. Keep the single terms in the model, and do not interpret $\beta_1$ alone: it is the effect at $x_2=0$.</p><h3 id="part">Does a group of variables help?</h3><p>Compare a small and a large model with the partial F-test: $F=\frac{(SSE_{small}-SSE_{large})/q}{SSE_{large}/(n-k-1)}$, where $q$ variables were added. This is the right test for a category with several dummies. Testing each dummy alone is not.</p></adv>
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-miss">An output with holes</h3>
+<p>$n=25$, $k=4$, $R^2=0.8$, $SST=500$. One coefficient is 3.6 with a standard error of 1.5. Find SSR, SSE, F, adjusted $R^2$ and t.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$SSR=0.8\cdot500=400$, $SSE=100$.</li><li>$df$: 4 and 20. $MSR=100$, $MSE=5$, $F=20$.</li><li>Adjusted: $1-0.2\cdot24/20=0.76$.</li><li>$t=3.6/1.5=2.4$. The limit for 20 degrees of freedom is 2.09: significant at 5%.</li></ol></details>
+{{Q:p_miss}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>F is significant, but no single t is. How can that be?</summary><p>"The variables carry the same information. Together they explain a lot, but each one is dispensable when the others are there. I would look at the correlations and the VIF."</p></details>
+<details class="more"><summary>How do you choose variables?</summary><p>"First by what makes sense for the business. Then I look at adjusted R², p-values and above all the error on data the model has not seen."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

@@ -1,0 +1,87 @@
+<!-- Sources: lectures 3.1, 3.3 to 3.5, slides Association, formula sheet W3. Data own. -->
+<section id="table">
+<h2>Two categories in one table</h2>
+<h3 id="joint">Joint, marginal, conditional</h3>
+<p>200 customers of a shop, by age group and by where they bought:</p>
+<div class="scroll"><table><thead><tr><th></th><th>online</th><th>in the shop</th><th>sum</th></tr></thead><tbody>
+<tr><td>under 30</td><td>48</td><td>32</td><td>80</td></tr><tr><td>30 to 60</td><td>42</td><td>38</td><td>80</td></tr><tr><td>over 60</td><td>10</td><td>30</td><td>40</td></tr><tr><td>sum</td><td>100</td><td>100</td><td>200</td></tr></tbody></table></div>
+<ul><li><b>Joint:</b> under 30 <i>and</i> online: $48/200=0.24$. Divide by the whole.</li><li><b>Marginal:</b> online: $100/200=0.5$. It stands in the margin.</li><li><b>Conditional:</b> online, <i>given</i> under 30: $48/80=0.6$. Divide by the row.</li></ul>
+<div class="key">$$P(A\mid B)=\frac{P(A\cap B)}{P(B)}$$</div>
+<p>The word after "given", "of" or "among" tells you what to divide by.</p>
+{{M:joint}}
+{{Q:cond}}
+{{Q:joint}}
+<h3 id="ass">What association means</h3>
+<p>60% of the young buy online, but only 25% of the oldest. The share changes from row to row, so age and channel are <b>associated</b>. If they were independent, all rows would show the same share, 50%.</p>
+<div class="key">$$\text{independent}\iff P(A\cap B)=P(A)\,P(B)\iff P(A\mid B)=P(A)$$</div>
+<p>Association is not cause. Perhaps the older customers simply live closer to the shop.</p>
+{{M:ass}}
+{{Q:indep}}
+<adv><h3 id="simpson">Simpson's paradox</h3><p>A trend in every group can turn round in the total. Shop A sells to 80 of 100 visitors at weekends and 10 of 50 on weekdays. Shop B: 45 of 50 and 25 of 100. B is better on both kinds of day (90% against 80%, 25% against 20%). But in total A has $90/150=60\%$ and B $70/150=47\%$. The reason: A had most of its visitors on the easy days. Before comparing totals, ask which third variable differs between the groups.</p></adv>
+</section>
+
+<section id="test">
+<h2>The chi-square test of independence</h2>
+<h3 id="expd">Expected counts</h3>
+<p>If age did not matter, half of each row would buy online: 40, 40 and 20. In general:</p>
+<div class="key">$$E=\frac{\text{row sum}\cdot\text{column sum}}{\text{total}}\qquad\chi^2=\sum\frac{(O-E)^2}{E}\qquad df=(r-1)(c-1)$$</div>
+<pre data-py><code>import numpy as np
+from scipy import stats
+table = np.array([[48, 32], [42, 38], [10, 30]])
+chi2, p, df, expected = stats.chi2_contingency(table, correction=False)
+print(expected.tolist())
+print(round(chi2, 2), df, round(p, 4), round(stats.chi2.ppf(0.95, df), 2))</code></pre>
+<pre class="out"><code>[[40.0, 40.0], [40.0, 40.0], [20.0, 20.0]]
+13.4 2 0.0012 5.99</code></pre>
+<p>13.4 is above 5.99, so at 5% we reject independence. The largest share comes from the last row: $(10-20)^2/20=5$, twice.</p>
+<p>For a table with two rows and two columns the program normally applies a small correction. With <code>correction=False</code> you get the value of the formula above.</p>
+<p>In a spreadsheet: write the table of expected counts yourself, then <code>=CHISQ.TEST(observed; expected)</code>. It gives the <b>p-value</b>, not the statistic.</p>
+<div class="demo" id="d-tab"><h4>Make them depend on each other</h4><p class="hint">Move customers between the cells. The sums stay fixed.</p><div class="body"></div></div>
+{{M:expd}}
+{{Q:exp}}
+{{Q:df}}
+<h3 id="concl">Say the result</h3>
+<div class="scroll"><table><thead><tr><th></th><th>$H_0$: independent</th></tr></thead><tbody><tr><td>$\chi^2$ above the critical value, p below $\alpha$</td><td>reject: the two are associated</td></tr><tr><td>$\chi^2$ below, p above $\alpha$</td><td>do not reject: no evidence for an association</td></tr></tbody></table></div>
+<p>The test says whether there is an association, not how strong it is. For the strength use Cramér's $V=\sqrt{\chi^2/(n\cdot\min(r-1,c-1))}$. Here $V=\sqrt{13.4/200}=0.26$, a moderate link.</p>
+{{M:concl}}
+{{Q:concl}}
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-two">Newsletter and purchase</h3>
+<p>Of 100 readers of a newsletter 40 bought something, of 100 others 20. Test at 5%. The critical value is 3.84.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Sums: 60 bought, 140 did not. Expected: 30 and 70 in both rows.</li><li>$\chi^2=\frac{100}{30}+\frac{100}{70}+\frac{100}{30}+\frac{100}{70}=9.52$.</li><li>$df=1$. $9.52\gt3.84$: reject independence.</li><li>But it does not follow that the newsletter works. Perhaps good customers subscribe.</li></ol></details>
+{{Q:p_two}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>The test is significant. Is the link important?</summary><p>"Not necessarily. With 100 000 rows a difference of half a percent is significant. I look at the shares themselves and at Cramér's V."</p></details>
+<details class="more"><summary>When may you not use the chi-square test?</summary><p>"When expected counts are small, as a rule below 5. Then I join categories, or use Fisher's exact test. Also when one person appears in several cells, because the rows must be independent."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

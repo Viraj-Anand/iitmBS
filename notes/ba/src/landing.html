@@ -1,0 +1,38 @@
+<body class="land">
+<a class="skip" href="#content">Skip to the page</a>
+{{GLYPHS}}
+<header class="top"><nav aria-label="Shortcuts">{{LINKS}}</nav><button type="button" id="theme"></button></header>
+<main id="content">
+<div class="hero">
+<div class="l-in b-head"><h1>{{SITE}}</h1><p class="l-lead">{{INTRO}}</p>
+<p class="ctl l-go"><a class="btn" id="go" href="{{FIRST}}">Start the first chapter</a><a class="btn quiet" href="#chapters">See the weeks</a></p><p class="stop" id="stop" hidden></p></div>
+<section class="b-stage" aria-labelledby="bq">
+<div class="b-desk l-in"><div class="b-q"><h2 id="bq">Run the juice stall for a day</h2><p>Sixty people walk past. Each has a limit in mind. A glass costs you ₹6, sold or not.</p></div>
+<div class="b-set"><label for="bp">Price <output id="bpo"></output></label><input type="range" id="bp" min="1" max="30" value="10"></div>
+<div class="b-set"><label for="bg">Glasses to make <output id="bgo"></output></label><input type="range" id="bg" min="0" max="60" value="30"></div>
+<button type="button" class="btn" id="bo">Open the stall</button></div>
+<div class="b-street"><svg class="b-stall" viewBox="0 0 150 120" aria-hidden="true"><path class="pole" d="M18 34V112M132 34V112"/><path class="awn" d="M8 14H142L148 38H2Z"/><path class="str" d="M31 14L26 38M54 14L51 38M75 14V38M96 14L99 38M119 14L124 38"/><rect class="desk" x="10" y="74" width="130" height="38" rx="3"/><text x="75" y="99" id="bs"></text><g id="bgl"></g></svg><div id="bc" role="img" aria-label="Sixty people"></div></div>
+<div class="b-res l-in"><dl><div><dt>Sold</dt><dd id="r1">0</dd></div><div><dt>Poured away</dt><dd id="r2">0</dd></div><div><dt>Wanted one, none left</dt><dd id="r3">0</dd></div><div class="b-pro"><dt>Profit</dt><dd id="r4">₹0</dd></div></dl>
+<div class="b-best"><p class="l-lab" id="bbl">Your best day</p><div class="b-tr"><i id="bb"></i></div><p class="l-say" id="bw" role="status"></p></div></div>
+</section>
+</div>
+<section class="pic" aria-labelledby="pt"><h2 id="pt">Which question do you have?</h2>
+<ol class="b-ask"><li><h3>What do the data show?</h3><p><a href="charts.html" data-c="charts">Charts that tell the truth</a><a href="dist.html" data-c="dist">Distributions and their clues</a></p></li>
+<li><h3>Is it more than chance?</h3><p><a href="gof.html" data-c="gof">Goodness of fit</a><a href="assoc.html" data-c="assoc">Association and chi-square</a><a href="bayes.html" data-c="bayes">Bayes' rule</a></p></li>
+<li><h3>What drives the result?</h3><p><a href="slr.html" data-c="slr">Simple regression</a><a href="mlr.html" data-c="mlr">Multiple regression</a><a href="path.html" data-c="path">Path diagrams and VIF</a></p></li>
+<li><h3>Will this one say yes?</h3><p><a href="logit.html" data-c="logit">Logistic regression</a><a href="cutoff.html" data-c="cutoff">Confusion matrix and cut-off</a></p></li>
+<li><h3>What should I charge or make?</h3><p><a href="demand.html" data-c="demand">Demand and elasticity</a><a href="price.html" data-c="price">The best price</a><a href="lp.html" data-c="lp">Linear programming and the dual</a></p></li>
+<li><h3>Who works best with what they have?</h3><p><a href="frontier.html" data-c="frontier">The efficiency frontier</a><a href="dea.html" data-c="dea">DEA as a linear program</a><a href="improve.html" data-c="improve">Improve a unit</a></p></li>
+<li><h3>What do customers want?</h3><p><a href="ideal.html" data-c="ideal">Conjoint: the ideal point</a><a href="worth.html" data-c="worth">Conjoint: part-worths</a><a href="share.html" data-c="share">From worth to market share</a></p></li>
+<li><h3>Which tool fits?</h3><p><a href="choose.html" data-c="choose">Which tool when?</a><a href="run.html" data-c="run">Practice run</a></p></li></ol></section>
+<section id="chapters" aria-labelledby="ct"><div class="ch-h"><h2 id="ct">Week by week</h2>
+<div class="srch"><label for="q" class="vh">Search all topics</label><input type="search" id="q" placeholder="Search all topics" autocomplete="off" spellcheck="false"></div></div>
+<div class="all" id="all" data-n="{{TOTAL}}" hidden></div>
+<div id="res" hidden></div>
+<div id="list">
+{{LIST}}</div></section>
+</main>
+<script>const TOPICS={{TOPICS}};
+{{JS}}</script>
+</body>
+</html>

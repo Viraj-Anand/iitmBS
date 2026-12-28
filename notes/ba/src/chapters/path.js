@@ -1,0 +1,5 @@
+/* interval of a slope for growing correlation */
+(()=>{let r=.3;const p=svg(620,150,'Interval of the slope'),m=say(),X=v=>310+v*42;
+  function draw(){const V=1/(1-r*r),h=1.1*Math.sqrt(V),lo=2-h,hi=2+h,a=Math.max(20,X(lo)),b=Math.min(606,X(hi));p.replaceChildren(S('path',{d:'M20 100H606',class:'axis'}),S('path',{d:`M${X(0)} 30V108`,class:'c-truth'}),S('path',{d:`M${a} 66H${b}`,class:lo<0?'c-o':'c-b','stroke-width':9,style:'stroke-width:9'}),S('circle',{cx:X(2),cy:66,r:8,class:'f-b'}),...[-6,-4,-2,0,2,4,6].map(v=>S('text',{x:X(v),y:122,class:'lab','text-anchor':'middle'},neg(v,0))),S('text',{x:X(0)+6,y:26,class:'lab'},'no effect'));
+    m.textContent=`Correlation ${r.toFixed(2)}, VIF ${V.toFixed(2)}, the interval is ${Math.sqrt(V).toFixed(2)} times as wide. ${lo<0?'It now contains 0: the same effect no longer counts as significant.':'0 lies outside: the effect is visible.'}`}
+  body('d-vif').append(row(slider('Correlation of the two variables',0,.99,.01,r,v=>v.toFixed(2),v=>{r=v;draw()})),p,m);draw()})();

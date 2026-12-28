@@ -1,0 +1,103 @@
+<!-- Sources: lectures 6.3 to 6.5, formula sheet W6 (marginal = direct + indirect, VIF). Data own. -->
+<section id="path">
+<h2>Direct and indirect</h2>
+<h3 id="diag">Two slopes for one variable</h3>
+<p>Shops with more adverts sell more. But they also have more staff, and staff sell too. If you leave the staff out, the adverts get the credit for both.</p>
+<div class="scroll"><table><thead><tr><th>Slope</th><th>Regression</th><th>Meaning</th></tr></thead><tbody><tr><td>marginal</td><td>sales on adverts alone</td><td>adverts and everything that comes with them</td></tr><tr><td>partial</td><td>sales on adverts and staff</td><td>adverts with the same staff</td></tr></tbody></table></div>
+<p>A <b>path diagram</b> shows how they fit together:</p>
+<svg viewBox="0 0 520 190" role="img" aria-label="Adverts act on sales directly and through staff" style="max-width:520px"><path d="M130 130H380M120 110L215 50M305 50L395 110" class="ln"/><path d="M380 130l-9 -5v10zM215 50l-11 1 6 9zM395 110l-5 -10 -6 9z" class="f-m"/><text x="70" y="136" class="lab strong" text-anchor="middle">adverts</text><text x="260" y="46" class="lab strong" text-anchor="middle">staff</text><text x="435" y="136" class="lab strong" text-anchor="middle">sales</text><text x="255" y="152" class="lab" text-anchor="middle">direct: 3</text><text x="140" y="70" class="lab" text-anchor="middle">0.4</text><text x="378" y="70" class="lab" text-anchor="middle">5</text></svg>
+<div class="key">$$\underbrace{b_{marginal}}_{\text{alone}}=\underbrace{b_1}_{\text{direct}}+\underbrace{c\cdot b_2}_{\text{indirect}}$$</div>
+<p>Here $c=0.4$ is the slope of staff on adverts: each advert goes with 0.4 more staff. So $3+0.4\cdot5=5$.</p>
+<pre data-py><code>import numpy as np
+rng = np.random.default_rng(1)
+adverts = rng.uniform(0, 30, 200)
+staff = 2 + 0.4 * adverts + rng.normal(0, 2, 200)
+sales = 20 + 3 * adverts + 5 * staff + rng.normal(0, 8, 200)
+def slopes(y, *x):
+    return np.linalg.lstsq(np.column_stack([np.ones(len(y)), *x]), y, rcond=None)[0][1:]
+b1, b2 = slopes(sales, adverts, staff)
+c = slopes(staff, adverts)[0]
+print('partial', b1.round(2), b2.round(2), ' staff on adverts', c.round(3))
+print('direct + indirect', (b1 + c * b2).round(4), ' marginal', slopes(sales, adverts)[0].round(4))</code></pre>
+<pre class="out"><code>partial 3.35 4.13  staff on adverts 0.391
+direct + indirect 4.9635  marginal 4.9635</code></pre>
+<p>Both numbers in the last line agree, not only roughly. For least squares this is exact arithmetic.</p>
+{{M:diag}}
+{{Q:marg}}
+{{Q:indir}}
+<h3 id="which">When are the two equal?</h3>
+<p>If one of the two arrows on the detour is 0: either the variables are not related ($c=0$), or the second one has no effect ($b_2=0$). A marginal slope can even have the opposite sign of the partial one.</p>
+{{M:which}}
+{{Q:equal}}
+</section>
+
+<section id="vif">
+<h2>When variables say the same</h2>
+<h3 id="col">Multicollinearity</h3>
+<p>Multicollinearity means that the <b>explanatory</b> variables are strongly related to each other. Not that they are related to $y$: that is what you want.</p>
+<ul><li>The standard errors grow, so t values shrink.</li><li>Coefficients jump, or change their sign, when a few rows change.</li><li>$R^2$, F and the predictions stay fine, as long as new data have the same pattern.</li></ul>
+{{M:col}}
+{{Q:what}}
+<h3 id="vf">The variance inflation factor</h3>
+<p>Explain $x_j$ by all the other explanatory variables, and note the $R_j^2$ of that regression.</p>
+<div class="key">$$VIF_j=\frac{1}{1-R_j^2}\qquad SE\text{ grows by the factor }\sqrt{VIF_j}$$</div>
+<p>With $R_j^2=0.9$: $VIF=10$, and the standard error is $\sqrt{10}=3.2$ times as large as without the relation. A VIF of 1 means no relation at all. Above 5 most people look closer, above 10 they act.</p>
+<div class="demo" id="d-vif"><h4>Tie two variables together</h4><p class="hint">Raise the correlation. The bar is the 95% interval of the slope.</p><div class="body"></div></div>
+<pre data-py><code>import pandas as pd
+from statsmodels.stats.outliers_influence import variance_inflation_factor as vif
+area = rng.normal(70, 20, 100)
+rooms = area / 25 + rng.normal(0, 0.3, 100)
+age = rng.uniform(0, 60, 100)
+X = np.column_stack([np.ones(100), area, rooms, age])
+print({n: float(vif(X, i).round(2)) for i, n in enumerate(['area', 'rooms', 'age'], 1)})</code></pre>
+<pre class="out"><code>{'area': 7.76, 'rooms': 7.75, 'age': 1.0}</code></pre>
+<p>Area and rooms tell nearly the same story, the age stands alone. With exactly two variables both have the same VIF.</p>
+{{M:vf}}
+{{Q:vif}}
+{{Q:back}}
+<h3 id="cure">What to do</h3>
+<ol class="steps"><li>Only predicting? Often nothing.</li><li>Drop one of the twins, the one that is harder to measure or to influence.</li><li>Combine them, for example into price per square metre.</li><li>Collect data in which they vary separately.</li></ol>
+<p>Remove one variable at a time and calculate all VIFs again. After the first is gone, the others often look fine.</p>
+{{M:cure}}
+{{Q:cure}}
+<adv><h3 id="ridge">Keep both, but shrink</h3><p>Ridge regression adds $\lambda\sum b_j^2$ to the sum of squares. Twin variables then share the effect instead of fighting over it. The coefficients become slightly biased but much more stable. Scale the variables first, and choose $\lambda$ by cross-validation. The usual p-values no longer apply.</p><h3 id="leave">Should staff be in the model at all?</h3><p>That depends on the question. If adverts <i>cause</i> more staff, the total effect of an advert is the marginal slope, and staff must stay out. If a third thing, like the size of the town, causes both, it must go in. Data alone cannot tell the two apart. You have to know the business.</p></adv>
+</section>
+
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-flat">Price of a flat</h3>
+<p>Price on area and age: $+3$ per m², $-0.5$ per year. Price on area alone: $+3.2$ per m². Is the slope of age on area positive or negative, and how large is it? Then: age explained by area has $R^2=0.2$. What is the VIF?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$3.2=3+c\cdot(-0.5)$, so $c=-0.4$.</li><li>Larger flats are newer: 0.4 years per m².</li><li>$VIF=1/(1-0.2)=1.25$. No problem.</li></ol></details>
+{{Q:p_flat}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>A coefficient has the wrong sign. What do you do?</summary><p>"I do not trust my expectation blindly, but I check three things: a missing variable, two variables that say the same, and errors in the data. The VIF and a regression with the variable alone show quickly which it is."</p></details>
+<details class="more"><summary>Is multicollinearity always bad?</summary><p>"No. For prediction it hardly matters. It matters when I want to say what one variable does."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

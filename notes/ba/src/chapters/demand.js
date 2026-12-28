@@ -1,0 +1,5 @@
+/* point on D = 1200 - 40p, revenue rectangle */
+(()=>{let x=8;const p=svg(620,280,'Demand line and revenue'),m=say(),X=v=>60+v*17.4,Y=d=>240-d*.18;
+  function draw(){const d=1200-40*x,e=d?40*x/d:Infinity;p.replaceChildren(S('rect',{x:X(0),y:Y(d),width:X(x)-X(0),height:240-Y(d),class:'f-b',style:'opacity:.35'}),S('path',{d:'M60 16V240H600',class:'axis'}),S('path',{d:`M${X(0)} ${Y(1200)}L${X(30)} ${Y(0)}`,class:'c-b'}),S('path',{d:`M${X(15)} ${Y(600)}V240`,class:'c-truth'}),S('circle',{cx:X(x),cy:Y(d),r:7,class:'f-o'}),S('text',{x:X(15),y:258,class:'lab','text-anchor':'middle'},'15'),S('text',{x:X(30),y:258,class:'lab','text-anchor':'middle'},'30'),S('text',{x:X(4),y:275,class:'lab'},'price'),S('text',{x:66,y:14,class:'lab'},'demand'));
+    m.textContent=`Price ${x}, demand ${d}, revenue ${x*d}. Elasticity ${isFinite(e)?e.toFixed(2):'infinite'}: ${e<1?'inelastic, go up for more revenue.':e===1?'this is the price with the largest revenue.':'elastic, go down for more revenue.'}`}
+  body('d-el').append(row(slider('Price',0,30,.5,x,v=>'₹'+v,v=>{x=v;draw()})),p,m);draw()})();

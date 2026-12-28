@@ -155,15 +155,15 @@ function NavDisclosure({ href, label, title, items, active, samePage, mobile, op
       }}
       onBlur={(event) => { if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) onOpen(false); }}
     >
-      <div className={`flex items-stretch rounded-md ${active ? "text-accent" : "text-muted"} ${open ? "bg-hover" : ""}`}>
-        {href && <Link href={href} aria-current={samePage ? "page" : undefined} onClick={onSelect} className={mobile ? "flex-1 rounded-l-md py-2.5 hover:text-ink" : "whitespace-nowrap rounded-l-md py-1.5 pl-2.5 pr-1 text-sm hover:bg-hover hover:text-ink"}>{label}</Link>}
+      <div className={`flex items-stretch rounded-md ${active ? "font-medium text-accent" : mobile ? "text-ink" : "text-muted"} ${open ? "bg-hover" : ""}`}>
+        {href && <Link href={href} aria-current={samePage ? "page" : undefined} onClick={onSelect} className={mobile ? "flex-1 rounded-l-lg px-2 py-2.5 text-[15px] hover:bg-hover hover:text-ink" : "whitespace-nowrap rounded-l-md py-1.5 pl-2 pr-0.5 text-sm hover:bg-hover hover:text-ink"}>{label}</Link>}
         <button
           ref={trigger}
           type="button"
           aria-label={title}
           aria-expanded={open}
           aria-controls={id}
-          className={`flex items-center gap-1.5 hover:bg-hover hover:text-ink ${href ? "justify-center rounded-r-md px-2" : mobile ? "w-full justify-between rounded-md" : "justify-center rounded-md px-2.5 py-1.5 text-sm"} ${mobile ? "min-h-11 min-w-11" : ""}`}
+          className={`flex items-center gap-1 hover:bg-hover hover:text-ink ${href ? "justify-center rounded-r-md px-1.5" : mobile ? "w-full justify-between rounded-md" : "justify-center rounded-md px-2 py-1.5 text-sm"} ${mobile ? "min-h-11 min-w-11" : ""}`}
           onClick={(event) => {
             const mouse = event.nativeEvent instanceof PointerEvent && event.nativeEvent.pointerType === "mouse";
             const next = !open || (!mobile && mouse && !clicked.current);
@@ -257,17 +257,17 @@ export function Navbar({ courseSections, linkSections }: { courseSections: NavSe
         ) : null}
         {compact && <div id="nav-course-slot" className="flex min-w-0 flex-1 items-center" />}
         {compact ? null : (
-          <Link href="/" aria-label="IITMBS, home" className="flex min-w-0 flex-1 items-center xl:flex-none">
-            <img src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/logo.png`} alt="IITMBS" className="h-11 w-56 max-w-full object-contain object-left dark:hidden sm:h-12 xl:w-36 min-[1440px]:w-56" />
-            <img src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/logo-dark.png`} alt="IITMBS" loading="lazy" className="hidden h-11 w-56 max-w-full object-contain object-left dark:block sm:h-12 xl:w-36 min-[1440px]:w-56" />
+          <Link href="/" aria-label="IITMBS, home" className="flex min-w-0 flex-1 items-center lg:flex-none">
+            <img src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/logo.png`} alt="IITMBS" className="h-11 w-56 max-w-full object-contain object-left dark:hidden sm:h-12 lg:w-32 min-[1440px]:w-56" />
+            <img src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/logo-dark.png`} alt="IITMBS" loading="lazy" className="hidden h-11 w-56 max-w-full object-contain object-left dark:block sm:h-12 lg:w-32 min-[1440px]:w-56" />
           </Link>
         )}
-        <nav className={`hidden shrink-0 items-center gap-1 ${compact ? "" : "xl:flex"}`}>
-          {user && <Link href="/dashboard" aria-current={current(path, "/dashboard") ? "page" : undefined} className={`rounded-md px-2.5 py-1.5 text-sm ${current(path, "/dashboard") ? "text-accent" : "text-muted hover:bg-hover hover:text-ink"}`}>My dashboard</Link>}
+        <nav className={`hidden shrink-0 items-center gap-0.5 ${compact ? "" : "lg:flex"}`}>
+          {user && <Link href="/dashboard" aria-current={current(path, "/dashboard") ? "page" : undefined} className={`rounded-md px-2 py-1.5 text-sm ${current(path, "/dashboard") ? "text-accent" : "text-muted hover:bg-hover hover:text-ink"}`}>My dashboard</Link>}
           {sectionNav(sectionMenus[0])}
-          <Link href="/practice" aria-current={current(path, "/practice") ? "page" : undefined} className={`rounded-md px-2.5 py-1.5 text-sm ${current(path, "/practice") ? "text-accent" : "text-muted hover:bg-hover hover:text-ink"}`}>PYQ practice</Link>
+          <Link href="/practice" aria-current={current(path, "/practice") ? "page" : undefined} className={`rounded-md px-2 py-1.5 text-sm ${current(path, "/practice") ? "text-accent" : "text-muted hover:bg-hover hover:text-ink"}`}>PYQ practice</Link>
           {sectionNav(sectionMenus[1])}
-          <Link href="/scam-alert" className={`rounded-md px-2.5 py-1.5 text-sm ${current(path, "/scam-alert") ? "text-accent" : "text-muted hover:bg-hover hover:text-ink"}`}>Scam alert</Link>
+          <Link href="/scam-alert" className={`rounded-md px-2 py-1.5 text-sm ${current(path, "/scam-alert") ? "text-accent" : "text-muted hover:bg-hover hover:text-ink"}`}>Scam alert</Link>
           <NavDisclosure
             label="Tools"
             title="Tools"
@@ -288,10 +288,10 @@ export function Navbar({ courseSections, linkSections }: { courseSections: NavSe
           />
         </nav>
         <div className="ml-auto flex shrink-0 items-center gap-0.5 sm:gap-1">
-          {!compact && <button type="button" aria-label="Search" onClick={() => { setMobile(false); setOpen(null); window.dispatchEvent(new Event("companion-palette")); }} className="flex size-11 items-center justify-center gap-2 rounded-full border border-line bg-surface text-sm text-muted shadow-sm hover:bg-hover sm:w-44 sm:px-3 md:w-60 xl:w-auto min-[1440px]:w-60">
+          {!compact && <button type="button" aria-label="Search" onClick={() => { setMobile(false); setOpen(null); window.dispatchEvent(new Event("companion-palette")); }} className="flex size-11 items-center justify-center gap-2 rounded-full border border-line bg-surface text-sm text-muted shadow-sm hover:bg-hover sm:w-44 sm:px-3 md:w-60 lg:w-auto min-[1440px]:w-60">
             <Search className="h-3.5 w-3.5 shrink-0" />
-            <span className="hidden sm:inline xl:hidden min-[1440px]:inline">Search site</span>
-            <span className="hidden xl:inline min-[1440px]:hidden">Search</span>
+            <span className="hidden sm:inline lg:hidden min-[1440px]:inline">Search site</span>
+            <span className="hidden lg:inline min-[1440px]:hidden">Search</span>
           </button>}
           <ThemeSwitch compact={compact} />
           {enabled && (user ? (
@@ -312,18 +312,19 @@ export function Navbar({ courseSections, linkSections }: { courseSections: NavSe
           ) : (
             <button type="button" onClick={signIn} className={`rounded-full bg-accent py-1.5 text-sm shadow-sm ${compact ? "px-2 sm:px-4" : "min-h-11 whitespace-nowrap px-2.5 sm:px-4"}`} style={{ color: "var(--on-accent)" }}>Sign in</button>
           ))}
-          <button type="button" className={`grid size-11 place-items-center rounded-md hover:bg-hover xl:hidden ${compact ? "hidden" : ""}`} aria-label="Menu" aria-expanded={mobile} onClick={() => { setOpen(null); setMobile((v) => !v); }}>
+          <button type="button" className={`grid size-11 place-items-center rounded-md hover:bg-hover lg:hidden ${compact ? "hidden" : ""}`} aria-label="Menu" aria-expanded={mobile} onClick={() => { setOpen(null); setMobile((v) => !v); }}>
             {mobile ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
         </div>
       </div>
       {mobile && !compact && (
-        <nav aria-label="Mobile navigation" className="max-h-[calc(100dvh-4.25rem)] overflow-y-auto overscroll-contain border-t border-line px-4 py-2 xl:hidden">
-          {user && <Link href="/dashboard" aria-current={current(path, "/dashboard") ? "page" : undefined} className="block py-2.5" onClick={() => setMobile(false)}>My dashboard</Link>}
+        <nav aria-label="Mobile navigation" className="max-h-[calc(100dvh-4.25rem)] overflow-y-auto overscroll-contain border-t border-line bg-bar px-3 py-2 lg:hidden">
+          {user && <Link href="/dashboard" aria-current={current(path, "/dashboard") ? "page" : undefined} className={`block rounded-lg px-2 py-2.5 text-[15px] ${current(path, "/dashboard") ? "font-medium text-accent" : "text-ink hover:bg-hover"}`} onClick={() => setMobile(false)}>My dashboard</Link>}
           {sectionNav(sectionMenus[0], true)}
-          <Link href="/practice" aria-current={current(path, "/practice") ? "page" : undefined} className="block py-2.5" onClick={() => setMobile(false)}>PYQ practice</Link>
+          <Link href="/practice" aria-current={current(path, "/practice") ? "page" : undefined} className={`block rounded-lg px-2 py-2.5 text-[15px] ${current(path, "/practice") ? "font-medium text-accent" : "text-ink hover:bg-hover"}`} onClick={() => setMobile(false)}>PYQ practice</Link>
           {sectionNav(sectionMenus[1], true)}
-          <Link href="/scam-alert" className="block py-2.5" onClick={() => setMobile(false)}>Scam alert</Link>
+          <Link href="/scam-alert" aria-current={current(path, "/scam-alert") ? "page" : undefined} className={`block rounded-lg px-2 py-2.5 text-[15px] ${current(path, "/scam-alert") ? "font-medium text-accent" : "text-ink hover:bg-hover"}`} onClick={() => setMobile(false)}>Scam alert</Link>
+          <div className="my-1 border-t border-line" />
           {[{ label: "Tools", items: TOOLS }, { label: "About", items: ABOUT }].map(({ label, items }) => (
             <NavDisclosure key={label} mobile label={label} title={label} items={items} open={open === label}
               onOpen={(next) => setOpen(next ? label : null)}

@@ -1,0 +1,145 @@
+<!-- Sources: lectures week 11 (time series in pandas, resampling, classical decomposition, STL, stationarity, making a series stationary); statsmodels documentation; Hyndman and Athanasopoulos, Forecasting: Principles and Practice, chapters 3, 9. Numbers own. -->
+<section id="index2">
+<h2>Tables with a clock</h2>
+<h3 id="dti">Dates as the index</h3>
+<p>In a time series the order of the rows carries the information. Make the dates the index, and pandas understands time.</p>
+<pre data-py><code>import numpy as np
+import pandas as pd
+s = pd.Series([5, 7, 9, 4, 6, 8, 10], index=pd.date_range('2025-01-30', periods=7, freq='D'))
+print(s.loc['2025-02'].tolist())
+print(s.resample('3D').sum().tolist(), s.resample('MS').mean().to_dict())
+print(s.shift(1).tolist())
+print(s.diff().tolist())
+print(s.rolling(3).mean().round(2).tolist())</code></pre>
+<pre class="out"><code>[9, 4, 6, 8, 10]
+[21, 18, 10] {Timestamp('2025-01-01 00:00:00'): 6.0, Timestamp('2025-02-01 00:00:00'): 7.4}
+[nan, 5.0, 7.0, 9.0, 4.0, 6.0, 8.0]
+[nan, 2.0, 2.0, -5.0, 2.0, 2.0, 2.0]
+[nan, nan, 7.0, 6.67, 6.33, 6.0, 8.0]</code></pre>
+<ul><li><code>.loc['2025-02']</code> takes the whole month.</li>
+<li><code>resample('3D')</code> is a <code>groupby</code> for time. It needs a function behind it: <code>sum</code>, <code>mean</code>, <code>last</code>. Common codes are <code>'D'</code>, <code>'W'</code>, <code>'MS'</code> (month, labelled by its first day) and <code>'h'</code>.</li>
+<li><code>shift(1)</code> moves the values down by one step: each row now shows yesterday.</li>
+<li><code>diff()</code> is <code>s - s.shift(1)</code>.</li>
+<li><code>rolling(3).mean()</code> smooths. The first two values are missing, because three are needed.</li></ul>
+<p>From fine to coarse you must combine (<code>sum</code>). From coarse to fine you must fill: <code>ffill()</code> repeats, <code>interpolate()</code> draws a line between.</p>
+{{M:dti}}
+{{Q:resample}}
+<h3 id="tsplit">Never shuffle</h3>
+<p>A forecast knows only the past. So the test part is always the <b>end</b> of the series: <code>train, test = s[:-12], s[-12:]</code>. <code>train_test_split</code> would need <code>shuffle=False</code>. For cross-validation use <code>TimeSeriesSplit</code>. The first thing to beat is the naive forecast: tomorrow is like today, or this January like last January.</p>
+{{Q:tsplit}}
+</section>
+
+<section id="parts">
+<h2>Take the series apart</h2>
+<h3 id="add">Trend, season, rest</h3>
+<div class="key">$$\text{additive: }y=T+S+R\qquad\text{multiplicative: }y=T\cdot S\cdot R$$</div>
+<p>Look at the waves. If they are always equally high, add. If they grow with the level, multiply. A logarithm turns the second case into the first.</p>
+<div class="demo" id="d-dec"><h4>Add or multiply?</h4><p class="hint">Raise the trend. When do the waves grow with it?</p><div class="body"></div></div>
+<p>The classical way: a moving average over one full season gives the trend. What is left is averaged for each month, that is the season. The remainder is the rest.</p>
+<pre data-py><code>from statsmodels.tsa.seasonal import seasonal_decompose
+i = pd.date_range('2023-01-01', periods=16, freq='QS')
+y = pd.Series([10 + 2 * t + [3, -1, -4, 2][t % 4] for t in range(16)], index=i, dtype=float)
+d = seasonal_decompose(y, model='additive', period=4)
+print(d.seasonal.round(2).tolist()[:4], int(d.trend.isna().sum()))
+print(d.trend.dropna().round(2).tolist()[:3], round(float(d.resid.abs().max()), 2))</code></pre>
+<pre class="out"><code>[3.0, -1.0, -4.0, 2.0] 4
+[14.0, 16.0, 18.0] 0.0</code></pre>
+<p>The trend has holes at both ends, because the average needs values on both sides: half a season each. <code>STL</code> avoids that, lets the season change slowly and, with <code>robust=True</code>, is hardly disturbed by outliers. It is additive only, so take the logarithm first if the waves grow.</p>
+{{M:add}}
+{{Q:model}}
+</section>
+
+<section id="stat">
+<h2>Stationary</h2>
+<h3 id="what">What stays the same?</h3>
+<p>A series is stationary if mean, variance and the relation to its own past do not depend on time. A piece from the left looks like a piece from the right. A trend, a season or growing waves break this. Many forecasting models need a stationary series.</p>
+<h3 id="tests">Two tests with opposite questions</h3>
+<div class="scroll"><table><thead><tr><th>Test</th><th>It assumes at first ($H_0$)</th><th>p below 0.05 means</th></tr></thead><tbody>
+<tr><td>ADF, <code>adfuller</code></td><td>not stationary</td><td><b>stationary</b></td></tr>
+<tr><td>KPSS, <code>kpss</code></td><td>stationary</td><td><b>not stationary</b></td></tr>
+</tbody></table></div>
+<pre data-py><code>from statsmodels.tsa.stattools import adfuller
+rng = np.random.default_rng(1)
+noise = rng.normal(size=300)
+walk = noise.cumsum()
+print(adfuller(noise)[1] < 0.05, adfuller(walk)[1] < 0.05, adfuller(np.diff(walk))[1] < 0.05)</code></pre>
+<pre class="out"><code>True False True</code></pre>
+<p>The second value of the result is the p-value. The sum of random steps wanders and is not stationary. Its differences are the steps again, and they are.</p>
+{{M:tests}}
+{{Q:adf}}
+<h3 id="make">Make it stationary</h3>
+<ul><li>waves grow: take the logarithm, <code>np.log(s)</code></li>
+<li>trend: difference, <code>s.diff()</code></li>
+<li>season: difference over a season, <code>s.diff(12)</code></li></ul>
+<p>The logarithm comes first, then the difference. <code>diff</code> leaves missing values at the start, so add <code>.dropna()</code> before a test. Afterwards undo everything in the opposite order: <code>cumsum</code> and the last value, then <code>np.exp</code>.</p>
+<div class="demo" id="d-stat"><h4>Straighten it</h4><p class="hint">Which steps make the series flat with waves of the same height?</p><div class="body"></div></div>
+{{M:make}}
+{{Q:order}}
+{{Q:diff}}
+</section>
+
+<section id="arima">
+<h2>Forecast</h2>
+<h3 id="pdq">ARIMA(p, d, q)</h3>
+<div class="scroll"><table><thead><tr><th>Letter</th><th>Name</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>p</td><td>AR, autoregressive</td><td>how many past values are used</td></tr>
+<tr><td>d</td><td>I, integrated</td><td>how often the series is differenced</td></tr>
+<tr><td>q</td><td>MA, moving average</td><td>how many past errors are used</td></tr>
+</tbody></table></div>
+<pre data-py><code>from statsmodels.tsa.arima.model import ARIMA
+t = np.arange(60)
+z = pd.Series(50 + 0.8 * np.cumsum(rng.normal(1, 1, 60)), index=pd.date_range('2021-01-01', periods=60, freq='MS'))
+f = ARIMA(z, order=(1, 1, 1)).fit()
+print(len(f.forecast(steps=6)), f.forecast(steps=2).index[0].date(), f.params.index.tolist())</code></pre>
+<pre class="out"><code>6 2026-01-01 ['ar.L1', 'ma.L1', 'sigma2']</code></pre>
+<p>Give ARIMA the <b>original</b> series and let $d$ do the differencing. If you difference yourself and set $d=1$ as well, it happens twice. Compare models by <code>f.aic</code>, smaller is better, or by the error on the last months. For seasons there is <code>seasonal_order=(P, D, Q, 12)</code>.</p>
+{{M:pdq}}
+{{Q:arima}}
+<adv><h3 id="acf">Reading p and q from pictures</h3>
+<p>The autocorrelation (ACF) shows how strongly the series is related to itself $k$ steps ago. The partial autocorrelation (PACF) removes what the steps between explain. For a pure AR(p) the PACF breaks off after $p$ steps, for a pure MA(q) the ACF breaks off after $q$. For mixtures both fade slowly, and one compares models by AIC. After fitting, the errors must look like noise: the Ljung-Box test should <b>not</b> give a small p-value.</p></adv>
+</section>
+
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-y1"><h4>Time on paper</h4><p class="hint">Write dates and values side by side.</p><div class="body"></div></div>
+<h3 id="p-dec">Take one value apart</h3>
+<p>Additive model, seasons of four quarters. The trend for the third quarter of 2026 is 80. The seasonal parts are $+6,-2,-9,+5$. The measured value is 74. What is the rest? What do you forecast for the fourth quarter if the trend grows by 3 in each quarter?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Rest: $74-80-(-9)=3$.</li><li>Trend for the fourth quarter: $80+3=83$.</li><li>Plus the season: $83+5=88$. The rest is unknown, so it is forecast as 0.</li></ol></details>
+{{Q:p_dec}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>How do you validate a forecast?</summary>
+<p>"I walk forward in time: train up to March, test April, train up to April, test May. The distance between training and test is as long as in real use. I always compare with the seasonal naive forecast."</p></details>
+<details class="more"><summary>ADF gives p = 0.30. What now?</summary>
+<p>"I cannot reject that the series is not stationary. I look at the plot: is it a trend, a season or growing variance? Then I take logarithms and differences and test again. KPSS gives a second opinion."</p></details>
+<details class="more"><summary>Can you use gradient boosting for time series?</summary>
+<p>"Yes, with features from the past: values of yesterday and last week, moving averages, weekday, holidays. Two points matter: no feature may contain the future, and trees cannot go beyond known values, so I predict the change instead of the level if there is a trend."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

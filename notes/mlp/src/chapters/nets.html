@@ -1,0 +1,106 @@
+<!-- Sources: slides week 9 decision trees, week 10 ensembles, week 12 MLP; lectures week 6 demos; scikit-learn user guide 1.10, 1.11, 1.17. Numbers own. -->
+<section id="trees">
+<h2>Trees and forests for classes</h2>
+<h3 id="gini">A pure leaf is a good leaf</h3>
+<p>A tree for classes cuts so that the parts become purer. The usual measure is the Gini impurity: the chance that two rows drawn at random from the node belong to different classes.</p>
+<div class="key">$$\text{Gini}=1-\sum_cp_c^2\qquad\text{entropy}=-\sum_cp_c\log_2p_c$$</div>
+<p>A pure node has 0. With two classes in equal parts Gini is 0.5 and the entropy is 1. A cut is judged by the mean impurity of the two parts, weighted by their rows. A leaf predicts its most frequent class, and <code>predict_proba</code> gives the shares in the leaf.</p>
+<div class="demo" id="d-gini"><h4>How good is this cut?</h4><p class="hint">10 blue and 10 orange rows. Choose how many go to the left.</p><div class="body"></div></div>
+{{M:gini}}
+{{Q:gini}}
+<h3 id="hard">Votes: hard or soft</h3>
+<p><code>VotingClassifier(voting='hard')</code> counts the classes that the models name. <code>voting='soft'</code> averages their probabilities, so a model that is very sure has more say. For soft voting every model needs <code>predict_proba</code>.</p>
+<div class="scroll"><table><thead><tr><th></th><th>Model 1</th><th>Model 2</th><th>Model 3</th><th>Result</th></tr></thead><tbody>
+<tr><td>P(class 1)</td><td>0.45</td><td>0.40</td><td>0.95</td><td>mean 0.60</td></tr>
+<tr><td>names class</td><td>0</td><td>0</td><td>1</td><td></td></tr>
+<tr><td>hard</td><td></td><td></td><td></td><td>0, by 2 to 1</td></tr>
+<tr><td>soft</td><td></td><td></td><td></td><td>1, because 0.60 is above 0.5</td></tr>
+</tbody></table></div>
+<p>A random forest in scikit-learn also averages the probabilities of its trees.</p>
+{{M:hard}}
+{{Q:soft}}
+<h3 id="adac">AdaBoost for classes</h3>
+<p>Each round trains a stump on weighted rows. Its weighted error $\varepsilon$ decides how much it may say. Then the rows it got wrong become heavier.</p>
+<div class="key">$$\alpha=\ln\frac{1-\varepsilon}{\varepsilon}+\ln(K-1)$$</div>
+<p>Here $K$ is the number of classes. For two classes the second part is 0. A stump with an error of 0.5 is no better than a coin and gets the weight 0.</p>
+{{M:adac}}
+{{Q:ada}}
+</section>
+
+<section id="mlp">
+<h2>Neural networks in scikit-learn</h2>
+<h3 id="layers">Layers and weights</h3>
+<p><code>MLPClassifier</code> and <code>MLPRegressor</code> stack layers. Each neuron adds up its inputs with weights, adds a constant and passes the sum through a bent function. <code>hidden_layer_sizes=(100, 50)</code> means two hidden layers. The input and output layers follow from the data.</p>
+<pre data-py><code>from sklearn.datasets import load_digits
+from sklearn.neural_network import MLPClassifier
+X, y = load_digits(return_X_y=True)
+m = MLPClassifier(hidden_layer_sizes=(32, 16), max_iter=30, random_state=0).fit(X / 16, y)
+print(X.shape, m.n_layers_, [w.shape for w in m.coefs_])
+print(sum(w.size for w in m.coefs_) + sum(b.size for b in m.intercepts_), m.out_activation_)</code></pre>
+<pre class="out"><code>(1797, 64) 4 [(64, 32), (32, 16), (16, 10)]
+2778 softmax</code></pre>
+<div class="key">$$\text{numbers to learn}=\sum_{\text{layers}}(\text{in}+1)\cdot\text{out}$$</div>
+<p>Here $(64+1)\cdot32+(32+1)\cdot16+(16+1)\cdot10=2080+528+170=2778$. <code>n_layers_</code> counts input and output too: 4. For two classes there is only <b>one</b> output neuron, for a number to predict also one.</p>
+<div class="demo" id="d-param"><h4>Count the weights</h4><p class="hint">Which layer holds most of the numbers?</p><div class="body"></div></div>
+{{M:layers}}
+{{Q:param}}
+<h3 id="mset">The settings</h3>
+<div class="scroll"><table><thead><tr><th>Setting</th><th>Default</th><th>Note</th></tr></thead><tbody>
+<tr><td><code>hidden_layer_sizes</code></td><td>(100,)</td><td>one layer. <code>(100)</code> without a comma is the number 100 and works too.</td></tr>
+<tr><td><code>activation</code></td><td>'relu'</td><td>also 'tanh', 'logistic', 'identity'</td></tr>
+<tr><td><code>solver</code></td><td>'adam'</td><td>'lbfgs' for small tables, 'sgd'</td></tr>
+<tr><td><code>alpha</code></td><td>0.0001</td><td>L2 penalty</td></tr>
+<tr><td><code>batch_size</code></td><td>min(200, n)</td><td>rows for each step</td></tr>
+<tr><td><code>learning_rate_init</code></td><td>0.001</td><td>a number, not a text</td></tr>
+<tr><td><code>max_iter</code></td><td>200</td><td>passes over the data</td></tr>
+</tbody></table></div>
+<p>The output layer needs no setting. It is softmax for several classes, logistic for two, identity for numbers. Scale the inputs. For images and long texts use PyTorch or TensorFlow instead: scikit-learn has no convolution and does not use a graphics card for this.</p>
+{{M:mset}}
+{{Q:steps}}
+{{Q:valid}}
+</section>
+
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-x1"><h4>Trees and networks on paper</h4><p class="hint">Impurity, votes, shapes.</p><div class="body"></div></div>
+<h3 id="p-gain">Is the cut worth it?</h3>
+<p>A node has 6 rows of class A and 4 of class B. A cut sends 5 A and 1 B to the left, 1 A and 3 B to the right. How much does the Gini impurity fall?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Before: $1-0.6^2-0.4^2=0.48$.</li><li>Left: $1-(5/6)^2-(1/6)^2=0.278$. Right: $1-(1/4)^2-(3/4)^2=0.375$.</li><li>Weighted: $0.6\cdot0.278+0.4\cdot0.375=0.317$.</li><li>It falls by $0.48-0.317=0.163$.</li></ol></details>
+{{Q:p_gain}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Gini or entropy?</summary>
+<p>"In practice they give almost the same trees. Gini is a little cheaper, because it needs no logarithm. I spend my time on depth and leaf size instead."</p></details>
+<details class="more"><summary>When would you use a neural network for a table?</summary>
+<p>"When there are very many rows, or when images or texts come together with the table. For a normal table boosted trees are usually as good, faster and easier to run."</p></details>
+<details class="more"><summary>How do you choose the size of a network?</summary>
+<p>"I start small with one hidden layer and look at the learning curves. If the training error stays high, I enlarge it. If only the validation error is high, I use a stronger penalty, early stopping or more data."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

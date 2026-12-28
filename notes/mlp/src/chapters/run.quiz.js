@@ -1,0 +1,25 @@
+module.exports=({group,num,mcq,multiq,mc,multi,nm,r})=>{const code=t=>`<code>${t}</code>`;
+const T=(k,q,a,tol,h,w)=>nm(k,[[a]],x=>({q,a:x,tol,h,w:w||[[-9e9,'']],s:'Open the solution below to see each step.'}));
+group('Compute');
+num('Size of the parts','t3',[[600,.3],[850,.2],[1234,.25]],(n,t)=>({q:`<p>A table has ${n} rows. How many rows has the training part after ${code(`train_test_split(..., test_size=${t})`)}?</p>`,a:n-Math.ceil(n*t-1e-9),w:[[Math.ceil(n*t-1e-9),'That is the test part.']],h:'The test part is rounded up.',s:`<p>$${n}-${Math.ceil(n*t-1e-9)}=${n-Math.ceil(n*t-1e-9)}$.</p>`}));
+num('Columns after encoding','t5',[[5,3,4],[7,2,6],[4,5,2]],(n,a,b)=>({q:`<p>${n} numeric columns are scaled, two text columns with ${a} and ${b} different values are one-hot encoded with ${code("drop='first'")}. How many columns come out?</p>`,a:n+a+b-2,w:[[n+a+b,'drop removes one column for each text column.'],[n+2,'Each value gets a column, apart from the first.']],h:'Values minus one for each text column.',s:`<p>$${n}+${a-1}+${b-1}=${n+a+b-2}$.</p>`}));
+group('Understand');
+mcq('Slow search','t11','Your grid search has been running for ten minutes and you do not know when it ends. What was the mistake?',[['No small trial run before',1,'Right. Two values and cv=2 show how long one training takes.'],['cv was used at all',0,'It is needed for a fair choice.'],['The pipeline should not be in the search',0,'It should, or values leak.'],['GridSearchCV is always too slow',0,'That depends on the grid.']],'How long does one training take?','Count: combinations times folds times the time for one training.');
+multiq('fit or transform','traps','On which part may these be called?',[['fit_transform on the training part',1],['transform on the test part',1],['fit on the training part inside each fold',1],['fit_transform on the test part',0],['fit on the whole table before the split',0]],'Who may learn?','Only the training part may teach anything.');
+
+T('t1','How many cells are missing?',75,.01,'Add up all columns.',[[45,'heating has gaps too.'],[2,'That is the number of columns with gaps.']]);
+T('t2','What is the largest correlation with rent? Two decimals.',.722,.006,'corr with numeric_only=True.',[[1,'That is rent with itself.'],[.559,'Another column is stronger.']]);
+T('t3','What is the mean rent of the test part? One decimal.',841.48,.3,'Check test_size and random_state.',[[824.58,'That is the mean of the whole table.']]);
+T('t4','Which year fills the gaps?',1980,.01,'Median of the training part.');
+T('t5','How many columns come out?',11,.01,'4 numbers plus all kinds of text values.',[[12,'The gaps in heating are filled before, so they get no own column.'],[6,'Each kind gets its own column.']]);
+T('t6','What is the scaled median? Two decimals.',.461,.006,'Median minus smallest, over the range.');
+T('t7','What is the mean absolute error of the dummy? A difference of 1 is fine.',198.4,1,'It always predicts the training mean.');
+T('t8','What is R squared on the test part? Two decimals.',.8186,.006,'Fit on A, score on B.');
+T('t9','What is the mean RMSE? A difference of 1 is fine.',94.9,1,'Turn the sign of the scores.',[[-94.9,'The scores are negative on purpose. Turn the sign.']]);
+T('t10','How many weights are exactly 0?',5,.01,'Count la.coef_ == 0.');
+T('t11','Which degree wins?',2,.01,'g.best_params_.');
+T('t12','Which share is explained? Two decimals.',.846,.006,'Sum of explained_variance_ratio_.');
+T('t13','What is the accuracy? A difference of 0.01 is fine.',.767,.011,'Stratify, and keep rent among the features.',[[.633,'That is the share of the frequent class.']]);
+T('t14','What is the recall for yes? A difference of 0.02 is fine.',.652,.02,'Found yes over all real yes.',[[.694,'That is the precision.'],[.833,'That is the recall for no.']]);
+mc('trap','A column "income" has the type object although it holds numbers. What is the most likely reason?',[['A sign such as ? stands for missing values',1,'Right. Replace it by NaN and change the type.'],['The numbers are too large',0,'Large numbers are no problem.'],['The table was not split yet',0,'Splitting does not change types.'],['It needs OneHotEncoder',0,'Then every number would become a column.']],'What does value_counts show?',"read_csv(..., na_values='?') solves it while reading.");
+};

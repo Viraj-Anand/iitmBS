@@ -1,0 +1,117 @@
+<!-- Sources: slides week 5 (classification functions: Perceptron, SGDClassifier, LogisticRegression, RidgeClassifier), lectures week 6 demos on MNIST; scikit-learn user guide 1.1, 1.5. Numbers own. -->
+<section id="border">
+<h2>A straight border</h2>
+<h3 id="score">Score, then side</h3>
+<p>A linear classifier calculates a score like linear regression and then looks at its sign. Above 0 is class 1, below is class 0. The points with the score 0 form the border: a line, a plane, or the same in more dimensions.</p>
+<div class="key">$$z=w_0+w_1x_1+\dots+w_mx_m\qquad\hat y=1\text{ if }z>0$$</div>
+<p><code>decision_function(X)</code> returns the score $z$, <code>predict(X)</code> the class. For two classes <code>coef_</code> has the shape (1, m), for $K>2$ classes (K, m), one row of weights for each class.</p>
+{{M:score}}
+{{Q:coef}}
+<h3 id="perc">Perceptron: learn from mistakes</h3>
+<p>The oldest rule. Look at one row. If it is classified correctly, do nothing. If not, move the border towards it. With classes written as $+1$ and $-1$:</p>
+<div class="key">$$\text{if wrong:}\quad w\leftarrow w+\eta\,y\,x,\quad w_0\leftarrow w_0+\eta\,y$$</div>
+<div class="demo" id="d-perc"><h4>Row by row</h4><p class="hint">Press Next row. Before each step: is the point on the right side?</p><div class="body"></div></div>
+<ul><li>If a straight border exists, the perceptron finds one after a limited number of mistakes. If not, it never comes to rest.</li>
+<li>The order of the rows changes the result, so <code>random_state</code> matters.</li>
+<li>It gives no probabilities.</li></ul>
+{{M:perc}}
+{{Q:perc}}
+</section>
+
+<section id="logistic">
+<h2>Logistic regression</h2>
+<h3 id="sigmoid">From score to probability</h3>
+<p>Logistic regression presses the score through an S-shaped curve. The result lies between 0 and 1 and is read as the probability of class 1.</p>
+<div class="key">$$p=\sigma(z)=\frac{1}{1+e^{-z}}$$</div>
+<p>A score of 0 gives 0.5. In spite of its name it is a classifier. <code>predict_proba</code> returns one column for each class, and each row adds up to 1. <code>predict</code> takes the class with the largest probability, for two classes the limit is 0.5. If misses are expensive, choose a lower limit yourself.</p>
+<pre data-py><code>import numpy as np
+from sklearn.linear_model import LogisticRegression
+X, y = np.array([[1], [2], [3], [6], [7], [8]]), np.array([0, 0, 0, 1, 1, 1])
+m = LogisticRegression().fit(X, y)
+p = m.predict_proba([[4.5], [6]])
+print(p.round(2), m.predict([[4.6]]))
+print(((p[:, 1] > 0.3) * 1).tolist())</code></pre>
+<pre class="out"><code>[[0.5  0.5 ]
+ [0.17 0.83]] [1]
+[1, 1]</code></pre>
+<div class="demo" id="d-sig"><h4>Move the limit</h4><p class="hint">Eight patients with a score. What happens to missed ill people if the limit falls?</p><div class="body"></div></div>
+{{M:sigmoid}}
+{{Q:sig}}
+<h3 id="c">C is upside down</h3>
+<p>Ridge and SGD use <code>alpha</code>: large means a strong penalty. <code>LogisticRegression</code> and support vector machines use <code>C</code>, which is the inverse. A <b>small C</b> means a strong penalty, small weights and a simple model. The default is $C=1$.</p>
+{{M:c}}
+{{Q:c}}
+<h3 id="solver">Which solver?</h3>
+<div class="scroll"><table><thead><tr><th>Solver</th><th>Good for</th><th>Penalties</th></tr></thead><tbody>
+<tr><td><code>lbfgs</code> (default)</td><td>most tables</td><td>L2 or none</td></tr>
+<tr><td><code>liblinear</code></td><td>small tables, two classes</td><td>L1, L2</td></tr>
+<tr><td><code>sag</code>, <code>saga</code></td><td>very many rows, scaled features</td><td>sag: L2, saga: all, also ElasticNet</td></tr>
+<tr><td><code>newton-cholesky</code></td><td>many more rows than features</td><td>L2 or none</td></tr>
+</tbody></table></div>
+<p>If you read "failed to converge", scale the features or raise <code>max_iter</code> (default 100). New versions are replacing the parameter <code>penalty</code> by <code>l1_ratio</code>: 0 for L2, 1 for L1. Older code and most course material still use <code>penalty</code>.</p>
+{{Q:solver}}
+</section>
+
+<section id="sgd">
+<h2>One class for all of them</h2>
+<h3 id="loss">SGDClassifier</h3>
+<p>The loss says how wrong answers are punished. With another loss, the same class becomes another model.</p>
+<div class="scroll"><table><thead><tr><th><code>loss</code></th><th>Behaves like</th></tr></thead><tbody>
+<tr><td><code>'hinge'</code> (default)</td><td>linear support vector machine</td></tr>
+<tr><td><code>'log_loss'</code> (in old code <code>'log'</code>)</td><td>logistic regression, has <code>predict_proba</code></td></tr>
+<tr><td><code>'perceptron'</code></td><td>perceptron, together with <code>penalty=None</code>, <code>learning_rate='constant'</code>, <code>eta0=1</code></td></tr>
+<tr><td><code>'squared_error'</code></td><td>least squares on the classes</td></tr>
+</tbody></table></div>
+<p>The penalty is L2 with <code>alpha=0.0001</code>. For a classifier the default learning rate is <code>'optimal'</code>. <code>partial_fit</code> lets it learn in portions, but the first call needs all <code>classes</code>.</p>
+{{M:loss}}
+{{Q:loss}}
+<h3 id="ridgec">RidgeClassifier</h3>
+<p>It writes the classes as $-1$ and $+1$, solves a ridge regression and takes the sign. For more classes it takes the largest score. It is quick, but it has no probabilities.</p>
+<adv><h3 id="softmax">Many classes at once: softmax</h3>
+<p>For several classes logistic regression calculates one score per class and turns them into probabilities that add up to 1: $p_k=e^{z_k}/\sum_je^{z_j}$. With two classes this is the same as the S-curve of the difference of the two scores. The loss is the cross-entropy, the negative logarithm of the probability that the model gave to the true class.</p></adv>
+</section>
+
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-i1"><h4>Classifiers on paper</h4><p class="hint">Score first, then side.</p><div class="body"></div></div>
+<h3 id="p-steps">Two mistakes</h3>
+<p>Weights start at $w=(0,0)$ without a constant, $\eta=1$, and a score of 0 counts as wrong. Rows: A $=(2,1)$ with $y=+1$, B $=(1,3)$ with $y=-1$. What are the weights after one pass?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>A: score 0, wrong. $w=(0,0)+(2,1)=(2,1)$.</li><li>B: score $2\cdot1+1\cdot3=5>0$, but $y=-1$: wrong. $w=(2,1)-(1,3)=(1,-2)$.</li><li>Check: A gives $2-2=0$, still not above 0. A second pass is needed.</li></ol></details>
+{{Q:p_steps}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Why not linear regression for classes?</summary>
+<p>"Its output is not limited to 0 and 1, and a far point on the correct side still pulls the line, although nothing is wrong with it. Logistic regression gives probabilities and hardly cares about points that are clearly right."</p></details>
+<details class="more"><summary>How do you explain a coefficient of logistic regression?</summary>
+<p>"If the feature grows by one, the odds are multiplied by e to the power of the coefficient. A coefficient of 0.7 roughly doubles the odds. How much the probability changes depends on where you start."</p></details>
+<details class="more"><summary>Would you always use the limit 0.5?</summary>
+<p>"No. It is right only if both kinds of error cost the same. For a disease I would lower it and accept more false alarms. I choose the limit on validation data with the cost of each error."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

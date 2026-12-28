@@ -1,0 +1,152 @@
+<!-- Sources: course slides week 2 (OneHotEncoder, LabelEncoder, OrdinalEncoder, LabelBinarizer, MultiLabelBinarizer, KBinsDiscretizer, PolynomialFeatures, DictVectorizer), lecture Outliers; scikit-learn user guide 6.3. Numbers own. -->
+<section id="cats">
+<h2>Categories into numbers</h2>
+<h3 id="onehot">One column for each value</h3>
+<p>A model calculates with numbers, and a station called Lake is none. <code>OneHotEncoder</code> makes one column for each different value and puts a 1 where it applies.</p>
+<pre data-py><code>import numpy as np, pandas as pd
+from sklearn.preprocessing import OneHotEncoder
+
+df = pd.DataFrame({'station': ['Lake', 'Park', 'Hill', 'Park'], 'size': ['S', 'L', 'S', 'M']})
+enc = OneHotEncoder(sparse_output=False)
+print(enc.fit_transform(df[['station']]))
+print(enc.categories_[0].tolist())</code></pre>
+<pre class="out"><code>[[0. 1. 0.]
+ [0. 0. 1.]
+ [1. 0. 0.]
+ [0. 0. 1.]]
+['Hill', 'Lake', 'Park']</code></pre>
+<p>The columns follow the sorted values: Hill, Lake, Park. By default the result is a sparse matrix, which stores only the ones. <code>sparse_output=False</code> gives a normal array.</p>
+<div class="key">$$\text{columns}=\sum_{\text{features}}\text{number of different values}\qquad\text{with }\texttt{drop='first'}\text{: one less for each feature}$$</div>
+{{M:onehot}}
+{{Q:cols}}
+<h3 id="unknown">A value that nobody has seen</h3>
+<p>If the test data contain a new station, <code>transform</code> raises an error. With <code>handle_unknown='ignore'</code> the row gets only zeros.</p>
+<pre data-py><code>enc = OneHotEncoder(handle_unknown='ignore', sparse_output=False).fit(df[['station']])
+print(enc.transform(pd.DataFrame({'station': ['Dock', 'Lake']})))</code></pre>
+<pre class="out"><code>[[0. 0. 0.]
+ [0. 1. 0.]]</code></pre>
+{{M:unknown}}
+{{Q:unknown}}
+<h3 id="ordinal">Values with an order</h3>
+<p>Sizes have an order: S is smaller than M, and M is smaller than L. <code>OrdinalEncoder</code> writes one number for each value. Without help it sorts by the alphabet, and L comes first. Give the order yourself.</p>
+<pre data-py><code>from sklearn.preprocessing import OrdinalEncoder
+print(OrdinalEncoder().fit_transform(df[['size']]).ravel())
+print(OrdinalEncoder(categories=[['S', 'M', 'L']]).fit_transform(df[['size']]).ravel())</code></pre>
+<pre class="out"><code>[2. 0. 2. 1.]
+[0. 2. 0. 1.]</code></pre>
+<p>For stations, numbers would be wrong. A linear model would believe that Park is twice as much as Lake.</p>
+{{M:ordinal}}
+<div class="demo" id="d-enc"><h4>Five encoders, one column</h4><p class="hint">Choose an encoder. How many columns will come out?</p><div class="body"></div></div>
+{{Q:ordinal}}
+<h3 id="labels">Encoding the target</h3>
+<div class="scroll"><table><thead><tr><th>Class</th><th>For</th><th>Result</th></tr></thead><tbody>
+<tr><td><code>LabelEncoder</code></td><td>the target $y$, one column</td><td>numbers from 0, in sorted order</td></tr>
+<tr><td><code>LabelBinarizer</code></td><td>the target $y$</td><td>one column for each class, but a single column if there are two</td></tr>
+<tr><td><code>MultiLabelBinarizer</code></td><td>rows with several labels at once</td><td>one column for each label</td></tr>
+</tbody></table></div>
+<pre data-py><code>from sklearn.preprocessing import LabelEncoder, LabelBinarizer, MultiLabelBinarizer
+print(LabelEncoder().fit_transform(['tea', 'milk', 'tea', 'coffee']))
+print(LabelBinarizer().fit_transform(['yes', 'no', 'yes']).ravel())
+mlb = MultiLabelBinarizer()
+print(mlb.fit_transform([{'tea', 'milk'}, {'coffee'}, {'milk'}]), mlb.classes_.tolist())</code></pre>
+<pre class="out"><code>[2 1 2 0]
+[1 0 1]
+[[0 1 1]
+ [1 0 0]
+ [0 1 0]] ['coffee', 'milk', 'tea']</code></pre>
+<p><code>LabelEncoder</code> takes a list for the target. For inputs use <code>OrdinalEncoder</code>, which takes a table.</p>
+{{M:labels}}
+{{Q:labels}}
+</section>
+
+<section id="new">
+<h2>New features from old ones</h2>
+<h3 id="poly">Polynomial features</h3>
+<p>A straight line cannot bend. If you add $x^2$ as an extra column, a linear model can. <code>PolynomialFeatures</code> adds all products up to a degree.</p>
+<pre data-py><code>from sklearn.preprocessing import PolynomialFeatures
+p = PolynomialFeatures(degree=2)
+print(p.fit_transform([[2, 3]]))
+print(p.get_feature_names_out(['a', 'b']).tolist())</code></pre>
+<pre class="out"><code>[[1. 2. 3. 4. 6. 9.]]
+['1', 'a', 'b', 'a^2', 'a b', 'b^2']</code></pre>
+<p>For $m$ features and degree $d$ there are ${m+d \choose d}$ columns, with the constant 1. For $m=2$ and $d=2$ that is 6. With <code>include_bias=False</code> the constant is left out, with <code>interaction_only=True</code> the powers such as $a^2$ are.</p>
+<div class="key">$$\text{columns}=\binom{m+d}{d}\qquad\text{without the constant: one less}$$</div>
+{{M:poly}}
+{{Q:poly}}
+<h3 id="bins">Bins</h3>
+<p><code>KBinsDiscretizer</code> cuts a number column into intervals. <code>strategy='uniform'</code> makes them equally wide, <code>'quantile'</code> (the default) puts about the same number of rows into each. <code>encode='ordinal'</code> gives the number of the bin, and <code>'onehot'</code> (the default) makes a column for each.</p>
+<h3 id="dict">Lists of dictionaries</h3>
+<p><code>DictVectorizer</code> turns a list of dictionaries into a table. Numbers keep their value under their own name. Text becomes a column for each value, such as <code>city=Pune</code>. A key that is missing in a row becomes 0.</p>
+<pre data-py><code>from sklearn.feature_extraction import DictVectorizer
+dv = DictVectorizer(sparse=False)
+print(dv.fit_transform([{'age': 30, 'city': 'Pune'}, {'age': 25, 'city': 'Goa'}, {'age': 41}]))
+print(dv.get_feature_names_out().tolist())</code></pre>
+<pre class="out"><code>[[30.  0.  1.]
+ [25.  1.  0.]
+ [41.  0.  0.]]
+['age', 'city=Goa', 'city=Pune']</code></pre>
+{{Q:dict}}
+</section>
+
+<section id="outliers">
+<h2>Outliers</h2>
+<h3 id="iqr">The rule of the quartiles</h3>
+<p>A value is called an outlier if it lies more than $1.5$ box lengths outside the box. The length of the box is the interquartile range (IQR), the third quartile minus the first.</p>
+<div class="key">$$\text{keep if }Q_1-1.5\,\text{IQR}\le x\le Q_3+1.5\,\text{IQR}$$</div>
+<p>Another rule uses the z-score: a value more than 3 spreads from the mean. It works badly in small samples, because one extreme value makes the spread itself large.</p>
+<div class="demo" id="d-iqr"><h4>Inside or outside?</h4><p class="hint">Move the last value. From where on is it an outlier? Watch the z-score too.</p><div class="body"></div></div>
+{{M:iqr}}
+{{Q:iqr}}
+<h3 id="what">What to do with them</h3>
+<ul><li>First ask whether the value can be true. An age of 210 is a typing error, an income of ten million may be real.</li>
+<li>Cut errors out, or treat them as missing.</li>
+<li>Limit real extremes to the border (clipping), take the logarithm, or use tools that stay calm: median, RobustScaler, trees.</li>
+<li>Learn the borders from the training data only. Never delete rows of the test set.</li></ul>
+</section>
+
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-e1"><h4>Encoders on paper</h4><p class="hint">Sort the different values first. That gives the order of the columns.</p><div class="body"></div></div>
+<h3 id="p-zeros">How empty is the matrix?</h3>
+<p>A table has 50 rows and two text columns with 4 and 6 different values. Both are encoded with <code>OneHotEncoder()</code>. What share of the matrix is zero?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Columns: $4+6=10$. Cells: $50\cdot10=500$.</li><li>Each row has exactly one 1 for each feature: $50\cdot2=100$ ones.</li><li>Zeros: $400/500=0.8$, so 80 per cent. The number of rows cancels out.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>With <code>drop='first'</code> this is no longer true, because a row with the dropped value has no 1 at all.</p></div>
+{{Q:p_zeros}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<p>Say your own answer aloud first. Then open the example and compare.</p>
+<details class="more"><summary>One-hot or ordinal: how do you decide?</summary>
+<p>"If the values have a real order, such as small, medium, large, I use ordinal numbers and set the order myself. Without an order I use one-hot, because a linear model would otherwise learn a false distance. For trees, ordinal numbers often work well enough, even without an order."</p></details>
+<details class="more"><summary>What do you do with a column that has 5000 different values?</summary>
+<p>"One-hot would add 5000 columns, most of them almost empty. I group rare values as other, with min_frequency, or I use target encoding inside cross-validation, or I replace the value with something it stands for, such as the region of a PIN code."</p></details>
+<details class="more"><summary>Why drop the first column of a one-hot encoding?</summary>
+<p>"The columns of one feature add up to 1, so one of them is redundant. For a linear regression without a penalty that makes the coefficients not unique. For models with a penalty and for trees I usually keep all of them."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

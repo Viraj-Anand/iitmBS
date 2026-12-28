@@ -1,0 +1,117 @@
+<!-- Sources: slides week 6 Naive Bayes, week 7 KNN, week 8 SVM; scikit-learn user guide 1.4, 1.6, 1.9. Numbers own. -->
+<section id="nb">
+<h2>Naive Bayes</h2>
+<h3 id="rule">Count, multiply, compare</h3>
+<p>How likely is this row if it were class A, and how likely if it were class B? Naive Bayes multiplies the share of the class with the probability of each feature value in that class. The larger product wins.</p>
+<div class="key">$$\hat y=\arg\max_c\ P(c)\prod_jP(x_j\mid c)$$</div>
+<p>It is called naive because it treats the features as independent within a class. That is rarely true, but the winner is often right anyway. The probabilities themselves are often too close to 0 or 1.</p>
+<div class="scroll"><table><thead><tr><th>Class</th><th>Features</th><th>Example</th></tr></thead><tbody>
+<tr><td><code>GaussianNB</code></td><td>numbers, a bell curve for each class</td><td>height, temperature</td></tr>
+<tr><td><code>MultinomialNB</code></td><td>counts</td><td>how often each word occurs</td></tr>
+<tr><td><code>BernoulliNB</code></td><td>yes or no, a missing word counts too</td><td>word occurs or not</td></tr>
+<tr><td><code>ComplementNB</code></td><td>counts, uneven classes</td><td>rare topics</td></tr>
+<tr><td><code>CategoricalNB</code></td><td>categories as numbers from 0</td><td>colour, city</td></tr>
+</tbody></table></div>
+<p>The formula of Bernoulli has a second half for the value 0: $P(x_j\mid c)=p\,x_j+(1-p)(1-x_j)$. That is how you recognise it.</p>
+{{M:nb}}
+{{Q:which}}
+<h3 id="smooth">A word that never occurred</h3>
+<p>If a word was never seen in class A, its probability would be 0, and the whole product with it. So every count gets a little extra, <code>alpha=1</code> by default.</p>
+<div class="key">$$P(\text{word}\mid c)=\frac{n_{\text{word},c}+\alpha}{n_c+\alpha\cdot V}\qquad V\text{ words in the vocabulary}$$</div>
+<div class="demo" id="d-smooth"><h4>One unknown word</h4><p class="hint">The word "refund" never occurred in normal mails. What does alpha do?</p><div class="body"></div></div>
+{{M:smooth}}
+{{Q:smooth}}
+</section>
+
+<section id="knnc">
+<h2>Neighbours vote</h2>
+<h3 id="vote">KNeighborsClassifier</h3>
+<p>The $k$ nearest rows vote, and the most frequent class wins. <code>predict_proba</code> is the share of the votes. In a tie the class that comes first in the order of the classes wins, so for two classes take an odd $k$. The other settings are those of the regressor: <code>weights</code>, <code>p</code>, <code>metric</code>.</p>
+<pre data-py><code>from sklearn.neighbors import KNeighborsClassifier
+X = [[1, 1], [2, 1], [1, 2], [6, 6], [7, 6]]
+y = ['a', 'b', 'b', 'a', 'a']
+for k in (1, 3, 5):
+    m = KNeighborsClassifier(n_neighbors=k).fit(X, y)
+    print(k, m.predict([[1.2, 1.1]]), m.predict_proba([[1.2, 1.1]]).round(2))</code></pre>
+<pre class="out"><code>1 ['a'] [[1. 0.]]
+3 ['b'] [[0.33 0.67]]
+5 ['a'] [[0.6 0.4]]</code></pre>
+<p>The answer changes with $k$. With $k=5$ all rows vote, so the most frequent class always wins.</p>
+{{M:vote}}
+{{Q:vote}}
+</section>
+
+<section id="svm">
+<h2>Support vector machines</h2>
+<h3 id="margin">The widest street</h3>
+<p>Many straight borders separate two classes. A support vector machine takes the one with the widest empty street between the classes. The points that touch the street are the <b>support vectors</b>. If you remove any other point, nothing changes.</p>
+<div class="key">$$\text{width}=\frac{2}{\lVert w\rVert}\qquad w=\sum_i\alpha_iy_ix_i$$</div>
+<p>Here $\alpha_i$ is not the smoothing above, but the weight of row $i$. It is 0 for all points that do not touch the street.</p>
+{{M:margin}}
+{{Q:width}}
+<h3 id="csvm">C: how strict?</h3>
+<p>Real classes overlap. <code>C</code> says how expensive a point in the street or on the wrong side is. A <b>large C</b> wants few training errors: a narrow street, risk of overfitting. A <b>small C</b> accepts errors: a wide street, a simpler border, usually more support vectors.</p>
+{{M:csvm}}
+{{Q:csvm}}
+<h3 id="kernel">Kernels: bend the border</h3>
+<p>If no straight border fits, compare points with a kernel, a measure of similarity. That works as if many new features had been added, without calculating them.</p>
+<div class="scroll"><table><thead><tr><th><code>kernel</code></th><th>Formula</th><th>Settings</th></tr></thead><tbody>
+<tr><td><code>'linear'</code></td><td>$x^\top z$</td><td>only C</td></tr>
+<tr><td><code>'poly'</code></td><td>$(\gamma x^\top z+r)^d$</td><td><code>degree</code> (3), <code>coef0</code></td></tr>
+<tr><td><code>'rbf'</code> (default)</td><td>$e^{-\gamma\lVert x-z\rVert^2}$</td><td><code>gamma</code></td></tr>
+</tbody></table></div>
+<p>A large <code>gamma</code> means that a point influences only its closest surroundings: a very bent border, overfitting. The default <code>gamma='scale'</code> is $1/(m\cdot\text{variance of }X)$.</p>
+<div class="demo" id="d-gamma"><h4>How far does a point reach?</h4><p class="hint">Raise gamma. When does the point in the middle influence only itself?</p><div class="body"></div></div>
+{{M:kernel}}
+{{Q:rbf}}
+<ul><li>Scale the features first. SVMs measure distances.</li>
+<li><code>SVC</code> becomes slow above some ten thousand rows. For straight borders use <code>LinearSVC</code> or <code>SGDClassifier</code>.</li>
+<li>It has scores, but no probabilities by itself. Old code writes <code>SVC(probability=True)</code>, newer versions recommend <code>CalibratedClassifierCV</code>.</li></ul>
+<adv><h3 id="svr">SVR: the street for numbers</h3>
+<p><code>SVR</code> turns the idea around. It looks for a curve such that most points lie <b>inside</b> a street of half width <code>epsilon</code> (0.1 by default). Errors smaller than epsilon cost nothing. So only points on the edge or outside are support vectors.</p></adv>
+</section>
+
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-b1"><h4>Counting, voting, separating</h4><p class="hint">Do the arithmetic, not the guess.</p><div class="body"></div></div>
+<h3 id="p-nb">Spam by hand</h3>
+<p>40 of 100 mails are spam. "offer" is in 20 spam mails and in 6 of the 60 others. "meeting" is in 2 spam mails and in 30 others. A mail contains both words. Without smoothing: spam or not?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Spam: $0.4\cdot\tfrac{20}{40}\cdot\tfrac{2}{40}=0.4\cdot0.5\cdot0.05=0.01$.</li><li>Not spam: $0.6\cdot\tfrac{6}{60}\cdot\tfrac{30}{60}=0.6\cdot0.1\cdot0.5=0.03$.</li><li>Not spam wins. The probability of spam is $0.01/(0.01+0.03)=0.25$.</li></ol></details>
+{{Q:p_nb}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Naive Bayes is wrong in its assumption. Why use it?</summary>
+<p>"Because the ranking of the classes is often right even if the probabilities are not. It trains in one pass over the data, needs few rows and handles thousands of words. For text it is a good baseline."</p></details>
+<details class="more"><summary>What do C and gamma do?</summary>
+<p>"C sets the price of training errors, gamma the reach of a single point. Large values of both give a wild border. I tune them together on a logarithmic grid, for example 0.01 to 100, after scaling."</p></details>
+<details class="more"><summary>What is the kernel trick?</summary>
+<p>"The solution only needs similarities between pairs of points. If I replace the plain product by a kernel, I get the border of a much larger space without ever calculating the new features."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

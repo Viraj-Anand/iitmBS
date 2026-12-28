@@ -1,0 +1,127 @@
+<!-- Sources: slides week 3 and 4 (linear regression, SGDRegressor, model evaluation, polynomial regression, regularization); scikit-learn user guide 1.1, 1.5, 3.4. Numbers own. -->
+<section id="line">
+<h2>Linear regression</h2>
+<h3 id="fit">A weighted sum</h3>
+<p>A linear model gives each feature a weight, adds up and adds a constant. Training means finding the weights with the smallest sum of squared errors.</p>
+<div class="key">$$\hat y=w_0+w_1x_1+\dots+w_mx_m\qquad\text{minimise }\sum(y-\hat y)^2$$</div>
+<pre data-py><code>import numpy as np
+from sklearn.linear_model import LinearRegression
+X = np.array([[1], [2], [3], [4]])
+y = np.array([3, 5, 7, 9])
+m = LinearRegression().fit(X, y)
+print(m.coef_.round(2), round(float(m.intercept_), 2), m.predict([[10]]).round(2))
+z = LinearRegression(fit_intercept=False).fit(X, y)
+print(z.coef_.round(3), z.intercept_)</code></pre>
+<pre class="out"><code>[2.] 1.0 [21.]
+[2.333] 0.0</code></pre>
+<p>The weights are in <code>coef_</code>, the constant is in <code>intercept_</code>. A model with $m$ features learns $m+1$ numbers. With <code>fit_intercept=False</code> the line must go through the origin, and one number less is learned.</p>
+<p>For one feature without a constant the weight is $\sum xy/\sum x^2$, here $70/30\approx2.333$.</p>
+{{M:fit}}
+{{Q:params}}
+<h3 id="scores">Three numbers for the error</h3>
+<div class="scroll"><table><thead><tr><th>Name</th><th>Formula</th><th>Read it as</th></tr></thead><tbody>
+<tr><td>MAE</td><td>mean of $|y-\hat y|$</td><td>typical error in the unit of the target</td></tr>
+<tr><td>MSE, RMSE</td><td>mean of $(y-\hat y)^2$, and its root</td><td>large errors count more</td></tr>
+<tr><td>$R^2$</td><td>$1-\dfrac{\sum(y-\hat y)^2}{\sum(y-\bar y)^2}$</td><td>1 is perfect, 0 is as good as always saying the mean</td></tr>
+</tbody></table></div>
+<p>$R^2$ can be negative. Then the model is worse than the mean. <code>model.score(X, y)</code> of every regressor returns $R^2$.</p>
+{{M:r2}}
+{{Q:r2}}
+</section>
+
+<section id="sgd">
+<h2>Learning in small steps</h2>
+<h3 id="sgdr">SGDRegressor</h3>
+<p><code>LinearRegression</code> solves the equations directly. For very many rows, <code>SGDRegressor</code> is quicker: it looks at one row after another and moves the weights a little each time.</p>
+<div class="key">$$w\leftarrow w-\eta\,(\hat y-y)\,x$$</div>
+<p>The step size $\eta$ is the learning rate. Scale the features first, otherwise the steps are too large for one feature and too small for another.</p>
+<div class="scroll"><table><thead><tr><th>Setting</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>eta0</code> (0.01)</td><td>first step size</td></tr>
+<tr><td><code>learning_rate='invscaling'</code> (default)</td><td>steps shrink: $\eta=\eta_0/t^{0.25}$</td></tr>
+<tr><td><code>'constant'</code></td><td>always <code>eta0</code></td></tr>
+<tr><td><code>'adaptive'</code></td><td>stays at <code>eta0</code> while the loss falls, then is divided by 5</td></tr>
+<tr><td><code>max_iter</code> (1000), <code>tol</code> (0.001)</td><td>most passes over the data, and when to stop earlier</td></tr>
+<tr><td><code>early_stopping=True</code></td><td>puts 10 per cent aside and stops when their score no longer rises</td></tr>
+<tr><td><code>warm_start=True</code></td><td>the next <code>fit</code> goes on from the present weights</td></tr>
+</tbody></table></div>
+<p>With <code>max_iter=1, warm_start=True</code> you can train pass by pass and watch the error. <code>partial_fit</code> makes one pass over the rows you give it.</p>
+{{M:sgd}}
+{{Q:step}}
+</section>
+
+<section id="reg">
+<h2>Curves and penalties</h2>
+<h3 id="poly">A curve with a linear model</h3>
+<p>Add $x^2$, $x^3$ and so on as features and a linear model can bend. With a high degree it bends to every single point. The training error always falls, the test error falls and then rises.</p>
+<div class="demo" id="d-poly"><h4>How much may it bend?</h4><p class="hint">Raise the degree. Watch both errors, not the beauty of the curve.</p><div class="body"></div></div>
+{{M:poly}}
+<h3 id="penalty">Ridge, Lasso and ElasticNet</h3>
+<p>A penalty makes large weights expensive. So the model bends less.</p>
+<div class="scroll"><table><thead><tr><th>Class</th><th>Penalty</th><th>Effect</th></tr></thead><tbody>
+<tr><td><code>Ridge(alpha)</code></td><td>$\alpha\sum w^2$ (L2)</td><td>all weights become smaller, none exactly 0. Related features share the weight.</td></tr>
+<tr><td><code>Lasso(alpha)</code></td><td>$\alpha\sum|w|$ (L1)</td><td>some weights become exactly 0. Of related features it often keeps one.</td></tr>
+<tr><td><code>ElasticNet(alpha, l1_ratio)</code></td><td>a mixture</td><td><code>l1_ratio=1</code> is Lasso, 0 is a Ridge penalty</td></tr>
+</tbody></table></div>
+<pre data-py><code>from sklearn.linear_model import Ridge, Lasso
+from sklearn.datasets import make_regression
+X, y = make_regression(n_samples=60, n_features=8, n_informative=3, noise=5, random_state=4)
+for m in [LinearRegression(), Ridge(alpha=20), Lasso(alpha=5)]:
+    m.fit(X, y)
+    print(type(m).__name__.ljust(16), m.coef_.round(1), (m.coef_ == 0).sum())</code></pre>
+<pre class="out"><code>LinearRegression [-0.1  0.1 -1.6  0.9  8.2  2.8 -0.8 39.5] 0
+Ridge            [-1.2 -0.5 -2.2  0.   5.8  2.6  0.8 28.2] 0
+Lasso            [-0.  -0.  -0.  -0.   1.2  0.   0.  34.4] 6</code></pre>
+<p>A larger <code>alpha</code> means a stronger penalty and a simpler model. With <code>alpha=0</code> it is plain linear regression. Scale the features before, because the penalty compares weights. The constant is not punished.</p>
+{{M:penalty}}
+<div class="demo" id="d-pen"><h4>Shrink or cut?</h4><p class="hint">Five weights. Which penalty makes the first one exactly zero?</p><div class="body"></div></div>
+{{Q:ridge}}
+{{Q:lasso}}
+<h3 id="same">Three ways to the same Ridge</h3>
+<p><code>Ridge(alpha)</code>, <code>SGDRegressor(penalty='l2')</code> and a pipeline with <code>Ridge</code> as the last step all solve this kind of problem. <code>RidgeCV(alphas=[...])</code> and <code>LassoCV</code> choose alpha by cross-validation by themselves. The parameter <code>solver='auto'</code> of Ridge picks the method of calculation: a direct solution by Cholesky for normal dense tables.</p>
+{{Q:cv}}
+</section>
+
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-l1"><h4>Lines on paper</h4><p class="hint">Small numbers, exact answers.</p><div class="body"></div></div>
+<h3 id="p-ridge">Ridge by hand</h3>
+<p>One feature without a constant: $x=1,2,3$ and $y=2,4,9$. What is the weight of <code>Ridge(alpha=2, fit_intercept=False)</code>?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$\sum xy=2+8+27=37$ and $\sum x^2=1+4+9=14$.</li><li>Without a penalty: $37/14\approx2.643$.</li><li>Ridge adds alpha below: $37/(14+2)=2.3125$.</li></ol></details>
+{{Q:p_ridge}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Ridge or Lasso?</summary>
+<p>"If I believe that only a few features matter, Lasso, because it sets weights to zero and selects. If many features matter a little, or if they are strongly related, Ridge, because it is more stable. ElasticNet lies between them. Cross-validation decides."</p></details>
+<details class="more"><summary>What does a coefficient tell you?</summary>
+<p>"By how much the prediction changes if this feature grows by one unit and the others stay the same. It is a statement about the model, not about cause and effect. With strongly related features single coefficients can be unstable, so I would not interpret them alone."</p></details>
+<details class="more"><summary>R squared is 0.95. Is the model good?</summary>
+<p>"I would ask: on which rows? On the training data it says little. I would compare it with cross-validation, look at the errors in the real unit, and plot errors against predictions to see a pattern that the model missed."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

@@ -1,0 +1,134 @@
+<!-- Sources: lectures week 10 (MovieLens EDA, content-based filtering, item-item and user-user collaborative filtering, matrix factorisation). Ratings own. -->
+<section id="matrix2">
+<h2>A table full of holes</h2>
+<h3 id="ui">Users, items, ratings</h3>
+<p>A shop has thousands of users and items, and every user has rated only a few. As a table, almost all cells are empty. Recommending means: fill in the empty cells and show the highest ones.</p>
+<pre data-py><code>import pandas as pd
+r = pd.DataFrame({'user': ['Ana', 'Ana', 'Ben', 'Ben', 'Ben', 'Cem', 'Cem'],
+                  'film': ['Moon', 'Fire', 'Moon', 'Fire', 'Lake', 'Moon', 'Lake'],
+                  'stars': [5, 1, 4, 2, 5, 1, 2]})
+R = r.pivot(index='user', columns='film', values='stars')
+print(R)
+print('filled:', round(R.notna().mean().mean(), 2))
+print(r.groupby('film')['stars'].agg(['mean', 'count']).round(2))</code></pre>
+<pre class="out"><code>film  Fire  Lake  Moon
+user                  
+Ana    1.0   NaN   5.0
+Ben    2.0   5.0   4.0
+Cem    NaN   2.0   1.0
+filled: 0.78
+      mean  count
+film             
+Fire  1.50      2
+Lake  3.50      2
+Moon  3.33      3</code></pre>
+<p>An empty cell means "unknown", not "zero stars". Look at the count as well: a mean of 5.0 from a single rating says little.</p>
+<div class="scroll"><table><thead><tr><th>Way</th><th>Idea</th><th>Needs</th><th>Weak point</th></tr></thead><tbody>
+<tr><td>Popularity</td><td>show everybody the best ones</td><td>ratings</td><td>the same for all</td></tr>
+<tr><td>Content-based</td><td>similar to what you liked</td><td>features of the items</td><td>never surprises</td></tr>
+<tr><td>User-user</td><td>people like you liked it</td><td>ratings</td><td>new users</td></tr>
+<tr><td>Item-item</td><td>who liked this also liked that</td><td>ratings</td><td>new items</td></tr>
+<tr><td>Matrix factorisation</td><td>learn hidden tastes</td><td>ratings</td><td>hard to explain</td></tr>
+</tbody></table></div>
+{{M:ui}}
+{{Q:fill}}
+</section>
+
+<section id="simi">
+<h2>Similar</h2>
+<h3 id="cos">Cosine similarity</h3>
+<p>Two rows are similar if they point in the same direction. Their length does not matter.</p>
+<div class="key">$$\cos(a,b)=\frac{\sum a_ib_i}{\sqrt{\sum a_i^2}\sqrt{\sum b_i^2}}$$</div>
+<p>1 means the same direction, 0 nothing in common, $-1$ opposite. In scikit-learn: <code>cosine_similarity(X)</code> gives the table of all pairs. <code>NearestNeighbors(metric='cosine')</code> works with the <b>distance</b>, $1-\cos$, so 0 is the best.</p>
+<div class="demo" id="d-cos"><h4>Direction, not length</h4><p class="hint">Make one arrow longer without turning it. What changes?</p><div class="body"></div></div>
+<pre data-py><code>import numpy as np
+from sklearn.metrics.pairwise import cosine_similarity
+from sklearn.neighbors import NearestNeighbors
+F = np.array([[1, 0, 1], [1, 0, 0], [0, 1, 1], [1, 0, 1]])
+print(cosine_similarity(F).round(2)[0])
+d, i = NearestNeighbors(n_neighbors=2, metric='cosine').fit(F[:3]).kneighbors(F[:1])
+print(d.round(2), i)</code></pre>
+<pre class="out"><code>[1.   0.71 0.5  1.  ]
+[[0.   0.29]] [[0 1]]</code></pre>
+<p>The nearest neighbour of a row is the row itself, with the distance 0. So ask for one more than you need and drop the first.</p>
+{{M:cos}}
+{{Q:cos}}
+{{Q:dist}}
+<h3 id="cbf">Content-based</h3>
+<p>Describe each item by features: genres as 0 and 1, or the description as TF-IDF. The profile of a user is the mean of the items that he liked. Recommend the unseen items with the highest similarity to the profile. A new item works at once, because its features are known. A new user does not, because there is no profile.</p>
+{{M:content}}
+{{Q:cold}}
+</section>
+
+<section id="cf">
+<h2>Learn from other people</h2>
+<h3 id="uu">User-user</h3>
+<p>To guess how Ana would rate Lake, look at users who have rated Lake and weight them by how similar they are to Ana.</p>
+<div class="key">$$\hat r_{u,i}=\frac{\sum_v\text{sim}(u,v)\,r_{v,i}}{\sum_v|\text{sim}(u,v)|}$$</div>
+<p>Only users $v$ who have rated the item count. Some people give 5 stars to everything. So one often subtracts each user's mean first and adds the mean of $u$ at the end.</p>
+<div class="demo" id="d-uu"><h4>What would Ana say?</h4><p class="hint">Change how similar the others are to Ana.</p><div class="body"></div></div>
+{{M:uu}}
+{{Q:pred}}
+<h3 id="ii">Item-item</h3>
+<p>The same with the table turned round: compare the columns. To guess how Ana would rate Lake, take the films that <b>Ana</b> has rated and weight her stars by how similar each film is to Lake. Items change less than people, and there are usually fewer of them than users, so the similarities can be calculated beforehand. That is why shops often prefer this way.</p>
+{{M:ii}}
+{{Q:ii}}
+<h3 id="mf">Matrix factorisation</h3>
+<p>Suppose taste depends on a few hidden things, for example how much action or romance. Then each user has a short list of numbers $p_u$ and each item a list $q_i$, and the rating is their product.</p>
+<div class="key">$$\hat r_{u,i}=p_u^\top q_i\qquad R_{(n\times m)}\approx P_{(n\times k)}Q^\top_{(k\times m)}$$</div>
+<p>Learn both lists so that the <b>known</b> ratings fit, with a penalty against overfitting. Then multiply to fill the holes. 1000 users and 500 films with $k=10$ need $10\cdot(1000+500)=15\,000$ numbers instead of 500 000.</p>
+<pre data-py><code>P = np.array([[1.0, 0.2], [0.1, 1.0]])
+Q = np.array([[4.0, 1.0], [0.5, 5.0], [2.0, 2.0]])
+print((P @ Q.T).round(1))</code></pre>
+<pre class="out"><code>[[4.2 1.5 2.4]
+ [1.4 5.  2.2]]</code></pre>
+{{M:mf}}
+{{Q:mf}}
+<adv><h3 id="als">How the lists are learned</h3>
+<p>With gradient steps: for each known rating the error is $e=r-p_u^\top q_i$, then $p_u\leftarrow p_u+\eta(e\,q_i-\lambda p_u)$, and the same for $q_i$. Or by alternating least squares: hold $Q$ fixed and solve for $P$, then the other way round. Each half is a ridge regression. If you only know clicks and purchases, missing cells carry information too, and the loss gives every cell a weight.</p></adv>
+</section>
+
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-q1"><h4>Recommendations on paper</h4><p class="hint">Similarities first, then the weighted mean.</p><div class="body"></div></div>
+<h3 id="p-guess">Guess a rating</h3>
+<p>Ben has the similarity 0.9 with Ana and gave Lake 5 stars. Cem has 0.3 and gave 2 stars. Dia has 0.8 and has not seen Lake. What is the guess for Ana?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Dia does not count, she has no rating for Lake.</li><li>Above: $0.9\cdot5+0.3\cdot2=5.1$.</li><li>Below: $0.9+0.3=1.2$.</li><li>$5.1/1.2=4.25$ stars.</li></ol></details>
+{{Q:p_guess}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>A new user arrives. What do you show?</summary>
+<p>"I know nothing yet, so I start with popular items, varied by country or time of day. I ask for two or three favourites and switch to collaborative filtering after some clicks."</p></details>
+<details class="more"><summary>How do you measure a recommender?</summary>
+<p>"RMSE on hidden ratings is easy but not what the user feels. I look at the first ten places: precision and recall at ten. In the end an A/B test with real users decides."</p></details>
+<details class="more"><summary>Which harm can a recommender do?</summary>
+<p>"It feeds on its own results. What is shown is clicked, what is clicked is shown. New and small items disappear. I keep some places free for exploring."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

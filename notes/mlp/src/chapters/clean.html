@@ -1,0 +1,151 @@
+<!-- Sources: course slides week 2 "Data Preprocessing" (SimpleImputer, KNNImputer, MissingIndicator, StandardScaler, MinMaxScaler, MaxAbsScaler, FunctionTransformer), lectures Introduction to scikit-learn and Data Loading; scikit-learn user guide 6.3 and 6.4. All numbers own. -->
+<section id="api">
+<h2>How scikit-learn talks</h2>
+<h3 id="fit">fit, transform, predict</h3>
+<p>Every tool in scikit-learn has the same few methods. Once you know them, you can use a class that you have never seen before.</p>
+<div class="scroll"><table><thead><tr><th>Kind</th><th>Methods</th><th>Example</th></tr></thead><tbody>
+<tr><td>Estimator</td><td><code>fit</code>: learns from data</td><td>everything below</td></tr>
+<tr><td>Transformer</td><td><code>fit</code>, <code>transform</code>, <code>fit_transform</code></td><td><code>StandardScaler</code>, <code>PCA</code></td></tr>
+<tr><td>Predictor</td><td><code>fit</code>, <code>predict</code>, <code>score</code></td><td><code>LinearRegression</code></td></tr>
+</tbody></table></div>
+<p>You choose settings when you create the object, for example <code>strategy='mean'</code>. What it learns from data ends with an underscore, for example <code>mean_</code>. Before <code>fit</code> these attributes do not exist.</p>
+<pre data-py><code>import numpy as np
+from sklearn.preprocessing import StandardScaler
+
+train = np.array([[10.0], [20.0], [30.0]])
+new = np.array([[40.0]])
+sc = StandardScaler()
+sc.fit(train)
+print(sc.mean_, sc.scale_.round(3))
+print(sc.transform(new).round(3))</code></pre>
+<pre class="out"><code>[20.] [8.165]
+[[2.449]]</code></pre>
+<p>The new value is scaled with the mean and the spread of the <b>training</b> data. That is the rule for all preprocessing: learn from the training set, apply to everything.</p>
+<div class="key">$$\text{train: }\texttt{fit\_transform}\qquad\text{test: }\texttt{transform}$$</div>
+{{M:fit}}
+{{Q:fit}}
+<h3 id="load">Where practice data comes from</h3>
+<ul><li><code>load_*</code> reads small sets that come with the library, such as <code>load_iris</code> and <code>load_wine</code>.</li>
+<li><code>fetch_*</code> downloads larger ones, such as <code>fetch_california_housing</code> and <code>fetch_openml</code>.</li>
+<li><code>make_*</code> generates artificial data, such as <code>make_regression</code>, <code>make_classification</code> and <code>make_blobs</code>.</li></ul>
+<p>The result is a Bunch, a dictionary with <code>data</code>, <code>target</code> and <code>feature_names</code>. With <code>return_X_y=True</code> you get the pair of inputs and target directly. Inputs have the shape (rows, features), the target has one value for each row.</p>
+{{M:load}}
+{{Q:load}}
+</section>
+
+<section id="missing">
+<h2>Missing values</h2>
+<h3 id="simple">One value for all gaps</h3>
+<p>Most models in scikit-learn stop with an error if a value is missing. Throwing the rows away costs data. <code>SimpleImputer</code> fills each column with one value.</p>
+<div class="scroll"><table><thead><tr><th><code>strategy</code></th><th>Fills with</th><th>Good for</th></tr></thead><tbody>
+<tr><td><code>'mean'</code> (default)</td><td>mean of the column</td><td>numbers without outliers</td></tr>
+<tr><td><code>'median'</code></td><td>middle value</td><td>numbers with outliers</td></tr>
+<tr><td><code>'most_frequent'</code></td><td>most frequent value</td><td>categories, also text</td></tr>
+<tr><td><code>'constant'</code></td><td><code>fill_value</code></td><td>when a gap has its own meaning</td></tr>
+</tbody></table></div>
+<pre data-py><code>from sklearn.impute import SimpleImputer
+X = np.array([[1.0, 5.0], [np.nan, 7.0], [4.0, np.nan], [7.0, 9.0]])
+print(SimpleImputer(strategy='mean').fit_transform(X))</code></pre>
+<pre class="out"><code>[[1. 5.]
+ [4. 7.]
+ [4. 7.]
+ [7. 9.]]</code></pre>
+<p>Column one: $(1+4+7)/3=4$. Column two: $(5+7+9)/3=7$. Each column has its own value.</p>
+{{M:simple}}
+{{Q:simple}}
+<h3 id="knn">Ask the nearest neighbours</h3>
+<p><code>KNNImputer</code> looks for the rows that are most similar and takes the mean of their values. It measures the distance only on columns that both rows have, and then scales it up for the columns that were missing.</p>
+<div class="key">$$d(x,y)=\sqrt{\frac{\text{all columns}}{\text{columns present in both}}\sum_{\text{present}}(x_j-y_j)^2}$$</div>
+<div class="ex"><h4>By hand</h4>
+<p>Rows: A = (1, 2, ?), B = (2, 3, 8), C = (1, 4, 6), D = (9, 9, 1). Fill A with 2 neighbours.</p>
+<ol class="steps"><li>A and B share columns 1 and 2. $d=\sqrt{\tfrac32(1+1)}=\sqrt3\approx1.73$.</li><li>A and C: $d=\sqrt{\tfrac32(0+4)}=\sqrt6\approx2.45$.</li><li>A and D: $d=\sqrt{\tfrac32(64+49)}\approx13.0$.</li><li>Nearest are B and C. The gap becomes $(8+6)/2=7$.</li></ol></div>
+<pre data-py><code>from sklearn.impute import KNNImputer
+N = np.nan
+X = [[1, 2, N], [2, 3, 8], [1, 4, 6], [9, 9, 1]]
+print(KNNImputer(n_neighbors=2).fit_transform(X)[0])</code></pre>
+<pre class="out"><code>[1. 2. 7.]</code></pre>
+<p>The factor is the same for all rows here, so it does not change the order. It matters when rows have gaps in different places. With <code>weights='distance'</code> nearer rows count more.</p>
+{{M:knn}}
+<div class="demo" id="d-knn"><h4>Fill the gap</h4><p class="hint">Move the known value and change the number of neighbours. Which rows decide?</p><div class="body"></div></div>
+{{Q:knn}}
+<h3 id="flag">Keep the fact that it was missing</h3>
+<p>Sometimes the gap itself tells something: customers who do not state their income behave differently. <code>MissingIndicator</code>, or <code>add_indicator=True</code> in the imputer, adds a column with 1 where a value was missing. In the array above that would make 4 columns out of 2, because both columns have gaps.</p>
+{{Q:flag}}
+</section>
+
+<section id="scale">
+<h2>Scaling</h2>
+<h3 id="why">Why scale at all?</h3>
+<p>Income runs to a million, age to a hundred. A model that adds up squared differences sees almost only the income. So scaling matters for models that use distances or gradients: nearest neighbours, support vector machines, K-means, PCA, neural networks and linear models with a penalty. Trees and forests ask only "greater or smaller than this limit?", so scaling does not change them.</p>
+{{M:why}}
+{{Q:why}}
+<h3 id="four">Four scalers</h3>
+<div class="scroll"><table><thead><tr><th>Class</th><th>Formula</th><th>Result</th></tr></thead><tbody>
+<tr><td><code>StandardScaler</code></td><td>$(x-\text{mean})/\sigma$</td><td>mean 0, spread 1</td></tr>
+<tr><td><code>MinMaxScaler</code></td><td>$(x-\min)/(\max-\min)$</td><td>from 0 to 1</td></tr>
+<tr><td><code>MaxAbsScaler</code></td><td>$x/\max|x|$</td><td>within $-1$ and $1$, zeros stay zero</td></tr>
+<tr><td><code>RobustScaler</code></td><td>$(x-\text{median})/(Q_3-Q_1)$</td><td>median 0, calm with outliers</td></tr>
+</tbody></table></div>
+<p>The spread $\sigma$ in StandardScaler divides by $n$, not by $n-1$. With <code>feature_range=(a, b)</code> the MinMaxScaler stretches the result: $a+(b-a)\cdot$ the value from 0 to 1.</p>
+<pre data-py><code>from sklearn.preprocessing import MinMaxScaler, MaxAbsScaler, RobustScaler
+x = np.array([[-4.0], [0.0], [2.0], [6.0]])
+for s in [StandardScaler(), MinMaxScaler(), MaxAbsScaler(), RobustScaler()]:
+    print(type(s).__name__.ljust(15), s.fit_transform(x).ravel().round(2))</code></pre>
+<pre class="out"><code>StandardScaler  [-1.39 -0.28  0.28  1.39]
+MinMaxScaler    [0.  0.4 0.6 1. ]
+MaxAbsScaler    [-0.67  0.    0.33  1.  ]
+RobustScaler    [-1.25 -0.25  0.25  1.25]</code></pre>
+{{M:scalers}}
+<div class="demo" id="d-scale"><h4>One outlier, four scalers</h4><p class="hint">Move the last point far to the right. Which scalers squeeze the others together?</p><div class="body"></div></div>
+{{Q:minmax}}
+<h3 id="func">Your own function</h3>
+<p><code>FunctionTransformer(np.log1p)</code> turns any function into a transformer. The logarithm pulls in a long tail, for example prices. It learns nothing, but it fits into a pipeline.</p>
+{{Q:std}}
+</section>
+
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-c1"><h4>Cleaning on paper</h4><p class="hint">Two questions for each step: what did it learn, and from which rows?</p><div class="body"></div></div>
+<h3 id="p-chain">Impute, then scale</h3>
+<p>The column is 3, missing, 9, 6. It is filled with the mean and then standardised. What is the first value at the end?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Mean of the known values: $(3+9+6)/3=6$. The gap becomes 6.</li><li>The mean stays 6. The squared distances are 9, 0, 9 and 0, sum 18.</li><li>$\sigma=\sqrt{18/4}=2.121$. The filled row counts, so divide by 4.</li><li>$(3-6)/2.121=-1.414$.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Using the spread before filling. The filled value lies exactly on the mean and makes the spread smaller.</p></div>
+{{Q:p_chain}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<p>Say your own answer aloud first. Then open the example and compare.</p>
+<details class="more"><summary>Why do you fit the scaler on the training data only?</summary>
+<p>"The test set stands for data I have not seen. If its mean goes into the scaler, information leaks from the future into the training, and the result looks a little better than it is. So I fit on the training rows and only transform the rest, usually inside a pipeline."</p></details>
+<details class="more"><summary>A column has 40 per cent missing values. What do you do?</summary>
+<p>"First I ask why they are missing. If the gap has a meaning, I keep it as an extra column. Then I compare simple filling, filling by neighbours and leaving the column out, and I let cross-validation decide. I do not delete 40 per cent of the rows."</p></details>
+<details class="more"><summary>Which models do not need scaling?</summary>
+<p>"Decision trees and everything built from them, because they only compare one feature with a limit. A scaled limit splits the same rows. Models with distances, gradients or penalties need it."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

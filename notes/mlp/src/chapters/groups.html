@@ -1,0 +1,156 @@
+<!-- Sources: course lectures of week 1 (apply and map, concatenate, compare, merge and join); pandas user guide "Group by: split-apply-combine", "Merge, join, concatenate". Data invented. -->
+<section id="split">
+<h2>Split, calculate, combine</h2>
+<h3 id="idea">What groupby does</h3>
+<p>"What is the mean distance at each station?" has three steps. Split the rows by station. Calculate one mean for each part. Combine the answers into a new table.</p>
+<pre data-py><code>import pandas as pd
+
+rides = pd.DataFrame({
+    'station': ['Lake', 'Park', 'Lake', 'Park', 'Lake', 'Park'],
+    'member':  [True, False, True, True, False, False],
+    'minutes': [12, 45, 30, 8, 60, 25],
+    'km':      [2.0, 7.5, 5.0, 1.5, 9.0, 4.0],
+}, index=['a', 'b', 'c', 'd', 'e', 'f'])
+print(rides.groupby('station')['km'].mean().round(2))</code></pre>
+<pre class="out"><code>station
+Lake    5.33
+Park    4.33
+Name: km, dtype: float64</code></pre>
+<p>The groups become the index of the result, in sorted order. With <code>as_index=False</code> they stay a normal column. Rows whose group is missing are left out, unless you say <code>dropna=False</code>.</p>
+{{M:split}}
+{{Q:mean}}
+<h3 id="four">Four ways to finish</h3>
+<p>After the split you choose what comes back. The shape of the answer is the difference.</p>
+<div class="scroll"><table><thead><tr><th>Method</th><th>Gives back</th><th>Use it to</th></tr></thead><tbody>
+<tr><td><code>agg</code>, <code>mean</code>, <code>sum</code></td><td>one row for each group</td><td>make a report</td></tr>
+<tr><td><code>transform</code></td><td>one value for each old row</td><td>add a group value as a new column, fill gaps</td></tr>
+<tr><td><code>filter</code></td><td>all rows of the groups that pass</td><td>keep or remove whole groups</td></tr>
+<tr><td><code>apply</code></td><td>whatever your function returns</td><td>everything else</td></tr>
+</tbody></table></div>
+<pre data-py><code>g = rides.groupby('station')['minutes']
+print(g.agg(['min', 'max', 'mean']))
+print(g.transform('mean').tolist())
+print(rides.groupby('station').filter(lambda x: x['minutes'].mean() > 30).index.tolist())</code></pre>
+<pre class="out"><code>         min  max  mean
+station                
+Lake      12   60  34.0
+Park       8   45  26.0
+[34.0, 26.0, 34.0, 26.0, 34.0, 26.0]
+['a', 'c', 'e']</code></pre>
+<p>Lake has a mean of 34 minutes, Park of 26. So <code>filter</code> keeps every Lake row, also the ride of 12 minutes. The condition is about the group, not about the single row.</p>
+{{M:four}}
+<div class="demo" id="d-group"><h4>One split, four endings</h4><p class="hint">How many rows will each method give back?</p><div class="body"></div></div>
+{{Q:filter}}
+<h3 id="size">size and count</h3>
+<pre data-py><code>t = pd.DataFrame({'team': ['x', 'x', 'y'], 'score': [5, None, 7]})
+print(t.groupby('team').size().tolist(), t.groupby('team')['score'].count().tolist())</code></pre>
+<pre class="out"><code>[2, 1] [1, 1]</code></pre>
+<p><code>size</code> counts rows. <code>count</code> counts filled values. If a column has gaps, the two differ.</p>
+{{M:size}}
+</section>
+
+<section id="fill">
+<h2>Group values as features</h2>
+<h3 id="gaps">Fill a gap with the value of its group</h3>
+<p>A missing distance at Lake is better guessed from Lake rides than from all rides. <code>transform</code> returns a value for each row, so it fits straight into <code>fillna</code>.</p>
+<pre data-py><code>r = rides.copy()
+r.loc['c', 'km'] = None
+r['km'] = r['km'].fillna(r.groupby('station')['km'].transform('mean'))
+print(r.loc['c', 'km'])</code></pre>
+<pre class="out"><code>5.5</code></pre>
+<p>The known Lake distances are 2.0 and 9.0. Their mean, 5.5, fills the gap.</p>
+{{Q:fill}}
+<h3 id="mapapply">map, apply and vector operations</h3>
+<ul><li><code>Series.map</code> looks up each value in a dictionary or passes it to a function. A value without entry becomes missing.</li>
+<li><code>Series.apply</code> calls a function for each value.</li>
+<li><code>DataFrame.apply</code> passes whole columns, or whole rows with <code>axis=1</code>.</li></ul>
+<p>If a calculation can be written with whole columns, do that. <code>r['km'] / r['minutes'] * 60</code> is shorter and much faster than <code>apply</code> with a function for each row.</p>
+{{M:vector}}
+</section>
+
+<section id="join">
+<h2>Putting tables together</h2>
+<h3 id="merge">merge joins on a key</h3>
+<pre data-py><code>stations = pd.DataFrame({'station': ['Lake', 'Park', 'Hill'], 'bikes': [20, 35, 10]})
+few = rides[['station', 'km']].iloc[:3]
+print(few.merge(stations, on='station', how='inner').shape)
+print(few.merge(stations, on='station', how='outer').shape)
+print(few.merge(stations, on='station', how='right')['km'].isna().sum())</code></pre>
+<pre class="out"><code>(3, 3)
+(4, 3)
+1</code></pre>
+<div class="scroll"><table><thead><tr><th><code>how</code></th><th>Which keys stay?</th></tr></thead><tbody>
+<tr><td>inner (the default)</td><td>only keys that are in both tables</td></tr>
+<tr><td>left</td><td>all keys of the left table</td></tr>
+<tr><td>right</td><td>all keys of the right table</td></tr>
+<tr><td>outer</td><td>all keys of both</td></tr>
+</tbody></table></div>
+<p>Where a partner is missing, the cells are filled with NaN. If a key occurs twice on the left and three times on the right, the result has six rows for it. That is the usual reason why a table is suddenly larger after a join.</p>
+<div class="key">$$\text{rows of an inner join}=\sum_{\text{key}} n_{\text{left}}(\text{key})\cdot n_{\text{right}}(\text{key})$$</div>
+{{M:merge}}
+<div class="demo" id="d-join"><h4>How many rows come out?</h4><p class="hint">Choose the kind of join. Guess the number of rows before you look.</p><div class="body"></div></div>
+{{Q:merge}}
+<h3 id="concat">concat puts tables next to each other</h3>
+<p><code>pd.concat([a, b])</code> stacks tables. Columns are matched by name, and a column that is missing in one table is filled with NaN. The old index labels stay, so there may be two rows called 0. <code>ignore_index=True</code> counts again. With <code>axis=1</code> the tables stand side by side, matched by index.</p>
+<pre data-py><code>a = pd.DataFrame({'x': [1, 2]})
+b = pd.DataFrame({'x': [3], 'y': [9]})
+c = pd.concat([a, b])
+print(c.shape, c.index.tolist(), c['y'].isna().sum())</code></pre>
+<pre class="out"><code>(3, 2) [0, 1, 0] 2</code></pre>
+{{M:concat}}
+{{Q:concat}}
+<h3 id="pivot">Long and wide</h3>
+<p><code>pivot_table</code> turns categories into columns: one row for each station, one column for members and guests, the mean in each cell. <code>melt</code> goes back to the long form.</p>
+<pre data-py><code>print(rides.pivot_table(index='station', columns='member', values='km', aggfunc='mean'))</code></pre>
+<pre class="out"><code>member   False  True 
+station              
+Lake      9.00    3.5
+Park      5.75    1.5</code></pre>
+</section>
+
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-g1"><h4>Groups on paper</h4><p class="hint">Write the groups down first. Then calculate.</p><div class="body"></div></div>
+<h3 id="p-dept">Which rows remain?</h3>
+<p>Five shops with city and sales: A (P, 40), B (Q, 90), C (P, 80), D (Q, 50), E (R, 65). Which shops does <code>df.groupby('city').filter(lambda x: x['sales'].mean() &gt; 60)</code> keep? And <code>df[df['sales'] &gt; df.groupby('city')['sales'].transform('mean')]</code>?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Means: P has $(40+80)/2=60$, Q has $(90+50)/2=70$, R has $65$.</li><li>filter: P is not above 60. So B, D and E stay, also D with only 50.</li><li>transform: each shop is compared with the mean of its own city. B is above 70 and C is above 60. E equals its own mean, so it is not above it.</li><li>The second line keeps B and C.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Without transform, <code>df['sales'] &gt; df.groupby('city')['sales'].mean()</code> compares two Series with different labels and raises an error.</p></div>
+{{Q:p_dept}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<p>Say your own answer aloud first. Then open the example and compare.</p>
+<details class="more"><summary>When do you use transform instead of agg?</summary>
+<p>"agg gives one row per group, for a report. transform gives one value per original row, so I can write it into the table. I use it to compare each customer with the mean of his region or to fill gaps with the group median."</p></details>
+<details class="more"><summary>After a merge your table has more rows than before. What happened?</summary>
+<p>"The key is not unique on the other side, so rows were multiplied. I check <code>df['key'].duplicated().sum()</code> and use the parameter validate, for example many_to_one, so that pandas raises an error next time."</p></details>
+<details class="more"><summary>How do you compute group features without leaking the target?</summary>
+<p>"I calculate them on the training rows only and then map them to the test rows. If the feature is a mean of the target itself, I also leave out the row or the fold it is used for."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

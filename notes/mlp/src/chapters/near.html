@@ -1,0 +1,104 @@
+<!-- Sources: lectures of weeks 4 and 5 (K nearest neighbours, decision trees for regression, California housing demos), slides week 7 KNN and week 9 trees; scikit-learn user guide 1.6 and 1.10. Numbers own. -->
+<section id="knn">
+<h2>Ask the neighbours</h2>
+<h3 id="mean">KNeighborsRegressor</h3>
+<p>What does a flat cost? Look at the most similar flats that were sold and take the mean. That is the whole model. Training only stores the rows. The work is done when you predict.</p>
+<pre data-py><code>from sklearn.neighbors import KNeighborsRegressor, RadiusNeighborsRegressor
+X, y = [[1], [2], [4], [8]], [10, 20, 30, 100]
+print(KNeighborsRegressor(n_neighbors=2).fit(X, y).predict([[3], [9]]))
+print(KNeighborsRegressor(n_neighbors=2, weights='distance').fit(X, y).predict([[3.5]]))
+print(RadiusNeighborsRegressor(radius=2).fit(X, y).predict([[3]]))</code></pre>
+<pre class="out"><code>[25. 65.]
+[27.5]
+[20.]</code></pre>
+<ul><li>For 3, the rows 2 and 4 are nearest: $(20+30)/2=25$. For 9, the rows 8 and 4: $(100+30)/2=65$.</li>
+<li><code>weights='distance'</code> gives near rows more say, with the weight $1/d$. For 3.5: row 4 has $1/0.5=2$, row 2 has $1/1.5\approx0.667$, so $(2\cdot30+0.667\cdot20)/2.667=27.5$.</li>
+<li><code>RadiusNeighborsRegressor</code> takes all rows within a distance, here 1, 2 and 4: $20$.</li></ul>
+<div class="key">$$\hat y=\frac{1}{k}\sum_{\text{nearest }k}y_i\qquad\text{or}\qquad\hat y=\frac{\sum y_i/d_i}{\sum 1/d_i}$$</div>
+<p>The distance is Euclidean by default. <code>p=1</code> gives the city block distance. Scale the features, otherwise the largest one decides alone.</p>
+{{M:mean}}
+<h3 id="k">How many neighbours?</h3>
+<p>With $k=1$ the model repeats every training row, also the errors in it: overfitting. With $k=n$ it always predicts the mean: underfitting. A larger $k$ gives a smoother curve.</p>
+<div class="demo" id="d-k"><h4>From jagged to flat</h4><p class="hint">Change k. When does the curve follow the points, when the trend?</p><div class="body"></div></div>
+{{M:k}}
+{{Q:knn}}
+{{Q:dist}}
+</section>
+
+<section id="dtree">
+<h2>Ask yes/no questions</h2>
+<h3 id="cut">DecisionTreeRegressor</h3>
+<p>A tree cuts the rows in two with a question such as "area below 60?", then cuts each part again. A leaf predicts the mean of its rows. To find the best question it tries every feature and every limit, and takes the cut with the smallest sum of squared errors around the two means.</p>
+<div class="demo" id="d-cut"><h4>Find the best cut</h4><p class="hint">Move the limit. Where is the remaining error smallest?</p><div class="body"></div></div>
+<pre data-py><code>from sklearn.tree import DecisionTreeRegressor, export_text
+X, y = [[1], [2], [3], [7], [8]], [5, 6, 7, 20, 22]
+t = DecisionTreeRegressor(max_depth=1).fit(X, y)
+print(export_text(t, feature_names=['x']))
+print(t.predict([[4], [100]]), t.get_depth(), t.get_n_leaves())</code></pre>
+<pre class="out"><code>|--- x &lt;= 5.00
+|   |--- value: [6.00]
+|--- x &gt;  5.00
+|   |--- value: [21.00]
+
+[ 6. 21.] 1 2</code></pre>
+<p>The limit lies in the middle between two neighbouring values, 3 and 7. A tree can never predict more than it has seen: for 100 it says 21, the mean of the right leaf. Its curve is made of steps.</p>
+{{M:cut}}
+{{Q:leaf}}
+<h3 id="limits">Keep it small</h3>
+<p>Without a limit a tree grows until every leaf is pure, and learns the noise. These settings stop it:</p>
+<div class="scroll"><table><thead><tr><th>Setting</th><th>Meaning</th><th>Larger value</th></tr></thead><tbody>
+<tr><td><code>max_depth</code></td><td>most questions one after another, at most $2^{\text{depth}}$ leaves</td><td>more complex</td></tr>
+<tr><td><code>min_samples_split</code> (2)</td><td>a node with fewer rows is not cut</td><td>simpler</td></tr>
+<tr><td><code>min_samples_leaf</code> (1)</td><td>every leaf keeps at least so many rows</td><td>simpler</td></tr>
+<tr><td><code>max_leaf_nodes</code></td><td>most leaves</td><td>more complex</td></tr>
+<tr><td><code>ccp_alpha</code> (0)</td><td>cuts weak branches afterwards</td><td>simpler</td></tr>
+</tbody></table></div>
+<p>The criterion for regression is called <code>'squared_error'</code>, others are <code>'absolute_error'</code> and <code>'friedman_mse'</code>. The names <code>'gini'</code> and <code>'entropy'</code> belong to classification and raise an error here.</p>
+{{M:limits}}
+{{Q:split}}
+<h3 id="noscale">What trees do not need</h3>
+<p>No scaling, no straight lines, no work with outliers in the features. Only the order of the values matters. What trees do badly: go beyond the known range, and draw a smooth line.</p>
+</section>
+
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-n1"><h4>Neighbours and trees on paper</h4><p class="hint">Sort by distance, or find the leaf.</p><div class="body"></div></div>
+<h3 id="p-cut">Which cut is better?</h3>
+<p>Rows with $x=1,2,3,4$ and $y=2,4,10,12$. Compare the cut at 1.5 with the cut at 2.5.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Cut at 1.5: left 2 (error 0). Right 4, 10, 12 with the mean $8.667$: squares $21.8+1.8+11.1=34.7$.</li><li>Cut at 2.5: left 2, 4 with the mean 3: $1+1=2$. Right 10, 12 with the mean 11: $1+1=2$.</li><li>$2+2=4$ is much smaller than $34.7$, so the tree cuts at 2.5.</li></ol></details>
+{{Q:p_cut}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>What are the weaknesses of nearest neighbours?</summary>
+<p>"Prediction is slow, because the distances to all stored rows are needed. All features count the same, also useless ones. And with many features all rows are far away from each other, so 'near' loses its meaning. I scale, select features, and use it for small problems or as a baseline."</p></details>
+<details class="more"><summary>Why does a single tree overfit so easily?</summary>
+<p>"It can go on asking until each leaf has one row. A few different training rows can also change the first question and with it the whole tree. Limits on depth and leaf size help, and averaging many trees helps more."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

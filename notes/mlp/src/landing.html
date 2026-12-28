@@ -1,0 +1,34 @@
+<body class="land">
+<a class="skip" href="#content">Skip to the page</a>
+{{GLYPHS}}
+<header class="top"><nav aria-label="Shortcuts">{{LINKS}}</nav><button type="button" id="theme"></button></header>
+<main id="content">
+<div class="hero">
+<div class="l-in m-head"><h1>{{SITE}}</h1><div><p class="l-lead">{{INTRO}}</p>
+<p class="ctl l-go"><a class="btn" id="go" href="{{FIRST}}">Start the first chapter</a><a class="btn quiet" href="#chapters">See the weeks</a></p><p class="stop" id="stop" hidden></p></div></div>
+<section class="m-stage l-in" aria-labelledby="mq">
+<div class="m-ctl"><h2 id="mq">Will this customer come back?</h2>
+<div id="msw"></div>
+<p class="l-lab">Model</p><div class="seg" id="mmo" role="group" aria-label="Model"></div></div>
+<div class="m-tab"><table id="mt"></table><p id="mn"></p></div>
+<div class="m-sc"><p class="m-big"><b id="ms"></b><span>of 100 new customers right</span></p><div id="md" aria-hidden="true"></div></div>
+<p class="l-say" id="mw" role="status"></p>
+</section>
+</div>
+<section class="pic" aria-labelledby="pt"><h2 id="pt">From raw table to tested model</h2>
+<ol class="m-pipe"><li><h3>Read</h3><a href="pandas.html" data-c="pandas">Pandas basics</a><a href="groups.html" data-c="groups">Groups and joins</a></li>
+<li><h3>Prepare</h3><a href="clean.html" data-c="clean">Missing values and scaling</a><a href="encode.html" data-c="encode">Categories, new features, outliers</a><a href="select.html" data-c="select">Feature selection and PCA</a><a href="pipe.html" data-c="pipe">Pipelines and rare classes</a></li>
+<li><h3>Learn</h3><a href="linear.html" data-c="linear">Linear regression</a><a href="near.html" data-c="near">Neighbours and trees</a><a href="ensemble.html" data-c="ensemble">Ensembles</a><a href="lincls.html" data-c="lincls">Linear classifiers</a><a href="margins.html" data-c="margins">Naive Bayes, neighbours, SVM</a><a href="nets.html" data-c="nets">Trees and networks for classes</a></li>
+<li><h3>Other data</h3><a href="text.html" data-c="text">Text</a><a href="images.html" data-c="images">Images</a><a href="time.html" data-c="time">Time series</a><a href="cluster.html" data-c="cluster">Clustering</a><a href="recsys.html" data-c="recsys">Recommenders</a><a href="large.html" data-c="large">Many classes, much data</a><a href="transfer.html" data-c="transfer">Transfer learning</a></li>
+<li><h3>Judge</h3><a href="split.html" data-c="split">Testing and tuning</a><a href="metrics.html" data-c="metrics">Metrics</a><a href="run.html" data-c="run">Practice run</a></li></ol></section>
+<section id="chapters" aria-labelledby="ct"><div class="ch-h"><h2 id="ct">Week by week</h2>
+<div class="srch"><label for="q" class="vh">Search all topics</label><input type="search" id="q" placeholder="Search all topics" autocomplete="off" spellcheck="false"></div></div>
+<div class="all" id="all" data-n="{{TOTAL}}" hidden></div>
+<div id="res" hidden></div>
+<div id="list">
+{{LIST}}</div></section>
+</main>
+<script>const TOPICS={{TOPICS}};
+{{JS}}</script>
+</body>
+</html>

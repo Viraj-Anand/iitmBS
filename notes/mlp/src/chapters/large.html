@@ -1,0 +1,117 @@
+<!-- Sources: slides week 5 (multiclass, multilabel, multioutput), lecture Large Scale Machine Learning; scikit-learn user guide 1.12 and "Strategies to scale computationally". Numbers own. -->
+<section id="kinds">
+<h2>What does the target look like?</h2>
+<h3 id="names">Four kinds of targets</h3>
+<div class="scroll"><table><thead><tr><th>Name</th><th>Each row has</th><th>Shape of y</th><th>Example</th></tr></thead><tbody>
+<tr><td>binary</td><td>one of two classes</td><td>(n,)</td><td>spam or not</td></tr>
+<tr><td>multiclass</td><td>one of several classes</td><td>(n,)</td><td>digit 0 to 9</td></tr>
+<tr><td>multilabel</td><td>any number of labels</td><td>(n, labels), only 0 and 1</td><td>topics of an article</td></tr>
+<tr><td>multioutput</td><td>several answers, each with several classes</td><td>(n, outputs)</td><td>type and colour of a fruit</td></tr>
+</tbody></table></div>
+<pre data-py><code>from sklearn.utils.multiclass import type_of_target
+for y in ([0, 1, 1], [0, 2, 1], [1.5, 2.0], [[1, 0], [1, 1]], [[1, 2], [3, 1]]):
+    print(type_of_target(y), y)</code></pre>
+<pre class="out"><code>binary [0, 1, 1]
+multiclass [0, 2, 1]
+continuous [1.5, 2.0]
+multilabel-indicator [[1, 0], [1, 1]]
+multiclass-multioutput [[1, 2], [3, 1]]</code></pre>
+{{M:names}}
+{{Q:names}}
+</section>
+
+<section id="split2">
+<h2>Many classes from yes/no models</h2>
+<h3 id="ovr">One against the rest, one against one</h3>
+<p>A support vector machine knows only two sides. For more classes you train several.</p>
+<div class="scroll"><table><thead><tr><th>Way</th><th>Models for K classes</th><th>Each model sees</th><th>Decision</th></tr></thead><tbody>
+<tr><td><code>OneVsRestClassifier</code></td><td>$K$</td><td>all rows</td><td>highest score</td></tr>
+<tr><td><code>OneVsOneClassifier</code></td><td>$K(K-1)/2$</td><td>rows of two classes</td><td>most votes</td></tr>
+<tr><td><code>OutputCodeClassifier</code></td><td>$K\cdot$ <code>code_size</code></td><td>all rows</td><td>nearest code</td></tr>
+</tbody></table></div>
+<p><code>SVC</code> trains one against one inside, because its cost grows fast with the number of rows and each pair has few. <code>LinearSVC</code>, <code>SGDClassifier</code> and <code>Perceptron</code> use one against the rest. Logistic regression, trees, Naive Bayes, neighbours and networks handle several classes directly.</p>
+<div class="demo" id="d-ovo"><h4>How many models?</h4><p class="hint">10 classes: is one against one always more work?</p><div class="body"></div></div>
+{{M:ovr}}
+{{Q:ovo}}
+{{Q:native}}
+<h3 id="wrap">Several answers</h3>
+<p><code>MultiOutputClassifier(model)</code> trains one separate model for each column of the target. <code>ClassifierChain</code> also trains one for each, but every model sees the answers of those before it, so it can use the fact that labels go together.</p>
+</section>
+
+<section id="big">
+<h2>More data than memory</h2>
+<h3 id="partial">Learn in portions</h3>
+<p>A file of 50 GB does not fit into memory. Three things are needed: a way to read portions, features that need no first look at all rows, and a model that can learn on.</p>
+<pre data-py><code>import numpy as np
+from sklearn.linear_model import SGDClassifier
+rng = np.random.default_rng(0)
+m = SGDClassifier(random_state=0)
+for i in range(20):
+    X = rng.normal(size=(500, 5))
+    y = (X[:, 0] + X[:, 1] > 0).astype(int)
+    m.partial_fit(X, y, classes=[0, 1])
+T = rng.normal(size=(2000, 5))
+print(round(m.score(T, (T[:, 0] + T[:, 1] > 0).astype(int)), 2) > 0.9, m.t_)</code></pre>
+<pre class="out"><code>True 10001.0</code></pre>
+<ul><li><code>fit</code> starts again from nothing. <code>partial_fit</code> goes on, with one pass over the portion.</li>
+<li>The first call needs <code>classes=</code> with all classes, because the first portion may not contain them all.</li>
+<li>With pandas you read portions by <code>pd.read_csv(file, chunksize=10000)</code>.</li></ul>
+<div class="scroll"><table><thead><tr><th>Has <code>partial_fit</code></th><th>Has not</th></tr></thead><tbody>
+<tr><td><code>SGDClassifier</code>, <code>SGDRegressor</code>, <code>Perceptron</code>, <code>MultinomialNB</code>, <code>BernoulliNB</code>, <code>GaussianNB</code>, <code>MLPClassifier</code>, <code>MiniBatchKMeans</code>, <code>IncrementalPCA</code>, <code>StandardScaler</code></td><td><code>LogisticRegression</code>, <code>SVC</code>, <code>RandomForestClassifier</code>, <code>KNeighborsClassifier</code>, <code>KMeans</code>, <code>PCA</code></td></tr>
+</tbody></table></div>
+{{M:partial}}
+{{Q:partial}}
+<h3 id="hash">Text without a vocabulary</h3>
+<p><code>CountVectorizer</code> must read all texts once to build its word list. <code>HashingVectorizer</code> calculates the column directly from the word. It needs no <code>fit</code> and no memory for words. The price: two words may share a column, and you cannot ask which word a column stands for.</p>
+{{M:hash}}
+{{Q:hash}}
+<h3 id="more">Other ways to save</h3>
+<ul><li>Smaller number types: <code>float32</code> needs half of <code>float64</code>.</li>
+<li>Sparse matrices, if most values are 0.</li>
+<li><code>n_jobs=-1</code> uses all cores for forests and searches.</li>
+<li><code>memory='folder'</code> in a pipeline stores the results of transformers, so that a grid search does not repeat them. It saves time, it does not improve the model.</li></ul>
+{{Q:mem}}
+</section>
+
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-w1"><h4>Counting models</h4><p class="hint">Classes, pairs, portions.</p><div class="body"></div></div>
+<h3 id="p-size">Will it fit?</h3>
+<p>A table has 2 million rows and 300 columns of <code>float64</code>. How much memory does it need, and how much as <code>float32</code>?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$2\cdot10^6\cdot300=6\cdot10^8$ numbers.</li><li><code>float64</code>: 8 bytes each, $4.8\cdot10^9$ bytes, 4.8 GB.</li><li><code>float32</code>: 4 bytes each, 2.4 GB. Many steps make a copy, so plan at least twice as much.</li></ol></details>
+{{Q:p_size}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>The data do not fit into memory. What now?</summary>
+<p>"First I ask whether I need them all. A learning curve on a sample often shows that a tenth is enough. If not, I use smaller types and sparse matrices, then learning in portions with SGD, and only then a cluster."</p></details>
+<details class="more"><summary>Multiclass or multilabel?</summary>
+<p>"I ask whether two answers can be true at once. A digit is one of ten. A photo can show a beach and a dog. In the second case I need one yes/no decision for each label, and other measures too."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

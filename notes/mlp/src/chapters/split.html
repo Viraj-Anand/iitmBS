@@ -1,0 +1,127 @@
+<!-- Sources: lectures of week 4 (model evaluation, hyperparameter tuning) and week 1 selection and training; scikit-learn user guide 3.1, 3.2, 3.5. Numbers own. -->
+<section id="test">
+<h2>Judge on rows the model has not seen</h2>
+<h3 id="tts">train_test_split</h3>
+<p>A model that is judged on its training rows is like a student who gets the exam questions beforehand. So some rows are put aside first.</p>
+<pre data-py><code>import numpy as np
+from sklearn.model_selection import train_test_split
+X, y = np.arange(20).reshape(10, 2), np.array([0] * 8 + [1] * 2)
+a, b, c, d = train_test_split(X, y, test_size=0.25, random_state=42)
+print(a.shape, b.shape)
+a, b, c, d = train_test_split(X, y, test_size=0.5, stratify=y, random_state=42)
+print(c.sum(), d.sum())</code></pre>
+<pre class="out"><code>(7, 2) (3, 2)
+1 1</code></pre>
+<ul><li>The order of the results is X_train, X_test, y_train, y_test.</li>
+<li>The test part is rounded up: 25 per cent of 10 rows are 3. Without a size, the test part is 25 per cent.</li>
+<li><code>random_state</code> fixes the shuffling. The same number gives the same split, and <code>test_size=0.2</code> is the same as <code>train_size=0.8</code>.</li>
+<li><code>stratify=y</code> keeps the shares of the classes in both parts.</li></ul>
+{{M:tts}}
+{{Q:tts}}
+<h3 id="dummy">Is it better than nothing?</h3>
+<p><code>DummyRegressor</code> always predicts the mean (or median, or a constant). <code>DummyClassifier</code> always names the most frequent class. A real model has to beat them. If 90 per cent of the rows belong to one class, an accuracy of 0.90 is worth nothing.</p>
+{{M:dummy}}
+</section>
+
+<section id="cv">
+<h2>Cross-validation</h2>
+<h3 id="folds">Every row is a test row once</h3>
+<p>One split can be lucky. In k-fold cross-validation the rows are cut into $k$ parts. Each part is the test once, and the others train. You get $k$ scores: their mean is the result, their spread shows how sure it is.</p>
+<div class="scroll"><table><thead><tr><th>Splitter</th><th>What it does</th><th>Models trained</th></tr></thead><tbody>
+<tr><td><code>KFold(k)</code></td><td>parts in the order of the table, unless <code>shuffle=True</code></td><td>k</td></tr>
+<tr><td><code>StratifiedKFold(k)</code></td><td>each part has the same shares of the classes</td><td>k</td></tr>
+<tr><td><code>LeaveOneOut()</code></td><td>one single test row each time</td><td>n</td></tr>
+<tr><td><code>ShuffleSplit(k)</code></td><td>k random splits, a row may be tested twice or never</td><td>k</td></tr>
+<tr><td><code>TimeSeriesSplit(k)</code></td><td>trains on the past, tests on what follows</td><td>k</td></tr>
+</tbody></table></div>
+<p>If you write <code>cv=5</code>, scikit-learn takes StratifiedKFold for a classifier and KFold for a regressor, both without shuffling.</p>
+<pre data-py><code>from sklearn.model_selection import KFold, cross_val_score
+for tr, te in KFold(n_splits=3).split(np.arange(7)):
+    print(tr, te)</code></pre>
+<pre class="out"><code>[3 4 5 6] [0 1 2]
+[0 1 2 5 6] [3 4]
+[0 1 2 3 4] [5 6]</code></pre>
+<p>Seven rows in three parts: the first part gets the extra row.</p>
+{{M:folds}}
+<div class="demo" id="d-fold"><h4>Who tests when?</h4><p class="hint">12 rows, sorted by class: 8 blue, 4 orange. In which way does a fold test only one class?</p><div class="body"></div></div>
+{{Q:loo}}
+<h3 id="scoring">Scores are always "higher is better"</h3>
+<p>So errors get a minus: <code>scoring='neg_mean_squared_error'</code> returns values such as $-3.2$. Turn the sign around before you take the root. Without <code>scoring</code>, the method <code>score</code> of the model is used: $R^2$ for regression, accuracy for classification.</p>
+{{M:neg}}
+{{Q:neg}}
+</section>
+
+<section id="tune">
+<h2>Choosing the settings</h2>
+<h3 id="grid">Grid search and random search</h3>
+<p>Settings such as the depth of a tree are not learned from the data. You try some and keep the best. <code>GridSearchCV</code> tries every combination, <code>RandomizedSearchCV</code> draws <code>n_iter</code> of them (10 by default).</p>
+<div class="key">$$\text{trainings}=\text{combinations}\times\text{folds}\;(+1\text{ for the final model})$$</div>
+<pre data-py><code>from sklearn.datasets import load_iris
+from sklearn.model_selection import GridSearchCV
+from sklearn.neighbors import KNeighborsClassifier
+X, y = load_iris(return_X_y=True)
+g = GridSearchCV(KNeighborsClassifier(), {'n_neighbors': [1, 5, 15], 'weights': ['uniform', 'distance']}, cv=5)
+g.fit(X, y)
+print(len(g.cv_results_['params']), g.best_params_, round(g.best_score_, 3))</code></pre>
+<pre class="out"><code>6 {'n_neighbors': 5, 'weights': 'uniform'} 0.973</code></pre>
+<p><code>best_score_</code> is the mean score of the best combination over the folds. With <code>refit=True</code> (the default) the best model is trained once more on all rows, and <code>g.predict</code> uses it. A list of two grids adds their combinations, it does not multiply them.</p>
+{{M:grid}}
+{{Q:grid}}
+<h3 id="curves">Too simple or too complex?</h3>
+<div class="scroll"><table><thead><tr><th>Training score</th><th>Validation score</th><th>Name</th><th>Try</th></tr></thead><tbody>
+<tr><td>low</td><td>low</td><td>underfitting, high bias</td><td>more features, larger model, weaker penalty</td></tr>
+<tr><td>high</td><td>clearly lower</td><td>overfitting, high variance</td><td>more rows, smaller model, stronger penalty</td></tr>
+<tr><td>high</td><td>nearly as high</td><td>good fit</td><td>stop</td></tr>
+</tbody></table></div>
+<p>A <b>validation curve</b> shows both scores while one setting changes. A <b>learning curve</b> shows them while the number of rows grows. If the two lines have already met at a poor level, more rows will not help.</p>
+{{M:curves}}
+{{Q:curves}}
+<adv><h3 id="halving">Searching with less effort</h3>
+<p><code>HalvingGridSearchCV</code> first tries all combinations on few rows, keeps the best part and gives it more rows, and so on. Nested cross-validation puts a grid search inside an outer cross-validation. The outer score is then honest, because the outer test rows never took part in the choice of settings.</p></adv>
+</section>
+
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-v1"><h4>Splits on paper</h4><p class="hint">Count rows and trainings.</p><div class="body"></div></div>
+<h3 id="p-count">How many models?</h3>
+<p>A random forest is tuned with 3 values for the number of trees, 2 criteria and 3 depths, with <code>cv=5</code>. How many forests are trained while searching, and how many in all?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Combinations: $3\cdot2\cdot3=18$.</li><li>While searching: $18\cdot5=90$ forests.</li><li>With <code>refit=True</code> one more on all training rows: 91.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Adding the lists ($3+2+3$). Every value meets every other one.</p></div>
+{{Q:p_count}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Why not choose the settings with the test set?</summary>
+<p>"Because then the test set is part of the training. The best of many tries is partly luck, so the score is too good. I choose with cross-validation on the training rows and use the test set once, at the end."</p></details>
+<details class="more"><summary>Training accuracy 0.99, validation 0.81. What do you do?</summary>
+<p>"That is overfitting. I first check for leaks and duplicates. Then I make the model smaller or the penalty stronger, or get more rows. A learning curve tells me whether more rows are likely to help."</p></details>
+<details class="more"><summary>When is plain k-fold wrong?</summary>
+<p>"With rare classes, I stratify. With several rows for one person, all of them must lie in the same fold, with GroupKFold. With time series, I never train on the future."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

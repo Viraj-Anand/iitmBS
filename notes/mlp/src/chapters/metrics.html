@@ -1,0 +1,117 @@
+<!-- Sources: lectures week 7 (confusion matrix, accuracy, precision, recall, f1), slides week 5; scikit-learn user guide 3.4. Numbers own. -->
+<section id="matrix">
+<h2>Four kinds of answers</h2>
+<h3 id="cm">The confusion matrix</h3>
+<p>A test for an illness can be right in two ways and wrong in two ways. All measures are built from these four counts.</p>
+<div class="scroll"><table><thead><tr><th></th><th>predicted 0</th><th>predicted 1</th></tr></thead><tbody>
+<tr><td>true 0</td><td>TN, rightly healthy</td><td>FP, false alarm</td></tr>
+<tr><td>true 1</td><td>FN, missed</td><td>TP, rightly found</td></tr>
+</tbody></table></div>
+<p>The second word is what the model said, the first word says whether that was true. In scikit-learn the <b>rows are the truth</b> and the columns the predictions, in sorted order of the classes. <code>confusion_matrix(y, p).ravel()</code> gives TN, FP, FN, TP.</p>
+<pre data-py><code>from sklearn.metrics import confusion_matrix, classification_report
+y = [1, 1, 1, 1, 0, 0, 0, 0, 0, 0]
+p = [1, 1, 1, 0, 1, 0, 0, 0, 0, 0]
+print(confusion_matrix(y, p))
+print(classification_report(y, p))</code></pre>
+<pre class="out"><code>[[5 1]
+ [1 3]]
+              precision    recall  f1-score   support
+
+           0       0.83      0.83      0.83         6
+           1       0.75      0.75      0.75         4
+
+    accuracy                           0.80        10
+   macro avg       0.79      0.79      0.79        10
+weighted avg       0.80      0.80      0.80        10</code></pre>
+{{M:cm}}
+{{Q:cm}}
+</section>
+
+<section id="measures">
+<h2>Which question do you ask?</h2>
+<h3 id="pr">Precision, recall, F1</h3>
+<div class="scroll"><table><thead><tr><th>Measure</th><th>Question</th><th>Formula</th></tr></thead><tbody>
+<tr><td>Accuracy</td><td>How many answers are right?</td><td>$\frac{TP+TN}{\text{all}}$</td></tr>
+<tr><td>Precision</td><td>If the model says yes, how often is it true?</td><td>$\frac{TP}{TP+FP}$</td></tr>
+<tr><td>Recall (sensitivity)</td><td>How many of the real yes did it find?</td><td>$\frac{TP}{TP+FN}$</td></tr>
+<tr><td>Specificity</td><td>How many of the real no did it leave alone?</td><td>$\frac{TN}{TN+FP}$</td></tr>
+<tr><td>F1</td><td>Are precision and recall both high?</td><td>$\frac{2PR}{P+R}=\frac{2TP}{2TP+FP+FN}$</td></tr>
+</tbody></table></div>
+<p>F1 is a strict mean. With precision 1.0 and recall 0.1 the plain mean would be 0.55, but F1 is only 0.18.</p>
+{{M:pr}}
+{{Q:f1}}
+<h3 id="which">Which one matters?</h3>
+<ul><li>A missed case is terrible (illness, fraud): <b>recall</b>.</li>
+<li>A false alarm is terrible (a good mail in the spam folder): <b>precision</b>.</li>
+<li>Both count: F1, or $F_\beta$, where $\beta=2$ gives recall more weight and $\beta=0.5$ precision.</li>
+<li>Rare class: never accuracy alone.</li></ul>
+{{Q:which}}
+<h3 id="limit">Move the limit</h3>
+<p>Every model with scores hides many classifiers, one for each limit. A lower limit finds more and raises more false alarms.</p>
+<div class="demo" id="d-thr"><h4>One model, many limits</h4><p class="hint">Find a limit with a recall of 1.0. What does it cost?</p><div class="body"></div></div>
+{{M:limit}}
+<h3 id="roc">ROC and AUC</h3>
+<p>The ROC curve draws recall against the rate of false alarms, $FP/(FP+TN)$, for all limits. The area below is the AUC: the chance that a random positive row gets a higher score than a random negative one. 0.5 is a coin, 1.0 is perfect. <code>roc_auc_score</code> needs <b>scores</b>, not classes. For very rare classes the precision-recall curve says more.</p>
+{{M:roc}}
+{{Q:auc}}
+</section>
+
+<section id="multi">
+<h2>More than two classes</h2>
+<h3 id="avg">Macro, weighted, micro</h3>
+<p>Each class gets its own precision and recall. Take its column for precision, its row for recall. Then there are three ways to combine them.</p>
+<ul><li><b>macro</b>: plain mean, every class counts the same, also the smallest.</li>
+<li><b>weighted</b>: mean weighted by the number of true rows.</li>
+<li><b>micro</b>: add up all TP, FP and FN first. If each row has exactly one class, micro precision, recall and F1 all equal the accuracy.</li></ul>
+<div class="demo" id="d-cm3"><h4>Three classes</h4><p class="hint">Which class is found worst? Which one is named too often?</p><div class="body"></div></div>
+{{M:avg}}
+{{Q:rec3}}
+{{Q:macro}}
+<adv><h3 id="logloss">Judging probabilities</h3>
+<p>Log loss is the mean of $-\ln$ of the probability that the model gave to the true class. A confident wrong answer is punished hard: 0.01 for the truth costs 4.6, 0.5 costs 0.69. The Brier score is the mean squared difference between probability and truth. A calibration curve shows whether 0.8 really means 80 per cent. <code>CalibratedClassifierCV</code> can repair it.</p></adv>
+</section>
+
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-r1"><h4>Metrics on paper</h4><p class="hint">Count TP, FP and FN first.</p><div class="body"></div></div>
+<h3 id="p-test">From words to F1</h3>
+<p>A test set has 400 rows, 80 of them positive. The model says positive 90 times, and 60 of these are right. Find precision, recall, F1 and accuracy.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$TP=60$, $FP=90-60=30$, $FN=80-60=20$, $TN=400-60-30-20=290$.</li><li>Precision $60/90=0.667$, recall $60/80=0.75$.</li><li>F1 $=120/(120+30+20)=0.706$.</li><li>Accuracy $350/400=0.875$. Saying "negative" always would already give 0.8.</li></ol></details>
+{{Q:p_test}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Your model has 99 per cent accuracy. Are you happy?</summary>
+<p>"It depends on the shares of the classes. If one per cent is fraud, a model that never says fraud has 99 per cent as well. I would look at recall and precision for fraud, and at the money lost by each kind of error."</p></details>
+<details class="more"><summary>When is a high AUC misleading?</summary>
+<p>"With very rare classes. The rate of false alarms is divided by the many negatives, so it looks tiny although there are more false alarms than hits. Then I look at the precision-recall curve."</p></details>
+<details class="more"><summary>Why the harmonic mean in F1?</summary>
+<p>"Because it is pulled towards the smaller number. A model cannot hide a poor recall behind a perfect precision."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

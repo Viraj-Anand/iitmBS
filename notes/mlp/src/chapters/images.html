@@ -1,0 +1,112 @@
+<!-- Sources: lecture Machine Learning for Image Classification (week 8), image demos; NumPy and Pillow documentation; scikit-learn user guide 7.2.4. Numbers own. -->
+<section id="array">
+<h2>A picture is a table of numbers</h2>
+<h3 id="shape">Height, width, colour</h3>
+<p>A grey picture has one number for each pixel: 0 is black, 255 is white. A colour picture has three numbers for each pixel: red, green, blue. In NumPy the shape is <b>(height, width, channels)</b>, rows first. In Pillow, <code>img.size</code> is <b>(width, height)</b>, the other way round.</p>
+<pre data-py><code>import numpy as np
+from PIL import Image
+a = np.zeros((40, 60, 3), dtype=np.uint8)
+a[:, 30:] = [255, 0, 0]
+img = Image.fromarray(a)
+print(a.shape, img.size, img.getpixel((45, 10)))
+g = img.convert('L').resize((20, 10))
+print(np.array(g).shape, np.array(g).flatten().shape, np.array(g).max())</code></pre>
+<pre class="out"><code>(40, 60, 3) (60, 40) (255, 0, 0)
+(10, 20) (200,) 77</code></pre>
+<p><code>resize</code> takes (width, height). <code>convert('L')</code> makes one grey number from three: $0.299R+0.587G+0.114B$. Pure red becomes 76.</p>
+{{M:shape}}
+{{Q:shape}}
+<h3 id="cut">Cut, flip, turn</h3>
+<p>All of this is slicing.</p>
+<div class="scroll"><table><thead><tr><th>Code</th><th>Effect</th></tr></thead><tbody>
+<tr><td><code>a[10:50, 20:80]</code></td><td>rows 10 to 49, columns 20 to 79: shape (40, 60, 3)</td></tr>
+<tr><td><code>a[:, ::-1]</code></td><td>mirror left and right</td></tr>
+<tr><td><code>a[::-1]</code></td><td>upside down</td></tr>
+<tr><td><code>a[..., 0]</code></td><td>only the red numbers, shape (height, width)</td></tr>
+<tr><td><code>a[::2, ::2]</code></td><td>every second pixel, half as wide and half as high</td></tr>
+<tr><td><code>np.rot90(a)</code></td><td>turns to the left, height and width change places</td></tr>
+</tbody></table></div>
+<div class="demo" id="d-pic"><h4>Slice a picture</h4><p class="hint">Before you press: where will the bright corner go?</p><div class="body"></div></div>
+{{M:cut}}
+{{Q:crop}}
+<h3 id="over">Beware of uint8</h3>
+<p>Pictures are stored as whole numbers from 0 to 255 (<code>uint8</code>). If a sum goes beyond, it starts again at 0: 200 + 100 becomes 44. Turn the array into <code>float</code> before you calculate.</p>
+{{M:over}}
+{{Q:over}}
+</section>
+
+<section id="model">
+<h2>Pictures for a model</h2>
+<h3 id="flat">One picture, one row</h3>
+<p>scikit-learn wants a table. So each picture becomes one long row: a digit of 28 by 28 pixels has 784 features.</p>
+<pre data-py><code>from sklearn.datasets import load_digits
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+d = load_digits()
+print(d.images.shape, d.data.shape, d.data.max())
+X = d.images.reshape(len(d.images), -1) / 16
+a, b, c, e = train_test_split(X, d.target, random_state=0, stratify=d.target)
+m = LogisticRegression(max_iter=1000).fit(a, c)
+print(m.score(b, e) > 0.95, (b[0] * 16).reshape(8, 8).astype(int)[0])</code></pre>
+<pre class="out"><code>(1797, 8, 8) (1797, 64) 16.0
+True [ 0  0  7 16 14  3  0  0]</code></pre>
+<ul><li>All pictures need the same size and the same number of channels before they can become one table.</li>
+<li>Divide by 255 (here 16), so that values lie between 0 and 1.</li>
+<li><code>reshape(8, 8)</code> brings a row back into a picture.</li></ul>
+{{M:flat}}
+{{Q:flat}}
+<h3 id="weak">What gets lost</h3>
+<p>In the long row, pixels that were neighbours lie far apart. If the object moves by three pixels, all features change. So a linear model works for small, centred digits and fails for photos.</p>
+<div class="demo" id="d-shift"><h4>The same picture, moved</h4><p class="hint">Move the figure by one column. How similar do the two rows of numbers remain?</p><div class="body"></div></div>
+<p>Three ways out: more examples by changing pictures (augmentation), better features such as histograms and edges, or a convolutional network that looks at neighbourhoods.</p>
+{{M:weak}}
+<h3 id="aug">Augmentation</h3>
+<p>Mirror, turn a little, cut, change the brightness: the label stays, the numbers change. So the model sees more variety and overfits less. Two rules:</p>
+<ul><li>The change must keep the meaning. A mirrored cat is a cat, a mirrored letter b is a d.</li>
+<li>Change only the training pictures. Split first. Otherwise a mirrored copy of a training picture lies in the test set.</li></ul>
+{{M:aug}}
+{{Q:aug}}
+</section>
+
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-g1"><h4>Pixels on paper</h4><p class="hint">Rows first, then columns.</p><div class="body"></div></div>
+<h3 id="p-feat">How many features?</h3>
+<p>Photos of 1200 by 800 pixels (width by height) are resized to 64 by 48, turned to grey and flattened. 500 photos form the table. What is its shape? What would it be with colour?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>The old size no longer matters after <code>resize</code>.</li><li>Grey: $64\cdot48=3072$ features. Shape (500, 3072).</li><li>Colour: three numbers for each pixel, $9216$. Shape (500, 9216).</li></ol></details>
+{{Q:p_feat}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>You have only 300 pictures. What do you do?</summary>
+<p>"I take a network that was trained on millions of pictures, use it to turn mine into features, and train a small classifier on top. In addition I augment the training pictures."</p></details>
+<details class="more"><summary>Why do convolutional networks work better than flat rows?</summary>
+<p>"They look at small neighbourhoods and use the same weights everywhere. So an edge is recognised wherever it appears, and far fewer weights are needed."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

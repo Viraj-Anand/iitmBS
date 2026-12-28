@@ -1,0 +1,116 @@
+<!-- Sources: slides week 11 clustering, lectures week 9 (K-means, hierarchical agglomerative clustering, workflow); scikit-learn user guide 2.3. Numbers own. -->
+<section id="km">
+<h2>K-means</h2>
+<h3 id="steps">Assign, move, repeat</h3>
+<p>There is no target column. You only ask: which rows belong together? K-means looks for $k$ centres.</p>
+<ol class="steps"><li>Choose $k$ starting centres.</li><li>Give each row to its nearest centre.</li><li>Move each centre to the mean of its rows.</li><li>Repeat 2 and 3 until no row changes sides.</li></ol>
+<div class="demo" id="d-km"><h4>One step at a time</h4><p class="hint">Press Step. Then try another start: do you always end at the same place?</p><div class="body"></div></div>
+<p>What it makes small is the <b>inertia</b>, the sum of squared distances of the rows to their own centre.</p>
+<div class="key">$$\text{inertia}=\sum_i\lVert x_i-\mu_{c(i)}\rVert^2$$</div>
+<pre data-py><code>import numpy as np
+from sklearn.cluster import KMeans
+X = np.array([[1, 1], [1, 3], [2, 2], [8, 8], [9, 7], [10, 9]])
+m = KMeans(n_clusters=2, n_init=10, random_state=0).fit(X)
+print(len(set(m.labels_[:3])), len(set(m.labels_)), round(m.inertia_, 2))
+print(sorted(m.cluster_centers_.round(2).tolist()))
+print(m.predict([[0, 0]]) == m.labels_[0], m.transform(X).shape)</code></pre>
+<pre class="out"><code>1 2 6.67
+[[1.33, 2.0], [9.0, 8.0]]
+[ True] (6, 2)</code></pre>
+<p>The numbers of the groups have no meaning. In another run group 0 may be called 1. <code>transform</code> gives the distances to all centres.</p>
+{{M:steps}}
+{{Q:centre}}
+<h3 id="start">The start matters</h3>
+<p>K-means always ends, but not always at the best place. Two remedies:</p>
+<ul><li><code>init='k-means++'</code> (default) chooses starting centres that lie far apart. <code>'random'</code> takes any rows. You may also give your own centres as an array.</li>
+<li><code>n_init=10</code> runs the whole thing ten times and keeps the run with the smallest inertia. The default <code>'auto'</code> means 1 run for k-means++ and 10 for random starts.</li></ul>
+{{M:start}}
+{{Q:ninit}}
+<h3 id="weak2">What it cannot do</h3>
+<p>K-means draws straight borders halfway between centres. It suits round groups of similar size and spread. It fails for rings, half-moons, long thin groups and groups of very different size. Scale the features first, because it measures distances. Every outlier pulls a centre.</p>
+</section>
+
+<section id="k">
+<h2>How many groups?</h2>
+<h3 id="elbow">The elbow</h3>
+<p>The inertia always falls when $k$ grows, down to 0 when every row is its own centre. So never take the $k$ with the smallest inertia. Draw it and look for the bend: before it a new group helps a lot, after it only a little.</p>
+<div class="demo" id="d-elbow"><h4>Where does it bend?</h4><p class="hint">Choose a value for k and compare the two measures.</p><div class="body"></div></div>
+{{M:elbow}}
+<h3 id="sil">The silhouette</h3>
+<p>For each row, $a$ is its mean distance to the rows of its own group, and $b$ the mean distance to the rows of the nearest other group.</p>
+<div class="key">$$s=\frac{b-a}{\max(a,b)}$$</div>
+<ul><li>near $+1$: well inside its group</li><li>near $0$: on the border of two groups</li><li>below $0$: probably in the wrong group</li></ul>
+<p>The mean over all rows, <code>silhouette_score(X, labels)</code>, compares different $k$. Higher is better, and it needs at least two groups. If true classes are known, use <code>adjusted_rand_score</code>, which ignores the names of the groups.</p>
+{{M:sil}}
+{{Q:sil}}
+</section>
+
+<section id="hac">
+<h2>Build groups from below</h2>
+<h3 id="merge">Hierarchical clustering</h3>
+<p>Start with every row as its own group. Join the two nearest groups. Repeat until one is left. The history of the joins is a tree, the <b>dendrogram</b>. Cut it at some height and you get the groups.</p>
+<p>What is the distance between two groups? That is the <b>linkage</b>:</p>
+<div class="scroll"><table><thead><tr><th><code>linkage</code></th><th>Distance of two groups</th><th>Tends to</th></tr></thead><tbody>
+<tr><td><code>'single'</code></td><td>the two nearest rows</td><td>long chains</td></tr>
+<tr><td><code>'complete'</code></td><td>the two farthest rows</td><td>compact groups</td></tr>
+<tr><td><code>'average'</code></td><td>mean of all pairs</td><td>a compromise</td></tr>
+<tr><td><code>'ward'</code> (default)</td><td>growth of the squared error</td><td>round groups of similar size</td></tr>
+</tbody></table></div>
+<div class="demo" id="d-hac"><h4>Who is joined next?</h4><p class="hint">Six points on a line. Compare single and complete linkage.</p><div class="body"></div></div>
+<pre data-py><code>from sklearn.cluster import AgglomerativeClustering
+X = np.array([[1], [2], [4], [7], [11]])
+for l in ('single', 'complete'):
+    m = AgglomerativeClustering(n_clusters=None, distance_threshold=0, linkage=l).fit(X)
+    print(l.ljust(9), m.distances_.tolist())</code></pre>
+<pre class="out"><code>single    [1.0, 2.0, 3.0, 4.0]
+complete  [1.0, 3.0, 4.0, 10.0]</code></pre>
+<p>You do not have to choose $k$ beforehand, and no random start is involved. The price: all pairs of distances are needed, so it is slow for many thousand rows. And it has no <code>predict</code> for new rows. <code>'ward'</code> works only with Euclidean distances.</p>
+{{M:merge}}
+{{Q:link}}
+{{Q:compare}}
+<adv><h3 id="dbscan">DBSCAN: groups by density</h3>
+<p><code>DBSCAN(eps, min_samples)</code> calls a row a core row if at least <code>min_samples</code> rows (itself included) lie within <code>eps</code>. Core rows that reach each other form a group, rows within reach of a core row join it, all others get the label $-1$, noise. It finds rings and half-moons and does not need $k$. It has trouble if the groups have different densities. <code>HDBSCAN</code> needs no <code>eps</code>.</p></adv>
+</section>
+
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-c1"><h4>Groups on paper</h4><p class="hint">Distances first.</p><div class="body"></div></div>
+<h3 id="p-km">One full round</h3>
+<p>Values 2, 3, 5, 10, 14. Starting centres 2 and 5. Do one round: assign, then move.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>2 goes to 2. 3 goes to 2 (distance 1, against 2).</li><li>5, 10 and 14 go to 5.</li><li>New centres: $(2+3)/2=2.5$ and $(5+10+14)/3=9.67$.</li><li>In the next round 5 changes sides: it is 2.5 away from the first centre and 4.67 from the second.</li></ol></details>
+{{Q:p_km}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>How do you know that the groups are real?</summary>
+<p>"K-means finds groups in pure noise too. I check whether they come back on another sample, compare the silhouette with that of shuffled data, and ask someone who knows the customers whether the groups make sense to them."</p></details>
+<details class="more"><summary>The business wants customer segments. How many?</summary>
+<p>"The elbow and the silhouette give a range, say three to six. Within it the use decides: how many different offers can marketing really make?"</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

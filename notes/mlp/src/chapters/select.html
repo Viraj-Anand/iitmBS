@@ -1,0 +1,144 @@
+<!-- Sources: course slides week 2 (VarianceThreshold, SelectKBest, SelectPercentile, GenericUnivariateSelect, RFE, SelectFromModel, SequentialFeatureSelector, PCA); scikit-learn user guide 1.13 and 2.5. Data own or generated. -->
+<section id="fewer">
+<h2>Fewer features</h2>
+<h3 id="why">Why throw anything away?</h3>
+<p>Every extra feature is one more chance to learn noise. Fewer features train faster, are easier to explain and often predict better. There are three ways to choose, and one way to mix.</p>
+<div class="scroll"><table><thead><tr><th>Way</th><th>Asks</th><th>Classes</th></tr></thead><tbody>
+<tr><td>Filter</td><td>Each feature alone: does it vary, does it go with the target?</td><td><code>VarianceThreshold</code>, <code>SelectKBest</code>, <code>SelectPercentile</code></td></tr>
+<tr><td>Wrapper</td><td>A model: which set of features gives the best result?</td><td><code>RFE</code>, <code>RFECV</code>, <code>SequentialFeatureSelector</code></td></tr>
+<tr><td>Embedded</td><td>A trained model: which features did you use?</td><td><code>SelectFromModel</code> with Lasso or a forest</td></tr>
+<tr><td>Projection</td><td>Can few new axes replace many old ones?</td><td><code>PCA</code></td></tr>
+</tbody></table></div>
+{{M:ways}}
+{{Q:ways}}
+</section>
+
+<section id="filter">
+<h2>Filter: look at each feature alone</h2>
+<h3 id="variance">Columns that never change</h3>
+<p>A column with the same value in every row says nothing. <code>VarianceThreshold</code> removes columns whose variance is not above the limit. The default is 0, so only constant columns go.</p>
+<pre data-py><code>import numpy as np
+from sklearn.feature_selection import VarianceThreshold
+X = np.array([[1, 5, 0, 2], [1, 7, 0, 3], [1, 3, 1, 2], [1, 5, 0, 3]])
+v = VarianceThreshold(threshold=0.2)
+print(v.fit_transform(X).shape)
+print(v.variances_, v.get_support())</code></pre>
+<pre class="out"><code>(4, 2)
+[0.     2.     0.1875 0.25  ] [False  True False  True]</code></pre>
+<p>The variance divides by $n$. Column three has one 1 in four rows: $p(1-p)=0.25\cdot0.75=0.1875$, which is below $0.2$. The filter never looks at the target, and it depends on the scale, so use it before scaling, not after. After StandardScaler every column has the variance 1.</p>
+<div class="key">$$\text{yes/no column with share }p:\quad \text{variance}=p(1-p)$$</div>
+{{M:variance}}
+<div class="demo" id="d-var"><h4>Who passes the limit?</h4><p class="hint">Six columns with different variance. Move the limit and say which one goes next.</p><div class="body"></div></div>
+{{Q:variance}}
+<h3 id="kbest">The best k</h3>
+<p><code>SelectKBest(score_func, k)</code> gives each feature a score with the target and keeps the k highest. The score must fit the task.</p>
+<div class="scroll"><table><thead><tr><th>Task</th><th>Score function</th></tr></thead><tbody>
+<tr><td>Classification</td><td><code>f_classif</code> (default), <code>mutual_info_classif</code>, <code>chi2</code> (values must not be negative)</td></tr>
+<tr><td>Regression</td><td><code>f_regression</code>, <code>mutual_info_regression</code></td></tr>
+</tbody></table></div>
+<p>The F scores see straight-line relations only. Mutual information also finds curved ones. <code>SelectPercentile</code> keeps a share instead of a number. After <code>fit</code>, <code>get_support()</code> shows which columns stayed.</p>
+{{M:kbest}}
+{{Q:kbest}}
+</section>
+
+<section id="wrapper">
+<h2>Wrapper and embedded</h2>
+<h3 id="rfe">RFE: remove the weakest, again and again</h3>
+<p>Recursive feature elimination trains a model, removes the feature with the smallest coefficient or importance, and trains again, until the wished number is left. The model must have <code>coef_</code> or <code>feature_importances_</code>. With <code>ranking_</code> you see the order: all survivors have rank 1.</p>
+<h3 id="sfs">Sequential selection: try and measure</h3>
+<p><code>SequentialFeatureSelector</code> goes forwards from nothing or backwards from everything. In each step it tries every possible feature and keeps the one with the best cross-validated score. It works with any model, also with nearest neighbours, but it is slow.</p>
+<div class="key">$$\text{forward, }k\text{ of }m:\quad \big(m+(m-1)+\dots+(m-k+1)\big)\cdot\text{folds trainings}$$</div>
+<div class="ex"><h4>How many trainings?</h4><p>10 features, 3 wanted, 5 folds. Forward: $10+9+8=27$ sets, times 5 is 135 trainings. Backward would test $10+9+\dots+4=49$ sets, 245 trainings. RFE needs only 7 trainings, one for each removed feature, and one more for the final model.</p></div>
+{{M:sfs}}
+{{Q:sfs}}
+<h3 id="frommodel">Ask a trained model</h3>
+<pre data-py><code>from sklearn.datasets import make_regression
+from sklearn.feature_selection import SelectFromModel, RFE
+from sklearn.linear_model import Lasso, LinearRegression
+X, y = make_regression(n_samples=80, n_features=8, n_informative=3, random_state=1)
+s = SelectFromModel(Lasso(alpha=1.0)).fit(X, y)
+r = RFE(LinearRegression(), n_features_to_select=3).fit(X, y)
+print(s.get_support(indices=True), r.get_support(indices=True))</code></pre>
+<pre class="out"><code>[3 4 6] [3 4 6]</code></pre>
+<p>Lasso sets useless coefficients to exactly 0, so <code>SelectFromModel</code> finds the features that remain. Here both ways find the three features that really made the target.</p>
+{{Q:model}}
+</section>
+
+<section id="pca">
+<h2>PCA: new axes</h2>
+<h3 id="idea">Turn, then keep the long directions</h3>
+<p>Height in centimetres and height in inches are two columns with one piece of information. PCA finds the direction in which the data vary most. That is the first component. The second one is at right angles to it and takes most of the rest, and so on. Then you keep only the first few.</p>
+<p>PCA does not choose old columns. Each new axis is a mixture of all of them. And it never looks at the target.</p>
+<div class="demo" id="d-pca"><h4>Turn the axis</h4><p class="hint">Turn the line until the points, projected on it, are spread as widely as possible.</p><div class="body"></div></div>
+{{M:pca}}
+<h3 id="ratio">How many components?</h3>
+<p>The attribute <code>explained_variance_ratio_</code> gives the share of the variance for each component, largest first. Add them up until you have enough. A number between 0 and 1 lets PCA count by itself.</p>
+<pre data-py><code>from sklearn.datasets import load_wine
+from sklearn.decomposition import PCA
+from sklearn.preprocessing import StandardScaler
+X, y = load_wine(return_X_y=True)
+raw = PCA().fit(X).explained_variance_ratio_
+Z = StandardScaler().fit_transform(X)
+r = PCA().fit(Z).explained_variance_ratio_
+print(X.shape, raw[:2].round(4))
+print(r[:4].round(3), r.cumsum()[:4].round(3))
+print(PCA(n_components=0.80).fit_transform(Z).shape)</code></pre>
+<pre class="out"><code>(178, 13) [0.9981 0.0017]
+[0.362 0.192 0.111 0.071] [0.362 0.554 0.665 0.736]
+(178, 5)</code></pre>
+<p>Without scaling, the first component explains more than 99 per cent. That is no success. One column has large numbers, and PCA simply found it. So standardise first, unless all columns have the same unit.</p>
+<div class="key">$$\text{smallest }k\text{ with }\sum_{i=1}^{k}\frac{\lambda_i}{\sum_j\lambda_j}\ge\text{goal}$$</div>
+<p>Here $\lambda_i$ is the variance along component $i$. There can be at most as many components as the smaller of rows and columns.</p>
+{{M:ratio}}
+{{Q:ratio}}
+<adv><h3 id="recon">Back to the old columns</h3>
+<p><code>inverse_transform</code> goes back from the components to the old columns. What was cut off is lost, so the result is not exact. The mean squared error equals the variance of the dropped components, divided by the number of columns, if the columns were only centred. This is how PCA can compress images or find unusual rows: a row that is rebuilt badly does not follow the usual pattern.</p>
+<p><code>TruncatedSVD</code> does a similar job without centring, so it works on sparse text matrices. <code>KernelPCA</code> finds curved directions.</p></adv>
+</section>
+
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-s1"><h4>Selection on paper</h4><p class="hint">Count columns after every step.</p><div class="body"></div></div>
+<h3 id="p-ratio">Enough components</h3>
+<p>Six standardised features give the variances 2.7, 1.5, 0.9, 0.5, 0.3 and 0.1. How many components explain at least 85 per cent?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Sum: $2.7+1.5+0.9+0.5+0.3+0.1=6$. With standardised data it is always the number of features.</li><li>Shares: $0.45$, $0.25$, $0.15$, $0.083$, $0.05$, $0.017$.</li><li>Added up: $0.45$, $0.70$, $0.85$. Three components reach the goal exactly.</li></ol></details>
+<div class="warn"><h4>Common mistake</h4><p>Taking every component with a share above 85 per cent. The shares are added up.</p></div>
+{{Q:p_ratio}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<p>Say your own answer aloud first. Then open the example and compare.</p>
+<details class="more"><summary>Feature selection or PCA?</summary>
+<p>"Selection keeps some of the original columns, so I can still explain the model. PCA mixes all columns into new ones. That is compact, but nobody can say what component 3 means. If a bank has to justify a decision, I choose selection. For sensor data with many similar columns, PCA is fine."</p></details>
+<details class="more"><summary>You selected features on all data and then cross-validated. What is wrong?</summary>
+<p>"The selection already saw the target of the rows that are later used for testing. With many features, even pure noise then looks useful. The selection has to be a step in the pipeline, so that it is repeated in every fold."</p></details>
+<details class="more"><summary>Does the first component always help to predict?</summary>
+<p>"No. PCA looks for variance, not for the target. A direction with little variance can separate the classes best. That is why I treat the number of components as a setting and let cross-validation choose it."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

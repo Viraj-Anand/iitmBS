@@ -1,0 +1,181 @@
+<!-- Sources: course lectures of week 1 (Series and DataFrame, selection, drop, statistics, apply and map); pandas user guide. Data: own invented bicycle rental. -->
+<section id="frame">
+<h2>Tables in Python</h2>
+<h3 id="make">Series and DataFrame</h3>
+<p>All chapters use one small company: a bicycle rental with two stations. Its first table is short enough to check every answer by eye.</p>
+<pre data-py><code>import pandas as pd
+
+rides = pd.DataFrame({
+    'station': ['Lake', 'Park', 'Lake', 'Park', 'Lake', 'Park'],
+    'member':  [True, False, True, True, False, False],
+    'minutes': [12, 45, 30, 8, 60, 25],
+    'km':      [2.0, 7.5, 5.0, 1.5, 9.0, 4.0],
+}, index=['a', 'b', 'c', 'd', 'e', 'f'])
+print(rides)</code></pre>
+<pre class="out"><code>  station  member  minutes   km
+a    Lake    True       12  2.0
+b    Park   False       45  7.5
+c    Lake    True       30  5.0
+d    Park    True        8  1.5
+e    Lake   False       60  9.0
+f    Park   False       25  4.0</code></pre>
+<p>A DataFrame is a table. Each column is a Series: values with an index. The index is the name of each row. It can be text, as here, or numbers. If you give none, pandas counts from 0.</p>
+<pre data-py><code>print(rides.shape)
+print(type(rides['km']).__name__, type(rides[['km']]).__name__)</code></pre>
+<pre class="out"><code>(6, 4)
+Series DataFrame</code></pre>
+<p>One pair of brackets gives a Series. Two pairs give a DataFrame with one column. scikit-learn wants a table for the inputs, so you will write <code>rides[['km']]</code> often.</p>
+{{M:brackets}}
+{{Q:shape}}
+<h3 id="look">A first look</h3>
+<div class="scroll"><table><thead><tr><th>Call</th><th>Answer</th></tr></thead><tbody>
+<tr><td><code>df.head(n)</code>, <code>df.tail(n)</code></td><td>first or last n rows, 5 if you give no number</td></tr>
+<tr><td><code>df.shape</code></td><td>rows and columns, without brackets after it</td></tr>
+<tr><td><code>df.info()</code></td><td>column types and the count of filled values</td></tr>
+<tr><td><code>df.describe()</code></td><td>count, mean, spread and quartiles of number columns</td></tr>
+<tr><td><code>s.unique()</code>, <code>s.nunique()</code></td><td>the different values, and how many there are</td></tr>
+<tr><td><code>s.value_counts()</code></td><td>how often each value occurs, most frequent first</td></tr>
+<tr><td><code>df.isna().sum()</code></td><td>missing values in each column</td></tr>
+</tbody></table></div>
+<p>Calls can be chained. Then each one works on the result of the one before it, not on the first table.</p>
+<div class="ex"><h4>Peel the onion</h4>
+<p>A table has rows 1 to 10. Which rows are left after <code>df.head(7).tail(4).head(2)</code>?</p>
+<ol class="steps"><li><code>head(7)</code> keeps rows 1 to 7.</li><li><code>tail(4)</code> of these keeps rows 4 to 7.</li><li><code>head(2)</code> of these keeps rows 4 and 5.</li></ol></div>
+{{M:chain}}
+{{Q:chain}}
+</section>
+
+<section id="select">
+<h2>Choosing rows and columns</h2>
+<h3 id="loc">loc and iloc</h3>
+<p><code>loc</code> uses names, <code>iloc</code> uses positions. The one real trap is the end of a slice. A slice of names includes its end. A slice of positions stops before it, like everywhere else in Python.</p>
+<pre data-py><code>print(rides.loc['b':'d', 'minutes'].tolist())
+print(rides.iloc[1:3, 2].tolist())</code></pre>
+<pre class="out"><code>[45, 30, 8]
+[45, 30]</code></pre>
+<p>Both start at row b. The first one goes up to d, the second one ends before position 3, so it stops at c.</p>
+{{M:loc}}
+<div class="demo" id="d-sel"><h4>Which cells?</h4><p class="hint">Before you press an expression, point at the cells you expect.</p><div class="body"></div></div>
+{{Q:loc}}
+<h3 id="mask">Filter with conditions</h3>
+<p>A comparison gives a Series of True and False, called a mask. Put it in brackets and only the True rows stay.</p>
+<pre data-py><code>long = rides[(rides['minutes'] > 20) & (rides['member'] == False)]
+print(long.index.tolist())
+print((rides['minutes'] > 20).sum(), (rides['minutes'] > 20).mean())</code></pre>
+<pre class="out"><code>['b', 'e', 'f']
+4 0.6666666666666666</code></pre>
+<ul><li>Use <code>&amp;</code> for and, <code>|</code> for or, <code>~</code> for not. The words <code>and</code> and <code>or</code> raise an error here.</li>
+<li>Each condition needs its own brackets, because <code>&amp;</code> binds more tightly than <code>&gt;</code>.</li>
+<li>True counts as 1. So the sum of a mask is a number of rows, and its mean is a share.</li></ul>
+{{M:mask}}
+{{Q:mask}}
+<h3 id="sort">Sort and set values</h3>
+<pre data-py><code>print(rides.sort_values('km', ascending=False).index.tolist())
+print(rides.nlargest(2, 'minutes')['minutes'].tolist())
+print(rides['minutes'].idxmax(), rides['minutes'].max())</code></pre>
+<pre class="out"><code>['e', 'b', 'c', 'f', 'a', 'd']
+[60, 45]
+e 60</code></pre>
+<p><code>max</code> gives the largest value, <code>idxmax</code> the row in which it stands. To change some cells, name rows and columns in one <code>loc</code>: <code>df.loc[mask, 'km'] = 0</code>. The form <code>df[mask]['km'] = 0</code> changes a copy, and the table stays as it was.</p>
+</section>
+
+<section id="change">
+<h2>Changing a table</h2>
+<h3 id="drop">Drop, rename, and what comes back</h3>
+<p>Most methods return a new table and leave the old one alone. You have to keep the result.</p>
+<pre data-py><code>rides.drop(columns=['km'])
+print(rides.shape)
+small = rides.drop(columns=['km'])
+print(small.shape)
+print(rides.drop(['a', 'b'], axis=0).shape)</code></pre>
+<pre class="out"><code>(6, 4)
+(6, 3)
+(4, 4)</code></pre>
+<p><code>axis=0</code> means rows, <code>axis=1</code> means columns. In a calculation such as <code>df.sum(axis=0)</code> the rows are added up, so one number for each column remains.</p>
+{{M:copy}}
+{{Q:axis}}
+<h3 id="stats">Statistics</h3>
+<pre data-py><code>s = pd.Series([2, 4, 4, 6, None])
+print(s.count(), len(s), s.mean())
+print(round(s.std(), 3), round(s.std(ddof=0), 3))
+print(s.quantile(0.25), s.median())</code></pre>
+<pre class="out"><code>4 5 4.0
+1.633 1.414
+3.5 4.0</code></pre>
+<p>Missing values are left out. So the mean is $16/4=4$, not $16/5$. The method <code>std</code> of pandas divides by $n-1$, while NumPy and StandardScaler divide by $n$. The two answers are different, and this decides many small calculations.</p>
+<div class="key">$$s=\sqrt{\frac{\sum(x-\bar x)^2}{n-1}}\ \text{(pandas)}\qquad \sigma=\sqrt{\frac{\sum(x-\bar x)^2}{n}}\ \text{(NumPy, StandardScaler)}$$</div>
+{{M:ddof}}
+{{Q:std}}
+<h3 id="arrays">NumPy in the same picture</h3>
+<pre data-py><code>import numpy as np
+A = np.arange(12).reshape(3, 4)
+print(A[1:, ::2])
+print(A.sum(axis=0), A.sum(axis=1))
+print(A.reshape(-1, 6).shape)</code></pre>
+<pre class="out"><code>[[ 4  6]
+ [ 8 10]]
+[12 15 18 21] [ 6 22 38]
+(2, 6)</code></pre>
+<p>In <code>reshape</code>, $-1$ means "work it out". Twelve numbers in rows of six make two rows. A model expects inputs with two dimensions, so a single list becomes a column with <code>x.reshape(-1, 1)</code>.</p>
+</section>
+
+<section id="charts">
+<h2>Reading a chart</h2>
+<h3 id="which">Which chart answers which question?</h3>
+<div class="scroll"><table><thead><tr><th>Question</th><th>Chart</th><th>Call</th></tr></thead><tbody>
+<tr><td>How are the values of one column spread?</td><td>histogram, density</td><td><code>sns.histplot</code>, <code>sns.kdeplot</code></td></tr>
+<tr><td>Are there outliers? Do groups differ?</td><td>box plot</td><td><code>sns.boxplot</code></td></tr>
+<tr><td>Do two number columns move together?</td><td>scatter plot</td><td><code>plt.scatter</code></td></tr>
+<tr><td>How do all pairs of columns correlate?</td><td>heatmap of <code>df.corr()</code></td><td><code>sns.heatmap</code></td></tr>
+<tr><td>How many rows has each category?</td><td>count plot</td><td><code>sns.countplot</code></td></tr>
+</tbody></table></div>
+<p>The box of a box plot runs from the first to the third quartile, and the line inside is the median, not the mean. The whiskers end at the last value within $1.5$ box lengths. Points beyond are drawn alone.</p>
+{{M:box}}
+{{Q:box}}
+</section>
+
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<p>Six short programs. Choose an answer before you open the steps.</p>
+<div class="demo" id="d-p1"><h4>Pandas on paper</h4><p class="hint">Follow the table line by line. Keep an eye on the ends of slices.</p><div class="body"></div></div>
+<h3 id="p-share">A share and a mean</h3>
+<p>In the rides table, what share of the member rides is longer than 10 minutes, and what is their mean distance? Do it by hand, then with two lines of code.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Member rides: a, c and d with 12, 30 and 8 minutes.</li><li>Longer than 10 minutes: a and c, so the share is $2/3\approx0.667$.</li><li>Their distances are 2.0 and 5.0, so the mean is 3.5 km.</li><li>In code: <code>m = rides[rides['member']]</code>, then <code>(m['minutes'] &gt; 10).mean()</code> and <code>m.loc[m['minutes'] &gt; 10, 'km'].mean()</code>.</li></ol></details>
+{{Q:p_share}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<p>Say your own answer aloud first. Then open the example and compare.</p>
+<details class="more"><summary>What is the difference between loc and iloc?</summary>
+<p>"loc selects by label, iloc by position. A label slice includes its end, a position slice does not. After sorting or filtering, the labels stay with their rows, so row 0 by label may not be the first row any more. In that case I use iloc for the first row."</p></details>
+<details class="more"><summary>You get a new table. What are your first five lines?</summary>
+<p>"I look at the shape, the head and the types, then I count missing values per column and look at describe. With that I see wrong types, such as numbers stored as text, impossible values, and columns that are almost empty. Only then do I plot."</p></details>
+<details class="more"><summary>Why did your change not arrive in the table?</summary>
+<p>"Either I forgot to assign the result, because methods like drop return a new table, or I used two brackets in a row and wrote into a copy. I write such changes with one loc that names rows and column together."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

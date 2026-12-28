@@ -1,0 +1,96 @@
+<!-- Sources: slides week 12 (MLP recap), lectures week 12 (transfer learning, neural network recap); scikit-learn and torchvision documentation. Numbers own. -->
+<section id="idea2">
+<h2>Do not start from nothing</h2>
+<h3 id="reuse">Borrow what another model has learned</h3>
+<p>A network that has seen a million photos already knows edges, colours, textures and shapes. Your 500 photos of leaves need the same edges. So take the trained network and change only the end of it. This is called transfer learning.</p>
+<div class="scroll"><table><thead><tr><th>Way</th><th>What is trained</th><th>When</th></tr></thead><tbody>
+<tr><td>Use as features</td><td>only a small new model behind it</td><td>few pictures, similar to the old ones</td></tr>
+<tr><td>Fine-tuning</td><td>the last layers too, with a small learning rate</td><td>some thousand pictures</td></tr>
+<tr><td>Train everything</td><td>all layers</td><td>very many pictures, or quite another kind</td></tr>
+</tbody></table></div>
+{{M:reuse}}
+{{Q:ways}}
+<h3 id="frozen">Frozen layers</h3>
+<p>A frozen layer still calculates, but its weights are not changed. So far fewer numbers are learned, and few pictures are enough.</p>
+<div class="demo" id="d-frz"><h4>How much is still learned?</h4><p class="hint">Freeze the layers from the front. Compare the number of weights with the number of pictures.</p><div class="body"></div></div>
+<pre><code>import torch, torchvision
+m = torchvision.models.resnet18(weights='DEFAULT')
+for p in m.parameters():
+    p.requires_grad = False
+m.fc = torch.nn.Linear(m.fc.in_features, 5)   # new last layer, 5 classes</code></pre>
+<p>The new layer is not frozen, because it was created afterwards. For 512 features and 5 classes it has $(512+1)\cdot5=2565$ numbers to learn, the whole network has more than 11 million.</p>
+{{M:frozen}}
+{{Q:head}}
+<h3 id="same2">Treat the pictures as before</h3>
+<p>The network expects pictures of the size, the colour order and the scale it was trained with. If you leave out this step, it still answers, only badly. Each set of weights brings the right steps along: <code>weights.transforms()</code>.</p>
+{{Q:prep}}
+</section>
+
+<section id="same3">
+<h2>The same idea in scikit-learn</h2>
+<h3 id="small">Learn on much, use on little</h3>
+<p>A small network learns the digits 0 to 4 from many pictures. Its hidden layer has learned strokes and curves. Use this layer as features for the digits 5 to 9, of which only a few examples have a label.</p>
+<pre data-py><code>import numpy as np
+from sklearn.datasets import load_digits
+from sklearn.neural_network import MLPClassifier
+X, y = load_digits(return_X_y=True)
+X = X / 16
+old, new = y < 5, y >= 5
+net = MLPClassifier((64,), max_iter=300, random_state=0).fit(X[old], y[old])
+H = np.maximum(0, X[new] @ net.coefs_[0] + net.intercepts_[0])
+print(X[new].shape, H.shape, net.coefs_[0].shape)</code></pre>
+<pre class="out"><code>(896, 64) (896, 64) (64, 64)</code></pre>
+<p><code>H</code> is the output of the hidden layer: product with the weights, plus the constants, then ReLU. Any classifier can be trained on it. On such small pictures the gain is small or missing. Measure it before you believe in it.</p>
+{{M:small}}
+{{Q:hidden}}
+<h3 id="warm">Going on instead of starting again</h3>
+<p>For the same task with new data you can continue the training: <code>partial_fit</code>, or <code>warm_start=True</code>, where the next <code>fit</code> starts from the present weights. For another set of classes this does not work, because the last layer has the wrong size.</p>
+{{M:warm}}
+{{Q:warm}}
+</section>
+
+<section id="recap">
+<h2>What a network does, in five lines</h2>
+<h3 id="five">Forward, compare, back, step</h3>
+<ol class="steps"><li>Forward: each layer calculates $z=Wx+b$ and $a=g(z)$.</li>
+<li>Compare: the loss says how wrong the output is.</li>
+<li>Back: the chain rule gives the slope of the loss for every weight.</li>
+<li>Step: $W\leftarrow W-\eta\cdot\text{slope}$.</li>
+<li>Repeat, batch by batch.</li></ol>
+<p>Without the bent function $g$, all layers together would be one single linear model. That is why ReLU, $\max(0,z)$, stands between them.</p>
+{{M:five}}
+{{Q:relu}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>When does transfer learning not help?</summary>
+<p>"When the new pictures are very different, for example X-rays against holiday photos. The first layers may still be useful, the later ones are not. Then I freeze less, or look for a network that was trained on similar pictures."</p></details>
+<details class="more"><summary>Why a small learning rate for fine-tuning?</summary>
+<p>"The weights are already good. Large steps would destroy what I wanted to borrow. I train the new last layer first and then free the others with small steps."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

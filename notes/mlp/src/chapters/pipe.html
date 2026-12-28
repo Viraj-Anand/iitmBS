@@ -1,0 +1,168 @@
+<!-- Sources: course slides week 2 (ColumnTransformer, TransformedTargetRegressor, Pipeline, make_pipeline, FeatureUnion, imbalanced data with RandomUnderSampler, RandomOverSampler, SMOTE), lecture Chaining Transformers; scikit-learn user guide 6.1; imbalanced-learn user guide. Numbers own. -->
+<section id="chain">
+<h2>Steps in a row</h2>
+<h3 id="pipeline">Pipeline</h3>
+<p>Fill the gaps, scale, train. Three objects, and for new data you must repeat the first two in the same order. A <code>Pipeline</code> ties them together, and the whole chain behaves like one model.</p>
+<pre data-py><code>import numpy as np
+from sklearn.pipeline import Pipeline, make_pipeline
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import Ridge
+
+X = np.array([[1.0], [2.0], [np.nan], [4.0], [5.0]])
+y = np.array([3.0, 5.0, 7.0, 9.0, 11.0])
+pipe = Pipeline([('fill', SimpleImputer()), ('scale', StandardScaler()), ('model', Ridge(alpha=1.0))])
+pipe.fit(X, y)
+print(pipe.predict([[3.0]]), pipe['fill'].statistics_)</code></pre>
+<pre class="out"><code>[7.] [3.]</code></pre>
+<ul><li><code>pipe.fit</code> calls <code>fit_transform</code> on every step but the last, and <code>fit</code> on the last one.</li>
+<li><code>pipe.predict</code> calls only <code>transform</code> on the steps before the model. Nothing is learned from new data.</li>
+<li>All steps except the last must be transformers. The last one may be anything: a model, a transformer, or <code>'passthrough'</code>.</li>
+<li>If the last step is a transformer, the pipeline has <code>transform</code>. If it is a model, it has <code>predict</code>.</li></ul>
+{{M:pipeline}}
+{{Q:calls}}
+<h3 id="names">Names and settings</h3>
+<p>Each step has a name. With two underscores you reach a setting inside it: <code>model__alpha</code>. <code>make_pipeline</code> invents the names: the class in small letters.</p>
+<pre data-py><code>p = make_pipeline(StandardScaler(), Ridge())
+print(list(p.named_steps))
+p.set_params(ridge__alpha=10)
+print(p['ridge'].alpha, len(p))</code></pre>
+<pre class="out"><code>['standardscaler', 'ridge']
+10 2</code></pre>
+<p>This is how grid search tunes preprocessing and model together, for example <code>{'fill__strategy': ['mean', 'median'], 'model__alpha': [0.1, 1, 10]}</code>.</p>
+{{M:names}}
+{{Q:names}}
+<h3 id="leak">Why it is safer</h3>
+<p>In cross-validation the data are split again and again. If you scale or select features before the split, every test fold has already influenced the preparation. Inside a pipeline each step is learned again from the training folds only. The next lines use 1000 columns of pure noise and a random target, so the honest accuracy is about one half.</p>
+<pre data-py><code>from sklearn.feature_selection import SelectKBest
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import cross_val_score
+rng = np.random.default_rng(0)
+N, t = rng.normal(size=(100, 1000)), rng.integers(0, 2, 100)
+best = SelectKBest(k=20).fit_transform(N, t)
+wrong = cross_val_score(LogisticRegression(), best, t, cv=5).mean()
+right = cross_val_score(make_pipeline(SelectKBest(k=20), LogisticRegression()), N, t, cv=5).mean()
+print(round(wrong, 2), round(right, 2))</code></pre>
+<pre class="out"><code>0.88 0.57</code></pre>
+<p>Selected before the split, noise looks like knowledge. Inside the pipeline the illusion is gone.</p>
+{{M:leak}}
+{{Q:leak}}
+</section>
+
+<section id="columns">
+<h2>Different columns, different steps</h2>
+<h3 id="ct">ColumnTransformer</h3>
+<p>Numbers want scaling, categories want encoding. <code>ColumnTransformer</code> takes a list of triples: name, transformer, columns. The parts are calculated side by side and put next to each other in the order of the list.</p>
+<pre data-py><code>import pandas as pd
+from sklearn.compose import ColumnTransformer
+from sklearn.preprocessing import OneHotEncoder
+
+df = pd.DataFrame({'km': [2.0, 7.5, 5.0, 1.5], 'minutes': [12, 45, 30, 8],
+                   'station': ['Lake', 'Park', 'Hill', 'Park'], 'note': ['', 'late', '', '']})
+ct = ColumnTransformer([
+    ('cat', OneHotEncoder(), ['station']),
+    ('num', StandardScaler(), ['km', 'minutes']),
+])
+print(ct.fit_transform(df).shape)
+print(ct.get_feature_names_out().tolist())</code></pre>
+<pre class="out"><code>(4, 5)
+['cat__station_Hill', 'cat__station_Lake', 'cat__station_Park', 'num__km', 'num__minutes']</code></pre>
+<p>The encoded station comes first, because it stands first in the list. The column note is gone. The default is <code>remainder='drop'</code>: columns that nobody mentions are thrown away. With <code>remainder='passthrough'</code> they are kept unchanged at the end.</p>
+{{M:ct}}
+<div class="demo" id="d-cols"><h4>Count the columns</h4><p class="hint">Build a ColumnTransformer for a table with 3 number columns and 2 text columns. Guess the shape before you read it.</p><div class="body"></div></div>
+{{Q:count}}
+<h3 id="mistakes">Three typical errors</h3>
+<ul><li><code>StandardScaler</code> instead of <code>StandardScaler()</code>. The list needs objects, not classes.</li>
+<li><code>'station'</code> instead of <code>['station']</code> as the columns. A plain name passes a one-dimensional Series, and most transformers want a table. Text vectorisers are the exception: they want the plain name.</li>
+<li><code>pipe.fit(X_train, X_test)</code>. The second argument is the target.</li></ul>
+<pre data-py data-err><code>bad = ColumnTransformer([('num', StandardScaler, ['km'])])
+bad.fit(df)</code></pre>
+<pre class="out"><code>TypeError: Expected an estimator instance (StandardScaler()), got estimator class instead (StandardScaler).</code></pre>
+{{M:errors}}
+{{Q:fault}}
+<h3 id="union">FeatureUnion: the same columns twice</h3>
+<p><code>FeatureUnion</code> passes <b>all</b> columns to each part and puts the results side by side. With three input columns, a scaler and a PCA with two components give $3+2=5$ columns. ColumnTransformer splits the columns, FeatureUnion copies them.</p>
+{{Q:union}}
+<h3 id="full">The usual whole</h3>
+<pre data-py><code>num = make_pipeline(SimpleImputer(strategy='median'), StandardScaler())
+cat = make_pipeline(SimpleImputer(strategy='most_frequent'), OneHotEncoder(handle_unknown='ignore'))
+pre = ColumnTransformer([('num', num, ['km', 'minutes']), ('cat', cat, ['station'])])
+full = Pipeline([('pre', pre), ('model', Ridge())])
+full.fit(df, [20, 75, 50, 15])
+print(full.predict(df.head(1)).round(1), full['pre'].transform(df).shape)</code></pre>
+<pre class="out"><code>[21.3] (4, 5)</code></pre>
+<p>Pipelines can stand inside a ColumnTransformer, and the ColumnTransformer inside a pipeline. This pattern solves most table problems.</p>
+<adv><h3 id="target">Transform the target</h3>
+<p>Prices often have a long tail. <code>TransformedTargetRegressor(regressor=Ridge(), func=np.log1p, inverse_func=np.expm1)</code> trains on the logarithm of the target and turns predictions back into prices. A pipeline cannot do this, because its steps change only the inputs.</p></adv>
+</section>
+
+<section id="imbalance">
+<h2>Rare classes</h2>
+<h3 id="rare">When one class is rare</h3>
+<p>Of 1000 payments, 10 are fraud. A model that always says "fine" is right in 99 per cent of the cases and useless. Three things help.</p>
+<ul><li>Split with <code>stratify=y</code>, so that every part has its share of the rare class.</li>
+<li>Give errors on the rare class more weight, or change the number of rows.</li>
+<li>Judge with recall, precision or F1, not with accuracy.</li></ul>
+<h3 id="weights">Class weights</h3>
+<p><code>class_weight='balanced'</code> gives each class the weight</p>
+<div class="key">$$w_c=\frac{n}{K\cdot n_c}\qquad n\text{ rows},\ K\text{ classes},\ n_c\text{ rows of class }c$$</div>
+<p>So every class counts the same in total. With 1000 rows, 2 classes and 10 frauds, a fraud has the weight $1000/(2\cdot10)=50$, and a normal payment $1000/(2\cdot990)\approx0.505$.</p>
+{{M:weights}}
+<div class="demo" id="d-weight"><h4>What is one row worth?</h4><p class="hint">Make the class rarer. How does the weight grow?</p><div class="body"></div></div>
+{{Q:weights}}
+<h3 id="sampling">Change the number of rows</h3>
+<div class="scroll"><table><thead><tr><th>Way</th><th>What it does</th><th>Risk</th></tr></thead><tbody>
+<tr><td><code>RandomUnderSampler</code></td><td>removes rows of the large class</td><td>loses information</td></tr>
+<tr><td><code>RandomOverSampler</code></td><td>repeats rows of the small class</td><td>learns these rows by heart</td></tr>
+<tr><td><code>SMOTE</code></td><td>makes new rows between neighbours of the small class</td><td>new rows in the wrong place</td></tr>
+</tbody></table></div>
+<p>These classes come from the library imbalanced-learn. Change only the training rows, after the split. If copies of one row lie in training and test, the test is worthless. The test set keeps the real mixture. In cross-validation use the pipeline of imbalanced-learn, because a scikit-learn pipeline cannot change the number of rows.</p>
+{{M:sampling}}
+{{Q:smote}}
+</section>
+
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-t1"><h4>Pipelines on paper</h4><p class="hint">Follow the shape of the table from step to step.</p><div class="body"></div></div>
+<h3 id="p-shape">From raw table to model input</h3>
+<p>A table has 500 rows, 6 number columns (2 of them with gaps) and 3 text columns with 2, 5 and 8 different values. The numbers go through <code>SimpleImputer(add_indicator=True)</code> and <code>StandardScaler()</code>. The texts go through <code>OneHotEncoder(drop='first')</code>. How many columns reach the model?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Numbers: 6 filled columns and 2 flags make 8. The scaler keeps 8.</li><li>Texts: $1+4+7=12$.</li><li>Together $8+12=20$ columns, so the shape is (500, 20).</li></ol></details>
+{{Q:p_shape}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<p>Say your own answer aloud first. Then open the example and compare.</p>
+<details class="more"><summary>Why do you use pipelines?</summary>
+<p>"For three reasons. The test data go through exactly the same steps as the training data. In cross-validation nothing leaks, because each step is fitted again on the training folds. And I can save one object and use it in production."</p></details>
+<details class="more"><summary>Your data has one per cent positives. What do you do?</summary>
+<p>"I choose the measure first, usually precision and recall, because accuracy says nothing here. I split with stratify and start with class weights, since they add no rows. If I oversample, I do it only on the training folds. In the end I choose the decision limit by the cost of the two kinds of error."</p></details>
+<details class="more"><summary>What is the difference between ColumnTransformer and FeatureUnion?</summary>
+<p>"ColumnTransformer sends different columns to different steps. FeatureUnion sends all columns to every step and puts the results side by side. For tables with mixed types I need the first one."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

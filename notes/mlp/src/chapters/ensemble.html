@@ -1,0 +1,119 @@
+<!-- Sources: slides voting and bagging, boosting; lectures bagging and random forest, AdaBoost and GradientBoost on California housing; scikit-learn user guide 1.11. Numbers own. -->
+<section id="many">
+<h2>Many models, one answer</h2>
+<h3 id="idea">Why averaging works</h3>
+<p>Ask one person how many beans are in a glass and you get a poor answer. The mean of a hundred guesses is often surprisingly good, because the errors cancel. This works only if the guesses differ. A hundred copies of the same model are still one model.</p>
+<div class="scroll"><table><thead><tr><th>Way</th><th>How the models become different</th><th>Trained</th><th>Lowers mainly</th></tr></thead><tbody>
+<tr><td>Voting</td><td>different kinds of model, same rows</td><td>side by side</td><td>variance</td></tr>
+<tr><td>Bagging, random forest</td><td>same kind, other rows (and features)</td><td>side by side</td><td>variance</td></tr>
+<tr><td>Boosting</td><td>each one repairs the errors of those before</td><td>one after another</td><td>bias</td></tr>
+<tr><td>Stacking</td><td>another model learns how to combine them</td><td>in two layers</td><td>both</td></tr>
+</tbody></table></div>
+{{M:ways}}
+{{Q:ways}}
+<h3 id="voting">VotingRegressor</h3>
+<pre data-py><code>import numpy as np
+from sklearn.ensemble import VotingRegressor
+from sklearn.linear_model import LinearRegression
+from sklearn.neighbors import KNeighborsRegressor
+from sklearn.dummy import DummyRegressor
+X, y = np.array([[1], [2], [3], [4]]), np.array([2, 4, 6, 12])
+v = VotingRegressor([('lr', LinearRegression()), ('knn', KNeighborsRegressor(1)), ('d', DummyRegressor())])
+v.fit(X, y)
+print(v.transform([[4]]).round(2), v.predict([[4]]).round(2))</code></pre>
+<pre class="out"><code>[[10.8 12.   6. ]] [9.6]</code></pre>
+<p>Every model is trained on all rows. The answer is the plain mean of the three predictions. With <code>weights=[2, 1, 1]</code> the first one counts twice.</p>
+{{Q:vote}}
+</section>
+
+<section id="bag">
+<h2>Bagging and random forests</h2>
+<h3 id="boot">Draw rows with replacement</h3>
+<p><code>BaggingRegressor</code> trains each tree on its own sample. It draws $n$ rows from $n$ rows and puts each one back, so some rows appear twice and others not at all. This is a <b>bootstrap</b> sample. On average it holds about 63 per cent of the different rows.</p>
+<div class="key">$$1-(1-\tfrac1n)^n\approx0.632$$</div>
+<p>The other 37 per cent are <b>out of bag</b>. The tree has never seen them, so they can test it for free: <code>oob_score=True</code>. With <code>bootstrap=False</code> rows are drawn without putting them back, which is called pasting. Then <code>max_samples</code> must be below 1, otherwise all trees get the same rows.</p>
+{{M:boot}}
+{{Q:oob}}
+<h3 id="forest">Random forest</h3>
+<p>A random forest is bagging of trees with one more idea: at every cut only a random choice of features is allowed. So one strong feature cannot start every tree, and the trees differ more.</p>
+<div class="scroll"><table><thead><tr><th>Setting</th><th>RandomForestRegressor</th><th>RandomForestClassifier</th></tr></thead><tbody>
+<tr><td><code>n_estimators</code></td><td>100</td><td>100</td></tr>
+<tr><td><code>max_features</code></td><td>1.0, all features</td><td><code>'sqrt'</code>, the root of their number</td></tr>
+<tr><td><code>bootstrap</code></td><td>True</td><td>True</td></tr>
+<tr><td><code>max_depth</code></td><td>None, trees grow fully</td><td>None</td></tr>
+</tbody></table></div>
+<p>More trees never make a forest overfit more. They only cost time, and the gain becomes smaller and smaller. <code>ExtraTreesRegressor</code> goes one step further: it also draws the limits at random.</p>
+{{M:forest}}
+<div class="demo" id="d-avg"><h4>How many trees are enough?</h4><p class="hint">Each tree is wrong by about 10. What happens to the error of the mean if the trees are similar to each other?</p><div class="body"></div></div>
+{{Q:rf}}
+</section>
+
+<section id="boost">
+<h2>Boosting</h2>
+<h3 id="gb">Gradient boosting: learn the leftovers</h3>
+<p>Start with the mean. Calculate what is still missing, the residuals. Train a small tree on the residuals and add a part of its answer. Repeat.</p>
+<div class="key">$$F_m(x)=F_{m-1}(x)+\nu\cdot h_m(x)$$</div>
+<p>Each small tree $h_m$ is trained on the residuals $y-F_{m-1}(x)$.</p>
+<p>The learning rate $\nu$ is small, often 0.1. A smaller rate needs more trees and usually predicts better. Here too many trees <b>do</b> overfit, because each one goes on repairing, in the end also noise.</p>
+<div class="demo" id="d-gb"><h4>Repair the errors</h4><p class="hint">Add one small tree after another. What do the orange lines show?</p><div class="body"></div></div>
+<pre data-py><code>from sklearn.ensemble import GradientBoostingRegressor
+X, y = [[1], [2], [3], [4]], [10, 10, 20, 40]
+g = GradientBoostingRegressor(n_estimators=1, learning_rate=0.5, max_depth=1).fit(X, y)
+print(g.predict(X).round(2))</code></pre>
+<pre class="out"><code>[16.67 16.67 16.67 30.  ]</code></pre>
+<p>The mean is 20. Residuals: $-10,-10,0,20$. The best single cut separates the last row. The tree says $-6.67$ on the left and 20 on the right. Half of it is added: $16.67$ and $30$.</p>
+{{M:gb}}
+{{Q:gb}}
+<h3 id="ada">AdaBoost: look at the hard rows</h3>
+<p>AdaBoost gives rows with a large error more weight, so that the next small model tries harder there. In the end the models are combined, the better ones with more say. The single models are usually trees of depth 1, called stumps, for classification, and of depth 3 for regression. The parameter for the single model is called <code>estimator</code>. In old code you still see <code>base_estimator</code>, which new versions no longer accept.</p>
+<p>For large tables use <code>HistGradientBoostingRegressor</code>. It sorts values into bins, is much faster and accepts missing values. XGBoost and LightGBM are libraries built on the same idea.</p>
+{{M:ada}}
+{{Q:compare}}
+<adv><h3 id="stack">Stacking</h3>
+<p><code>StackingRegressor(estimators=[...], final_estimator=Ridge())</code> trains several models and then a last one whose inputs are their predictions. The inputs for the last model come from cross-validation, so that it does not learn from predictions on rows that the first models already knew.</p></adv>
+</section>
+
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-m1"><h4>Ensembles on paper</h4><p class="hint">Write down the single answers first.</p><div class="body"></div></div>
+<h3 id="p-gb">Two rounds by hand</h3>
+<p>Two rows with $y=4$ and $y=10$. Each tree can separate them perfectly. The learning rate is 0.5. What does gradient boosting predict for the second row after two rounds?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Start: mean 7. The second row is still missing 3.</li><li>Round 1: $7+0.5\cdot3=8.5$. Missing: 1.5.</li><li>Round 2: $8.5+0.5\cdot1.5=9.25$.</li><li>In general the missing part halves in every round.</li></ol></details>
+{{Q:p_gb}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Random forest or gradient boosting?</summary>
+<p>"A forest is robust and hardly needs tuning, and its trees can be trained at the same time. Boosting often predicts a little better, but it is sensitive to the learning rate and the number of trees. I start with a forest and try boosting with early stopping afterwards."</p></details>
+<details class="more"><summary>How does bagging differ from boosting?</summary>
+<p>"Bagging trains strong, independent models on different samples and averages them, which lowers variance. Boosting trains weak models one after another, each on the errors of the others, which lowers bias."</p></details>
+<details class="more"><summary>Would you trust the feature importances of a forest?</summary>
+<p>"As a first hint. The built-in importance favours features with many different values and is split among related ones. I check it with permutation importance on a validation set: how much worse does the score get if I shuffle one column?"</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

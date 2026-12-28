@@ -1,0 +1,118 @@
+<!-- Sources: lecture Machine Learning for Natural Language Processing (week 8), slides week 2 feature extraction; scikit-learn user guide 7.2. Texts own. -->
+<section id="count">
+<h2>Texts become tables</h2>
+<h3 id="bag">CountVectorizer</h3>
+<p>A model needs numbers. The simplest way: each word gets a column, each text a row, and the cell says how often the word occurs. The order of the words is lost, so it is called a bag of words.</p>
+<pre data-py><code>from sklearn.feature_extraction.text import CountVectorizer
+T = ['The bike is red', 'A red bike, a fast bike!', 'Is it fast?']
+v = CountVectorizer()
+X = v.fit_transform(T)
+print(v.get_feature_names_out().tolist())
+print(X.toarray())
+print(v.transform(['The blue bike is new']).toarray(), v.vocabulary_['red'])</code></pre>
+<pre class="out"><code>['bike', 'fast', 'is', 'it', 'red', 'the']
+[[1 0 1 0 1 1]
+ [2 1 0 0 1 0]
+ [0 1 1 1 0 0]]
+[[1 0 1 0 0 1]] 4</code></pre>
+<p>What happened on the way:</p>
+<ul><li>All words are written in small letters (<code>lowercase=True</code>).</li>
+<li>Punctuation is a border, and <b>words with a single letter disappear</b>, here "a". The default pattern wants two or more characters.</li>
+<li>The columns are in alphabetical order. <code>vocabulary_</code> gives the number of the column, not how often the word occurs.</li>
+<li>In <code>transform</code>, new words such as "blue" are left out without a message.</li>
+<li>The result is a sparse matrix, because nearly all cells are 0.</li></ul>
+{{M:bag}}
+<div class="demo" id="d-bag"><h4>Build the table</h4><p class="hint">Change the texts. Which words get a column?</p><div class="body"></div></div>
+{{Q:vocab}}
+<h3 id="set">Settings that change the columns</h3>
+<div class="scroll"><table><thead><tr><th>Setting</th><th>Effect</th></tr></thead><tbody>
+<tr><td><code>ngram_range=(1, 2)</code></td><td>single words and pairs of neighbours, so "not good" is its own column</td></tr>
+<tr><td><code>stop_words='english'</code></td><td>drops the, is, a and other frequent words</td></tr>
+<tr><td><code>min_df=2</code></td><td>drops words that occur in fewer than 2 <b>texts</b></td></tr>
+<tr><td><code>max_df=0.8</code></td><td>drops words that occur in more than 80 per cent of the texts</td></tr>
+<tr><td><code>max_features=1000</code></td><td>keeps the 1000 most frequent words</td></tr>
+<tr><td><code>binary=True</code></td><td>only 0 and 1</td></tr>
+</tbody></table></div>
+<p>A whole number counts texts, a decimal is a share. So <code>min_df=1</code> means one text and <code>min_df=1.0</code> means all texts.</p>
+{{M:set}}
+{{Q:ngram}}
+{{Q:mindf}}
+</section>
+
+<section id="tf">
+<h2>Rare words say more</h2>
+<h3 id="tfidf">TfidfVectorizer</h3>
+<p>A word that stands in every text does not help to tell them apart. TF-IDF multiplies the count by a weight that is larger for rare words.</p>
+<div class="key">$$\text{idf}(t)=\ln\frac{1+n}{1+\text{df}(t)}+1\qquad\text{tfidf}=\text{count}\cdot\text{idf}$$</div>
+<p>Here $n$ is the number of texts and $\text{df}(t)$ the number of texts with the word. Then every row is divided by its length, so that long and short texts can be compared. A word that is in every text has the weight 1, not 0.</p>
+<pre data-py><code>import numpy as np
+from sklearn.feature_extraction.text import TfidfVectorizer
+t = TfidfVectorizer()
+Z = t.fit_transform(T)
+print(dict(zip(t.get_feature_names_out().tolist(), t.idf_.round(2).tolist())))
+print(Z.toarray()[0].round(2), np.linalg.norm(Z.toarray(), axis=1).round(2))</code></pre>
+<pre class="out"><code>{'bike': 1.29, 'fast': 1.29, 'is': 1.29, 'it': 1.69, 'red': 1.29, 'the': 1.69}
+[0.46 0.   0.46 0.   0.46 0.6 ] [1. 1. 1.]</code></pre>
+<p><code>TfidfVectorizer</code> is the same as <code>CountVectorizer</code> followed by <code>TfidfTransformer</code>.</p>
+{{M:tfidf}}
+<div class="demo" id="d-idf"><h4>Rare or frequent?</h4><p class="hint">Move the number of texts that contain the word.</p><div class="body"></div></div>
+{{Q:idf}}
+<h3 id="pipe">Into a pipeline</h3>
+<pre data-py><code>from sklearn.pipeline import make_pipeline
+from sklearn.naive_bayes import MultinomialNB
+M = ['cheap pills now', 'win money now', 'cheap money win', 'lunch at noon', 'see you at lunch', 'notes from the meeting']
+y = ['spam', 'spam', 'spam', 'ok', 'ok', 'ok']
+m = make_pipeline(CountVectorizer(), MultinomialNB()).fit(M, y)
+print(m.predict(['cheap lunch at the office', 'win win win']))</code></pre>
+<pre class="out"><code>['ok' 'spam']</code></pre>
+<p>Give the vectorizer a list of texts or one column of a table, <code>df['text']</code>. With <code>df[['text']]</code> it sees a table and reads only the column name as text. In a <code>ColumnTransformer</code> write the column as <code>'text'</code>, without a list.</p>
+{{M:pipe}}
+{{Q:pipe}}
+<h3 id="clean2">Cleaning, and its limits</h3>
+<p>Stemming cuts endings: "rides", "riding" become "rid". Lemmatising finds the basic form with a dictionary: "better" becomes "good". Both make the table smaller. They come from libraries such as NLTK and spaCy, not from scikit-learn. Always test whether cleaning helps. If you drop "not" as a stop word, "not good" and "good" look the same.</p>
+<adv><h3 id="embed">Words with a meaning</h3>
+<p>In a bag of words, "car" and "automobile" are as different as "car" and "soup". Embeddings give every word or text a short list of numbers, learned so that similar meanings lie close together. Language models produce such vectors for whole sentences. You can feed them into <code>LogisticRegression</code> like any other features.</p></adv>
+</section>
+
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-t1"><h4>Texts on paper</h4><p class="hint">Write down the alphabetical word list first.</p><div class="body"></div></div>
+<h3 id="p-pairs">Count the columns</h3>
+<p>Texts: "red bike", "red red car", "fast red bike". How many columns has <code>CountVectorizer(ngram_range=(1, 2))</code>?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Words: bike, car, fast, red. That is 4.</li><li>Pairs: red bike, red red, red car, fast red. "red bike" occurs twice and counts once. That is 4.</li><li>Together 8 columns.</li></ol></details>
+{{Q:p_pairs}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Why TF-IDF and not simple counts?</summary>
+<p>"Frequent words such as 'the' dominate the counts although they say nothing about the topic. TF-IDF lowers their weight and makes long and short texts comparable. For Naive Bayes plain counts are often as good, so I test both."</p></details>
+<details class="more"><summary>When do bags of words fail?</summary>
+<p>"When order or meaning matters: 'dog bites man', irony, synonyms. Pairs of words help a little. Beyond that I would take embeddings from a pretrained model."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

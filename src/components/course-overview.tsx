@@ -184,15 +184,12 @@ export function CourseOverview({ course, flat, notes, topics, questionWeeks, has
                         return <span key={i} className="relative h-1.5 max-w-6 flex-1 overflow-hidden rounded-full bg-line"><span className="absolute inset-y-0 left-0 bg-accent" style={{ width: `${fill * 100}%` }} /></span>;
                       })}
                     </span>
-                    {chapters.length > 0 && notes && (
+                    {chapters.length > 0 && notes && quiz.total > 0 && (
                       <p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
-                        {quiz.total > 0 && (
-                          <span className="flex items-center gap-2">
-                            <span className="bar-track inline-block h-1.5 w-16 shrink-0 align-middle"><span className="bar-fill block" style={{ width: `${Math.round((quiz.done / quiz.total) * 100)}%` }} /></span>
-                            {quiz.done} of {quiz.total} questions solved
-                          </span>
-                        )}
-                        <span>{readMinutes} of 10 min read</span>
+                        <span className="flex items-center gap-2">
+                          <span className="bar-track inline-block h-1.5 w-16 shrink-0 align-middle"><span className="bar-fill block" style={{ width: `${Math.round((quiz.done / quiz.total) * 100)}%` }} /></span>
+                          {quiz.done} of {quiz.total} questions solved
+                        </span>
                       </p>
                     )}
                   </div>

@@ -206,7 +206,7 @@ export function Navbar({ courseSections, linkSections }: { courseSections: NavSe
   const compact = /^\/courses\/[^/]+\/?$/.test(path);
   const homeWide = path === "/" || path === "";
   useEffect(() => {
-    document.documentElement.style.setProperty("--nav-h", compact ? "3rem" : "4.25rem");
+    document.documentElement.style.setProperty("--nav-h", compact ? "3rem" : "3.5rem");
     (window as unknown as { __companionCompact?: boolean }).__companionCompact = compact;
     window.dispatchEvent(new CustomEvent("companion-compact", { detail: compact }));
     if (compact) { setMenu(false); }
@@ -251,15 +251,15 @@ export function Navbar({ courseSections, linkSections }: { courseSections: NavSe
 
   return (
     <header className="sticky top-0 z-40 border-b-2 border-accent/40 bg-bar shadow-sm">
-      <div className={`mx-auto flex items-center gap-1 sm:gap-3 ${compact ? "h-12 max-w-6xl px-3 sm:px-6 xl:max-w-[80rem]" : homeWide ? "h-[4.25rem] max-w-[1680px] px-2 sm:px-8 xl:px-12" : "h-[4.25rem] max-w-[84rem] px-2 sm:px-6"}`}>
+      <div className={`mx-auto flex items-center gap-1 sm:gap-3 ${compact ? "h-12 max-w-6xl px-3 sm:px-6 xl:max-w-[80rem]" : homeWide ? "h-[3.5rem] max-w-[1680px] px-2 sm:px-8 xl:px-12" : "h-[3.5rem] max-w-[84rem] px-2 sm:px-6"}`}>
         {compact ? (
           <CourseCrumbs />
         ) : null}
         {compact && <div id="nav-course-slot" className="flex min-w-0 flex-1 items-center" />}
         {compact ? null : (
           <Link href="/" aria-label="IITMBS, home" className="flex min-w-0 flex-1 items-center lg:flex-none">
-            <img src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/logo.png`} alt="IITMBS" className="h-11 w-56 max-w-full object-contain object-left dark:hidden sm:h-12 lg:w-32 min-[1440px]:w-56" />
-            <img src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/logo-dark.png`} alt="IITMBS" loading="lazy" className="hidden h-11 w-56 max-w-full object-contain object-left dark:block sm:h-12 lg:w-32 min-[1440px]:w-56" />
+            <img src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/logo.png`} alt="IITMBS" className="h-9 w-44 max-w-full object-contain object-left dark:hidden sm:h-10 lg:w-28 min-[1440px]:w-56" />
+            <img src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/logo-dark.png`} alt="IITMBS" loading="lazy" className="hidden h-9 w-44 max-w-full object-contain object-left dark:block sm:h-10 lg:w-28 min-[1440px]:w-56" />
           </Link>
         )}
         <nav className={`hidden shrink-0 items-center gap-0.5 ${compact ? "" : "lg:flex"}`}>
@@ -312,13 +312,13 @@ export function Navbar({ courseSections, linkSections }: { courseSections: NavSe
           ) : (
             <button type="button" onClick={signIn} className={`rounded-full bg-accent py-1.5 text-sm shadow-sm ${compact ? "px-2 sm:px-4" : "min-h-11 whitespace-nowrap px-2.5 sm:px-4"}`} style={{ color: "var(--on-accent)" }}>Sign in</button>
           ))}
-          <button type="button" className={`grid size-11 place-items-center rounded-md hover:bg-hover lg:hidden ${compact ? "hidden" : ""}`} aria-label="Menu" aria-expanded={mobile} onClick={() => { setOpen(null); setMobile((v) => !v); }}>
-            {mobile ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          <button type="button" className={`grid size-10 place-items-center rounded-full border border-line bg-surface text-ink shadow-sm transition-colors hover:bg-hover active:scale-95 lg:hidden ${compact ? "hidden" : ""}`} aria-label="Menu" aria-expanded={mobile} onClick={() => { setOpen(null); setMobile((v) => !v); }}>
+            {mobile ? <X className="h-[18px] w-[18px]" /> : <Menu className="h-[18px] w-[18px]" />}
           </button>
         </div>
       </div>
       {mobile && !compact && (
-        <nav aria-label="Mobile navigation" className="max-h-[calc(100dvh-4.25rem)] overflow-y-auto overscroll-contain border-t border-line bg-bar px-3 py-2 lg:hidden">
+        <nav aria-label="Mobile navigation" className="max-h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain border-t-2 border-accent/40 bg-bar/95 px-3 pb-4 pt-3 shadow-[0_18px_40px_-12px_rgba(0,0,0,0.35)] backdrop-blur-md lg:hidden">
           {user && <Link href="/dashboard" aria-current={current(path, "/dashboard") ? "page" : undefined} className={`block rounded-lg px-2 py-2.5 text-[15px] ${current(path, "/dashboard") ? "font-medium text-accent" : "text-ink hover:bg-hover"}`} onClick={() => setMobile(false)}>My dashboard</Link>}
           {sectionNav(sectionMenus[0], true)}
           <Link href="/practice" aria-current={current(path, "/practice") ? "page" : undefined} className={`block rounded-lg px-2 py-2.5 text-[15px] ${current(path, "/practice") ? "font-medium text-accent" : "text-ink hover:bg-hover"}`} onClick={() => setMobile(false)}>PYQ practice</Link>

@@ -137,6 +137,30 @@
         "After the three inserts the table holds (1, Amit, 80), (2, Neha, 90), (3, Ravi, 70). The UPDATE adds 10 to marks below 85, so Amit becomes 90 and Ravi becomes 80, while Neha stays at 90 because 90 is not below 85.",
         "The DELETE removes every row with name 'Neha', which deletes roll_no 2. The final INSERT then adds (4, Neha, 95). The table is now roll_no 1 Amit 90, roll_no 3 Ravi 80, roll_no 4 Neha 95, which matches the first option."
       ]
+    },
+    "cs2001-2025-t2-quiz1-na-q34": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "Translate each TRC into a DRC by matching the tuple variables to the attribute order of each relation (auto_parts: pid, pname, color; auto_suppliers: sid, sname, location; catalog: pid, sid, price), and check that every join condition between relations appears in the DRC.",
+        "TRC 1 finds sids of Mumbai suppliers and pnames of parts they sell at price 5000, with the joins s.sid = c.sid and p.pid = c.pid. Only DRC e has the full join conditions (m = a and p = b) with the Mumbai and 5000 filters; DRC g has the same shape but no join conditions, so it is a cross product and wrong.",
+        "TRC 2 lists pids of parts named 'Suspension' that appear in a 5000-price catalog entry, which is DRC a (with d giving the same result). TRC 3 lists supplier names of suppliers offering Suspension at 5000, which needs all three relations joined; DRC f has the full joins, while h omits them. TRC 4 lists sids of Mumbai suppliers with a 5000-price catalog entry, which is DRC b; c omits the join p = b, so it is wrong.",
+        "Only option b (1-e, 2-a, 3-f, 4-b) matches all four translations. Option a fails at TRC 4 because DRC c drops the link between the supplier sid and the catalog sid."
+      ]
+    },
+    "cs2001-2025-t2-quiz1-na-q44": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "100",
+      "value": "99",
+      "steps": [
+        "A RIGHT OUTER JOIN keeps every row of the right table (designation) and adds the matching employee rows. Each designation row appears once per matching employee, or once with NULLs if it has no match.",
+        "Minimum: if no employee has a matching desgID (for example all employees have NULL desgID, which the foreign key allows), every one of the 6 designation rows still appears once, giving 6 rows. No query result can have fewer than 6 rows.",
+        "Maximum: every employee matches exactly one designation (desgID is the primary key of designation). Put all 100 employees under one designation and the other 5 designations each contribute one NULL-padded row, giving 100 + 5 = 105 rows. No arrangement gives more, since a designation with no employees contributes 1 row and the employees contribute at most 100.",
+        "The difference is 105 - 6 = 99."
+      ]
     }
   }
 }

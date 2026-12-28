@@ -235,6 +235,21 @@
         "Here the inlier ratio is w = 5/20 = 0.25 and n = 2, so w^n = 0.0625 and each draw fails to be all inliers with probability 0.9375.",
         "Over k = 2 time steps the probability of never selecting an all-inlier set is 0.9375^2, which is about 0.879. This is closest to option 0.87, and it is clearly not 0.93 (that is the single-step value), 0.2, or 0."
       ]
+    },
+    "da5006-2024-t2-quiz1-na-q85": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "Recall how the bilateral filter weights its neighbours. Each neighbour gets a weight that is the product of a spatial Gaussian (distance from the centre pixel) and a range Gaussian (difference in intensity from the centre pixel).",
+        "The range Gaussian makes neighbours with a large intensity difference get a very small weight, but that weight is never set to zero. So every neighbour still contributes to the weighted average, and no pixel is hard-rejected by a threshold.",
+        "Therefore the statement that bilateral filtering does not reject pixels whose values differ too much from the centre value is true. The FALSE option is wrong because it would only be correct if the filter used a hard cut-off that discards such pixels, which it does not."
+      ]
     }
   }
 }

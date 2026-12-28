@@ -618,6 +618,49 @@
         "Options a, b, c and d each match one of these standard disclosure-risk categories, so each one belongs in the classification.",
         "\"Non identifying attributes\" in option e is not a separate category in this scheme. Its meaning overlaps with the insensitive attributes in option d, and the risk-based categories are identifying, quasi-identifying, sensitive and insensitive, so option e is the one that does not belong."
       ]
+    },
+    "se2002-2023-t1-endterm-fn-q159": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "The Excel Azure Machine Learning plugin calls a deployed Azure ML web service, such as a sentiment analysis model, and returns the model's results as columns in the spreadsheet. So the question is which pair of output columns that service returns.",
+        "For a text sentiment model, the service returns a sentiment result (the predicted sentiment label, such as positive or negative) and a numeric score that gives the model's confidence in that result.",
+        "Option c, Sentiment and Score, matches these two outputs. Option a's Percentage and option b's Percentage are not returned as separate outputs, and option d's Labels is not paired with Score in this plugin. Option c is therefore the answer."
+      ]
+    },
+    "se2002-2023-t1-endterm-fn-q162": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "d"
+      ],
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "Look for the option that describes a feature Comicgen does not offer. The features of Comicgen are creating comics from a typed story, choosing and customising characters with their emotions and poses, and producing a comic as output.",
+        "Options a, b and d all describe features of Comicgen: it creates comic characters, lets you customise characters with emotions and poses, and turns a typed data story into a comic.",
+        "Option c is the odd one out. Comicgen is a standalone comic-generating tool and is not integrated into Google Sheets or Excel, so it cannot be used inside a spreadsheet to narrate data stories.",
+        "Therefore the answer is option c: Comicgen can be easily integrated into Google Sheets or Excel to narrate your data stories."
+      ]
+    },
+    "se2002-2023-t1-endterm-fn-q193": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "d"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "Web scraping in Excel is done by importing a web page as a query, which Excel stores as a data connection. So the question is asking which listed feature handles external data sources such as web pages.",
+        "The Data Analysis Toolpak is an add-in for statistical analysis, such as regression and descriptive statistics. It has nothing to do with importing data from the web.",
+        "Data Validation only restricts what a user can type into a cell, such as a drop-down list or a number range. It does not fetch any data from outside the workbook.",
+        "The Connections feature (Data tab, Queries & Connections) manages links to external data, including web queries created with Get Data > From Web. So the correct answer is option b, Connections."
+      ]
     }
   }
 }

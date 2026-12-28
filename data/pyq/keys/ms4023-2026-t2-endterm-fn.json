@@ -373,6 +373,95 @@
         "When the votes go in a hat, player 2 cannot see player 1's vote, so player 2's two decision nodes (after yes and after no) form one information set. Player 3 likewise cannot see the votes of players 1 and 2, so player 3's nodes across all four vote histories form one information set.",
         "Only the root (player 1's decision) is a singleton information set that starts a subgame, and it is the whole game. Every other candidate start is split from its information set, so it cannot begin a subgame. The count is therefore 1, which matches option a, not 4, 7 or 16."
       ]
+    },
+    "ms4023-2026-t2-endterm-fn-q35": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "150",
+      "value": "50",
+      "steps": [
+        "In this market game, a coalition can earn value only by pairing a seller with a buyer. The surplus from one trade is the buyer's worth minus the seller's worth, which is 150 - 100 = 50 per matched pair.",
+        "The coalition {1,4} contains one seller (player 1, who values his good at $100) and one buyer (player 4, who values the good at $150). Only one trade is possible inside this coalition.",
+        "So v(1,4) = 150 - 100 = 50."
+      ]
+    },
+    "ms4023-2026-t2-endterm-fn-q37": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "150",
+      "value": "50",
+      "steps": [
+        "In the coalition function of this market game, a coalition is worth the total surplus its members can create by trading among themselves, which is the buyer's value minus the seller's value for each matched seller-buyer pair.",
+        "The coalition {2,4} contains one potential seller (player 2) and one potential buyer (player 4), so at most one trade is possible within it. Players 1 and 3 are not in the coalition, so no other trade counts.",
+        "The surplus from that single trade is 150 - 100 = 50, so v(2,4) = 50."
+      ]
+    },
+    "ms4023-2026-t2-endterm-fn-q34": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "150",
+      "value": "50",
+      "steps": [
+        "In this market game, a coalition can only earn value by pairing a seller with a buyer, and the value of a pair is the buyer's worth minus the seller's worth. Coalitions with only sellers or only buyers earn 0.",
+        "The coalition {1,3} contains seller 1 (good worth 100 to him) and buyer 3 (good worth 150 to him), so it can complete one trade.",
+        "The gain from this single trade is 150 - 100 = 50, so v(1,3) = 50."
+      ]
+    },
+    "ms4023-2026-t2-endterm-fn-q36": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "150",
+      "value": "50",
+      "steps": [
+        "In the coalition function form, v(S) is the most value a coalition S can secure using only its own members. Here a trade between a seller and a buyer creates value equal to the buyer's worth minus the seller's worth.",
+        "Coalition {2,3} contains one potential seller (player 2) and one potential buyer (player 3). Player 2's good is worth 100 to him and player 3 values a good at 150, so a single trade within this coalition creates 150 - 100 = 50.",
+        "No larger gain is possible inside {2,3} since it has only one good and one buyer, so v(2,3) = 50."
+      ]
+    },
+    "ms4023-2026-t2-endterm-fn-q39": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "250",
+      "value": "50",
+      "steps": [
+        "In this market game, a coalition can only earn value by pairing a seller with a buyer, and each completed trade is worth the buyer's value minus the seller's value, which is 150 - 100 = 50 per pair.",
+        "The coalition {1,2,3} contains two sellers (players 1 and 2) and only one buyer (player 3), so at most one seller-buyer pair can trade.",
+        "Since only one trade is possible and each trade is worth 50, the coalition function value is v(1,2,3) = 50."
+      ]
+    },
+    "ms4023-2026-t2-endterm-fn-q40": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "150",
+      "value": "50",
+      "steps": [
+        "In coalition function form, the worth v(S) of a coalition S is the most surplus its members can create by trading among themselves. Each trade pairs one seller with one buyer and creates surplus equal to the buyer's worth minus the seller's worth.",
+        "Coalition {2,3,4} contains one seller (player 2, good worth 100 to him) and two buyers (players 3 and 4, each worth 150 to them). Each buyer wants only one good, and there is only one good available inside this coalition.",
+        "So at most one trade can happen, and it must be between player 2 and one of the buyers. That trade creates a surplus of 150 - 100 = 50. Having two buyers does not add value, since there is no second good to sell.",
+        "Therefore v(2,3,4) = 50."
+      ]
+    },
+    "ms4023-2026-t2-endterm-fn-q41": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "150",
+      "value": "50",
+      "steps": [
+        "In this market game, a coalition can only create value by pairing a seller with a buyer, and each completed trade is worth the buyer's valuation minus the seller's valuation, which is 150 - 100 = 50 dollars per pair.",
+        "The coalition {1,3,4} contains one seller (player 1) and two buyers (players 3 and 4). Since the single good can be sold to only one buyer, only one trade is possible.",
+        "So v(1,3,4) = 50 dollars, because only one seller-buyer pair can trade, and the second buyer adds nothing."
+      ]
+    },
+    "ms4023-2026-t2-endterm-fn-q42": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "300",
+      "value": "100",
+      "steps": [
+        "In a market game the value of a coalition is the largest total gain its members can create by trading among themselves. Each trade pairs one seller with one buyer, and the gain from one trade is the buyer's worth minus the seller's worth.",
+        "For the grand coalition (1,2,3,4), the two sellers and two buyers can form two pairs. Each pair gains 150 - 100 = 50, which is the surplus from one trade.",
+        "Two pairs give a total gain of 2 x 50 = 100, which is also the most any arrangement can achieve since there are only two goods to sell. So v(1,2,3,4) = 100."
+      ]
     }
   }
 }

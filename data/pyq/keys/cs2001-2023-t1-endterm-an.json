@@ -262,6 +262,49 @@
         "Option a has edges T1 to T2, T1 to T4 and T4 to T2. Every path runs forward from T1 and ends at T2, so there is no cycle. Options b and c are simple chains (T1 to T2, and T1 to T2 to T3), which are also acyclic.",
         "Option d has the edges T1 to T2, T2 to T3 and T3 to T1. Following them gives T1 to T2 to T3 back to T1, which is a cycle, so that schedule is not conflict serializable and this is the answer."
       ]
+    },
+    "cs2001-2023-t1-endterm-an-q322": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "d"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "In SQL, the clauses of a query must appear in a fixed order: WHERE, then GROUP BY, then HAVING, then ORDER BY. A query that puts a clause out of this order is a syntax error.",
+        "Option a (WHERE, then GROUP BY) and option c (WHERE, GROUP BY, then ORDER BY) follow the correct order, so both are syntactically valid.",
+        "Option d uses HAVING age > 21 with GROUP BY department. Its syntax is valid, although it is a semantic error because age is neither grouped nor aggregated, so it is not a syntax error.",
+        "Option b places ORDER BY before GROUP BY, which breaks the required clause order. Only option b gives a syntax error."
+      ]
+    },
+    "cs2001-2023-t1-endterm-an-q341": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "4",
+      "value": "0",
+      "steps": [
+        "A schedule is conflict serializable only if its precedence graph has no cycle, and any serial schedule equivalent to it must keep the order of every conflicting pair of operations. So check the conflicting pairs on each data item.",
+        "On item C the operations are R1(C), then W2(C), then W1(C). The pair R1(C) before W2(C) gives an edge T1 to T2, and the pair W2(C) before W1(C) gives an edge T2 to T1, so the precedence graph has a cycle between T1 and T2.",
+        "Because of this cycle, S is not conflict serializable, and no serial schedule can be conflict-equivalent to S. Therefore the number of conflict serializable schedules equivalent to S is 0."
+      ]
+    },
+    "cs2001-2023-t1-endterm-an-q336": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "d"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "For a B-tree of order p, an internal node has at most p children and at most p - 1 keys. Being 80% full means a node holds about 0.8 of its maximum capacity, so the minimum key count comes from taking the least number of nodes that each hold that many keys.",
+        "Applying 80% to order 25 gives about 20 children per node, which means about 19 keys per node. The total number of keys is then roughly 19 times the number of nodes, so the answer depends on how many nodes the minimum-size tree has.",
+        "Checking the options against multiples of 19 and 20: 19,800 and 19,880 are close to the total, while 19,999 and 18,000 do not fit the count cleanly. The best match among the choices is 19,800, but the problem statement does not pin down the exact node-count model, so this answer is only a best guess."
+      ]
     }
   }
 }

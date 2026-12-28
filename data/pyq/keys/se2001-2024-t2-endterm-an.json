@@ -163,6 +163,36 @@
         "Option d is wrong because it runs grep and sort before sed 1d, so sed deletes the top-ranked process rather than the header line. The header is never removed, and the wrong process can be chosen.",
         "Option b is correct: sed 1d removes the header, sort -k10,10 -rn sorts TIME numerically from largest to smallest, grep -v '^root\\b' removes root-owned processes, head -1 keeps the top entry, and awk prints its PID for kill."
       ]
+    },
+    "se2001-2024-t2-endterm-an-q398": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "A rule with no pattern runs once for every input line, and print lists its items in the order written, so the length must come first in the list to appear at the start of the line.",
+        "Options a and d print the whole line first and put the length at the end, while option b prints only the first field $1 followed by the length. None of these puts the length at the start of each line.",
+        "Option c puts the length first, but its code sits in an END block, which runs once after all input is read. It prints only the last line's length and content, not every line.",
+        "So no option is correct. The right command would be awk '{print length($0), $0}' data.txt, which is not listed. Option c is the closest, but it is marked as not fitting."
+      ]
+    },
+    "se2001-2024-t2-endterm-an-q409": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "d"
+      ],
+      "optionIds": [
+        "a",
+        "c"
+      ],
+      "steps": [
+        "The desired output is each package name joined to its architecture by a colon, such as nginx-core:amd64. So the pattern must match a run of letters, digits and hyphens, then a colon, then letters or digits, and grep -o prints only those matched parts.",
+        "Package names such as nginx-core and libnginx-mod-http-lua contain hyphens, so a pattern that leaves the hyphen out of the name part cannot produce the full name. Option b uses [[:alnum:]]+ before the colon, which would print only lua:amd64 and core:amd64, and option d uses [a-zA-Z0-9]* with no hyphen, which fails in the same way.",
+        "Option a uses grep -oE with [[:alnum:]-]+:[[:alnum:]]+, and option c uses a basic-regex pattern whose name part includes the hyphen. Both match nginx-core:amd64 and libnginx-mod-http-lua:amd64 in full, and the timestamps and version strings contain no colon, so they are not printed.",
+        "Options a and c both give the four desired lines, so they are the correct answers."
+      ]
     }
   }
 }

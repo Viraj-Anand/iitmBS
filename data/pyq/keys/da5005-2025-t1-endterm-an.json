@@ -240,6 +240,66 @@
         "Multiplying in the order A1 times A2, the row 2 of A1 is [0.1, 0.7] and the column 1 of A2 is [0.5, 0.3]. So the entry is 0.1 x 0.5 + 0.7 x 0.3 = 0.05 + 0.21 = 0.26.",
         "The other order, A2 times A1, gives 0.18 for this entry, which is not among the options, so the 0.26 from A1 times A2 is the intended result. The answer is option d, 0.26."
       ]
+    },
+    "da5005-2025-t1-endterm-an-q153": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b",
+        "d"
+      ],
+      "optionIds": [
+        "a",
+        "b"
+      ],
+      "steps": [
+        "Recall the core architectural and training differences: BERT is an encoder-only model trained with masked language modelling, GPT is a decoder-only model trained autoregressively with causal (next-token) prediction, and the original transformer is an encoder-decoder model.",
+        "Option a is correct: BERT reads the whole sentence in both directions at once, while GPT predicts each token from the tokens before it, so it is autoregressive.",
+        "Option b is correct: BERT hides random tokens and predicts them from context (MLM), while GPT predicts the next token given only the left context (CLM).",
+        "Options c and d are wrong. The standard transformer uses an encoder-decoder design, not encoder-only, and BERT is encoder-only, not decoder-only. BERT is not defined by training for sentence embeddings; its pretraining objectives are MLM and next sentence prediction, so the statement misdescribes it."
+      ]
+    },
+    "da5005-2025-t1-endterm-an-q157": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "d"
+      ],
+      "optionIds": [
+        "a",
+        "b"
+      ],
+      "steps": [
+        "A RAG pipeline has two essential parts: a retriever that finds relevant documents for the query, and a generator (a language model) that writes the answer conditioned on those documents.",
+        "Option a is correct: a retriever such as DPR that fetches relevant documents is the core retrieval component of RAG. Option b is also correct: some generator that produces the output sequence, such as a decoder-only transformer, is required.",
+        "Option c is wrong because BM25 is only one possible retriever. Sparse retrieval is not required, since dense retrievers like DPR are equally valid, so it cannot be called essential.",
+        "Option d is wrong because a BERT-based query encoder is just one implementation choice for dense retrieval. It is not a required component of every RAG pipeline. So the essential components are a and b."
+      ]
+    },
+    "da5005-2025-t1-endterm-an-q161": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "4",
+      "value": "6",
+      "steps": [
+        "In an arc-standard transition parser, every word must be pushed onto the stack by one SHIFT and must be attached to its head by exactly one LEFTARC or RIGHTARC, so a sentence of n words needs 2n operations.",
+        "The sentence \"I love coding\" has 3 words, and ROOT is not counted as a word, so 3 SHIFT operations are needed to move I, love and coding onto the stack.",
+        "Each of the 3 words also needs one arc: I attaches to love with LEFTARC, coding attaches to love with RIGHTARC, and love attaches to ROOT with a final RIGHTARC. That gives 3 arc operations.",
+        "Adding the 3 shifts and the 3 arcs gives 3 + 3 = 6 operations in total."
+      ]
+    },
+    "da5005-2025-t1-endterm-an-q166": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "162.5",
+      "value": "163.33",
+      "steps": [
+        "The Shapley value of a feature is its average marginal contribution over all orders in which the features can be added, where each coalition of the other features S gets weight |S|! (n-|S|-1)! / n! with n = 3.",
+        "For Discount, the marginal contributions are: alone against baseline 300 - 200 = 100 (weight 1/3); with Social Media Ads 450 - 280 = 170 (weight 1/6); with Email Campaigns 400 - 250 = 150 (weight 1/6); with both others 600 - 370 = 230 (weight 1/3).",
+        "Weighted sum: 100/3 + 170/6 + 150/6 + 230/3 = 980/6 = 490/3, which is about 163.33. The Shapley value of Discount is therefore approximately 163.33 dollars."
+      ]
     }
   }
 }

@@ -72,6 +72,50 @@
         "Processing an order from the supplier, and transporting that order from the supplier site to the plant, both rise with the number of orders placed, so they are ordering costs and are relevant. Carrying cost for holding items rises with the average inventory kept, so it is also relevant.",
         "The machine that broke and could not be returned is a sunk cost already incurred and unrelated to how much stock to order or hold, so it is the irrelevant cost. Answer: the option about the company's machine that broke and could not be returned."
       ]
+    },
+    "ms4001-2024-t2-quiz2-na-q164": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "17",
+      "value": "83.33",
+      "steps": [
+        "This is a Littlewood-type booking limit problem. Business seats (the higher fare) are protected for business demand, and the booking limit for economy is the 100 seats minus the protection level for business.",
+        "The protection level y for business satisfies P(business demand > y) = economy fare / business fare = 2500 / 7500 = 1/3.",
+        "For demand uniform on [10, 20], P(D > y) = (20 - y) / 10. Setting (20 - y)/10 = 1/3 gives y = 16.67 seats to protect for business.",
+        "The booking limit for economy is therefore 100 - 16.67 = 83.33, so about 83 economy seats can be sold."
+      ]
+    },
+    "ms4001-2024-t2-quiz2-na-q172": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "optionIds": [
+        "a",
+        "b",
+        "d"
+      ],
+      "steps": [
+        "The order-up-to level is the target stock level you want to reach after placing an order. It is built from expected demand over the replenishment period plus a buffer, so ask which quantities go into that sum.",
+        "The usual formula is order-up-to level = forecast demand over (lead time + review period) + safety stock. The sales forecast gives the demand, the lead time sets how long that demand must be covered, and the safety stock is added as the buffer.",
+        "On-hand inventory is not part of the level itself. It is used afterwards, when the order quantity is found by subtracting the current stock from the order-up-to level. So the correct inputs are the sales forecast, the lead time and the safety stock, which are options a, b and d."
+      ]
+    },
+    "ms4001-2024-t2-quiz2-na-q165": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "83",
+      "value": "16.67",
+      "steps": [
+        "Use Littlewood's rule: the protection level for the higher-fare (business) class is the number of seats y at which the chance that business demand exceeds y equals the ratio of the economy fare to the business fare, that is P(D_business > y) = 2500/7500 = 1/3.",
+        "Business demand is uniform on [10, 20], so P(D > y) = (20 - y)/10 for 10 ≤ y ≤ 20.",
+        "Set (20 - y)/10 = 1/3, which gives 20 - y = 10/3, so y = 16.67. Round to about 17 seats if whole seats are required.",
+        "The protection level is therefore about 16.67 seats (roughly 17) reserved for business passengers, so economy can sell at most the remaining 100 - 16.67 = 83.33 seats."
+      ]
     }
   }
 }

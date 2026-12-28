@@ -211,6 +211,17 @@
         "Output error: p - y = [0.27, 1 - 0.73] = [0.27, -0.27]. Backpropagate through W3 (rows [0, 1, 0] and [1, 1, 1]): the gradient at h2 is [-0.27, 0, -0.27]. Through the sigmoid of the first hidden-2 neuron, the gradient at a2_1 is -0.27 x 0.73 x 0.27, which is about -0.05.",
         "The gradient for w211 (first row, first column of W2) is the error at a2_1 times the input h1_1 = 0.5, giving about -0.05 x 0.5 = -0.03. So the gradient of the cross-entropy loss with respect to w211 is approximately -0.03."
       ]
+    },
+    "cs3004-2026-t3-quiz1-na-q15": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "8",
+      "value": "4",
+      "steps": [
+        "Use the standard construction for a Boolean function with a multilayer perceptron: each hidden perceptron is set up to fire for exactly one input pattern, and the output unit then combines the hidden units that fire.",
+        "The function f outputs 1 for exactly four input patterns: (1,0,0), (0,1,0), (0,0,1) and (1,1,1). Patterns where f is 0 need no hidden unit, because the output unit simply stays off for them.",
+        "So one hidden perceptron is needed for each of these four patterns, which gives 4 hidden perceptrons in total."
+      ]
     }
   }
 }

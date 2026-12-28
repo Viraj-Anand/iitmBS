@@ -151,6 +151,18 @@
         "The condition t2 <= 0 gives ((a0 + b0)/2) * ((a0 + b0)/2) - a0*b0 <= 0, which is the required path constraint.",
         "The same expression with > 0 is the path that returns t2 without abort. The other expressions miss the square or the division by 2, and use < in place of <=."
       ]
+    },
+    "cs3002-2025-t3-quiz2-na-q46": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "DART takes the path constraint of the current run, negates its last branch condition, and solves that for the next input. So first find the branch condition that the current run actually followed at LINE-1.",
+        "With a = 6 and b = 4: mean gives t1 = (6+4)/2 = 5, square gives 25, and t2 = 25 - 24 = 1. Since t2 <= 0 is false, the current run took the false branch, so its constraint is t2 > 0.",
+        "Symbolically, t2 = ((a+b)/2)*((a+b)/2) - a*b, so the current constraint is that expression > 0. Negating it gives the constraint for the next run: the expression <= 0, which means the next run takes LINE-1 (abort).",
+        "Option b is the negated form (a '< 0' constraint on the t2 expression), so it is the constraint DART generates for the next execution. Option a is the constraint of the current run, which was not negated."
+      ]
     }
   }
 }

@@ -234,6 +234,29 @@
         "Option d is also wrong because the distance-from-ideal-point objective is not part of this model, so it cannot be combined with the poorness-of-fit objective.",
         "The objective of the pair-wise judgment LP model is to minimize the total deviation, which is the poorness of fit between the judgments and the derived weights. So the correct answer is option a: Minimize the poorness of fit."
       ]
+    },
+    "ms2002-2024-t3-endterm-an-q426": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "In conjoint analysis, pairwise data only tells us which of two product profiles is preferred, so it gives ordering constraints on the part-worth utilities rather than a numeric score for each profile.",
+        "Such constraints are handled by setting up an optimization problem: choose the part-worths (which can take any continuous value) so that the preferred profile gets the higher total utility in as many pairs as possible, typically via a linear program.",
+        "The regression approach needs a numeric dependent variable such as ratings or scores for each profile, and the statistical option is too general to name a specific method, so neither fits pairwise order data as well.",
+        "Therefore the optimization approach (option a) is the one that can be used."
+      ]
+    },
+    "ms2002-2024-t3-endterm-an-q397": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "0.045",
+      "value": "0.08",
+      "steps": [
+        "The factory is unknown, so split the probability over the two factories using the total probability rule, and condition on the factory: P(defective) = P(A)·P(defective | A) + P(B)·P(defective | B), with P(A) = P(B) = 0.5.",
+        "The probability that the first radio is defective is 0.5 × 0.05 + 0.5 × 0.1 = 0.075. The probability that both radios are defective is 0.5 × 0.05² + 0.5 × 0.1² = 0.5 × (0.0025 + 0.01) = 0.00625, since the two radios come from the same factory and are independent given that factory.",
+        "The required conditional probability is P(second defective | first defective) = 0.00625 / 0.075 = 1/12 ≈ 0.0833. Rounded to two decimal places, the answer is 0.08."
+      ]
     }
   }
 }

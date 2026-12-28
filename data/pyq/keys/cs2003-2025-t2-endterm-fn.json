@@ -333,6 +333,49 @@
         "When print(funB()) runs, inner_wrapper first prints \"Wrapper function of funA\". It then calls the original funB twice, storing each result as \"I am from funB\", and returns the pair of strings as a tuple.",
         "The final print statement outputs that tuple, so the screen shows the wrapper line first and then ('I am from funB', 'I am from funB'). Option a is wrong because it puts the tuple before the wrapper message, and options c and d are wrong because they print the strings separately instead of as a tuple."
       ]
+    },
+    "cs2003-2025-t2-endterm-fn-q53": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "When a form uses method=\"get\", the browser appends each named field to the action URL as a query string, in the form name=value, joined by ampersands after a question mark.",
+        "Here the text input is named q, and the user types flask into it. The submit button has no name attribute, so it adds nothing to the URL.",
+        "The generated URL is therefore the action path followed by ?q=flask, which is /search?q=flask."
+      ]
+    },
+    "cs2003-2025-t2-endterm-fn-q72": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "d"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "The output \"1 passed, 3 deselected\" means the -m marker expression must select exactly one of the four tests in math_tests.py and skip the other three. Check which tests carry which markers: multiply_positive and multiply_negative are unit, divide_normal is integration, and complex_calculation is both slow and integration.",
+        "Running with -m \"slow and integration\" selects only test_complex_calculation, since it is the only test with both markers. Its check is divide(multiply(6, 7), 2) = 42 / 2 = 21.0, which passes.",
+        "The other options select the wrong number of tests. -m unit selects 2 tests, -m integration selects 2 tests, and -m \"not slow\" selects 3 tests and deselects 1. None of these gives 1 passed and 3 deselected, so only the option with \"slow and integration\" matches."
+      ]
+    },
+    "cs2003-2025-t2-endterm-fn-q64": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "d"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "When the remote branch has commits that your local branch does not have, git push refuses to update it, because it would not be a fast-forward. You must integrate the remote changes first.",
+        "Your teammate pushed just before you ran git push, so the remote now holds a commit your local repository has never fetched. git add and git commit only change your local history, so they do not bring that commit in.",
+        "git push does not merge automatically, so option b is wrong. git status only reports local working-tree changes and cannot show a remote conflict, so option c is wrong. Option d is good practice, but it describes what should have been done rather than the likely result of the commands as run.",
+        "The most likely outcome is that your push is rejected because the remote branch is ahead of your local branch, so option a is correct."
+      ]
     }
   }
 }

@@ -165,6 +165,44 @@
         "With T = 4X + 2Y and X, Y independent, Var(T) = 4^2 × Var(X) + 2^2 × Var(Y) = 16 × 9 + 4 × 2 = 144 + 8 = 152. The means (4 and 1) play no part in the variance.",
         "So Var(3T + 4) = 9 × 152 = 1368, which is option b. The tempting option a (1372) comes from using 3^2 on the constant 4 or mis-adding, and option c (456) is just 3 × 152, which wrongly uses 3 instead of 3^2."
       ]
+    },
+    "ma1004-2024-t3-quiz1-na-q148": {
+      "model": "claude-haiku-5-5",
+      "value": "0.025",
+      "steps": [
+        "Covariance is E[XY] minus E[X] times E[Y], so compute the three expectations from the joint PMF, using the marginals as a check (fX = 8/20, 8/20, 4/20 for X = 0, 1, 2; fY = 6/20, 7/20, 7/20 for Y = 0, 1, 2).",
+        "E[X] = 0(8/20) + 1(8/20) + 2(4/20) = 16/20 = 0.8, and E[Y] = 0(6/20) + 1(7/20) + 2(7/20) = 21/20 = 1.05.",
+        "Only the cells with both X and Y nonzero contribute to E[XY]: (1,1) gives 1/20, (1,2) gives 8/20, (2,1) gives 4/20, (2,2) gives 4/20, so E[XY] = 17/20 = 0.85.",
+        "Cov(X, Y) = 0.85 - 0.8 × 1.05 = 0.85 - 0.84 = 0.01, which to two decimal places is 0.01."
+      ]
+    },
+    "ma1004-2024-t3-quiz1-na-q132": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "The conditional pmf of Y given X = x is f(x, y) divided by the marginal pmf f_X(x), where f_X(x) is the sum of f(x, y) over all y in {0, 1, 2}.",
+        "Summing the joint pmf over y gives f_X(x) = [3x + 3(0 + 1 + 2)]/36 = (3x + 9)/36 = (x + 3)/12 for x in {0, 1, 2}.",
+        "Dividing: f(y | x) = [(x + 3y)/36] / [(x + 3)/12] = (x + 3y)/(3x + 9), for y in {0, 1, 2}. This is the expression in option a, and the other options do not match this ratio.",
+        "So the conditional distribution of Y given X = x is (x + 3y)/(3x + 9), which is option a."
+      ]
+    },
+    "ma1004-2024-t3-quiz1-na-q130": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "The attached pages are a standard reference sheet of PMFs, PDFs, CDFs, means, variances, and the Markov and Chebyshev inequalities. The question is about what role this attachment plays in the exam.",
+        "Option a says the useful data is mentioned above. That describes the sheet as material to use, but it does not say anything about whether the sheet is assessed.",
+        "Option b says the attachment is only for reference and not for evaluation. That matches the sheet's purpose: it lists formulas to consult, and no question is asked of its contents.",
+        "So option b is the better choice."
+      ]
     }
   }
 }

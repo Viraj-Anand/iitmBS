@@ -110,6 +110,29 @@
         "So the correct conclusion is a rejection, and it must be stated as a decision at the specified significance level. The option that says 'At the specified significance level, reject the null hypothesis and conclude that there is strong evidence that the data does not come from a population with a specified distribution' matches this rule.",
         "The options that say 'do not reject' (c and d) are wrong, because a statistic above the critical value leads to rejection, not non-rejection. Option a has the same rejection wording but leaves out the reference to the specified significance level, so it is the less complete statement. Option e is not needed because option b is correct."
       ]
+    },
+    "ms2002-2023-t1-quiz1-na-q232": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "3.5",
+      "value": "7.83",
+      "steps": [
+        "Treat each day as a bucket. For each day, the total sales (Product A plus Product B) should split equally between the FN and AN marketplaces under the uniform hypothesis, so the expected count for each marketplace is half the day's total.",
+        "For a day with FN total F and AN total N, the chi-square contribution is (F minus N) squared divided by (F plus N). Days where F equals N contribute 0, which applies to 01-01, 02-01, 05-01 and 08-01.",
+        "The non-zero contributions are: 03-01 gives 49/129 = 0.380; 04-01 gives 1/127 = 0.008; 06-01 gives 225/111 = 2.027; 07-01 gives 225/115 = 1.957; 09-01 gives 9/133 = 0.068; 10-01 gives 400/118 = 3.390.",
+        "Adding these contributions gives a total of about 7.83, which is the computed chi-square test statistic."
+      ]
+    },
+    "ms2002-2023-t1-quiz1-na-q231": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "123",
+      "value": "123.30",
+      "steps": [
+        "The expected total sales on a given day is the average of the combined Product A and Product B sales (FN and AN together) over the 10 days, since the daily total is spread across both marketplaces.",
+        "Product A sold 145 units in FN and 145 units in AN, giving 290. Product B sold 444 units in FN and 499 units in AN, giving 943. The grand total over the 10 days is 290 + 943 = 1233 units.",
+        "Dividing the 10-day total by 10 days gives 1233 / 10 = 123.3 units per day, which is 123.30 when rounded to two decimal places."
+      ]
     }
   }
 }

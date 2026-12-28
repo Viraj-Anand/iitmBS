@@ -290,6 +290,24 @@
         "Option c is false because Celery supports periodic scheduling through its Celery Beat scheduler, which sends tasks at set intervals or on a cron-like schedule.",
         "Option a is true because a Celery system can be configured with multiple brokers, for example for high availability or failover. Since option b and option c are false, option d ('All of these') cannot be correct, so the answer is option a only."
       ]
+    },
+    "cs2006-2023-t3-endterm-an-q127": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "c"
+      ],
+      "optionIds": [
+        "b",
+        "d"
+      ],
+      "steps": [
+        "The question asks which approaches fail to keep what the user sees in step with the actual system state at all times. Think about when each approach refreshes the displayed information compared with when the underlying data changes.",
+        "Periodic reloading of the page leaves the display stale between reloads, so a change on the server can be invisible to the user until the next reload. Pure static pages with all updates rendered from the server have the same problem: the page only shows the state as of the last server render, and nothing updates it in between.",
+        "Ajax requests on each UI change send every change to the server as it happens, and Vue reactive bindings update the displayed data as soon as the underlying data changes, so these two keep the display in sync at all times.",
+        "The answer is the periodic page reloading and the pure static pages with server-rendered updates, which are options b and d."
+      ]
     }
   }
 }

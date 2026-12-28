@@ -174,6 +174,17 @@
         "B-D (5) would close a cycle B-E-D, so skip it. B-C (6) connects C, which is the last vertex, so add it. That gives 4 edges for 5 vertices, as required.",
         "The minimum spanning tree uses edges 2, 3, 4 and 6, so its weight is 2 + 3 + 4 + 6 = 15."
       ]
+    },
+    "cs2002-2025-t2-quiz2-na-q19": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "Dijkstra's algorithm repeatedly settles the closest unsettled vertex and relaxes its outgoing edges. Read the edges with their arrow directions carefully, especially the weight-2 edge running from D to E.",
+        "From A: A to D costs 1 and A to B costs 2, so D = 1 and B = 2. From D, the edges D to C (2), D to E (2) and D to G (4) give C = 3, E = 3 and G = 5.",
+        "The last vertex F can be reached from C (3 + 5 = 8) or from G (5 + 1 = 6), so F = 6. B has no cheaper route to G or E, so the distances are A 0, B 2, C 3, D 1, E 3, F 6, G 5, which matches the second option."
+      ]
     }
   }
 }

@@ -141,6 +141,28 @@
         "For a binomial distribution with parameters n and p, the mean is n times p.",
         "Here n = 250 and p = 0.02, so the mean is 250 × 0.02 = 5. Option (3) gives this value, while (9) = 4 and (7) = 4.9 (the variance) are not the mean."
       ]
+    },
+    "ma1004-2026-t1-endterm-an-q7": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "1",
+      "value": "1",
+      "steps": [
+        "For a binomial distribution with n trials and success probability p, the standard deviation is the square root of n times p times (1 minus p), where q = 1 - p.",
+        "Here n = 250, p = 0.02 and q = 0.98, so the variance is 250 × 0.02 × 0.98 = 4.9. (The mean, n × p = 5, is a different quantity and belongs to blank B.)",
+        "The standard deviation is the square root of 4.9, which is about 2.214. So the correct option for blank C is 1."
+      ]
+    },
+    "ma1004-2026-t1-endterm-an-q9": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "0.183",
+      "value": "0.129",
+      "steps": [
+        "The significance level is the probability of rejecting H0 when H0 is true, so alpha = P(X > 7) for X ~ Binomial(250, 0.02). Under the normal approximation, X is taken as N(mu, sigma^2) with mu = np and sigma = sqrt(np(1-p)), and a continuity correction turns X > 7 into X > 7.5.",
+        "Here mu = 250 x 0.02 = 5 and sigma = sqrt(250 x 0.02 x 0.98) = sqrt(4.9) = 2.214. The continuity-corrected z-value is z = (7.5 - 5) / 2.214 = 1.129.",
+        "So alpha = P(Z > 1.129) = 1 - Phi(1.129), where Phi is the standard normal cumulative distribution function. From standard normal tables, Phi(1.129) is about 0.8706, so alpha is about 0.129. (Using z = 0.903 without the continuity correction would give a different value, so the correction is the intended approach.)"
+      ]
     }
   }
 }

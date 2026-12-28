@@ -345,6 +345,22 @@
         "Check the entries: the first column of A is multiplied by 2 and the second row by -3, so the (1,1) entry becomes 2a1, the (2,1) entry becomes -6a2, the (2,2) entry becomes -3b2, and the rest are unchanged. This matches B exactly.",
         "Use det(MAN) = det(M) det(A) det(N). Here det(M) = -3, det(A) = -3 and det(N) = 2, so det(B) = (-3)(-3)(2) = 18."
       ]
+    },
+    "ma1003-2025-t1-endterm-fn-q66": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "Three vectors in R^3 are linearly dependent exactly when the determinant of the matrix with those vectors as rows is zero, provided the three vectors are distinct. Note that a set collapses repeated elements, so a coincidence of two vectors must be checked separately.",
+        "For a = 0 the second and third vectors, (2, 0, 0) and (2, 0, 0), become equal. As a set, {(0, 0, 2), (2, 0, 0)} then has only two distinct vectors, which are independent, so a = 0 does not give a dependent set.",
+        "For a not equal to 0, the three vectors are distinct, and the determinant of the rows (0, -a^2, 2), (2, 0, a), (2, a, 0) equals -2a^3 + 4a = -2a(a^2 - 2). This is zero exactly when a^2 = 2, i.e. a = plus or minus the square root of 2, and these vectors are distinct.",
+        "So the required set is {a in R : a^2 = 2}, which is option b."
+      ]
     }
   }
 }

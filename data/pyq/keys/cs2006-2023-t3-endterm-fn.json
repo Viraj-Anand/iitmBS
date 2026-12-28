@@ -36,16 +36,21 @@
       ]
     },
     "cs2006-2023-t3-endterm-fn-q126": {
-      "optionIds": [
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
         "a",
-        "c",
         "d"
       ],
+      "optionIds": [
+        "a",
+        "c"
+      ],
       "steps": [
-        "Sending an Ajax request on each UI change writes the change to the system, or reads the system back, so the display does not drift.",
-        "Vue bindings update the DOM when the underlying data changes, so the displayed state follows that data.",
-        "When every update is rendered by the server, the page the user sees is produced from the system state.",
-        "A periodic reload leaves the page stale between reloads, so it does not keep the two in sync at all times."
+        "To keep the displayed state and the system state in sync at all times, every change must reach the other side immediately, with no window where they differ. Check each option against that requirement.",
+        "Sending an Ajax request on each UI change pushes the change to the server as it happens, so the server state matches what the user sees. Vue bindings that update data reactively make the displayed view change as soon as the underlying data changes, so the screen never lags the data.",
+        "Periodic reloading of the page leaves gaps between reloads, when the display can be stale. Pure static pages with updates rendered only from the server show nothing new until a full request is made, so they cannot stay in sync at all times.",
+        "Therefore the methods that keep the displayed and system state in sync at all times are: Ajax requests on each UI change, and Vue bindings to update data reactively."
       ]
     },
     "cs2006-2023-t3-endterm-fn-q128": {

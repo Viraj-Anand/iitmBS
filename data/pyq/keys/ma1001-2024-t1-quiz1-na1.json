@@ -137,6 +137,34 @@
         "Line L1 passes through (2, 0) and (0, -3), so its slope is (0 - (-3)) / (2 - 0) = 3/2. Line L2 passes through (-1, 0) and (0, 2), so its slope is (2 - 0) / (0 - (-1)) = 2.",
         "Substituting gives tan(theta) = |(2 - 3/2) / (1 + (3/2)(2))| = |(1/2) / 4| = 1/8, which matches option a, 1/8, while the other options (1/6, 3/8, 1/4) do not."
       ]
+    },
+    "ma1001-2024-t1-quiz1-na1-q30": {
+      "model": "claude-haiku-5-5",
+      "value": "2",
+      "steps": [
+        "The slope of y = Ax^2 + Bx + C at any x is dy/dx = 2Ax + B, so the slope at x = 3 is 6A + B and at x = 2 is 4A + B.",
+        "Using the given slopes, 6A + B = 16 and 4A + B = 12.",
+        "Subtracting the second equation from the first gives 2A = 4, so A = 2. (This also gives B = 4.)",
+        "The value of A is 2."
+      ]
+    },
+    "ma1001-2024-t1-quiz1-na1-q28": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "c"
+      ],
+      "optionIds": [
+        "b",
+        "c"
+      ],
+      "steps": [
+        "Read the graph carefully: a turning point is a local maximum or minimum, and a local minimum is a point where the curve changes from decreasing to increasing. Count these and check which intervals of x have the curve rising.",
+        "Local minima occur near x = -1.1, x = 0.9 and x = 2.7, so there are 3 local minima. Local maxima occur near x = -1.7, x = 0, and x = 1.6. Together that gives 6 turning points, not 5.",
+        "On the interval (3, infinity) the curve only goes up from its low point near x = 2.7 onwards, so p(x) is increasing there.",
+        "Neither x = -1 nor x = 1 is a zero of p (the curve is at about -0.4 at x = -1 and about -0.1 at x = 1), so the claim that their multiplicities must be the same is not supported by the graph and is rejected. The correct options are b and c."
+      ]
     }
   }
 }

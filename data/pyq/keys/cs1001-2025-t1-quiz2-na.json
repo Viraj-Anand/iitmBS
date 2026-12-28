@@ -116,6 +116,42 @@
         "In Option c, the replaced block resets L to an empty list after every row, so processWord always starts from an empty list and L holds only the distinct consonants of the current word. The condition length(L) >= 4 then counts nouns with at least 4 distinct consonants, which matches the statement.",
         "Option a is wrong because its reset of L sits inside the if, so L carries consonants across rows and the count does not measure one noun's distinct consonants. Option b is wrong because it counts distinct consonants, not distinct letters, which the statement gets wrong. So the correct answer is the statement in Option c."
       ]
+    },
+    "cs1001-2025-t1-quiz2-na-q8": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "b",
+        "d"
+      ],
+      "steps": [
+        "Check each line against what D should store: for each customer, a record with a set of visited shop names (keyed by shop name) and a set of purchased categories (keyed by category). Lines that build or fill these containers must match that structure.",
+        "Line 1 (D = {}) is fine, since D should be a dictionary keyed by customer name, and line 13 (foreach A in Y.ItemList) is fine because each item A is visited once. Line 10 is wrong: it creates \"Shop\" as an empty list [], but line 12 then uses a shop name string as the index, which a list does not accept. It should be an empty dictionary {}.",
+        "Line 14 is wrong: it stores each item's category under D[Y.CustomerName][\"Shop\"], but it should be stored under D[Y.CustomerName][\"Category\"], otherwise shops and categories get mixed together. So the mistakes are in Line 10 and Line 14."
+      ]
+    },
+    "cs1001-2025-t1-quiz2-na-q2": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "Look at what the attachment contains: sample tables (Scores, Words, Library, Olympics) and three sample Shopping Bills cards, which are the datasets a question set would draw on.",
+        "Option b claims the attachment is only background and is not used for evaluation. That conflicts with the purpose of giving sample records and their fields, which are meant to be read and used to answer questions.",
+        "Option a says the useful data is given above, which matches the attachment being the working data for the questions. So option a is the correct choice."
+      ]
+    },
+    "cs1001-2025-t1-quiz2-na-q10": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "b",
+        "c"
+      ],
+      "steps": [
+        "The dictionary gets its keys only from list M, starting at 0. Each index in P or C adds 1, but only if that index is already a key, so the value seqDict[n] equals 1 only when n is in M and is in exactly one of P or C.",
+        "Option a is wrong because a student with a key must be in M, so the student cannot be above average in Physics and Chemistry while not in Mathematics. Option d is wrong because a student in Physics and Chemistry but not Mathematics never gets a key, so the statement about any two subjects does not hold for the dictionary condition.",
+        "Option b fits: the student is in M and not in C, so the value is 1 only if the student is in P, which is consistent with the wording 'might have scored more than average in Physics' under the condition. Option c fits the same way with Chemistry in place of Physics: in M, in C, and not in P gives the value 1.",
+        "So the correct options are b and c."
+      ]
     }
   }
 }

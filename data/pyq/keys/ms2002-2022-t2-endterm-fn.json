@@ -239,6 +239,58 @@
         "The paper header names Diploma Level: Business Analytics, so the paper is for that subject. Whether you should write it depends only on your registration, which is shown on your hall ticket, not on the paper itself.",
         "Option a (Yes) is the intended answer: the notice is confirming that this is the Diploma Level Business Analytics paper, and a student who has checked the hall ticket and finds this subject listed should answer Yes. Option b (No) would only apply if the hall ticket lists a different subject."
       ]
+    },
+    "ms2002-2022-t2-endterm-fn-q143": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "c"
+      ],
+      "optionIds": [
+        "c",
+        "d"
+      ],
+      "steps": [
+        "A P-P plot or Q-Q plot shows points lying on the 45-degree line only when the data follows the reference distribution. Any mismatch in shape makes the points bend away from that line.",
+        "Here the data has a right tail, so it is not symmetric like the reference Symmetric Normal distribution. The points therefore cannot all lie on the 45-degree line in either plot, which rules out options a and b.",
+        "Options c and d say exactly this, that the points will not entirely fall on the 45-degree line in the P-P plot and in the Q-Q plot, so both are true.",
+        "Option e is false because the normal distribution is continuous, and P-P and Q-Q plots are valid for continuous distributions. The answer is c and d."
+      ]
+    },
+    "ms2002-2022-t2-endterm-fn-q146": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "c"
+      ],
+      "optionIds": [
+        "b",
+        "d"
+      ],
+      "steps": [
+        "The linear programming approach to conjoint analysis estimates part-worth utilities from consumer preference judgments, and it works with product attributes that take discrete levels (for example brand A, B or C, or low, medium, high price), each coded as a category.",
+        "The consumer choice data needed is pairwise comparison data: for each pair of product profiles, the consumer says which one is preferred. Each preference becomes a constraint that the utility of the preferred profile exceeds the other by at least a margin, and the LP minimises the total violation.",
+        "Ratings data is the input for the regression-style approach, not the LP approach, so option a is wrong. Continuous attribute values are not what the method expects, so option c is wrong.",
+        "So the correct options are b (consumer choice data is pairwise comparison) and d (attribute values are categorical)."
+      ]
+    },
+    "ms2002-2022-t2-endterm-fn-q150": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "Recall that the dual of a maximisation primal with less-than-or-equal constraints has one dual variable per primal constraint and one dual constraint per primal decision variable, so the dual has 2 decision variables and 3 constraints.",
+        "Because the primal has 2 constraints, the dual has exactly 2 decision variables. So the claims that the dual has three variables (option a) or four variables (option c) are both false.",
+        "Complementary slackness says a dual variable must be zero when its primal constraint has slack. Both constraints here are binding (zero slack), so this gives no requirement, and each dual variable may be zero or non-zero. So neither the claim that the first dual variable is non-zero (option b) nor the claim that the second is zero (option d) is forced.",
+        "No option is guaranteed to be correct. Option b is the closest fit, since it is the only one that matches the idea that binding constraints are the ones allowed to carry positive dual values, but it is not strictly implied."
+      ]
     }
   }
 }

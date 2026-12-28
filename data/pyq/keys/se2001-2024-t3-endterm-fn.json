@@ -166,6 +166,15 @@
         "The outer braces contain two comma-separated items: fol2 and {fol3,fol4}. The inner braces are expanded first, so {fol3,fol4} becomes fol3 and fol4, giving the list fol2, fol3, fol4 inside the outer braces.",
         "Attaching the prefix fol1/ to each item gives fol1/fol2, fol1/fol3 and fol1/fol4, printed in one line separated by spaces. This matches option a. Option e is wrong because it leaves the braces unexpanded, and options b, c and d wrongly group the items together."
       ]
+    },
+    "se2001-2024-t3-endterm-fn-q319": {
+      "model": "claude-haiku-5-5",
+      "value": "9",
+      "steps": [
+        "The key rule is that a command ending in & runs in the background, so the loop that launches it does not wait for it. Each print_pattern call prints three asterisks, one per iteration, with a 0.2 second sleep before each.",
+        "The second loop runs print_pattern three times, and each run is sent to the background. Each background run prints 3 asterisks, so the three runs together print 3 x 3 = 9 asterisks.",
+        "The final wait command makes the script pause until all background jobs finish, so all 9 asterisks from the second loop are printed by then. The 6 asterisks from the first loop are excluded, so the answer is 9."
+      ]
     }
   }
 }

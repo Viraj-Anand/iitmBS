@@ -35,13 +35,16 @@
       ]
     },
     "cs2006-2023-t2-endterm-fn-q371": {
+      "model": "claude-haiku-5-5",
       "optionIds": [
+        "a",
         "b"
       ],
       "steps": [
-        "Object.create(null) produces an object whose prototype is null, so a prototype link can be null.",
-        "It is therefore not true that every object has a prototype, and it is not true that a prototype cannot be null.",
-        "The correct statement is that the prototype of an object can be null."
+        "In JavaScript, every object has an internal [[Prototype]] link that points to another object, which is how property lookup walks up the prototype chain.",
+        "That link can be null. For example, Object.create(null) makes an object with no prototype, and the end of every prototype chain (Object.prototype) has a null prototype. So the statement that an object's prototype can be null is correct.",
+        "The statement that a prototype cannot be null is wrong, for the same reason: Object.create(null) and Object.prototype show that null is a valid prototype value.",
+        "The statement that every object has a prototype is correct as the normal rule, since each ordinary object is linked to a prototype such as Object.prototype. The 'None of these' option is therefore wrong, and the correct choices are the statements that every object has a prototype and that a prototype can be null."
       ]
     },
     "cs2006-2023-t2-endterm-fn-q372": {

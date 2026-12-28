@@ -142,6 +142,13 @@
       ]
     },
     "bt4002-2023-t1-endterm-an-q171": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b",
+        "c"
+      ],
       "optionIds": [
         "a",
         "b",
@@ -149,10 +156,10 @@
         "d"
       ],
       "steps": [
-        "Adding an L2 penalty on the trainable weights is weight decay.",
-        "Dropping edges at random during training is DropEdge, and masking node features is feature dropout.",
-        "Penalising differences between embeddings of adjacent nodes is Laplacian smoothing.",
-        "All four are used as regularisation for graph models."
+        "Regularization for graph models means any technique that reduces overfitting, either by penalising the loss with a term that constrains the parameters or embeddings, or by randomly perturbing the graph or its features during training.",
+        "Adding an L2 norm of the trainable parameters to the supervised loss is standard weight decay, so it is a valid regularizer. Randomly dropping edges during training (DropEdge) is a valid graph-specific regularizer, since it perturbs the structure the model sees.",
+        "Constraining neighbouring nodes to have similar embeddings is a graph smoothness regularizer, typically a Laplacian-style penalty that encourages connected nodes to stay close, so it is valid. Randomly masking node features during training is a feature-level augmentation that reduces reliance on any single feature, so it is also valid.",
+        "All four options are valid regularization approaches, so the answer is a, b, c and d."
       ]
     },
     "bt4002-2023-t1-endterm-an-q172": {
@@ -250,14 +257,19 @@
       ]
     },
     "bt4002-2023-t1-endterm-an-q189": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c"
+      ],
       "optionIds": [
         "b"
       ],
       "steps": [
-        "Genome assembly is posed on the de Bruijn graph so that an Eulerian path can be found in polynomial time, which is preferred to a Hamiltonian formulation.",
-        "A Hamiltonian path does visit every node exactly once, so the reason states a correct definition.",
-        "That definition does not explain the preference; the explanation is computational tractability.",
-        "Both statements are true, and the reason is not the explanation of the assertion."
+        "In genome assembly, reads are arranged in a de Bruijn graph, where the task is to traverse every edge (each k-mer overlap) exactly once. That is an Eulerian path problem, which can be solved in linear time, whereas finding a Hamiltonian path (visiting every node once) is NP-complete.",
+        "So the assertion is true: the Eulerian path approach is preferred over the Hamiltonian path approach for genome assembly.",
+        "The reason is also a true statement, since a Hamiltonian path is indeed defined as a path that passes through every node of a graph exactly once.",
+        "However, the reason does not explain why the Eulerian approach is preferred. It only defines a Hamiltonian path, and the real explanation (computational hardness and the edge-based formulation) is not given. So both statements are true but R is not the correct explanation of A, which is option b."
       ]
     },
     "bt4002-2023-t1-endterm-an-q152": {
@@ -437,6 +449,24 @@
         "The training data is a set of labelled graphs {(G_i, y_i)}, where each graph has node features and an adjacency structure. The objective is to learn a function that predicts the correct label for unseen graphs.",
         "The loss is usually cross-entropy, L = minus the sum over training graphs of log p(y_i | G_i), where the probabilities come from a softmax. Parameters are learned by gradient descent with backpropagation, adjusting the weights to reduce L.",
         "A GNN uses message passing: over several layers, each node aggregates its neighbours' features and updates its own state with a learnable function. A readout step (sum, mean or max pooling) then gives one graph embedding, which a softmax classifier maps to the label."
+      ]
+    },
+    "bt4002-2023-t1-endterm-an-q183": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b",
+        "c"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "Match each biological task to the graph learning task it is usually framed as: node classification, link prediction, or graph classification (or regression) on whole graphs, such as one graph per molecule.",
+        "Drug-drug interaction is about whether an edge exists between two drug nodes in a drug network, so it is link prediction, not binary graph classification. Protein interface prediction labels which residues or nodes lie on the interface, so it is node classification, not link prediction.",
+        "Drug-target binding affinity is a continuous value, so it is a regression task, not graph classification. Molecule toxicity prediction assigns a label to each whole molecule graph, so it is graph classification.",
+        "Only the pair molecule toxicity prediction to graph classification (option b) is correct."
       ]
     }
   }

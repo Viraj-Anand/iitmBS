@@ -169,6 +169,22 @@
         "Because totalPrice reads state.cart through reduce, Vuex's reactivity re-runs the getter as soon as the new item is pushed. The total therefore updates straight away, without needing a page refresh, and the claim that the getter is not reactive is false.",
         "So the total price is updated immediately in the Vuex store, which is option c. The options saying the total stays the same, that the getter is not reactive, or that a mutation error occurs are all wrong."
       ]
+    },
+    "cs2006-2025-t1-quiz2-na-q107": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "Vue runs a child component's mounted hook before the parent's mounted hook, and a data change made in mounted re-renders the DOM in a microtask, before the browser paints and before any setTimeout callback runs.",
+        "The child first renders its template with message 'Initial'. Its mounted hook only schedules a setTimeout of 0 ms to set 'Updated in child', which is a macrotask and runs after the current script finishes.",
+        "The root instance's mounted hook runs synchronously after the child's mounted hook and sets this.$refs.child.message to 'Updated in parent'. Vue queues a re-render of the child for the microtask queue, so the DOM is updated to that text before the timeout fires.",
+        "So the message shown first is 'Updated in parent'. The 'Updated in child' text only appears after the timeout, and 'Button clicked' only after the button is pressed."
+      ]
     }
   }
 }

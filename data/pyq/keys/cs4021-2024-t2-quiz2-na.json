@@ -231,6 +231,22 @@
         "Reading the figure, G has 10 vertices arranged as rows of 3, 4 and 3, and it has 10 triangles. The two middle vertices of the 4-vertex middle row, the second and third from the left, each lie in 6 of these triangles and together they lie in all 10 of them.",
         "No single vertex lies in every triangle (the best one misses 4 triangles), so at least 2 vertices must be removed. Removing those two middle vertices leaves 8 vertices with no triangle, so the largest triangle-free subset has size 8."
       ]
+    },
+    "cs4021-2024-t2-quiz2-na-q197": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "A 3-coloring of G corresponds to a truth assignment: each variable pair v_i and its negation get the True and False colors, and the Base color is reserved for Base. So the claim reduces to checking that a satisfying assignment can be turned into a valid coloring of every clause gadget.",
+        "Take a satisfying assignment. Colour each literal node that is true with the True color, and each false literal node with the False color. Every clause has at least one true literal, so P, which is adjacent to all three literal nodes, can be given the False color, since at least one neighbour is not False.",
+        "Colour Q with the Base color. Q is adjacent to T (True color), F (False color) and P (False color), so Base is the only colour it can take. P is adjacent to T (True color) and Q (Base color), so the False color is valid for P.",
+        "Every edge of G then joins two different colors, so the graph has a 3-coloring. The statement is TRUE."
+      ]
     }
   }
 }

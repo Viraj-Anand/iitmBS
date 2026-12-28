@@ -159,6 +159,37 @@
         "The derivative is f'(x) = -sin x, which is defined everywhere, so critical points are exactly the solutions of sin x = 0.",
         "sin x = 0 at x = kπ for every integer k, which gives infinitely many critical points, so the statement that f has only finitely many critical points is False."
       ]
+    },
+    "ma1001-2025-t1-endterm-an-q343": {
+      "model": "claude-haiku-5-5",
+      "value": "5",
+      "steps": [
+        "The domain of log2(g(x)) is the set where g(x) > 0, so we need both the inner quantity x^2 - 5x + 8 > 0 and the whole argument 1 - log2(x^2 - 5x + 8) > 0.",
+        "The quadratic x^2 - 5x + 8 has discriminant 25 - 32 = -7 < 0, so it is always positive and the inner logarithm is defined for every real x.",
+        "The outer condition 1 - log2(x^2 - 5x + 8) > 0 is equivalent to log2(x^2 - 5x + 8) < 1, which means x^2 - 5x + 8 < 2, i.e. x^2 - 5x + 6 < 0, i.e. (x - 2)(x - 3) < 0. This gives 2 < x < 3, so the largest interval is (a, b) = (2, 3) and a + b = 5."
+      ]
+    },
+    "ma1001-2025-t1-endterm-an-q351": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "To decide whether f(x) = cos x has a local maximum at x = 0, use the derivative test: a point where the first derivative is zero and the second derivative is negative is a local maximum.",
+        "The first derivative is f'(x) = -sin x, which equals 0 at x = 0. The second derivative is f''(x) = -cos x, so f''(0) = -1, which is negative.",
+        "Since f'(0) = 0 and f''(0) = -1 < 0, the function has a local maximum at x = 0, so the statement is True (option a). The claim that it is False (option b) is wrong because cos x peaks at value 1 when x = 0."
+      ]
+    },
+    "ma1001-2025-t1-endterm-an-q349": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "1",
+      "value": "1",
+      "steps": [
+        "The integral asked for is of f(x) = cos x itself, so we need an antiderivative of cos x, which is sin x.",
+        "Apply the Fundamental Theorem of Calculus: the integral from 0 to π/2 of cos x dx equals sin(π/2) minus sin(0).",
+        "Since sin(π/2) = 1 and sin(0) = 0, the value of the integral is 1."
+      ]
     }
   }
 }

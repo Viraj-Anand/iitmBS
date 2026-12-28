@@ -234,6 +234,21 @@
         "Whenever a town's value equals the current B, A is increased by 1. So A counts how many towns share that top value.",
         "Therefore A is the number of cities where students score the highest Mathematics marks, and B is the highest Mathematics mark. The option that says the lowest marks is wrong, and the option that mixes up highest and lowest is also wrong."
       ]
+    },
+    "cs1001-2025-t1-endterm-fn-q15": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "Look at the procedure updateDict: it creates D[Y.ShopName] as the outer key, and then stores D[Y.ShopName][A.Item] as the key for each item in the bill, so the outer key is the shop and the inner key is the item.",
+        "The value stored at D[Y.ShopName][A.Item] is A.Cost on the first sighting and is then increased by A.Cost each time the same item appears at the same shop. So it is the running total of that item's cost at that shop, not the revenue and not a cost tied to a different shop.",
+        "Since itemD is filled by updateDict and the outer loop variable i ranges over shops while j ranges over items, itemD[i][j] holds the total cost of item j at shop i. The option \"Cost of item j in shop i\" is therefore the correct one."
+      ]
     }
   }
 }

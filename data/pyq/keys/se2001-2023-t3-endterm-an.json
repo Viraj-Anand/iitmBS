@@ -148,6 +148,40 @@
         "Option c does this: 1 i { prints the opening brace before line 1, and $! s/^\\(.*\\),\\(.*\\)$/\"\\1\":\"\\2\",/ turns every line except the last into a quoted key-value pair ending with a comma. The last line then gets the same substitution without the comma, and $ a } adds the closing brace after it.",
         "Option a has no $! on its substitution, so only the last line is converted, and it gets a trailing comma that is not allowed. Option b puts the value in unquoted form (\"\\1:\\2\" with no quotes around the value), which is not valid JSON. Option d uses a (append) for the opening brace and i (insert) for the closing brace, which puts them in the wrong places. So the answer is option c."
       ]
+    },
+    "se2001-2023-t3-endterm-an-q214": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b",
+        "d"
+      ],
+      "optionIds": [
+        "a",
+        "b",
+        "d"
+      ],
+      "steps": [
+        "The <(sort file1.txt) form is process substitution: bash starts sort file1.txt and gives grep a file path that carries its sorted output, so grep -f can read the patterns from it.",
+        "Statement a is true: bash sets up the process substitution before grep runs, so sort starts first and its sorted output is what grep reads as its pattern list. Statement b is true: with -f each line of the sorted file1.txt is a pattern, and grep checks each line of file2.txt against those patterns.",
+        "Statement c is false: <(...) is valid bash syntax, so nothing fails because of process substitution. Statement d is true: -x requires a whole-line match and -F treats patterns literally, so grep prints the lines of file2.txt that exactly equal a line of file1.txt, and the final sort and uniq remove duplicates to give the common lines."
+      ]
+    },
+    "se2001-2023-t3-endterm-an-q220": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "d"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "grep -o prints only the matched parts of each line, so the job is to write a pattern that matches exactly the package name with its architecture (for example nginx-common:all) and nothing else, such as the version string or the status words.",
+        "The package names use letters, digits and hyphens, followed by a colon and then the architecture. The pattern [[:alnum:]-]+:[[:alnum:]]+ matches this shape, and the '+' requires at least one character on each side of the colon.",
+        "Applied to the sample log, this pattern matches nginx-common:all on the first line and libnginx-mod-http-xslt-filter:amd64 on the next three package lines. The version numbers have no colon, and the <none> line has none either, so the output is the four lines shown in the desired output. The option with the pattern [[:alnum:]-]+:[[:alnum:]]+ inside grep -oE is therefore the answer."
+      ]
     }
   }
 }

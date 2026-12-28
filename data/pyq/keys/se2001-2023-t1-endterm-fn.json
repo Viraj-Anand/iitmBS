@@ -143,6 +143,55 @@
         "Concatenating the four outputs gives: a, TAB, b, space, TAB, c, space, TAB, d, space, TAB, e, TAB, f, all on a single line with no newlines. Each tab advances to the next 8-column stop, so a, b, c, d, e and f land at columns 0, 8, 16, 24, 32 and 40.",
         "The output is therefore a single line with a, b, c, d, e, f evenly spaced, which is the option showing them in one row. The option with line breaks is wrong because -n suppresses newlines, and the option with visible backslashes is wrong because -e interprets them."
       ]
+    },
+    "se2001-2023-t1-endterm-fn-q245": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "c",
+        "d"
+      ],
+      "steps": [
+        "Key facts: in BRE a plain | is a literal character, so 'Alice|Rabbit' matches only that exact text, while \\| (escaped) or the -E option gives alternation. Also, grep -c prints only the number of matching lines it reads, and it reads from a file only if one is named or from the pipe if no file is named.",
+        "Option a fails because its first grep uses an unescaped | in BRE, so it matches nothing, and the second grep then counts an empty pipe and prints 0. Option b fails because its first grep's output goes into the pipe, so the terminal shows only a count and no lines.",
+        "Options c and d both print the matching lines correctly from alice.txt, using \\| in BRE and -E respectively. Their count part is flawed: the second grep has no file name, so it reads stdin instead of alice.txt and does not give the total count of alice.txt lines. The correct form would be grep -c with the file name alice.txt given at the end.",
+        "So c and d are the closest matches, since they are the only options that print the matching lines, but neither gives the total count at the end as the question requires. Strictly, none of the options is fully correct; c and d are the best available choices."
+      ]
+    },
+    "se2001-2023-t1-endterm-fn-q249": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "c",
+        "d"
+      ],
+      "optionIds": [
+        "b",
+        "d"
+      ],
+      "steps": [
+        "Number the groups in the order their opening brackets appear: group 1 is the outer bracket, group 2 is the (.) in the first alternative, group 3 is the (.) in the second alternative, group 4 and group 5 are the two (.) in the third alternative. A backreference like \\2 repeats whatever group 2 matched.",
+        "The first alternative (.)\\2 matches a character followed by the same character, so it matches a 2-character palindrome such as aa. The second alternative (.)\\3 does the same thing, again matching a 2-character palindrome such as bb.",
+        "The third alternative (.)(.)\\5\\4 matches two characters, then the second one again, then the first one again, so it matches a 4-character palindrome such as abba. Every alternative needs at least 2 characters, so a 1-character or 3-character string can never match.",
+        "Therefore the regex matches 2-character palindromes and 4-character palindromes only. The correct options are b (2 character palindrome) and d (4 character palindrome), while a (1 character) and c (3 character) are wrong."
+      ]
+    },
+    "se2001-2023-t1-endterm-fn-q241": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "a",
+        "d"
+      ],
+      "steps": [
+        "Setting -F, makes the comma the input field separator, so $1 is the name and $2 is the phone number on each line of file.csv. The expected output puts each name and phone number on its own line, so the print statement needs a newline between the two fields.",
+        "Writing print $1\"\\n\"$2 joins the name, a newline and the phone number with no space between them. The output record separator stays at its default newline, which then ends each record, giving Sahni, 151-8534, Mahajan, 1-548-689-8736, Rana, 1-528-385-7783 as required.",
+        "Options b and c fail. In b, print $1 $2 concatenates the fields with no separator, giving Sahni151-8534 on one line. In c, print $1,$2 uses the default space as OFS, giving Sahni 151-8534 on one line.",
+        "The correct answers are the two identical commands, a and d: awk -F, '{print $1\"\\n\"$2}' file.csv. Both produce the expected six-line output."
+      ]
     }
   }
 }

@@ -230,6 +230,21 @@
         "If the urn is blue-majority, the chance of each draw is P(Red) = 1/4 and P(Blue) = 3/4, so the likelihood of (Red, Red, Blue) is (1/4)(1/4)(3/4) = 3/64.",
         "With equal priors, the posterior probability of red-majority is (9/64) / (9/64 + 3/64) = 9/12 = 3/4, which is option d. The other options (3/16, 1/4, 3/64) come from using a single likelihood or forgetting the normalising denominator."
       ]
+    },
+    "ms4023-2024-t2-quiz2-na-q225": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "The first student has no information from predecessors, so the guess must rest only on their own private ball, combined with the prior that each urn type is equally likely (1/2 each) and using Bayes' rule.",
+        "If the first student draws a blue ball, the chance it came from the blue-majority urn (3 blue, 1 red) is (3/4 x 1/2) divided by (1/2), which equals 3/4. The chance it came from the red-majority urn is only 1/4.",
+        "Since 3/4 is greater than 1/2, the posterior favours a blue-majority urn after a blue draw, so the first student should guess blue. Option a (Yes) is correct; option b (No) would wrongly ignore the signal or assume the red-majority urn."
+      ]
     }
   }
 }

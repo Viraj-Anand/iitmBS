@@ -235,6 +235,69 @@
         "Counts for that order are great = 1, hello = 2, world = 1, so the transformed row is 1 2 1. Option a shows this row, while option b gives 1 2 3, option c gives 0 1 1 and option d gives 1 1 1, which do not match the counts.",
         "The answer is option a, [1 2 1]."
       ]
+    },
+    "cs2008-2023-t1-quiz2-na-q183": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "KNN classifies or predicts a point using its nearest neighbours, so the result depends entirely on the distances between points, typically Euclidean distance computed on the raw feature values.",
+        "If one feature has a much larger numeric range than another (for example income in lakhs versus age in years), it dominates the distance calculation, so the neighbours chosen can change completely when the features are rescaled.",
+        "So the statement that feature scaling does not impact KNN performance is wrong; scaling such as min-max normalisation or standardisation usually changes KNN accuracy and is generally recommended. The correct option is FALSE."
+      ]
+    },
+    "cs2008-2023-t1-quiz2-na-q188": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b"
+      ],
+      "optionIds": [
+        "b",
+        "d"
+      ],
+      "steps": [
+        "Recall the definition of the precision-recall curve: it is built by sweeping the decision threshold of a classifier over its range of predicted probabilities, and recording the precision and recall at each threshold.",
+        "So a single threshold gives only one precision-recall pair, not a curve. This rules out the option saying it computes pairs for one singular probability threshold.",
+        "By the standard convention, recall is on the X-axis and precision is on the Y-axis. The option that puts precision on the X-axis and recall on the Y-axis has the axes swapped, so it is wrong, while the option with recall on X and precision on Y is correct.",
+        "The correct options are the one saying it computes precision-recall pairs for different probability thresholds, and the one saying it plots recall on the X-axis and precision on the Y-axis."
+      ]
+    },
+    "cs2008-2023-t1-quiz2-na-q195": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "c"
+      ],
+      "optionIds": [
+        "a",
+        "d"
+      ],
+      "steps": [
+        "In sklearn.svm.SVC, C is the inverse of the regularization strength: it controls how heavily misclassified training points are penalised relative to keeping the margin wide.",
+        "A large C penalises training errors heavily, so the model tries to fit every training point and can produce complex, wiggly boundaries. That is overfitting, so the statement about a large C overfitting with complex boundaries is true, while the claim that a large C underfits with smooth boundaries is false.",
+        "A small C tolerates more training errors in exchange for a wider, simpler margin. That gives smoother boundaries and can underfit the training data, so the statement about a small C underfitting with smooth boundaries is true, while the claim that a small C overfits with complex boundaries is false.",
+        "Since options a and d are true and b and c are false, the answer is a and d; option e (None of these) is therefore not correct."
+      ]
+    },
+    "cs2008-2023-t1-quiz2-na-q177": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "Recall that the three variants differ in how many training samples are used per parameter update: full batch uses all samples, mini batch uses a subset, and stochastic uses one sample at a time.",
+        "SGDClassifier in scikit-learn is built around stochastic gradient descent: each update is computed from a single randomly chosen training sample, and its parameters (such as shuffle and learning rate schedule) are designed for that per-sample update.",
+        "Full batch gradient descent is not available in SGDClassifier, since it never computes the gradient over the whole training set at once. Mini batch is not a setting of the class either, even though partial_fit can be fed small chunks of data, so the intended answer is that only the stochastic variant is implemented.",
+        "Therefore only option 3, stochastic gradient descent, can be implemented with SGDClassifier, which is option a."
+      ]
     }
   }
 }

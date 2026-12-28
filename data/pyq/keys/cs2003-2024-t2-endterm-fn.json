@@ -354,6 +354,31 @@
         "Since 12 is not less than 0, check_val does not raise ValueError. It calls logging.info(\"Value added: %s\", 12), which is below the WARNING level, so no line is printed and the exception handler never runs.",
         "So the terminal shows no output at all. Option a is wrong because INFO messages are filtered out at WARNING level, option b is wrong because the value is 12 and not -12, and option c is wrong because no ValueError is raised. The answer is None of these."
       ]
+    },
+    "cs2003-2024-t2-endterm-fn-q157": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "Work out which CSS rule wins for each span. The id selector (#id) beats the class selector (.class), which beats the plain span element selector, so the id rules override the class and element rules where they conflict.",
+        "The first span has both class and id. Its text is blue (from #id), it has a purple 2px border, and it is inline-block so the 20% width applies. Its background is aqua (from .class), which overrides the yellow from the span rule. Because it is inline-block, it sits on the first line.",
+        "The second span has only the class. It is display block with width 20%, aqua background and red text, so it sits on its own line with no border. The third span has no class, so it is a plain inline span with yellow background and red text, and its yellow box is only as wide as its text.",
+        "So the first line shows a purple-bordered blue-on-aqua box, the second line shows a red-on-aqua box, and the third line shows a small red-on-yellow box. This matches the fourth option."
+      ]
+    },
+    "cs2003-2024-t2-endterm-fn-q183": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a",
+        "c"
+      ],
+      "steps": [
+        "The -m option runs only the tests carrying the given marker, and the summary shows how many were selected (passed) and how many were deselected. So the right command must select exactly one test, and that test must pass.",
+        "In the function square, the return statement sits inside the for loop, so it exits on the first pass. That means square(x) returns x for any x of 1 or more, not x squared.",
+        "Checking each test under that behaviour: testcase_1 expects square(10) == 100 but gets 10, so it fails. testcase_3 expects square(5) == 25 but gets 5, so it fails. testcase_2 (square(4) == 4) and testcase_4 (square(6) == 6) both pass.",
+        "Running with marker2 or marker4 selects a single passing test and deselects the other three, giving '1 passed, 3 deselected'. Running with marker1 or marker3 selects a failing test, so the outcome would show a failure instead. Therefore the commands that produce the given outcome are the marker4 option and the marker2 option."
+      ]
     }
   }
 }

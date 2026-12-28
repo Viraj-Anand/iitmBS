@@ -191,6 +191,19 @@
         "Since {T(u1), T(u2), T(u3)} is linearly independent, a1 = a2 = a3 = 0. So the only dependence relation among u1, u2, u3 is the trivial one, which means {u1, u2, u3} is linearly independent in V.",
         "The statement claims {u1, u2, u3} could be dependent in V, which is impossible here. Hence the statement is false, and the correct option is FALSE."
       ]
+    },
+    "ma1003-2024-t1-quiz2-na-q72": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a",
+        "b"
+      ],
+      "steps": [
+        "Recall that multiplying a matrix by an invertible matrix does not change its rank, and that the rank of a matrix equals its column rank (the maximum number of linearly independent columns) and also the number of nonzero pivots, which for a diagonal matrix is its number of nonzero diagonal entries.",
+        "Option a is true: B has rank n, so it is invertible (B is n by n), and therefore rank(AB) = rank(A) = k. Option b is also true, since the rank is by definition the maximum number of linearly independent columns.",
+        "Option c is false: the rank of a diagonal matrix counts the nonzero diagonal entries, not the zero ones. For example, diag(0, 5) has rank 1, while it has one zero entry.",
+        "Option d is false: the rank-nullity theorem for an m x n matrix says rank(A) + nullity(A) = n, the number of columns, not m. The correct answers are a and b."
+      ]
     }
   }
 }

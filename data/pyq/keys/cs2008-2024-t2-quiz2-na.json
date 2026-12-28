@@ -239,6 +239,15 @@
         "Scaled squared distances are 43.5 for row 0, 15 for row 2 and 27 for row 3. The two nearest rows with a value in column 0 are therefore row 2 (value 0) and row 3 (value 4).",
         "With uniform weights the imputed value is the mean of 0 and 4, which is 2. So X_trf[1][0] is 2.0, and the code prints 2.0."
       ]
+    },
+    "cs2008-2024-t2-quiz2-na-q139": {
+      "model": "claude-haiku-5-5",
+      "value": "0.67",
+      "steps": [
+        "Precision for a class is the number of correct predictions of that class divided by the total number of times the model predicted that class (true positives divided by true positives plus false positives).",
+        "The model predicted \"dog\" at positions 3, 4 and 6. At positions 3 and 4 the true label is also \"dog\", so there are 2 true positives. Position 6 is a false positive, since the true label there is \"mouse\".",
+        "So precision for dog = 2 / (2 + 1) = 2/3, which is about 0.67."
+      ]
     }
   }
 }

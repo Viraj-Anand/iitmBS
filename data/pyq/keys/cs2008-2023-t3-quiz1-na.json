@@ -243,6 +243,25 @@
         "The question's call is reg.score() with no arguments, so Python raises a TypeError saying that X and y are missing. The fitted coefficients in the snippet are not relevant to this call, since the error happens before any value is computed.",
         "So the code returns an error, and option d is the answer. Options a, b and c are numeric values that a score call with the data would produce, but this call never runs successfully."
       ]
+    },
+    "cs2008-2023-t3-quiz1-na-q196": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "c",
+        "d"
+      ],
+      "optionIds": [
+        "a",
+        "c"
+      ],
+      "steps": [
+        "During EDA, the goal is to understand the data before changing it, so good first actions are ones that describe the data and its gaps without discarding anything. Check each option against that goal.",
+        "Plotting the distribution of each column (histograms, bar charts, box plots) shows skew, outliers, and the spread of categories, so option about visualizing data distributions is a correct initial step.",
+        "Plotting where values are missing, for example with a missingness heatmap or by checking missingness against other columns, reveals whether gaps are random or systematic. That is why the option about visualizing the distribution of missing values is also correct.",
+        "PCA is a numeric linear method that needs numeric inputs, so it is not a sensible first remedy for categorical columns with many categories. Dropping columns with over 90% missing values without any context is also wrong, because such a column might still carry signal, such as missingness that itself predicts the target, and it should be examined first. The correct options are the distribution visualization and the missing-value pattern visualization."
+      ]
     }
   }
 }

@@ -143,6 +143,17 @@
         "For a 2x2 table the statistic simplifies to N(ad - bc)^2 / (row1 x row2 x col1 x col2). Here ad - bc = 101 x 44 - 48 x 117 = 4444 - 5616 = -1172, so the numerator is 310 x 1172^2 = 425,811,040.",
         "The denominator is 149 x 161 x 218 x 92 = 481,123,384, so the statistic is 425,811,040 / 481,123,384, which is about 0.885. Rounded to two decimals, the computed test statistic is 0.89 (with 1 degree of freedom)."
       ]
+    },
+    "ms2002-2024-t3-quiz1-na-q66": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "187.5",
+      "value": "344.04",
+      "steps": [
+        "Use the total probability rule: the chance that a random application is granted is the sum over centres of (share of applications) times (grant rate). This gives 0.15(0.6) + 0.10(0.8) + 0.25(0.5) + 0.25(0.5) + 0.25(0.5) = 0.09 + 0.08 + 0.375 = 0.545.",
+        "Of all granted applications, the fraction that came from C, D and E together is the grant probability from those centres divided by the overall grant probability: 0.375 / 0.545 = 0.688073.",
+        "Applying this fraction to the 500 granted visas gives 500 × 0.688073 = 344.04, so about 344.04 of the granted applications would be expected to come from centres C, D and E together."
+      ]
     }
   }
 }

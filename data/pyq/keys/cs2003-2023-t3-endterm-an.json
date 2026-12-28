@@ -365,6 +365,17 @@
         "Colour is set only on div (pink text) and the border colour only on span (pink border). The divs therefore show pink text inside black borders, while the spans show black text inside pink borders.",
         "Option a shows exactly this: Div 1 and Div 2 as stacked narrow boxes with pink text and black borders, then Span 1 and Span 2 stacked below with black text and pink borders."
       ]
+    },
+    "cs2003-2023-t3-endterm-an-q79": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "A request must travel to the server and the response must travel back, so each server's round-trip time is 2 × distance ÷ speed of light. Here the speed of light is 3 × 10^8 m/s, and the distances are converted from km to m.",
+        "Round trip to A: 2 × 900,000 m ÷ 3 × 10^8 m/s = 6 ms. Round trip to B: 2 × 1,200,000 m ÷ 3 × 10^8 m/s = 8 ms. Round trip to C: 2 × 1,500,000 m ÷ 3 × 10^8 m/s = 10 ms.",
+        "Because the client can send to B only after A responds, and to C only after B responds, one full cycle through A, B and C takes 6 + 8 + 10 = 24 ms. So the cycle rate is 1000 ÷ 24 ≈ 41.7 cycles per second, and each cycle contains exactly one request to A. Therefore the maximum number of requests to A per second is 42."
+      ]
     }
   }
 }

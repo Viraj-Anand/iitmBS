@@ -11,6 +11,25 @@
         "Since the section has 32 points of written questions, the answers have to be written out in full on the answer sheets.",
         "So the option saying the answers are written on the answer sheets applies, while 'Not applicable' does not, because this section clearly requires written answers. The answer is option a."
       ]
+    },
+    "ee4001-2023-t3-endterm-fn-q47": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "b",
+        "a",
+        "c",
+        "c"
+      ],
+      "steps": [
+        "Work through each of the four parts separately, using the definition of the relevant model or architecture. Note that the answer sheet and 'not applicable' options in the header are not part of the questions.",
+        "Part 1: The Forward Algorithm sums over all hidden state paths to get the probability of the observed sequence under the HMM parameters. So it computes the likelihood of the data, which is the second option, not the most likely state sequence (that is Viterbi).",
+        "Part 2: In a Transformer decoder layer, self-attention uses a causal mask so each position only sees earlier positions, but all positions are still processed in parallel during training. So the statement is True, which is the first option.",
+        "Part 3: LSTMs capture long-range dependencies through gates (input, forget and output gates) that control what is kept in the cell state, so the answer is the third option. Part 4: Speaker diarization answers 'who spoke when' by clustering and labelling speaker segments in a recording, which is the third option."
+      ]
     }
   }
 }

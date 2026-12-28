@@ -163,6 +163,99 @@
         "From the definition at node 4, the p-use paths are 4-6 (x<y) and 4-7 (x>=y), and the c-use paths to node 7 are 4-7 and 4-6-7. The path 4-7 appears twice, so there are 3 unique node sequences: 4-6, 4-7 and 4-6-7.",
         "Adding the unique paths gives 7 + 3 = 10, so the answer is option c, 10."
       ]
+    },
+    "cs3002-2026-t3-quiz1-na-q12": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a",
+        "b"
+      ],
+      "steps": [
+        "A test driver is a temporary calling program that invokes a module whose caller does not exist yet, while a stub is a temporary replacement for a module that a tested module calls. Ask which integration approach needs modules to be called from above by a driver.",
+        "Bottom-up integration starts with the lowest-level modules, which have no callers yet, so a driver must be written to call each of them. Sandwich integration combines top-down and bottom-up, so its bottom-up half also needs drivers.",
+        "Top-down integration starts from the top module and uses stubs for the lower modules it calls, so it does not need drivers. Big bang integrates all modules at once and has no incremental driver or stub step.",
+        "So the approaches that require test drivers are Sandwich and Bottom-up."
+      ]
+    },
+    "cs3002-2026-t3-quiz1-na-q14": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "d"
+      ],
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "Think about where each testing type falls in the development lifecycle. Unit and integration testing happen while the code is still being built, and regression testing is repeated whenever code changes, so it is not reserved for the end.",
+        "Beta testing is the stage where a nearly finished, feature-complete release is given to real users to try out before launch. It can only happen once the software is fully developed.",
+        "So the only option that is typically done only after full development is Beta Testing (option d). Unit Testing (a) and Integration Testing (c) are done during development, and Regression Testing (b) is repeated throughout development and maintenance, so those three are wrong."
+      ]
+    },
+    "cs3002-2026-t3-quiz1-na-q3": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c"
+      ],
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "Prime path coverage requires every simple path that is maximal (no repeated nodes except possibly first and last) to be toured. Covering all such paths automatically covers every node, every edge and every pair of adjacent edges, so node, edge and edge-pair coverage are subsumed by it.",
+        "Complete round-trip coverage asks for every simple round trip from a node back to itself, including all the different simple cycles through that node. Prime path coverage only needs each maximal simple cycle once, so a prime path tour can miss some of these distinct round trips.",
+        "Therefore complete round-trip coverage is the one criterion that prime path coverage does not subsume: edge-pair coverage, edge coverage and node coverage are all covered by prime path coverage, while complete round-trip coverage is not."
+      ]
+    },
+    "cs3002-2026-t3-quiz1-na-q7": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "d"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "Recall the definitions: a test path is a path in the CFG that starts at an initial node and ends at a final node, and prime path coverage subsumes edge-pair coverage in the standard subsumption hierarchy (complete path > prime path > edge-pair > edge coverage).",
+        "Statement i) is correct because a test path, by definition, runs from the initial vertex to the final vertex. Statement ii) is wrong because prime path coverage does subsume edge-pair coverage, since every edge pair is contained in some prime path.",
+        "Statement iii) is wrong because complete path coverage requires every path to be tested. When the CFG has a loop, there are infinitely many paths, so complete path coverage is infeasible even when prime path coverage (which only needs simple cycles and paths) is feasible.",
+        "Only statement i) is correct, so the answer is the option saying i) is correct and ii) and iii) are incorrect."
+      ]
+    },
+    "cs3002-2026-t3-quiz1-na-q2": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "d"
+      ],
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "This describes the TMMi (Test Maturity Model integration) view of test process maturity. Level 2 (Managed) is about basic, project-level test management such as planning, monitoring and test design, while the question's focus is on testing being an organisation-wide discipline.",
+        "The scenario has two signs of a higher level: software quality is valued across the organisation, and test engineers take part in crucial technical decisions rather than only executing tests. This means testing is institutionalised and integrated into the whole lifecycle, which is the Defined level.",
+        "Level 1 (Initial) has no defined testing process, and Level 4 (Measured) adds quantitative measurement and statistical control, which the question does not mention. So the minimum level matching the description is Level 3."
+      ]
+    },
+    "cs3002-2026-t3-quiz1-na-q13": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b"
+      ],
+      "optionIds": [
+        "a",
+        "c",
+        "d"
+      ],
+      "steps": [
+        "Graph models for integration testing describe the structure of the system under test: its components, the data they share, and how they connect to each other. Anything that belongs to that structure can be a node, while test scaffolding that exists only to support testing is kept outside the model.",
+        "Modules are the basic components being integrated, so they are the natural nodes of a call or module graph, with edges showing which module calls which. Interfaces are the points where modules connect, so they can also be modelled as nodes linking the components they join. Shared variables are data items accessed by several modules, so they can be nodes in a module-variable or data-flow integration graph.",
+        "Test stubs and drivers are not part of the delivered system. They are temporary code written to stand in for missing modules or to call modules under test, so they are not represented as nodes in the integration graph model. Therefore the correct options are modules, shared variables and interfaces, and the option for test stubs/drivers is excluded."
+      ]
     }
   }
 }

@@ -135,6 +135,38 @@
         "Dividing r(x) by p(x) gives quotient 2x + 6 and remainder 36x + 36. Check: (2x + 6)(x^2 - 5x - 6) = 2x^3 - 4x^2 - 36x - 36, and adding 36x + 36 returns r(x). Note that p(x) does not divide r(x) exactly, so the question means the remainder when r(x) is divided by p(x).",
         "That remainder 36x + 36 is a linear function, so option c is true. A quadratic remainder would have degree 2, but the remainder has degree 1, so option d is false. Answer: b and c."
       ]
+    },
+    "ma1001-2023-t3-quiz1-na-q66": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a",
+        "d"
+      ],
+      "steps": [
+        "A polynomial's roots are where its graph crosses or touches the x-axis. A root with odd multiplicity makes the graph cross the axis, and a root with even multiplicity makes it touch the axis. Turning points are the local maxima and minima.",
+        "From the graph, the roots are x = 0 (the graph crosses), x = 1 (the graph touches the axis at a local maximum, so an even multiplicity of at least 2) and x = 3 (the graph crosses). So the lowest possible degree is 1 + 2 + 1 = 4, which makes option a true. A degree 4 polynomial with these roots, p(x) = a x (x - 1)^2 (x - 3) with a > 0, matches the end behaviour and the sign pattern of the graph.",
+        "The graph has three turning points: a local minimum near x = 0.3, a local maximum at x = 1 and a local minimum near x = 2.5. The graph is still decreasing as it passes through x = 0, so there is no turning point at x = 0, which makes option b false. Also, the number of turning points is 3, not 4, so option c is false.",
+        "The root x = 3 is a crossing point, so its multiplicity is odd. Multiplicity 1 is consistent with the degree 4 polynomial above, so option d is true. The correct options are a and d."
+      ]
+    },
+    "ma1001-2023-t3-quiz1-na-q72": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b"
+      ],
+      "optionIds": [
+        "a",
+        "b",
+        "d"
+      ],
+      "steps": [
+        "R1 relates two quadratics when they have the same axis of symmetry, and the axis of ax^2 + bx + c is the line x = -b/(2a). Same-axis is an equivalence relation: a quadratic has the same axis as itself, the axis of one equals the axis of another in both directions, and two functions sharing a third function's axis share the axis with each other.",
+        "Reflexive (option a) and transitive (option d) both hold for R1, so those two statements are true. The claim that R1 is not transitive (option c) is false, because equality of axes passes from one pair to the next.",
+        "For R2, the pair (ax^2 + bx + c, ax^2 + cx + b) is reversed by the pair (ax^2 + cx + b, ax^2 + bx + c), which is also in R2 with the same a and with the roles of b and c swapped. So R2 is symmetric (option b) is true.",
+        "The correct options are a, b and d."
+      ]
     }
   }
 }

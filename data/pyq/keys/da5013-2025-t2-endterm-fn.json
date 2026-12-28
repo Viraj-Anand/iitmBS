@@ -217,6 +217,60 @@
         "Model 1 has MSE 205.80 and Model 2 has MSE 180.50. Since 180.50 is smaller, Model 2 has the smaller pixel error.",
         "As a check, PSNR for Model 1 is 10 log10(255^2 / 205.80), about 25.00 dB. PSNR for Model 2 is 10 log10(255^2 / 180.50), about 25.57 dB. The higher PSNR confirms that Model 2 is more similar to the ground truth."
       ]
+    },
+    "da5013-2025-t2-endterm-fn-q283": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b",
+        "d",
+        "f"
+      ],
+      "optionIds": [
+        "a",
+        "b",
+        "f"
+      ],
+      "steps": [
+        "The key idea is that CNNs use local connectivity and weight sharing, while MLPs connect every input pixel to every hidden unit with separate weights. Each option should be checked against that difference.",
+        "Option a is correct: a convolutional kernel reuses a small set of weights across the whole image, so the parameter count is far smaller than a dense layer on a high-dimensional image. Option b is also correct, because stacked local filters build features from edges to parts to objects, which captures spatial hierarchy.",
+        "Option f is correct in the usual course sense: sparse local connections and shared weights mean far fewer multiply-adds for image inputs than a fully connected layer of the same size. Options c, d and e are the tempting wrong ones: the universal approximation theorem applies to networks in general and gives no special layer-count advantage to CNNs, CNNs are translation equivariant (pooling only gives approximate invariance) rather than invariant by design, and without activation functions stacked convolutions collapse into a single linear map.",
+        "So the valid advantages are options a, b and f."
+      ]
+    },
+    "da5013-2025-t2-endterm-fn-q285": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b",
+        "d",
+        "f"
+      ],
+      "optionIds": [
+        "a",
+        "b",
+        "f"
+      ],
+      "steps": [
+        "Recall what YOLO changes compared with R-CNN models: R-CNN style detectors first generate region proposals and then classify and refine them, while YOLO predicts boxes and class probabilities directly from the whole image in one network pass.",
+        "Option a is valid: a single forward pass that does classification and localization together is why YOLO is faster than the two-stage Fast and Faster R-CNN pipelines. Option f is also valid: treating detection as one regression problem removes the proposal stage and the extra computation it needs.",
+        "Option b is valid: because YOLO has no separate region proposal step, the whole detector is one network trained in one pipeline. The usual claim is that this makes it fully end-to-end, though Faster R-CNN is also trainable end-to-end, so this is the weakest of the three.",
+        "Option c is wrong because YOLO's coarse grid is a known weakness, and it usually localizes small objects less accurately than Faster R-CNN. Option e is wrong because YOLO v1 uses no anchor boxes per region. Option d only describes how YOLO's outputs are formed; it is not an advantage over the R-CNN models."
+      ]
+    },
+    "da5013-2025-t2-endterm-fn-q291": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "3029908880",
+      "value": "394264576",
+      "steps": [
+        "Count each convolution as multiply-accumulate operations: output positions times output filters times input channels times kernel height times kernel width. Bias is zero, so no extra additions are counted.",
+        "All three convolutions keep the 32 x 32 spatial size, so each has 1024 output positions. The 1 x 1 layer with 256 filters gives 1024 x 256 x 128 x 1 = 33,554,432 operations.",
+        "The 3 x 3 layer with 128 filters gives 1024 x 128 x 128 x 9 = 150,994,944 operations, and the 5 x 5 layer with 64 filters gives 1024 x 64 x 128 x 25 = 209,715,200 operations.",
+        "Adding the three counts gives 33,554,432 + 150,994,944 + 209,715,200 = 394,264,576 multiply-accumulate operations in total."
+      ]
     }
   }
 }

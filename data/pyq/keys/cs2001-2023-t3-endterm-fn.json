@@ -183,6 +183,57 @@
         "In Courses_Taken, the rows with SID 001 (DBMS and Operating Systems), 002 (Calculus and Algebra), 004 (DBMS) and 007 (Algebra) are removed, while the rows for SIDs 003, 005, 006, 008, 009 and 010 stay.",
         "Six tuples are deleted from Courses_Taken, so the answer is 6."
       ]
+    },
+    "cs2001-2023-t3-endterm-fn-q6": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "The inner query counts how many students T are older than the outer student S (T.Age > S.Age). The outer query keeps S only when that count is at least 6.",
+        "With 10 students and all ages distinct, the youngest student has 9 students older than them, the second youngest has 8, the third youngest has 7, and the fourth youngest has 6. Students with 5 or fewer older students (the fifth youngest and everyone older) are excluded.",
+        "So the query returns the names of the 4 youngest students. The option saying the names of the 4 oldest students is wrong because the oldest student has 0 older students, which fails the condition of at least 6."
+      ]
+    },
+    "cs2001-2023-t3-endterm-fn-q18": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a",
+        "c"
+      ],
+      "steps": [
+        "Custid is declared as the PRIMARY KEY, so the functional dependencies must make custid determine every attribute of Customer (name, city, country, postcode). An FD set is applicable only if the closure of custid under that set is the full attribute set.",
+        "For the set {name -> custid, name -> city, city -> postcode}, custid appears only on the right side of an FD, so the closure of custid is just {custid}. Custid does not determine name, country or postcode, so this set cannot hold for the declared key.",
+        "For the set {name -> custid, custid,name -> city,country, city -> postcode}, the only FD with custid on the left needs name as well, and name is not in the closure of custid. So the closure of custid is again just {custid}, and this set is not applicable.",
+        "For the set {custid -> name, name -> city,country, city -> postcode} the closure of custid is {custid, name, city, country, postcode}, and for the set {custid -> name, name -> custid, name -> city, name -> country, city -> postcode} the closure is also the full attribute set. Both are applicable, so the answer is options a and c."
+      ]
+    },
+    "cs2001-2023-t3-endterm-fn-q21": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "72000",
+      "value": "90000",
+      "steps": [
+        "The LIKE pattern '%i%' matches any dept_name containing the letter i (LIKE is case-sensitive in PostgreSQL), and ORDER BY salary DESC sorts the matching salaries from highest to lowest. cursor.fetchmany(1) then returns only the first row of that sorted result.",
+        "Departments containing 'i' are Comp. Sci. (65000), Finance (90000), Music (40000), History (60000), Physics (87000) and Biology (72000). Elec. Eng. has no 'i', so the 80000 row is excluded, and Srinivasan, Wu, Mozart and the others are checked the same way.",
+        "Sorted in descending order the salaries are 90000, 87000, 72000, 65000, 60000, 40000, so fetchmany(1) gives the single row 90000. The loop prints that one value, so the output is 90000."
+      ]
+    },
+    "cs2001-2023-t3-endterm-fn-q19": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "d"
+      ],
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "The average condition is per opposition, so it must be checked on each group after grouping, which means HAVING AVG(runs) > 50 with GROUP BY opposition. Aggregates cannot appear in a WHERE clause, and a filter on the overall average is not the same as a filter on each opposition's average.",
+        "Option a puts AVG(runs) > 50 in the WHERE clause as a check on the whole table (the overall average is about 69.5, so it is always true). It never checks each opposition's average, so it is wrong. Option b puts AVG(runs) in WHERE, which is invalid SQL, and option c has AVG(runs) in WHERE with no GROUP BY, which is also invalid.",
+        "Option d filters rows with 4s > (sum of 6s), which is 9 in this table, leaving the Sri Lanka row (11 fours) and the South Africa row (10 fours). It then groups by opposition and keeps only groups with AVG(runs) > 50 using HAVING, so it is the only correct query."
+      ]
     }
   }
 }

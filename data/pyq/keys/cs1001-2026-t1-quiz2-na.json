@@ -137,6 +137,25 @@
         "Option c is also correct, using the opposite flag logic. The first X sets found to True and is not appended, while later X values are appended because found is already True. The same input gives [1, 2, 3].",
         "Option b is wrong because it skips every occurrence of X, not just the first, so [1, 2, 2, 3] with X = 2 would give [1, 3]. Option d is correct under the stated assumption that remove deletes the first occurrence in place: it removes X only if member finds it, then returns the modified list. So the correct options are a, c and d."
       ]
+    },
+    "cs1001-2026-t1-quiz2-na-q9": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "c"
+      ],
+      "optionIds": [
+        "a",
+        "b",
+        "c"
+      ],
+      "steps": [
+        "The winner is decided by comparing the number of rounds each player wins, so a correct procedure must count a point for a player only when that player's roll is strictly higher, and must not give points on equal rolls.",
+        "Option a and option c both count only strictly higher rolls: option a adds to p1 when the first die is higher and to p2 when the last die is higher, and option c keeps a running difference that goes up for Player 1 and down for Player 2. Both compare the totals correctly, so both are correct.",
+        "Option b uses greater-than-or-equal, so a tied roll gives both players a point. This adds the same amount to p1 and p2, so the difference between them is unchanged and the comparison still gives the right winner or tie. So option b is also correct.",
+        "Option d is wrong because its else branch gives Player 2 a point whenever the first die is not higher, including ties. For example, the roll (3, 3) gives p2 = 1 and p1 = 0, so it returns 2 instead of 0."
+      ]
     }
   }
 }

@@ -202,6 +202,36 @@
         "At the optimal point the SSE equals c1 and the regularization term equals λ times the diamond's value of 1, so the total loss is c1 + λ. The statement with c2 + λ is wrong because c2 is not attained at the optimum.",
         "So the true statements are: c1 > c2 (first option) and total loss at the optimal point is c1 + λ (third option). The options c1 < c2 and c2 + λ are false."
       ]
+    },
+    "cs2007-2024-t2-quiz2-na-q148": {
+      "model": "claude-haiku-5-5",
+      "value": "0.625",
+      "steps": [
+        "Kernel regression prediction for a test point t is the sum over training points of alpha_i times K(x_i, t), where K(x, z) = (x·z + 1)^2 is the degree-two polynomial kernel. The coefficients a1, a3, a4 come from the fact that the training predictions must reproduce y, i.e. K alpha = y, where K is the 4 by 4 training kernel matrix.",
+        "Building K from the four training points (1,0), (0,1), (-1,0), (0,-1) gives the rows [4 1 0 1], [1 4 1 0], [0 1 4 1], [1 0 1 4]. Solving K alpha = y with alpha2 = -0.625 gives a4 = -0.875 from the fourth row, then a1 = 0.625 and a3 = 0.875, and these satisfy all four equations.",
+        "For the test point (1,1), the kernel values with the training points are 4, 4, 0, 0, since (x·t + 1)^2 equals 4 for the first two points and 0 for the last two. So the prediction is 4·a1 + 4·(-0.625) = 4·a1 - 2.5.",
+        "Setting the prediction to 0 gives 4·a1 = 2.5, so a1 = 0.625 (equivalently 5/8), which matches the value found from solving the system."
+      ]
+    },
+    "cs2007-2024-t2-quiz2-na-q165": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "1.5",
+      "value": "1.5",
+      "steps": [
+        "The columns of X are the training samples (8 of them), and each column gives the values of features 1, 2 and 3. The parameter a, c, e are the estimated probabilities that features 1, 2, 3 equal 1 among the samples with label y = 0, with no smoothing.",
+        "The samples with y = 0 are the last four columns: (0,1,1), (1,0,0), (0,1,0), (0,1,1). Feature 1 is 1 in 1 of these 4 samples, so a = 1/4. Feature 2 is 1 in 3 of them, so c = 3/4. Feature 3 is 1 in 2 of them, so e = 1/2.",
+        "So a + c + e = 1/4 + 3/4 + 1/2 = 3/2 = 1.5."
+      ]
+    },
+    "cs2007-2024-t2-quiz2-na-q156": {
+      "model": "claude-haiku-5-5",
+      "value": "0",
+      "steps": [
+        "The diamond-shaped contour is the regularization term, which is an L1 penalty, so its constraint set is |w1| + |w2| <= t. The optimum is the lowest-SSE contour f(w) that still touches this diamond.",
+        "The green ellipse f = c2 lies entirely inside the diamond's reach and does not touch it, so it is not feasible. The orange ellipse f = c1 is the smallest contour that meets the diamond.",
+        "The orange ellipse f = c1 touches the diamond at its right-hand vertex, which lies on the w1 axis at (1, 0). Since the touching point has w2 = 0 and w1 = 1, the optimal weight vector is w = [1, 0]^T, so w1 = 1 and w2 = 0."
+      ]
     }
   }
 }

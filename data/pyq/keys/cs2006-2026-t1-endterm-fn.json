@@ -351,6 +351,40 @@
         "Line Y is the handler for the button, so it must call this.$store.commit(\"ADD_ITEM\", item). This matches the ADD_ITEM mutation defined in the store and passes the item as the payload.",
         "Option b is the only option that does both. Option a uses this.store, which is not defined on the component. Option c uses this.$store.packed and a bare this.commit, which are both wrong. Option d uses a key-style computed definition and dispatches ADD_ITEM, but no action with that name exists, only a mutation."
       ]
+    },
+    "cs2006-2026-t1-endterm-fn-q17": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "c"
+      ],
+      "optionIds": [
+        "b",
+        "d"
+      ],
+      "steps": [
+        "Client-side routing lets the browser swap views in the page using JavaScript, so the server does not have to send a fresh HTML document for every navigation. Ask which options describe that effect.",
+        "Option b is correct: after the first load, route changes need few or no server requests, which reduces load on the backend. Option d is correct: the view changes without a full page reload, so transitions feel seamless.",
+        "Option a is wrong because client-side navigation is usually faster, not slower, since no new page has to be fetched and rendered from the server. Option c is wrong because content rendered by JavaScript is not indexed by default, so SEO is typically weaker than with server-side rendering. The correct options are b and d."
+      ]
+    },
+    "cs2006-2026-t1-endterm-fn-q18": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "c"
+      ],
+      "optionIds": [
+        "a",
+        "c"
+      ],
+      "steps": [
+        "Cookies are sent by the browser with every matching HTTP request, so their size adds to the data transferred on each request. Keep this in mind when judging the performance statements.",
+        "Option a is correct: large cookies increase request size and slow down page loading, so cookie size can impact website performance. Option b is wrong because it denies this effect.",
+        "Cookies set for example.com are, by default, sent to its subdomains such as static.example.com, which is why static assets are often served from a cookieless domain. So option c is correct and option d is wrong."
+      ]
     }
   }
 }

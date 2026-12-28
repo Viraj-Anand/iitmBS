@@ -300,6 +300,51 @@
         "Options a, b and c match these forms. Quasi-linear preferences are linear in one good and non-linear in the other, min{ax, by} gives complements, and ax + by gives (perfect) substitutes.",
         "Option d reverses the logic. Observing a person always consuming three units of one good per unit of another shows a fixed ratio in choices, but that alone does not establish Leontief preferences, since a fixed-ratio choice pattern does not uniquely identify the utility function. So d is the incorrect statement."
       ]
+    },
+    "ms3033-2026-t2-endterm-fn-q11": {
+      "model": "claude-haiku-5-5",
+      "value": "324",
+      "steps": [
+        "In Stackelberg competition the leader (Firm 1) picks its output knowing Firm 2 will best respond. First find Firm 2's reaction function by maximising its profit (P - 8) q2 with P = 80 - q1 - q2, which gives q2 = (72 - q1)/2.",
+        "Substitute this reaction into the market price: P = 80 - q1 - (72 - q1)/2 = 44 - q1/2. Firm 1's profit is then (44 - q1/2 - 8) q1 = (36 - q1/2) q1.",
+        "Maximise Firm 1's profit: the first-order condition 36 - q1 = 0 gives q1 = 36. Then q2 = (72 - 36)/2 = 18, total output Q = 54 and price P = 80 - 54 = 26.",
+        "Profits: pi1 = (26 - 8) x 36 = 648 and pi2 = (26 - 8) x 18 = 324. The blank asks for Firm 2's profit, which is 324."
+      ]
+    },
+    "ms3033-2026-t2-endterm-fn-q29": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "10000",
+      "value": "10",
+      "steps": [
+        "A monopolist maximises profit where marginal revenue equals marginal cost. With constant average cost, marginal cost equals average cost, so MC is $5 at every quantity.",
+        "From the inverse demand P = 25 - Q, total revenue is TR = 25Q - Q^2, so marginal revenue is MR = 25 - 2Q.",
+        "Setting MR = MC gives 25 - 2Q = 5, so 2Q = 20 and Q = 10 (thousand units). Substituting into the demand curve gives P = 25 - 10 = $15 per unit.",
+        "The profit-maximising quantity is Q* = 10 thousand units, sold at a price of $15."
+      ]
+    },
+    "ms3033-2026-t2-endterm-fn-q16": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "2",
+      "value": "60",
+      "steps": [
+        "The socially efficient output is where the demand curve (marginal social benefit) equals the marginal social cost, which is private marginal cost plus marginal external cost. A Pigouvian tax set equal to the marginal external cost at that output makes firms internalise the damage.",
+        "Marginal social cost is (30 + Q) + 2Q = 30 + 3Q. Setting demand equal to it gives 150 - Q = 30 + 3Q, so 4Q = 120 and the efficient output is Q = 30.",
+        "The tax must equal the marginal external cost at Q = 30, which is 2 x 30 = 60. Check: with the tax the supply curve becomes 30 + Q + 60 = 90 + Q, and 150 - Q = 90 + Q also gives Q = 30, so the tax is 60 per unit."
+      ]
+    },
+    "ms3033-2026-t2-endterm-fn-q8": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "18",
+      "value": "648",
+      "steps": [
+        "In a Stackelberg game the leader (Firm 1) picks its output knowing how the follower (Firm 2) will react. So first find Firm 2's best response: maximise (80 - Q1 - Q2 - 8)Q2 = (72 - Q1 - Q2)Q2, which gives Q2 = (72 - Q1)/2.",
+        "Substitute this reaction into Firm 1's profit. Firm 1 faces residual demand P = 80 - Q1 - (72 - Q1)/2, so its profit is (72 - Q1)Q1/2 after subtracting the $8 unit cost.",
+        "Maximise Q1(72 - Q1)/2 by setting its derivative to zero: 72 - 2Q1 = 0, so Q1 = 36. Then Q2 = (72 - 36)/2 = 18, total output is 54 and price is P = 80 - 54 = $26.",
+        "Profits: π1 = (26 - 8) x 36 = $648 and π2 = (26 - 8) x 18 = $324. The leader earns more than the Cournot profit of $576 each, as expected from first-mover advantage."
+      ]
     }
   }
 }

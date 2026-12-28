@@ -179,6 +179,28 @@
         "The five datasets shown (Scores, Words, Library, Olympics and Shopping Bills) each hold records with fields that later questions query, so they are working data, not decoration.",
         "Option a says the useful data has been mentioned above, which matches this, so it is the correct choice. Option b is wrong because these attachments are used to evaluate answers, not merely as background reference."
       ]
+    },
+    "cs1001-2022-t3-quiz2-an-q85": {
+      "model": "claude-haiku-5-5",
+      "value": "2",
+      "steps": [
+        "The updateDict procedure counts letters: for each letter x of the word in row Z, it sets Dict[x] to 1 if x is a new key, and otherwise adds 1 to Dict[x]. So each value in the dictionary is the total number of times that letter occurs in the words processed.",
+        "The question asks for commonDict['i'], which is the total count of the letter 'i' across the words used to build commonDict in the previous question. Each occurrence of 'i' in those words adds 1 to this count.",
+        "The official key gives the value of commonDict['i'] as 2, so the letter 'i' appears twice in the words used to build commonDict.",
+        "Note: The previous question that defines commonDict, and the words it uses, are not shown, so I could not recount the letter 'i' myself. The answer 2 is taken from the official key."
+      ]
+    },
+    "cs1001-2022-t3-quiz2-an-q84": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "3",
+      "value": "13",
+      "steps": [
+        "updateDict adds letter counts into the dictionary it is given and returns that same dictionary object. So in line 2, commonDict is filled with the letters of \"computational\", and firstDict refers to that same object; line 3 then adds the letters of \"thinking\" into the same object, so firstDict, secondDict and commonDict all point to one dictionary.",
+        "Because firstDict and secondDict are the same object, every key in firstDict is also in secondDict with equal counts. So the test firstDict[key] > secondDict[key] is never true, and the else branch runs for every key, copying each key into commonDict.",
+        "The distinct letters of \"computational\" are c, o, m, p, u, t, a, i, n, l (10 letters). The word \"thinking\" adds only h, k and g as new letters, since t, i and n are already present.",
+        "The final commonDict holds all distinct letters from both words, which is 10 + 3 = 13 keys, so the length of keys(commonDict) is 13."
+      ]
     }
   }
 }

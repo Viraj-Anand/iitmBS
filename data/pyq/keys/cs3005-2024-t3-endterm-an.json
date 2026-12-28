@@ -202,6 +202,18 @@
         "Option b is false: the size of a union is the size of its largest member (plus any padding for alignment), not the sum of all members, which is the rule for structures. Option d is false: the size is computed by the compiler and never allocated dynamically at run time.",
         "The true statements are a and c."
       ]
+    },
+    "cs3005-2024-t3-endterm-an-q124": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a",
+        "b"
+      ],
+      "steps": [
+        "In C, static gives a variable or function internal linkage or a permanent storage duration. A static local keeps its memory for the whole program run, and a static global or function is limited to the file where it is defined.",
+        "Option a is true: a static local variable is created once and keeps its value between calls to the function. Option b is true: a static global variable has file scope and is visible only in the translation unit where it is declared.",
+        "Option c is false: static variables are not required to be initialized at all, since they default to zero. The only rule is that any initializer must be a constant expression, not that initialization must happen at compile time. Option d is false: a static function has internal linkage and cannot be called from other files, so the correct answers are a and b."
+      ]
     }
   }
 }

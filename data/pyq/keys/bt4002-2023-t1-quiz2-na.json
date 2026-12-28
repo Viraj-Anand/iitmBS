@@ -84,14 +84,21 @@
       ]
     },
     "bt4002-2023-t1-quiz2-na-q161": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b",
+        "c"
+      ],
       "optionIds": [
-        "a"
+        "a",
+        "b"
       ],
       "steps": [
-        "A new sequence becomes a node only after it is aligned with each of the n sequences already in the graph, which takes n comparisons.",
-        "Equal alignment scores do not force a complete graph unless those scores also pass the threshold.",
-        "Nothing in the construction forces exactly two connected components, and inserting a vertex is not a node-classification task.",
-        "The true statement is that inserting a node requires n comparisons."
+        "Each sequence is a node, and an edge is added only when the alignment score between two sequences exceeds the threshold. So any statement about the graph must hold for every possible set of scores, not just one example.",
+        "Inserting a new sequence means comparing it with each of the existing n sequences to decide whether an edge is needed, which takes n comparisons. Also, the task only touches one node and its edges, so it is a node-level task. Both of these statements are true.",
+        "The claim that equal scores give a complete graph is false, because the common score might be at or below the threshold, in which case there are no edges at all. The claim of exactly two connected components is also false, since the graph could be connected, have many components, or have none of the sort described."
       ]
     },
     "bt4002-2023-t1-quiz2-na-q162": {
@@ -230,6 +237,22 @@
         "Option c is false because Girvan-Newman repeatedly removes high-betweenness edges and can produce any number of clusters by cutting the hierarchical tree at different levels, not just two.",
         "Option d is false because grouping a bipartite graph by node type puts every edge between groups and none inside them, which gives a very low or negative modularity, not the highest one.",
         "Option b is false because the degree structure of a power-law network differs sharply from an Erdos-Renyi network with the same nodes and edges, so their modularity values are not similar. Option a is true, since the few high-degree hubs in a power-law network mean fewer high-degree nodes sit within any given community, so the answer is a."
+      ]
+    },
+    "bt4002-2023-t1-quiz2-na-q165": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "Use Needleman-Wunsch global alignment: fill a table where each cell takes the best of diagonal (match +2 or mismatch -3), up (gap -1) or left (gap -1), with first row and column starting at -1 per gap.",
+        "Filling the 9 by 9 table for AGAGCTTA against AAGGTTGA gives a bottom-right value of 8.",
+        "One optimal alignment that reaches 8 is: AGA-GCTT-A against A-AGGTT-GA, with 6 matches (+12) and 4 gaps (-4), so 12 - 4 = 8.",
+        "No alignment can reach 10: the longest common subsequence is 6, and getting 10 would need 6 matches with only 2 gap columns, which is impossible for two length-8 sequences. So the correct score is 8, which is not among the options (10, 5, 2, -8)."
       ]
     }
   }

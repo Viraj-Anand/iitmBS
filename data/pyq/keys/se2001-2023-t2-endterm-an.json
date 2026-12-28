@@ -112,6 +112,73 @@
         "The script runs tar -cvf with the archive name set to tarball_name.tar and the directory as the item to pack. The directory and its contents are stored inside that single archive file.",
         "The -v flag only prints the names of the files being processed, so it creates nothing new. The only new file is the archive, so the answer is 1."
       ]
+    },
+    "se2001-2023-t2-endterm-an-q243": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "b",
+        "d"
+      ],
+      "steps": [
+        "The declare -a flag creates an indexed array, not an associative one (associative arrays need declare -A). The array ELE is filled with ELE[$i]=$ele, where the subscripts are plain integers.",
+        "The loop for ele in $(cat \"${file}\") splits the file's contents on whitespace, so each element is a single word, not a whole sentence. Each word is stored in ELE at its own index, so the sentence-based option is wrong.",
+        "The second loop counts j down from i to 1 and echoes ELE[$j], so the words are printed in reverse order. The last word is printed first, followed by the next-to-last word, until the first word is reached.",
+        "So the correct statements are: ELE is an indexed array (option b) and the last word is printed first, followed by the next-to-last word, until the first word (option d). Option a is wrong because the array is indexed, and option c is wrong because it talks about sentences instead of words."
+      ]
+    },
+    "se2001-2023-t2-endterm-an-q237": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "To replace every occurrence of a month on a line, the substitution needs the g flag. Only the month text should change, so the replacement must be just the number taken from the associative array, with no case conversion of the line.",
+        "Option a lowercases the whole line with \\L before the second sed runs, so the pattern Jan no longer matches and the month is not replaced. Option b lowercases the month itself, so it becomes jan and the second sed again fails to match.",
+        "Option d uses -n, which suppresses all output, so nothing is printed even though the g flag is right. Option c has the right g substitution, but -i edits files in place; with only piped stdin and no file, GNU sed reports an error rather than printing the result.",
+        "Of the four, option c is the closest to correct: it is the only one whose substitution is right and whose only flaw is the -i flag used on stdin. Strictly, none of the options produces the correct output in this pipeline, so option c is the best choice."
+      ]
+    },
+    "se2001-2023-t2-endterm-an-q239": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "c",
+        "d"
+      ],
+      "steps": [
+        "The \\v (vertical tab) escape moves the cursor down one line without returning to column 0, so text after it starts under the previous text. That is how the indented lines in the target output are produced, as the example \"a\\vb\" shows.",
+        "Options a and b use \\t followed by \\b. The backspace deletes the tab just before it, and the tab's stop lands at column 8, so line2 and line4 would start at the wrong column (7), not at the column 5 seen in the output. Those two options are wrong.",
+        "Options c and d use line1\\vline2\\nline3\\vline4, so line2 and line4 start at column 5, directly under the end of line1 and line3. The \\n gives the line breaks. Option c is unquoted, but echo -e still interprets \\v and \\n, so it prints the same lines.",
+        "Option d is quoted with -e -n. The -n only suppresses the final newline, and its trailing \\n still prints a newline. So d matches the target output too. The answer is options c and d."
+      ]
+    },
+    "se2001-2023-t2-endterm-an-q235": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "Each sed cycle reads four lines with N;N;N, so the pattern space holds lines 1 to 4. The s/\\n/.../ command without the g flag replaces only the first newline, so only the first two lines join while the rest stay separate.",
+        "Running that cycle again starts at line 5, so lines 5 and 6 join while lines 7 and 8 stay separate. This gives the required pattern of 1-2, 5-6, 9-10, 13-14.",
+        "The file is tab-separated, so the joining character should be a tab (\\t), not a space. The -i flag writes the change back into pdata.txt, which is what cleaning up the data file means. Only the option with -i and \\t does both."
+      ]
+    },
+    "se2001-2023-t2-endterm-an-q240": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "d"
+      ],
+      "optionIds": [
+        "b",
+        "d"
+      ],
+      "steps": [
+        "Map the 15 characters of a GSTIN onto a pattern: 2 digits, 3 letters, a status letter from TFHPIC, 1 letter, 4 digits, 1 letter, 1 digit (entity number), the literal Z, then a checksum digit. A GSTIN is written in capital letters only, so the best pattern must allow uppercase letters and nothing else.",
+        "Check the structure of each option against this layout. Options a, b, c and d all have the same 15-character shape: 2 digits, 3 letters, one of TFHPIC, a letter, 4 digits, a letter, a digit, a letter, and a digit, so none of them is ruled out by length or position.",
+        "Options a and c use letter classes that also accept lowercase letters ([A-Za-z] and [:alpha:]), so they would match text that is not a valid GSTIN. Options b and d use uppercase-only classes ([A-Z] and [:upper:]), which match exactly the all-capital format described in the note.",
+        "So the most appropriate expressions are option b, written with [A-Z] ranges, and option d, written with [:upper:] classes. Both are the correct answer."
+      ]
     }
   }
 }

@@ -153,6 +153,32 @@
         "The call obj.additionalDuties() is the problem. additionalDuties() exists only in HOD, not in Professor, and the compiler looks only at the declared type Professor, so the code fails to compile. Options c and d are therefore wrong because no output is produced.",
         "The correct option is a: the code gives a compile time error because additionalDuties() is not defined in class Professor."
       ]
+    },
+    "cs2005-2023-t1-quiz1-na-q149": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "The parameter obj has static type Object, so before using it as a Vehicle you need an instanceof check and an explicit cast to Vehicle, and the regno field must be read through a Vehicle reference.",
+        "Options a and b fail to compile: option a reads obj.regno while obj is still typed as Object, which has no regno field, and option b assigns Vehicle v = obj with no cast. Option c has the same missing-cast error on Vehicle v = obj.",
+        "Option d uses Vehicle v = (Vehicle) obj, which compiles, and compares this.regno.equals(v.regno). Strings are compared by content, so v2 and v3 (both RC99999) match, while v1 (RC12345) does not, giving exactly the output RC99999, RC99999 are same."
+      ]
+    },
+    "cs2005-2023-t1-quiz1-na-q144": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b"
+      ],
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "Look first at what the UGStudent constructor does: it calls new University(this), so the program only compiles if class University has a constructor that accepts a Promotable argument.",
+        "University declares no constructor at all, so it has only the implicit no-argument default constructor. The call new University(this) matches no constructor, so javac reports a compilation error and the program never runs.",
+        "The default methods promoted() and detained() in the interface need no overriding, so the reason given in the option is wrong. The outcome is still a compilation error, and option c is the only option that reports one, so it is the best choice."
+      ]
     }
   }
 }

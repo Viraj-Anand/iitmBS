@@ -174,6 +174,19 @@
         "Here the base k/l is a fixed ratio of two parameters, so it does not depend on N. The function is T_A(N) = (k/l)^N, which has N in the exponent.",
         "So the time complexity is exponential. Quadratic and linear are wrong because N is not the base of a power, and logarithmic is wrong because the time grows with N in the exponent rather than being reduced by it."
       ]
+    },
+    "cs2003-2023-t1-quiz2-na-q94": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "b",
+        "d"
+      ],
+      "steps": [
+        "Flask-RESTful turns the value returned by a Resource's get method into a JSON response, and the route '/' is bound to the size_list resource, so the root URL does not produce a 404.",
+        "On the root URL the whole dictionary is returned. JSON stores the integer keys as strings, so the browser shows {\"1\": \"Nano\", \"2\": \"Macro\", \"3\": \"Micro\"}, which makes the statement about rendering the dictionary true and the 'page not found' statement false.",
+        "The route '/<int:f_id>' looks up size_list[f_id]. For /2 this gives \"Macro\", so that statement is true. For /3 it gives \"Micro\", not \"Macro\", so that statement is false.",
+        "The correct options are the root URL rendering the dictionary and the /2 URL rendering Macro."
+      ]
     }
   }
 }

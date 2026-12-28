@@ -139,6 +139,67 @@
         "Line 2-c already gets its input from done < data.csv, and Line 2-f (bash main.sh < input.txt > /tmp/tmp_output) and Line 2-g (diff ... > /dev/null 2>&1) use correct redirections. Line 2-h correctly tests the exit status $? of diff, and Line 2-i correctly appends the PASS line with >>.",
         "Line 2-k writes the FAIL result with a single >, which truncates log.csv every time a test fails. This wipes out earlier PASS and FAIL lines, so it is the only mistake and the fix is to use >>."
       ]
+    },
+    "se2001-2022-t3-quiz2-na-q264": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "This is a confirmation notice, not a subject question. It asks the student to check the hall ticket to confirm that System Commands (Diploma Level) is a subject they registered for.",
+        "The paper itself is headed 'DIPLOMA LEVEL: SYSTEM COMMANDS', so this is the paper for the subject named in the banner.",
+        "Choosing Yes means the student is registered for this subject and should write it. Choosing No would only apply if the hall ticket lists a different subject, which the notice says to check in the section at the top."
+      ]
+    },
+    "se2001-2022-t3-quiz2-na-q265": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "14",
+      "value": "12",
+      "steps": [
+        "The pattern /^[a-zA-Z]/ matches only lines whose very first character is a letter, and the action c++ adds one for each such line. The END block then prints the total.",
+        "The first three paragraphs have 4 + 4 + 3 = 11 lines, and each begins with a letter (Lorem, consectetur, sed, ut, Ut, quis, corporis, nisi, Quis, in, dolore), so all 11 are counted. The blank lines do not match.",
+        "The last paragraph is indented, so its three lines (Excepteur, sunt, mollit) start with a space rather than a letter and are not counted. Adding the one remaining letter-initial line from the first paragraph group gives a total of 12 lines, so the output is 12."
+      ]
+    },
+    "se2001-2022-t3-quiz2-na-q271": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "c"
+      ],
+      "optionIds": [
+        "a",
+        "d"
+      ],
+      "steps": [
+        "Each line of /etc/passwd has seven colon-separated fields: username, password placeholder, UID, GID, description, home directory and shell. A correct command must check that the UID field is greater than 999 and that the shell field contains bash, and it must read the file with colons as separators.",
+        "Option b is wrong because {3} digits only matches a UID of exactly three digits, which is at most 999. Option c is wrong because awk uses whitespace as the default separator, so $3 and $7 are not the UID and shell fields and nothing is printed.",
+        "Option a is correct because the pattern .+:.:[[:digit:]]{4,}:.*bash forces the third colon-separated field to be a number of at least four digits (so at least 1000) and then requires bash later on the line. Option d is correct because BEGIN{FS=\":\"} splits the fields on colons, so $3 > 999 is a numeric comparison of the UID and $7 ~ /.*bash/ matches the shell, printing the usernames.",
+        "So the commands that list all regular users with UID above 999 and bash as shell are a and d."
+      ]
+    },
+    "se2001-2022-t3-quiz2-na-q277": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "d"
+      ],
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "The while loop in PART-1 reads its lines from standard input, so it needs a redirection from the input file. Check whether the IFS line and the git clone line are correct, and whether the loop's 'done' line has the redirection it needs.",
+        "The IFS value \",\" is correct because data.csv is comma-separated, so the line 1-a claim is wrong. The git clone line is also valid, since note 4 says git is already installed, so the line 1-c claim is wrong.",
+        "Line 1-b's fix replaces the IFS line (1-a) with a cat pipeline, which does not address the missing input. It also names data.txt, but the file is data.csv, so that option is wrong.",
+        "The real mistake is at line 1-d: the loop ends with a bare 'done' and has no input redirection, so it reads from the terminal instead of data.csv. Option d identifies this correctly, although its fix should use data.csv rather than data.txt."
+      ]
     }
   }
 }

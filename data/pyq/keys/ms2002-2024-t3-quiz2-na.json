@@ -168,6 +168,46 @@
         "Constraint-4 is Y1 + Y3 <= 20, which is already a less-than-or-equal constraint, so it keeps its form in the standard form of the primal. Its right-hand side is 20.",
         "Therefore the dual variable for Constraint-4 has objective coefficient 20 in the dual, which is the answer. The other constraints (for example, the equality constraints with right-hand sides 65 and 16) would give different coefficients, so they are not the answer."
       ]
+    },
+    "ms2002-2024-t3-quiz2-na-q263": {
+      "model": "claude-haiku-5-5",
+      "value": "0.675",
+      "steps": [
+        "For a constant elasticity demand curve Q = A·P^(-e), the elasticity is the same between any two points and equals ln(Q2/Q1) divided by ln(P2/P1).",
+        "Here Q2/Q1 = 1500/2400 = 0.625, so ln(0.625) = -0.4700. Also P2/P1 = 200/100 = 2, so ln(2) = 0.6931.",
+        "The elasticity is -0.4700 / 0.6931 = -0.678, which rounds to -0.68. Its magnitude is 0.68, so the demand is inelastic (price rise of 100% cuts quantity by only 37.5%). The answer is 0.68 in magnitude, with a negative sign for the usual demand convention."
+      ]
+    },
+    "ms2002-2024-t3-quiz2-na-q265": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b",
+        "c"
+      ],
+      "optionIds": [
+        "a",
+        "c"
+      ],
+      "steps": [
+        "Logistic regression is a classification model whose output is a probability between 0 and 1, obtained by passing a linear combination of the inputs through the sigmoid (logit) function. Its standard use is for yes/no type outcomes.",
+        "Option a is correct: the basic logistic regression model predicts a binary outcome such as default or no default, or churn or no churn. Option c is also correct: the model is built on the log-odds, so its coefficients and exponentiated values give the odds of the event occurring.",
+        "Option b is not a standard application of basic logistic regression, which handles two classes. Multi-class problems need an extension such as multinomial logistic regression, so the option is not counted here. Option d is wrong because a and c are valid applications.",
+        "The correct options are a (predicting binary outcomes) and c (predicting the odds of the occurrence of a specific event)."
+      ]
+    },
+    "ms2002-2024-t3-quiz2-na-q279": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "4",
+      "value": "2",
+      "steps": [
+        "By complementary slackness, a dual variable can be nonzero only if the matching primal constraint holds with equality (is binding). So the count depends on which primal constraints are tight at the given solution.",
+        "Checking the given primal values (Y1=4, Y2=5, Y3=2, Y4=6, Y5=10, Y6=5): Constraint 1 gives 32 which is less than 200, Constraint 2 gives 2(4)+3(2)=14 which is less than 50, and Constraint 4 gives 4+2=6 which is less than 20. These three are slack, so their dual variables must be zero.",
+        "Constraint 3 gives 4(5)+5(6)+3(5)=65 and Constraint 5 gives 5+6+5=16, so both are binding. Their dual variables are the ones that can be nonzero, which leaves 2 dual variables.",
+        "Therefore 2 dual decision variables (those for Constraint 3 and Constraint 5) can take a nonzero value."
+      ]
     }
   }
 }

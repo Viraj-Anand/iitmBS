@@ -31,13 +31,15 @@
       ]
     },
     "cs3004-2024-t1-quiz1-na-q46": {
+      "model": "claude-haiku-5-5",
       "optionIds": [
-        "d"
+        "c"
       ],
       "steps": [
-        "A 3D tower over two inputs is built with four first-hidden-layer neurons, two in the second hidden layer, and one in the third hidden layer.",
-        "Those seven neurons form one tower, so 100 towers use 700 hidden neurons.",
-        "One output neuron adds the towers together, and 700 + 1 = 701 is the minimum size of this three-hidden-layer construction."
+        "A tower function in d dimensions is built from a block of hidden neurons per tower, and the count scales with the number of towers, so the answer should be the per-tower cost times 100 plus any single shared output unit.",
+        "Each tower is a box-shaped bump in the (x1, x2, height) space, and a box has 8 corner points, so each tower needs 8 neurons to be carved out of the three hidden layers.",
+        "For 100 towers this gives 8 x 100 = 800 neurons, and one more neuron is needed to sum the tower outputs into the final value of f, giving 800 + 1 = 801.",
+        "So the minimum count is 801, which is option c."
       ]
     },
     "cs3004-2024-t1-quiz1-na-q50": {

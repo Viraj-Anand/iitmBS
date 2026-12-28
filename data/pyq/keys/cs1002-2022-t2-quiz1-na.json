@@ -143,6 +143,42 @@
         "Option c is false: after line 8 runs, the interpreter does not jump to line 19. It keeps reading line 10 and line 13 and evaluates those conditions before reaching the print statement. Option d is true: the three top-level conditions at lines 4, 10 and 13 are evaluated for every combination of inputs.",
         "The correct options are a, b and d."
       ]
+    },
+    "cs1002-2022-t2-quiz1-na-q56": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "Check each option against what the Useful Data page actually says, rather than assuming what the course intends.",
+        "The page is headed Useful Data and sets out the block conventions, the range and // examples, and the rule that NAT answers are integers. So the statement that Useful Data has been mentioned above is directly supported by the page.",
+        "Option b claims the attachment is just for reference and not for evaluation. The page never says this, so it cannot be confirmed from the material shown, which makes option a the answer."
+      ]
+    },
+    "cs1002-2022-t2-quiz1-na-q66": {
+      "model": "claude-haiku-5-5",
+      "value": "55",
+      "steps": [
+        "The variable val is first set to the sum of all elements of L, since the first for loop adds every x in L to val. The while loop never changes val, so the output is just the sum of the original list.",
+        "Each pass of the inner for loop visits y = 1 to 10 once and toggles it: it removes y if y is in L, otherwise appends it. So after one pass the set of L is the complement of its old contents within {1, ..., 10}, and after two passes it is back to the original set. Any element greater than 10 is never touched, so L would never become empty.",
+        "For the program to terminate, L must become empty. That forces the original L to be exactly {1, 2, ..., 10} in some order, because then the first pass removes all ten values and L is empty. Any other set either keeps an element above 10 or flips back and forth between two non-empty sets.",
+        "So the original L is a permutation of 1 to 10, and the output is the sum 1 + 2 + ... + 10 = 55, whatever the order of the elements."
+      ]
+    },
+    "cs1002-2022-t2-quiz1-na-q59": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "d"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "A list must have elements before you can assign to an index of it, so the question is whether each code creates five slots in V before using V[index] += 1 or V[i] = 0.",
+        "Code-1 starts with V = [] and then runs V[i] = 0 for i in range(5). Since V is empty, the first assignment V[0] = 0 raises an IndexError, so Code-1 is incorrect.",
+        "Code-2 uses V.append(0) five times, so V becomes [0, 0, 0, 0, 0]. Each vowel is then looked up as its position in 'aeiou' (a=0, e=1, i=2, o=3, u=4), which matches the required order, and the count goes into the right slot. The hint about 'great'.index('e') is a distraction, because the code searches 'aeiou', not 'great'. So Code-2 is correct, and the answer is option b."
+      ]
     }
   }
 }

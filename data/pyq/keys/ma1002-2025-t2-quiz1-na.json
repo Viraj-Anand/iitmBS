@@ -130,6 +130,30 @@
         "Of the 540 participants, 10% were promoted, which is 54 people. Half of them were from Sales, which is 27 people, and 2/3 of those accepted the offer: 27 × 2/3 = 18.",
         "So 18 Sales employees accepted the promotion."
       ]
+    },
+    "ma1002-2025-t2-quiz1-na-q218": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a",
+        "c"
+      ],
+      "steps": [
+        "Each specialization's row total gives the group size: Engineering 4500, Arts 5000, Business 3000, and the overall total is 12500. Compare each cell with the count expected if result and specialization were independent (row total times column total divided by 12500).",
+        "The expected Engineering pass count is 4500 × 8000 / 12500 = 2880, but the table shows 3500. Arts (expected 3200, observed 2000) and Business (expected 1920, observed 2500) also differ clearly, so the result is associated with specialization. That makes the first statement true and the 'not associated' statement false.",
+        "Engineering pass rate is 3500 / 4500 = 77.78%, so the statement about Engineering students passing is correct.",
+        "Business students who did not pass are 500 out of 3000, which is 16.67%, not 11.11%. The 11.11% figure equals 500 / 4500, which divides by the wrong group total, so that statement is wrong. The correct answers are the association statement and the Engineering pass rate."
+      ]
+    },
+    "ma1002-2025-t2-quiz1-na-q221": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "47",
+      "value": "46.8",
+      "steps": [
+        "The top 20% fastest group is decided by the 20th percentile of the completion times, so the answer is the cutoff value at that percentile. Sort the data first: 46, 47, 48, 49, 50, 52, 53, 60.",
+        "Using the (n+1) method with n = 8, the position of the 20th percentile is 0.2 × 9 = 1.8. This lies between the 1st value (46) and the 2nd value (47), so interpolate: 46 + 0.8 × (47 − 46) = 46.8.",
+        "The maximum completion time for the top 20% fastest group is therefore 46.8 minutes. A candidate finishing at 46.8 minutes or faster is retained, while anyone slower is eliminated."
+      ]
     }
   }
 }

@@ -198,6 +198,43 @@
         "Deleting the insurance row with ins_id INS001 removes 1 row from insurance, leaving 2 rows. The cascade also removes the nominees linked to INS001, which are NM001 and NM002, leaving nominee with 2 rows (NM003 and NM004).",
         "The combined total is x = 2 + 2 = 4."
       ]
+    },
+    "cs2001-2025-t1-endterm-fn-q138": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "24",
+      "value": "8020",
+      "steps": [
+        "Work out how many sectors the file occupies: 1000 KB = 1000 × 1024 = 1,024,000 bytes, and 1,024,000 / 512 = 2000 sectors. Since the sectors are non-consecutive, each sector must be reached separately.",
+        "At 30,000 rpm the disk turns 500 times per second, so one revolution takes 2 ms. The average rotational latency is half a revolution, 1 ms. Transferring one sector takes one 200th of a revolution, 2/200 = 0.01 ms.",
+        "Each sector therefore costs a seek (3 ms) plus rotational latency (1 ms) plus transfer (0.01 ms), which is 4.01 ms per sector. Reading the whole file of 2000 sectors takes 2000 × 4.01 = 8020 ms."
+      ]
+    },
+    "cs2001-2025-t1-endterm-fn-q140": {
+      "model": "claude-haiku-5-5",
+      "value": "500",
+      "steps": [
+        "Recovery uses the checkpoint and the commit records: committed transactions are redone (new values written) and uncommitted transactions are undone (old values restored). Here T0 and T2 have commit records, while T1 has none and is still active at the checkpoint and at the crash.",
+        "Redo T0 and T2 in log order. This gives A = 200 (from T0), C = 600 then 1000 (T0 then T2), and D = 700 (from T2). Then undo T1's updates in reverse order using the old values: D goes back to 800, A goes back to 100, and B goes back to 400.",
+        "The values on disk after recovery are A = 100, B = 400, C = 1000 and D = 800. So (B - A) + (C - D) = (400 - 100) + (1000 - 800) = 300 + 200 = 500, which matches the official key."
+      ]
+    },
+    "cs2001-2025-t1-endterm-fn-q135": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "A tuple relational calculus query is correct only if it joins Student, Enrollment and Course on their shared keys, applies the course conditions (dept and credits), and returns the student's name; a natural join or product that drops or distorts these conditions is wrong.",
+        "Option b joins s to e on student_id and e to c on course_id, then requires the course's dept to be 'ComputerScience' and its credits to exceed 3, and returns t.name = s.name. This matches the question.",
+        "Option d has the right conditions but no link between s and e, so it is missing the student-enrollment join and returns the wrong result. Option c is a Cartesian product with no join conditions, so it is also wrong.",
+        "Option a uses a natural join on the three tables. Because Student and Course both have a dept attribute, the join forces the student's dept to equal the course's dept, and the selection then applies to that shared attribute. This returns only Computer Science students taking Computer Science courses, which is narrower than the question asks, so it is not correct. Only option b is correct."
+      ]
     }
   }
 }

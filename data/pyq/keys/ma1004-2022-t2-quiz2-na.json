@@ -183,6 +183,42 @@
         "For y ≥ 1, the CDF is F_Y(y) = P(1/X ≤ y) = P(X ≥ 1/y) = 1 − 1/y, because X is uniform on [0, 1]. For y < 1, F_Y(y) = 0.",
         "Differentiating gives f_Y(y) = d/dy (1 − 1/y) = 1/y² for 1 ≤ y < ∞, and 0 otherwise. The option 1/y², for 1 ≤ y < ∞ matches this. The other options are wrong because they either use the wrong support starting at 0 or give 1 − 1/y, which is the CDF rather than the density."
       ]
+    },
+    "ma1004-2022-t2-quiz2-na-q163": {
+      "model": "claude-haiku-5-5",
+      "value": "0.5",
+      "steps": [
+        "The joint density is a constant 1 over the unit square 0 ≤ x < 1, 0 ≤ y < 1, so probabilities are just areas of regions inside that square.",
+        "The event 0 < X < 1/2 covers the strip of the square with x between 0 and 1/2 and y running across the full range 0 to 1. Its area is (1/2) × 1 = 1/2.",
+        "So P(0 < X < 1/2) = 1/2 = 0.5 to one decimal place. (Equivalently, X is uniform on [0, 1], so its probability over an interval of length 1/2 is 1/2.)"
+      ]
+    },
+    "ma1004-2022-t2-quiz2-na-q169": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "A randomly chosen player is capped with probability 0.7 and uncapped with probability 0.3, so the runs distribution is a two-component mixture: 0.7 times the capped density plus 0.3 times the uncapped density.",
+        "The capped density is Normal(60, 25), so the variance is 25 and the standard deviation is 5. Its density is exp(-(y-60)^2/50) divided by 5√(2π). Multiplying by 0.7 gives the coefficient 0.7/5 = 7/50, so the first term is 7/(50√(2π)) × exp(-(y-60)^2/50).",
+        "The uncapped density is Normal(55, 36), so the variance is 36 and the standard deviation is 6. Its density is exp(-(y-55)^2/72) divided by 6√(2π). Multiplying by 0.3 gives the coefficient 0.3/6 = 1/20, so the second term is 1/(20√(2π)) × exp(-(y-55)^2/72).",
+        "Adding the two terms gives 7/(50√(2π)) exp(-(y-60)^2/50) + 1/(20√(2π)) exp(-(y-55)^2/72), which is the expression in the second option. The other options use the wrong weights (3/25, 1/15, 7/15, 7/25) for one or both components."
+      ]
+    },
+    "ma1004-2022-t2-quiz2-na-q154": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "The moment generating function of a discrete random variable is M(λ) = E[e^(λX)] = sum over x of e^(λx) times p_X(x), summing over every value x that X can take.",
+        "The support is {0, 1, 2, 3}, so the terms are 1/8 · e^(0) + 1/4 · e^(λ) + 1/8 · e^(2λ) + 1/2 · e^(3λ). The first term is 1/8 because e^0 = 1, so the constant term must be kept.",
+        "This gives M(λ) = 1/8 + (1/4)e^λ + (1/8)e^(2λ) + (1/2)e^(3λ), which is option b. Option a has the wrong (negative) exponents and no constant term, option c has negative exponents, and option d drops the constant 1/8 term."
+      ]
     }
   }
 }

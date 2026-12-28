@@ -405,6 +405,50 @@
         "That leaves 500 - 50 - 250 = 200 in dispute. Splitting it equally gives 100 to each creditor.",
         "Creditor 1 therefore gets 250 + 100 = 350, and creditor 2 gets 50 + 100 = 150. The shares add up to the full estate of 500, so the answer is 350."
       ]
+    },
+    "ms4023-2025-t3-endterm-an-q48": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "Under the contested garment principle, each creditor first receives the part of the estate that the other creditor cannot claim, which is the estate minus the other's claim (if positive). The remaining amount is then split equally between the two creditors.",
+        "For creditor 1 (claim 450), the unclaimed part is 500 minus 250, which is 250. For creditor 2 (claim 250), the unclaimed part is 500 minus 450, which is 50. Together these give 300, leaving 200 to be split.",
+        "Splitting the remaining 200 equally gives 100 to each. Creditor 2 therefore receives 50 + 100 = 150, and creditor 1 receives 250 + 100 = 350, which adds up to the full estate of 500.",
+        "So creditor 2, with a claim of 250 units, gets 150 units, which is option a."
+      ]
+    },
+    "ms4023-2025-t3-endterm-an-q45": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "Build the 3x3 payoff matrix with strategies Immediate exit (I), exit this quarter (A) and exit next quarter (B). Each firm's payoff is its total over the quarters, where a quarter with both firms operating gives -1 each, and a quarter alone gives 2 to the firm still operating.",
+        "The key cells are (I,B) = (0,4), (B,I) = (4,0), (A,A) = (-1,-1), (A,B) = (-1,1), (B,A) = (1,-1), and (B,B) = (-2,-2).",
+        "Check (I,B): firm 1 gets 0, and exiting immediately is its best reply to B because the alternatives give -1 and -2. Firm 2 gets 4 from B, which is its best reply to I since the alternatives give 0 and 2. So (I,B) is a pure strategy equilibrium. By symmetry, (B,I) with payoffs (4,0) is also a pure strategy equilibrium.",
+        "Because the game has two pure strategy equilibria, the claim that it has a unique mixed strategy equilibrium is false."
+      ]
+    },
+    "ms4023-2025-t3-endterm-an-q43": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b"
+      ],
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "A strategy is weakly dominated if some other strategy does at least as well against every opponent strategy and strictly better against at least one. So write out the payoff matrix first, with E as immediate exit, T as exit at the end of this quarter and N as exit at the end of next quarter, using the sum of quarterly payoffs (for example, T against N gives (-1, 1), as in the passage).",
+        "Filling in the matrix gives these payoffs for firm 1 (rows E, T, N) against firm 2 (columns E, T, N): E gives 0, 0, 0; T gives 2, -1, -1; N gives 4, 1, -2. The matrix is symmetric, so firm 2's payoffs follow the same pattern.",
+        "Check each row for weak dominance. E (all zeros) is not weakly dominated because T is worse against T and N, and N is worse against N. T is not weakly dominated because N beats it against E but loses to it against N. N is not weakly dominated because it is the only row that gives 4 against E and 1 against T, and no other row matches that. By symmetry, no column is weakly dominated either.",
+        "No pure strategy is weakly dominated in this game, so the answer is none of the listed options."
+      ]
     }
   }
 }

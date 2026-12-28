@@ -161,6 +161,21 @@
         "Here p1 is declared as Printer, and the Printer interface only declares print(). The scan() method exists only in the Scanner interface, which Printer does not extend.",
         "So the call p1.scan() on LINE 1 cannot be resolved and causes a compiler error, even though the object is a Device that does have scan(). The option saying exactly this is the correct one."
       ]
+    },
+    "cs2005-2024-t2-quiz1-na-q97": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "The get_next() method returns a plain Object, so before calling print() the result must be cast to a type that has a print() method. Object itself has no print() method, so calling it directly will not compile.",
+        "Option d calls print() directly on the Object returned by get_next(), which fails to compile. Option c casts to BankAccountList, which is the list class and not an account, so it would throw a ClassCastException at run time. Option b casts to BankAccount, which is the class that holds each account and defines print() to show the name and balance.",
+        "Casting each element to BankAccount and calling print() prints Priya, 500, then Ravi, 1000, then Suresh, 1500, which is exactly the required output, so option b is the answer. Option a also runs because print() is overridden, but the direct cast to BankAccount is the intended choice."
+      ]
     }
   }
 }

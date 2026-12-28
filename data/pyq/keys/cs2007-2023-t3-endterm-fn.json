@@ -135,6 +135,25 @@
         "Each neuron has its own bias, so there are 80 biases. Total = 4000 + 80 = 4080.",
         "Note: the official key is 4081, one more than this count; with one bias per neuron the correct count is 4080."
       ]
+    },
+    "cs2007-2023-t3-endterm-fn-q170": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c",
+        "d",
+        "e"
+      ],
+      "optionIds": [
+        "d",
+        "e"
+      ],
+      "steps": [
+        "Recall the bias-variance picture: overfitting means low bias and high variance, while underfitting means high bias and low variance. Weak learners are simple models that tend to have high bias, so they underfit rather than overfit.",
+        "Option a is wrong because overfitting models have low bias and high variance, not high bias and low variance. Option b is wrong because underfitting models have high bias and low variance, the reverse of what it says. Option c is wrong because weak learners tend to underfit (high bias), not overfit.",
+        "Option d is correct: bagging averages estimators to reduce variance, so if all the estimators perform almost the same (they are highly correlated), combining them adds little or no benefit. Option e is correct: the trees in a random forest are built independently on bootstrap samples, so they can be trained in parallel, which speeds up training.",
+        "So the correct statements are d and e."
+      ]
     }
   }
 }

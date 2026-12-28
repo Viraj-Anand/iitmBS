@@ -250,6 +250,79 @@
         "Reading the figure so that E is directly joined only to D and F, with G and H reached through F at distance 2, the distances are 1, 1, 2, 2, 2, 2, 2, giving a sum of 12. Closeness = 7/12 = 0.583.",
         "Reading the top arc and bottom curve from E as direct edges to H and G instead gives a sum of 10 and closeness 0.7, which is not among the options, so the intended reading is the one giving 0.583."
       ]
+    },
+    "bt4002-2025-t1-quiz1-na-q20": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "1000000",
+      "value": "10",
+      "steps": [
+        "The plotted points are the SNPs in this Manhattan plot, and each one that stands out above the background band is labelled with an id. The question asks for the count of SNPs shown, allowing a 5% tolerance either side.",
+        "Going through the plot, the labelled points are id:1 through id:10: id:2 (about 7.6), id:1 (about 7.1), id:8 (about 6.6), id:3 (about 6.5), id:5 (about 6.6), id:7 (about 6.5), id:6 (about 6.1), id:10 (about 6.2), id:9 (about 6.0) and id:4 (about 6.2). That gives 10 SNPs.",
+        "A 5% range around 10 runs from 9.5 to 10.5, so the answer is 10."
+      ]
+    },
+    "bt4002-2025-t1-quiz1-na-q21": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "9",
+      "value": "0",
+      "steps": [
+        "A GWAS Manhattan plot only shows the statistical association between each SNP and the trait, as -log10(p). A point above the significance line marks an associated SNP, not a causal one.",
+        "Identifying a causal SNP needs more than association p-values, such as fine-mapping, linkage disequilibrium analysis or functional validation. None of these appear in the figure.",
+        "The labelled points (id:1 to id:10) are all association signals, several of them above the dashed significance line. Being above the line does not make any of them causal, so the number of causal SNPs shown is 0."
+      ]
+    },
+    "bt4002-2025-t1-quiz1-na-q18": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "c",
+        "d"
+      ],
+      "optionIds": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "steps": [
+        "Genomics uses whole-genome DNA sequence data for practical purposes in forensics, epidemiology, medicine and population biology, so each option should be checked against those uses.",
+        "Option a is a genomics application: DNA profiling compares genetic markers from crime-scene or other evidence with a reference to identify a person. Option b is also one: sequencing pathogen genomes shows how an infectious disease is spreading and mutating.",
+        "Option c is a clinical application: genetic testing can predict a person's risk of inherited diseases from their DNA variants. Option d is a population genomics application: sequencing many individuals reveals the genetic variation within a species.",
+        "All four options are applications of genomics, so the answer is a, b, c and d."
+      ]
+    },
+    "bt4002-2025-t1-quiz1-na-q26": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "H = nx.Graph(G) builds a new undirected graph that copies the edges of G (1-2, 2-3, 3-4), so H is not a live view of G.",
+        "The later call G.add_edge(4, 1) changes only the directed graph G, so it does not add the edge 4-1 to H. The error options fail: G is a DiGraph, which does have add_edge, and no subscripting or immutability is involved.",
+        "In H, vertex 1 is joined only to vertex 2, so H.neighbors(1) gives [2] and the printed output is [2]."
+      ]
+    },
+    "bt4002-2025-t1-quiz1-na-q32": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "Degree centrality of a node is its number of direct connections divided by the maximum possible, which is (total number of nodes minus 1). The graph has 8 nodes (A to H), so the divisor is 7.",
+        "Node E is joined to D (the straight line to the left), to F (the short edge), to H (the arc over the top) and to G (the curve passing under F). That gives E a degree of 4.",
+        "So the degree centrality of E is 4/7, which is about 0.571. The value 0.714 would be 5/7 and 0.429 would be 3/7, so both are wrong, and 0.857 is 6/7."
+      ]
     }
   }
 }

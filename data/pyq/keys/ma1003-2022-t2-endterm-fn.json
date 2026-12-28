@@ -305,6 +305,16 @@
         "Since different paths give different limits, the limit at (0,0) does not exist. So option a (limit 0), option b (limit 1/2) and option c (limit 1) are false, and option d (limit does not exist) is true.",
         "Because the limit does not exist, f cannot be continuous at (0,0), so option e is true and option f (continuous at (0,0)) is false. The correct options are d and e."
       ]
+    },
+    "ma1003-2022-t2-endterm-fn-q95": {
+      "model": "claude-haiku-5-5",
+      "value": "0",
+      "steps": [
+        "Normalizing a row means dividing it by its length. The rows of A have lengths sqrt(2), 3 and 3*sqrt(2), so B has rows (1/sqrt2, 0, 1/sqrt2), (-2/3, 1/3, 2/3) and (1/(3sqrt2), 4/(3sqrt2), -1/(3sqrt2)). Cramer's rule gives the same unique solution as ordinary elimination, so we can solve Bz = (1, -2, 1)^T directly.",
+        "Clear the denominators row by row. Row 1 gives z1 + z3 = sqrt2, row 2 gives -2z1 + z2 + 2z3 = -6, and row 3 gives z1 + 4z2 - z3 = 3sqrt2.",
+        "Substitute z1 = sqrt2 - z3 into the other two equations. This gives z2 + 4z3 = -6 + 2sqrt2 and 2z2 - z3 = sqrt2, so z2 = (-2 + 2sqrt2)/3 and z3 = (-4 + sqrt2)/3. Then z1 = (4 + 2sqrt2)/3, and all three original equations check out.",
+        "Therefore z2 + 2z3 = (-2 + 2sqrt2)/3 + 2(-4 + sqrt2)/3 = (-10 + 4sqrt2)/3, which is approximately -1.448. This is the value of z2 + 2z3."
+      ]
     }
   }
 }

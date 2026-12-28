@@ -73,14 +73,14 @@
       ]
     },
     "cs3004-2024-t2-endterm-an-q113": {
+      "model": "claude-haiku-5-5",
       "optionIds": [
-        "c"
+        "a"
       ],
       "steps": [
-        "During training the encoder still advances one computational step per input token, so a length-12 input takes 12 steps.",
-        "Teacher forcing runs the decoder for every output token, so a length-18 target takes 18 steps.",
-        "Examples inside a batch are processed together in those steps, so the batch size does not multiply the step counts.",
-        "The encoder and decoder take 12 and 18 steps per batch."
+        "Count the steps per sequence: the encoder reads one step per input token, so an input of 12 tokens takes 12 steps, and the decoder produces one step per output token, so an output of 18 tokens takes 18 steps.",
+        "Each of the 64 sequences in the batch needs its own pass through the encoder and decoder, so the batch multiplies these counts by 64.",
+        "Encoder: 12 x 64 = 768 steps. Decoder: 18 x 64 = 1152 steps. The pair 768, 1152 is option a, the one with the encoder first and the decoder second."
       ]
     },
     "cs3004-2024-t2-endterm-an-q114": {
@@ -214,6 +214,21 @@
         "Option a is correct: the encoder processes the whole input sequence in parallel, and its final representations are passed to the decoder as the context it attends to during generation. Option b is correct: the decoder's encoder-decoder attention is multi-head attention whose queries come from the decoder and whose keys and values come from the encoder output, so it can focus on different input parts.",
         "Option c is wrong because the decoder's self-attention is masked so that each position can only attend to earlier positions and itself, never to future tokens. Option d is correct because this causal mask is exactly what keeps generation autoregressive, producing one output token per step without seeing the future.",
         "The correct options are a, b and d."
+      ]
+    },
+    "cs3004-2024-t2-endterm-an-q115": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b"
+      ],
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "The context vector is the attention-weighted sum of the encoder hidden states: c_t = α1·h1 + α2·h2 + α3·h3.",
+        "Multiply each hidden state by its weight: 0.3·[2, 1, 0] = [0.6, 0.3, 0]; 0.4·[1, 2, 1] = [0.4, 0.8, 0.4]; 0.3·[0, 1, 2] = [0, 0.3, 0.6].",
+        "Add the three scaled vectors component by component: first 0.6 + 0.4 + 0 = 1.0, second 0.3 + 0.8 + 0.3 = 1.4, third 0 + 0.4 + 0.6 = 1.0. So c_t = [1.0, 1.4, 1.0], which matches none of the listed options. The closest is option d, [1.1, 1.4, 1.1], which differs only in the first and third components (by 0.1 each), so the question's option values appear to contain an error."
       ]
     }
   }

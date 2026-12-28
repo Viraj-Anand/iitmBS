@@ -131,6 +131,30 @@
         "Option a is correct: it checks the year range with \"and\" inside nested ifs for Genre and Language, sets B = 1 only when all three conditions hold, and returns B. Option d is also correct: it puts all four conditions in one if joined by \"and\", which is logically the same and sets B = 1 only when every condition holds.",
         "So the correct options are a and d."
       ]
+    },
+    "cs1001-2024-t3-quiz1-na1-q160": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a",
+        "b"
+      ],
+      "steps": [
+        "The flag C should be True only when the row matches the condition (Publisher is Penguin or Author is Narayan), so it must start as False for each row and become True only on a match.",
+        "Line 4 sets C = True for every row, so every book gets counted in A, not just the Penguin or Narayan books. This is an error, and it should be C = False.",
+        "Line 9 sets C = False when the author is Narayan. That removes the book from the count, which is the opposite of what is needed, so it should be C = True. Lines 12 and 14 are correct, since A = A + 1 counts a matching book and moving the row to Table 2 lets the loop progress. So the errors are in Line 4 and Line 9, and the answer is not 'No error'."
+      ]
+    },
+    "cs1001-2024-t3-quiz1-na1-q150": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "The question asks which statement about the datasets shown (Scores, Words, Library, Olympics and the Shopping Bills cards) is correct, so check each statement against what the images actually contain.",
+        "Each table is a real data set with records and fields, such as the Scores table with marks and the Shopping Bills cards with item prices, quantities and costs. These are the kind of data a student would analyse.",
+        "Option b says the data is only for reference and not for evaluation. Nothing in the images marks it as reference-only, and the cards contain full calculable bill totals, so this is not the correct statement.",
+        "Option a says the useful data has been mentioned above. The datasets are presented as material to work with, so this is the correct option."
+      ]
     }
   }
 }

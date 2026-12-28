@@ -12,13 +12,19 @@
       ]
     },
     "da5001-2023-t3-quiz2-na-q223": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
       "optionIds": [
         "b"
       ],
       "steps": [
-        "Divide-and-conquer is Map plus Reduce.",
-        "Hadoop and Spark are platforms.",
-        "The pair is b."
+        "Divide-and-conquer splits a big problem into smaller independent sub-problems, solves each one separately, and then combines the partial results.",
+        "In the MapReduce model, the map step does the splitting: it applies a function independently to each piece of the input, so the pieces can be processed in parallel.",
+        "The reduce step does the conquering: it combines the partial outputs that share a key into the final result.",
+        "Map and Reduce are the two primitives that embody this pattern. Spark, Hadoop and MapReduce are frameworks or platforms built on it, so pairing them with each other or with a framework does not name the paradigm itself. The answer is option b, Map and Reduce."
       ]
     },
     "da5001-2023-t3-quiz2-na-q224": {
@@ -32,13 +38,19 @@
       ]
     },
     "da5001-2023-t3-quiz2-na-q225": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "d"
+      ],
       "optionIds": [
         "b"
       ],
       "steps": [
-        "Partition by hash then sort locally on ten machines.",
-        "Master merge or Nth-highest iteration cannot finish a petabyte.",
-        "The answer is b."
+        "Think about where the time goes when sorting data this large. A 1 petabyte file cannot fit on one machine, so the sort must be parallel and must avoid moving all the data through a single node.",
+        "Option a sends all the sorted data to the master for merging, which makes the master a bottleneck and needs far more memory and network capacity than one machine has. Option c runs a full pass over the 1 PB file once for every line (S passes), which is hopelessly slow. Option d merges between every pair of machines, which creates a huge amount of network traffic and many rounds of shuffling.",
+        "Option b splits the data by a hash so that each machine gets its own share, and each machine then sorts only its own part in parallel. This keeps all 10 machines busy at once and avoids a single merge point, which is the pattern used by practical distributed sorts.",
+        "So the method most likely to finish soonest in practice is option b, the hash-partition-then-sort-locally approach."
       ]
     },
     "da5001-2023-t3-quiz2-na-q226": {

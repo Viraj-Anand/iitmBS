@@ -150,6 +150,34 @@
         "Speech-to-text transcription and automatic language identification are not needed to decide who spoke when, so they are not essential. Clustering, such as agglomerative clustering or K-Means, is essential because it groups similar speaker embeddings so that each group corresponds to one speaker.",
         "The essential components are VAD (option a), speaker embedding extraction (option b) and clustering (option d)."
       ]
+    },
+    "da5013-2025-t1-quiz2-na-q184": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "Whisper is an encoder-decoder Transformer. The question asks which training objective it uses, so think about what the model maps from input to output, not just whether the decoder generates tokens one at a time.",
+        "The encoder reads a log-Mel spectrogram of the audio, and the decoder generates the transcript text (and task tokens) conditioned on that encoded audio. This is an input sequence mapped to an output sequence, which is the sequence-to-sequence setup.",
+        "Causal Language Modeling is tempting because the decoder is autoregressive, but CLM alone predicts text without any conditioning input, which Whisper does not do. Masked Language Modeling is wrong because Whisper does not mask and reconstruct tokens, and contrastive learning is wrong because Whisper is not trained to pull matching pairs together in an embedding space.",
+        "So the objective is Sequence-to-Sequence Learning, option b."
+      ]
+    },
+    "da5013-2025-t1-quiz2-na-q185": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "Recall that Wav2Vec2Processor is a wrapper that bundles two components: a feature extractor for the raw audio and a tokenizer for the text labels. So the question is about which component handles the text side and why it is used on its own.",
+        "Option c is wrong because the Processor is not limited to speech; it actually contains a text tokenizer for the transcripts. Option d is wrong because the Processor and the CTC tokenizer are not interchangeable, since the Processor also handles audio, while the tokenizer only maps characters to token IDs and decodes them.",
+        "Option b is wrong because the tokenizer is tied to the CTC setup (character vocabulary, blank/pad token, decoding of CTC output), not to Transformer architectures in general.",
+        "Option a is the best of the given choices: using the Wav2Vec2CTCTokenizer directly gives more control over the tokenization of the text labels, such as the character vocabulary and CTC-specific decoding, without the audio-processing part of the Processor."
+      ]
     }
   }
 }

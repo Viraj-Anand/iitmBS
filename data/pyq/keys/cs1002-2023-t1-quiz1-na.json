@@ -194,6 +194,20 @@
         "The variable x is only assigned inside the three if blocks, and each block runs only when its Boolean variable is True. So x gets a value as soon as at least one of E_1, E_2, E_3 is True.",
         "If all three Boolean variables are False, none of the assignments runs, x is never defined, and print(x) throws an error. So the code throws an error when all three Boolean variables are False."
       ]
+    },
+    "cs1002-2023-t1-quiz1-na-q53": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a",
+        "b",
+        "c"
+      ],
+      "steps": [
+        "The code prints PERFECT! only when the number of '(' equals the number of ')', the number of '[' equals the number of ']', and the number of '{' equals the number of '}'. It only counts the brackets, so their order does not matter.",
+        "Check '(a{b[c]})': it has one '(' and one ')', one '[' and one ']', and one '{' and one '}', so it prints PERFECT!. Check 'abcd': it has no brackets, so all counts are 0 and it prints PERFECT!.",
+        "Check ')(][}{': it has one of each opening and closing bracket, so the counts match and it prints PERFECT! even though the brackets are out of order. Check 'a(db]': it has one '(' but no ')', so the first comparison fails and it prints IMPERFECT!.",
+        "So the inputs that print PERFECT! are '(a{b[c]})', 'abcd' and ')(][}{', which are options a, b and c."
+      ]
     }
   }
 }

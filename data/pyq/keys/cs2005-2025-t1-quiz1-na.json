@@ -149,6 +149,32 @@
         "Chef.prepareDish(\"pasta\") then prints \"Chef: Preparing pasta...\" and \"Chef: pasta is ready.\" in that order, so there is no error at LINE 2 either.",
         "LINE 2 calls callback.onOrderReady(\"pasta\"), which runs the Waitstaff's onOrderReady method and prints \"Waitstaff: pasta served!\". The output is therefore the three lines in option d, with no compiler or runtime error."
       ]
+    },
+    "cs2005-2025-t1-quiz1-na-q99": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "An activation record is created each time a method is called, and it stays on the call stack until that method returns. The main method is also a method call, so it gets one too.",
+        "Trace the calls: main runs first, then it calls c.methodThree(), which calls methodTwo(), which calls methodOne(). That is one call for each of these four methods, so four activation records are created in total.",
+        "The answer is 4 (option a). Option b (3) wrongly leaves out main, and options c (5) and d (2) do not match the four calls in the chain."
+      ]
+    },
+    "cs2005-2025-t1-quiz1-na-q103": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "In Java, when a class inherits the same default method from more than one interface path, the default from the most specific sub-interface wins over the one in its super-interface.",
+        "Here Mammal extends Animal and overrides sound() with its own default, and Dog implements Mammal. So Dog inherits Mammal's sound(), which is more specific than Animal's sound(). There is no conflict, so LINE 2 is not ambiguous.",
+        "LINE 1 is legal because Dog implements Animal indirectly through Mammal, so an Animal reference can hold a Dog object. At runtime obj.sound() prints \"Mammal making sound\" and obj.eat() prints \"Dog eating\", which matches option a."
+      ]
     }
   }
 }

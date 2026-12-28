@@ -213,6 +213,112 @@
         "The decision in each week is how many new workers to hire (or how many excess workers to keep), and the cost of that decision depends on how many workers are already on the payroll. So the link between one week and the next is the size of the workforce carried forward.",
         "Option a (Week) is the stage variable, option d (new hires) is the decision variable, option b (workers needed in a week) is given data, and option e (labour cost in a week) is the return. The variable that carries the workforce from one week to the next is the number of labours available at the end of the previous week, which is option c."
       ]
+    },
+    "ms4001-2024-t2-endterm-an-q363": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "In dynamic programming, each stage is one decision point, and the alternatives at a stage are the decisions that can be made there, while the state is the information carried into that stage.",
+        "Here the stages are the weeks. The state is the number of workers available at the end of the previous week, which carries the workforce forward. Week, labour needed and total cost are not decisions: week is the stage, labour needed is fixed by the estimate, and total cost is the value being computed.",
+        "At each week the contractor chooses how many workers to hire new, and this choice (together with the state) determines the workforce for that week and the cost incurred, so the alternatives at a stage are the number of new hires in that week. Answer: option b, the number of new hires in a week."
+      ]
+    },
+    "ms4001-2024-t2-endterm-an-q360": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "optionIds": [
+        "a",
+        "b",
+        "c"
+      ],
+      "steps": [
+        "Distribution network structure means how many facilities a company uses, where they sit, and which channels link them to customers. Ask which cost categories these design choices change directly.",
+        "Changing the number and location of warehouses and distribution centres changes inventory holding costs (more sites usually means more safety stock) and facilities and handling costs (more sites means more buildings, labour and material handling).",
+        "Changing the network also changes the distances and routes goods travel, so transportation costs are affected. Information costs come mainly from IT systems and data sharing, and price is a revenue-side figure rather than a supply chain cost, so neither is driven by the network structure.",
+        "The costs affected by distribution network structure are Inventory (a), Transportation (b) and Facilities and handling (c)."
+      ]
+    },
+    "ms4001-2024-t2-endterm-an-q361": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "c"
+      ],
+      "optionIds": [
+        "b",
+        "d"
+      ],
+      "steps": [
+        "The Vehicle Routing Problem extends the Travelling Salesman Problem: TSP has one salesman visiting every city once and returning, while VRP uses several vehicles serving customers from a depot under operational limits. So the right options are the limits that exist in VRP but not in TSP.",
+        "Subtour elimination is a constraint needed in both TSP and VRP formulations, because both must prevent disconnected loops that skip the depot or start city. So it is not unique to VRP and does not qualify.",
+        "A specific starting point (depot) is also present in the basic TSP, since the tour is usually defined from a home city, so it does not distinguish VRP from TSP.",
+        "Any capacity restrictions are the defining extra feature of VRP: each vehicle has a maximum load, which TSP does not model. Distance travelled restrictions, such as a maximum route length per vehicle, are likewise a VRP variant feature absent from the plain TSP. So the answer is options b and d."
+      ]
+    },
+    "ms4001-2024-t2-endterm-an-q375": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "30",
+      "value": "70",
+      "steps": [
+        "This is a revenue management problem that uses Littlewood's rule: protect seats for the higher-fare class (business) as long as the chance that business demand exceeds the protected number is at least the economy fare divided by the business fare.",
+        "Here the ratio is 2500/7500 = 1/3. So the business protection level y must satisfy P(business demand > y) = 1/3, which for a uniform distribution on [10, 40] means (40 - y)/30 = 1/3, giving y = 30.",
+        "So 30 seats are protected for business travellers, leaving 100 - 30 = 70 seats that can be sold to economy passengers. The booking limit is therefore 70."
+      ]
+    },
+    "ms4001-2024-t2-endterm-an-q376": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "70",
+      "value": "30",
+      "steps": [
+        "Use Littlewood's rule for two fare classes: protect seats for business passengers up to the level y where the probability that business demand exceeds y equals the economy fare divided by the business fare.",
+        "Here that ratio is 2500 / 7500 = 1/3, so we need P(business demand > y) = 1/3.",
+        "Business demand is uniform on [10, 40], so P(D > y) = (40 - y) / 30. Setting (40 - y) / 30 = 1/3 gives 40 - y = 10, so y = 30.",
+        "The protection level is therefore 30 seats: 30 seats are held for business passengers, and economy requests are accepted only while more than 30 seats remain unsold."
+      ]
+    },
+    "ms4001-2024-t2-endterm-an-q354": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c"
+      ],
+      "optionIds": [
+        "a",
+        "d"
+      ],
+      "steps": [
+        "Facility layout is about arranging machines, workstations, storage and people so that the operation runs efficiently, safely and flexibly. Its objectives are operational ones: smooth flow, efficient use of space and people, flexibility, safety and employee well-being.",
+        "Maintaining production flexibility is a standard layout objective, because a layout should allow the process to be changed or re-routed as products and volumes change. So option a is appropriate.",
+        "Promoting high employee morale (along with safety) is also a standard layout objective, because a well-designed workplace improves working conditions and staff motivation. So option d is appropriate.",
+        "Enhancing sales and improving working capital are financial or marketing outcomes, not the direct purposes of a facility layout. Option b and option c are therefore not appropriate, and the answer is options a and d."
+      ]
+    },
+    "ms4001-2024-t2-endterm-an-q365": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "8",
+      "value": "800",
+      "steps": [
+        "Set up the recursion by week: the state is the workforce carried into a week, and the stage cost is the hiring cost (400 fixed plus 200 per worker hired, only when hiring happens) plus the excess cost (300 per surplus worker).",
+        "In Stage 5 (week 5) the demand is 6 workers. With a state of 4 workers carried in, the workforce must be at least 6, so the only sensible choices are to keep 6 or more.",
+        "Keeping exactly 6 means hiring 2 workers, costing 400 + 200 × 2 = 800, with no excess cost. Any larger workforce adds excess cost and hiring cost, so it is more expensive.",
+        "The optimal Stage 5 value when the state is 4 is therefore 800."
+      ]
     }
   }
 }

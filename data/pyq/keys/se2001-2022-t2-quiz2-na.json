@@ -195,6 +195,55 @@
         "A copy of script is a brand new file with its own inode, so it is not linked to script_link (option c is false). Deleting script_link or script leaves script_link_link still pointing to the inode, so it remains accessible (options d and e are false).",
         "The true statements are a and b."
       ]
+    },
+    "se2001-2022-t2-quiz2-na-q259": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "d",
+        "f"
+      ],
+      "steps": [
+        "The script must skip runAll.sh itself, run every .sh file with bash (so files without execute permission still work), and keep each filename intact even when it contains spaces or tabs, which means quoting every use of the name.",
+        "Options a and c fail because runAll.sh is not excluded from the loop: in a, the pattern matches runAll.sh itself, and in c the test compares \"$0\" (which is runAll.sh when run as bash runAll.sh) with ./runAll.sh, so they never match and the script runs itself again without end. Option b fails because bash $name is unquoted, so a name with spaces or tabs splits into several words.",
+        "Option e fails because its test uses $name unquoted inside [ ], so a filename with spaces breaks the test, and the command ./runAll.sh needs execute permission that the script may not have. Option d works: the test compares \"$0\" with \"$name\" and both are ./runAll.sh, so the script is skipped, the chmod u+x step gives it execute permission, and every other script is run with quoted bash \"$name\".",
+        "Option f also works: the test compares the literal runAll.sh with the quoted \"$name\", so runAll.sh is skipped, the glob *.sh matches only files ending in .sh, the script is run with bash, and the quoting handles spaces and tabs. So the correct options are d and f."
+      ]
+    },
+    "se2001-2022-t2-quiz2-na-q260": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c"
+      ],
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "The key checks are whether runAll.sh skips itself, whether it handles names with spaces or tabs, and whether the run command works. The script must not run itself, or it recurses forever.",
+        "Options a, b, c, e and f each fail one of these checks. Option a matches every file, including runAll.sh, and never excludes it, so it recurses forever. Options b and e use unquoted $name, which breaks on names with spaces. Options c, e and f compare against a path that never matches runAll.sh's own name, or compare against a bare string, so runAll.sh runs itself again.",
+        "Option d is the only one that works. It quotes \"$name\" so spaces and tabs are safe, it loops over ./*.sh so the names match $0 when run as ./runAll.sh, and it skips runAll.sh itself. The chmod u+x command gives runAll.sh execute permission so that ./runAll.sh works, and the loop runs each .sh script with bash even if that script lacks execute permission.",
+        "Option d is the correct answer."
+      ]
+    },
+    "se2001-2022-t2-quiz2-na-q256": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "c"
+      ],
+      "optionIds": [
+        "a",
+        "d",
+        "e",
+        "f"
+      ],
+      "steps": [
+        "Use grep -v (or egrep -v) with a pattern that matches lines starting with #, ' or //. In egrep the alternation is a plain |, while in grep (basic regular expressions) the alternation must be written as \\| to work as an OR.",
+        "Options a and e use egrep with plain | between the three anchored patterns ^#, ^' and ^// (written as \\/\\/ or //), so each branch only matches at the start of a line and the OR works correctly.",
+        "Options d and f use grep with \\| between the same three anchored branches, which is the correct basic-regex way to write the OR, so they also select the right lines.",
+        "Options b and c break the pattern: a stray extra alternative such as \\|\\/ matches any slash anywhere, and c uses \\| inside egrep where it becomes a literal pipe, so they do not select the correct lines. Hence a, d, e and f are the answers."
+      ]
     }
   }
 }

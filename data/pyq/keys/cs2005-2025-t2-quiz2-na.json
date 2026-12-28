@@ -167,6 +167,22 @@
         "In sumValues, T extends Number erases to Number, so List<T> becomes List<Number>. Option b wrongly uses List<Object> here, and Option c keeps the type parameters, so it is not erased at all.",
         "Option d matches all three erased signatures: compareValues(Comparable, Comparable), printValues(Object[]) and sumValues(List<Number>)."
       ]
+    },
+    "cs2005-2025-t2-quiz2-na-q207": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c"
+      ],
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "Access is decided by the static type of the variable, not the runtime object. Here 'unit' is declared as TransportUnit, so only members visible through TransportUnit can be used from FleetManager, which is in a different package (logistics.app) and is not a subclass of TransportUnit.",
+        "LINE 1 is fine because getId() is public in TransportUnit, so it compiles and the call is allowed.",
+        "LINE 2 fails to compile because calculateFuelCost is protected in logistics.base. Protected access only covers the same package or subclasses, and FleetManager is neither, even though the runtime object is a DeliveryTruck.",
+        "LINE 3 also fails to compile because getInternalCode is private in TransportUnit, and a private method is not accessible from another class. The public getInternalCode in DeliveryTruck does not help, since the call is resolved against TransportUnit. So both LINE 2 and LINE 3 cause compiler errors."
+      ]
     }
   }
 }

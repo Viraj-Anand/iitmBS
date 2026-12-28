@@ -261,6 +261,51 @@
         "Option d is {B→A, B→C, D→B, DE→A}. Each of its dependencies follows from F: B→A is given, B→C follows since B+ = {A, B, C} under F, D→B is part of D→BC, and DE→A follows from DE→AB.",
         "Conversely, each dependency of F follows from option d: AB→C follows from B→C, D→BC follows from D→B and B→C, and DE→AB follows from D→B, B→A and DE→A. So option d is the equivalent set."
       ]
+    },
+    "cs2001-2022-t3-endterm-an-q268": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a",
+        "b",
+        "c"
+      ],
+      "steps": [
+        "Conflict serializability is tested with a precedence graph: draw an edge Ti to Tj when an operation of Ti conflicts with a later operation of Tj on the same item (at least one is a write). The schedule is conflict serializable exactly when this graph has no cycle. Two phase locking is tested by asking whether locks can be placed so that every transaction takes all its locks before releasing any.",
+        "For S1 the conflicts are W3(A) before R2(A) and W3(A) before W2(A), giving T3 to T2, and W3(C) before W1(C), giving T3 to T1. The graph has no cycle, so S1 is conflict serializable (equivalent serial order T3, T1, T2 or T3, T2, T1). S1 can also be made two phase: T3 takes its locks on A, B and C before its first operation, releases A right after W3(A), and holds B and C until they are used; then T2 locks A, T1 locks C afterwards.",
+        "For S2 the conflicts are W1(A) before W3(A), W3(A) before W2(A), W1(A) before W2(A), and W1(B) before W3(B). All edges go from T1 to T3 to T2 with no cycle, so S2 is conflict serializable (serial order T1, T3, T2).",
+        "S2 cannot be two phase locked. T1 must release A before T3 writes A at the second position, so T1 must already hold B from before that point. That forces T3 to wait for B until after W1(B), so T3 cannot reach its lock point until after W3(B). But T3 must still hold A until then, which blocks W2(A) in the fourth position. So option d is false, and the correct options are a, b and c."
+      ]
+    },
+    "cs2001-2022-t3-endterm-an-q250": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "RAID-1 is mirroring: every disk holds a full copy of the same data, so the usable capacity equals the capacity of a single disk, no matter how many copies there are.",
+        "With four disks of 1 TB each, the total raw capacity is 4 TB, but the usable capacity is only 1 TB, since all four disks hold identical data.",
+        "So the effective utilization is 1 TB out of 4 TB, which is 25%. The 50% option would apply only to a two-disk mirror, and 75% and 100% are not possible for mirroring."
+      ]
+    },
+    "cs2001-2022-t3-endterm-an-q259": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "A 3-order B tree allows at most 2 keys per node, so a node splits when it gets a third key: the middle key moves up to the parent.",
+        "Building the tree in the given order gives, after 9 is inserted, a root split that leaves 50 as the root with 21 on the left and 63 on the right. Inserting 76 then overflows the node holding 76, 92, 97, so 92 moves up into the node with 63.",
+        "The final tree has root [50], left node [21] with leaves [4,9] and [27], and right node [63,92] with leaves [52], [76], [97].",
+        "So the non-leaf keys are 21, 50, 63 and 92. Option a gives 21, 50, 63 and is the closest match, but it omits 92, so none of the options lists all the non-leaf keys exactly. Option b has 89, which never appears, option c has 4, which is a leaf key, and option d lists only leaf keys."
+      ]
     }
   }
 }

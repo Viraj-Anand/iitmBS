@@ -110,6 +110,86 @@
         "Here the p-value is 0.75, so the null hypothesis is not rejected only when the level of significance is strictly less than 0.75. Any alpha of 0.75 or more would lead to rejection.",
         "Of the given options, 0.74 is the largest value below 0.75, so it is the maximum level of significance that still keeps the null hypothesis. 0.26 also works but is not the maximum, and 'any value between 0 and 1' is wrong because values from 0.75 upward would reject the null hypothesis. So the answer is 0.74."
       ]
+    },
+    "ms2002-2023-t3-quiz1-na-q207": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b",
+        "c"
+      ],
+      "optionIds": [
+        "a",
+        "c"
+      ],
+      "steps": [
+        "A distribution is symmetric when its shape is a mirror image about a central value, so its skewness is zero and its mean equals its median.",
+        "The standard normal distribution is symmetric about 0, and the uniform distribution is flat and symmetric about the midpoint of its interval. Both therefore qualify.",
+        "The binomial distribution is symmetric only when p = 0.5, and the Poisson distribution is skewed to the right for every rate parameter, so neither is symmetric in general and they are not selected.",
+        "The symmetric distributions are the standard normal distribution and the uniform distribution, so the answer is options a and c."
+      ]
+    },
+    "ms2002-2023-t3-quiz1-na-q218": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "0.405",
+      "value": "1.00",
+      "steps": [
+        "For a linear demand curve Q = a - bP, the price elasticity at a given price is b x P / Q, where b is the absolute slope of the curve (change in quantity per unit change in price).",
+        "The slope is b = (300 - 200) / (500 - 250) = 100 / 250 = 0.4, since the price moved from 250 to 500 and demand moved from 300 to 200. The demand curve is therefore Q = 400 - 0.4P, which gives 300 at P = 250 and 200 at P = 500.",
+        "At P = 500 and Q = 200, the elasticity is 0.4 x 500 / 200 = 1.00. The sign is negative because demand falls as price rises, but the magnitude is 1.00."
+      ]
+    },
+    "ms2002-2023-t3-quiz1-na-q209": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "1.75",
+      "value": "0.20",
+      "steps": [
+        "The test is a chi-square goodness-of-fit test. The statistic is the sum over bins of (observed minus expected) squared, divided by expected, where the expected count per bin under the uniform claim is the total number of patients divided by the number of bins.",
+        "There are 10 patients. Counting the blood sugar levels (71, 84, 76, 78, 89, 92, 97, 95, 83, 72) gives observed counts of 4 in Bin-1 [70-80), 3 in Bin-2 [80-90) and 3 in Bin-3 [90-100). The expected count per bin is 10/3, about 3.33.",
+        "The statistic is ((4 - 3.33)^2 + (3 - 3.33)^2 + (3 - 3.33)^2) / 3.33 = (0.4444 + 0.1111 + 0.1111) / 3.33 = 0.6667 / 3.33 = 0.20. Equivalently, (16 + 9 + 9) / 3.33 - 10 = 10.2 - 10 = 0.20.",
+        "The computed chi-square test statistic is 0.20."
+      ]
+    },
+    "ms2002-2023-t3-quiz1-na-q210": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "2.00",
+      "value": "8.00",
+      "steps": [
+        "The claim is that counts are uniformly distributed over the categories 1 to 9, so this is a chi-square goodness-of-fit test against a uniform expected distribution. Its degrees of freedom are the number of categories minus 1, minus any parameters estimated from the data.",
+        "The uniform distribution is over 9 categories, so there are 9 categories. The uniform distribution is fully specified in advance, so no parameters are estimated from the sample.",
+        "Degrees of freedom = 9 - 1 - 0 = 8, which written to 2 decimal places is 8.00."
+      ]
+    },
+    "ms2002-2023-t3-quiz1-na-q208": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "5",
+      "value": "1.11",
+      "steps": [
+        "The test here is a chi-square goodness-of-fit test, which compares observed counts with expected counts under a uniform distribution. Under a uniform distribution, the expected count for each category is the total number of observations divided by the number of categories.",
+        "Table 1 has 10 patients in total (P1 to P10), so the total number of observations is 10. The claim says the counts are uniform over 9 categories (levels 1 to 9).",
+        "Expected count per category = 10 / 9 = 1.11 (rounded to 2 decimal places)."
+      ]
+    },
+    "ms2002-2023-t3-quiz1-na-q211": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "The p-value of a goodness-of-fit test is the probability of observing a sample like the one given, assuming the null hypothesis is true. Here the null hypothesis is the claim in the passage, that the number of people at any given sugar level is uniformly distributed between 1 and 9.",
+        "Option b is wrong because it uses the 70 to 100 mg/dL nominal range as the null distribution, but the claim being tested is a uniform distribution between 1 and 9 across the sugar levels, not a uniform distribution over the blood sugar values themselves.",
+        "Option a is wrong because it adds the phrase 'with the nominal sugar levels', which mixes the nominal 70 to 100 range into the null model. Option c keeps the 'uniform between 1 and 9 at any given sugar level' wording that the passage uses for the claim being validated.",
+        "So the p-value refers to the chance of observing the Table 1 sample given that the locality's people are uniformly distributed between 1 and 9 at any given sugar level, which is option c."
+      ]
     }
   }
 }

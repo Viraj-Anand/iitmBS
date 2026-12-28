@@ -145,6 +145,42 @@
         "The statement swaps the quantity: it claims transistor size doubles, which is wrong. As transistors shrink, more of them fit on the same chip, so the size does not double.",
         "The statement is therefore false, so the answer is option b."
       ]
+    },
+    "cs3031-2025-t3-endterm-an-q4": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "In a 4-bit two's complement system, the leftmost bit has weight -8 and the other bits have weights 4, 2 and 1. So a pattern is read as -8 times its sign bit plus the value of the remaining three bits.",
+        "For 1010, the sign bit is 1, so the value is -8 + 0 + 2 + 0 = -6. Equivalently, 6 is 0110, and its two's complement (invert the bits to get 1001, then add 1) is 1010, which represents -6.",
+        "So the statement is true: the 4-bit two's complement pattern 1010 represents -6. The false reading would only apply if 1010 were taken as an unsigned number (which is 10), or if the complement of 1010 were taken as -6, which it is not (the complement of 1010 is 0110, i.e. +6)."
+      ]
+    },
+    "cs3031-2025-t3-endterm-an-q21": {
+      "model": "claude-haiku-5-5",
+      "value": "0",
+      "steps": [
+        "A gated D-latch is transparent when write enable is high: Q follows D during that time, and Q holds its last value while enable is low. Here the 6 second period for D is read as 6 ns, the same unit as the enable clock, so the timing can be compared directly.",
+        "Enable is high 0-5 ns, low 5-10, high 10-15, low 15-20, high 20-25 ns. D is 1 for 0-6 ns, 0 for 6-12, 1 for 12-18, and 0 from 18 ns onward.",
+        "Track Q: during 0-5 ns Q = 1 (D = 1). During 5-10 ns the latch holds 1 even though D drops to 0 at 6 ns. At 10 ns enable goes high with D = 0, so Q = 0, and it stays 0 when D returns to 1 at 12 ns, since D rises to 1 during 12-18 ns and that is followed by D going to 0 at 18 ns. Q is 1 at 12-15 ns, then holds 1 during 15-20 ns (enable low).",
+        "At 20 ns enable goes high again while D = 0, so Q becomes 0 and follows D. At 22 ns, enable is still high and D is still 0, so the output Q is 0."
+      ]
+    },
+    "cs3031-2025-t3-endterm-an-q5": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "The inverse of a multiplexer is a demultiplexer, which takes one data input and routes it to one of several outputs chosen by select lines.",
+        "A decoder takes an n-bit code and activates exactly one of its 2^n outputs. Its basic form has no separate data input to route, so it is not the reverse of a multiplexer. It is only a special case of a demultiplexer when the data input is tied to 1.",
+        "So the statement that a decoder is the inverse of a multiplexer is False. The option claiming True is tempting only because both circuits use select lines to pick one line among many."
+      ]
     }
   }
 }

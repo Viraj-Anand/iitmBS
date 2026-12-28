@@ -118,6 +118,28 @@
         "The bird's line 2y - 6x = 6 gives y = 3x + 3. The aeroplane has slope 2 and passes through (4, 8), so y - 8 = 2(x - 4), which simplifies to y = 2x.",
         "Setting 2x = 3x + 3 gives x = -3, and then y = 2(-3) = -6. So (α, β) = (-3, -6), and α + β = -9. Check: 2(-6) - 6(-3) = 6 and -6 = 2(-3), so both lines pass through this point."
       ]
+    },
+    "ma1001-2024-t3-quiz1-na1-q93": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "10",
+      "value": "9",
+      "steps": [
+        "A relation R on S x S contains a pair (x, y) exactly when both x and y lie in S and y is given by the rule stated for that relation, so the cardinality is the number of valid values of x.",
+        "Take N = {1, 2, 3, ...}, so S = {1, 2, ..., 18}. For R1 we need y = 2x with 2x at most 18, which means x is one of 1, 2, ..., 9, giving 9 ordered pairs. For R2 we need y = x^2 at most 18, which means x is one of 1, 2, 3, 4 (since 4^2 = 16 but 5^2 = 25 is too large), giving 4 ordered pairs.",
+        "So the cardinality of R1 is 9, and the cardinality of R2 is 4. The answer for R1 is 9."
+      ]
+    },
+    "ma1001-2024-t3-quiz1-na1-q94": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "8",
+      "value": "8",
+      "steps": [
+        "Take S = {1, 2, ..., 18} (N starting from 1). R1 has the pairs (x, 2x) with 2x in S, and R2 has the pairs (x, x^2) with x^2 in S, so the cardinality of each relation comes from counting the valid x values.",
+        "R1 = {(x, 2x) : 1 <= x <= 9}, which has 9 pairs. R2 = {(x, x^2) : x = 1, 2, 3, 4} giving (1,1), (2,4), (3,9), (4,16), which has 4 pairs.",
+        "The only common pair is (2,4), since 4 = 2*2 and 4 = 2^2. So R1 \\ R2 has 9 - 1 = 8 pairs, and the cardinality of R1 \\ R2 is 8."
+      ]
     }
   }
 }

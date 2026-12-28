@@ -148,6 +148,38 @@
         "E[X^2] = 4(1/4) + 0(1/2) + 4(1/4) = 2, so the variance is 2. Option a (1) and option d (4) do not match this, and option c (2) is the variance, not the standard deviation.",
         "The standard deviation is the square root of 2, which is option b."
       ]
+    },
+    "ma1002-2025-t1-endterm-fn-q130": {
+      "model": "claude-haiku-5-5",
+      "value": "36",
+      "steps": [
+        "Percentiles are affected by multiplying every observation by a constant in the same way: the new p-th percentile equals 3 times the old p-th percentile.",
+        "Sort the original data: 8, 12, 16, 20, 24. With n = 5, the 25th percentile position is 0.25 x 5 = 1.25, which is not a whole number, so take the next whole position, the 2nd value, which is 12.",
+        "Multiply by 3 to get the new 25th percentile: 3 x 12 = 36. Check: the new sorted data is 24, 36, 48, 60, 72, and the 2nd value is 36."
+      ]
+    },
+    "ma1002-2025-t1-endterm-fn-q131": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "24",
+      "value": "36",
+      "steps": [
+        "Multiplying every observation by a constant c multiplies the IQR by |c|, since the IQR is a difference of quartiles and quartiles scale the same way. Here c = 3, so the new IQR is 3 times the original IQR.",
+        "The original data sorted is 8, 12, 16, 20, 24, with median 16. Using the median-of-halves method (leave the median out), Q1 is the median of 8 and 12, which is 10, and Q3 is the median of 20 and 24, which is 22. So the original IQR is 22 - 10 = 12.",
+        "Directly on the new data 24, 36, 48, 60, 72: Q1 = (24 + 36)/2 = 30 and Q3 = (60 + 72)/2 = 66, giving an IQR of 66 - 30 = 36, which matches 3 times 12.",
+        "The IQR of the new dataset is 36."
+      ]
+    },
+    "ma1002-2025-t1-endterm-fn-q139": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "The brewing time X is uniform on (2, b), so the conditional probability P(6 < X < 10 | X > 6) equals P(6 < X < 10) divided by P(X > 6), where each probability is a length ratio over the interval (2, b).",
+        "The passage does not state b in the text shown, so I inferred it from the options. With b = 15, P(X > 6) = (15 - 6)/(15 - 2) = 9/13, which matches one of the options, so b = 15 is the intended value.",
+        "With b = 15, P(6 < X < 10) = (10 - 6)/13 = 4/13, and dividing by P(X > 6) = 9/13 gives (4/13) / (9/13) = 4/9. The answer is 4/9 (option a)."
+      ]
     }
   }
 }

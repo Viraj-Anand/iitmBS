@@ -221,6 +221,22 @@
         "Options a, c, d and e all produce [4, 9, 16, 25]. Option a squares each number with a lambda, option c uses a named square function, option d builds the list with a loop and append, and option e uses pow(x, 2) with the exponent list [2]*4, giving 2^2, 3^2, 4^2, 5^2.",
         "Option b is wrong even though its input is already [4, 9, 16, 25]. It never calls list(), so squares holds a map object rather than a list with those values. The answer is a, c, d and e."
       ]
+    },
+    "cs1002-2025-t2-endterm-fn-q40": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "c"
+      ],
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "A student is only added to the eligible list when every subject mark is at least 40 (the passed count must equal the number of subjects) and at least one mark is 90 or more. So a student excluded because of failing a subject is one with some mark below 40.",
+        "Checking the marks: Bilal has 65, 55, 60 and Chitra has 45, 40, 42, so both pass every subject (40 counts as a pass since the test is mark >= 40). Their exclusion is only because they have no mark of 90 or more.",
+        "Esha has marks 35, 39 and 55, so she fails Math and Science. She is the only student excluded for failing at least one subject, so the answer is Esha (option c)."
+      ]
     }
   }
 }

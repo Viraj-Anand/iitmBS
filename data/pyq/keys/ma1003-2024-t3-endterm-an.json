@@ -308,6 +308,45 @@
         "Option a: at (pi/2, 0) the gradient is (0, 4), so with u = (1, 0) the derivative is 0. Option c: at (pi/4, pi/2) the gradient is (1, 4), and with u = (-4/sqrt17, 1/sqrt17) the dot product is -4/sqrt17 + 4/sqrt17 = 0. Option d: at (pi/4, pi/4) the gradient is (1, 3), and with u = (3/sqrt10, -1/sqrt10) the dot product is 3/sqrt10 - 3/sqrt10 = 0.",
         "Option b fails: at (0, pi/4) the gradient is (0, 3), so with u = (0, 1) the derivative is 3, not 0. The answer is options a, c and d, since each of these three gives a zero directional derivative and each u is a unit vector."
       ]
+    },
+    "ma1003-2024-t3-endterm-an-q185": {
+      "model": "claude-haiku-5-5",
+      "value": "3",
+      "steps": [
+        "The tangent line to the graph of f at (0,0) in the direction of steepest ascent lies in the vertical plane through the direction of the gradient, and its direction vector is (u, v, D_u f), where (u, v) is the unit gradient direction and D_u f is the directional derivative in that direction. So first find the gradient of f at (0,0).",
+        "For f(x, y) = x sin y + y cos x, the partial derivatives are f_x = sin y - y sin x and f_y = x cos y + cos x. At (0,0) these give f_x = 0 and f_y = 1, so the steepest ascent direction is (0,1) and the gradient magnitude is 1. The point on the graph is (0,0,f(0,0)) = (0,0,0).",
+        "The tangent line through (0,0,0) in the steepest ascent direction has direction vector (0,1,1), so it is the set of points (0, t, t). The point (a, 3, b) lies on it, so a = 0, t = 3, and b = 3."
+      ]
+    },
+    "ma1003-2024-t3-endterm-an-q170": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "The three rows of A are vectors in R^2, so they span R^2 exactly when some 2 by 2 minor of A is nonzero, which means A has rank 2.",
+        "The three 2 by 2 minors are: rows 1 and 2 give -6 - k; rows 1 and 3 give -k(k-1); rows 2 and 3 give -3(k-1).",
+        "For the rows to fail to span R^2, all three minors must vanish at the same time. The first forces k = -6, the second forces k = 0 or 1, and the third forces k = 1. No single value of k satisfies all three, so for every real k at least one minor is nonzero.",
+        "Hence the rows of A span R^2 for every real k, which gives infinitely many such values. The statement is TRUE, so option a is correct and option b is wrong."
+      ]
+    },
+    "ma1003-2024-t3-endterm-an-q191": {
+      "model": "claude-haiku-5-5",
+      "value": "0",
+      "steps": [
+        "For an orthogonal projection P_W, the kernel is exactly the orthogonal complement W-perp, because P_W(v) = 0 precisely when v is orthogonal to every vector in W.",
+        "The plane W is 2x + y - 3z = 0, so its normal vector (2, 1, -3) is orthogonal to all of W. Since W is a plane in R^3, W-perp is the line spanned by (2, 1, -3), so (alpha, beta, gamma) = t(2, 1, -3) for some real t.",
+        "Then alpha + beta + gamma = t(2 + 1 - 3) = t * 0 = 0, so the requested sum is 0 for every vector in the kernel."
+      ]
+    },
+    "ma1003-2024-t3-endterm-an-q194": {
+      "model": "claude-haiku-5-5",
+      "value": "1",
+      "steps": [
+        "The distance from a point to the graph is found by minimising the squared distance from (0, 1, -1) to a generic point (x, y, x^2) on the graph, since the square root is increasing and does not change where the minimum occurs.",
+        "The squared distance is D = (x - 0)^2 + (y - 1)^2 + (x^2 + 1)^2. The term (y - 1)^2 is smallest (equal to 0) when y = 1. With u = x^2 ≥ 0, the remaining part is u + (u + 1)^2 = u^2 + 3u + 1, which is increasing for u ≥ 0, so its smallest value is at u = 0, i.e. x = 0.",
+        "At x = 0, y = 1 the squared distance is D = 0 + 0 + 1 = 1, so the closest point on the graph is (0, 1, 0). The minimum distance is the square root of 1, which is 1."
+      ]
     }
   }
 }

@@ -142,6 +142,35 @@
         "The off-diagonal entry gives -2β + 2α = 8, so α - β = 4. Checking the sign combinations, only α = 2 with β = -2 satisfies this, since α = -2, β = -2 gives 0, α = 2, β = 2 gives 0, and α = -2, β = 2 gives -4.",
         "So the value of α is 2."
       ]
+    },
+    "ma1003-2024-t3-quiz1-na-q128": {
+      "model": "claude-haiku-5-5",
+      "value": "-1",
+      "steps": [
+        "For a 3 by 3 system Ax = c, there are infinitely many solutions exactly when the coefficient matrix A has rank less than 3 and the system is consistent, meaning the rank of the augmented matrix equals the rank of A.",
+        "Row reduce the augmented matrix [A | (3, b, 1)]. Replace row 2 by row 2 + 2 times row 1, which gives (0, 5, -10 | b + 6). Replace row 3 by row 3 - row 1, which gives (0, -2, 4 | -2).",
+        "The last two rows must be multiples of each other for the rank to stay at 2. Since (0, -2, 4) times -5/2 gives (0, 5, -10), the right-hand side of the second row times -5/2 must match the first: -2 times -5/2 = 5, so we need b + 6 = 5.",
+        "Solving b + 6 = 5 gives b = -1. The determinant of A is 0, so A has rank 2, and with b = -1 the system is consistent. Three unknowns with rank 2 leaves one free variable, so there are infinitely many solutions. The required value is b = -1."
+      ]
+    },
+    "ma1003-2024-t3-quiz1-na-q113": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b",
+        "d"
+      ],
+      "optionIds": [
+        "a",
+        "d"
+      ],
+      "steps": [
+        "Recall that det(AB) = det(A)det(B), and that a square matrix has a unique solution to Ax = 0 exactly when it is invertible, which happens exactly when its determinant is non-zero.",
+        "Option a is correct: AB = 0 gives det(A)det(B) = det(0) = 0, and since a product of real numbers is zero only if one factor is zero, at least one of A or B has determinant 0. Option d is correct: a unique solution of Ax = 0 means only the trivial solution, so A is invertible and det(A) is non-zero.",
+        "Option b is wrong: A - αI = 0 means A = αI with det(A) = α^n. For even n this is never negative, but it is zero when α = 0 (A is the zero matrix), so det(A) is not always positive.",
+        "Option c is wrong: the matrix [[0, 1], [1, 0]] has all diagonal entries zero but determinant 0*0 - 1*1 = -1, which is not zero. So a and d are the correct options."
+      ]
     }
   }
 }

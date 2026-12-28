@@ -160,6 +160,17 @@
         "Option c loops with an int variable i but then adds temp (the whole list) to sum instead of i, which does not compile. Option d loops with Integer i, increments count once per score and adds each score i to sum, which is exactly what is needed.",
         "Option d is the correct code block. For Anil, sum is 126 and count is 3, giving 42; for Vikas, sum is 169 and count is 3, giving 56 (integer division)."
       ]
+    },
+    "cs2005-2024-t1-quiz2-na-q158": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "Access depends on the modifier and the package. A method with no modifier (package-private) is visible only inside its own package, a private method only inside its own class, and a protected or public method is visible to subclasses (protected) or everywhere (public), subject to the subclass rules.",
+        "methodOne() has default access in com.pack1, and B is in com.pack2 and does not extend it in a way that grants package access, so LINE 1 gives a compilation error. methodTwo() is private, so LINE 2 also gives a compilation error.",
+        "methodThree() is protected and B is a subclass of A, and the call is made on a B reference inside B, so LINE 3 is allowed. methodFour() is public, so LINE 4 is allowed. Only LINE 1 and LINE 2 fail, which matches the option saying LINE 1 and LINE 2 generate compilation errors."
+      ]
     }
   }
 }

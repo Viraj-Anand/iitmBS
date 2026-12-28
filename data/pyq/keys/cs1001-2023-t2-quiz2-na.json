@@ -152,6 +152,41 @@
         "Option c uses the right counts and c=-1 start, but its else branch (line 19) belongs to the second if, so when Bob has more heads c is set to 0 and then overwritten with 2. It wrongly reports a draw, so it is not correct.",
         "Option a counts Bob's tosses using the else branch, which counts Alice's tails rather than Bob's heads, and it never returns 2 for a draw. Option d also counts Alice's tails as Bob's score and swaps the meanings of c=0 and c=1. Both are wrong. Only option b correctly identifies the winner."
       ]
+    },
+    "cs1001-2023-t2-quiz2-na-q50": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "c",
+        "e"
+      ],
+      "optionIds": [
+        "c",
+        "e"
+      ],
+      "steps": [
+        "The procedure copies LA into LB element by element, inserting X just before the first element A with X <= A. The flag records whether X has been inserted yet, so each statement should be checked against that purpose.",
+        "Line 7 is wrong. When X <= A and the flag is True, the code appends A instead of X, so X never enters LB at that point. It should be LB = LB ++ [X], and then flag = False.",
+        "Line 13 is wrong. After the loop, X must be appended only if it has not been inserted yet, which means the condition should be if(flag). The written condition if(not flag) appends X exactly when it was already inserted, so duplicates or wrong results follow.",
+        "The other options are correct as written. Line 5 if(flag) is right, since the copy should continue only while X is still pending. Line 11 correctly appends A when flag is True and X is not yet placed. Line 16 correctly returns LB, the sorted result. Line 2 initialises LB as an empty list, which the code's {} is meant to denote.",
+        "So the mistakes are option c (line 7) and option e (line 13)."
+      ]
+    },
+    "cs1001-2023-t2-quiz2-na-q45": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "The question's wording is not shown, so this answer rests on the attached material and the two options. Look at what the attachments are described as, and whether they are presented as samples or as the graded data.",
+        "The attachments are sample extracts: the Scores, Words, Library and Olympics tables show only a few rows with '...' in between, and the shopping bills are described as three sample cards out of 30. Option a only says that useful data has been mentioned above, which does not say anything about how the data is to be used.",
+        "Option b says the data attachment is only for reference and not for evaluation. That matches the samples shown, so option b is the one to choose."
+      ]
     }
   }
 }

@@ -225,6 +225,21 @@
         "The branching tree therefore has at most 2 to the power k leaves, since each internal node has two children and the depth is at most k. Each node does polynomial work on a formula with at most n variables and clauses, giving the recurrence T(k) <= 2T(k-1) + n^O(1).",
         "This solves to O(2^k) times n^O(1), which is the tightest of the listed bounds that holds for the algorithm. Option a (linear) and option b (quadratic) are far too small because the tree is exponential, and option d's 2^n is only a weaker bound when k is smaller than n. So the answer is option c."
       ]
+    },
+    "cs4021-2025-t2-endterm-fn-q44": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "The standard 2-approximation for vertex cover repeatedly picks an uncovered edge and adds both of its endpoints to the cover, then removes all edges touching them. The picked edges form a maximal matching.",
+        "Any vertex cover must contain at least one endpoint of every picked edge, and the picked edges are pairwise disjoint, so the optimal cover has size at least the number of picked edges.",
+        "The algorithm outputs exactly twice the number of picked edges, which is at most 2 times the optimum, so the output is always a 2-approximate vertex cover. The answer is Yes (option a); this assumes question 18 describes that matching-based algorithm, which I could not see."
+      ]
     }
   }
 }

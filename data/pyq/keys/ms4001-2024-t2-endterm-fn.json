@@ -249,6 +249,68 @@
         "Increased tourist footfall towards the end of the year repeats every year at the same time, usually with the holiday period, so it is a seasonal pattern. Ceiling fan sales rising in a particular season also recur at a fixed time each year, so the same logic applies to that option.",
         "So the options that show a seasonal pattern are b and c, the ceiling fan sales in winter and the tourist footfall at year end."
       ]
+    },
+    "ms4001-2024-t2-endterm-fn-q120": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "optionIds": [
+        "a",
+        "b",
+        "c"
+      ],
+      "steps": [
+        "Recall that the distribution network structure (how many facilities there are, where they are placed, and how they are linked to customers and suppliers) is one of the supply chain drivers, and it feeds into the operational cost categories of facilities, inventory and transportation.",
+        "Inventory is affected because the number and location of stocking points change how much safety stock must be held and how much pooling of demand risk is possible.",
+        "Transportation is affected because the distances, routes and modes between suppliers, facilities and customers depend directly on the network layout. Facilities and handling is affected because the number and size of warehouses and the material handling they need depend on the network design.",
+        "Information and price are not affected by the physical network structure in this way. Information is a cross-cutting enabler rather than a network-driven cost, and price is a charge to the customer, not a supply chain cost. So the answer is inventory, transportation, and facilities and handling (options a, b and c)."
+      ]
+    },
+    "ms4001-2024-t2-endterm-fn-q119": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "c"
+      ],
+      "optionIds": [
+        "b",
+        "d"
+      ],
+      "steps": [
+        "The Vehicle Routing Problem extends the Travelling Salesman Problem by adding real-world constraints, so the question asks which constraints appear only in the VRP.",
+        "Subtour elimination is needed in both problems: the TSP formulation must prevent the tour from splitting into smaller cycles, and the VRP formulation needs the same kind of constraint, so it is not unique to the VRP.",
+        "Capacity restrictions (vehicles can carry only a limited load) and distance travelled restrictions (each route has a maximum length or time) are added in the VRP. A standard TSP has one salesman visiting every city once with no load or route-length limit, so these are absent from the TSP.",
+        "A specific starting point is also a feature of the basic TSP, where the tour is usually taken to begin and end at a home city, so it does not separate the VRP from the TSP. The correct options are b and d."
+      ]
+    },
+    "ms4001-2024-t2-endterm-fn-q125": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "83",
+      "value": "16.67",
+      "steps": [
+        "Use Littlewood's rule for seat protection: the protection level y for the high-fare (business) class is the value where the probability that business demand exceeds y equals the low fare divided by the high fare, P(D > y) = r_economy / r_business.",
+        "Here r_economy = 2500 and r_business = 7500, so P(D > y) = 2500/7500 = 1/3, which means P(D <= y) = 2/3.",
+        "Business demand is uniform on [10, 20], so P(D <= y) = (y - 10)/10. Setting (y - 10)/10 = 2/3 gives y = 10 + 20/3 = 16.67.",
+        "So the protection level is about 16.67 seats, meaning roughly 17 seats should be protected for business travellers, and the remaining 83.33 seats can be sold to economy passengers."
+      ]
+    },
+    "ms4001-2024-t2-endterm-fn-q124": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "17",
+      "value": "83",
+      "steps": [
+        "Use Littlewood's rule for two fare classes: protect seats for business passengers until the chance that business demand exceeds the protected number equals the ratio of economy fare to business fare, and the economy booking limit is the capacity minus that protection level.",
+        "The fare ratio is 2500/7500 = 1/3. For business demand uniform on [10, 20], P(D > y) = (20 - y)/10, so setting (20 - y)/10 = 1/3 gives y = 16.67 seats to protect for business.",
+        "The economy booking limit is therefore 100 - 16.67 = 83.33, so about 83 seats can be sold to economy passengers."
+      ]
     }
   }
 }

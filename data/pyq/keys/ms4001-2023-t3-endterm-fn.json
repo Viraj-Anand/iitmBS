@@ -260,6 +260,65 @@
         "With demand [800, 1000], the order quantity is Q_old = 800 + 0.5 × 200 = 900. With demand [500, 700], it is Q_new = 500 + 0.5 × 200 = 600.",
         "The percentage change is (600 − 900) / 900 = −33.33%, which rounds to −33."
       ]
+    },
+    "ms4001-2023-t3-endterm-fn-q228": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "steps": [
+        "A facility layout problem arises whenever the arrangement of machines, workstations and material or people flow must be designed or redesigned, which happens when the facility, its products, its services or its technology change.",
+        "Option a is relevant because a new facility needs its layout designed from scratch. Option b is relevant because a new product changes the operations sequence and material flow, so the existing layout may need rearranging.",
+        "Option c is relevant because a new service changes the flow of customers, staff and equipment through the premises, so the layout must be planned for it. Option d is relevant because a shift in technology changes equipment size, positioning and handling requirements, which affects the layout.",
+        "So all four situations (a, b, c and d) are relevant to a facility layout problem."
+      ]
+    },
+    "ms4001-2023-t3-endterm-fn-q229": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "optionIds": [
+        "a",
+        "b",
+        "c"
+      ],
+      "steps": [
+        "Think about what a distribution network is: the set of warehouses, plants, and transport links that move product from suppliers to customers. Its structure (how many facilities, where they sit, and how they are linked) drives the costs of holding stock, moving goods, and running sites.",
+        "Inventory costs change with the network because the number and placement of stocking points determine how much safety stock and cycle stock must be held. Transportation costs change because the distances and lanes between sites and customers depend on the network layout.",
+        "Facilities and handling costs change because the number, size, and location of warehouses and their material handling operations are set by the network design. Information and price costs are not set by the physical layout of the network, so they are not affected by it.",
+        "The costs affected by distribution network structure are Inventory (option a), Transportation (option b), and Facilities and handling (option c)."
+      ]
+    },
+    "ms4001-2023-t3-endterm-fn-q242": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "30",
+      "value": "70",
+      "steps": [
+        "Use Littlewood's rule: protect seats for the higher-fare business class up to the level y where the probability that business demand exceeds y equals the economy fare divided by the business fare, which is 2500/7500 = 1/3.",
+        "Business demand is uniform on [10, 40], so P(D > y) = (40 - y)/30. Setting (40 - y)/30 = 1/3 gives y = 30, so 30 seats should be protected for business travellers.",
+        "The booking limit for economy passengers is the capacity minus the protected business seats, so 100 - 30 = 70. The booking limit is 70 seats."
+      ]
+    },
+    "ms4001-2023-t3-endterm-fn-q243": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "70",
+      "value": "30",
+      "steps": [
+        "Use Littlewood's rule: protect seats for the higher-fare class (business) until the chance that business demand exceeds the protected quantity equals the economy fare divided by the business fare.",
+        "Here the ratio is 2500/7500 = 1/3. So the protection level y satisfies P(business demand is at most y) = 1 - 1/3 = 2/3.",
+        "Business demand is uniform on [10, 40], so its CDF is (y - 10)/30. Setting (y - 10)/30 = 2/3 gives y = 30.",
+        "The protection level is therefore 30 seats for business travellers, which leaves a booking limit of 70 seats for economy passengers."
+      ]
     }
   }
 }

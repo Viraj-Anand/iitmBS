@@ -131,6 +131,28 @@
         "Because each decoder step builds its own weighted context vector from all encoder hidden states, the decoder can draw on the words that matter most for the current output, which is how it picks up the context of words in the sentence.",
         "So the statement is True (option a). The tempting option b fails only if you read the statement as claiming attention creates context from nothing; the encoder states already hold contextual information, and attention lets the decoder use it selectively."
       ]
+    },
+    "cs3004-2023-t2-endterm-fn-q78": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "optionIds": [
+        "a",
+        "b",
+        "d",
+        "e"
+      ],
+      "steps": [
+        "A technique regularizes a network when it limits the effective capacity of the parameters or makes the model robust to small perturbations, which reduces overfitting and high variance. Check each option against that idea.",
+        "Adding an L2 norm of the weights to the loss penalises large weights, which shrinks the parameters and reduces variance. Adding noise to the input samples and augmenting the dataset both expand the effective training data and make the learned function smoother, so they also act as regularizers.",
+        "Randomly dropping layers or units during training (dropout-style or stochastic-depth-style regularization) stops the network from relying on any particular path, which reduces variance. Adding noise to the output prediction does not act on the parameters or the input-to-output mapping in this way, so it is not a standard variance-reducing regularizer.",
+        "Therefore the techniques that regularize the parameters and reduce high variance are a (L2 weight penalty), b (input noise), d (data augmentation) and e (random dropping during training), while c (noise on the output prediction) is not correct."
+      ]
     }
   }
 }

@@ -121,6 +121,32 @@
         "The time between two successive failures of an equipment is measured on a continuous scale, so it is continuous. Volume is also a measured quantity that can take any value, so it is continuous. Density is likewise a measured quantity that can take any value, so it is continuous.",
         "Gender and favorite cuisines are categories with no continuous measurement scale, so they are categorical and not continuous. The correct options are: time between two successive failures of an equipment, volume, and density."
       ]
+    },
+    "ms2002-2022-t3-quiz1-na-q232": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "0.03",
+      "value": "0.14",
+      "steps": [
+        "Use Bayes' theorem: P(C | Defective) = P(C) x P(Defective | C) divided by the total probability of a defective product, which is the sum over all three machines of P(machine) x P(Defective | machine).",
+        "The total probability of a defective is 0.55 x 0.20 + 0.30 x 0.10 + 0.15 x 0.15 = 0.11 + 0.03 + 0.0225 = 0.1625.",
+        "The numerator for machine C is 0.15 x 0.15 = 0.0225, so P(C | Defective) = 0.0225 / 0.1625 = 9/65 = 0.1385, which rounds to 0.14 to two decimal places."
+      ]
+    },
+    "ms2002-2022-t3-quiz1-na-q225": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "A P-P plot compares the cumulative distribution function of the data (empirical CDF) with the cumulative distribution function of the hypothesised distribution, plotting one against the other.",
+        "The statement claims this works equally well for discrete distributions. For discrete data the empirical CDF has jumps at the observed values and ties create step patterns, so the plot does not behave smoothly and is not the standard diagnostic there.",
+        "P-P plots are standardly presented as a tool for continuous distributions. Q-Q plots are the ones commonly used across both continuous and discrete cases, so the claim that P-P plots apply to both is wrong. The answer is FALSE, which is option b."
+      ]
     }
   }
 }

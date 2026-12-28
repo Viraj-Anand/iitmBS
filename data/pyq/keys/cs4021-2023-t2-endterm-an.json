@@ -366,6 +366,23 @@
         "Unrolling gives T(n) = n + (n - 1) + ... + 2 = n(n + 1)/2 - 1, which grows like n^2 / 2. Other choices of p give smaller totals, so this is the maximum.",
         "The maximum number of asterisks is about n^2/2, so its tightest big-Oh bound is O(n^2), which is option e."
       ]
+    },
+    "cs4021-2023-t2-endterm-an-q249": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "d"
+      ],
+      "optionIds": [
+        "c",
+        "d"
+      ],
+      "steps": [
+        "A pair (man, woman) is a blocking pair when both prefer each other to their current partners in M. Here M is P-W, Q-X, R-Z, S-Y, so for each candidate pair check the man's ranking of the woman against his current partner, and the woman's ranking of the man against her current partner.",
+        "Option (P-X) fails: P ranks his current partner W above X. Option (Q-Y) fails: Q ranks his current partner X above Y.",
+        "Option (R-W) is blocking: R ranks W above his partner Z, and W ranks R (in S > Q > R > P) above her partner P.",
+        "Option (S-X) is also blocking: S ranks X (in X > Y > W > Z) above his partner Y, and X ranks S (in P > S > Q > R) above her partner Q. So two options, c and d, are blocking pairs, and the question as printed has more than one correct answer."
+      ]
     }
   }
 }

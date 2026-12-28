@@ -186,6 +186,56 @@
         "The first player wants to leave the opponent with 13 sticks, which is losing for the opponent. Starting from 14, the first player must take 1 stick, leaving 13.",
         "From 13 the opponent can take 1, 2 or 3, leaving 12, 11 or 10, and the first player can then always bring the total back to a multiple of 4 plus 1, eventually forcing the opponent to take the last stick. So the answer is 1 stick."
       ]
+    },
+    "cs4021-2023-t3-quiz1-na-q151": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "23",
+      "value": "24",
+      "steps": [
+        "The maximum flow equals the capacity of the minimum cut. The sink t has only two incoming edges, b to t with capacity 20 and d to t with capacity 4, so the cut around t has capacity 24, which bounds the flow from above.",
+        "Other cuts are larger. For example, the cut separating {b, d, t} from {s, a, c} has capacity 12 + 9 + 14 = 35, and the cut around b and t has capacity 32, so none of them gives a smaller bound than 24.",
+        "A flow of 24 is achievable. Send 12 along s-a-b, send 8 along s-c-b, and send 4 along s-c-d-t. Then b receives 12 + 8 = 20, which exactly fills b-t, and d-t carries 4, which exactly fills it, so the total into t is 24. The capacity of s-c is 13 and it carries 8 + 4 = 12, which is within limit.",
+        "The maximum flow value is 24."
+      ]
+    },
+    "cs4021-2023-t3-quiz1-na-q149": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "23",
+      "value": "4",
+      "steps": [
+        "Treat each 4-tuple (w, x, y, z) as using one unit of each element it contains, so the capacity c(v) of an element v limits how many chosen tuples can contain v, and the pair capacities limit how many tuples can contain a given pair.",
+        "The Y elements have total capacity 1 + 2 + 1 = 4, so at most 4 tuples can be chosen. Achieving 4 requires y1 once (paired with x1), y3 once, and y2 twice.",
+        "Choose four tuples: (w1, x1, y1, z1), (w1, x2, y3, z2), (w3, x1, y2, z1), (w3, x2, y2, z2). Check the element capacities (w1 used 2 of 2, w3 used 2 of 2, x1 used 2 of 3, x2 used 2 of 2, y1 used 1 of 1, y2 used 2 of 2, y3 used 1 of 1, z1 used 2 of 2, z2 used 2 of 3) and the pair capacities (every W-X pair and Y-Z pair is used at most once, and each X-Y pair used is within its limit, e.g. x2 with y1 is never used since its capacity is 0).",
+        "So the largest collection has size 4, which is the upper bound from the Y capacities and is attained by the construction above."
+      ]
+    },
+    "cs4021-2023-t3-quiz1-na-q166": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "A set system is a matroid if it is non-empty, closed under taking subsets, and satisfies the exchange axiom: whenever a smaller independent set can be extended by an element of a larger one, some such element can be added. Here the independent sets are collections of heap sizes with no nonempty subset whose XOR is zero, which is the same as linear independence over GF(2).",
+        "Linear independence over any field always gives a matroid. Subsets of an independent collection stay independent, so the hereditary property holds. The empty set is independent, so the family is non-empty.",
+        "The exchange property also holds: if a set X is smaller than a set Y and both are independent, then the span of X has dimension |X|, so some element of Y is outside the span of X. Adding that element to X keeps it independent. So the system is a matroid, and the answer is Yes."
+      ]
+    },
+    "cs4021-2023-t3-quiz1-na-q148": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "d"
+      ],
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "A pair (man, woman) not matched together is a blocking pair when both prefer each other to their current partners in the matching M = {P-W, Q-X, R-Z, S-Y}.",
+        "Check P-X: P prefers W (his partner) over X, so it is not blocking. Check Q-Y: Q prefers X (his partner) over Y, so it is not blocking.",
+        "Check R-W: R prefers W over his partner Z (W > Z in R's list), and W prefers R over her partner P (R > P in W's list), so R-W is blocking. Note that S-X also satisfies both conditions (S prefers X over Y, and X prefers S over Q), so the question as printed has two blocking pairs among the options; R-W is the answer chosen here."
+      ]
     }
   }
 }

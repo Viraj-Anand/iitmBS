@@ -159,6 +159,24 @@
         "Match each term to its description: Activation Record goes with 4 (stores the local variables), Dynamic lookup goes with 5 (method implementation chosen at run time), Subtyping goes with 1 (compatibility of interfaces), Inheritance goes with 3 (reuse of implementations), and Encapsulation goes with 2 (restricting modification of data to the object's methods).",
         "Option a is wrong because Activation Record is not the instance variables (6), and option c is wrong because Dynamic lookup is not restriction of data (2). Option d is wrong because Subtyping is not interface compatibility's counterpart for Activation Record, and Encapsulation is not 5. Only option b gives A-4, B-5, C-1, D-3, E-2, which matches every pairing correctly."
       ]
+    },
+    "cs2005-2023-t2-quiz1-na-q136": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c",
+        "d"
+      ],
+      "optionIds": [
+        "c",
+        "d"
+      ],
+      "steps": [
+        "An activation record is a block on the runtime stack for one method call. It holds the links that connect a call to its caller (the control link) and to the place where its result goes (the return value link), together with the call's variables.",
+        "Variables in an activation record are in their lifetime as long as the record is on the stack, so the claim that all stack variables are in their scope is false. Scope is narrower: only the variables of the topmost (currently executing) record are in scope, so option a is wrong.",
+        "Option b is also wrong for the same reason. It says only topmost-record variables are in their lifetime, but every record on the stack keeps its variables alive until its call returns. The statement that is true about scope is the reverse of this.",
+        "Option c is true: the control link (dynamic link) of each record points to the start of the caller's record, which is the previous record on the stack. Option d is true: the return value link tells the callee where to store its return value for the caller to use. So the correct options are c and d."
+      ]
     }
   }
 }

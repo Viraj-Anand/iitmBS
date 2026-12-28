@@ -22,13 +22,18 @@
       ]
     },
     "bt4002-2024-t1-quiz2-na-q5": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
       "optionIds": [
         "b"
       ],
       "steps": [
-        "ATGATCTAAATATCAAG has length 17, so it yields 15 overlapping 3-mers.",
-        "ATC occurs twice and every other 3-mer occurs once, leaving 14 distinct 3-mers.",
-        "Each distinct 3-mer is one edge of the de Bruijn graph, so the graph has 14 edges."
+        "A De Bruijn graph for k-mers has one edge per distinct k-mer, so repeated 3-mers should be counted only once. First list every 3-mer of the 17-letter sequence: there are 15 positions, giving ATG, TGA, GAT, ATC, TCT, CTA, TAA, AAA, AAT, ATA, TAT, ATC, TCA, CAA, AAG.",
+        "The 3-mer ATC appears twice (at positions 4 and 12), so it contributes only one edge. Removing that duplicate leaves 14 distinct 3-mers.",
+        "Each distinct 3-mer gives one directed edge from its 2-mer prefix to its 2-mer suffix, so the graph has 14 edges. The count of 15 would only be right if the repeated ATC were counted twice, which a De Bruijn graph does not do."
       ]
     },
     "bt4002-2024-t1-quiz2-na-q6": {
@@ -82,14 +87,20 @@
       ]
     },
     "bt4002-2024-t1-quiz2-na-q14": {
-      "optionIds": [
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
         "a",
-        "b"
+        "b",
+        "c"
+      ],
+      "optionIds": [
+        "a"
       ],
       "steps": [
-        "The new sequence must be aligned with each of the n sequences already in the graph, so insertion costs n comparisons.",
-        "Adding that one vertex, together with the edges decided by those comparisons, is a node-level operation.",
-        "Equal alignment scores produce a complete graph only when the shared score is above the threshold, and the graph need not have two components."
+        "Each sequence is a node, and an edge is drawn only when the alignment score of two sequences exceeds the threshold, so building the graph means comparing pairs of sequences.",
+        "To insert a new sequence, it must be compared with each of the n sequences already in the graph to decide which edges to add, so that insertion needs n comparisons and option a is true.",
+        "Option b is false because inserting a node depends on all existing nodes, so it is a graph-level task rather than a task on a single node. Option c is false because equal scores only give a complete graph if that common score is above the threshold; if it is below, there are no edges at all. Option d is false because the number of connected components depends on the scores and threshold, not a fixed two."
       ]
     },
     "bt4002-2024-t1-quiz2-na-q15": {
@@ -104,6 +115,13 @@
       ]
     },
     "bt4002-2024-t1-quiz2-na-q16": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b",
+        "c"
+      ],
       "optionIds": [
         "a",
         "b",
@@ -111,9 +129,10 @@
         "d"
       ],
       "steps": [
-        "Sequencing errors put false bases into reads and break true overlaps.",
-        "Assemblers also have to store and compare very large read sets.",
-        "Repeated or duplicate sequence collapses distinct regions of the genome, and missing coverage leaves the assembly graph incomplete."
+        "Genome assembly rebuilds a genome from many short reads, so the difficulties come from the reads themselves, from repeated sequence, from gaps in coverage, and from the sheer size of the data.",
+        "Erroneous reads are a challenge because sequencing machines make base-calling mistakes, and these errors create false nodes or false overlaps that must be detected and corrected. Large volumes of data are a challenge because a whole genome produces billions of reads, which demands heavy memory, storage and computation.",
+        "Duplicate sequences (repeats) are a challenge because identical or near-identical stretches appear in several places in the genome, and the assembler cannot tell which copy a read came from, so contigs collapse or break at repeat boundaries. An incomplete graph is also a challenge, since uneven coverage or missing overlaps leave gaps and fragmented components in the assembly graph.",
+        "All four options, erroneous reads, large volumes of data, duplicate sequences and an incomplete graph, are genuine challenges in genome assembly, so all four are selected."
       ]
     },
     "bt4002-2024-t1-quiz2-na-q17": {

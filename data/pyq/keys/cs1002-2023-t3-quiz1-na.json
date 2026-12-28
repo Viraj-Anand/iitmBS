@@ -127,6 +127,42 @@
         "Option d: str(3 * 7) is \"21\", times 2 is \"2121\", and indexing [2] gives \"2\". Then \"2\" * 2 is \"22\", and int(\"22\") is 22.",
         "So options a, b and c all print 11, and option d prints 22, which is the one that differs."
       ]
+    },
+    "cs1002-2023-t3-quiz1-na-q32": {
+      "model": "claude-haiku-5-5",
+      "value": "101",
+      "steps": [
+        "The while loop has to run once for each exponent from 1 to 100, so its counter n must be incremented once per printed line and the loop stops when the condition on n fails.",
+        "Assuming the code starts with n = 1, tests while n <= 100, prints 2 to the power n, and then adds 1 to n, the last pass prints 2^100 with n = 100.",
+        "After that pass n becomes 101, so the test n <= 100 is false and the loop exits with n equal to 101."
+      ]
+    },
+    "cs1002-2023-t3-quiz1-na-q19": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "The loop repeatedly scans L for the shortest word, appends that word to out, and removes it from L, so out collects words in order of increasing length (ties go to the earlier word in the current list).",
+        "Round 1: L = ['four', 'one', 'ninety', 'three']. The shortest word is 'one' (length 3), so out becomes ['one'] and L becomes ['four', 'ninety', 'three'].",
+        "Round 2: the shortest word left is 'four' (length 4), so out becomes ['one', 'four'] and L becomes ['ninety', 'three']. Round 3: 'three' (length 5) is shorter than 'ninety' (length 6), so out becomes ['one', 'four', 'three'] and L becomes ['ninety'].",
+        "Round 4: 'ninety' is the only word left, so out becomes ['one', 'four', 'three', 'ninety']. This matches option a, which is the only option listing the words in this order. The other options are wrong because they start with the wrong word or put the longer words in the wrong place."
+      ]
+    },
+    "cs1002-2023-t3-quiz1-na-q18": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "The Useful Data page is a reference attachment. It explains how to read code and output blocks, how range behaves, and what the // operator does, so the question is about its role in the exam.",
+        "Option a only says where the Useful Data appears, namely that it has been mentioned above. It does not say anything about how the material is used or assessed, so it does not answer the question.",
+        "Option b says the data attachment is just for reference and not for evaluation. That matches the page, which only explains the notation and functions and contains no task to be marked, so option b is the correct choice."
+      ]
     }
   }
 }

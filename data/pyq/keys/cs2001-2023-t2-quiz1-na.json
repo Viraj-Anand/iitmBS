@@ -159,6 +159,51 @@
         "So the result has (number of matched orders) plus (number of users with no order) rows. Orders can contribute at most 10 rows, and the 8 users each contribute at least one row.",
         "To maximise, put all 10 orders under one user. That user gives 10 rows, and the other 7 users give one row each with NULLs, for a total of 10 + 7 = 17 rows."
       ]
+    },
+    "cs2001-2023-t2-quiz1-na-q75": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "d"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "Read each arrow as an IS-A link from the subclass up to the superclass. A specialisation is disjoint or overlapping, and total or partial, only if the diagram marks it, so an unmarked constraint must not be assumed.",
+        "Statement a is true: Student is a subclass of Person, so every student is a person.",
+        "Statement b is true: TA and RA both point to Regular with no disjointness mark, so a TA can also be an RA. Statement c is false: the diagram only marks Staff as total and says nothing about disjointness, so 'but not both' is not supported. Statement d is false: there is no disjoint mark on Student's subclasses, so 'disjoint' cannot be claimed.",
+        "Only a and b are correct, so the answer is option a."
+      ]
+    },
+    "cs2001-2023-t2-quiz1-na-q84": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "8",
+      "value": "9",
+      "steps": [
+        "Count every attribute oval attached to entity set A: C (key), D (derived), the composite E, and its components X, Y, Z. That gives a = 6.",
+        "For the minimum number of tables, the derived attribute D is not stored, and the composite E is flattened into X, Y, Z inside A's table.",
+        "Q is multivalued on B, so it needs its own table (P, Q). A and B can each hold their own table, and the relationship N can be folded into A's table as a foreign key if it is many-to-one. Since no cardinality is shown, the minimum is b = 3 (A, B, and B's multivalued Q table).",
+        "So a + b = 6 + 3 = 9."
+      ]
+    },
+    "cs2001-2023-t2-quiz1-na-q76": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "d"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "Read each LIKE pattern carefully: an underscore matches exactly one character and a percent sign matches any number of characters, including none. So 'j____' means exactly 5 characters starting with j, while 'j____%' means at least 5 characters starting with j.",
+        "Question 1 needs names starting with j with at least 5 characters, so the pattern 'j____%' fits and query b is the match, not a (which only allows exactly 5 characters).",
+        "Question 2 needs one count of events at GIFT City. Query c does this directly with no grouping. Query d returns the same single number, but its GROUP BY venue is unnecessary, so the intended match is c.",
+        "Question 3 needs the venue name together with the event count for each venue, which is query e with GROUP BY venue. Query f selects venue without grouping, which is invalid SQL in standard form. So the answer is 1-b, 2-c, 3-e, which is option b."
+      ]
     }
   }
 }

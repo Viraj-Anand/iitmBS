@@ -374,6 +374,65 @@
         "Tokenization (option a) only splits text into tokens and stop word removal (option b) only drops frequent words like 'the' or 'is', so neither changes a word into its base form. Stemming (option c) uses crude rules that chop off suffixes, so it can produce non-words such as 'studi' from 'studies'.",
         "Lemmatization (option d) uses a dictionary and morphological analysis to return the proper base or dictionary form (lemma) of a word. For example, 'running' becomes 'run' and 'better' becomes 'good'. This matches the description in the question, so the answer is option d."
       ]
+    },
+    "ms4003-2023-t1-endterm-fn-q173": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "Differencing replaces each value with its change from an earlier value (for example, y_t minus y_(t-1), or y_t minus y_(t-s) for a seasonal lag s). Its aim is to make a non-stationary series stationary by stripping out components that drift or repeat over time.",
+        "Ordinary first differencing removes a trend, since a linear trend becomes a constant change. Seasonal differencing, using a lag equal to the season length, removes a repeating seasonal pattern.",
+        "Differencing does not aim to remove correlation. Serial correlation is what the differenced series is still expected to show in its model, and it is not the purpose of the operation.",
+        "So the option that covers both purposes, removing trend and removing seasonality, is the correct answer."
+      ]
+    },
+    "ms4003-2023-t1-endterm-fn-q166": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "PSI (Population Stability Index) measures how much the distribution of the model's input or score data has shifted from the data the model was trained on. The usual rule of thumb is: below 0.1 means no meaningful shift, 0.1 to 0.25 means a moderate shift that calls for monitoring, and above 0.25 means a major shift that calls for action such as retraining or replacing the model.",
+        "A PSI of 0.13 falls in the moderate band, so the population has changed a little but not enough to make the model unusable. Retiring the model, or building a replacement, is only justified at the major-shift level above 0.25.",
+        "The option claiming performance is deteriorating is not supported, because PSI measures distribution shift, not accuracy. Collecting more data or running A/B tests are also not triggered by this value alone.",
+        "So CSK should continue using the same model while monitoring the drift closely. The answer is: Continue with the same model."
+      ]
+    },
+    "ms4003-2023-t1-endterm-fn-q167": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "Days past due (DPD) is measured from the earliest due date that is still unpaid, so the bucket depends on the oldest open instalment, not on the total number of missed instalments in the history.",
+        "Joey paid the 5th instalment but has not paid the 6th. The 6th is therefore his only open, overdue instalment, and it is one monthly instalment overdue, which is about 30 days past due.",
+        "The 3 missed instalments in the last 6 months are past history and do not add to the current DPD, so they do not move him into a higher bucket.",
+        "Joey falls into the 30-59 DPD bucket, which is option b."
+      ]
+    },
+    "ms4003-2023-t1-endterm-fn-q169": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "d"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "Convert the fraud rate to a count: 20 basis points is 0.20%, so on about 1 million transactions a day there are roughly 2,000 fraudulent transactions. The 99.9% accuracy is then applied to these frauds to estimate how many the model catches.",
+        "Taking the 99.9% detection rate on the 2,000 frauds, the model catches about 1,998 frauds a day. At INR 10 loss per fraud, that is a daily saving of about INR 19,980, which matches option c but is only a one-day figure.",
+        "Scale the daily saving to a year: 19,980 × 360 gives about INR 7.2M (about 7.3M with 365 days). The annual figure is therefore option b, and option c is the daily amount, not the annual one."
+      ]
     }
   }
 }

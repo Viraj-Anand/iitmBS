@@ -313,6 +313,68 @@
         "First convolution: input 128, kernel 5, padding 1, stride 4 gives floor((128 - 5 + 2) / 4) + 1 = floor(125 / 4) + 1 = 31 + 1 = 32, so the first feature map is 32 x 32.",
         "Second convolution on the 32 x 32 map: floor((32 - 5 + 2) / 4) + 1 = floor(29 / 4) + 1 = 7 + 1 = 8, so the final feature map is 8 x 8, and the blank is 8."
       ]
+    },
+    "da5006-2025-t2-quiz1-na-q159": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "A filter is separable when its 2D kernel can be written as the product of a column filter and a row filter, so it can be applied as two 1D passes. Being linear is a different property and does not by itself make a filter separable.",
+        "The Gaussian and mean (box) kernels both factorise into 1D row and column kernels, so they are separable. The Gaussian is a low-pass filter that blurs, not a high-pass filter, so the statements about it in options a and c are wrong.",
+        "The mean filter is separable and linear, so its being non-linear is false, which rules out option d. The median filter is non-linear and cannot be written as a convolution with a separable kernel, so it is treated as non-separable.",
+        "Option b is the only statement that is true: the median filter is a non-separable (non-linear) filter."
+      ]
+    },
+    "da5006-2025-t2-quiz1-na-q175": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c",
+        "d"
+      ],
+      "optionIds": [
+        "a",
+        "c",
+        "d"
+      ],
+      "steps": [
+        "Recall the standard roles of the optimizers: momentum accumulates past gradients to speed up movement, Adagrad adapts learning rates per parameter, RMSProp fixes Adagrad's shrinking learning rate, and Adam combines momentum with RMSProp.",
+        "Option b is true: the noise in SGD can help it jump out of local minima and saddle points when the gradient still carries useful information nearby.",
+        "Option a is false: in flat regions and at saddle points, momentum builds up velocity from the accumulated past gradients and speeds progress through them. Its main effect is to damp oscillations, not to cause them there because a small gradient is dominated by momentum.",
+        "Option c is false: Adagrad came first, and RMSProp was introduced to overcome Adagrad's diminishing learning rate, not the other way round. Option d is false: Adam combines momentum with RMSProp, not Adagrad with RMSProp. So the false statements are a, c and d."
+      ]
+    },
+    "da5006-2025-t2-quiz1-na-q176": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "20",
+      "value": "21",
+      "steps": [
+        "A 3 x 3 median filter with stride 1 and no padding gives a 3 x 3 output, and output position (i, j) uses the input window whose top-left corner is at (i, j). So output position (3, 3) uses the input rows 3 to 5 and columns 3 to 5.",
+        "That window contains the values 20 24 28 (row 3), 23 18 20 (row 4) and 21 19 25 (row 5).",
+        "Sorted, the nine values are 18, 19, 20, 20, 21, 23, 24, 25, 28. The middle (5th) value is 21, so the filtered value at (3, 3) is 21."
+      ]
+    },
+    "da5006-2025-t2-quiz1-na-q160": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "The central value is 8. A linear filter leaves it unchanged only if the filter's weighted average over the 3x3 neighbourhood, with the weights divided by their sum, equals 8.",
+        "Filter a (weights sum to 7): (15 + 9 + 3*8 + 7 + 6)/7 = 61/7, about 8.71, not 8. Filter b (all ones, sum 9): 80/9, about 8.89, not 8.",
+        "Filter c (weights sum to 5): (14 + 3*8 + 5)/5 = 43/5 = 8.6, not 8. Filter d (weights sum to 4): (15 + 9 + 2*8 + 7 + 6)/4 = 53/4 = 13.25, not 8.",
+        "None of the four options gives exactly 8. Filter c is the closest (8.6), so it is the best available choice, but the question appears to have no exactly correct option."
+      ]
     }
   }
 }

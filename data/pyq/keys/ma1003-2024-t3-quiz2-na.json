@@ -141,6 +141,48 @@
         "Solve x(1,1,0) + y(0,1,1) + z(1,0,1) = (3,-1,4). This gives x + z = 3, x + y = -1, y + z = 4, so x = -1, y = 0, z = 4.",
         "Check: x + z = 3, x + y = -1 and y + z = 4 all hold. Then T(3,-1,4) = -1·(1,-1) + 0·(1,0) + 4·(1,1) = (-1,1) + (4,4) = (3,5), so a = 3 and b = 5."
       ]
+    },
+    "ma1003-2024-t3-quiz2-na-q101": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a",
+        "c",
+        "e"
+      ],
+      "steps": [
+        "Start by finding a basis of V. The vector (-1, 1, -1) equals -1/3 times (3, 0, 0) plus -1/2 times (0, -2, 2), so V has basis {(3, 0, 0), (0, -2, 2)} and dim V = 2. By rank-nullity, rank(T) + nullity(T) = 2.",
+        "Apply T to the basis vectors using T(x, y, z) = (x - cy, y + z): T(3, 0, 0) = (3, 0) and T(0, -2, 2) = (2c, 0). Both images lie on the x-axis, and (3, 0) is nonzero, so the image is the line spanned by (1, 0) for every c. Hence rank(T) = 1 for all c, and nullity(T) = 2 - 1 = 1 for all c.",
+        "Because nullity is always 1, T is never one-one, so option a is correct. Rank is 1 for all c, so option c is correct. Nullity is never 2, so option d is wrong. At c = 0 the nullity is still 1, so option b (one-one when c = 0) is wrong.",
+        "For option e, T(alpha(3, 0, 0) + beta(0, -2, 2)) = (3 alpha + 2c beta, 0), which is zero when 3 alpha = -2c beta. Taking beta = 3 and alpha = -2c gives non-zero alpha and beta whenever c is not 0, so the statement holds for such c (it fails only at c = 0, where alpha would have to be 0). So option e is correct. The correct options are a, c and e."
+      ]
+    },
+    "ma1003-2024-t3-quiz2-na-q95": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "45",
+      "value": "45",
+      "steps": [
+        "The angle between two vectors u and v in R^3 comes from cos(theta) = (u . v) / (|u| |v|), where u . v is the standard dot product and |u| is the length of u.",
+        "For k = 0, u2 = (1/√2, 0, -1/√2) and u3 = (1/√6, 0, 0). Their dot product is (1/√2)(1/√6) = 1/√12 = 1/(2√3), which is not zero, so the vectors are not orthogonal.",
+        "The lengths are |u2| = √(1/2 + 1/2) = 1 and |u3| = √(1/6) = 1/√6. So cos(theta) = (1/(2√3)) / (1/√6) = √6/(2√3) = √2/2.",
+        "Since cos(theta) = √2/2 with theta between 0 and 180 degrees, theta = 45 degrees."
+      ]
+    },
+    "ma1003-2024-t3-quiz2-na-q96": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "A linear map T: R^n to R^m is bijective exactly when it is both injective and surjective, which for a square-type situation means it is an isomorphism; a condition that forces both properties is what we need.",
+        "Option a is not enough: the zero map from R^2 to R^2 has m = n but is neither injective nor surjective. Option d is not enough either: rank(T) = m only gives surjectivity, and injectivity would also need n = m (rank-nullity then forces the kernel to be zero).",
+        "Option b works. If T sends a basis of R^n to a basis of R^m, the basis has n vectors and the target basis has m vectors, so n = m. The images of the basis vectors are linearly independent, so T is injective, and they span R^m, so T is surjective. Hence T is bijective.",
+        "Option c is essentially a restatement of bijectivity (the matrix is invertible exactly when T is bijective) rather than an independent guarantee, so the clear answer is option b: T maps a basis of R^n to a basis of R^m."
+      ]
     }
   }
 }

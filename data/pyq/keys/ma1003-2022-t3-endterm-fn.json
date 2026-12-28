@@ -224,6 +224,27 @@
         "W1 intersect W2 is the set of points with z = 0 and x + y = 0, which is {(t, -t, 0)}. This is the line spanned by (1, -1, 0) through the origin, so option c is true.",
         "Option d is false because the intersection is a line, not a plane, and only a line (not a plane) passes through the origin in that set. The correct options are b and c."
       ]
+    },
+    "ma1003-2022-t3-endterm-fn-q55": {
+      "model": "claude-haiku-5-5",
+      "value": "10",
+      "steps": [
+        "The linear approximation of a function f at (p, q) is L(x, y) = f(p, q) + f_x(p, q)(x - p) + f_y(p, q)(y - q). Compute the partial derivatives of each function and evaluate them at the given point.",
+        "For u = x^2 + e^y at (2, 3): u(2, 3) = 4 + e^3, u_x = 2x = 4, and u_y = e^y = e^3. So Lu(3, 4) = 4 + e^3 + 4(1) + e^3(1) = 8 + 2e^3, which gives a = 8 and b = 2 (the exponent 3 on e appears to have been lost in the question text, since the form a + be only gives integers this way).",
+        "For v = y^2 + y e^x at (1, 2): v(1, 2) = 4 + 2e, v_x = y e^x = 2e, and v_y = 2y + e^x = 4 + e. So L(3, 4) = 4 + 2e + 2e(2) + (4 + e)(2) = 12 + 8e, which gives c = 12 and d = 8.",
+        "Then (a + c) - (b + d) = (8 + 12) - (2 + 8) = 20 - 10 = 10."
+      ]
+    },
+    "ma1003-2022-t3-endterm-fn-q50": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "9",
+      "value": "15.5885",
+      "steps": [
+        "The distance from the origin to the plane Ax + By + Cz = D is |D| / sqrt(A^2 + B^2 + C^2). Here the plane is x + y + z = 1, so d = 1 / sqrt(3).",
+        "The closest point on the plane to the origin lies along the normal direction (1, 1, 1), so (a, b, c) = (1/3, 1/3, 1/3). Check: a + b + c = 1, and its distance is sqrt(3) times 1/3, which equals 1/sqrt(3), matching the formula.",
+        "So 27d = 27 / sqrt(3) = 9 sqrt(3), which is about 15.5885."
+      ]
     }
   }
 }

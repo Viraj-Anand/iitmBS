@@ -234,6 +234,20 @@
         "R^2 = 450.76 / 957.51 = 0.4708.",
         "VIF = 1 / (1 - 0.4708) = 1.89, inside the accepted range. Do not use the outputs that include Weight Gained, since it is the response of the main model."
       ]
+    },
+    "ms2002-2026-t2-endterm-an-q7": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a",
+        "b",
+        "c"
+      ],
+      "steps": [
+        "The DEA efficiency of a unit is a fractional ratio of weighted outputs to weighted inputs. It becomes a linear programme only after the Charnes-Cooper style transformation, which fixes the weighted input (the denominator) at 1 so the objective is linear.",
+        "Normalising the denominator to 1 is what turns the ratio into a linear objective: maximise the weighted outputs, which is the numerator. So options a and b describe the same conversion step and both apply.",
+        "The LP also needs the efficiency of every DMU to be at most 1, written as weighted outputs minus weighted inputs less than or equal to 0 for each unit. That constraint is part of the formulation, so option c applies too.",
+        "Option d is therefore not correct. The answer is a, b and c."
+      ]
     }
   }
 }

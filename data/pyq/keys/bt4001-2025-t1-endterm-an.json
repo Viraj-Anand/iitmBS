@@ -167,6 +167,34 @@
         "The Burrows-Wheeler transform sorts all rotations of the string and outputs the character just before each sorted rotation. Rotations that share a long common context end up next to each other, so their preceding characters tend to be the same.",
         "This clustering produces long runs of identical characters in the transformed string, so it has fewer runs than the original and run-length encoding compresses it better. The answer is Yes, not No."
       ]
+    },
+    "bt4001-2025-t1-endterm-an-q102": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "0.25",
+      "value": "0.43",
+      "steps": [
+        "The error is (missing + false masses) divided by the length of the theoretical spectrum, so first build the theoretical spectrum of the peptide WIL from its contiguous subpeptides, using the masses in Figure 1: W = 186, I = 113, L = 113.",
+        "The subpeptides are W (186), I (113), L (113), WI (299), IL (226), WIL (412), plus the empty peptide (0). So the theoretical spectrum is 0, 113, 113, 186, 226, 299, 412, which has length 7.",
+        "Compare with the experimental spectrum 0, 113, 186, 226, 299, 299, 412, 415. The masses 0, 113, 186, 226, 299 and 412 match once each. The second 113 is missing (1 missing mass). The extra 299 and the 415 are false (2 false masses).",
+        "Total errors = 1 + 2 = 3, so the error is 3/7 = 0.4286, which rounds to 0.43."
+      ]
+    },
+    "bt4001-2025-t1-endterm-an-q120": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "d"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "A substring's likelihood of being bound by the TF is the product of the PWM probabilities of its letters, one per position, so a single zero makes the whole product zero.",
+        "Reading the PWM column by column, position 5 has C probability 0, while the other entries used by the options are all nonzero. Option a (AGTCCA) has C at position 5, so its probability is 0.",
+        "For comparison, option b (GTCCAT) gives 1/16384, option c (CCATTG) gives 1/2048 and option d (ATTGGA) gives 3/16384, all of which are greater than 0.",
+        "The substring least likely to be bound is therefore option a, AGTCCA, whose probability is zero."
+      ]
     }
   }
 }

@@ -161,6 +161,45 @@
         "For X Variable 2, the coefficient is 3 and the standard error is about 2.25E-16, so t is about 3 / 2.25E-16, roughly 1.33E+16. Its 95% interval runs from 3 to 3, which also excludes zero, so its p-value is essentially zero.",
         "Both X Variable 1 and X Variable 2 are significant, so neither option is a 'NOT Significant' variable. The correct choice is None of these."
       ]
+    },
+    "ms2002-2023-t3-quiz2-na-q218": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "d"
+      ],
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "Latent demand is the demand that exists at prices above the price the seller has chosen, which is not visible in actual sales at the optimal price. It is the part of the demand-response curve that lies above the optimal price.",
+        "The quantity at the optimal price (option b) is the demand the seller actually realises, so it is not latent. The area under the curve beyond the optimal price (option a) describes surplus or revenue-type measures, not latent demand.",
+        "So the best match is the quantity demanded at a price above the optimal price, which is option c. Option d does not apply because c fits the definition."
+      ]
+    },
+    "ms2002-2023-t3-quiz2-na-q225": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "0.34",
+      "value": "-0.33",
+      "steps": [
+        "A constant elasticity demand curve has the form Q = a * P^b, where the elasticity equals the exponent b. Taking logs gives ln Q = ln a + b * ln P, so b is the slope of a straight-line fit of ln Q against ln P.",
+        "Read the five points from the graph: (10, 55), (15, 48), (20, 44), (25, 41), (30, 38). Their natural logs are about ln P = 2.3026, 2.7081, 2.9957, 3.2189, 3.4012 and ln Q = 4.0073, 3.8712, 3.7842, 3.7136, 3.6376.",
+        "The least-squares slope is the sum of cross-deviations divided by the sum of squared ln P deviations, which is about -0.2484 / 0.7526 = -0.33. The curve is fitted, so the elasticity is the same at every price.",
+        "The elasticity of the demand response curve is -0.33, meaning a 1% rise in price reduces Diyas demand by about 0.33%."
+      ]
+    },
+    "ms2002-2023-t3-quiz2-na-q230": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "3",
+      "value": "9",
+      "steps": [
+        "Convert the primal to standard form by adding slack variables S1, S2, S3, S4 to the four less-than-or-equal constraints. Its dual then has four variables y1 to y4 plus one surplus variable for each of the seven primal variables (X1, X2, X3, S1, S2, S3, S4), giving 11 dual variables in total. Complementary slackness links each primal variable or slack to its dual counterpart: if the primal variable is positive, its dual surplus is zero, and if the primal slack is positive, the matching dual variable is zero.",
+        "Since X1, X2 and X3 are all positive, their three dual surplus variables are zero. That gives 3 zeros.",
+        "Check the primal slacks at X1=1701, X2=2196, X3=293. Constraint 1 gives 100012 (slack 0), constraint 2 gives 99970 (slack 30), constraint 3 gives 63314 (slack 36686) and constraint 4 gives 99992 (slack 8). So S2, S3 and S4 are positive, which forces their dual variables y2, y3, y4 and their dual surplus variables to be zero. That adds 6 more zeros, for 9 in total.",
+        "Y1 and the surplus for S1 can be nonzero because constraint 1 is binding, so they are not forced to zero. The total number of dual variables equal to 0 is therefore 9."
+      ]
     }
   }
 }

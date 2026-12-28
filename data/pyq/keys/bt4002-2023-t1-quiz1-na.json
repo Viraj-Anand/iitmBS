@@ -84,14 +84,18 @@
       ]
     },
     "bt4002-2023-t1-quiz1-na-q150": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b"
+      ],
       "optionIds": [
         "a"
       ],
       "steps": [
-        "A regular lattice on n nodes with degree k has mean degree k.",
-        "An Erdos-Renyi graph G(n, p) has mean degree (n-1)p.",
-        "Setting (25-1)p equal to 3 gives p = 3/24 = 0.125.",
-        "The comparable edge probability is 0.125."
+        "In an Erdos-Renyi network G(n,p), each node can link to the other n-1 nodes, each with probability p, so the average degree is k = p(n-1).",
+        "To match the average degree of the network to the target k = 3 with n = 25, use p = k/(n-1) = 3/(25-1) = 3/24.",
+        "This gives p = 0.125, which is option a. The other values do not match: 0.25 and 0.40 and 0.50 would give average degrees of 6, 9.6 and 12, far above 3."
       ]
     },
     "bt4002-2023-t1-quiz1-na-q151": {
@@ -179,13 +183,16 @@
       ]
     },
     "bt4002-2023-t1-quiz1-na-q161": {
+      "model": "claude-haiku-5-5",
       "optionIds": [
-        "a"
+        "a",
+        "b"
       ],
       "steps": [
-        "Metabolomics profiles small molecules and is used to find metabolite biomarkers of disease.",
-        "Mass-producing proteins is a bioprocess task, SNP discovery is genomics, and expression profiling is transcriptomics.",
-        "The metabolomics application is identification of disease biomarkers."
+        "Metabolomics is the large-scale study of small-molecule metabolites in a cell, tissue or organism, so its applications are about measuring metabolite levels and profiles to learn about physiology, disease and production processes.",
+        "Option a is a correct application: comparing metabolite profiles of healthy and diseased samples reveals metabolites that can serve as disease biomarkers.",
+        "Option b is also a correct application: metabolite profiling is used in industrial biotechnology to monitor and optimise the production of essential metabolites and useful proteins.",
+        "Options c and d are not metabolomics. Finding SNPs associated with a disease is a genomics task, and studying context-specific gene-expression patterns is a transcriptomics task, so both are rejected."
       ]
     },
     "bt4002-2023-t1-quiz1-na-q162": {
@@ -225,15 +232,22 @@
       ]
     },
     "bt4002-2023-t1-quiz1-na-q165": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b",
+        "c"
+      ],
       "optionIds": [
         "a",
         "b"
       ],
       "steps": [
-        "An Erdos-Renyi graph is specified by the number of nodes and one edge parameter, so it has two parameters.",
-        "A Watts-Strogatz graph is specified by the number of nodes, the lattice degree and the rewiring probability, so it has three parameters.",
-        "A power-law graph needs more than a single parameter, so that claim is false, and the claim that none of the statements is correct is also false.",
-        "The true statements are the two-parameter and three-parameter counts."
+        "Count the inputs each random graph model needs. An Erdos-Renyi graph G(n, p) is generated from the number of nodes n and the edge probability p, so it needs 2 parameters, and option a is true.",
+        "A Watts-Strogatz graph starts from a ring where each node joins its k nearest neighbours, then rewires edges with probability beta. It needs n, k and beta, which is 3 parameters, so option b is true.",
+        "A power-law graph is described by its degree exponent and the number of nodes, which is at least 2 inputs. Saying it needs only 1 parameter, as option c does, is not correct, so option c is false.",
+        "Since options a and b are true, the statement that neither of them is correct (option d) is false. The correct selection is a and b."
       ]
     },
     "bt4002-2023-t1-quiz1-na-q166": {

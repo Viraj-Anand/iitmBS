@@ -154,6 +154,22 @@
         "Spreading that object adds an obj1 key whose value is the inner object.",
         "obj2 is { a: 1, b: 2, obj1: { property1: 10, property2: 20 } }, option b."
       ]
+    },
+    "cs2006-2024-t1-quiz1-an-q175": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "d"
+      ],
+      "optionIds": [
+        "a",
+        "c"
+      ],
+      "steps": [
+        "A function returns a value only if it has a return statement, or if it is an arrow function with an expression body (no curly braces), since that expression becomes the returned value.",
+        "Option a uses an arrow function with an expression body, so it returns x + y and is valid. Option c is a normal function declaration with return x + y, which is also valid.",
+        "Option b wraps x + y in curly braces without a return, so the function returns undefined and does not return the sum. That makes option d (All of these) wrong, so the question has two valid options (a and c) and no single correct choice."
+      ]
     }
   }
 }

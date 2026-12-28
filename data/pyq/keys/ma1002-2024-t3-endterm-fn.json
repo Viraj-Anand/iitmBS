@@ -166,6 +166,24 @@
         "The group has 4 people, so X can be at most 4. Since there are 5 team leads, 4 leads can all be picked, so X = 4 is possible.",
         "The smallest possible value is 0, because the 15 team members alone are enough to fill all 4 places, so the group can have no leads. Every whole number from 0 to 4 is achievable, so the possible values of X are {0,1,2,3,4}, which is option a."
       ]
+    },
+    "ma1002-2024-t3-endterm-fn-q72": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "c"
+      ],
+      "optionIds": [
+        "a",
+        "b",
+        "c"
+      ],
+      "steps": [
+        "Use the multiplication rule for dependent draws: P(A and B) = P(A) × P(B given A), and check independence by comparing P(B) with P(B given A).",
+        "P(A) = 5/12, since 5 of the 12 balls are red on the first draw. P(B) = 7/12, because the second ball is blue with the same probability as the first ball being blue when the order is not known in advance. P(A and B) = (5/12)(7/11) = 35/132, since 7 of the 11 remaining balls are blue after a red is removed.",
+        "Events A and B are not independent: P(B given A) = 7/11, but P(B) = 7/12, so the statement that they are independent is false. The options that give P(A) = 5/12, P(B) = 7/12 and P(A and B) = 35/132 are all true."
+      ]
     }
   }
 }

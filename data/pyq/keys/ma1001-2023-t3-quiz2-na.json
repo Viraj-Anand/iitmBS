@@ -112,6 +112,58 @@
         "From the first equation n = 11 - 3m. Substituting into the second gives 5m - 2(11 - 3m) = 11, so 11m = 33 and m = 3. Then n = 11 - 9 = 2.",
         "So m + n = 3 + 2 = 5."
       ]
+    },
+    "ma1001-2023-t3-quiz2-na-q28": {
+      "model": "claude-haiku-5-5",
+      "value": "0",
+      "steps": [
+        "For a ratio of sums of polynomial and exponential terms, the exponential with the largest base dominates as n grows, so compare the fastest-growing terms in the numerator and denominator.",
+        "Divide the numerator and denominator by 3^n to get (n^3/3^n + (2/3)^n) / (1 + n^2/3^n).",
+        "Each piece tends to 0: (2/3)^n goes to 0 because 0 < 2/3 < 1, and n^3/3^n and n^2/3^n go to 0 because exponential growth with base 3 beats any polynomial in n.",
+        "So the numerator tends to 0 and the denominator tends to 1, giving the limit 0."
+      ]
+    },
+    "ma1001-2023-t3-quiz2-na-q23": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "The composite (fof)(x) = f(f(x)) is defined only where f(x) itself is defined and where f(x) is not the excluded value 1, so the points where it breaks down come from both the inner and the outer function.",
+        "Compute f(f(x)) = 1/(1/(x-1) - 1) = (x-1)/(2-x). The inner f fails at x = 1, and the outer step fails when f(x) = 1, i.e. 1/(x-1) = 1, which gives x = 2. So the composite is undefined at x = 1 and x = 2.",
+        "Since (x-1)/(2-x) is a rational function, it is continuous wherever it is defined, so the only points where (fof)(x) fails to be continuous are x = 1 and x = 2. Option a misses x = 2, option c misses x = 1, and option d wrongly includes x = 3, which is a perfectly ordinary point. The correct choice is option b."
+      ]
+    },
+    "ma1001-2023-t3-quiz2-na-q31": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a",
+        "b"
+      ],
+      "steps": [
+        "Recall that a derivative fails to exist at a sharp corner, a cusp or a vertical tangent, while a smooth curve has a well-defined slope at every point. Read each curve against this, and compare slopes where the question asks.",
+        "Curve 1 is a smooth periodic wave with two minima at about x = -π and x = π, both lying on the dashed line y = -1. Its slope is 0 at both, so the derivatives are equal at at least two points, and option a is true.",
+        "Curve 2 has a sharp V-shaped cusp at the origin, where the graph meets the x-axis from above on both sides. No single slope exists there, so option b is true.",
+        "Curve 3 has a horizontal tangent at the origin (it is a local minimum), so its derivative there is 0. At (-2, 0) the curve crosses the axis going up with a positive slope, so the derivatives differ and option c is false. Curve 4 is the horizontal line y = 5, which has slope 0 everywhere, so the derivative exists at every point and option d is false.",
+        "The correct options are a and b."
+      ]
+    },
+    "ma1001-2023-t3-quiz2-na-q30": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c",
+        "d"
+      ],
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "Composition (p∘q)(x) means p(q(x)). Here f(x) = sqrt(x+2) needs x+2 ≥ 0, and g(x) = log(1+x²) is defined for all real x since 1+x² > 0.",
+        "For (g∘f)(x) = g(f(x)), substitute f(x) into g: log(1 + (sqrt(x+2))²) = log(1 + x + 2) = log(x+3). So option c is true.",
+        "Option a is false: (f∘g)(x) = sqrt(log(1+x²) + 2), not log(2x+1). The domain of g∘f is determined by f's domain x ≥ -2 (and x+3 > 0 holds there), so it is [-2, ∞). That rules out option b, which gives [-2, -1], and option d, which uses an open interval at -2 and so wrongly excludes x = -2.",
+        "Only option c is true."
+      ]
     }
   }
 }

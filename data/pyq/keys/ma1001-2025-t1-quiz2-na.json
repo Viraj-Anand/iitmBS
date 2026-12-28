@@ -147,6 +147,36 @@
         "Dividing by n gives a_n = (2 + 5(-1)^n / n) / (4 - 3(-1)^n / n). The terms 5(-1)^n / n and 3(-1)^n / n both tend to 0, so the denominator tends to 4, which is not 0.",
         "So the limit is 2 / 4 = 1/2. The sequence converges even though its terms alternate in their pattern, because the (-1)^n contribution vanishes in the limit."
       ]
+    },
+    "ma1001-2025-t1-quiz2-na-q184": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "b",
+        "c"
+      ],
+      "steps": [
+        "Simplify the piecewise rule using |x|. For x < 0, |x| = -x, so x^2 - |x| = x^2 + x. For x ≥ 0, x^2 + |x| = x^2 + x. So f(x) = x^2 + x for every real x, which is a polynomial and is continuous and differentiable everywhere.",
+        "Check continuity at 0: f(0) = 0 and the limits from both sides are 0, so f is continuous at 0. This makes 'f is continuous at x = 0' correct, and 'f is not continuous at x = 1' false.",
+        "Check differentiability: f'(x) = 2x + 1, which exists at 0 with value 1 and at 1 with value 3. So 'f is not differentiable at x = 0' is false and 'f is differentiable at x = 1' is true.",
+        "The correct options are b (continuous at 0) and c (differentiable at 1)."
+      ]
+    },
+    "ma1001-2025-t1-quiz2-na-q182": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c"
+      ],
+      "optionIds": [
+        "c",
+        "d"
+      ],
+      "steps": [
+        "A function is one-one if different inputs give different outputs, and onto if every real number is an output. The statements about one-one and onto should be checked directly against these definitions.",
+        "Statement a fails: since sqrt(x^2) = |x|, f(x) = -x^2 + |x| has maximum value 1/4 (at x = 1/2) and tends to minus infinity, so its range is (-infinity, 1/4], not all of R. Statement b fails: x^2 - 5x + 6 = 0 at both x = 2 and x = 3, so it is not one-one.",
+        "Statement c is correct: e^(x+5) is strictly increasing, so it is one-one. Statement d is also correct: an invertible function is a bijection, and its inverse is also a bijection, so f^(-1) is one-one.",
+        "So the correct options are c and d, both of which are true statements."
+      ]
     }
   }
 }

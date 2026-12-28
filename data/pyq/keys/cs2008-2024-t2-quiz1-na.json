@@ -210,6 +210,73 @@
         "df.groupby('Fuel_type')['Manufacturer'].count() counts manufacturers within each fuel type, not how often each manufacturer occurs, so it is wrong. df.Manufacturer.count_values() is wrong because pandas Series has no count_values method and would raise an AttributeError. The 'None of these' option is therefore not correct, since options a and b do work.",
         "The correct options are a and b."
       ]
+    },
+    "cs2008-2024-t2-quiz1-na-q137": {
+      "model": "claude-haiku-5-5",
+      "value": "2",
+      "steps": [
+        "The df.query() method keeps only the rows where the condition is True, and t.shape[0] gives the number of rows left in the result.",
+        "Checking the condition Year_of_purchase >= 2008 and Fuel_type != 'Petrol' against each row: 800 AC (2007, Petrol) fails, Wagon R (2007, Petrol) fails, Verna (2012, Diesel) passes, Corolla (2018, Petrol) fails because it is Petrol, Amaze (2014, Diesel) passes, and Alto (2007, Petrol) fails.",
+        "The query is valid pandas syntax, so no error is raised. Exactly two rows, Verna and Amaze, satisfy both conditions, so the printed value is 2."
+      ]
+    },
+    "cs2008-2024-t2-quiz1-na-q152": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "In scikit-learn, the score method of a regressor has the signature score(X, y, sample_weight=None), and it computes the R² value of predictions made on the given X against the given y.",
+        "The printed call is reg.score() with no arguments, so neither X nor y is supplied even though the model was fitted earlier. Python checks this before any computation and raises a TypeError (missing required arguments X and y).",
+        "Because the call fails, it never produces a number, so the values in options a, b and c (which are possible R² values in general) cannot be the output. The correct answer is that the code returns an error."
+      ]
+    },
+    "cs2008-2024-t2-quiz1-na-q138": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e"
+      ],
+      "steps": [
+        "The DataFrame has six rows (labels and positions 0 to 5) and columns Name, Manufacturer, Year_of_purchase, Price_in_lacs, Fuel_type. Each option picks one cell or one value, so compare which row and column each one reaches.",
+        "Row position 3 is the Corolla row, and its Year_of_purchase is 2018. Options a (iloc[3] then the Year_of_purchase column), b (loc with label 3 and Year_of_purchase), and c (iloc[3,2], where column position 2 is Year_of_purchase) all reach this cell.",
+        "Option d uses iloc[-3,2]. Negative indexing counts from the end, so -3 is position 6 - 3 = 3, the same Corolla row, and column 2 is Year_of_purchase, giving 2018.",
+        "Option e filters for Price_in_lacs >= 10.0, which leaves only the Corolla row (16.5). Its Year_of_purchase is 2018, and iloc[0] returns that first match.",
+        "All of a, b, c, d and e return 2018, so they give the same output. Option f is wrong because the outputs match."
+      ]
+    },
+    "cs2008-2024-t2-quiz1-na-q144": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "e"
+      ],
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "Compare each pair using only the coordinates present in both points, then scale the squared sum up by (total number of features) / (number of features compared), as sklearn's nan_euclidean_distances does.",
+        "Points 1 and 3 share only the last coordinate (1 vs 10), so the squared difference is 81, scaled by 4/1 to give 324, a distance of 18. Points 2 and 3 share only the last coordinate (5 vs 10), giving 10. Points 1 and 2 share coordinates 3 and 4 (differences 1 and -4), giving about 5.83. Points 0 and 1 give about 4.32, and points 0 and 2 give about 1.15.",
+        "The largest distance is between points 1 and 3, so the answer is option c. The ranking is the same even without scaling (9 for points 1 and 3, against 5 for points 2 and 3), so the answer does not depend on the scaling choice."
+      ]
+    },
+    "cs2008-2024-t2-quiz1-na-q153": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "ShuffleSplit with test_size=0.3 on 10 samples gives 3 test indices and 7 training indices in every split, and each split's train and test sets are disjoint and together cover all 10 rows.",
+        "Option a fails because its training sets have 8 indices and its test sets have 2. Options c and d fail because their training sets have 6 and 5 indices respectively.",
+        "Option b matches the required sizes: each training set has 7 indices and each test set has 3, and the three splits are valid shuffles of the 10 rows, so it is a possible output."
+      ]
     }
   }
 }

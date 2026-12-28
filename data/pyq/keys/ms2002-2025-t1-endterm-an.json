@@ -226,6 +226,42 @@
         "There are three bins (Bin-1, Bin-2, Bin-3), so the bins give 3 - 1 = 2 before any adjustment.",
         "The mean of 18 and standard deviation of 4 are given as Dr. Milo's assumption, not estimated from the sample, so no parameters are subtracted. The degrees of freedom are 2."
       ]
+    },
+    "ms2002-2025-t1-endterm-an-q396": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b",
+        "c"
+      ],
+      "optionIds": [
+        "a",
+        "b"
+      ],
+      "steps": [
+        "In conjoint analysis, a part-worth is the utility a respondent attaches to one specific level of a product attribute, so it is a value per level rather than per whole product or per physical part.",
+        "Option a (level utilities) matches this definition, since each part-worth is the utility of one attribute level. Option b (the utility for that level of attribute) says the same thing in other words, so it is also correct.",
+        "Option c (utility for separate parts of the products) is wrong because part-worths are not tied to physical components of the product. Option d (None of these) is therefore wrong as well.",
+        "The correct options are a and b."
+      ]
+    },
+    "ms2002-2025-t1-endterm-an-q395": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "a",
+        "b"
+      ],
+      "steps": [
+        "Conjoint analysis estimates part-worths (the utility of each attribute level) from the respondent's preference data, and the estimation method depends on how that data was collected. Pairwise comparison data means the respondent judged which of two profiles is preferred.",
+        "With pairwise preference data, the part-worths can be found by optimization: choose the utility values that best satisfy the pairwise preference order, typically via linear programming (as in the LINMAP method). This works with continuous attribute values.",
+        "Pairwise choices can also be modelled with regression, for example by treating the difference in profile utilities as the dependent variable (or using a logit/probit model), with the continuous attribute values as predictors. So the regression approach also applies.",
+        "The statistical approach is not a specific estimation method in this context, so it is not selected. The option 'None of these' is therefore wrong, since both optimization and regression are applicable."
+      ]
     }
   }
 }

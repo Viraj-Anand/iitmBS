@@ -141,6 +141,18 @@
         "Option b is wrong because its if-else is not nested under the first condition. When A is largest, Sum is first set to B + C, then overwritten to A + B. Option c is wrong because its second if overwrites Sum even when A and B are the two smallest; for A=1, B=2, C=3 it gives 4 instead of 3. Option d is wrong for the same reason: for A=1, B=2, C=3 it gives 5.",
         "Option a is the correct fragment. It returns the sum of the two smallest numbers in every case where A is not the largest, and the first if covers the case where A is the largest."
       ]
+    },
+    "cs1001-2025-t1-quiz1-na2-q57": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "The key test is whether the attached tables contain values that a question needs to compute an answer. If they do, the data is part of the evaluation and not merely background.",
+        "The attachment holds full datasets with concrete records: Scores (names, marks, totals), Words (word and letter counts), Library (author, pages, year), Olympics (medals, sports, years) and Shopping Bills (items, quantities, prices, costs). Their totals and fields can be filtered, counted or summed.",
+        "Option b claims the data is only for reference and is not used in evaluation. That conflicts with the records above, which are meant to be queried, so it is the weaker choice.",
+        "Option a, that useful data has been mentioned above, is the correct statement: the tables shown are the data the questions are built on."
+      ]
     }
   }
 }

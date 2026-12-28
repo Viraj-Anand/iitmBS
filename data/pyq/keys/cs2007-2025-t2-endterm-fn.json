@@ -144,6 +144,48 @@
         "Here each point lies in R^5 and all five principal components are kept, so the projection is onto the full 5-dimensional space. The transformed data is just a rotation of the original axes into uncorrelated directions, and it still has 5 dimensions.",
         "Option a is wrong because de-correlating the features does not lower the dimension, and option c is wrong because dimensionality is only reduced when components are dropped. Option d is wrong because PCA is a standard tool for dimensionality reduction when fewer components are kept. Option b is correct: keeping all five components means PCA has not reduced the dimensionality."
       ]
+    },
+    "cs2007-2025-t2-endterm-fn-q165": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "Ridge regression gives w = (X X^T + λI)^(-1) X Y. Adding λ to the diagonal of X X^T makes the estimate penalise large coefficients, so as λ grows the penalty dominates and the estimate is pulled toward zero.",
+        "Here X X^T = [[5, 11], [11, 25]] and X Y = [17, 39]. At λ = 0 (ordinary least squares), w = [-1, 2], with Euclidean norm about 2.24.",
+        "At λ = 10, X X^T + 10I = [[15, 11], [11, 35]] with determinant 404, so w = (1/404)[166, 398] ≈ [0.41, 0.99]. Its norm is about 1.07, smaller than the λ = 0 value, so the coefficients have shrunk.",
+        "The coefficients shrink towards zero as λ increases, which is the statement in option a. Option b is wrong because the magnitude decreases rather than increases, and option c is wrong because the estimate clearly changes."
+      ]
+    },
+    "cs2007-2025-t2-endterm-fn-q154": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "A kernel of the form k(x, y) = phi(x) . phi(y) can be read off by writing each term of the expansion as a product of a part depending only on x and the same part depending only on y. Each such part becomes one component of the feature map.",
+        "Going through the expansion term by term: 1 gives the constant 1, x1y1 gives the feature x1, and x2y2 gives the feature x2. The term x1^2 y1^2 x2 y2 splits as (x1^2 x2)(y1^2 y2), so x1^2 x2 is a feature.",
+        "The last term x1 y1 x2^2 y2^2 splits as (x1 x2^2)(y1 y2^2), so the mapping should contain x1 x2^2 as its fifth component. None of the options lists x1 x2^2 exactly.",
+        "Option c, [1, x1, x2, x1^2 x2, x1 x2], matches the constant, the two linear terms and the x1^2 x2 term, and differs only in the last component (x1 x2 instead of x1 x2^2). It is the closest of the four options, so it is the best choice, but the question as printed has a mismatch."
+      ]
+    },
+    "cs2007-2025-t2-endterm-fn-q160": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "c"
+      ],
+      "optionIds": [
+        "a",
+        "b",
+        "c"
+      ],
+      "steps": [
+        "Lloyd's algorithm alternates two steps: assign each point to its nearest mean, then recompute each cluster's mean. Each step can only lower or keep the k-means objective (sum of squared distances to assigned means), so whether a partition can repeat depends on whether the objective strictly drops when points move.",
+        "Option a is correct: if at least one point is reassigned, the objective strictly decreases, so the algorithm cannot return to an earlier partition. It only stops when no point changes cluster. Option c is correct for the same reason: once points are reassigned, the objective after the reassignment is strictly smaller. Option d is wrong because the objective decreases, not increases.",
+        "Option b is correct: after a reassignment the recomputed means can coincide (for example, several clusters ending up with the same centroid, which is possible when points lie symmetrically around a common centre). So the means can be the same, even though a point moved."
+      ]
     }
   }
 }

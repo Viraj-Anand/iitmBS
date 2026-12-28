@@ -12,23 +12,33 @@
       ]
     },
     "cs3002-2022-t3-quiz2-na-q96": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c"
+      ],
       "optionIds": [
         "b"
       ],
       "steps": [
-        "The two units do not call each other with parameters or messages.",
-        "They both read and write the same data file.",
-        "Coupling through a shared file is shared data coupling."
+        "Coupling describes how strongly two units depend on each other through their interfaces. Parameter coupling means data is passed explicitly as arguments, message-passing means units exchange messages through a defined interface, and external device coupling means units communicate with an external device through a device interface.",
+        "In this scenario, the two units do not pass data to each other as parameters or messages. Both read and write the same persistent data store, which is a shared resource.",
+        "Coupling in which units share the same data (a global area, a common data structure, or a common file) is called shared data coupling, so parameter coupling, external device coupling and message-passing interfaces are all ruled out. The answer is shared data coupling."
       ]
     },
     "cs3002-2022-t3-quiz2-na-q98": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b"
+      ],
       "optionIds": [
         "a"
       ],
       "steps": [
-        "NextDate reads a date written as month, day, and year.",
-        "Input-space partitioning treats those three parts as the input variables.",
-        "The variables are month, day, and year."
+        "In input space partitioning, the input variables are the separate parameters whose values are chosen independently to build test cases, so the first task is to split the input into its individual components.",
+        "The NextDate input is a single date written as mm/dd/yyyy, but it is made up of three separate components: month, day and year. Each has its own valid range (for example, month 1 to 12) and is partitioned on its own.",
+        "Option a, Month, day and year, is therefore the correct answer. Option b describes the whole date as one value rather than its variables, option c (today's date) is not an input of the function, and option d (range of dates) is a domain of valid values, not a variable."
       ]
     },
     "cs3002-2022-t3-quiz2-na-q99": {

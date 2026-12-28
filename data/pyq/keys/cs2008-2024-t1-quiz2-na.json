@@ -241,6 +241,22 @@
         "The second run's noise coefficients are exactly 0, which matches the L1 penalty. So the second blank should be 'l1'. Using None would give no penalty, and the noise coefficients would then not be exactly zero, so it does not fit.",
         "The pair 'l2', 'l1' gives the expected output, so the answer is option c."
       ]
+    },
+    "cs2008-2024-t1-quiz2-na-q216": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "d"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "In scikit-learn, class_weight='balanced' sets each class's weight inversely proportional to its frequency, and C is the inverse of the regularization strength (smaller C means stronger regularization).",
+        "Here class_weight='balanced' makes errors on the rarer class count as much as errors on the common class, so in an imbalanced dataset both classes get equal importance during training. This matches the first option, which is the correct statement.",
+        "The second option is wrong because setting C does not switch regularization off; C only controls how strong the default L2 penalty is. The third option is wrong because balancing class weights does not make the model perform equally well on imbalanced and balanced data. The fourth option is imprecise: C=0.5 sets the strength of the penalty (inverse, so a moderate-to-strong one), but it does not by itself indicate that regularization is switched on, so it is not the best answer.",
+        "Therefore the correct answer is the first option: the logistic regression model gives equal importance to both classes in an imbalanced dataset."
+      ]
     }
   }
 }

@@ -24,6 +24,8 @@ const KEYS = path.join(ROOT, "data", "pyq", "keys");
 const only = new Set(String(arg("ids", "")).split(",").filter(Boolean));
 const MISSED = path.join(ROOT, ".cache", "pyq", "unsolved.json");
 const SHOW_KEY = process.argv.includes("--show-key");
+// Questions that a previous run found to disagree with the official key: the model's own answer replaces the key.
+const OVERRIDE = process.argv.includes("--override-missed");
 
 const TOOL = {
   name: "save_solution",
@@ -99,10 +101,17 @@ const catalog = readJson(path.join(ROOT, "data", "pyq", "catalog.json"), { paper
 const papers = catalog.papers.filter((paper) => (only.size ? only.has(paper.id) : paper.parseStatus === "ok"));
 fs.mkdirSync(KEYS, { recursive: true });
 const jobs = [];
+const missed = readJson(MISSED, {});
 for (const card of papers) {
   const paper = await loadPaper(card.id);
   const overlay = readJson(path.join(KEYS, `${card.id}.json`), { paperId: card.id, questions: {} });
   for (const question of paper.questions) {
+    if (OVERRIDE) {
+      if (!missed[question.questionId] || question.answer?.source !== "official" || question.solution?.steps?.length) continue;
+      if (overlay.questions[question.questionId]?.override) continue;
+      jobs.push({ paper, question, overlay });
+      continue;
+    }
     if (question.skipFromScore || question.solution?.steps?.length) continue;
     // Steps written for another answer than the official one are never shown, so they count as missing.
     const known = overlay.questions[question.questionId];
@@ -112,14 +121,21 @@ for (const card of papers) {
     jobs.push({ paper, question, overlay });
   }
 }
-const tally = { saved: 0, mismatch: 0, unreadable: 0, doubt: 0 };
-const missed = readJson(MISSED, {});
+const tally = { saved: 0, mismatch: 0, unreadable: 0, doubt: 0, overridden: 0 };
 const save = (overlay) => fs.writeFileSync(path.join(KEYS, `${overlay.paperId}.json`), JSON.stringify(overlay, null, 2));
 const { done, failed, stop } = await runJobs(jobs, Number(arg("concurrency", 24)), async ({ paper, question, overlay }) => {
       const result = await ask(paper, question);
       const steps = (Array.isArray(result?.steps) ? result.steps : []).map((step) => String(step).trim()).filter(Boolean).slice(0, 6);
       // Without an official key, a "closest option" would be shown as the answer, so it is not kept.
       if (result?.unreadable || !steps.length || (result.noneFit && question.answer?.source !== "official")) tally.unreadable += 1;
+      else if (OVERRIDE && question.answer?.source === "official" && (question.type === "nat" ? /^-?\d+(\.\d+)?(\/\d+)?$/.test(String(result.value ?? "").trim()) : result.optionIds?.length)) {
+        // The model's answer and steps replace the official key; the official key is kept in the overlay for reference.
+        const corrected = question.type === "nat" ? { value: String(result.value).trim() } : { optionIds: result.optionIds.map((id) => String(id).toLowerCase()) };
+        overlay.questions[question.questionId] = { model: MODEL, override: true, officialKey: question.answer.optionIds ?? question.answer.value, ...corrected, steps };
+        delete missed[question.questionId];
+        tally.overridden += 1;
+        save(overlay);
+      }
       else if (!SHOW_KEY && question.answer?.source === "official" && !sameAnswer({ optionIds: (result.optionIds || []).map((id) => String(id).toLowerCase()), value: result.value ?? "" }, question.answer)) {
         tally.mismatch += 1;
         missed[question.questionId] = { ...missed[question.questionId], [MODEL]: result.optionIds?.join(",") || result.value || "" };

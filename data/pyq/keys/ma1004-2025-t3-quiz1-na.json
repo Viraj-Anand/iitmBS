@@ -142,6 +142,26 @@
         "On -1 ≤ x < 0, the CDF is (x+1)^2/2, whose derivative is x+1. On 0 ≤ x < 1, the CDF is 1 - (1-x)^2/2, whose derivative is 1-x. The CDF is 0 for x < -1 and 1 for x ≥ 1, so the PDF is 0 outside [-1, 1).",
         "This matches the option with x+1 on -1 ≤ x ≤ 0 and 1-x on 0 ≤ x < 1, and 0 otherwise. The option with 1-x on the left piece and 1+x on the right piece is wrong, and the others use a single formula that does not match the CDF."
       ]
+    },
+    "ma1004-2025-t3-quiz1-na-q187": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "Check each option against what the attachment actually contains. The attachment ends with a section headed \"Useful data\", which gives the rule for integrating powers, so the claim in option a can be verified directly from the sheet.",
+        "Option b says the attachment is only a reference and is not used for evaluation. Nothing on the sheet says this. It describes how the exam treats the material, not the content of the attachment, so it cannot be confirmed from what is shown.",
+        "Option a is the one that matches the attachment, since the \"Useful data\" section is printed below the Chebyshev inequality. So the correct option is a."
+      ]
+    },
+    "ma1004-2025-t3-quiz1-na-q195": {
+      "model": "claude-haiku-5-5",
+      "value": "12",
+      "steps": [
+        "The numerator P(X ≥ 1 and Y = 1) is the sum of the joint probabilities in the Y = 1 row where X is 1 or 2, so it is P(X = 1, Y = 1) + P(X = 2, Y = 1).",
+        "Reading the table, P(X = 1, Y = 1) = 0.30 and P(X = 2, Y = 1) = 0.18, so the numerator is 0.30 + 0.18. The denominator is P(Y = 1) = P(X = 0, Y = 1) + P(X = 1, Y = 1) + P(X = 2, Y = 1) = 0.12 + 0.30 + 0.18 = 0.60. Then P(X ≥ 1 | Y = 1) = 0.48 / 0.60 = 0.80.",
+        "The blank D asks for the value of the numerator after the substitution in the last line, which is 0.30 + 0.18 = 0.48, the value of P(X ≥ 1 and Y = 1). This matches option (12)."
+      ]
     }
   }
 }

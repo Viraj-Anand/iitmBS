@@ -45,15 +45,22 @@
       ]
     },
     "cs2006-2023-t2-endterm-an-q384": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b"
+      ],
       "optionIds": [
         "a",
         "b",
         "d"
       ],
       "steps": [
-        "Objects inherit behaviour through the prototype chain, and that chain can end at null, as with Object.create(null).",
-        "An object whose prototype is null does not have a further prototype, so not every object has one. Prototypal inheritance is available in the language.",
-        "The correct statements are inheritance through prototypes, a null prototype, and the possibility that an object has no prototype."
+        "In JavaScript, objects inherit properties through their prototype chain, so the prototype is the mechanism behind inheritance. This tells us which statements about prototypes are true and which claim that inheritance is absent.",
+        "Option a is correct: an object borrows features such as methods from its prototype through the prototype chain. Option c is wrong, because JavaScript supports inheritance through prototypes (for example, class extends and prototype chaining).",
+        "Option b is correct: the prototype of an object can be null. Object.create(null) makes an object with no prototype, and the end of every prototype chain is null (Object.prototype has a prototype of null).",
+        "Option d is correct: not every object has a prototype, since an object created with Object.create(null) has none. So the statements a, b and d are correct, and c is not."
       ]
     },
     "cs2006-2023-t2-endterm-an-q385": {

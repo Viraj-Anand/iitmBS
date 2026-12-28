@@ -156,6 +156,19 @@
         "Option b is wrong: MSE is a regression loss, and classification is usually trained with cross-entropy, since MSE on class probabilities gives weak gradients and is not a natural likelihood for class labels. Option c is wrong: the encoder-decoder loss is a reconstruction error such as squared error or cross-entropy, which is non-negative, so it cannot be negative.",
         "The correct statements are a and d."
       ]
+    },
+    "cs2004-2023-t2-quiz1-na-q123": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "b",
+        "d"
+      ],
+      "steps": [
+        "A matrix is diagonalizable exactly when it has d linearly independent eigenvectors, which form a basis of R^d. This gives the basis-of-eigenvectors statement (b) and the independent-eigenvectors part of (d).",
+        "Option (a) is false: diagonalizability does not require symmetry. For example, the upper triangular matrix [[1, 1], [0, 2]] has distinct eigenvalues 1 and 2, so it is diagonalizable but not symmetric.",
+        "Option (c) is false: an orthonormal eigenbasis needs extra structure, such as A being symmetric (or normal). The matrix [[1, 1], [0, 2]] is diagonalizable but its eigenvectors are not orthogonal.",
+        "Option (d) is true: repeated eigenvalues are allowed, as in the identity matrix, where the eigenvalue 1 repeats but e1 and e2 are independent eigenvectors. Diagonalizability still requires d linearly independent eigenvectors, so (b) and (d) are the true statements."
+      ]
     }
   }
 }

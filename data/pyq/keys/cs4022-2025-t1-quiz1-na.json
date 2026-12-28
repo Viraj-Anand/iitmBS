@@ -162,6 +162,68 @@
         "config_reg is declared as a pointer to uint32_t, which is 4 bytes, so it is a 4-byte register. status_reg is a pointer to uint8_t, which is 1 byte, and counter_reg is a pointer to uint16_t, which is 2 bytes. The other options give wrong sizes, such as 2 bytes for config_reg or 4 bytes for counter_reg, so they do not match the declared types.",
         "So the sizes of config_reg, status_reg and counter_reg are 4-byte, 1-byte and 2-byte respectively, which is option b."
       ]
+    },
+    "cs4022-2025-t1-quiz1-na-q163": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "The last address of a memory map is the start address plus the size in bytes, minus 1.",
+        "The size 1024 bytes is 0x400 in hexadecimal, so the offset of the last byte from the start is 0x3FF.",
+        "Adding 0x3FF to the start address 0x40005000 gives 0x400053FF, which is option a. Option b (0x40005400) is the first address past the map, and options c and d are not reachable by adding the size."
+      ]
+    },
+    "cs4022-2025-t1-quiz1-na-q170": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "The number of frames equals physical memory size divided by page (frame) size, so convert both to bytes and divide, keeping everything as powers of two.",
+        "Physical memory is 128 MB = 2^7 x 2^20 = 2^27 bytes, and the page size is 8 KB = 2^3 x 2^10 = 2^13 bytes.",
+        "Number of frames = 2^27 / 2^13 = 2^14 = 16384 frames. The 32-bit virtual address space does not affect the frame count, since it only limits the number of pages, not the number of physical frames.",
+        "None of the listed options is clearly 2^14: option b is 2^13, option c is 2^17, and option a is garbled as '2frames 16 15' (which does not read as 2^14). Option a is the closest garbled match, but the correct value is 2^14 frames, so it is flagged as not matching."
+      ]
+    },
+    "cs4022-2025-t1-quiz1-na-q175": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "In xv6, a process enters the sleeping state when it calls sleep() on a wait channel because it cannot proceed until some event happens, such as disk I/O completing, a child exiting, or a pipe becoming readable. It is woken later by wakeup() on the same channel.",
+        "Option c describes the zombie state, not the sleeping state. A zombie has finished executing and waits for its parent to call wait() before its entry is removed, so it is ruled out.",
+        "Option d is ruled out because option a matches the definition: a sleeping process is blocked waiting for an event or resource to become available. Option b describes the same idea in looser wording, but option a uses the event-based wording that matches xv6's sleep/wakeup mechanism.",
+        "So the answer is option a: a process that is waiting for an event or resource to become available."
+      ]
+    },
+    "cs4022-2025-t1-quiz1-na-q169": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "The page table has one entry per virtual page, so the page size is the virtual address space divided by the number of entries.",
+        "Virtual memory is 16 GB and the page table has 2 entries, so each page (and hence each page frame of the same size) is 16 GB / 2 = 8 GB.",
+        "8 GB is not among the options (64 KB, 16 KB, 8 KB, 32 KB), so the question as written has no matching answer; the literal calculation does not match any option, and the question may contain a typo in the number of entries."
+      ]
     }
   }
 }

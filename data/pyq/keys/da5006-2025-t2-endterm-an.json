@@ -418,6 +418,110 @@
         "The ITM head is the box labelled 11, placed at the top of the middle-right image-grounded text encoder. That encoder has cross-attention (box 4) to the image features, which is what lets it judge whether the image and text match.",
         "Box 10 is not the answer: it sits on the unimodal CLS outputs of the image and text encoders and is the ITC (contrastive) loss. The LM label is the language modelling loss on the decoder, not the matching loss."
       ]
+    },
+    "da5006-2025-t2-endterm-an-q118": {
+      "model": "claude-haiku-5-5",
+      "value": "7",
+      "steps": [
+        "In BLIP, the Image-grounded Text Encoder is the third column of the figure. It takes the image features through cross-attention and reads the text through a bidirectional self-attention layer, which is the block that sees the whole sentence at once.",
+        "Among the blocks in that third column, box 4 is the cross-attention layer that attends to the image features, and box 2 is the input token ([Encoder] token) fed into the column. Box 3 is the causal self-attention in the decoder, which is a different component.",
+        "The bidirectional self-attention block of the image-grounded text encoder is box 7, the salmon-coloured block at the bottom of the third column. It has the same colour as box 5 in the unimodal text encoder, which also uses bidirectional self-attention."
+      ]
+    },
+    "da5006-2025-t2-endterm-an-q123": {
+      "model": "claude-haiku-5-5",
+      "value": "3",
+      "steps": [
+        "BLIP has four text-side blocks: a unimodal text encoder for image-text contrastive learning, an image-grounded text encoder for image-text matching, and an image-grounded text decoder for language modelling. Causal self-attention only appears in the decoder, because it must hide future tokens when generating text.",
+        "In the figure, the decoder is the rightmost text block, which ends in the LM output and starts with the [Decoder] token labelled 9. Its lower sub-layer is the green box labelled 3, which is the self-attention layer that uses a causal mask.",
+        "The red box 5 and red box 7 are bidirectional self-attention in the two encoders, and box 1 is the image encoder's self-attention. Box 4 and box 6 are cross-attention layers that fuse the image features, so none of these is causal self-attention. The answer is therefore 3."
+      ]
+    },
+    "da5006-2025-t2-endterm-an-q122": {
+      "model": "claude-haiku-5-5",
+      "value": "9",
+      "steps": [
+        "In BLIP, the text decoder used for captioning starts from a special task token, <Decode>, placed before the caption text, so the prompt is the box holding that token in the language-model column.",
+        "In the figure, the rightmost column is the image-grounded text decoder (LM). Its input begins with the special token labelled with a quotation mark and a plus sign, which is box 9, followed by the caption text.",
+        "So the entity that corresponds to the <Decode> prompt in the figure is box 9."
+      ]
+    },
+    "da5006-2025-t2-endterm-an-q124": {
+      "model": "claude-haiku-5-5",
+      "value": "2",
+      "steps": [
+        "In BLIP, each of the four columns is a different use of the same network, and each column has its own text input token. The image encoder uses an image patch input, the unimodal text encoder uses a [CLS] token, the image-grounded text encoder uses an [Encode] token, and the text decoder uses a [Decode] token.",
+        "The <Encode> token sits at the bottom of the third column, the image-text matching (ITM) encoder, where it is joined to the caption \"a little girl holding a kitten next to a blue fence\" before the caption passes up through the layers.",
+        "In that column the token box is labelled 2, so the number for the <Encode> token is 2. The other numbers are different parts: 8 is the [CLS] token, 9 is the [Decode] token, 1 is image self-attention, 5 and 7 are text self-attention, 3 is causal self-attention, 4 and 6 are cross-attention, and 10 and 11 are the ITC and ITM outputs."
+      ]
+    },
+    "da5006-2025-t2-endterm-an-q101": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "c"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "Check each statement against what the regularisation, early stopping, dropout and McCulloch-Pitts ideas actually say, since this is a select-all-that-apply question.",
+        "Option a is false: the weight change criterion stops training when the change in weights between epochs falls below a threshold, not when the error stops dropping. Option c is false: at test time dropout scales activations by the keep probability (1 - p), not by p, and the usual scheme is that the nodes dropped are a fraction p during training.",
+        "Option d is false: a single McCulloch-Pitts neuron is a linear threshold unit, so it can model AND, OR, NOR and NAND, but it cannot represent XOR because XOR is not linearly separable.",
+        "Option b is true: the L1 norm penalty pushes many weights exactly to zero, giving sparse weights, whereas the L2 norm only shrinks weights towards zero without making most of them zero. So the answer is option b only."
+      ]
+    },
+    "da5006-2025-t2-endterm-an-q100": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c"
+      ],
+      "optionIds": [
+        "a",
+        "c"
+      ],
+      "steps": [
+        "CLIP is trained contrastively on image-text pairs: within a batch, each image should match its own caption and not the others, using a similarity matrix of cosine similarities between image and text embeddings.",
+        "Option a is true: this contrastive objective is implemented as a symmetric cross-entropy loss over the scaled similarity matrix, applied in both the image-to-text and text-to-image directions. Option c is also true, since training pushes up the cosine similarity of matching text-image pairs while pushing down the non-matching ones.",
+        "Option b is false because CLIP learns from natural language captions paired with images, not from class labels. Option d is false because CLIP uses no pretext tasks such as rotation prediction or inpainting; its signal is image-text matching.",
+        "Option e is false because CLIP can classify images zero-shot by comparing an image embedding with text embeddings of class prompts, so finetuning is not required. The correct options are a and c."
+      ]
+    },
+    "da5006-2025-t2-endterm-an-q126": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "0.99",
+      "value": "1.00",
+      "steps": [
+        "The neuron first computes the weighted sum plus bias, z = w1*x1 + w2*x2 + w3*x3 + w4*x4 + b, and then applies the activation function to it. For Sigmoid, the output is 1 / (1 + exp(-z)), which is always between 0 and 1.",
+        "Here the weighted sum is 0.02*4 + 0.8*(-5) + 0.01*(-7) + 2.5*10 + 5.0 = 0.08 - 4 - 0.07 + 25 + 5 = 26.01, so the pre-activation value is 26.01.",
+        "Sigmoid(26.01) = 1 / (1 + exp(-26.01)). Since exp(-26.01) is about 5 x 10^-12, which is negligible, the output is essentially 1, i.e. 1.00 to 2 decimal places."
+      ]
+    },
+    "da5006-2025-t2-endterm-an-q125": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "6",
+      "value": "6",
+      "steps": [
+        "In BLIP, the image-grounded text decoder is the branch that ends in the language modelling (LM) output and starts from the [Decoder] token, while the image-grounded text encoder ends in the ITM output.",
+        "The rightmost column ends in LM and takes the [Decoder] start token (box 9) as its input, so it is the image-grounded text decoder. Its causal self-attention is box 3, and the cross-attention that attends to the image features sits in the orange box 6, directly below the Add & Norm that feeds the LM output.",
+        "The column with output 11 is the image-grounded text encoder (its input is the [Encode] token, box 2), so its cross-attention box 4 belongs to a different branch and is not the answer.",
+        "Therefore the Image Grounded Text Decoder Cross Attention is box 6."
+      ]
+    },
+    "da5006-2025-t2-endterm-an-q115": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "1",
+      "value": "5",
+      "steps": [
+        "In BLIP, each text-side Transformer block has a self-attention sub-layer that lets tokens attend to each other, followed by Add & Norm and, where present, cross-attention to image features and a Feed Forward layer.",
+        "The figure has several self-attention boxes: box 5 (red, bi-directional self-attention in the unimodal text encoder), box 7 (red, self-attention in the image-grounded text encoder) and box 3 (green, causal self-attention in the text decoder). Boxes 4 and 6 are cross-attention, since they take the image features from the image encoder.",
+        "Taking the plain bi-directional self-attention of the unimodal text encoder, the answer is box 5. Boxes 7 and 3 are also self-attention layers, but they belong to the other two text blocks, so the blank is filled with 5."
+      ]
     }
   }
 }

@@ -317,6 +317,16 @@
         "Options a and b fail because row is never reset to 0 after the first column (in a, col is never incremented either, so the loop never ends). Option d fails because L[j][i] with j fixed sums across a row, giving row sums instead of column sums.",
         "Option c resets row to 0 for each column, adds L[row][col] down that column, and then moves to the next column, so colsum[j] holds the correct total. Option e does the same thing with a for loop: for each column j it adds L[i][j] over all rows i and appends the total. So the correct choices are c and e."
       ]
+    },
+    "cs1002-2023-t1-endterm-fn-q66": {
+      "model": "claude-haiku-5-5",
+      "value": "85",
+      "steps": [
+        "The function reads the file, skips the header with the first readline(), and then adds up the value of the chosen subject for each row. It also counts the rows, and the function returns the average (val / count).",
+        "The count = count + 1 line sits at the same indentation as the if/elif chain, so it runs for every data row, not only for the Python rows. That gives count = 10 for the ten students (Ram to Brinda).",
+        "For sub = 'Python', the Python scores are 90, 80, 100, 100, 70, 95, 65, 75, 85, 95. Their sum is 855, so the average is 855 / 10 = 85.5.",
+        "The print wraps the result in int(), which truncates 85.5 to 85, so the output is 85."
+      ]
     }
   }
 }

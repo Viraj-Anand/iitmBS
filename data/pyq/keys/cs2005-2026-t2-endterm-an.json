@@ -240,6 +240,28 @@
         "In the second loop, merge for Arun with value 12 finds the existing 20 and stores 12 + 20 = 32. Merge for Chitra with value 10 finds no key and inserts Chitra=10. No null values or nulls are involved, so no exception occurs.",
         "The final map is {Arun=32, Bala=15, Chitra=10}, which is option a. Option b wrongly drops the existing score instead of adding it, and option c wrongly orders the keys by insertion instead of sorted order."
       ]
+    },
+    "cs2005-2026-t2-endterm-an-q2": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "Each method call pushes an activation record onto the stack, and a record is popped when its method returns. Trace the calls in order: main calls makeBooking, makeBooking calls b.bookTicket(), and bookTicket calls calculateFare(distance) on Line 7.",
+        "calculateFare returns 500 on Line 3, so its record is popped before Line 7 finishes, and bookTicket resumes to store the value in fare.",
+        "Line 8 is the return statement, which executes the return from bookTicket, so its activation record is popped as well. The record now on top of the stack is that of makeBooking, which called bookTicket and will store the result in amount."
+      ]
+    },
+    "cs2005-2026-t2-endterm-an-q7": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "ArrayDeque keeps insertion order at both ends, and the TreeSet constructor copies the elements into a sorted set that drops duplicates. Track the deque after each call: add appends at the tail, addFirst inserts at the head.",
+        "After add(\"#Java\") the deque is [#Java]. addFirst(\"#Coding\") gives [#Coding, #Java], add(\"#Programming\") gives [#Coding, #Java, #Programming], addFirst(\"#Java\") gives [#Java, #Coding, #Java, #Programming], and add(\"#AI\") gives [#Java, #Coding, #Java, #Programming, #AI].",
+        "The first println prints the deque as [#Java, #Coding, #Java, #Programming, #AI]. The TreeSet removes the duplicate #Java and sorts the rest alphabetically, so the second println prints [#AI, #Coding, #Java, #Programming]. This matches option a."
+      ]
     }
   }
 }

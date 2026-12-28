@@ -255,6 +255,24 @@
         "Setting |p - c1|^2 = |p - c2|^2 gives 2p·(c2 - c1) = |c2|^2 - |c1|^2. Here |c1|^2 = 5 and |c2|^2 = 5, so the right side is 0. With c2 - c1 = (4,-2), this gives 4x1 - 2x2 = 0, i.e. 2x1 - x2 = 0. The line passes through the origin, the midpoint of the two centroids.",
         "The cluster boundary is 2x1 - x2 = 0, which is option a. The other options are not perpendicular bisectors of the centroid segment: option b has the wrong slope, and options c and d do not pass through the midpoint (0,0) with the right normal direction."
       ]
+    },
+    "cs2007-2024-t2-endterm-an-q348": {
+      "model": "claude-haiku-5-5",
+      "value": "-1",
+      "steps": [
+        "In a soft-margin SVM, the KKT conditions tie each alpha to where its point sits relative to the margin. A point with alpha equal to 0 lies strictly outside the margin, a point with alpha equal to C lies inside the margin or misclassified, and a point with 0 < alpha < C lies exactly on the margin hyperplane (with slack 0).",
+        "Point 4 is a green point (y = 1) that sits on the left dotted hyperplane, which is the margin w^Tx = 1. So its slack xi4 is 0 and it is a margin support vector.",
+        "For such a point, alpha4 can take any value strictly between 0 and C = 5. The figure gives no further information that pins down its exact value, so alpha4 cannot be determined exactly and the answer is -1."
+      ]
+    },
+    "cs2007-2024-t2-endterm-an-q345": {
+      "model": "claude-haiku-5-5",
+      "value": "2",
+      "steps": [
+        "In a soft-margin SVM the slack for a training point is ξ = max(0, 1 − y·(wᵀx)). So for a point on the margin or beyond it, ξ is 0, and for a point inside the margin or on the wrong side, ξ is positive.",
+        "The green point ξ3 (class y = +1) lies on the dotted hyperplane labelled wᵀx = −1, on the negative side of the decision boundary wᵀx = 0. So its score wᵀx is −1.",
+        "Plugging in: ξ3 = 1 − (+1)(−1) = 1 + 1 = 2, so the slack for this point is 2. This is the only option that is consistent with the point being on the wᵀx = −1 line and misclassified with a full margin violation."
+      ]
     }
   }
 }

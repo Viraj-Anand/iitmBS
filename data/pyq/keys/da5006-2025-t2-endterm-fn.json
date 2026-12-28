@@ -452,6 +452,101 @@
         "The bi-directional self-attention sits at the bottom of that column, directly above the text input tokens (box 2) and below the cross-attention layer (box 4). It is the red box labelled 7.",
         "Box 5 is the self-attention of the unimodal text encoder, box 3 is the causal self-attention of the text decoder, and box 1 is the image encoder's self-attention, so none of them is the one asked for. The answer is 7."
       ]
+    },
+    "da5006-2025-t2-endterm-fn-q197": {
+      "model": "claude-haiku-5-5",
+      "value": "1",
+      "steps": [
+        "In the BLIP figure, each column is a transformer block stack: the image encoder on the left, and text encoders/decoders on the right. Self-attention boxes sit at the base of each block, under the Feed Forward layer, and cross-attention boxes are the ones that take in image features.",
+        "The image encoder (left column) is a ViT-style stack that takes only image patches, so its base box is a plain self-attention block with no text input. That box is the one numbered 1, directly above the image of the girl and the kitten.",
+        "The other self-attention boxes (5, 7 and 3) are inside the text branches, and the orange and hatched boxes (4, 6) are cross-attention layers that fuse image and text features. Since the blank asks for generic Self-Attention in the image pathway, the answer is 1."
+      ]
+    },
+    "da5006-2025-t2-endterm-fn-q178": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "c",
+        "d"
+      ],
+      "optionIds": [
+        "a",
+        "c"
+      ],
+      "steps": [
+        "Exploding gradients are tamed by bounding the size of the gradient, and vanishing gradients are reduced by architectures that let information and gradients flow across many time steps without repeatedly shrinking. Check each option against these two ideas.",
+        "Gradient clipping (option a) is the standard fix for exploding gradients: when the gradient norm exceeds a threshold it is rescaled, which keeps updates stable. LSTM (option c) uses gated cell states with additive updates, so gradients can pass through many time steps without vanishing.",
+        "Option b is wrong because sigmoid is the cause of vanishing gradients, not the cure. Its derivative is at most 0.25, so repeated multiplication shrinks gradients, and ReLU does not by itself control exploding gradients in an RNN. Option d is wrong because data augmentation, such as reversing the input sequence, is a data-level technique and does not change the gradient dynamics of the network.",
+        "The techniques that help control the exploding or vanishing gradient problem are gradient clipping (a) and using LSTM (c)."
+      ]
+    },
+    "da5006-2025-t2-endterm-fn-q184": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "100",
+      "value": "14",
+      "steps": [
+        "Use the standard output size formula for a convolution: output = floor((input + 2 x padding - kernel) / stride) + 1, applied once per layer with the previous output as the next input.",
+        "First convolution: input 64, padding 1, kernel 6, stride 2 gives floor((64 + 2 - 6) / 2) + 1 = floor(60 / 2) + 1 = 31, so the first feature map is 31 x 31.",
+        "Second convolution: input 31, same padding, kernel and stride gives floor((31 + 2 - 6) / 2) + 1 = floor(27 / 2) + 1 = 13 + 1 = 14, so the final feature map is 14 x 14."
+      ]
+    },
+    "da5006-2025-t2-endterm-fn-q175": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "c"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "Check each statement against the standard definitions of early stopping, regularisation, dropout and the McCulloch-Pitts neuron, and look for the one that matches the textbook fact.",
+        "Option a is wrong: the weight change criterion stops training when the weights stop changing appreciably between epochs, not by checking whether the error is dropping. Option c is wrong: dropout drops a fraction p of nodes during training, so at test time the activations are scaled by the keep probability (1 - p), not by p.",
+        "Option d is wrong: a single McCulloch-Pitts neuron computes a linearly separable function, so it can model AND, OR, NOR and NAND but cannot model XOR.",
+        "Option b is correct: the L1 norm penalty pushes many weights exactly to zero, producing sparse weights, whereas the L2 norm shrinks weights smoothly without forcing them to zero. So the answer is option b only."
+      ]
+    },
+    "da5006-2025-t2-endterm-fn-q172": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c",
+        "d"
+      ],
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "Recall that a GAN is trained by alternating updates: the discriminator is updated while the generator is held fixed, then the generator is updated while the discriminator is held fixed. The generator and discriminator are not trained simultaneously in a single joint update.",
+        "Option a is true: GAN samples are generally sharper than VAE samples, which tend to be blurrier because of the pixel-wise likelihood and the Gaussian posterior assumption. Option b is true: a GAN defines an implicit density, since it can sample from the model without giving an explicit formula for the density.",
+        "Option c is true: the StyleGAN mapping network is a stack of fully connected layers that map the 512-dimensional latent z to the 512-dimensional intermediate latent w, so the dimension of its input is preserved.",
+        "Option d is false: the two networks are trained alternately, not always together, so the statement does not hold. The only false statement is d."
+      ]
+    },
+    "da5006-2025-t2-endterm-fn-q191": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "0.95",
+      "value": "0.9526",
+      "steps": [
+        "The pre-activation for the single neuron is the weighted sum plus bias, z_in = w·x + b. Every activation function in the question is then applied to this same value.",
+        "Compute w·x = 0.4(5) + 0.6(3) + 0.8(-1) + (-0.2)(2) = 2 + 1.8 - 0.8 - 0.4 = 2.6. Adding the bias 0.4 gives z_in = 3.0.",
+        "The sigmoid is 1/(1 + e^(-z_in)). With z_in = 3, this is 1/(1 + e^(-3)) = 1/(1 + 0.04979) ≈ 0.9526, so the sigmoid output is about 0.9526."
+      ]
+    },
+    "da5006-2025-t2-endterm-fn-q194": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "3.05",
+      "value": "3.0486",
+      "steps": [
+        "The neuron's pre-activation is the weighted sum of the inputs plus the bias, and each activation function is then applied to this single value. Softplus is ln(1 + exp(z)), so it takes the same pre-activation as input.",
+        "The weighted sum is 0.4(5) + 0.6(3) + 0.8(-1) + (-0.2)(2) = 2 + 1.8 - 0.8 - 0.4 = 2.6. Adding the bias 0.4 gives a pre-activation of 3.0.",
+        "Softplus(3) = ln(1 + e^3) = ln(1 + 20.0855) = ln(21.0855), which is approximately 3.0486."
+      ]
     }
   }
 }

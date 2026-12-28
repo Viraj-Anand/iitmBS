@@ -336,6 +336,53 @@
         "Option a gives the blue class red text and the red class green text, which does not match the output. Option b gives the blue class green text and the green class red text, which is also wrong. Option d is wrong because a and b are not correct.",
         "Option c, with .blue{color: blue;}, .red{color: red;} and .green{color: green;}, reproduces exactly the three paragraph colours in the output."
       ]
+    },
+    "cs2003-2023-t1-endterm-fn-q150": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b"
+      ],
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "A request to B can only be sent after the response from A has arrived, so each new request to B must wait for one full round trip to server A. The round trip to B itself is not a constraint on requests to B.",
+        "The round-trip time to A is 2 × 1200 km = 2400 km = 2.4 × 10^6 m, travelled at 3 × 10^8 m/s, which gives 8 ms (0.008 s).",
+        "At most one request to B can therefore be released every 8 ms, so the maximum number of requests to B per second is 1 / 0.008 = 125. The answer is 125 (option d)."
+      ]
+    },
+    "cs2003-2023-t1-endterm-fn-q145": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "c"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "Recall what git rm does by default: it removes the file from the staging area and also deletes it from the working directory, so the deletion is staged for the next commit.",
+        "Option a is wrong because it says git rm only removes the file from staging, which describes git rm --cached, not plain git rm. Option b matches the default behaviour of git rm, so it is correct.",
+        "For git checkout, recall that git checkout <branch_name> only switches to a branch that already exists. Creating a new branch needs the -b flag (git checkout -b <branch_name>), so options c and d are both wrong."
+      ]
+    },
+    "cs2003-2023-t1-endterm-fn-q153": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b"
+      ],
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "To add a product to a category through this model, the product must end up with its category foreign key set to the category's id, which is 2 for C1. The relationship 'products' on Category, with back_populates, lets you append the product to the category object so SQLAlchemy sets the link itself.",
+        "Option a creates a product with product_id 2 but never links it to any category, so it does not place 'compass' in category C1. Option b sets category = 1, which is the wrong category_id since C1 has category_id 2.",
+        "Option c assigns the Python object C1 to the integer column 'category', which is the wrong type and would not store the id. Option d creates the product with only the name, then appends it to C1.products, so SQLAlchemy sets its category to 2 through back_populates and the commit saves it.",
+        "Option d is the correct way to add 'compass' to category C1."
+      ]
     }
   }
 }

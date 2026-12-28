@@ -143,6 +143,22 @@
         "Option d is wrong because semi-gradient methods do not guarantee convergence for any learning rate, and with off-policy training and function approximation they can diverge.",
         "Option b is the best match: the semi-gradient update combines the TD error with the gradient of the value function. The wording for the full gradient method is loose, since it also includes the gradient of the target, but b is the only option that describes the real difference."
       ]
+    },
+    "da5007-2024-t2-quiz2-na-q220": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "d"
+      ],
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "Dueling DQN splits the Q-function into a state-value stream V(s) and an action-advantage stream A(s,a), combined as Q(s,a) = V(s) + A(s,a) minus the mean advantage. The point of the split is to let the network learn how good a state is without estimating the effect of every action in that state.",
+        "Option a is wrong because the two-stream design adds a small head rather than reducing computation, so it does not lower the complexity of the algorithm. Option b is wrong because exploration is not the purpose of the decomposition; exploration is still handled by the usual policy such as epsilon-greedy.",
+        "Option d describes a narrower case: the advantage stream captures action differences within a state, not actions that are consistently good or bad across states. Dueling DQN is motivated by the fact that V(s) is updated on every visit to a state, so it is learned more accurately and training is more stable, especially where actions barely change the outcome.",
+        "Option c is therefore the correct answer: decoupling lets Dueling DQN learn state values more accurately, which improves stability during training."
+      ]
     }
   }
 }

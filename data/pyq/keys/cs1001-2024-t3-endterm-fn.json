@@ -219,6 +219,36 @@
         "Vertex 5 has no outgoing edges, so M[5][k] = 0 for every k. No k satisfies the second condition, so the count is 0 even though vertex 5 has two incoming edges.",
         "Therefore B = Dosomething(M, 5) = 0."
       ]
+    },
+    "cs1001-2024-t3-endterm-fn-q10": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "d",
+        "e"
+      ],
+      "optionIds": [
+        "e"
+      ],
+      "steps": [
+        "Check each flagged line against what it must do: D should start as an empty dictionary, the vowel test should compare counts against the running maximum A, and the loop variable i should start at 0 and advance once per letter.",
+        "Lines 1, 8, 9, 13 and 22 all behave correctly. D = [] is a valid empty dictionary, the test 'C is a vowel and D[C] > A' correctly picks the largest vowel count, A = D[C] stores that count, i = 0 is the right starting index, and i = i + 1 sits correctly at the end of the loop body, so options a, b, c, d and f are not mistakes.",
+        "The real fault is in line 16. The branches are swapped: when B is not yet a key, the code tries D[B] = D[B] + 1 on a missing key, and when B is already a key, it resets the count to 1 instead of incrementing. Dropping the 'not' (or equivalently swapping the two branches) fixes this, so option e identifies the mistake."
+      ]
+    },
+    "cs1001-2024-t3-endterm-fn-q13": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "Dictionary keys can be any immutable (hashable) values, such as strings, numbers or tuples, and values can be any objects. The init operation on a list returns all elements except the last one.",
+        "Option a is false because keys need not be integers: in the example dictionary the keys are the strings 'a', 'b' and 'c'. Option b is false because two different keys can hold equal values, so D[a] != D[b] is not always true.",
+        "Option d is false because init of D[b] = [3, 4, 7] is [3, 4], not [4, 7]. The statement drops the first element instead of the last.",
+        "Option c is the only correct statement: when a and b are two different keys of the dictionary, a != b holds by definition. The official key is c.",
+        "Note: Option c is only true if a and b are taken to be two distinct keys; if they may be the same key, a != b can fail. I followed the official key on that reading."
+      ]
     }
   }
 }

@@ -240,6 +240,32 @@
         "After r2 = r1.clone(), r2.title is set to \"Time Series Study\", which only changes r2 and leaves r1.title as \"Regression Study\". The line authors2[0].name = \"Dr. Mehta\" changes the Author object that both arrays point to, so r1.authors[0].name also becomes \"Dr. Mehta\".",
         "So r1 prints \"Regression Study : Dr. Mehta\" and r2 prints \"Time Series Study : Dr. Mehta\". The correct option is the one showing these two lines."
       ]
+    },
+    "cs2005-2026-t1-endterm-fn-q18": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "takeWhile keeps elements from the start of the stream only while the condition holds, and stops at the first element that fails. dropWhile does the opposite: it skips the leading elements while the condition holds, then keeps everything from the first failure onward.",
+        "For the list Drone, Droid, Arm, Motor, Driver, takeWhile(startsWith \"D\") keeps Drone and Droid, then stops at Arm, so the first line prints \"Drone Droid \". The line break from println follows.",
+        "dropWhile(startsWith \"D\") skips Drone and Droid, then keeps Arm, Motor and Driver, because Driver is not dropped once the stream has hit Arm. The second line prints \"Arm Motor Driver \", so the full output is Drone Droid Arm Motor Driver, which is option c."
+      ]
+    },
+    "cs2005-2026-t1-endterm-fn-q21": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "The frame uses the default BorderLayout, so each add call must name a region (North, South, Center, East or West). Work out which panel holds the 'To:' row and which holds the 'From:' row from the constructor comments.",
+        "pnlLbl holds lblFrom and txtFrom (the 'From:' row), and pnlTxt holds lblTo and txtTo (the 'To:' row). In the GUI, the 'To:' row appears at the top, the 'From:' row in the middle, and the Book Ticket button at the bottom.",
+        "So pnlTxt must go to North (top), pnlLbl must go to Center (the remaining middle space), and pnlBtn must go to South (bottom). Option a, with pnlLbl in Center, pnlTxt in North and pnlBtn in South, gives exactly that layout. Options b, c and d each put the 'From:' row or the button in the wrong region."
+      ]
     }
   }
 }

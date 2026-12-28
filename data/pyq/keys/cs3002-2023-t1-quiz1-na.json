@@ -22,15 +22,20 @@
       ]
     },
     "cs3002-2023-t1-quiz1-na-q75": {
-      "optionIds": [
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
         "a",
-        "c",
         "d"
       ],
+      "optionIds": [
+        "a",
+        "c"
+      ],
       "steps": [
-        "A loop that can repeat without a fixed bound creates infinitely many complete paths, so complete path coverage is infeasible.",
-        "Prime path coverage subsumes both edge-pair coverage and complete round-trip coverage.",
-        "An effective loop test does not execute every possible iteration count."
+        "Recall the graph coverage hierarchy: complete path coverage needs every path, prime path coverage needs every maximal simple path and simple cycle, and edge-pair coverage needs every length-2 subpath.",
+        "Option a is true: a loop allows infinitely many paths (one per number of iterations), so covering all paths is infeasible. Option b is false: a good test runs a loop zero, one, or a few times, not for every possible iteration, since that can be unbounded.",
+        "Option c is true: every length-2 path lies inside some prime path, so covering all prime paths also covers all edge pairs. Option d is false: complete round-trip coverage requires every round trip from a node back to itself, including ones that repeat nodes, and prime paths are simple, so they do not guarantee this."
       ]
     },
     "cs3002-2023-t1-quiz1-na-q67": {

@@ -169,6 +169,22 @@
         "Over 8 years there are 4 such doubling periods, so 2 million transistors becomes 2 million x 2^4 = 2 million x 16 = 32 million, not 64 million.",
         "Reaching 64 million from 2 million needs a factor of 32, which is 5 doublings and would take about 10 years, so the claim about 8 years is wrong. The answer is FALSE."
       ]
+    },
+    "cs3031-2024-t3-endterm-an-q135": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "A decoder's outputs are one-hot only when the decoder is enabled. Check whether the statement holds in every operating condition, including when the enable input is inactive.",
+        "The statement says exactly one output is 1 at any point. When the enable input is 0 (disabled), a standard decoder sets all of its outputs to 0, so no output is 1.",
+        "Active-low decoders show the reverse pattern: one output is 0 and the rest are 1. So the 'exactly one 1' claim is not true for every decoder at every instant.",
+        "The statement is therefore FALSE (option b). It is true only for an enabled decoder with active-high outputs, which is why it is tempting."
+      ]
     }
   }
 }

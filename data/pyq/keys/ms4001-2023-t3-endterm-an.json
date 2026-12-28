@@ -275,6 +275,86 @@
         "Options a, c and d each take a physical item (a printed book, a 2D paper sheet, a paper invoice) and turn it into a digital copy, so each one is digitization.",
         "Option b, generating an automated daily sales report across retail outlets, is digitalization rather than digitization. It uses digital systems to change and automate a business process, and it does not just convert an existing physical record into digital form, so option b is the answer."
       ]
+    },
+    "ms4001-2023-t3-endterm-an-q240": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b",
+        "c"
+      ],
+      "optionIds": [
+        "a",
+        "b",
+        "d"
+      ],
+      "steps": [
+        "The order-up-to level is the target stock level an inventory position should be raised to. It is built from expected demand over the replenishment period plus a buffer, so think about what goes into that target rather than into the order quantity.",
+        "The level equals forecast demand over the lead time (plus review period) plus safety stock. So the sales forecast, the lead time and the safety stock are all inputs to it.",
+        "On-hand inventory is not an input to the order-up-to level itself. It is subtracted from that level afterwards to work out how much to order, so the correct options are the sales forecast, the lead time and the safety stock."
+      ]
+    },
+    "ms4001-2023-t3-endterm-an-q242": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "optionIds": [
+        "a",
+        "b",
+        "c"
+      ],
+      "steps": [
+        "Distribution network structure decides how many facilities there are, where they sit, and how product flows between them, so it drives the costs that depend on those choices.",
+        "Facilities and handling costs rise or fall with the number and location of warehouses and distribution centres, and inventory costs change because more or fewer locations change how much safety stock is held. Transportation costs depend directly on the distances and routes between facilities and customers.",
+        "Information cost and price are not set by the physical layout of the network. Price is a revenue or market figure rather than a supply chain cost, so the affected costs are inventory, transportation, and facilities and handling."
+      ]
+    },
+    "ms4001-2023-t3-endterm-an-q241": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "c"
+      ],
+      "optionIds": [
+        "b",
+        "d"
+      ],
+      "steps": [
+        "The Vehicle Routing Problem extends the TSP by adding practical restrictions, such as vehicle capacities, limits on route length or distance, and several vehicles starting from a depot. So the answer is among options that come from these extra restrictions.",
+        "Subtour elimination is not unique to VRP: it is needed in the TSP formulation as well, to stop the tour from splitting into smaller loops. A specific starting point is also not unique, since a TSP tour is also anchored at a start city and returns to it.",
+        "Any capacity restriction is added in VRP (each vehicle can carry only a limited load), but a TSP has no load or capacity limits at all. So option b is considered in VRP but not TSP.",
+        "A distance travelled restriction (a maximum length each route may have) is likewise a VRP feature that a plain TSP does not impose, so option d is also correct. Hence the answer is options b and d."
+      ]
+    },
+    "ms4001-2023-t3-endterm-an-q264": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "83",
+      "value": "16.67",
+      "steps": [
+        "The protection level for the high-fare class (business) is found with Littlewood's rule: protect seats until the probability that business demand exceeds the protected quantity equals the ratio of the low fare to the high fare.",
+        "Here the ratio is economy fare / business fare = 2500 / 7500 = 1/3, so the protection level y must satisfy P(business demand > y) = 1/3, equivalently F(y) = 2/3 where F is the CDF of the demand.",
+        "Business demand is uniform on [10, 20], so F(y) = (y - 10)/10. Setting (y - 10)/10 = 2/3 gives y = 10 + 6.67 = 16.67, so about 17 seats should be protected for business travellers."
+      ]
+    },
+    "ms4001-2023-t3-endterm-an-q263": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "17",
+      "value": "83.33",
+      "steps": [
+        "This is an airline revenue management problem, so use Littlewood's rule: keep protecting seats for business passengers while the chance that business demand exceeds the protected number is at least the economy fare divided by the business fare.",
+        "The fare ratio is 2500 / 7500 = 1/3, so the business protection level y must satisfy P(business demand > y) = 1/3.",
+        "Business demand is uniform on [10, 20], so P(D > y) = (20 - y)/10. Setting (20 - y)/10 = 1/3 gives y = 16.67 seats protected for business.",
+        "The booking limit for economy passengers is the remaining capacity: 100 - 16.67 = 83.33, so about 83 economy seats can be booked."
+      ]
     }
   }
 }

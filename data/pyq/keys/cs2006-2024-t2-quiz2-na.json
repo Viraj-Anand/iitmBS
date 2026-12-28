@@ -150,6 +150,48 @@
         "promise1 resolves only after 1000 ms, so its then handler runs later and overwrites #status with \"Data Loaded\". Its catch never runs, so #result is not changed by it.",
         "The final state is #status = \"Data Loaded\" and #result = \"Retry Successful\", which is option c. Option a is wrong because \"Data Save Failed\" is never produced, and options b and d are wrong because the timer overwrites the status."
       ]
+    },
+    "cs2006-2024-t2-quiz2-na-q113": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "The for...in loop visits the property names of the library object (name, books, location) in order, and the if block handles only the key books; every other key is appended to propertyList as its name, not its value.",
+        "For name, propertyList becomes \"name \". For books, the inner for...of loop appends \"Book A by Author A, \", \"Book B by Author B, \" and \"Book C by Author C, \" to bookDetails. For location, propertyList becomes \"name location \".",
+        "So the first console line prints the key names \"name location\" and the second prints the three book entries separated by commas. This matches the option showing name location and the Book A, B, C lines, so the answer is the third option."
+      ]
+    },
+    "cs2006-2024-t2-quiz2-na-q106": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c"
+      ],
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "Using apply(obj2, ...) sets this to obj2 when obj1.secondFunc runs, so the first console.log(this.first) prints the value stored in obj2, not the one in obj1.",
+        "The body then calls this.secondFunc(), which now means obj2.secondFunc. That function has the same body, so it prints this.first again and calls this.secondFunc() once more.",
+        "Because obj2.secondFunc calls itself with no stopping condition, the calls never end. The program keeps repeating (printing Hello 2) until the call stack overflows, so the correct answer is that it runs into an infinite loop, not Hello 1 or a single Hello 2."
+      ]
+    },
+    "cs2006-2024-t2-quiz2-na-q109": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "Since 5 === \"5\" is false (strict equality), the promise takes the else branch and resolves with 8. The first then logs \"Checkpoint 4\" with 8, then throws new Error(20), so the chain moves to rejection.",
+        "The rejection skips the fulfilment handler of the next then. Its second argument (the rejection handler) is the function that runs, and it logs \"Checkpoint 5\" with d.message, which is \"20\". It returns \"20\" * 2 = 40, so the chain becomes fulfilled with 40.",
+        "The .catch is skipped because the chain is no longer rejected, so 40 passes straight through. The finally callback receives no value, so it logs \"Checkpoint 1 undefined\", and its return value is ignored, so 40 is still passed on.",
+        "The last then logs \"Checkpoint 6\" with 40. Option a matches every line except the first value: the correct trace prints 8 after \"Checkpoint 4\", not 5, so none of the options is exactly right and option a is the closest match."
+      ]
     }
   }
 }

@@ -262,6 +262,27 @@
         "For T(x, y) = 10 + xy + x^3 - x/3, the partial derivative with respect to y is x, and the partial derivative with respect to x is y + 3x^2 - 1/3. Setting x = 0 from the first gives y - 1/3 = 0 from the second, so y = 1/3.",
         "The point (0, 1/3) lies in Int(D), since 0 < 1/3 < -0^2 + 1 = 1. So the only critical point is (0, 1/3), which is option b, not (0, 1/6) from option a."
       ]
+    },
+    "ma1003-2025-t2-endterm-an-q319": {
+      "model": "claude-haiku-5-5",
+      "value": "1",
+      "steps": [
+        "The tangent line to the graph at (2,3,-1) in a direction u is (2,3,-1) + t(u, D_u f(2,3)), where D_u f = f_x·u1 + f_y·u2 for a differentiable f. Since the partials are continuous, f is differentiable, so this formula applies.",
+        "For direction (1,0), the line is (2+t, 3, -1 + t f_x). It must pass through (1,3,0). The y-coordinate 3 matches for any t, and x = 1 requires t = -1, so the z-coordinate gives 0 = -1 - f_x, hence f_x(2,3) = -1.",
+        "For direction (1/√2, 1/√2), the line is (2 + t/√2, 3 + t/√2, -1 + t D_u f). It must pass through (3,4,-1). The x-coordinate gives t = √2, and then the y-coordinate also gives 4, which checks out. The z-coordinate gives -1 = -1 + √2 D_u f, so D_u f = 0.",
+        "Since D_u f = (f_x + f_y)/√2 = 0 and f_x = -1, we get f_y = 1 at (2,3). The partial derivative with respect to y at (2,3) is 1."
+      ]
+    },
+    "ma1003-2025-t2-endterm-an-q324": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "3",
+      "value": "3/2",
+      "steps": [
+        "The directional derivative at (0,0) in a unit direction u = (a, b) is the limit as t tends to 0 of f(ta, tb)/t, using the definition f(0,0) = 0 at the origin.",
+        "Here a = 1/2 and b = -√3/2 (a unit vector, since a² + b² = 1/4 + 3/4 = 1). For t ≠ 0, f(ta, tb) = (ta)(tb)² / ((ta)² + (tb)⁴) = t³ a b² / (t²(a² + t²b⁴)) = t a b² / (a² + t²b⁴).",
+        "Dividing by t gives a b² / (a² + t²b⁴), which tends to a b² / a² = b²/a as t tends to 0. Substituting b² = 3/4 and a = 1/2 gives (3/4)/(1/2) = 3/2, so the directional derivative is 3/2."
+      ]
     }
   }
 }

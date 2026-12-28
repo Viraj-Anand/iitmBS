@@ -152,6 +152,17 @@
         "The points (-u, 0) and (-2u, 0) give w^T(-u) = -w^T u < 0 and -2w^T u < 0, so they are classified as 0 under the same condition. The condition w^T u > 0 therefore classifies all four points correctly, and w = u is one such weight vector, so option d is false.",
         "Option a (w^T u < 0) would misclassify (u, 1) and (2u, 1), and option c (w^T u = 0) gives w^T x = 0 for every point, which is not a strict positive score for the label-1 points. So the answer is option b, w^T u > 0."
       ]
+    },
+    "cs2007-2023-t2-quiz2-na-q171": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "0.5",
+      "value": "0.25",
+      "steps": [
+        "The Bayes classifier predicts the class with the larger value of P(y) times the class-conditional density f(x|y). Here P(y=1) = P(y=-1) = 0.5, so the decision depends only on which density is larger at each x.",
+        "On [0,2) only the y=1 density (1/4) is nonzero, so the classifier predicts +1 there and never errs, because no y=-1 points lie in that region. On [2,4] the y=-1 density is 1/2 and the y=1 density is 1/4, so the classifier predicts -1 there.",
+        "The only errors come from y=+1 points falling in [2,4]. Their probability is 0.5 × (1/4) × 2 = 0.25, so the training (Bayes) error is 0.25."
+      ]
     }
   }
 }

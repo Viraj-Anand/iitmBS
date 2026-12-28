@@ -107,6 +107,22 @@
         "Check the corner points of the feasible region. At (0, 0), Z = 0. At (0, 16), the budget gives 5×16 = 80 ≤ 80 and x + y = 16 ≤ 20, so Z = 80. At (20, 0), the budget is satisfied but Z = −340. The intersection of 2x + 5y = 80 and x + y = 20 is about (6.67, 13.33), giving Z ≈ −46.7.",
         "The maximum is Z = 80 at x = 0, y = 16, so the statement that the optimum is x = 0 and y = 16 is true. The statement that the optimum is x = 20, y = 0 is false because that point gives a loss. The correct options are b and c."
       ]
+    },
+    "cs2004-2024-t1-endterm-fn-q203": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "A real symmetric matrix has an orthonormal set of eigenvectors, and it is always diagonalisable, so the claim that the eigenvectors may or may not be orthogonal is false.",
+        "If A is similar to a diagonal matrix B, then B is diagonal with the eigenvalues of A on its diagonal. Since A is positive definite, all these eigenvalues are positive, so B is a diagonal matrix with positive entries and hence positive definite. So option b is true.",
+        "For AA = A^2, the eigenvalues are λ^2, which are all positive since each λ > 0. So A^2 is symmetric positive definite, which makes option c false. Also A is diagonalisable, so A^2 = P D^2 P^(-1) is similar to a diagonal matrix, which makes option d false."
+      ]
     }
   }
 }

@@ -130,6 +130,43 @@
         "Options d and e are wrong. Word2vec only learns static word embeddings and cannot generate text, unlike GPT. Transformers removed recurrence and use self-attention, which allows parallel training; recurrence was the RNN feature they dropped, not added.",
         "The correct options are a, b and c."
       ]
+    },
+    "da5013-2025-t3-quiz1-na-q88": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "c",
+        "d"
+      ],
+      "optionIds": [
+        "c",
+        "d"
+      ],
+      "steps": [
+        "A strategy is viable here only if it fits limited GPU memory and adapts the model with the labeled data. Full fine-tuning updates all 175B weights, and pre-training from scratch needs enormous compute, so both are ruled out.",
+        "Few-shot in-context learning puts a handful of the labeled legal examples into the prompt and needs no gradient updates, so it runs on inference hardware alone and is efficient.",
+        "LoRA (a parameter-efficient fine-tuning method) freezes the 175B base weights and trains only small low-rank adapter matrices on the 500 examples, which keeps GPU memory and compute low while still adapting the model to the legal domain.",
+        "Zero-shot prompting is the cheapest option, but it uses none of the 500 labeled examples to adapt the model, so it is unlikely to be a viable choice for a highly specialized legal task. The correct answers are therefore Option c (few-shot in-context learning) and Option d (LoRA)."
+      ]
+    },
+    "da5013-2025-t3-quiz1-na-q89": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "c",
+        "d"
+      ],
+      "optionIds": [
+        "b",
+        "c"
+      ],
+      "steps": [
+        "Estimate the memory needed. In 32-bit precision a 7B model needs about 28 GB for weights, 28 GB for gradients and 56 GB for Adam's two states, roughly 112 GB in total, far above the 24 GB GPU. The fix must cut the weight, gradient and optimizer memory, not just the batch or learning rate.",
+        "Increasing the learning rate changes only the update size, not memory use. Gradient accumulation only simulates a larger batch, but the batch size is already 1, so the memory peak does not drop. Switching to SGD removes the Adam states, but the fp32 weights and gradients alone still need about 56 GB, so it does not make the run fit by itself.",
+        "LoRA freezes the base model and trains only small low-rank adapters, which shrinks gradient and optimizer memory to a tiny fraction. Quantization (8-bit or 4-bit) stores the frozen base weights in far fewer bits, shrinking the 28 GB weight footprint (to about 3.5 GB at 4-bit). Together these (as in QLoRA) bring the run within 24 GB, so options b and c are the correct answers."
+      ]
     }
   }
 }

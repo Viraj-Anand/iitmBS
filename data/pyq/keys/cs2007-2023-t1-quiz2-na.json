@@ -220,6 +220,32 @@
         "Plus signs form the majority in that region, so L4 gets the label +1, which is consistent with L1 = -1, L2 = +1 and L3 = -1 from the other regions.",
         "Answer: the label of leaf L4 is 1."
       ]
+    },
+    "cs2007-2023-t1-quiz2-na-q158": {
+      "model": "claude-haiku-5-5",
+      "value": "0.5",
+      "steps": [
+        "Naive Bayes assumes the features are independent given the label, so P(x | y=0) is the product of the per-feature probabilities P(f_j | y=0). The MLE of these is the fraction of class-0 samples with that feature value.",
+        "The columns of X are the samples (1,0), (1,1), (0,0), with labels 0, 1, 0. So the class-0 samples are (1,0) and (0,0). The MLE gives P(f1=1 | y=0) = 1/2 and P(f2=1 | y=0) = 0, so P(f1=0 | y=0) = 1/2 and P(f2=0 | y=0) = 1.",
+        "The probability that a label-0 point is [0,0]^T is P(f1=0 | y=0) times P(f2=0 | y=0) = (1/2) times 1 = 1/2. The label-1 estimates and the prior p-hat = 1/3 are not needed for this conditional probability."
+      ]
+    },
+    "cs2007-2023-t1-quiz2-na-q166": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "A point is on the decision boundary of a tree when the predicted label changes across it, i.e. when the two regions on either side of the line are leaves with different labels. The dotted line x2 = d never appears as a split in the tree, so no point on it is a boundary.",
+        "The leaf regions are: L1 (x1 < a, x2 < c) mostly negatives, so label -1; L2 (x1 < a, x2 > c) all positives, so +1; L3 (a <= x1 < b) negatives, so -1; L4 (x1 >= b) has 6 positives and about 4 negatives, so +1. The line x1 = a is a boundary only above x2 = c, since below c both sides are -1, so option b is false.",
+        "The line x2 = c is a boundary only for x1 < a, since the right side is not split on x2, so option c is false. The line x1 = b separates L3 (-1) from L4 (+1) at every height, so the whole line is boundary and option d (only a finite segment) is false.",
+        "Only the statement that the dotted line x2 = d is not part of the decision boundary, not even a single point, is true."
+      ]
     }
   }
 }

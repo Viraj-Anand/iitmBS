@@ -115,6 +115,37 @@
         "Here x.w = 3(1) + 4(1) = 7, and the length of w is sqrt(1^2 + 1^2) = sqrt(2), approximately 1.4142.",
         "The projection length is 7 / sqrt(2) = 4.9497..., which rounds to 4.95."
       ]
+    },
+    "cs2007-2024-t3-quiz1-na-q21": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "6",
+      "value": "8",
+      "steps": [
+        "In k-means, each point goes to the cluster whose mean is nearest, so compare the two distance columns in the table row by row. The objective is the sum over all points of the squared distance to the assigned cluster mean.",
+        "Points (-1,0), (-1,1) and (-1,-1) have smaller distances to mu1 (0, 1 and 1), so they go to cluster 1 and contribute 0 + 1 + 1 = 2.",
+        "Points (2,0), (3,1), (3,-1) and (4,0) have smaller distances to mu2 (0, 2, 2 and 2), so they go to cluster 2 and contribute 0 + 2 + 2 + 2 = 6.",
+        "Adding both groups gives F = 2 + 6 = 8, so the value of the objective function after assignment is 8."
+      ]
+    },
+    "cs2007-2024-t3-quiz1-na-q18": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b"
+      ],
+      "optionIds": [
+        "a",
+        "b",
+        "c"
+      ],
+      "steps": [
+        "The reconstruction error of a point x_i onto a line through the origin with unit vector w is the squared distance from x_i to its projection (x_i^T w) w, so the per-point error is ||x_i - (x_i^T w) w||^2, which also equals ||x_i||^2 - (x_i^T w)^2 by Pythagoras.",
+        "Option a is the average of exactly this squared norm, and option b is the same quantity written as a dot product of the residual vector with itself, since v^T v = ||v||^2. Both are therefore correct.",
+        "Option c, read as the average of x_i^T x_i minus (x_i^T w)^2 (the bar is the minus sign), matches the identity ||x_i||^2 - (x_i^T w)^2, so it is also correct. If the bar were literally meant as a separator it would not be a valid expression.",
+        "Option d is only the negative of the average of (x_i^T w)^2. It omits the ||x_i||^2 term and has the wrong sign, so it is not the reconstruction error. The correct options are a, b and c."
+      ]
     }
   }
 }

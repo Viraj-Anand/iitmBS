@@ -117,6 +117,57 @@
         "Since (x - h)^2 is never negative, when a > 0 the expression a(x - h)^2 + k takes every value from k upwards, so the range is {y in R | y >= k}. When a < 0 the values go down from k, so the range is {y in R | y <= k}, which rules out the option stating y >= k for a < 0. The vertex is (h, k), not (0, k), which rules out the option with (0, k).",
         "The range is a proper subset of R, namely a half-line, but the codomain is R. A function whose range is not the whole codomain is not surjective, so the statement that f is not surjective is correct."
       ]
+    },
+    "ma1001-2022-t2-quiz1-na3-q7": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "c"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "The signal is received only at points (a, b) that lie on the path x = 12y and also satisfy b = 2a. So a point must meet both conditions at once.",
+        "Check the line b = 2a alone: (1,2), (0,0), (24,48) and (3,6) all satisfy it, so that condition does not separate the options. The path condition is the one that matters.",
+        "Test each point against x = 12y: for (1,2), 12y = 24 is not 1; for (24,48), 12y = 576 is not 24; for (3,6), 12y = 72 is not 3. Only (0,0) gives 12*0 = 0, so it lies on both the path and the line.",
+        "Only the coordinate (0, 0) satisfies both x = 12y and b = 2a, so Amal receives a signal only there."
+      ]
+    },
+    "ma1001-2022-t2-quiz1-na3-q9": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "c",
+        "e"
+      ],
+      "optionIds": [
+        "b",
+        "e"
+      ],
+      "steps": [
+        "Check each statement on its own: S1 (collinear iff triangle area is zero) is true, S5 (equal distances from (1,2) to the two lines) is true, S2 is false because the plain sum of the two line equations is only one member of the family of lines through the intersection point, S3 and S4 need a direct check.",
+        "For S3, subtracting the two equations gives 4x - 4k = 0, so x = k. Substituting into x^2 - 8x + 3k = 0 gives k^2 - 5k = 0, so k = 0 or k = 5, and both give exactly one common root. Of the answers offered, k = 5 is A2, so S3 maps to A2.",
+        "For S4, the slope at the vertex of a parabola is not always 0 (for example a parabola opening sideways has a vertical tangent at its vertex), so S4 is False and maps to A3. This makes S1 and S5 map to A1, S2 map to A3, and S3 map to A2, so each statement has exactly one image and the mapping is a function.",
+        "Option b is correct: S3 maps to A2 (k = 5) and S4 maps to A3 (False). Option e is correct: every element of S has exactly one image in A. Options a and c fail because S2 is false, not True, and option d fails because S3 gives k = 5, not k = 3."
+      ]
+    },
+    "ma1001-2022-t2-quiz1-na3-q2": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "Look at what the attachment contains: it lists notation for the sets R, Q, Z, N and the complement A^c, and it gives rules for the problem, such as N including 0 and rounding calculations to 2 decimal places.",
+        "Option b says the attachment is only for reference and not for evaluation. Nothing shown in the attachment says that, and its rounding rule is written to be applied when doing calculations, so it is not just background.",
+        "The attachment is described as useful data that is mentioned above, and it contains the notation and conventions needed to work with the question. So option a is the correct choice."
+      ]
     }
   }
 }

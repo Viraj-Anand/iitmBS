@@ -114,6 +114,54 @@
         "The notice asks the student to check the hall ticket and confirm that Diploma level Business Analytics is among the subjects registered. If it is, the student should go ahead and write this paper.",
         "So the answer is YES: the student should answer yes only when the hall ticket lists Diploma level Business Analytics. The NO option would apply only if the hall ticket lists a different subject, which the page cannot show."
       ]
+    },
+    "ms2002-2022-t3-quiz2-na-q260": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "c"
+      ],
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "Revenue is R = p × q, and its response to price is given by marginal revenue, MR = p(1 − 1/|ε|), where |ε| is the magnitude of price elasticity. The sign of MR tells us whether a price rise or a price cut increases revenue.",
+        "For inelastic demand (|ε| < 1), 1/|ε| is greater than 1, so MR is negative. Revenue therefore rises when price is raised, which means cutting price towards zero (option a) lowers revenue and is wrong, while raising prices (option c) is right.",
+        "For elastic demand (|ε| > 1), 1/|ε| is less than 1, so MR is positive. Revenue rises when price is cut, so raising prices (option d) is wrong. Option b is also wrong because the word 'only' is false: any price cut raises revenue, not just a cut to near zero.",
+        "Only option c is correct: for inelastic demand (ε < 1), revenue can be increased by simply increasing prices."
+      ]
+    },
+    "ms2002-2022-t3-quiz2-na-q254": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "Adjusted R-squared = 1 - (1 - R2)(n - 1)/(n - k - 1). Adding a variable raises adjusted R-squared only if the new variable adds more explanatory power than it costs in degrees of freedom, so compare the old and new adjusted values.",
+        "With the original 4 variables, n = 40 and R2 = 0.74: adjusted R2 = 1 - 0.26 x 39/35 = 1 - 0.2897 = 0.710. After adding the variable (k = 5), the adjusted R2 rises to 0.745.",
+        "The rise is consistent: with k = 5, 1 - R2new = 0.255 x 34/39 = 0.2223, so R2new = 0.7777, which is above 0.74 and below 1. So there is no calculation error, and option c is wrong.",
+        "Because adjusted R2 went up from about 0.710 to 0.745, the new explanatory variable adds real explanatory power, so it is significant. Option a (Yes) is the answer. Option b is wrong because a rise in adjusted R2 would not happen for an insignificant variable."
+      ]
+    },
+    "ms2002-2022-t3-quiz2-na-q255": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "Adjusted R-square = 1 - (1 - R^2)(n - 1)/(n - k - 1), where n is the number of observations and k the number of explanatory variables. Since R^2 is never negative, adjusted R-square can be negative, but only when R^2 is small enough relative to k.",
+        "Removing variables reduces k from 4 to at most 3, so with n = 40 the smallest possible adjusted R-square (taking R^2 = 0) is 1 - 39/(39 - k). For k = 1, 2, 3 this gives about -0.026, -0.054 and -0.083.",
+        "A value of -0.21 would need 39/(39 - k) = 1.21, which means k is about 6.8. That is more variables than the model ever had, so no valid model with 3 or fewer variables can give -0.21. The reported value is therefore a calculation or data error, and the answer is No."
+      ]
     }
   }
 }

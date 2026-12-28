@@ -241,6 +241,31 @@
         "The sign only describes what is on offer and how to get it: you ask for the sheets. It does not say that any particular person received sheets, and it does not say that anyone used or did not use graph sheets.",
         "So none of the three options is directly stated by the sign. The closest match is option a, since asking for the sheets is how one would get them, but this is a best guess rather than a fact the sign confirms."
       ]
+    },
+    "cs3003-2024-t2-endterm-an-q85": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a",
+        "b",
+        "c"
+      ],
+      "steps": [
+        "In a Rete net, a WME enters an alpha node when it passes that node's test, and a beta node joins tokens from its two inputs when their vin values match. A complete path to a terminal node (Luxury-Car, Minivan or Truck) gives a conflict-set entry of the form rule plus the WME timestamps.",
+        "Sorting the WMEs by their alpha tests: limit=2 holds for 102 and 104; limit=8 for 103; hp>=700 for 107; hp>=100 for 105, 106 and 107; hp<=300 for 106; hp>=300 for 105 and 107; hp<=500 for 105 and 106; bed=<x> for 101. Wheel WMEs 108 and 109 match no alpha node with a class test, so they never reach a terminal node.",
+        "Joining on vin: 104 (vin C3, limit 2) with 107 (vin C3, hp 900) reaches B1, giving Luxury-Car with 104,107. 103 (vin B2, limit 8) with 106 (vin B2, hp 250) reaches B2, giving Minivan with 103,106. 101 (vin A1, bed flat), 102 (vin A1, limit 2) and 105 (vin A1, hp 400) all share vin A1 and pass through the Truck join B3, giving Truck with 101,102,105.",
+        "The entry Minivan,103,106,108 is wrong because WME 108 (Wheel) never enters the net at any alpha node that feeds a rule. So the three entries that are in the conflict set are options a, b and c."
+      ]
+    },
+    "cs3003-2024-t2-endterm-an-q76": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "5",
+      "value": "4",
+      "steps": [
+        "The search tree only branches on edges among A, B, C and D, and the optimal tour is the leaf reached by the path a1, b1, d1, e1. A leaf is a complete tour, so the cities it visits are the cities in the instance.",
+        "That path fixes the edges AC, BD and AB, with a total cost of 282. Together these edges touch exactly the four cities A, B, C and D, and the remaining edge needed to close the tour is CD.",
+        "The tour A-B-D-C-A visits every city that appears anywhere in the tree, and it is a complete cycle using only those four cities. A fifth city would need edges such as DE and EC, which never appear in the tree, so the instance has 4 cities."
+      ]
     }
   }
 }

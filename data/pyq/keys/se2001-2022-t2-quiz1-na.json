@@ -224,6 +224,33 @@
         "Going through the commands: touch a leaves a unchanged. echo -n \"\" > b truncates b to empty, so b's text is lost. echo -n \"\" >> c appends nothing, so c keeps its text. cat a > d overwrites d with a copy of a's text, so d's text is replaced.",
         "Only a and c keep their original contents, so the files not modified are a and c."
       ]
+    },
+    "se2001-2022-t2-quiz1-na-q267": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "In a shell, $$ expands to the process ID of the current shell, and grep prints only the lines of its input that contain the given text.",
+        "Because the pattern is in double quotes, the shell replaces $$ with the shell's own PID before grep runs. The ps listing shows that the bash process has PID 64754, so grep searches for the text 64754.",
+        "Only one line of the ps output contains 64754, namely the bash line, so grep prints 64754 pts/3 00:00:00 bash."
+      ]
+    },
+    "se2001-2022-t2-quiz1-na-q264": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c"
+      ],
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "Read each option as a pattern: a quantifier like * or ? makes a separator optional, and + makes it required, while a plain hyphen or colon must appear exactly once.",
+        "The first two sample strings use the extended form with hyphens and colons (ending in +00:00 or Z), and the third uses the basic form with no separators (20220506T130056Z). Options a and c use * and ? on the separators, so they also accept the basic form and match all three strings, which rules them out.",
+        "Option b uses + on the separators, so it needs at least one hyphen or colon. That rejects the basic form, but it is an unnecessary and less precise way of writing the extended form.",
+        "Option d uses exact hyphens and colons with the Z or +00:00 suffix. It matches the two extended-format strings and rejects the basic-format string 20220506T130056Z, so it is the correct choice."
+      ]
     }
   }
 }

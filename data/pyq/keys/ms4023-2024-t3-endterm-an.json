@@ -311,6 +311,17 @@
         "Without x, the others y and z are assigned by value: y takes slot A (10 x 2 = 20) and z takes slot B (5 x 1 = 5), so the others' welfare would be 25. With x present, the others get only y in slot B (5 x 2 = 10).",
         "x's VCG payment is 25 - 10 = 15 in expected total, which is the price for slot A. This is 1.5 per click, since the click-through rate of slot A is 10. The answer is 15."
       ]
+    },
+    "ms4023-2024-t3-endterm-an-q372": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "5",
+      "value": "5",
+      "steps": [
+        "The VCG price paid by the advertiser in a slot is the externality that advertiser imposes: the welfare the other bidders would get without him, minus the welfare they get with him in the efficient allocation.",
+        "The efficient allocation gives slot a to x (3 x 10 = 30) and slot b to y (2 x 5 = 10). Without y, the best allocation gives slot a to x (30) and slot b to z (1 x 5 = 5), so the others' welfare is 35.",
+        "With y present, the others (x and z) get only x's 30 in slot a, since z gets nothing, so their welfare is 30. The VCG price for slot b is therefore 35 - 30 = 5."
+      ]
     }
   }
 }

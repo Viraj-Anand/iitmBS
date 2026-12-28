@@ -160,6 +160,15 @@
         "The blank C asks for the right-hand rejection boundary of T, which is the upper threshold written as 1 + c_R. The other options (100, 50, 1 - c_L, 0.975, 9.605) are either data values, probabilities, or the left threshold, so they do not fit this blank.",
         "So the rejection rule reads: reject H0 if T > 1 + c_R or T < 1 - c_L. Option (3), which is 1 + c_R, is therefore the correct entry for C."
       ]
+    },
+    "ma1004-2026-t2-endterm-fn-q20": {
+      "model": "claude-haiku-5-5",
+      "value": "6",
+      "steps": [
+        "For a right-tail critical value, the CDF evaluated at the threshold equals one minus the tail probability, since P(T > c) = 1 - F(c).",
+        "The two-sided test at the 5% level puts alpha/2 = 0.025 in the right tail, so the required CDF value is 1 - 0.025 = 0.975, not 0.025 or 0.5.",
+        "So the blank E, which is F_F(4,4)(1 + cR), equals 0.975, which is option 6."
+      ]
     }
   }
 }

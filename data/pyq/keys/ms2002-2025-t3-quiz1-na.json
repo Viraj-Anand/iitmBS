@@ -124,6 +124,35 @@
         "Because each row has only two columns, the expected values satisfy E_A + E_B = row total, so the statistic simplifies to the sum over days of d^2 x R / (E_A x E_B), where d = A - E_A and R is the day's total. Here E_A = R x 290 / 1233, which gives the chi-square as 5.5593 x sum of (d^2 / R).",
         "The values of d^2 / R are about 2.3098 (day 1), 0.0134 (day 2), 0.6609 (day 3), 1.7207 (day 4) and 1.1827 (day 5). They sum to about 5.8875, and multiplying by 5.5593 gives a chi-square value of about 32.73, which is the test statistic. The degrees of freedom are (5-1)(2-1) = 4."
       ]
+    },
+    "ms2002-2025-t3-quiz1-na-q222": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b",
+        "c"
+      ],
+      "optionIds": [
+        "a",
+        "c"
+      ],
+      "steps": [
+        "A distribution is symmetric when its shape is a mirror image about a central value, so its mean, median and mode coincide and the left and right tails match.",
+        "The standard normal distribution is symmetric about 0, and the uniform distribution is symmetric about the midpoint of its interval, so options a and c have this property.",
+        "The binomial distribution is symmetric only when p = 0.5, and the Poisson distribution is generally right-skewed (it is only approximately symmetric when the mean is large), so these are not symmetric in general and options b and d are excluded.",
+        "Therefore the symmetric distributions are the standard normal distribution and the uniform distribution, options a and c."
+      ]
+    },
+    "ms2002-2025-t3-quiz1-na-q230": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "1",
+      "value": "1.00",
+      "steps": [
+        "Each term is one sample point, so there are 6 observations. Under the uniform assumption on [4, 75] with 6 bins of equal area, each bin has probability 1/6, so the expected count in any bin is 6 × (1/6).",
+        "Bin-2 covers the second equal-probability interval, and this probability is 1/6 regardless of the bin's exact width (about 15.83 to 27.67), so the expected frequency is 6 × 1/6 = 1.00."
+      ]
     }
   }
 }

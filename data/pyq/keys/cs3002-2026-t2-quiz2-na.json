@@ -209,6 +209,21 @@
         "The rule-based invalid classes are: Doctoral Part-Time (not allowed), an invalid academic level (any value other than the three given), and an invalid enrollment type (any value other than Full-Time or Part-Time). That gives 3 more classes.",
         "Adding the 5 valid classes and the 3 invalid classes gives 8 equivalence classes in total, so option b (8) is correct."
       ]
+    },
+    "cs3002-2026-t2-quiz2-na-q12": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "The number of linearly independent paths in a control flow graph equals its cyclomatic complexity, V(G) = E - N + 2, where E is the number of edges and N the number of vertices.",
+        "The given edge set has 9 edges: (1,2), (1,5), (2,3), (2,6), (3,4), (4,2), (5,5), (5,7), (6,7). There are 7 vertices, so V(G) = 9 - 7 + 2 = 4.",
+        "The 4 independent paths are 1-5-7, 1-2-6-7, 1-2-3-4-2-6-7 and 1-5-5-7 (using the self-loop on vertex 5), so the answer is 4, which is option b."
+      ]
     }
   }
 }

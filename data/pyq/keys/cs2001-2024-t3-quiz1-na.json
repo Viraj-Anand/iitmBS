@@ -141,6 +141,33 @@
         "The physical level matches description B, which says how data is actually stored on physical storage media. The option that pairs 1 with A (schema and relationships) is wrong, because that describes the logical level.",
         "The logical level matches description A, which defines the database schema and relationships between tables. The view level matches description C, which gives different perspectives tailored to user needs, so the correct pairing is 1-B, 2-A, 3-C."
       ]
+    },
+    "cs2001-2024-t3-quiz1-na-q93": {
+      "model": "claude-haiku-5-5",
+      "value": "2",
+      "steps": [
+        "The expression selects Fiction books, joins them with the author named Jane Austen on AuthorID, and then projects the Title column. Projection in relational algebra removes duplicate rows, so the count is the number of distinct titles in the join result.",
+        "The Fiction books are BookID 2 (Pride and Prejudice, AuthorID 103), BookID 3 (The Great Gatsby, AuthorID 104) and BookID 5 (The Catcher in the Rye, AuthorID 103).",
+        "Jane Austen is AuthorID 103, so the join keeps only books 2 and 5. The Great Gatsby is dropped because its author is Herman Melville.",
+        "The two surviving titles, Pride and Prejudice and The Catcher in the Rye, are different, so the projection keeps both. The answer is 2."
+      ]
+    },
+    "cs2001-2024-t3-quiz1-na-q98": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "c"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "The SQL query returns the names of players whose team_id matches the team_id of the team named 'BCCI', so the output must be the player's name (Virat and Rohit) and nothing else.",
+        "Option a is wrong because its output variable x is never tied to any player's name, so x is unconstrained. Option d is wrong because it outputs b, which is the team name fixed to 'BCCI', not player names.",
+        "Option c looks right in its join condition (a = m links team_id), but its output o is rebound by the inner existential quantifier ∃m, n, o, p, so the head variable o is never linked to the player's name. It therefore does not return player names.",
+        "Option b joins players and team on team_id, restricts to team name 'BCCI', and requires x.name = p.name, so it returns exactly the player names that the SQL query returns. Only option b is equivalent."
+      ]
     }
   }
 }

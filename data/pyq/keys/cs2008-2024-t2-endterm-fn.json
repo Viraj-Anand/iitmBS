@@ -283,6 +283,21 @@
         "LinearRegression is impacted when it is trained by gradient descent or with Ridge/Lasso regularisation, since the penalty and the convergence speed depend on feature scale. So it may be impacted.",
         "DecisionTree splits each feature by thresholds, and rescaling a feature does not change the ordering of its values, so the tree is unchanged. Naive Bayes estimates per-class statistics for each feature, which are not changed in a way that affects the predicted class by a rescaling. So the correct options are LinearRegression and SVM."
       ]
+    },
+    "cs2008-2024-t2-endterm-fn-q310": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b"
+      ],
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "Agglomerative clustering is bottom-up: every point starts as its own cluster and the closest pair of clusters is merged at each step, with no separate outlier-detection stage. So the question is what happens to a point that is far from all others.",
+        "Such a point is not ignored or removed, because every point takes part in the merging. It also does not get assigned to a neighbouring cluster on purpose the way a nearest-centroid rule would do; it simply stays as a singleton cluster until the merge distance becomes large enough that it is joined to something.",
+        "Therefore outliers tend to end up as separate small clusters (singletons) that are merged last, which is why the option saying agglomerative clustering creates separate clusters for outliers is the correct one."
+      ]
     }
   }
 }

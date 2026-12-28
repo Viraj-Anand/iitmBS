@@ -108,6 +108,37 @@
         "Predictions x1 - 2 x2 are 4-2 = 2, 2-16 = -14, 1-8 = -7 and 3-4 = -1. They equal the labels in every row.",
         "All four errors are 0, so the mean squared error is 0."
       ]
+    },
+    "cs2007-2025-t2-quiz1-an-q134": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "b",
+        "d",
+        "e"
+      ],
+      "steps": [
+        "Recall that both EM and Lloyd's (k-means) are iterative methods that only guarantee a local optimum of their objective, so a statement claiming a global optimum is false for EM, and any claim that initialization never matters is false for EM.",
+        "Lloyd's algorithm alternates assignment and centroid update steps, and each step never increases the objective, so it converges to a local optimum (true). EM also converges only to a local optimum, so the claim that EM reaches a global optimum (option a) is false.",
+        "Option c is false because EM's final clusters depend on its starting parameters, since different initial means or covariances can lead to different local optima. Option d is true because a poor choice of initial centroids can force Lloyd's algorithm to take more iterations to settle.",
+        "Option e is true because Lloyd's algorithm requires k to be fixed in advance, and the clustering it produces changes directly with the choice of k. So the correct options are b, d and e."
+      ]
+    },
+    "cs2007-2025-t2-quiz1-an-q135": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "d"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "Linear regression with squared error has a convex loss surface, so it has no local minima that are not also global minima. Gradient descent with a suitable learning rate therefore converges to the global minimum, which makes the first option true.",
+        "The second option is false for the same reason: a convex loss cannot have a local minimum that is not global, so gradient descent cannot get stuck at one.",
+        "Stochastic gradient descent updates on one example (or a mini-batch) at a time, so with a fixed learning rate its iterates keep fluctuating around the minimum rather than being guaranteed to settle exactly at the global minimum. The third option is therefore false.",
+        "The fourth option is misleading because it talks about converging to a local minimum, which does not arise separately in linear regression. Stochastic gradient descent is also usually not faster in iterations, since its per-step noise typically needs more steps, so the comparison does not make the statement true. Only the first option holds."
+      ]
     }
   }
 }

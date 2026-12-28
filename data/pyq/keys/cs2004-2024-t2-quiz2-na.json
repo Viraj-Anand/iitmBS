@@ -166,6 +166,17 @@
         "The mean of (1,1,1), (0,2,0) and (2,0,2) is (1,1,1). The centred points are (0,0,0), (-1,1,-1) and (1,-1,1), so all the spread lies along the line through (1,-1,1).",
         "Normalising (1,-1,1) gives (1/√3, -1/√3, 1/√3), which is option d. Option a has the wrong sign pattern (1,-1,-1), and options b and c have a zero third component, so they are not parallel to the spread direction."
       ]
+    },
+    "cs2004-2024-t2-quiz2-na-q62": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "Centre the data first: the mean of (1,1,1), (0,2,0) and (2,0,2) is (1,1,1), so the centred points are (0,0,0), (-1,1,-1) and (1,-1,1).",
+        "The centred scatter matrix is 2uu^T with u = (1,-1,1), so the only principal direction is u/√3 and the projected points are the mean plus the centred coordinate times that direction. This gives x̃1 = (1,1,1), x̃2 = (0,2,0), x̃3 = (2,0,2), with scalar coordinates 0, -√3 and √3 along the principal direction.",
+        "None of the four options matches these projections. Their vectors are not collinear and their pairwise distances do not match the projected distances, so no option is correct and the closest guess is option d."
+      ]
     }
   }
 }

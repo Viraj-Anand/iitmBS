@@ -179,6 +179,17 @@
         "Option e is true because a DFS tree of a connected graph has exactly V - 1 tree edges, whatever order the vertices are visited in. Option d is false because DFS does not give shortest paths in unweighted graphs; BFS does that.",
         "The true statements are a, b, c and e."
       ]
+    },
+    "cs2002-2023-t1-quiz1-na-q98": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "5",
+      "value": "5",
+      "steps": [
+        "Linear probing places a key at its home index (key mod 8). If that slot is taken, it tries the next index, then the next, wrapping around from 7 to 0, until it finds a free bucket.",
+        "Insert the first five keys in order. 91 mod 8 = 3, so 91 goes to bucket 3. 27 mod 8 = 3 is taken, so it goes to bucket 4. 16 mod 8 = 0, so it goes to bucket 0. 64 mod 8 = 0 is taken, so it goes to bucket 1. 41 mod 8 = 1 is taken, then bucket 2 is free, so 41 goes to bucket 2.",
+        "Now buckets 0 to 4 hold 16, 64, 41, 91, 27, and buckets 5, 6, 7 are empty. The key 160 has home index 160 mod 8 = 0, which is taken, and probing moves through buckets 1, 2, 3 and 4, all occupied. The first free bucket is 5, so 160 is stored in location 5."
+      ]
     }
   }
 }

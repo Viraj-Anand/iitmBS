@@ -150,6 +150,22 @@
         "The option that keeps the elif chain and replaces the final else with 'elif T > 30' (third option) is equivalent, since the last condition is exactly what remains after the earlier ones fail.",
         "The option with plain ifs followed by a final else (second option) is not equivalent: for T = 10 it prints 'freezing' and then also 'hot', because the else is attached only to the last if. The option with 'else T > 30' (fourth option) is a syntax error, so it cannot match the original output."
       ]
+    },
+    "cs1002-2022-t3-quiz1-fn-q101": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "d"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "The sentence must be read with input(), split into words, and the words printed from last to first, with the first word printed last. For the example, the words are i, know, how, to, code, in, python, so n = 7 and the valid loop indices are 6 down to 1 for the words, followed by word 0.",
+        "Option a reads the input and uses range(n - 1, 0, -1), which visits indices 6, 5, 4, 3, 2, 1. It prints python, in, code, to, how, know, each followed by a space, then print(words[0]) adds i. The output is \"python in code to how know i\", which matches.",
+        "Option b uses range(n - 1, -2, -1), which also visits index 0 and then index -1. That prints an extra \"i \" and \"python \" at the front, so the output is wrong. Option c uses range(n - 1, -1, -1), which prints the first word i again at the end, giving \"... know i i\". Option d never calls input(), so sentence is undefined and the program fails with a NameError."
+      ]
     }
   }
 }

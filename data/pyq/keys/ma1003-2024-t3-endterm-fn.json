@@ -284,6 +284,47 @@
         "The denominator x^2 + y^2 - 1 is zero exactly on the unit circle x^2 + y^2 = 1, so f cannot be evaluated there and those points must be removed from the domain.",
         "Every other point of R^2, including the origin where f(0,0) = -1 and all points outside the circle, gives a valid value. So the largest domain is {(x, y) in R^2 | x^2 + y^2 != 1}, which is option c. Option a wrongly keeps the circle, option b wrongly removes the origin, and option d is too small because it drops the points outside the circle."
       ]
+    },
+    "ma1003-2024-t3-endterm-fn-q87": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "The columns of A are vectors in R^2, so they span R^2 exactly when at least two of them are linearly independent, i.e. when some 2x2 minor of A is nonzero for every value of k.",
+        "The three 2x2 minors are: columns 1 and 2 give 3k - 1, columns 2 and 3 give 1 + k, and columns 1 and 3 give 5 - 3k. Each vanishes for a different value of k (1/3, -1, 5/3), so no single k makes all three zero.",
+        "Hence for every real k at least one minor is nonzero, the rank of A is 2, and the columns span R^2. The statement is TRUE."
+      ]
+    },
+    "ma1003-2024-t3-endterm-fn-q108": {
+      "model": "claude-haiku-5-5",
+      "value": "10",
+      "steps": [
+        "The tangent line to the graph of f at the point (2, -1, f(2,-1)) in a direction u = (u1, u2) is the line (2, -1, f(2,-1)) + t(u1, u2, D_u f(2,-1)), where D_u f = f_x·u1 + f_y·u2 is the directional derivative.",
+        "At (2, -1): f = -8 + 2 + 4 + 1 = -1, f_x = 3x^2y + y^2 + 2 = -9, and f_y = x^3 + 2xy + 2y = 2. With u = (-1/√2, 1/√2), D_u f = 9/√2 + 2/√2 = 11/√2.",
+        "The x-coordinate 1 requires 2 - t/√2 = 1, so t = √2. Then y = -1 + t/√2 = 0, which gives a = 0, and the height is b = f(2,-1) + t·D_u f = -1 + √2·(11/√2) = 10."
+      ]
+    },
+    "ma1003-2024-t3-endterm-fn-q107": {
+      "model": "claude-haiku-5-5",
+      "value": "0",
+      "steps": [
+        "Parametrise the tangent line to the graph of f at the point (2, -1) in the direction u = (-1/√2, 1/√2). Its x and y coordinates are 2 - t/√2 and -1 + t/√2 for a real parameter t, and the point (1, a, b) must match these coordinates for some t.",
+        "Set the x-coordinate equal to 1: 2 - t/√2 = 1 gives t = √2. Substituting into the y-coordinate gives a = -1 + (√2)/√2 = -1 + 1 = 0.",
+        "As a check, f(2, -1) = -8 + 2 + 4 + 1 = -1 and the directional derivative in direction u is (-9)(-1/√2) + 2(1/√2) = 11/√2, so the height at t = √2 is b = -1 + 11 = 10. The point (1, 0, 10) lies on the line, so the value of a is 0."
+      ]
+    },
+    "ma1003-2024-t3-endterm-fn-q88": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "A 2 by 3 matrix has rank 1 exactly when its rows are proportional, which is equivalent to every 2 by 2 minor being zero (and A not being the zero matrix).",
+        "Take the 2 by 2 minor from columns 1 and 2: 3k - 1. It is zero only when k = 1/3. Take the minor from columns 1 and 3: 3(1 - k) - (-2)(1) = 5 - 3k. It is zero only when k = 5/3.",
+        "No single value of k makes both minors zero, since 1/3 is not equal to 5/3. So for every real k, A has a nonzero 2 by 2 minor and its rank is at least 2 (and at most 2, since there are only 2 rows).",
+        "So the rank of A is 2 for every real k and is never 1. The statement that the rank is 1 for some k is FALSE, which is option b."
+      ]
     }
   }
 }

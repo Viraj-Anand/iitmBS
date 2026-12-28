@@ -91,6 +91,33 @@
         "The residuals (actual minus predicted) are 2, -3, 2, -3 and 0, so their squares are 4, 9, 4, 9 and 0.",
         "Adding the squared residuals gives SSE = 4 + 9 + 4 + 9 + 0 = 26."
       ]
+    },
+    "ma1001-2023-t1-quiz1-na-q68": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a",
+        "b",
+        "d"
+      ],
+      "steps": [
+        "A polynomial of degree n has at most n - 1 turning points, so counting the turning points on the graph gives a lower bound on the degree, and the behaviour at both ends shows whether the degree is even or odd.",
+        "Reading the graph from left to right, the curve has 9 turning points: minima near x = -3.5, -2.2 and 1.6 region, maxima near x = -2.7, 0 (at the origin) and 2.5 region, and further minima and maxima on the right. Since 9 turning points need degree at least 10, option a is correct and option c (exactly 8 turning points) is wrong.",
+        "Both ends of the graph point upward (p(x) goes to +infinity as x goes to both -infinity and +infinity), so the degree is even, which makes option b correct.",
+        "At the origin the curve touches the x-axis from below and turns back, so the zero there has even multiplicity, for example 2. A negative root where the graph also touches the axis can have the same even multiplicity, so option d can be correct."
+      ]
+    },
+    "ma1001-2023-t1-quiz1-na-q65": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a",
+        "d"
+      ],
+      "steps": [
+        "The graph is an upward-opening parabola, so its leading coefficient must be positive. Its vertex lies to the right of the y-axis and below the x-axis, it crosses the x-axis at two positive points, and it crosses the y-axis above the origin. A candidate must match all of these features.",
+        "Option b, x^2 + 10x - 21 = (x + 7)(x - 3), has its vertex at x = -5 and a y-intercept of -21. Both contradict the figure, so it is rejected.",
+        "Option c, 2x^2 + 8x + 4, has its vertex at x = -2, which is left of the y-axis, and its roots are both negative. This contradicts the figure, so it is rejected.",
+        "Option a, x^2 - 8x + 12 = (x - 2)(x - 6), has vertex at x = 4 with value -4, roots 2 and 6, and y-intercept 12. Option d, x^2 - 6x + 4, has vertex at x = 3 with value -5, roots 3 ± √5 (both positive), and y-intercept 4. Both match the described shape, so both fit the graph."
+      ]
     }
   }
 }

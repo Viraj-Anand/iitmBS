@@ -127,6 +127,30 @@
         "Option c uses two flags, C for the page test and D for the year test, both computed on the same row X. It increments only when C and D are both True, which is the same logic as option a, so it is correct.",
         "Option b uses or, so it would count books that fail one of the conditions, and option d uses C or D for the same reason. Both are wrong. The answer is a and c."
       ]
+    },
+    "cs1001-2025-t2-quiz2-na-q110": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "Look at the purpose of the data attachment: the tables (Scores, Words, Library, Olympics, Shopping Bills) are provided so that the questions in this set can be answered from them.",
+        "Option b says the attachment is only for reference and not for evaluation. That is wrong, because the questions are built on these datasets and the answers depend on reading values from them.",
+        "So the statement that fits is option a, that useful data has been mentioned above. The datasets are the data needed to work out the answers."
+      ]
+    },
+    "cs1001-2025-t2-quiz2-na-q119": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a",
+        "c"
+      ],
+      "steps": [
+        "Work through the loop: wList collects the part of speech of each row's word, and whenever a word ends with a full stop, doSomething counts the nouns in wList (the words of the current sentence), stores that in A, and then B keeps the largest such count seen so far.",
+        "After each sentence ends, wList is appended to sList and then reset to an empty list, so wList never holds the parts of speech of all words in the dataset and only holds the words after the last full stop.",
+        "So at the end, B is the maximum number of nouns found in any single sentence, which makes the first option correct. A holds the noun count of the most recently completed sentence, which is a particular sentence, so the third option is also correct.",
+        "The second option is wrong because wList does not keep all words, and the fourth option is wrong because wList is emptied after the last full stop, so it does not hold the last sentence's parts of speech."
+      ]
     }
   }
 }

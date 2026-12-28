@@ -326,6 +326,63 @@
         "The route is '/employee', so a URL handled by this view must have the path /employee. Option a has no /employee path, so it goes to the root and does not reach this view. Options b and d put values in the path (like /HR/101/manager), which Flask does not map to this route, so they fail with a 404.",
         "The view reads info['dept'], info['id'] and info['role'] from the query string. Option c, http://127.0.0.1:5000/employee?dept=HR&id=101&role=manager, has path /employee and all three keys, so the controller handles it correctly. The answer is option c."
       ]
+    },
+    "cs2003-2024-t3-endterm-fn-q189": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "In Jinja2, a block wrapped in {% if name %} is only rendered when the variable name is passed to render() and is truthy; an undefined variable counts as false.",
+        "The query returns the two food rows, Palm Oil and Butter, so the loop would print a list item for each pro_name and section, giving Palm Oil, food, Butter and food.",
+        "But render() is called only with products=products and never with result, so the if block is skipped and the rendered string is only whitespace. The terminal therefore shows an empty line, which matches none of the four options.",
+        "Option d is the closest match: it is the output you would get if result were truthy, and the list structure is the same. It is the best choice available, but the strict answer is blank output."
+      ]
+    },
+    "cs2003-2024-t3-endterm-fn-q205": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b"
+      ],
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "Flask matches a URL against its route patterns using the path only, so the part after the question mark (the query string) is not used to pick the route.",
+        "The only route is \"/<genre>\", which needs a non-empty path segment after the slash. The requested URL http://127.0.0.1:5000?genre=action has the path \"/\" with the query string genre=action, so no route matches and Flask shows a 404 Not Found page.",
+        "The list [\"Spider man1\", \"Batman\"] would only appear for http://127.0.0.1:5000/action, which is a different URL. Option a, [5, 3], and option c, [\"Sam Raimi\", \"Matt Reeves\"], are not returned by doSomething at all, since it returns movie names. So none of the listed outputs is shown, and the answer is the last option."
+      ]
+    },
+    "cs2003-2024-t3-endterm-fn-q204": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "The route \"/<genre>\" captures whatever follows the slash in the URL, and doSomething(g) returns the list of movie names whose first field (the genre) equals g.",
+        "For /thriller, the genre is \"thriller\", and the only movie with that genre is Joker (its record is [\"thriller\", 4, \"Todd Philips\"]), so the page shows [Joker]. The /action URL would show Spider man1 and Batman, and /comedy would show only Ted, so both are wrong.",
+        "The URL with ?genre=thriller puts the value in a query string, not in the path, so it does not match \"/<genre>\" and gives a 404 at the root path. Therefore only http://127.0.0.1:5000/thriller displays [Joker]."
+      ]
+    },
+    "cs2003-2024-t3-endterm-fn-q208": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b"
+      ],
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "Look at the order of operations inside the post method: the code loops through items and checks whether an item with the same name already exists, and only after that does it read the JSON body and access data['price'].",
+        "When the name already exists, item_exists becomes True and the method returns immediately with make_response(jsonify({'message': 'Item already exists'}), 400). The line data['price'] is never reached, so the missing price field causes no error.",
+        "So the server returns a 400 status code with the message \"Item already exists\". Option c is correct. Option a is wrong because the item is not added and no 201 is returned, option b is wrong because no KeyError is raised, and option d is wrong because the code never returns a 404 for a POST."
+      ]
     }
   }
 }

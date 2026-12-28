@@ -282,6 +282,32 @@
         "The procedure returns C = 0 only when the letters of the word strictly alternate between vowel and consonant. Any adjacent pair of two vowels or two consonants sets C to 1.",
         "The main loop adds 1 to wordCount only when checkSomething(X) == 0, so wordCount counts the words whose letters alternate between vowels and consonants. Equivalently, these are the words with no two vowels and no two consonants next to each other, which is option d."
       ]
+    },
+    "cs1001-2022-t2-endterm-fn-q2": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "The attached tables (Scores, Words, Library, Olympics and the Shopping Bills cards) are sample datasets with records and fields, meant to be read and processed to answer questions.",
+        "Option b claims the attachment is only for reference and is never used for evaluation. That is wrong, because the data is the input the questions are built on and must be used to derive answers.",
+        "Option a says useful data has been mentioned above. That is correct: the tables above contain the data needed for the evaluation, so it is the option to choose."
+      ]
+    },
+    "cs1001-2022-t2-endterm-fn-q20": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "The dictionary itemD is built by updateDict, which creates one entry per shop name (Y.ShopName) and, inside it, one entry per item (A.Item) holding the sum of A.Cost for that item across the bills of that shop.",
+        "In the main loop, i runs over the keys of itemD, so i is a shop name, and j runs over the keys of itemD[i], so j is an item name within that shop.",
+        "So itemD[i][j] is the accumulated cost of item j in shop i. Option d says exactly this: the cost of itemj in shopi. Option a and option b swap the roles of item and shop, and option c also swaps them, so they are wrong."
+      ]
     }
   }
 }

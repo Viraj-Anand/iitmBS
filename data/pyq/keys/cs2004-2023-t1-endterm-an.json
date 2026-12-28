@@ -13,13 +13,18 @@
       ]
     },
     "cs2004-2023-t1-endterm-an-q425": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c"
+      ],
       "optionIds": [
         "b"
       ],
       "steps": [
-        "The utility is the product of the two quantities, so the objective is to maximize xy.",
-        "The budget is 200 and the prices are 3 and 4, so the constraint is 3x + 4y = 200.",
-        "Maximizing the sum, or putting a minus sign in the budget, does not match the statement."
+        "A consumer maximizes utility subject to a budget constraint: the utility function is the objective, and total spending on the goods must equal the budget.",
+        "The utility is the product of x and y, so the objective is to maximize xy. Spending is Rs.3 per unit of x and Rs.4 per unit of y, so total spending is 3x + 4y, which must equal the budget of Rs.200.",
+        "Options a and d use x + y, which is not the utility function. Options c and d use 3x - 4y, which subtracts spending on y instead of adding it. Only option b has the product xy with the constraint 3x + 4y = 200, so option b is correct."
       ]
     },
     "cs2004-2023-t1-endterm-an-q414": {
@@ -121,6 +126,24 @@
         "Each response is 0 or 1, so by the hint the variance is at most (1 - 0)^2 / 4 = 1/4.",
         "We need (1/4)/(n * 0.0001) <= 0.05, that is 2500/n <= 0.05.",
         "So n >= 2500/0.05 = 50000. The minimum number of voters is 50000."
+      ]
+    },
+    "cs2004-2023-t1-endterm-an-q418": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b",
+        "c"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "Recall that a square matrix is invertible exactly when its determinant is nonzero, and that the determinant equals the product of the eigenvalues, so a zero eigenvalue forces the determinant to be zero.",
+        "Option a is correct: if 0 is an eigenvalue, the determinant is 0, so the matrix cannot be invertible. Option b is wrong: the matrix [[0, 1], [0, 0]] has all eigenvalues equal to 0 but is not the zero matrix.",
+        "Option c is wrong: eigenvalues of A are not simply squared. If A = diag(3, 1), then 3 is an eigenvalue but 9 is not, since the eigenvalues of A^2 are squared, not those of A. Option d is wrong: the rotation matrix [[0, -1], [1, 0]] has eigenvalues plus or minus i, which are not real, so it has no real eigenvectors.",
+        "Only option a is correct."
       ]
     }
   }

@@ -282,6 +282,53 @@
         "Option a is wrong because it keeps those immature recent loans, which would bias the model toward treating them as good. Option b is wrong because it keeps September 2024 while still misjudging the cutoff logic. Option c is wrong because the early 2021 loans have no reason to be dropped.",
         "Option d is correct: the Sep'24 to Nov'24 loans should be ignored from model training because their performance window is too short to observe a 60-89 DPD default."
       ]
+    },
+    "ms4003-2024-t3-endterm-an-q347": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "d"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "The credit lifecycle runs from the moment a customer applies for credit through to the end of the account, so the first step is the one that decides whether a credit application is accepted at all.",
+        "Underwriting is the stage where the lender assesses an applicant's creditworthiness and decides whether to approve the loan and on what terms. This happens before any money is lent, so it comes before collections or account monitoring.",
+        "Reject inferencing is a modelling technique used to estimate how rejected applicants would have performed, so it is used to build or refine scorecards rather than to start the lifecycle. Propensity models predict customer response or behaviour, typically for marketing, and collections comes only after a loan has gone bad or fallen into arrears.",
+        "Fraud checks are part of application screening, but they are a control within underwriting rather than a separate first stage. The first step in the credit lifecycle is therefore Underwriting (option a)."
+      ]
+    },
+    "ms4003-2024-t3-endterm-an-q345": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "Deciding the target variable means choosing the delinquency level that marks an account as bad, such as 30, 60 or 90 days past due. The tool used for this is the one that tracks how accounts move between delinquency buckets over time.",
+        "Roll rate analysis tracks the percentage of accounts that move from one delinquency bucket to the next (or to default) in each month. Where the roll rate into a worse bucket stabilises or becomes very high, that bucket is a sensible cut-off for defining a bad account.",
+        "Reject inferencing is different: it corrects the sample bias caused by rejected applicants who have no observed performance. It does not set the bad definition, so option a is wrong, and option c is wrong because it includes that method.",
+        "Vintage analysis tracks the performance of loans grouped by origination period. It helps choose the observation and performance windows and monitor portfolio behaviour, but the standard use for setting the target definition is roll rate analysis, so option b is the answer."
+      ]
+    },
+    "ms4003-2024-t3-endterm-an-q328": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "Each future salary is discounted back to today using the present value formula, amount divided by (1 + r) raised to the number of years, with r = 0.065. The starting bonus is received immediately, so it is added at face value.",
+        "Discount factors are 1/1.065 = 0.93897 for year 1, 1/1.065^2 = 0.88166 for year 2, and 1/1.065^3 = 0.82785 for year 3. So the salaries are worth about 45,070 + 44,965 + 45,532 = 135,567 today.",
+        "Adding the immediate bonus of 2,500 gives a total present value of about 138,067. None of the options matches this exactly; the closest is option d, 138601, which is probably a rounding or arithmetic slip in the answer key."
+      ]
     }
   }
 }

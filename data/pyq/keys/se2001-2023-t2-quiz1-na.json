@@ -160,6 +160,17 @@
         "The line touch mydir/subdir/file3.txt puts a file inside mydir/subdir, so subdir is not empty when rmdir mydir/subdir runs.",
         "rmdir therefore fails with a 'Directory not empty' error and returns a non-zero exit code, so the script exits with a non-zero code. The option claiming the directory is removed or files are deleted is wrong, because rmdir never deletes files."
       ]
+    },
+    "se2001-2023-t2-quiz1-na-q237": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "Variables set inside a subshell, written as ( ... ), exist only in that subshell and do not change the variables of the parent shell. The same holds for a background job started with &.",
+        "In the parent script, my_var is set to \"Sunrise\" on the line before the parentheses, and nothing in the parent changes it afterwards. The assignments my_var=\"Sun_rise\" and my_var=\"Sun@set\" happen only inside the nested subshells.",
+        "The disown and wait commands only manage background jobs and do not restore or alter variable values. The echo on the last line uses the parent's my_var, which is still \"Sunrise\", so the answer is Sunrise (option a), not Sun_rise, Sun@rise or Sun@set."
+      ]
     }
   }
 }

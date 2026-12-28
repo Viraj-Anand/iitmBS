@@ -56,13 +56,18 @@
       ]
     },
     "cs2001-2023-t3-quiz2-an-q86": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "d"
+      ],
       "optionIds": [
         "c"
       ],
       "steps": [
-        "Issue_Discussed is not an attribute of Country, so it must leave the Country table.",
-        "Issues belong to participants, so the new issue table should reference Participants.",
-        "Putting a participant key into Country, or linking issues to both tables, is extra and does not fix 3NF."
+        "Work out the key of the original relation. Issue_Discussed is not determined by any functional dependency, so the candidate key is (Participant_ID, Issue_Discussed), and any attribute that depends on only part of this key, or on a non-key attribute, breaks the normal forms.",
+        "In Table 2, Country(Participant_Country, Country_Leader_Name, Country_GDP, Issue_Discussed), the dependency Participant_Country → Country_Leader_Name, Country_GDP depends on only part of the key (Participant_Country, Issue_Discussed). Removing Issue_Discussed from this table leaves Country(Participant_Country, Country_Leader_Name, Country_GDP) with Participant_Country as its key, so the leftover table has no partial or transitive dependencies.",
+        "The issues then go into their own table, which is linked to the Participants table through a foreign key. That keeps each fact stored once and each non-key attribute depending only on its key. Options a and b are garbled or merge the wrong tables, and option d links the issues to the Country table as well, which is unnecessary, so option c is the change that gives 3NF."
       ]
     },
     "cs2001-2023-t3-quiz2-an-q87": {

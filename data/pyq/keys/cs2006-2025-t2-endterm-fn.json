@@ -373,6 +373,21 @@
         "From const { name, city, ...otherInfo } = user, name becomes 'Alice', city becomes 'Boston', and otherInfo holds the remaining keys, which are age: 25 and country: 'USA'. So the second console.log prints { age: 25, country: 'USA' }.",
         "In newUser, the key name gives 'Alice', location: city gives location: 'Boston' (there is no city key in newUser because city was only a variable), and the spread of otherInfo adds age: 25 and country: 'USA'. So the third console.log prints { name: 'Alice', location: 'Boston', age: 25, country: 'USA' }, and the first line is Alice. This matches option a, while options b and c wrongly keep a city key and option d wrongly prints undefined."
       ]
+    },
+    "cs2006-2025-t2-endterm-fn-q150": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "Flask-Security decides how to store passwords from the SECURITY_PASSWORD_HASH and SECURITY_PASSWORD_SALT settings, not from the CSRF or SECRET_KEY settings.",
+        "The config sets SECURITY_PASSWORD_HASH = \"bcrypt\" and SECURITY_PASSWORD_SALT = \"this-is-a-salt-key\", so the registration password \"mypassword123\" is hashed with bcrypt using that salt before it is saved.",
+        "The statement that the password is stored in plain text is wrong because WTF_CSRF_ENABLED only controls CSRF protection on forms. The SHA-256 statement is wrong because a hashing method is configured (bcrypt). The encryption-into-session statement is wrong because passwords are hashed and written to the database, not kept in the session."
+      ]
     }
   }
 }

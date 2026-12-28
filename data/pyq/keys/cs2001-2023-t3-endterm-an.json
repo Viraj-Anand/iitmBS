@@ -194,6 +194,49 @@
         "Matching departments are Comp. Sci. (65000), Finance (90000), Music (40000), Physics (87000) and Elec. Eng. (80000). History and Biology have no lowercase 'c', so they are excluded.",
         "Sorted by salary in descending order, the list is 90000, 87000, 80000, 65000, 40000. fetchmany(1) takes only the first row, so the loop runs once and prints that salary, 90000."
       ]
+    },
+    "cs2001-2023-t3-endterm-an-q20": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "Recall how the three RAID-style schemes work: bit-interleaved parity stores one parity bit per group of data bits on a parity disk, block-level striping spreads consecutive blocks across disks, and block-interleaved parity keeps all parity blocks on one dedicated disk.",
+        "S1 is true: with bit-interleaved parity, the failed disk is known, so a single parity bit is enough to reconstruct (correct) the lost bit, not just detect the error. S3 is true: block-interleaved parity keeps the whole parity block on a separate dedicated disk.",
+        "S2 is the flawed one: the standard striping rule places block i on disk (i mod N) + 1 when disks are numbered from 1, so the statement as written (i mod N) does not match the standard mapping. Thus S2 is false.",
+        "S1 and S3 are true and S2 is false, which matches option a."
+      ]
+    },
+    "cs2001-2023-t3-endterm-an-q17": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "4",
+      "value": "20",
+      "steps": [
+        "A schedule is conflict serializable exactly when its precedence graph is acyclic, and the conflict-equivalent serial schedules are the topological orders of that graph. So first find the conflicting pairs of operations on the same item, where at least one is a write and the two come from different transactions.",
+        "In S, R1(A) comes before W3(A), giving T1 before T3. R1(C) comes before W4(C), giving T1 before T4. W4(D) comes before W3(D), giving T4 before T3. W3(B) has no conflicting partner, and T2 and T5 have no operations at all.",
+        "The precedence graph has edges T1 to T3, T1 to T4 and T4 to T3. It has no cycle, so S is conflict serializable, and the only order of T1, T3, T4 that works is T1, T4, T3.",
+        "T2 and T5 have no operations, so they can be placed anywhere in a serial order without changing conflicts. Counting all 5! = 120 serial orders of T1 to T5 and keeping only those where T1, T4, T3 appear in that relative order gives 120 / 3! = 20 conflict-equivalent serial schedules."
+      ]
+    },
+    "cs2001-2023-t3-endterm-an-q18": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "c"
+      ],
+      "optionIds": [
+        "a",
+        "b",
+        "c"
+      ],
+      "steps": [
+        "In an ER diagram, an arrow from a relationship to an entity means that each instance of the other side relates to at most one instance of that entity, and a double line means total participation. Use these rules to read the Advisor and Has relationships.",
+        "The Advisor relationship is many-to-one (arrow at Managers) with total participation on the Employees side, so Advisor can be merged into the Employees table. The weak entity Dependents, identified through Has (arrow at Managers, total participation on Dependents), can be merged with Has. So the diagram needs only 3 tables: Managers, Employees and Dependents.",
+        "Managers has only a single line to Advisor and to Has, so participation is partial. A manager need not advise any employee, and need not have any dependent. So the claims that every manager has a dependent and that every manager advises some employee are false.",
+        "The arrow from Has to Managers means each dependent is linked to at most one manager, so the claim that a dependent is related to at most one manager is true and is not an incorrect statement. The incorrect statements are a, b and c."
+      ]
     }
   }
 }

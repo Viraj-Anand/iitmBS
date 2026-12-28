@@ -173,6 +173,21 @@
         "Option c is wrong as worded. In TD learning the function approximator is moved towards the target, not the other way round. Option d is not a cause of divergence, since learning features from scratch is what neural networks normally do. Option e is false because a and b are valid causes.",
         "The correct options are a and b."
       ]
+    },
+    "da5007-2023-t3-quiz2-na-q109": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "steps": [
+        "Policy search methods search directly over a parameterised policy rather than deriving it from a value function, so their advantages are about representation, convergence, continuous actions and stochastic policies.",
+        "Option a is correct: the policy can often be a simpler description than the value function, which may be complicated. Option b is correct: policy gradient methods have better convergence properties than action-value methods with function approximation, where small changes in the estimates can cause large changes in the chosen actions and lead to oscillation or divergence.",
+        "Option c is correct: in continuous action spaces, value-based methods need a maximisation over actions at every step, which is hard, while a policy can output actions directly. Option d is correct: policy search can learn stochastic policies, which handle partial observability (aliased states) better than deterministic value-based policies.",
+        "Option e is therefore wrong, since the advantages a, b, c and d all hold, so the answer is a, b, c and d."
+      ]
     }
   }
 }

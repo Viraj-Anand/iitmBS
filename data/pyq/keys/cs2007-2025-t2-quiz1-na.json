@@ -119,6 +119,61 @@
         "Projecting onto the first component gives (-1, -1) for x1, (0.5, 0.5) for x2 and (0.5, 0.5) for x3. Subtracting these from the centred points leaves residues (0, 0), (0.5, -0.5) and (-0.5, 0.5).",
         "These residues are exactly the ones in option b, so option b is the correct answer."
       ]
+    },
+    "cs2007-2025-t2-quiz1-na-q134": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "b",
+        "d",
+        "e"
+      ],
+      "steps": [
+        "Recall that both EM and Lloyd's (k-means) are iterative methods that improve an objective step by step, so they can stop at a local optimum rather than the global one. Check each statement against that idea and against the role of initialization and the number of clusters.",
+        "EM does not converge to a global optimum in general, since it only climbs the likelihood surface to a local maximum, so the statement that EM reaches a global optimum is false. Poor initialization does affect the clusters EM produces, because different starting parameters can lead to different local maxima, so the statement that initialization makes no difference is also false.",
+        "Lloyd's algorithm always converges to a local optimum of the within-cluster squared error, so that statement is true. Poor initialization can drive it towards a poor local optimum and make it take more iterations to settle, so the claim about slower convergence holds in the usual sense. The algorithm also needs k as input, and the final clusters change noticeably with different values of k, so it is sensitive to k.",
+        "The correct options are b, d and e."
+      ]
+    },
+    "cs2007-2025-t2-quiz1-na-q137": {
+      "model": "claude-haiku-5-5",
+      "value": "1.1485",
+      "steps": [
+        "For this density f(x|θ) = θ x^(-θ-1) with x ≥ 1, the log-likelihood is n ln θ - (θ+1) Σ ln x_i. Setting its derivative to zero gives the MLE θ̂ = n / Σ ln x_i.",
+        "Here n = 5. The logs of the observations are ln 2.5 ≈ 0.91629, ln 1.8 ≈ 0.58779, ln 3.2 ≈ 1.16315, ln 2.0 ≈ 0.69315 and ln 2.7 ≈ 0.99325, which sum to about 4.35363.",
+        "So θ̂ = 5 / 4.35363 ≈ 1.14847, which satisfies the condition θ > 1. Rounded to three decimal places, the maximum likelihood estimate is 1.148."
+      ]
+    },
+    "cs2007-2025-t2-quiz1-na-q135": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "d"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "Linear regression with squared error has a convex loss surface, which has no local minima that are not also global minima.",
+        "So gradient descent, with a suitable learning rate, reaches the global minimum, which makes the statement that it converges to the global minimum true. The claim that it converges to a local minimum that is not global is false, because no such point exists for this loss.",
+        "Stochastic gradient descent updates on noisy single-sample gradients, so with a fixed step size it only fluctuates near the minimum and is not guaranteed to converge to it. The claim that it always reaches the global minimum is therefore false, and the claim that gradient descent needs fewer iterations than SGD is also not supported, since SGD typically needs more iterations.",
+        "Only the first option, that gradient descent converges to a global minimum, is correct."
+      ]
+    },
+    "cs2007-2025-t2-quiz1-na-q130": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "K-means alternates between assigning points to the nearest centre and recomputing the centres. Each step can only keep or lower the objective F, so the recorded values never increase, and the algorithm has converged once F stops changing from one iteration to the next.",
+        "The recorded values are 800, 500, 400, 400, 400. They drop at iterations 2 and 3, and then stay at 400 from iteration 3 onward, so the first iteration where no further decrease occurs is iteration 3.",
+        "Iteration 4 and iteration 5 also show 400, but these are only repeats of a value already reached, so the algorithm first converges at iteration 3, which is option b."
+      ]
     }
   }
 }

@@ -8,6 +8,21 @@
         "Q4: -cos x <= 1, so the majoriser is cos(x_n) - sin(x_n)(x-x_n) + (x-x_n)^2/2 and x_(n+1) = x_n + sin(x_n). Q5: resample n pairs (X_i,Y_i) with replacement B times, compute theta-hat each time, and take the alpha/2 and 1-alpha/2 quantiles. Q6: E-step weight g_ic = pi_c p_c^x_i (1-p_c)^(1-x_i) / (sum of the same over both components), and Q = sum over i,c of g_ic log(pi_c f_c(x_i)); M-step gives pi_c = mean of g_ic and p_c = sum(g_ic x_i)/sum(g_ic).",
         "Q7: leave-one-out cross validation with absolute error loss; lam.star is the grid value (10^-10 to 10^10) that minimises (1/n) sum |y_i - x_i^T beta_(-i)(lambda)|. Q8: inverse transform and ratio-of-uniforms work, but Exponential and Normal proposals fail (wrong support, lighter tails). Q9: True, in the sense that the ridge vector has smaller norm than the MLE. On screen you only mark the declaration that you wrote the answers on the answer sheets."
       ]
+    },
+    "ma3014-2024-t1-endterm-fn-q214": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "The image is a reference sheet of standard PMFs and PDFs (Bernoulli, Binomial, Poisson, Normal, Gamma, Beta, Cauchy, chi-square, t and others), introduced with the words \"Use the following PDFs and PMFs if required\". So the key question is what role this sheet plays in the assessment.",
+        "Option a says the data is \"useful\", which is true of the sheet but does not describe its role in the question. Option b says the attachment is \"just for a reference\" and \"not for an evaluation\", which matches the \"if required\" wording: the formulas are there to consult, not to be graded.",
+        "Therefore option b is the statement that correctly describes the attachment."
+      ]
     }
   }
 }

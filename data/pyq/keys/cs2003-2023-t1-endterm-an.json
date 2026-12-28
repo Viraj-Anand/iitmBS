@@ -307,6 +307,104 @@
         "The template takes the keys of the first dictionary (vehicle_id, vehicle_name, fuel_type), converts them to a list in insertion order, and loops over the three indices. Each line prints keys[i] together with data[i][keys[i]], so the values come from the reversed list in position i.",
         "Line 1 gives vehicle_id : dz301, line 2 gives vehicle_name : discover (from the petrol dictionary), and line 3 gives fuel_type : electric (from the electric dictionary). The total is 3, so the browser shows option d."
       ]
+    },
+    "cs2003-2023-t1-endterm-an-q139": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "Jinja2 renders a template by filling in {{ }} placeholders and running {% %} blocks, so the output is the HTML text the template produces for the data passed in.",
+        "The filter pro_name = 'Pencil' returns two rows (id 1 with section stationary, and id 3 with section art). The {% if result %} check passes because the list is not empty, so the <ol> block is rendered.",
+        "The for loop runs twice and each run writes two separate list items: first the pro_name (Pencil), then the section (stationary). That gives four <li> items in total: Pencil, stationary, Pencil, art, all inside one <ol> ... </ol>. Option d matches this. Option b wrongly puts the name and section in one item, and options a and c are not HTML lists at all."
+      ]
+    },
+    "cs2003-2023-t1-endterm-an-q126": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "Server-level logs (such as web server access logs) record more than URLs. Each entry typically holds the client IP address, timestamp, HTTP method, status code, response size and user agent, so the question is whether the statement's word \"only\" holds.",
+        "Statement 1 is false because the word \"only\" is wrong. Server logs also capture who made the request, when, and with what result, not just which URL was accessed.",
+        "Statement 2 is true. Because every request is logged with a timestamp and client address, a sudden spike of many requests from the same or many sources in a short window shows up in the logs, which is how DDoS-type traffic is spotted.",
+        "Only statement 2 is correct, so the answer is the option saying statement 2 is true while statement 1 is false."
+      ]
+    },
+    "cs2003-2023-t1-endterm-an-q135": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b",
+        "c"
+      ],
+      "optionIds": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "steps": [
+        "Coverage is checked by tracing each test through the code: foo(-1, 1) makes x < 0 true and then y > 0 true (y becomes 2), while foo(1, -1) makes both conditions false.",
+        "Statements: the test foo(-1, 1) runs both increment/decrement lines and the return, so every statement runs. Functions: foo is the only function and it is called, so function coverage is complete.",
+        "Branches and conditions: each if has a true outcome (from the first test) and a false outcome (from the second test). Each atomic condition, x < 0 and y > 0, is both true and false across the two tests, so branch and condition coverage are both complete.",
+        "All four statements are correct: 100% statement coverage, 100% function coverage, 100% branch coverage and 100% condition coverage."
+      ]
+    },
+    "cs2003-2023-t1-endterm-an-q148": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "When the same property is set by both an element selector and an ID selector, the ID selector has higher specificity, so its value wins. Properties that only one rule sets still apply.",
+        "The element selector span sets color: red and border: 1px solid blue. The ID selector #this_span sets width: 1200px and border: 2px solid pink.",
+        "The border conflict is resolved in favour of the ID rule, giving 2px solid pink. The color: red rule is not overridden, so it stays. The width: 1200px is added, giving color: red, width: 1200px, border: 2px solid pink."
+      ]
+    },
+    "cs2003-2023-t1-endterm-an-q155": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b"
+      ],
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "In flask_restful, the arguments of a resource method other than self come from the URL path variables, not from the query string. So post(self, state, city) only works on a route that contains <state> and <city>, which is '/india/<state>/<city>'.",
+        "Option a posts to '/india' with query parameters. That route has no path variables, so post is called without state and city and fails. Option b points at the root URL, which has no route (404). Option c starts with '/karnataka', which matches no registered route (404).",
+        "Option d, http://127.0.0.1:5000/india/westbengal/kolkata, matches '/india/<state>/<city>' with state='westbengal' and city='kolkata'. The POST call therefore succeeds and returns 200 OK with the state and capital in the JSON body."
+      ]
+    },
+    "cs2003-2023-t1-endterm-an-q134": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "optionIds": [
+        "a",
+        "b"
+      ],
+      "steps": [
+        "Jinja loops over a list with {% for item in list %} ... {% endfor %}, and a dictionary's values can be read either with dot notation (user.id) or with bracket notation (user['id']). The href must use the \"id\" value, and the link text must use the \"name\" value.",
+        "Option a loops over users with {% for user in users %} and reads user.id and user.name, so every item links to /show_users/<that user's id> and shows that user's name. It works for any number of users.",
+        "Option b does the same thing using user['id'] and user['name'], which is also valid Jinja for dictionary keys, so it is correct too.",
+        "Option c only renders correctly because the list has exactly three users and each index is typed by hand, so it does not follow the loop approach. Option d uses user.name[-1], which takes the last character of the name rather than the id, so it only matches by coincidence. Therefore the correct options are a and b."
+      ]
     }
   }
 }

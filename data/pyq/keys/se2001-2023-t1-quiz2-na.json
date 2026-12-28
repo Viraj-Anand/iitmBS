@@ -168,6 +168,26 @@
         "Option c, sed 's/[^:]*:[^:]*//g', matches the whole line (filename, colon and count) and deletes it, so every line becomes empty. Option d, sed 's/:.*//', deletes from the colon to the end, leaving the filename instead of the count. Both are wrong.",
         "The correct options are a and b."
       ]
+    },
+    "se2001-2023-t1-quiz2-na-q239": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "optionIds": [
+        "a",
+        "b"
+      ],
+      "steps": [
+        "The mv command takes sources followed by a destination, so a command that names a, b, c and then d as the destination moves a, b and c into d. The xargs options used in the help text (-t sets the target directory first) can also feed the file names in directly.",
+        "Option a (mv a b c d) is correct: it moves a, b and c into the directory d. Option c (ls | sort | xargs mv) is wrong because xargs then runs mv with only the names a b c d and no destination, so mv fails with a missing destination error.",
+        "Option b (ls | xargs mv -t d) is correct: ls piped to xargs gives the names a b c d, and mv -t d moves them into d. It also tries to move d into itself, which gives an error, but a, b and c are still moved. Option d (mv *) is wrong because the shell expands * to a b c d, leaving mv with no destination.",
+        "So the correct options are a and b."
+      ]
     }
   }
 }

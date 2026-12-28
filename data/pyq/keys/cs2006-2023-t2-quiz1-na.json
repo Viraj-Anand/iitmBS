@@ -159,6 +159,37 @@
         "Vue maps the kebab-case attributes :post-title and :post-content onto the camelCase props postTitle and postContent, so the bindings work. Each blog-post gets item.name as its title and item.message as its content.",
         "Rendering the three entries in array order gives IITM BS, IITM ES and NPTEL, each shown as a bold heading with its message underneath. This is the list in option b; options a, c and d each leave out the heading-and-message pairing or reverse the order."
       ]
+    },
+    "cs2006-2023-t2-quiz1-na-q153": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a",
+        "c",
+        "d"
+      ],
+      "steps": [
+        "System level state is the shared, application-wide data the system keeps for all users, such as a central user database. User-specific or temporary state is not system level.",
+        "The LinkedIn user database holds the accounts of the whole platform, so it is system level state.",
+        "The Gmail inbox of one user, the YouTube recommendations shown after one user signs in, and the countdown timer in a game all belong to a single user or a single session, so they are not system level state.",
+        "So the options that are not system level state are a, c and d. Only b is system level state."
+      ]
+    },
+    "cs2006-2023-t2-quiz1-na-q152": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "d"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "To pick out one specific element in JavaScript, use its unique id with document.getElementById, which returns the single element carrying that id. Class names are shared by several elements, and the correct method for those is getElementsByClassName (plural), which returns a collection.",
+        "Statement 1 is the paragraph with id \"id1\" and text Content A, while the paragraph with id \"id2\" (Content B) is Statement 2. So getElementById(\"id2\") returns the wrong paragraph.",
+        "The two options written as getElementByClassName are misspelled: the real method is getElementsByClassName. As written they are calls to a method that does not exist, so they would throw an error even though the [0] index would be right with the correct spelling.",
+        "Only document.getElementById(\"id1\") correctly accesses the paragraph at Statement 1, so option b is the only correct answer."
+      ]
     }
   }
 }

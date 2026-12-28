@@ -139,6 +139,26 @@
         "The expectation is E(X) = 0(0.3) + 2(0.1) + x3(0.6) = 0.2 + 0.6·x3. Setting this equal to 2 gives 0.6·x3 = 1.8.",
         "So x3 = 3. Check: the probabilities are 0.3, 0.1, 0.6 (sum 1) and E(X) = 0 + 0.2 + 1.8 = 2, as required."
       ]
+    },
+    "ma1002-2023-t3-endterm-an-q201": {
+      "model": "claude-haiku-5-5",
+      "value": "0.17",
+      "steps": [
+        "For a discrete random variable, P(X = a) equals the size of the jump in the CDF at a, that is, F(a) minus the limit of F(x) as x approaches a from the left.",
+        "From the graph, F(x) = 1/3 on the interval from 0 up to (but not including) 1, and F(x) = 1/2 on the interval from 1 up to (but not including) 2, so the height just before 1 is 1/3 and the height at 1 is 1/2.",
+        "So P(X = 1) = 1/2 - 1/3 = 1/6, which is approximately 0.17 to two decimal places."
+      ]
+    },
+    "ma1002-2023-t3-endterm-an-q200": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "0.52",
+      "value": "0.40",
+      "steps": [
+        "The three listed issues (software glitch 0.35, battery 0.25, other component 0.40) add up to 1, so they are treated as mutually exclusive outcomes covering all cases. Then P(no software issue and no battery issue) = 1 - P(software or battery).",
+        "Since the software and battery events are mutually exclusive, P(software or battery) = 0.35 + 0.25 = 0.60.",
+        "So P(no software and no battery issue) = 1 - 0.60 = 0.40, which is the same as the probability of the other-component defect."
+      ]
     }
   }
 }

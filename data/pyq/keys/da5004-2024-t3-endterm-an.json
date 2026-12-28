@@ -188,6 +188,76 @@
         "Options c and d fail the blocklist rules. \"Lorem ipsum dolor sit amet...\" is placeholder text that is removed, and the \"Please enable JavaScript\" page is removed by the JavaScript filter, along with the short menu lines that lack punctuation.",
         "Option e fails because the passage has only two sentences, below the minimum of three per page, and the content is duplicated. Option f is a clean English sentence that ends with a period and has more than 5 words, so it passes. Option g is wrong because a to e do not all pass."
       ]
+    },
+    "da5004-2024-t3-endterm-an-q177": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b"
+      ],
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "The embedding matrix is shared with the output layer, so a word's row also receives gradient through the softmax over the full vocabulary, even if the word never appears in the input batch.",
+        "In the softmax cross-entropy loss, the gradient with respect to each vocabulary word's logit is p_j minus y_j. Since every softmax probability p_j is strictly positive, this gradient is nonzero for every word, including words absent from the batch.",
+        "So the 100 rare words get nonzero gradients through the shared output layer and their embeddings are definitely updated in this iteration. Option a is wrong because it ignores the output-layer gradient, and option b is too weak because the update is certain, not just possible."
+      ]
+    },
+    "da5004-2024-t3-endterm-an-q194": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "164",
+      "value": "119",
+      "steps": [
+        "In strided attention, each query position i attends only to earlier or same positions j (causal) whose distance i - j is a multiple of the stride c, so j = i, i - c, i - 2c, and so on, as long as j is at least 0.",
+        "With c = 5 and T = 32 (positions 0 to 31), the number of allowed keys for query i is floor(i/5) + 1. Grouping the positions into blocks of five gives counts 1, 2, 3, 4, 5, 6, 7 for the blocks 0-4, 5-9, 10-14, 15-19, 20-24, 25-29, and 30-31 respectively, where the last block has only two positions.",
+        "Adding these up: 5(1+2+3+4+5+6) + 2×7 = 5×21 + 14 = 119. So the strided pattern computes 119 entries of the unnormalized QK^T matrix."
+      ]
+    },
+    "da5004-2024-t3-endterm-an-q189": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b"
+      ],
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "Word-piece training starts with single characters and repeatedly merges the most frequent adjacent pair, weighted by word counts. Here the words are blast</w> (2), bitterest</w> (1) and we</w> (1).",
+        "Counting adjacent pairs weighted by frequency: \"st\" appears in blast (2) and bitterest (1), so 3 times. The pair \"t</w>\" also gives 3, but the first merge of \"st\" is the one used here, while \"la\" and \"as\" only give 2 each.",
+        "After only this one merge, the vocabulary has the characters plus \"st\". In \"last</w>\", \"la\" and \"as\" are not in the vocabulary, so the greedy longest match gives l, a, st, </w>.",
+        "This matches option d: l, a, st, </w>."
+      ]
+    },
+    "da5004-2024-t3-endterm-an-q188": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "1.0",
+      "value": "0.5",
+      "steps": [
+        "WordPiece chooses the pair with the highest score = freq(pair) / (freq(first symbol) × freq(second symbol)), where frequencies are counted over the corpus with word counts included. After appending </w>, the words are blast</w> (2), bitterest</w> (1) and we</w> (1).",
+        "Counting symbols weighted by word counts gives: l = 2, a = 2, b = 3, s = 3, t = 5, e = 3, </w> = 4. The pair l-a occurs in blast</w> twice, so its frequency is 2.",
+        "The score of l-a is 2 / (2 × 2) = 0.5. The other candidates score less: b-l and a-s give 0.333, s-t gives 3/15 = 0.2, t-</w> gives 3/20 = 0.15, and the rest are lower still.",
+        "So the first merge is l + a (forming 'la'), and its score is 0.5. Note that plain BPE would instead pick s-t or t-</w>, which tie on raw count 3, so the WordPiece score is what matters here."
+      ]
+    },
+    "da5004-2024-t3-endterm-an-q186": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "In the WordPiece algorithm, the score of a pair (a, b) is count(a, b) divided by (count(a) times count(b)), where the counts are taken over the corpus with each word weighted by its occurrences and each word ending in </w>.",
+        "Splitting the words gives blast</w> (2), bitterest</w> (1) and we</w> (1). This gives counts of l = 2, e = 3, o = 0, w = 1, and </w> = 4, and the pair ('l', 'e') never appears adjacent in any word, so its pair count is 0.",
+        "The pair ('o', 'b') has count(o) = 0, so its score is 0/0 and undefined. The pair ('e', '</w>') scores 1/(3 x 4) = 1/12, ('s', 't') scores 3/(3 x 5) = 1/5 and ('w', 'e') scores 1/(1 x 3) = 1/3.",
+        "The pair ('l', 'e') has a well-defined score of 0 because both symbols occur but never next to each other, so it has the least score: option d."
+      ]
     }
   }
 }

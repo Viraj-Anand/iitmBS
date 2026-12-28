@@ -254,6 +254,23 @@
         "The feature values stay in the input matrix, and the centroid coordinates are stored separately in cluster_centers_.",
         "labels holds the cluster index of each data point."
       ]
+    },
+    "cs2008-2025-t3-endterm-an-q9": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "d"
+      ],
+      "optionIds": [
+        "a",
+        "d"
+      ],
+      "steps": [
+        "Feature scaling changes the results of an algorithm only when it depends on distances between points or on the raw size of feature values. Ask for each option whether it uses distances or a fixed scale-sensitive penalty.",
+        "KNN and KMeans both compute Euclidean distances between points, so a feature with a large range dominates the distance and scaling changes the neighbours and clusters. Both are therefore impacted.",
+        "Decision trees split each feature at a threshold, and a monotonic rescaling of a feature keeps the same ordering of values, so the splits and predictions do not change. Ordinary LinearRegression, fitted by least squares, only rescales its coefficients to match the scaled features, so its predictions are unchanged. Both are not impacted.",
+        "The algorithms that don't get impacted by feature scaling are LinearRegression (option a) and DecisionTree (option d)."
+      ]
     }
   }
 }

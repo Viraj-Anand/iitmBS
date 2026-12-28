@@ -123,6 +123,51 @@
         "With a = -3 the rows satisfy -3 times row 1 + 1 times row 2 + 2 times row 3 = 0. Applying the same combination to the right-hand side gives -3b + 3 + 2(-1) = 1 - 3b.",
         "The left side becomes 0 but the right side is 1 - 3b, so the system is inconsistent exactly when 1 - 3b ≠ 0, i.e. b ≠ 1/3. Hence no solution occurs for a = -3 and b ≠ 1/3, which is option a."
       ]
+    },
+    "ma1003-2023-t1-quiz1-na-q13": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "c",
+        "d"
+      ],
+      "steps": [
+        "In V_α the zero vector is (0, α, 0), since adding it leaves any (x, α, y) unchanged. An inverse of v is a vector w with v + w = (0, α, 0), and scalar multiplication keeps the middle coordinate α.",
+        "The vector v = (2, α, 0) has middle coordinate α, so it does lie in V_α. That makes the statement that v is not in V_α false.",
+        "For v = (2, α, 0), the inverse must be (-2, α, 0), because (2, α, 0) + (-2, α, 0) = (0, α, 0). So the statement that v has no inverse is false.",
+        "Scalar multiplication by -1 gives (-1)(2, α, 0) = (-2, α, 0), which is exactly that inverse. So both '(-1)v is the inverse element' and '(-2, α, 0) is the inverse element' are correct, and the correct options are c and d."
+      ]
+    },
+    "ma1003-2023-t1-quiz1-na-q11": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "d"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "To test closure, check whether the result of each operation still lies in the set V_α, which requires the middle coordinate to stay equal to the fixed number α.",
+        "For addition, (x1, α, y1) + (x2, α, y2) = (x1 + x2, α, y1 + y2). The middle coordinate is still α, so V_α is closed under addition.",
+        "For scalar multiplication, c(x, α, y) = (cx, cα, cy). The middle coordinate becomes cα, which equals α only when c = 1. For example, with c = 2 or c = 0 the result has middle coordinate 2α or 0, not α, so it leaves V_α. Hence V_α is not closed under scalar multiplication.",
+        "So V_α is closed under addition but not under scalar multiplication, which is exactly the statement in the first option."
+      ]
+    },
+    "ma1003-2023-t1-quiz1-na-q6": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "d"
+      ],
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "Since MN = NM, the matrices M and N commute, so the condition M^2 = N^4 can be satisfied by many different pairs. Testing a family of commuting diagonal matrices is enough to see which option is right.",
+        "Take N = diag(a1, a2, a3) and M = diag(m1, m2, m3). The condition M^2 = N^4 means each mi = ±ai^2. The condition M ≠ N^2 holds as soon as one entry has mi = -ai^2 (for example a1 = 1, m1 = 1 and a2 = 1, m2 = -1).",
+        "Then det(M + MN) = det(M) det(I + N) = product of mi(1 + ai). With a2 = 1, m2 = -1 the factor is -2, and the remaining factors are a1^2(1 + a1) and a3^2(1 + a3) with m = +a^2. The cubic a^3 + a^2 takes every real value, so by choosing a3 suitably the determinant can be any real number, for example by fixing a1 = 1 and solving a3^2(1 + a3) = t/(-4) for any target t.",
+        "So det(M + MN) is not restricted to 1/22, not always negative, and not always 0, which rules out options a and b. Since it can take any real value, option c is correct."
+      ]
     }
   }
 }

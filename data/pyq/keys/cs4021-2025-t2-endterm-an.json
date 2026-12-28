@@ -216,6 +216,28 @@
         "Each of the n positions has 2 choices (the two digits other than i), and the positions are chosen independently, so |A_i| = 2^n for each i.",
         "The correct size is 2^n. None of the listed options states 2^n exactly, so the closest option (b, which has base 2) is given as a best guess and the answer is flagged as not matching any option."
       ]
+    },
+    "cs4021-2025-t2-endterm-an-q175": {
+      "model": "claude-haiku-5-5",
+      "value": "540",
+      "steps": [
+        "The passage defines n as the sequence length, and the question sets n = 6, so we count length-6 sequences over {0, 1, 2} that use all three digits. Note that the question also says 'length 5', which conflicts with n = 6; this solution follows n = 6.",
+        "Count all sequences: 3^6 = 729. Each A_i (digit i absent) contains 2^6 = 64 sequences, so the three single sets contribute 3 × 64 = 192.",
+        "Each pairwise intersection (two digits absent) leaves only the all-remaining-digit sequence, so there are 3 pairs × 1 = 3. The triple intersection (all digits absent) has 0 sequences.",
+        "Bad sequences = 192 − 3 + 0 = 189, so good sequences = 729 − 189 = 540. (Equivalently 3^n − 3·2^n + 3 = 729 − 192 + 3 = 540.) If length 5 were meant instead, the answer would be 243 − 96 + 3 = 150."
+      ]
+    },
+    "cs4021-2025-t2-endterm-an-q174": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "6",
+      "value": "36",
+      "steps": [
+        "The passage defines n as the length of the sequence over the digits 0, 1, 2, so with n = 4 we count length-4 sequences in which every digit appears at least once. The method is to subtract the bad sequences, those missing at least one digit, from all sequences, using inclusion-exclusion.",
+        "All sequences of length 4 over three digits number 3^4 = 81. A bad sequence that avoids one fixed digit i (the set A_i) has 2 choices per position, so |A_i| = 2^4 = 16 for each of the three digits, giving 48 in total.",
+        "Avoiding two fixed digits leaves only one digit to use, so each pairwise intersection has exactly 1 sequence (all positions equal that digit). There are 3 such pairs, adding 3 back. Avoiding all three digits is impossible, so the triple intersection is 0.",
+        "Inclusion-exclusion gives 81 - 48 + 3 - 0 = 36 sequences in which each of 0, 1, 2 occurs at least once. This is the same as the number of surjections from 4 positions onto 3 digits. Note that the question text says length 3, which conflicts with n = 4; following the stated n = 4 gives 36."
+      ]
     }
   }
 }

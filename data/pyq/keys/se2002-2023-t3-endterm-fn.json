@@ -203,6 +203,40 @@
         "Elements shows the HTML and CSS of the page, Console shows logged messages and lets you run JavaScript, and Sources shows the JavaScript and other source files. None of these lists the page's API calls. There is no built-in APILogs tab in Chrome DevTools.",
         "The answer is Option d: Network."
       ]
+    },
+    "se2002-2023-t3-endterm-fn-q303": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "e"
+      ],
+      "optionIds": [
+        "b",
+        "c",
+        "e"
+      ],
+      "steps": [
+        "In k-Nearest Neighbour, the value of k controls flexibility: a small k follows the training points closely, while a large k averages over more neighbours and gives a smoother predictor. Smaller k means lower bias and higher variance, and larger k means higher bias and lower variance.",
+        "Cross-validation chose k = 6 as the ideal value, so the friend's guess of k = 2 gives a more flexible, less smooth predictor than the ideal one.",
+        "Because the friend's predictor is more flexible, its bias is lower (option c is right) and its variance is higher (option b is right). The tempting options are wrong: higher bias (a) and lower variance (d) describe a larger k, not a smaller one.",
+        "A more flexible predictor that tracks the noise in the training data is overfitting (option e is right), not underfitting (option f is wrong). So the correct options are b, c and e."
+      ]
+    },
+    "se2002-2023-t3-endterm-fn-q302": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "WEEKNUM takes a second optional argument, return_type, which sets the day on which each week begins.",
+        "Return_type 1 (or leaving it out) makes the week start on Sunday, so =WEEKNUM(A1, 1) gives the Sunday-start week number. Return_type 2 would start the week on Monday instead.",
+        "Return_type 7 is not a Sunday-start option for WEEKNUM, so =WEEKNUM(A1, 7) is wrong. Changing the Excel options menu does not alter this function's week start, and the starting day can be changed, so 'not possible' is also wrong. The answer is option a."
+      ]
     }
   }
 }

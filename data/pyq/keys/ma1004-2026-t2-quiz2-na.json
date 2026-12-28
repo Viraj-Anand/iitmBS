@@ -169,6 +169,29 @@
         "Here μ = 1200 hours, so E(X̄) = 1200. This matches option (4). Option (10), 180/√n, is the standard deviation of X̄ and so belongs to blank B, not A.",
         "Therefore blank A is option 4."
       ]
+    },
+    "ma1004-2026-t2-quiz2-na-q2": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "Check each option against what is actually shown in the question. The formula file lists its contents above the options, including a section headed Useful data.",
+        "Option a says the Useful data has been mentioned above. This is true: the formula file has a Useful data section with the standard normal values P(Z < 1.5) = 0.93, P(Z < -1.5) = 0.07, and the powers of e, followed by the integral identity.",
+        "Option b says the data attachment is only for reference and not for evaluation. Nothing in the image supports this, since it is a claim about course assessment policy that cannot be checked from the formula file. So it cannot be the chosen answer.",
+        "Option a is the correct choice because it is the only statement that can be verified from the material shown."
+      ]
+    },
+    "ma1004-2026-t2-quiz2-na-q9": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "3",
+      "value": "3",
+      "steps": [
+        "For a sample mean from a large sample, the CLT says the standardised value Z = (sample mean minus population mean) divided by (standard deviation divided by the square root of n) follows a standard normal distribution, so the probability is found by writing the event as a Z-inequality.",
+        "Here the population mean is 1200, the standard deviation is 180, and the event is that the sample mean exceeds 1230. So Z = (1230 - 1200) / (180 / sqrt(n)), which is the expression with 1230 - 1200 in the numerator and 180/sqrt(n) in the denominator.",
+        "Option (1) is wrong because it puts 180/n in the denominator instead of 180/sqrt(n). Option (2) is wrong because its numerator is reversed, giving a negative Z. Option (3) is the correct standardised expression, so it fills blank C in P(Z > C) = 0.07."
+      ]
     }
   }
 }

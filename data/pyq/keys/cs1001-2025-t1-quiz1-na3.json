@@ -127,6 +127,33 @@
         "Option a is wrong because it increments countOverall only inside the all-subjects check, which shrinks the denominator. Option d is wrong for the same reason with the counters swapped. Options c and e are wrong because they use 'or' instead of 'and', so they count students with only one subject at 60 or more.",
         "Option b is the correct fragment."
       ]
+    },
+    "cs1001-2025-t1-quiz1-na3-q58": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "Look at what the attachment is: a set of datasets (Scores, Words, Library, Olympics and Shopping Bills) that a question set would normally draw on, so ask whether the data is meant to be used to work out answers.",
+        "The figure shows only a few sample rows of each table (the dots mean rows are omitted) and the shopping cards are labelled as three samples out of 30, which means the full data is provided for working with, not just as background.",
+        "The statement that the data is just for reference and not for evaluation contradicts this purpose, so the option saying Useful Data has been mentioned above is the correct one."
+      ]
+    },
+    "cs1001-2025-t1-quiz1-na3-q66": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "d"
+      ],
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "A starts at 101, which is above any possible mark, so A can be lowered by comparing each row's Chemistry mark with A using the less-than test. The fragment must check that the row is a male student from Vellore before it updates A.",
+        "Option a uses greater-than, so it would keep the highest mark rather than the lowest. Option c has the same greater-than problem. Option b uses the lowercase \"vellore\", which does not match the city name \"Vellore\" in the dataset, so no row would ever be selected.",
+        "Option d checks that the gender is not 'F' and that the city is \"Vellore\", then updates A only when X.Chemistry is less than A. This keeps the smallest Chemistry mark among the Vellore students who are not female, which is the male students in a dataset with only M and F, so option d is the correct fragment."
+      ]
     }
   }
 }

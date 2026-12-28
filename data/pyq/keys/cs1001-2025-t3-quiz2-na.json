@@ -129,6 +129,35 @@
         "Verbs are therefore not counted at all, and sentences that end with a verb are excluded, so the other options describe the wrong quantity. The variable flag is never used and does not change the result.",
         "count ends up as the number of sentences whose final word is a non-verb, which is option b."
       ]
+    },
+    "cs1001-2025-t3-quiz2-na-q6": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a",
+        "c"
+      ],
+      "steps": [
+        "The key idea is that updateDict counts how many times each letter appears in a word, and the loop then keeps the larger count for each letter shared by both words. So first count the letters of each word.",
+        "firstDict for \"engineering\" is {e: 3, n: 3, g: 2, i: 2, r: 1}, and secondDict for \"analysis\" is {a: 2, n: 1, l: 1, y: 1, s: 2, i: 1}. The loop only looks at keys of firstDict that are also in secondDict, which are n and i.",
+        "With the original test (firstDict[key] > secondDict[key]), n gives 3 > 1 so commonDict[n] = 3, and i gives 2 > 1 so commonDict[i] = 2. So commonDict is {n: 3, i: 2}, which matches the first option and not the second.",
+        "If the test is changed to firstDict[key] < secondDict[key], both comparisons are false, so the else branch stores the secondDict values: commonDict[n] = 1 and commonDict[i] = 1. So the value is {n: 1, i: 1}, which matches the third option, while the fourth option ({n: 3, i: 2}) is wrong."
+      ]
+    },
+    "cs1001-2025-t3-quiz2-na-q2": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "The attachment holds several unrelated tables (Scores, Words, Library, Olympics and Shopping Bills cards) with no question tied to them, so the key test is whether the question text actually uses any of them.",
+        "Option a says the useful data is mentioned above, but the question text does not point to any specific table, so there is no concrete data that the answer depends on.",
+        "Option b says the attachment is only for reference and not for evaluation, which fits a set of general datasets that the question does not rely on for its answer.",
+        "So option b is the better choice, and option a is the weaker one."
+      ]
     }
   }
 }

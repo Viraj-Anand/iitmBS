@@ -241,6 +241,29 @@
         "Option b is wrong because a JButton has no selected state, so isSelected() always returns false and the light stays dark gray. Option c changes the action command but never changes the light. Option d is wrong because e.getSource() returns the component itself, which can never equal the string \"ON\" or \"OFF\".",
         "Option a is the correct code segment."
       ]
+    },
+    "cs2005-2026-t2-endterm-fn-q2": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "Each method call pushes an activation record onto the call stack, and that record is removed when the method returns. Line 8 is a return statement, so think about what happens to compute's record when that statement runs.",
+        "Line 7 calls square(a), which returns 25 and is removed from the stack at line 4 before line 8 runs, so square is not on the stack when line 8 executes.",
+        "Executing return b on line 8 sends control back to the caller. The activation record of compute is popped, and the stack now has main and execute, with execute on top, because execute called c.compute() on line 14.",
+        "So immediately after line 8 is executed, the activation record at the top of the stack belongs to execute."
+      ]
+    },
+    "cs2005-2026-t2-endterm-fn-q5": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "Two generic methods clash at compile time when they have the same erasure. Erasing the bounded type parameter in LINE 1 and LINE 2 gives calculateGrade(Number) in both, so they are duplicates, even though the type parameter names differ.",
+        "LINE 3 is declared with an unbounded type parameter, so it erases to calculateGrade(Object). That is a different erasure from calculateGrade(Number), so LINE 3 does not clash with LINE 1 or LINE 2. Option b, which blames LINE 1 and LINE 3, and option a, which blames LINE 2 and LINE 3, are therefore wrong.",
+        "Because the program fails to compile, no output is printed, so option d, which shows the Final Score and Weighted Score lines, cannot be right. The clash is reported on the second bounded declaration, LINE 2, which is why option c, saying that only LINE 2 produces the error about calculateGrade() already being defined with the same signature, is the best match."
+      ]
     }
   }
 }

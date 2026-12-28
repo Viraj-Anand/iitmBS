@@ -144,6 +144,36 @@
         "A times its conjugate transpose (which is A itself) gives [[2, -2i], [2i, 2]], not the identity, so A is not unitary. Option b is false.",
         "det(A - λI) = (1 - λ)^2 - (-i)(i) = (1 - λ)^2 - 1 = 0, so λ = 0 or λ = 2. Both eigenvalues are real, so option c is true and option d (complex eigenvalues) is false. The correct options are a and c."
       ]
+    },
+    "cs2004-2024-t1-quiz2-na-q154": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "The curve y^2 = 4 + x^2 can be written as y^2 - x^2 = 4. For a point (x, y) on it, the squared distance to (3, 0) is (x - 3)^2 + y^2, and the point closest to (3, 0) is the one that minimises this quantity.",
+        "Substitute y^2 = 4 + x^2 into the distance: (x - 3)^2 + 4 + x^2 = 2x^2 - 6x + 13. This is a parabola in x with its minimum at x = 3/2 = 1.5.",
+        "At x = 1.5, y^2 = 4 + 2.25 = 6.25, so y = 2.5 or y = -2.5. The closest points are (1.5, 2.5) and (1.5, -2.5). The options with x = -1.5 (a and d) are farther away, since their squared distance is 26.25 rather than 8.5.",
+        "Options b and c each give one of the two correct closest points, but no option lists both (1.5, 2.5) and (1.5, -2.5) together. So the full answer is not among the options; b is the best single match, and it is only half of the answer."
+      ]
+    },
+    "cs2004-2024-t1-quiz2-na-q144": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b",
+        "c"
+      ],
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "Find the eigenvalues of A from det(A - λI) = 0. Here (1-λ)^2 - (-i)(i) = (1-λ)^2 - 1 = 0, so the eigenvalues are λ = 0 and λ = 2.",
+        "Check option c directly: A times (i, 1) gives (1·i + (-i)·1, i·i + 1·1) = (0, 0), which is 0 times (i, 1). So (i, 1) is an eigenvector of A (for eigenvalue 0), and option c is true.",
+        "Option d is false: A has two distinct eigenvalues 0 and 2, so it has two independent eigenvectors, (i, 1) and (1, i), and is diagonalizable (it is also Hermitian).",
+        "Options a and b are false: multiplying out the given factors does not return A (the first factor's product gives an entry -1 where A has 1), and A squared is [[2, -2i], [2i, 2]], which does not match the product in option b. Only option c is correct."
+      ]
     }
   }
 }

@@ -196,6 +196,56 @@
         "Elements shows the HTML and CSS of the page, Console shows logged messages and lets you run JavaScript, and Sources shows the JavaScript and other source files. None of these lists the page's API calls. There is no built-in APILogs tab in Chrome DevTools.",
         "The answer is Option d: Network."
       ]
+    },
+    "se2002-2023-t3-endterm-an-q232": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "e"
+      ],
+      "optionIds": [
+        "b",
+        "c",
+        "e"
+      ],
+      "steps": [
+        "In K-Nearest Neighbours, the value of k controls flexibility. A small k lets the prediction follow local detail closely, which gives low bias and high variance. A large k averages over more neighbours, which gives smoother predictions with higher bias and lower variance.",
+        "Your friend's k = 2 is smaller than the cross-validated k = 6, so his model is more flexible than yours. It fits the training data more closely, so its bias is lower, not higher, and its variance is higher, not lower.",
+        "Because it is more flexible, the k = 2 predictor is the one that overfits the data compared with your k = 6 model. It is not the one that underfits, since underfitting comes from too much smoothing, which happens with a large k.",
+        "The options that hold are: higher variance (b), lower bias (c), and overfitting compared to your solution (e)."
+      ]
+    },
+    "se2002-2023-t3-endterm-an-q238": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "WEEKNUM takes an optional second argument, return_type, which decides which day a week starts on. Omitting it, or using 1, makes Sunday the first day of the week.",
+        "Option a uses =WEEKNUM(A1, 1), which counts weeks starting on Sunday, so it is the correct way to get a Sunday start.",
+        "Option c is wrong because 7 is not a valid return_type for WEEKNUM, and Sunday is the default anyway. Option b is wrong because the start day can be changed. Option d is wrong because the start day is set in the function's argument, not in the Excel options menu."
+      ]
+    },
+    "se2002-2023-t3-endterm-an-q243": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "Nominatim is the geocoding service built on OpenStreetMap data. Its reverse geocoding endpoint takes a latitude and longitude and returns the nearest mapped place, along with fields such as its type and class.",
+        "The statement says this works for every latitude and longitude. That is too strong, because the answer depends on what is mapped in OpenStreetMap at or near that point.",
+        "For coordinates in open ocean, or in remote areas with no mapped features, Nominatim may return no result or only a very general one, so a place type cannot be guaranteed for every point.",
+        "So the statement is false. Option b (FALSE) is the correct choice, and option a (TRUE) is wrong because of the word 'every'."
+      ]
     }
   }
 }

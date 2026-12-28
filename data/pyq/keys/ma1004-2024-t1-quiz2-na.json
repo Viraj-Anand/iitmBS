@@ -160,6 +160,18 @@
         "Compute the inner integral over y from 0 to 1/2 for fixed x: the integral of (x + y) dy equals x/2 + 1/8.",
         "Integrate that result over x from 0 to 1/2: the integral of (x/2 + 1/8) dx equals 1/16 + 1/16 = 1/8. So P(X < 1/2, Y < 1/2) = 1/8, which matches option b."
       ]
+    },
+    "ma1004-2024-t1-quiz2-na-q76": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "0.84",
+      "value": "0.88",
+      "steps": [
+        "Y is a sum of 36 i.i.d. Bernoulli(0.5) variables, so Y is Binomial(36, 0.5). By the CLT, Y is approximately normal with mean 36 x 0.5 = 18 and variance 36 x 0.5 x 0.5 = 9, so the standard deviation is 3.",
+        "Since Y is discrete, apply a continuity correction: P(Y <= 21) is approximated by P(Y <= 21.5) for the normal variable.",
+        "Standardise: Z = (21.5 - 18) / 3 = 1.1667, so P(Y <= 21) is approximately P(Z <= 1.1667).",
+        "From the standard normal table, Phi(1.1667) is about 0.8783, which rounds to 0.88. This agrees with the exact binomial value of about 0.878."
+      ]
     }
   }
 }

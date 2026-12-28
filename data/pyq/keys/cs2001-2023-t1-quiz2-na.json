@@ -152,6 +152,39 @@
         "The condition is department = 'Civil Engg.' OR 1 = 1. Since 1 = 1 is always true, the whole OR expression is true for every row, whatever the department value is.",
         "So every one of the six student rows is deleted. The table keeps its column headings (name, department, roll_no) but has no data rows, which is the empty table shown in the option with only headings."
       ]
+    },
+    "cs2001-2023-t1-quiz2-na-q65": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "d"
+      ],
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "An attribute is extraneous on the left side of a functional dependency if the dependency still follows from the given set F after removing that attribute. To test this, compute the closure of the reduced left side under F and see whether it contains the right side.",
+        "Option d: the closure of {P, Q, U} under F is found by first applying Q → S, which gives {P, Q, S, U}. Then PQSU → RT adds R and T, so RT is in the closure of PQU and S is extraneous in PQSU → RT.",
+        "Option a is not extraneous: the closure of {P, S, U} under F is just {P, S, U}, since no dependency's left side fits inside it, so R and T are not reached. Option c is not extraneous: the closure of {R, S, T} needs U, but the closure of {S, T} under F is only {S, T}, so R is needed.",
+        "Option e is not extraneous: the closure of {P, S, V} under F is just {P, S, V}, so U is needed to derive T and Q. Option b is not a valid extraneous-attribute case, since T is on the right side of PSUV → TQ and extraneous attributes are only checked on the left side. So only option d is correct."
+      ]
+    },
+    "cs2001-2023-t1-quiz2-na-q56": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "d"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "To decide lossless join, use the rule that a binary decomposition is lossless if the common attributes functionally determine one of the two parts. Apply it step by step along the chain R1, R2, R3.",
+        "Joining R1(A,B) and R2(B,C) shares only B, and B → C holds in R2, so this join is lossless. The result joined with R3(C,D) shares only C, and C → D holds in R3, so the full decomposition is lossless.",
+        "For dependency preservation, the projected FDs are A → B (in R1), B → C (in R2) and C → D (in R3). The original FD D → A cannot be derived from these, because D's closure under them is just {D}. So D → A is lost and the decomposition is not dependency preserving.",
+        "The decomposition is a lossless join but not dependency preserving, which is option b."
+      ]
     }
   }
 }

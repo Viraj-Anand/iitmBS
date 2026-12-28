@@ -147,6 +147,60 @@
         "Going through the names: tiger (5) resets the list to ['tiger'] and max_length to 5, then elephant (8) resets it to ['elephant'] with max_length 8. After that, cat (3), giraffe (7), wolf (4) and dolphin (7) are all shorter than 8, so each is appended.",
         "The final list is ['elephant', 'cat', 'giraffe', 'wolf', 'dolphin'], so the first line of output is that list, which is option c."
       ]
+    },
+    "cs1002-2024-t3-quiz1-na-q178": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "The input() function reads the text exactly as typed, so the \\n in the input is two literal characters (a backslash followed by n). The while loop copies characters into line and stops as soon as the current character is a backslash or the next character is the letter 'n'.",
+        "Index the input: H0 e1 l2 l3 o4 space5 e6 v7 e8 r9 y10 o11 n12 e13 ,14 space15 \\16 n17. Scanning from the start, the first position where the next character is 'n' is i = 11 (the 'o' of 'every'), since str1[12] is 'n'. No earlier position triggers the stop, and the backslash at index 16 is never reached.",
+        "So the loop copies indices 0 to 10, which gives 'Hello every'. That is the first line of output, matching the option showing 'Hello every' (not 'Hello everyone,', which would need the loop to pass the 'n' in 'everyone')."
+      ]
+    },
+    "cs1002-2024-t3-quiz1-na-q164": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "Look at what the attachment actually contains: it is a reference page explaining how code and input/output blocks are read, how range works, what // does, and that NAT answers are integers.",
+        "None of this material asks the student to solve anything or gives a graded task, so it is meant only to help the student read the questions that follow.",
+        "So the statement that this data attachment is just for reference and not for evaluation is the correct option (b). Option a only says the data was mentioned above, which describes its location rather than its role."
+      ]
+    },
+    "cs1002-2024-t3-quiz1-na-q179": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "11",
+      "value": "16",
+      "steps": [
+        "The loop copies characters one by one and stops at the first backslash, or when the next character is 'n', so the printed text is only the part before the first \"\\n\" escape sequence.",
+        "The input contains the literal text Hello everyone, followed by a backslash and n, so line becomes \"Hello everyone, \" (including the space before the backslash), which is the first line of output.",
+        "The second line of output is print(len(line)), which counts the characters in \"Hello everyone, \": 5 for Hello, 1 space, 9 for everyone, and 1 final space, giving 16."
+      ]
+    },
+    "cs1002-2024-t3-quiz1-na-q168": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c",
+        "d"
+      ],
+      "optionIds": [
+        "a",
+        "c"
+      ],
+      "steps": [
+        "For a positive input x the code sets num to x + 100. For a zero or negative input x it sets num to abs(x - 100), which equals 100 - x, so in both cases the printed value is 100 + |x|.",
+        "Because the printed value is always 100 plus the absolute value of the input, the output depends only on the input's magnitude, so option a is correct. Inputs +5 and -5 both print 105, so option c is correct too.",
+        "Option b is wrong because the else branch does not add 100; it computes abs(x - 100). Option d is wrong because float(input()) makes print show a float such as 105.0 rather than 105, so it is not the same output."
+      ]
     }
   }
 }

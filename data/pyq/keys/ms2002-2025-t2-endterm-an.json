@@ -235,6 +235,29 @@
         "Stage-2 usage is 9(1500) + 15(1000) = 28,500 min = 475 h, leaving 5 h unused out of 480 h, so Stage-2 has excess capacity. Stage-3 usage is 6(1500) + 6(1000) = 15,000 min = 250 h, leaving 50 h unused out of 300 h, so Stage-3 has excess capacity. Neither stage is short.",
         "The plan is feasible once the extra Stage-1 hours are bought, and 2500 footballs is below the 3000 sales limit, so the infeasibility claim is wrong. Stage-1 has no excess capacity because it is short, and no deficit appears in Stage-2 or Stage-3. The answer is a, d and e."
       ]
+    },
+    "ms2002-2025-t2-endterm-an-q259": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "-1238000.00",
+      "value": "1688000.00",
+      "steps": [
+        "Model the profit with an extra Stage-1 hours variable E (bought at Rs. 200 per hour), so the objective is 500R + 800P - 200E, where R and P are the football counts and E is the extra hours in Stage-1.",
+        "With R = 1000 and P = 1500, Stage-1 needs (6 x 1000 + 12 x 1500) / 60 = 400 hours, which is 60 hours more than the 340 available, so E = 60. Stage-2 needs 475 hours (within 480) and Stage-3 needs 250 hours (within 300), and total sales of 2500 are within the 3000 limit, so E = 60 is the only extra needed.",
+        "Profit from the footballs is 500 x 1000 + 800 x 1500 = 1,700,000. Subtracting the extra Stage-1 cost 200 x 60 = 12,000 gives 1,688,000, which is the objective function value, 1688000.00."
+      ]
+    },
+    "ms2002-2025-t2-endterm-an-q258": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "1",
+      "value": "3",
+      "steps": [
+        "Set up the primal: let R and P be the numbers of R-game and P-game footballs, and X the extra Stage-1 hours bought at Rs. 200 each. Maximise 500R + 800P - 200X, with hour-based constraints 0.1R + 0.2P - X <= 340 (Stage-1), 0.25R + 0.15P <= 480 (Stage-2), 0.1R + 0.1P <= 300 (Stage-3) and R + P <= 3000 (demand). This gives 4 primal constraints, so the dual has 4 decision variables, one per primal constraint.",
+        "By complementary slackness, a dual variable is zero when its primal constraint has slack. For R = 1000 and P = 1500, Stage-1 needs 0.1(1000) + 0.2(1500) = 400 hours, so X = 60 extra hours is required and the Stage-1 constraint is binding.",
+        "Check the other constraints for this plan: Stage-2 uses 0.25(1000) + 0.15(1500) = 475 of 480 hours (slack 5), Stage-3 uses 250 of 300 hours (slack 50), and demand is 2500 of 3000 (slack 500). So the Stage-2, Stage-3 and demand constraints are not binding.",
+        "Therefore the dual variables tied to Stage-2, Stage-3 and the demand constraint are zero, while the Stage-1 dual variable can be positive. The number of zero-valued dual decision variables is 3."
+      ]
     }
   }
 }

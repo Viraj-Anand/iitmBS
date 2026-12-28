@@ -417,6 +417,69 @@
         "That leaves 500 - 50 - 250 = 200 in dispute. Splitting it equally gives 100 to each creditor.",
         "Creditor 1 therefore gets 250 + 100 = 350, and creditor 2 gets 50 + 100 = 150. The shares add up to the full estate of 500, so the answer is 350."
       ]
+    },
+    "ms4023-2025-t3-endterm-fn-q17": {
+      "model": "claude-haiku-5-5",
+      "value": "1",
+      "steps": [
+        "In a weighted majority game written as [q; w1, w2, ..., wn], a coalition S wins (has coalition value 1) if the sum of its members' weights is at least the quota q, and has value 0 otherwise.",
+        "Here the quota is 61 and the weights are 40 for player 1, 40 for player 2, 30 for player 3 and 10 for player 4.",
+        "Coalition {1, 2} has total weight 40 + 40 = 80, which is at least 61, so it is a winning coalition. Therefore v(1,2) = 1."
+      ]
+    },
+    "ms4023-2025-t3-endterm-fn-q40": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "In a first price auction with n bidders whose private values are uniform on [0, 1], the symmetric equilibrium bid is b(v) = ((n-1)/n) × v, so each bidder shades their bid below their value by a factor that depends on the number of rivals.",
+        "Here n = 6, so the shading factor is 5/6, giving b(v) = (5/6) × v.",
+        "For a bidder with valuation 0.9, the optimal bid is (5/6) × 0.9 = 0.75. This matches option d, while 0.48, 0.5 and 0.65 do not follow from this formula."
+      ]
+    },
+    "ms4023-2025-t3-endterm-fn-q43": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "A strategy is weakly dominated if some other strategy (possibly a mix) does at least as well against every opponent choice and strictly better against at least one. Here each firm's payoff is the sum of its quarterly payoffs, with E = 0, T = one quarter of joint operation (-1), N = two quarters of joint operation then one quarter alone (-1 then +2 for the survivor).",
+        "Building the matrix for firm 1 (rows E, T, N; columns E, T, N for firm 2) gives: E row = (0, 0, 0); T row = (2, -1, -1); N row = (4, 1, -2). The payoffs from the example check out: T against N gives (-1, 1).",
+        "Test T: mix half E and half N. Against firm 2's E this gives 0.5(0) + 0.5(4) = 2, equal to T's 2. Against T it gives 0.5(0) + 0.5(1) = 0.5, better than T's -1. Against N it gives 0.5(0) + 0.5(-2) = -1, equal to T's -1. So T is weakly dominated.",
+        "E and N are not weakly dominated: E is never beaten everywhere by T or N or a mix of them, and N is not matched everywhere by E or T. The weakly dominated strategy is T, which is option b."
+      ]
+    },
+    "ms4023-2025-t3-endterm-fn-q48": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "Under the contested garment principle, the estate is first split equally as far as possible: each creditor gets the smaller of their claim and half the estate, and the disputed remainder is what is left over after that.",
+        "Here half the estate is 500 / 2 = 250. Creditor 1's claim (450) is above 250, so that creditor is awarded 250. Creditor 2's claim (250) equals 250, so that creditor is also awarded 250.",
+        "The two awards add up to 250 + 250 = 500, which exactly uses the whole estate, so nothing is left to be disputed further. Creditor 2 with claim 250 therefore gets 250."
+      ]
+    },
+    "ms4023-2025-t3-endterm-fn-q45": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "Build the payoff matrix with firm 1 and firm 2 each choosing E, T or N. An immediate exit (E) earns 0 and avoids the quarter-1 loss, so against E the other firm earns 2 for T (one quarter alone) or 4 for N (two quarters alone). Both T gives (-1,-1), T against N gives (-1,1), N against N gives (-2,-2), and the symmetric cells follow.",
+        "Check the pure-strategy cell (E, N), where firm 1 exits immediately and firm 2 exits next quarter. The payoffs there are (0, 4).",
+        "In this cell firm 1 cannot gain by switching: against N, its other options give -1 (T) or -2 (N), which are worse than 0. Firm 2 cannot gain either: against E, its option T gives 2 and N gives 4, so it already has the best reply.",
+        "So (E, N) is a pure-strategy Nash equilibrium, and by symmetry (N, E) with payoffs (4, 0) is another. The game therefore has two pure equilibria, not a unique mixed one, so the statement is false."
+      ]
     }
   }
 }

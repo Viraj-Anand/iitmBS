@@ -116,13 +116,19 @@
       ]
     },
     "cs2001-2026-t1-quiz2-na-q8": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "d"
+      ],
       "optionIds": [
-        "a"
+        "c"
       ],
       "steps": [
-        "D never appears on a right-hand side, so every candidate key contains D, and AD, BD, ED and FD are keys.",
-        "A lossless BCNF decomposition yields (E,F,G), (B,C,F,H), (A,B) and (A,D), which is four relations.",
-        "CH → G and E → A are not inside those schemas, so some dependencies are lost, but F → G is kept in (E,F,G)."
+        "Find the candidate keys first: D appears in no right-hand side, so every key contains D. Closures show A, B, E and F each combine with D to give all attributes, so the candidate keys are AD, BD, ED and FD. Every FD whose left side is not a key (A, B, E, F, CH) therefore violates BCNF, so decomposition is needed.",
+        "Split on B→CFH: R1(B,C,F,H) is in BCNF because B is its only key. The rest, R2(A,B,D,E,G), still contains B→EG (B→F→EG), E→A and A→B, which violate BCNF, so it is split further into R3(B,E,G), R4(A,B,D) and then R5(A,B), R6(A,D).",
+        "In this lossless BCNF decomposition, the FD F→EG is not contained in any single relation. F lies in BCFH, while E and G lie in BEG, so F→G cannot be checked locally and is lost. The other FDs such as E→A and CH→G are also lost, but F→G is the one the option asks about.",
+        "The correct option is c, that F→G is lost. Option a is wrong because the decomposition needs more than 4 relations here, and option b is wrong because BCNF decomposition is always possible losslessly. Option d is wrong because the standard BCNF decomposition loses F→G (and others)."
       ]
     },
     "cs2001-2026-t1-quiz2-na-q10": {

@@ -162,6 +162,35 @@
         "Check each given matrix against a + d = 0: B2 = [0 1; 0 0], B3 = [0 0; 1 0] and B5 = [1 0; 0 -1] all satisfy it, while B1 = [1 0; 0 0], B4 = [0 0; 0 1] and B6, B7 fail because their a + d is 1 or -1.",
         "So B1 and B4 cannot be in the basis, which rules out options a, b and d. The remaining set {B2, B3, B5} is linearly independent (E12, E21 and diag(1, -1) are clearly independent) and has 3 elements, matching dim W1 = 3, so it spans W1. The correct answer is option c, {B2, B3, B5}."
       ]
+    },
+    "ma1003-2025-t1-quiz1-na-q92": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "Since v1, v2, v3 are linearly independent, a 3x3 matrix whose columns are combinations of them is invertible exactly when the determinant of its coefficient matrix (with respect to v1, v2, v3) is nonzero.",
+        "For A, the columns v1 - v2, v2 - v3, v1 + v3 have coefficient vectors (1,-1,0), (0,1,-1), (1,0,1). Their determinant is 1(1-0) + 1(1-0) = 2, which is nonzero, so A is invertible and rank(A) = 3. This rules out 'rank(A) is 2'.",
+        "For B, the columns v1+v2+v3, 2v1+3v2, 2v3-v2 have coefficient vectors (1,1,1), (2,3,0), (0,-1,2). Their determinant is 6 - 2(2+1) = 0, so rank(B) = 2 and Bx = 0 has infinitely many solutions, not a unique one. This rules out the unique-solution option.",
+        "Since rank(A) = 3 but rank(B) = 2, the statement rank(A) = rank(B) is false. Only the statement that A is an invertible matrix is correct."
+      ]
+    },
+    "ma1003-2025-t1-quiz1-na-q103": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b",
+        "c"
+      ],
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "A set of matrices spans W2 only if every matrix in the set lies in W2 and the set generates all of W2. Here W2 is the set of 2x2 matrices [a b; c d] with a + b = 0 and c + d = 0, which has dimension 2.",
+        "Checking the matrices: B6 = [1 -1; 0 0] and B7 = [0 0; 1 -1] both satisfy a + b = 0 and c + d = 0, so both lie in W2. B1, B2, B3, B4 and B5 each fail one of the two conditions (for example B1 has a + b = 1 and B3 has c + d = 1), so they are not in W2 and any set containing them cannot span W2.",
+        "B6 and B7 are linearly independent, since neither is a scalar multiple of the other. Two independent vectors in a 2-dimensional space span it, so {B6, B7} spans W2. Only the set in option c is correct."
+      ]
     }
   }
 }

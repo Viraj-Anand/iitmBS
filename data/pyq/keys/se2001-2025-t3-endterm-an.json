@@ -216,6 +216,21 @@
         "The second grep, grep \"eve\", receives empty input, so it prints nothing and exits with status 1 (failure). The pipeline's exit status is that of its last command.",
         "Because the pipeline failed, the && operator stops and the echo \"All lowercase usernames\" command never runs. The terminal shows no output, so the answer is the option that prints nothing."
       ]
+    },
+    "se2001-2025-t3-endterm-an-q18": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b"
+      ],
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "The flag number in sed's s command means to replace only the Nth match on each line, so 's/apple/orange/2' changes just the second occurrence of 'apple' in every line.",
+        "Line 1 'apple banana apple grape apple' has its second apple changed, giving 'apple banana orange grape apple'. Line 2 'apple apple orange apple' gives 'apple orange orange apple'.",
+        "Line 3 'banana apple apple' has its second apple changed, giving 'banana apple orange'. Only the option showing 'apple banana orange grape apple', 'apple orange orange apple' and 'banana apple orange' matches all three lines."
+      ]
     }
   }
 }

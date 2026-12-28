@@ -138,6 +138,36 @@
         "Checking the options: 8iadaz has no digit from 0 to 3, so it never matches. jkjkjkjk2j2yjkjk and .a.a.a.2.2.1. have digits that are never followed directly by a letter from a to g, then a digit, then x/y/z, so they do not match. 1a2w01231 has 'w' after the 2, which is not in x, y, z, so it does not match.",
         "3g2z matches directly: 3 is in 0-3, g is in a-g, 2 is in 1-3, and z is in x-z. So the loop breaks on option b. In 00210132a1z01231, the substring 2a1z matches: 2 in 0-3, a in a-g, 1 in 1-3, z in x-z. So the loop breaks on option e as well."
       ]
+    },
+    "se2001-2023-t3-quiz1-na-q226": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "In double quotes, the shell expands $$ to the process ID of the current shell, so grep receives the shell's PID as its search pattern rather than the literal text $$.",
+        "The current shell is the bash process, which the first ps listing shows as PID 64754. So the pattern becomes 64754, and grep keeps only lines containing that number.",
+        "Only the bash line contains 64754, and the PID column header and the other rows do not match, so the output is the bash process line: 64754 pts/3 00:00:00 bash."
+      ]
+    },
+    "se2001-2023-t3-quiz1-na-q231": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b",
+        "e"
+      ],
+      "optionIds": [
+        "a",
+        "b"
+      ],
+      "steps": [
+        "Keep only the lines that contain an 'x' (grep x), since only the inner rectangle's top, bottom and side rows have x characters. Then remove the outer frame's '*' characters so that just the inner rectangle's content remains.",
+        "Option a works: grep x keeps the inner rows, and cut -d'*' -f2 takes the text between the two stars, which gives the inner rectangle with only boundary spaces added, and those spaces are ignored.",
+        "Option b also works: cut -d' ' -f2- drops the leading '*', rev flips each line so the trailing '*' comes first, the second cut removes it, and rev-free orientation is restored by the final grep x, giving the rectangle rows in their original order.",
+        "Option c is wrong because grep x alone still prints the outer '*' characters on the rectangle rows. Option d is wrong because grep -v x prints the lines without x, which is the frame, not the rectangle. Option e is wrong because egrep '[^*]+' -o prints each run of non-star characters on its own line, so the rectangle's shape is lost."
+      ]
     }
   }
 }

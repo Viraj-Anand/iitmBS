@@ -12,13 +12,19 @@
       ]
     },
     "bt4002-2025-t1-quiz2-na-q298": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
       "optionIds": [
-        "c"
+        "d"
       ],
       "steps": [
-        "The substrates are P, Q, R, S, T, and U. V is only a product, so the substrate graph has 6 nodes.",
-        "Two substrates are joined when they are co-substrates of one reaction, giving the four edges PQ, QS, RT, and PU.",
-        "The density is 4 divided by C(6, 2), which is 4/15, or 0.27 to two decimal places."
+        "The substrate graph is an undirected graph whose nodes are the metabolites (P, Q, R, S, T, U, V), with an edge between two metabolites whenever they take part in the same reaction. Density is the number of edges divided by the number of possible node pairs, n(n-1)/2 = 7 x 6 / 2 = 21.",
+        "R1 (P, Q, R) gives edges PQ, PR, QR. R2 (Q, S, T) gives QS, QT, ST. R3 (R, T, U) gives RT, RU, TU. R4 (P, U, V, S) gives PU, PV, PS, UV, US, VS.",
+        "No pair repeats across reactions, so there are 3 + 3 + 3 + 6 = 15 distinct edges. The density is 15/21, which is about 0.71.",
+        "0.71 is not exactly any of the options. The closest option is 0.73, so that is the best choice, but it is not an exact match."
       ]
     },
     "bt4002-2025-t1-quiz2-na-q299": {
@@ -42,13 +48,18 @@
       ]
     },
     "bt4002-2025-t1-quiz2-na-q301": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c"
+      ],
       "optionIds": [
         "d"
       ],
       "steps": [
-        "ATCGGTACAACTCTCTCATGCG has length 22 and therefore 20 overlapping 3-mers.",
-        "CTC is repeated three times and TCT twice, so three of the 20 copies are duplicates.",
-        "The de Bruijn graph has one edge per distinct 3-mer, which is 17 edges."
+        "In a De Bruijn graph built from k-mers, each distinct k-mer gives exactly one edge, so the edge count equals the number of distinct 3-mers, not the total number of 3-mers read along the string.",
+        "The string ATCGGTACAACTCTCTCATGCG has 24 characters, so it yields 22 overlapping 3-mers. Among them, CTC appears 4 times and TCT appears 3 times, while the other 3-mers (ATC, TCG, CGG, GGT, GTA, TAC, ACA, CAA, AAC, ACT, TCA, CAT, ATG, TGC, GCG) each appear once.",
+        "Removing the repeats (3 extra copies of CTC and 2 extra copies of TCT) leaves 22 - 5 = 17 distinct 3-mers, so the graph has 17 edges. The total count of 22 and the smaller numbers 14, 15 and 19 do not match this."
       ]
     },
     "bt4002-2025-t1-quiz2-na-q302": {
@@ -85,6 +96,13 @@
       ]
     },
     "bt4002-2025-t1-quiz2-na-q305": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b",
+        "c"
+      ],
       "optionIds": [
         "a",
         "b",
@@ -92,9 +110,10 @@
         "d"
       ],
       "steps": [
-        "Sequencing errors put false bases into reads and break true overlaps.",
-        "Assemblers also have to store and compare very large read sets.",
-        "Repeated or duplicate sequence collapses distinct genomic regions, and missing coverage leaves the assembly graph incomplete."
+        "Genome assembly rebuilds a genome from many short sequenced reads, usually by finding overlaps between reads or by building a de Bruijn or overlap graph. Anything that makes overlaps unreliable or the graph hard to traverse is a challenge.",
+        "Erroneous reads are a challenge because sequencing errors create false overlaps and spurious branches in the graph, which can mislead the assembler. Duplicate or repeated sequences are a challenge because identical stretches appear in several places, so the graph becomes tangled and the correct path is ambiguous.",
+        "Large volumes of data are a challenge because a single genome can produce millions or billions of reads, which demands heavy memory, computation and storage. An incomplete graph is a challenge because gaps in coverage or unresolved repeats leave contigs disconnected, so the full genome cannot be recovered in one piece.",
+        "All four options describe real difficulties in genome assembly, so the answer is all of them: erroneous reads, large volumes of data, duplicate sequences and an incomplete graph."
       ]
     },
     "bt4002-2025-t1-quiz2-na-q306": {
@@ -132,24 +151,38 @@
       ]
     },
     "bt4002-2025-t1-quiz2-na-q310": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "d"
+      ],
       "optionIds": [
         "b"
       ],
       "steps": [
-        "A feed-forward loop has a direct path and an indirect path from a regulator to a target, and each edge can activate or repress.",
-        "Mixing those signs lets the motif speed up, delay, or pulse the response.",
-        "It is common in bacteria as well as eukaryotes, and it is feed-forward regulation rather than a feedback loop with no regulation."
+        "A feed-forward loop is a three-gene transcriptional motif in which a regulator X controls a target Z directly and also through an intermediate Y, which itself regulates Z. Its interactions are regulatory, so it is not a simple chain without regulation.",
+        "The statement that FFLs can mix positive and negative regulation is correct. Coherent and incoherent types give different dynamic behaviour, such as delayed response, pulse generation or persistence detection, which helps control gene expression over time.",
+        "The statement that FFLs are mainly eukaryotic and absent in prokaryotes is wrong. FFLs were first characterised in bacteria such as E. coli and are also common in yeast, so they occur in both groups.",
+        "The statement that feedback in an FFL can amplify or attenuate the signal mixes up terms. An FFL is a feed-forward motif, not a feedback loop, so this option is not correctly stated. Only option b is true."
       ]
     },
     "bt4002-2025-t1-quiz2-na-q311": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b",
+        "c"
+      ],
       "optionIds": [
         "a",
         "b"
       ],
       "steps": [
-        "The new sequence must be aligned with each of the n sequences already in the graph, so insertion costs n comparisons.",
-        "Adding that one vertex, together with the edges decided by those comparisons, is a node-level operation.",
-        "Equal scores yield a complete graph only if they also clear the threshold, and nothing forces the graph to have two components."
+        "Each DNA sequence is a node, and an edge is drawn only when the alignment score between two sequences exceeds the threshold. So adding a new sequence means deciding its relation to every existing node.",
+        "Inserting a new node means comparing it with each of the existing n nodes to decide whether an edge is needed, so it takes n comparisons (option a is true). It changes only that one node and its edges, so it is a node-level task (option b is true).",
+        "Option c is false because equal scores only give a complete graph when that common score is above the threshold. If the shared score is below the threshold, there are no edges at all. Option d is false because the number of connected components depends on the scores and the threshold, and nothing guarantees exactly two."
       ]
     },
     "bt4002-2025-t1-quiz2-na-q312": {

@@ -235,6 +235,18 @@
         "Expected farm payoff = 0.04 × 240 + 0.96 × 600 = 9.6 + 576 = 585.6 thousand. The loan of 400 thousand must be repaid with the 20% cost of capital, so the amount due is 400 × 1.2 = 480 thousand.",
         "Expected equity payoff = 585.6 − 480 = 105.6 thousand, which is option a. The other options do not come from this calculation: 250 ignores the flood, 100.75 and 40 do not match any consistent discounting or probability step."
       ]
+    },
+    "ms3034-2025-t1-quiz2-na-q271": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "The creditor should expect to earn the 20% cost of capital on the 400 thousand loan, so its expected repayment one year from now must be 400 x 1.20 = 480 thousand.",
+        "If the farm floods, the creditor receives only the 240 thousand the farm produces, since that is below any promised amount above 240. If there is no flood, the creditor receives the full promised amount F, which is assumed to be no more than the 600 thousand payoff.",
+        "Setting the expected repayment equal to 480 gives 0.96 x F + 0.04 x 240 = 480, so 0.96 F = 470.4 and F = 490 thousand.",
+        "The promised rate is 490/400 - 1 = 22.5%, which is option b. The other options (10.69%, 25.50%, 31.43%) do not match this calculation."
+      ]
     }
   }
 }

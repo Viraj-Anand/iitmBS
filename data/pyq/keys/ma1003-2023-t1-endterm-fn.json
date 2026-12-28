@@ -214,6 +214,40 @@
         "From x + y = z we get z = x + y. Substituting into z + w = x - y gives w = -2y, so every vector in W has the form (x, y, x + y, -2y). Setting (x, y) = (1, 0) and (0, 1) gives the spanning vectors (1, 0, 1, 0) and (0, 1, 1, -2), so W has dimension 2.",
         "Option a fails because (1, 1, 1, -2) would need z = 2, and option d fails because (0, 1, 0, 1) would need z = 1 while (1, 1, 1, -2) is not of the form above. Option c has three vectors in a 2-dimensional space, so it is linearly dependent and cannot be a basis. Option b gives exactly the two independent vectors (1, 0, 1, 0) and (0, 1, 1, -2) that span W, so option b is the basis."
       ]
+    },
+    "ma1003-2023-t1-endterm-fn-q13": {
+      "model": "claude-haiku-5-5",
+      "value": "2",
+      "steps": [
+        "Solve the conditions for W: from x + y = z we get z = x + y, and from z + w = x - y we get w = -2y. So W = {(x, y, x+y, -2y)}, with basis (1, 0, 1, 0) and (0, 1, 1, -2). The projection onto W does not depend on which basis of W is used, only on W itself.",
+        "Apply Gram-Schmidt. The first vector is e1 = (1, 0, 1, 0)/√2. The second vector (0, 1, 1, -2) minus (1/2)(1, 0, 1, 0) gives (-1/2, 1, 1/2, -2), with squared norm 11/2. So e2 = (-1/2, 1, 1/2, -2)/√(11/2).",
+        "Take the vector to project as (0, p, 0, p) with p = √(11/2). Its inner product with e1 is 0, and its inner product with e2 is -p/√(11/2). So the projection is (-p/(11/2))(-1/2, 1, 1/2, -2) = (p/11, -2p/11, -p/11, 4p/11), whose coordinates sum to 2p/11.",
+        "Multiply by √22: √22 · 2p/11 = √22 · 2√(11/2)/11 = 2√121/11 = 2. So √22(a + b + c + d) = 2."
+      ]
+    },
+    "ma1003-2023-t1-endterm-fn-q24": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "Column B gives three planes: 3x + 3y + 2z = 10 (from a), z = 2x + 2y - 2 (from b), and x + y + 2z = 6 (from c). The solution space is the set of all (x, y, z) satisfying all three equations at once, so the answer is found by solving this system.",
+        "Rewrite the second equation as -2x - 2y + z = -2. Notice that x and y appear only as the sum s = x + y, so the system becomes 3s + 2z = 10, z = 2s - 2 and s + 2z = 6.",
+        "Substituting z = 2s - 2 into 3s + 2z = 10 gives 3s + 4s - 4 = 10, so 7s = 14 and s = 2, which gives z = 2. Check in s + 2z = 6: 2 + 4 = 6, which holds.",
+        "So the solutions are exactly those with x + y = 2 and z = 2, that is (x, 2 - x, 2) for any real x. This matches the option {(x, 2 - x, 2) | x in R}. The option (x, 2, 2) is wrong because it forces y = 2, and the plane x + y = 0 is wrong because it does not satisfy x + y = 2."
+      ]
+    },
+    "ma1003-2023-t1-endterm-fn-q22": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "45678",
+      "value": "45678",
+      "steps": [
+        "A set is a vector space only if it satisfies the axioms of addition and scalar multiplication, so the conditions to check are the axioms themselves, not rank, determinants, derivatives or bases.",
+        "The closure axioms require the set to be closed under addition and under scalar multiplication (option 4).",
+        "The remaining axioms for addition are the existence of a zero element (option 5), the existence of an additive inverse (option 6), commutativity of addition (option 7) and associativity of addition (option 8). Options like rank, nullity, determinant, maxima, gradients or orthonormal columns are not vector space conditions.",
+        "The five best options are 4, 5, 6, 7 and 8, so the answer is 45678."
+      ]
     }
   }
 }

@@ -323,6 +323,71 @@
         "The first request is a PUT. Its body is ignored, but popitem() removes the last item, which is the Email entry. The dictionary is now name Ramesh and Roll_No user123, and the response is the string success with 200, which is not the printed output.",
         "The second request is a DELETE with body Roll_No user321 and Email r.user@kmail.com. update(data) overwrites Roll_No to user321 and adds Email back at the end as r.user@kmail.com, so the returned dictionary is name Ramesh, Roll_No user321, Email r.user@kmail.com. This matches option a exactly, while option d is wrong because it keeps user123 and option c is wrong because it drops the name."
       ]
+    },
+    "cs2003-2024-t1-endterm-fn-q182": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "Each user's data is the network bandwidth (the orange step curve) integrated over the hours that user is connected, using 1 hour = 3600 seconds and 8 bits = 1 byte.",
+        "User 1 is connected 0 to 4 h, where bandwidth is 8 Mb/s, giving 8 x 4 x 3600 = 115200 Mb. User 2 is connected 8 to 14 h: 6 Mb/s for 8 to 12 gives 86400 Mb, and 8 Mb/s for 12 to 14 gives 57600 Mb, a total of 144000 Mb. User 3 is connected 16 to 24 h: 2 Mb/s for 16 to 20 gives 28800 Mb, and 4 Mb/s for 20 to 24 gives 57600 Mb, a total of 86400 Mb.",
+        "The grand total is 115200 + 144000 + 86400 = 345600 Mb. Dividing by 8 gives 43200 MB, and dividing by 1000 gives 43.2 GB. The option 345.6 GB is wrong because it skips the bits-to-bytes conversion, so the answer is 43.2 GB."
+      ]
+    },
+    "cs2003-2024-t1-endterm-fn-q188": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "c",
+        "d"
+      ],
+      "optionIds": [
+        "c",
+        "d"
+      ],
+      "steps": [
+        "A web server receives an HTTP request and returns a response over HTTP, and a single server can serve several sites or applications. Check each statement against that role, and remember that the web server does not have to return HTML and is not the component that runs business logic.",
+        "The statement that the web server always responds in HTML is false: it can return JSON, images, plain text, files and other formats depending on the request. The statement that the web server processes the business logic is also false, because that work is done by the application server or backend application, while the web server handles the request and passes the response back.",
+        "The statement that the web server can host multiple web applications is true, since one web server can serve several sites or applications (for example through virtual hosting). The statement that the web server sends the requested page using HTTP is also true, because HTTP is the protocol used for delivering responses to the browser.",
+        "So the true statements are: Web servers can host multiple web applications, and The web server sends the requested web page using HTTP. Options a and b are the false ones."
+      ]
+    },
+    "cs2003-2024-t1-endterm-fn-q186": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b",
+        "d"
+      ],
+      "optionIds": [
+        "a",
+        "b",
+        "d"
+      ],
+      "steps": [
+        "In an ER diagram, the crow's foot marks the 'many' side and a bar marks 'exactly one' or 'at least one'. A crow's foot with no bar next to it means zero or many, so the minimum on that side is zero.",
+        "The crow's foot is at the Salary_Slip end, so one employee can be linked to many salary slips. This makes 'an employee can have more than one salary slip' correct.",
+        "The Employee end has a double bar, so each salary slip must be linked to exactly one employee. This makes 'a salary slip must belong to one and only one employee' correct.",
+        "Because the Salary_Slip end has no bar, the minimum is zero, so an employee can exist with no salary slips. The option saying an employee needs at least one slip is wrong, since that would require a bar on the Salary_Slip end."
+      ]
+    },
+    "cs2003-2024-t1-endterm-fn-q170": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "d"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "To have one book with many sections, the foreign key must sit on the Section side: each section row stores the id of one book. The Book side then gets a relationship that returns a list of its sections, which makes the converse false because a section can point to only one book.",
+        "Option a does this. Code 1 adds book_id = Column(Integer, ForeignKey(\"book_table.id\")) to Section, so each section stores one book id. Code 2 adds books = relationship(\"Section\") to Book, which gives a list of sections for each book.",
+        "Option b puts the relationship and foreign key on the wrong classes, so a section would point to itself or to the book table with no link. Option c reverses the direction, so each book would belong to one section. Option d puts a relationship to \"Book\" inside the Book class, which points the book at itself instead of at its sections."
+      ]
     }
   }
 }

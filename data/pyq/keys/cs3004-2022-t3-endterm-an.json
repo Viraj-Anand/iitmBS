@@ -211,6 +211,43 @@
         "Option a is false: RNNs can be stacked into several layers (deep or stacked RNNs), so having more than one hidden layer is possible. Option b is true: repeated multiplication by small factors makes gradients vanish over long sequences. Option c is also true: repeated multiplication by large factors makes gradients explode, which is why gradient clipping is used.",
         "Option d is false: ReLU's derivative is 1 for positive inputs, which helps, but the repeated multiplication by the recurrent weight matrix still causes vanishing or exploding gradients, so ReLU alone does not solve the problem. The correct options are b and c."
       ]
+    },
+    "cs3004-2022-t3-endterm-an-q66": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "c",
+        "d"
+      ],
+      "optionIds": [
+        "a",
+        "c"
+      ],
+      "steps": [
+        "Recall the usual picture: high bias means the model underfits, so it is poor on the training data as well as on validation data. High variance means the model overfits, so it fits the training data closely but generalises poorly.",
+        "Option a is correct. A high-bias model is too simple to capture the pattern, so its training error and its validation error are both high.",
+        "Option b is wrong and option c is correct. A high-variance model memorises the training set, giving low training error, but it does poorly on validation data, giving high validation error. Option b reverses this, so it is wrong.",
+        "Option d is false. Knowing the data distribution and having no noise do not make bias and variance zero, because bias depends on whether the model class can represent the target, and variance depends on the finite training sample the model learns from. So the correct options are a and c."
+      ]
+    },
+    "cs3004-2022-t3-endterm-an-q67": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c",
+        "d"
+      ],
+      "optionIds": [
+        "b",
+        "e"
+      ],
+      "steps": [
+        "Dropout with dropout probability p means each neuron is dropped (switched off) independently with probability p during training, so the kept fraction is 1 - p, and at inference no neurons are dropped, but each weight is scaled by the keep probability 1 - p so the expected activations match training.",
+        "Applying this with p = 0.75: during each training iteration about 75% of neurons are dropped, so option b is correct. Option c is wrong because it says 25% are dropped, which is the keep rate, not the drop rate, and b and c cannot both hold.",
+        "Option a is wrong because dropout does not remove weights permanently and is not applied at inference; the network at test time uses all its weights, just scaled. Option d is wrong because the scaling factor is 1 - p = 0.25, not p = 0.75.",
+        "Option e is correct: each weight is multiplied by 1 - p during inference. Option f is wrong because dropout is routinely combined with other regularizers such as L2 weight decay, early stopping and data augmentation. So the correct statements are b and e."
+      ]
     }
   }
 }

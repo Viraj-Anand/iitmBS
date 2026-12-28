@@ -127,6 +127,79 @@
         "Option a (r = 2p + q and s = 2 - p) is exactly what was derived, so it must be true. Option d is also true: p + q + 2 = r + s is the continuity condition, and 2p + q = r is the slope condition.",
         "Option b is false, since r + s = p + q + 2, not p + q. Option c is false, since it would force q = r and s = 2, which the conditions do not require (r = 2p + q and s = 2 - p hold for any p and q). So the correct options are a and d."
       ]
+    },
+    "cs2004-2025-t2-quiz1-na-q86": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "d"
+      ],
+      "optionIds": [
+        "b",
+        "d"
+      ],
+      "steps": [
+        "Pair each original value with its prediction: (-1,1), (0,1), (1,1), (2,2), (3,1), (1,0), (0,0), (3,3). There are 8 pairs, and the loss is averaged over them.",
+        "Squared errors are 4, 1, 0, 0, 4, 1, 0, 0, which sum to 10, so the mean squared error is 10/8 = 1.25. This makes the statement that the square error loss is 1.25 correct.",
+        "The 0-1 loss counts mismatches. Four pairs differ: (-1,1), (0,1), (3,1), (1,0). So the mean 0-1 loss is 4/8 = 0.5, which rules out the claim that it is 0.25.",
+        "Since 1.25 is greater than or equal to 0.5 and not less than or equal to it, option b (square error loss ≥ 0-1 loss) is correct and option a is wrong. The correct options are b and d."
+      ]
+    },
+    "cs2004-2025-t2-quiz1-na-q84": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "d"
+      ],
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "S is the solution set of one linear equation x + 2y + 2z = 0 in R^3, so S is a plane through the origin and has dimension 2. A set of vectors is a basis of S when its vectors lie in S, are linearly independent, and there are as many as the dimension.",
+        "Option a is false: (0, 1, 1) gives 0 + 2 + 2 = 4, not 0, so it is not in S. Option c is false: the dimension of S is 2, not 1.",
+        "Option b is false: both vectors (1, 2, -2.5) and (0, 1, -1) satisfy the equation, but their dot product is 0 + 2 + 2.5 = 4.5, not 0, so they are not orthogonal.",
+        "Option d is true: both vectors lie in S (1 + 4 - 5 = 0 and 0 + 2 - 2 = 0), and they are not multiples of each other, so they are linearly independent. Two independent vectors in a 2-dimensional space form a basis, so d is the only correct option."
+      ]
+    },
+    "cs2004-2025-t2-quiz1-na-q81": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "c",
+        "d"
+      ],
+      "optionIds": [
+        "a",
+        "d"
+      ],
+      "steps": [
+        "Row-reduce A and find its rank, then use the fact that the null space, left null space, column space and row space are determined by the rank and by solving A x = 0, y^T A = 0.",
+        "Subtracting row 1 from row 3 gives [0, 2, 1], which equals row 2, so the rank is 2. The column space therefore has dimension 2, which makes the claim that its dimension is 1 false. Solving A x = 0 gives x = y, z = -2y, so the null space is spanned by (1, 1, -2); checking, A times (1, 1, -2) is the zero vector, so that option is true.",
+        "Solving y^T A = 0 gives y1 = -y3, y2 = -y3, so the left null space is spanned by (-1, -1, 1). The vector (-1, -1, 2) is not in it, since its first column gives -1 + 2 = 1, not 0, so that option is false.",
+        "Row 3 equals row 1 plus row 2, so the row space is spanned by [1, 1, 1] and [0, 2, 1]. The vector [0, 1, 0.5] is half of [0, 2, 1], so the given span is the same as the row space and that option is true. The correct options are the null space and row space statements, a and d."
+      ]
+    },
+    "cs2004-2025-t2-quiz1-na-q91": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b",
+        "c"
+      ],
+      "optionIds": [
+        "a",
+        "b"
+      ],
+      "steps": [
+        "Subtract I from A to get B = [[0, i, -i], [i, 0, 0], [-i, 0, 0]]. Its characteristic polynomial is λ(λ² + 2), so the eigenvalues of B are 0 and ±i√2, and the eigenvalues of A are 1, 1 + i√2 and 1 − i√2. These three are distinct, so A is diagonalizable.",
+        "Eigenvectors found by solving (A − λI)v = 0 are (0, 1, 1) for λ = 1, (√2, 1, −1) for λ = 1 + i√2, and (−√2, 1, −1) for λ = 1 − i√2. Every pair has zero inner product, and A commutes with its conjugate transpose, so the eigenvectors are orthogonal.",
+        "The matrix P built from these eigenvectors is orthogonal, but the statement claims this for every diagonalization A = P⁻¹DP. That is false, because P can be replaced by a rescaled or reordered version whose columns are not orthonormal.",
+        "The eigenvector for 1 − i√2 is (−√2, 1, −1) up to a scalar, which has real entries. So the claim that its entries must be complex numbers is not right."
+      ]
     }
   }
 }

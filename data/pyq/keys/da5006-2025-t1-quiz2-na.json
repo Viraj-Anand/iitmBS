@@ -358,6 +358,31 @@
         "In the figure, the line entering from the far left at the top of the cell is labelled 4. The input x(t) enters from the bottom (label 3), and the output h(t) leaves on the right (label 6), so these are not the answer.",
         "Label 4 marks the h(t-1) input, so the hidden state h(t-1) corresponds to 4."
       ]
+    },
+    "da5006-2025-t1-quiz2-na-q266": {
+      "model": "claude-haiku-5-5",
+      "value": "2",
+      "steps": [
+        "In a GRU, the reset gate is a sigmoid layer whose output decides how much of the previous hidden state h(t-1) is used when forming the candidate state. In the diagram, the reset gate is the sigmoid that feeds the multiplication applied to the previous hidden state.",
+        "In the figure, the sigmoid box labelled 2 on the left sends its output to the multiplication node that acts on the incoming previous-state line (the line coming from the top-left, labelled 4). The other sigmoid, labelled 1, feeds the 1 minus gate and the final blending, so it is the update gate, not the reset gate.",
+        "So the reset gate r(t) corresponds to the number 2."
+      ]
+    },
+    "da5006-2025-t1-quiz2-na-q253": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b"
+      ],
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "Exploding gradients are controlled by clipping the gradient norm, and vanishing gradients are reduced by gated architectures such as LSTM, which keep a near-constant error flow through the cell state. Check each listed technique against these two remedies.",
+        "Statement 1 is correct: gradient clipping caps the size of the gradient before each update, which stops exploding gradients. Statement 3 is correct: LSTM's gates let gradients flow across many time steps without shrinking, which mitigates vanishing gradients.",
+        "Statement 2 is wrong: ReLU does not stop vanishing gradients in general, and sigmoid is the activation that causes vanishing gradients (its derivative is at most 0.25), so it cannot be used as the remedy. Statement 4 is wrong: data augmentation such as reversing the input sequence changes the training data, not the gradient dynamics, so it does not control the gradient problem.",
+        "Only statements 1 and 3 are valid, which matches the option stating only 1 and 3."
+      ]
     }
   }
 }

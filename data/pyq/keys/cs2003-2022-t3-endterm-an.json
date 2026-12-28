@@ -347,6 +347,35 @@
         "The curl request calls /api/v1/5001, so 5001 is a path value. Option a uses employee_id without defining it, which raises a NameError and gives a 500 error. Options c and d read query arguments with parser.parse_args(), but the request has no query string, so they return None values and never show the 5001 id.",
         "Option b is def get(self, employee_id), which receives 5001 from the URL and returns it in a dictionary with status 200 OK, so only the employee id is retrieved."
       ]
+    },
+    "cs2003-2022-t3-endterm-an-q85": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a",
+        "b"
+      ],
+      "steps": [
+        "The Movies.producers relationship is many-to-many through the groups table, and its backref 'movie' gives each Producer a list called movie. So a new movie can be linked to a producer from either side, by appending to mov.producers or to p1.movie, and then committing the session.",
+        "Option b is correct: mov.producers.append(p1) adds the producer to the movie's producers list, and the commit writes the link into the groups table. Option a is also correct: p1.movie.append(mov) uses the backref list on the producer, which links the same pair.",
+        "Option c is wrong because producers expects a list of Producer objects, and passing a single Producer object (producers = p1) is not iterable, so SQLAlchemy raises an error. Option d is wrong because Producer has no attribute called producers; the backref is named movie, so p1.producers.append(mov) raises an AttributeError."
+      ]
+    },
+    "cs2003-2022-t3-endterm-an-q77": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "d"
+      ],
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "Compare the two running-time formulas directly: T_A(N) = 2N^2 + 9 and T_B(N) = N^3. Check their values at a few points to see where one is larger than the other.",
+        "At N = 0, 1, 2 the values are A = 9, 11, 17 and B = 0, 1, 8, so A is slower on that part of the range. At N = 3 both give 27, so they are equal there, which makes the statement that A is slower across the whole closed interval [0, 3] false, and B is never slower than A on [0, 3].",
+        "For N > 3, B is slower, not faster: at N = 4, A = 41 and B = 64, and N^3 - 2N^2 - 9 stays positive beyond 3. So the claim that B is faster than A for all N > 3 is false.",
+        "Only option d is true: at N = 3, T_A = 2(9) + 9 = 27 and T_B = 27, so the two times are the same."
+      ]
     }
   }
 }

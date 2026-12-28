@@ -177,6 +177,19 @@
         "The other options fail. Option b passes positional arguments, which the default SQLAlchemy model constructor does not accept. Option c calls db.commit() and db.add(), which do not exist, since these belong to db.session. Option d commits before adding the object, so nothing is saved.",
         "So the correct sequence is option a."
       ]
+    },
+    "cs2003-2024-t2-quiz2-na-q39": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a",
+        "d"
+      ],
+      "steps": [
+        "Flask reads the method value from the query string with request.args.get('method'), so ?method=GET and ?method=POST each pick a different branch of the if/elif, and a missing or unknown value falls through to the else branch.",
+        "For ?method=GET and ?method=POST the page shows IIT on one line and MADRAS on the next, with the same purple bold centred text on a light grey background. The GET version uses a second paragraph and the POST version uses an inline span after the first paragraph. Both put MADRAS on its own line below IIT with the same gap, so the two pages look essentially the same.",
+        "For http://127.0.0.1:5000/home with no method parameter, the value is None, so the else branch runs and returns the plain text \"Invalid Method\". This is ordinary page text with a normal 200 response, not a Method Not Allowed error, so the page does show the words Invalid Method.",
+        "Therefore the GET and POST outputs are aesthetically similar, and the missing-parameter page shows Invalid Method. The statements about different output and Method Not Allowed are wrong."
+      ]
     }
   }
 }

@@ -164,6 +164,22 @@
         "Over 7 years with a two-year doubling period there are 3.5 doublings, giving 2 million x 2^3.5, which is about 22.6 million transistors, not 32 million. Reaching 32 million from 2 million needs 4 doublings, which takes 8 years at a two-year period (or 6 years at an 18-month period).",
         "So the claim that 2 million today becomes about 32 million in 7 years does not follow from Moore's law, and the statement is FALSE."
       ]
+    },
+    "cs3031-2025-t2-endterm-an-q152": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "A decoder maps an n-bit input to one of 2^n output lines. For a given input, exactly one output line is selected, but the statement says this holds at any point, which covers every operating condition of the device.",
+        "Many decoders have an enable input. When the enable is inactive, the decoder is switched off and all of its outputs are 0, so no output is 1 at all. The statement is therefore not true at every point in time.",
+        "Some decoders are active-low, where the selected output goes to 0 and all others stay at 1. This is a further reason the claim about the outputs being 1 does not always hold.",
+        "So the statement is false, and the option that says FALSE is correct. The option that says TRUE only holds while the decoder is enabled and active-high."
+      ]
     }
   }
 }

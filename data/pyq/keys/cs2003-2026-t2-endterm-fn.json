@@ -361,6 +361,17 @@
         "The /resource/<int:res_id> route accepts only DELETE and PUT. A GET request to /resource/10 therefore gets 405, so the statements claiming a 200 response with \"Deleted 10\" or \"Updated 10\" are wrong.",
         "The /resource path has no PUT handler, so a PUT request to it gets 405 Method Not Allowed. The correct options are a, b and e."
       ]
+    },
+    "cs2003-2026-t2-endterm-fn-q9": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "The key point is scope: inside reset(), the line items = [] creates a new local variable, because there is no global declaration. So reset() does not empty the global list that the add route uses.",
+        "The first two requests, /add/IITM and /add/BS, append \"IITM\" and then \"BS\" to the global items list. The /reset request only returns the text \"RESET\" and leaves the global list unchanged.",
+        "The last request, /add/MAD1, appends \"MAD1\" to the same global list, so it holds [\"IITM\", \"BS\", \"MAD1\"] and jsonify returns that list. The final rendered output is [\"IITM\", \"BS\", \"MAD1\"], which is option a."
+      ]
     }
   }
 }

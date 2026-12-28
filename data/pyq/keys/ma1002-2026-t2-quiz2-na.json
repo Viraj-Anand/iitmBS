@@ -125,6 +125,18 @@
         "Decreasing codes: the largest digit comes first, which is never zero because 6 distinct digits include one at least 5. The other 5 digits come from {0, ..., 7}, giving C(8,5) = 56 codes.",
         "No code is both strictly increasing and strictly decreasing, so the two cases do not overlap. The total is 21 + 56 = 77."
       ]
+    },
+    "ma1002-2026-t2-quiz2-na-q9": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "37800",
+      "value": "72",
+      "steps": [
+        "Arrange the 3 Mathematics books first. Since they are all different, they can be ordered in 3! = 6 ways, which leaves 4 gaps (before, between and after them) for the Statistics books.",
+        "To stop any two Statistics books being next to each other, place the 2 Statistics books in different gaps. Choosing 2 of the 4 gaps gives C(4,2) = 6 ways.",
+        "The 2 distinct Statistics books can be ordered among their chosen gaps in 2! = 2 ways.",
+        "Total arrangements of the selected 5 books = 6 x 6 x 2 = 72. Since the selection is already fixed, the answer is 72."
+      ]
     }
   }
 }

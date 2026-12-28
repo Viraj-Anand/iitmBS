@@ -170,6 +170,18 @@
         "Option a is wrong because the bias gets a gradient on every example, so it updates frequently under Momentum GD as well as AdaGrad. Option c is wrong because weights on sparse features are not updated frequently under Momentum GD. Option d is wrong for the same reason: the bias is updated frequently under Momentum GD, not rarely.",
         "Therefore the correct answer is option b: the weight vector has very few updates in the case of Momentum-based GD."
       ]
+    },
+    "cs3004-2024-t1-endterm-fn-q130": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "28256",
+      "value": "1640544",
+      "steps": [
+        "Count only the weights, since there are no bias terms and pooling layers have no learnable parameters. For a convolutional layer, each filter has (kernel height × kernel width × input channels) weights, and for a fully connected layer it is (inputs × outputs).",
+        "The first conv layer sees 3 input channels, so it has 32 × 3 × 3 × 3 = 864 weights. Its output is 62 × 62 × 32, and pooling makes it 31 × 31 × 32. The second conv layer then has 64 × 4 × 4 × 32 = 32768 weights.",
+        "After the second conv (31 − 4 + 1 = 28, giving 28 × 28 × 64) and pooling, the feature map is 14 × 14 × 64, which flattens to 12544 inputs. The fully connected layer then has 12544 × 128 = 1605632 weights, and the output layer has 128 × 10 = 1280 weights.",
+        "Adding the layers gives 864 + 32768 + 1605632 + 1280 = 1640544. So the CNN has 1,640,544 parameters."
+      ]
     }
   }
 }

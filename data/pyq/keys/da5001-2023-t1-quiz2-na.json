@@ -12,13 +12,18 @@
       ]
     },
     "da5001-2023-t1-quiz2-na-q257": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
       "optionIds": [
         "b"
       ],
       "steps": [
-        "Divide-and-conquer here is the Map step plus the Reduce step.",
-        "Hadoop and Spark are platforms that implement those steps.",
-        "The pair is Map and Reduce, option b."
+        "Divide-and-conquer splits a big problem into smaller pieces, solves each piece independently, and then combines the partial results. In MapReduce, the two operations that carry out this pattern are named after exactly these steps.",
+        "The map operation divides the input into independent chunks and processes each chunk separately, which is the divide and solve part. The reduce operation gathers the partial outputs with the same key and combines them into the final result, which is the conquer part.",
+        "Spark, Hadoop and MapReduce are frameworks or platforms that can run divide-and-conquer jobs, but they are not the operations that define the pattern. So the pair Map and Reduce is the one that correctly represents divide-and-conquer, and option b is the answer."
       ]
     },
     "da5001-2023-t1-quiz2-na-q258": {
@@ -32,13 +37,19 @@
       ]
     },
     "da5001-2023-t1-quiz2-na-q259": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "d"
+      ],
       "optionIds": [
-        "b"
+        "d"
       ],
       "steps": [
-        "Range or hash partitioning sends disjoint keys to the ten machines, then each sorts locally.",
-        "Merging everything on the master or iterating Nth-highest cannot finish a petabyte.",
-        "The hashing-versus-sorting method is b."
+        "A 1 petabyte file split across 10 machines is about 100 TB per machine, far more than RAM, so the fastest practical approach must sort in parallel using external (disk-based) sorting and merge in parallel rather than funnel everything through one node.",
+        "Option a fails on both counts: quicksort needs the data in memory, which is impossible at 100 TB per machine, and merging all the sorted data on one master makes that single machine a bottleneck for the whole petabyte. Option b is wrong because hashing sends lines to machines without ordering them, so it does not produce a sorted result.",
+        "Option c is hopeless: finding the Nth largest value and repeating it S times means scanning a petabyte of data up to S (billions of lines) times, which is far slower than any sort.",
+        "Option d is the right choice: mergesort with limited memory use is an external sort that works on data larger than RAM, and merging between pairs of machines spreads the merge work across the cluster, so it is the one most likely to finish soonest."
       ]
     },
     "da5001-2023-t1-quiz2-na-q260": {
@@ -183,14 +194,21 @@
       ]
     },
     "da5001-2023-t1-quiz2-na-q274": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "d"
+      ],
       "optionIds": [
         "a",
         "c"
       ],
       "steps": [
-        "The geo list is small, so broadcast it instead of shipping all transactions first.",
-        "Filter amount and location on the workers, then bring only suspects to the driver.",
-        "Those two changes are a and c."
+        "In Spark, the expensive part here is moving every transaction from the Workers to the Driver. Good changes either shrink the data before it is collected or avoid resending the small lookup file to every task.",
+        "Filtering on the Workers (option c) means only transactions above the threshold and matching a suspected location are sent to the Driver, so far less data crosses the network. Broadcasting the small list of suspected locations (option a) sends it once to each worker instead of shipping it with every task.",
+        "Hardcoding the threshold in the Driver (option b) does not change where the data is processed or how much is moved, so it gives no real gain. Hardcoding the threshold on the Workers (option d) only changes how the constant is written, not the amount of data transferred, so it is not a meaningful performance fix.",
+        "The two changes that improve performance are option a (use broadcast variables) and option c (filter for transactions in the Workers before bringing them to the Driver)."
       ]
     },
     "da5001-2023-t1-quiz2-na-q275": {

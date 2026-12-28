@@ -177,6 +177,39 @@
         "For X = 1, we need 1 milk chocolate from 6 and 3 dark chocolates from 4, giving C(6, 1) x C(4, 3) = 6 x 4 = 24 favourable samples.",
         "The total number of samples is C(10, 4) = 210, so P(X = 1) = 24/210. The options 6/210 and 10/210 miss the dark-chocolate choices, and 6/10 is not a count over all samples, so they are wrong."
       ]
+    },
+    "ma1002-2024-t2-endterm-an-q150": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "d"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "Recall the basic rules: for independent X and Y, Var(X - Y) = Var(X) + Var(Y), since the variances always add. Also, adding a constant shifts the mean but not the spread, while scaling by a multiplies the variance by a squared and the standard deviation by the absolute value of a.",
+        "Option a is wrong because the variances add rather than subtract, so the minus sign in the statement makes it false. Option c is wrong because Var(aX + b) = a^2 Var(X), with the constant b dropped and a squared.",
+        "Option d is wrong because SD(aX + b) = |a| SD(X), and the plain a would give a negative standard deviation when a is negative. Option b is correct, since the expectation is linear and E(X + a) = E(X) + a for any constant a.",
+        "Only option b is correct."
+      ]
+    },
+    "ma1002-2024-t2-endterm-an-q144": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "The attached sheet lists formulas for sample and population statistics, counting rules, probability laws and common discrete and continuous distributions. Its purpose is to serve as a reference the student can look things up in.",
+        "Option a says the useful data is mentioned above. That is vague and does not say anything about how the attachment is to be used, so it does not describe the sheet's purpose.",
+        "Option b says the attachment is just for reference and not for evaluation. This matches the sheet: it is a formula aid that students may consult, and it does not itself contain the marks-bearing content of the assessment.",
+        "So the correct choice is option b."
+      ]
     }
   }
 }

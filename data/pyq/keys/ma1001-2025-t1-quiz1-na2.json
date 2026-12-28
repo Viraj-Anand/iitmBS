@@ -131,6 +131,23 @@
         "R3 is not a function: a is paired with both b and a, and d has no image. R1 is also not a function because a is paired with both a and b. So the statement that R2, R3 and R4 are all functions is false, and so is the claim that R3 is bijective.",
         "The correct statements are that R2 and R4 are functions, and that R2 is an injective function."
       ]
+    },
+    "ma1001-2025-t1-quiz1-na2-q9": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "A function shows the pattern increase-then-decrease on an interval when it has a single peak there, so it must be positive between the zeros that bound the interval (or negative, if it is a trough), and its log-derivative must fall through zero exactly once. Check the sign of each option on (-4,-3), (-1,2) and (5,6).",
+        "Options b, c and d fail. In option b, the factor (x-2)(3-x) is negative on (-1,2), so the graph dips down from 0 and comes back up, which is a decrease-then-increase shape. Option c is negative on (-1,2) for the same reason. In option d the sign on (-4,-3) is negative, so the graph dips down and back up there.",
+        "Option a is positive on (-4,-3), (-1,2) and (5,6). Its log-derivative is 2/(x+1) + 1/(x-2) + 2/(x+3) + 1/(x+4) + 1/(x-5) + 2/(x-6). Every term has a positive coefficient, so this sum is strictly decreasing on each interval between poles. It therefore crosses zero exactly once in each interval, giving one peak that is reached by increasing and then decreasing.",
+        "Only option a has this increase-then-decrease behaviour in all three intervals, so the answer is option a alone."
+      ]
     }
   }
 }

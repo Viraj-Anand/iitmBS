@@ -229,6 +229,61 @@
         "In the egg dropping problem, each drop either breaks an egg or does not, so the number of eggs on hand goes down or stays the same as the attempts proceed. The standard DP table is indexed by eggs and floors, and the eggs-on-hand index is the one that tracks the remaining resource.",
         "The number of eggs that got broken is not a state. It is a consequence of a particular drop and is already captured by the eggs left, so it does not define a subproblem. Hence the answer is the number of eggs on hand."
       ]
+    },
+    "ms4001-2025-t3-endterm-fn-q20": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "In dynamic programming, a stage is one level of the sequence of subproblems, while the state is the information carried from one stage to the next, such as the eggs left in hand.",
+        "In the egg dropping DP, the subproblem shrinks as the range of floors still to be tested gets smaller, so the sequence of subproblems is ordered by the number of floors under consideration.",
+        "Eggs on hand is a state variable, not the stage, and the number of eggs broken is an outcome of a drop rather than a way of ordering subproblems. So the stage is defined by the number of floors."
+      ]
+    },
+    "ms4001-2025-t3-endterm-fn-q3": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "14",
+      "value": "13.86",
+      "steps": [
+        "The total number of orders per year is annual demand divided by the order quantity, and the order quantity is the Economic Order Quantity, EOQ = sqrt(2 x annual demand x ordering cost per order / holding cost per kg per year).",
+        "Here annual demand D = 24,000 kg, ordering cost S = Rs 250 per order and holding cost H = Rs 4 per kg per year, so EOQ = sqrt(2 x 24,000 x 250 / 4) = sqrt(3,000,000), which is about 1,732.05 kg.",
+        "The number of orders per year is D / EOQ = 24,000 / 1,732.05, which is about 13.86 orders per year (roughly 14 orders when rounded to a whole order)."
+      ]
+    },
+    "ms4001-2025-t3-endterm-fn-q17": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "optionIds": [
+        "a",
+        "b",
+        "c"
+      ],
+      "steps": [
+        "Think about what changes when a company alters where its warehouses and distribution centres sit and how they connect to customers. The costs that move with that design are the ones tied to physical locations, stock held, and the movement of goods.",
+        "Inventory cost is affected, because the number and location of stocking points changes how much safety stock is needed and how much can be pooled. Transportation cost is affected, because the distances and lanes between sites and customers change with the network layout.",
+        "Facilities and handling cost is affected, because the number, size and location of warehouses and distribution centres directly determine their rent, labour and handling expenses. Information cost and price are not driven by the physical network structure, so they are not affected.",
+        "The costs affected by distribution network structure are Inventory (a), Transportation (b) and Facilities and handling (c)."
+      ]
+    },
+    "ms4001-2025-t3-endterm-fn-q7": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "17",
+      "value": "16.67",
+      "steps": [
+        "Use Littlewood's rule for two fare classes: protect seats for the high-fare (business) class until the probability that business demand exceeds the protection level equals the ratio of the low fare to the high fare.",
+        "Here the ratio is 2500 / 7500 = 1/3, so the protection level y must satisfy P(business demand > y) = 1/3.",
+        "Business demand is uniform on [10, 20], so P(D > y) = (20 - y)/10. Setting (20 - y)/10 = 1/3 gives y = 20 - 10/3 = 16.67.",
+        "The protection level is about 16.67 seats, so roughly 17 seats should be protected for business passengers and not sold to economy passengers."
+      ]
     }
   }
 }

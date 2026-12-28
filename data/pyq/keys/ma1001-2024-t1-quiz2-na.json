@@ -146,6 +146,43 @@
         "g∘g(x) = sqrt(3 − sqrt(3 − x)). It needs x ≤ 3 and 3 − x ≤ 9, so x ≥ −6, giving domain [−6, 3]. This is option 2 with function c), so iv) matches c) and 2).",
         "The remaining pairs are i) with d) and 3), since f∘g = fourth root of (3 − x) with domain (−∞, 3], and ii) with a) and 4), since g∘f = sqrt(3 − sqrt x) with domain [0, 9]. The option that pairs iii) with b) and 1) is therefore the correct one."
       ]
+    },
+    "ma1001-2024-t1-quiz2-na-q26": {
+      "model": "claude-haiku-5-5",
+      "value": "1",
+      "steps": [
+        "Use the log rule ln(a) + ln(b) = ln(ab), which is valid only when both a and b are positive. So the left side becomes ln(7(2 − 4x)), and the domain needs 2 − 4x > 0, that is x < 1/2.",
+        "Since the natural log is one-to-one, ln(7(2 − 4x)) = ln(14) gives 7(2 − 4x) = 14, so 2 − 4x = 2 and therefore −4x = 0.",
+        "The only candidate is x = 0. It satisfies x < 1/2, so it is valid, and the equation has exactly one solution."
+      ]
+    },
+    "ma1001-2024-t1-quiz2-na-q25": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "1",
+      "value": "0",
+      "steps": [
+        "The equation as written has no unknown on the left side, so it can be checked directly by evaluating the left side and seeing whether it equals 0.",
+        "Evaluating the left side gives 9 + 3 - 6 = 6, which is not equal to 0.",
+        "Since the statement 6 = 0 is false, no value can make the equation true, so the number of solutions is 0. (The question text seems to have lost its variable symbols, so this follows the equation exactly as it is shown.)"
+      ]
+    },
+    "ma1001-2024-t1-quiz2-na-q19": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "c"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "Check each option against the definitions: an even function satisfies h(-x) = h(x), and a composition f∘g is one-one only if the inner function g is one-one, because g(a) = g(b) forces f(g(a)) = f(g(b)).",
+        "Option a is correct: (f∘g)(-x) = f(g(-x)) = f(g(x)) = (f∘g)(x), so f∘g is always even whenever g is even.",
+        "Option b is wrong: the inverse of an invertible increasing function is also increasing, not decreasing. Option d is wrong: if g is not one-one, then f∘g cannot be one-one no matter what f is.",
+        "Option c is wrong: f(0) = f(1) = 1 makes f not one-one, but the value 0 is never taken (f(x) = x - 1 gives only values 2, 3, 4, ... from x ≥ 3, and the only other values are 1), so f is not onto. Only option a is correct."
+      ]
     }
   }
 }

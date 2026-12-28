@@ -156,6 +156,32 @@
         "The rejection rule |T - 150| > c is two-sided, so at significance level 0.05 we need P(|Z| > c) = 0.05, which means P(Z > c) = 0.025 and therefore c = F_Z^{-1}(0.975).",
         "By symmetry of the standard Normal, F_Z^{-1}(0.975) = -F_Z^{-1}(0.025), so the critical value is -F_Z^{-1}(0.025). Options a, c and d are wrong because they are negative or shifted by 150, which does not fit a cutoff on the absolute deviation from 150."
       ]
+    },
+    "ma1004-2024-t2-endterm-an-q195": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "The previous question's estimator is not shown here, so this solution assumes it is the method of moments estimator for theta, namely 2X̄/3, built from the sample mean X̄ of the 50 observations.",
+        "For Uniform(θ, 2θ), the mean of one observation is (θ + 2θ)/2 = 1.5θ, so E(X̄) = 1.5θ by linearity of expectation.",
+        "Therefore E(2X̄/3) = (2/3)(1.5θ) = θ, which equals the true parameter for every θ > 0, so the estimator is unbiased. Option a (Yes) is correct, and option b (No) is wrong."
+      ]
+    },
+    "ma1004-2024-t2-endterm-an-q203": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "57.26",
+      "value": "1.64",
+      "steps": [
+        "The population standard deviation (10 minutes) is known and the sample has 36 batteries, so this is a z-test. The critical value is the z-score that cuts off the chosen significance level in the tail the alternative hypothesis points to.",
+        "The claim is that the new method reduces charging time, so the alternative is one-sided on the left. The rejection region is then the lower 5% tail, where the cumulative area to the left of z is 0.05.",
+        "The z-value with left-tail area 0.05 is -1.6449, which rounds to -1.64 to two decimal places. The critical value is therefore -1.64 (magnitude 1.64); reject the null hypothesis if the computed z is less than this."
+      ]
     }
   }
 }

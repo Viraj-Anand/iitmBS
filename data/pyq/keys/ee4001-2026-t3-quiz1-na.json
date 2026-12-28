@@ -35,6 +35,126 @@
         "For y[n] = |x[n]|, the linearity test fails: with x1 = 1 and x2 = -1, the input 1 + (-1) gives 0, but |1| + |-1| = 2. So it is nonlinear. The shift test passes, since |x[n-k]| is just the output shifted by k, so it is time-invariant.",
         "For y[n] = x[n] - 0.97 x[n-1], the output is a fixed weighted sum of current and past inputs with constant coefficients, so it is linear and time-invariant. Final answer: (a) linear but time-varying; (b) nonlinear but time-invariant; (c) linear and time-invariant. None of the given options states this, so the closest is option a."
       ]
+    },
+    "ee4001-2026-t3-quiz1-na-q4": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "Recall how consonants are classified by manner of articulation: stops block airflow completely, fricatives create turbulence through a narrow constriction, glides are vowel-like approximants, and nasals lower the velum so air escapes through the nose.",
+        "The phoneme /m/ is a bilabial sound made with both lips closed, so the oral passage is blocked. The air still flows out through the nasal cavity because the velum is lowered, which is the defining feature of a nasal.",
+        "Check the tempting alternatives: /m/ is not a stop, since stops such as /p/ or /b/ have no nasal airflow. It is not a fricative, since there is no turbulent noise from a narrow slit, and not a glide, since glides such as /w/ and /j/ are vowel-like and not produced with nasal airflow.",
+        "The correct answer is nasal, option (b)."
+      ]
+    },
+    "ee4001-2026-t3-quiz1-na-q5": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "Speech is quasi-stationary only over short intervals, typically about 10 to 30 ms, so the analysis frame must be short enough that the signal's properties hardly change within it.",
+        "A 1-2 ms frame is far too short to contain even one pitch period for voiced speech, so it gives too few samples for a reliable spectrum. The 200-300 ms and 1-2 s options are far too long, since they span several phonemes and the speech changes within them.",
+        "The frame length that satisfies both requirements is 20-30 ms, which is option (b)."
+      ]
+    },
+    "ee4001-2026-t3-quiz1-na-q3": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "Recall the MFCC pipeline: the signal is framed, windowed, passed through an FFT, mapped onto a mel filterbank, and the log of each filterbank energy is taken. The DCT is the last stage and its role is about the statistical structure of these log energies.",
+        "Neighbouring log mel filterbank energies overlap in frequency, so they are strongly correlated. A DCT of the log energies produces a set of coefficients that are much less correlated with one another, which suits diagonal-covariance models such as GMM-HMMs.",
+        "The DCT also packs most of the useful spectral-envelope information into the first few coefficients, so keeping about 12 to 13 of them gives a compact feature vector. Option (b), decorrelating the filterbank energies and compacting the information into a few coefficients, is therefore the correct purpose.",
+        "The other choices are wrong: converting time to frequency is done by the FFT, not the DCT; the DCT does not boost high frequencies; and pitch is not extracted by the DCT step in MFCC computation."
+      ]
+    },
+    "ee4001-2026-t3-quiz1-na-q9": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "A spectrogram's window length sets a trade-off between time resolution and frequency resolution: a longer window gives fine frequency detail, while a shorter window gives fine time detail.",
+        "A shorter window covers fewer samples, so each frequency bin is wider and closely spaced harmonics blur into one another. This is the wideband spectrogram behaviour.",
+        "So with shorter time-windows the frequency resolution is poor, which is option (b). Option (a), good, describes the longer-window case."
+      ]
+    },
+    "ee4001-2026-t3-quiz1-na-q6": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "The blank asks for the part of the cochlea that separates frequencies by place, which is the membrane whose stiffness and width change along its length, so each position resonates with a different frequency (the place theory of hearing).",
+        "None of the three options names a membrane, so none of them can be the word that fills the blank. Options a, b and c only describe what the student did with the question, and none of them is a content answer.",
+        "The blank should be filled with \"basilar\", since the basilar membrane acts as the frequency analyzer. That word is not among the options, so the closest choice is b, and the answer is basilar membrane rather than any of the listed options."
+      ]
+    },
+    "ee4001-2026-t3-quiz1-na-q7": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "Recall the sampling theorem: a bandlimited signal can be recovered exactly only if it is sampled at a rate of at least twice its maximum frequency (the Nyquist rate).",
+        "Here the sampling frequency is less than twice the maximum frequency, so the Nyquist condition is violated. Quantization noise comes from amplitude rounding, not from the sampling rate, so it is not the cause. Spectral leakage comes from finite-length windowing of a signal, and perfect reconstruction is only possible when the Nyquist condition holds, so both are wrong.",
+        "Under-sampling makes the spectral copies introduced by sampling overlap, so high frequencies fold back onto lower frequencies and appear as false components. This folding effect is called aliasing, so the answer is aliasing."
+      ]
+    },
+    "ee4001-2026-t3-quiz1-na-q12": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "The GMM density is p(x) = w1 N(x; mu1, s1^2) + w2 N(x; mu2, s2^2), and the posterior for Component 1 is w1 N1(x) divided by p(x), using the 1D Gaussian formula from the hint.",
+        "At x = 2.0, Component 1 gives N1 = (1/sqrt(2 pi)) exp(-0.5) ≈ 0.24197, and Component 2 gives N2 = (1/sqrt(8 pi)) exp(-0.5) ≈ 0.12099.",
+        "So p(x) = 0.3 × 0.24197 + 0.7 × 0.12099 ≈ 0.1573, and the posterior for Component 1 is 0.07259 / 0.15728 ≈ 0.4615 (exactly 6/13), so Component 2 is more likely to have generated x = 2.0 (posterior ≈ 0.5385).",
+        "None of the three listed options is this numerical answer; the options only describe the status of the attempt, so the closest choice is the first one, the offline-paper option."
+      ]
+    },
+    "ee4001-2026-t3-quiz1-na-q13": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "The greedy approach picks, at each position, the tag that maximises P(tag | previous tag) times P(word | tag) using only the best local choice. The Viterbi algorithm instead keeps the best path probability for each tag at each position and takes the maximum over all earlier tags.",
+        "Greedy: after Fruit (Noun), for flies the scores are Noun 0.4x0.4=0.16, Verb 0.4x0.6=0.24, Adjective 0.2x0.1=0.02, so Verb is chosen. For buzz after Verb, Noun 0.5x0.2=0.10, Verb 0.1x0.7=0.07, Adjective 0.4x0.1=0.04, so Noun is chosen. Greedy gives Verb Noun.",
+        "Viterbi: for flies, the best paths are Noun 0.16, Verb 0.24, Adjective 0.02. For buzz as Verb, the best predecessor is Noun (0.16x0.4x0.7=0.0448), which beats the Noun option (best 0.24x0.5x0.2=0.024). Viterbi gives Noun Noun Verb with probability 0.0448.",
+        "So the answers are: (a) greedy gives Verb Noun for flies and buzz, (b) Viterbi gives Noun Verb for flies and buzz, which is the path Fruit=Noun, flies=Noun, buzz=Verb. (c) No, the two approaches do not give the same answer, because greedy only looks one step ahead and can pick a locally good tag (Verb for flies) that leads to a lower-probability overall sequence, while Viterbi finds the globally best path. None of the given options (a, b, c) is a tag sequence, so the option picked here is only a placeholder."
+      ]
     }
   }
 }

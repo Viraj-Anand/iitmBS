@@ -196,6 +196,12 @@
       ]
     },
     "bt4002-2026-t1-endterm-an-q26": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c",
+        "d"
+      ],
       "optionIds": [
         "a",
         "b",
@@ -203,9 +209,10 @@
         "d"
       ],
       "steps": [
-        "A Chebyshev filter is a polynomial of the graph Laplacian, so it is a spectral filter.",
-        "Spectral filters design that polynomial from the eigenvalues of the graph, which is the frequency domain of the graph.",
-        "Spatial filters instead combine the features of neighboring nodes, and a GAT filter does that with attention weights, so it is spatial."
+        "Recall the two families of graph filters: spectral-based filters are designed in the graph Fourier (frequency) domain using the eigenvectors and eigenvalues of the graph Laplacian, while spatial-based filters aggregate information directly from each node's neighbours.",
+        "The Chebyshev filter (written 'Chebinosky' in option a) approximates a spectral filter with Chebyshev polynomials of the Laplacian, so it is spectral-based. Option b correctly describes spectral filters as using spectral graph theory to design filtering in the frequency domain.",
+        "Spatial-based filters work on the neighbourhood structure of the graph itself, so they explicitly leverage the graph structure, which makes option c true. GAT (Graph Attention Network) computes attention-weighted aggregation over neighbours, so it is a spatial-based filter, which makes option d true.",
+        "All four statements hold, so every option is selected: a, b, c and d."
       ]
     },
     "bt4002-2026-t1-endterm-an-q29": {
@@ -242,15 +249,21 @@
       ]
     },
     "bt4002-2026-t1-endterm-an-q19": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "c"
+      ],
       "optionIds": [
         "a",
         "c",
         "d"
       ],
       "steps": [
-        "A one-mode drug-drug projection joins two drugs when they share at least one target.",
-        "Targets attached to only one drug never become an edge, and the names of the shared targets are discarded.",
-        "An unweighted edge also forgets how many targets were shared, while distances measured in the new graph are not a lost bipartite field so much as a new quantity."
+        "Projecting a bipartite network onto one of its node sets keeps only which drugs are linked to each other, so ask what the drug-drug edges can and cannot still encode about the original drug-target links.",
+        "Targets linked to only one drug never create a drug-drug edge, so they vanish from the projection, and the identity of the shared targets is also gone because each drug-drug edge only records that some target is shared. The number of shared targets is also lost in an unweighted projection, since the edge is just present or absent.",
+        "The topological distance between two drugs in the projected graph is what the drug-drug space represents, so it is not lost. Therefore the correct options are a, c and d: leaf-target information, the specific shared target identities, and the overlap multiplicity."
       ]
     },
     "bt4002-2026-t1-endterm-an-q20": {

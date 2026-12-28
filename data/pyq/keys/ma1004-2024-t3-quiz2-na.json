@@ -161,6 +161,25 @@
         "For Exponential(λ = 2), the mean is 1/λ = 0.5 and the variance is 1/λ² = 0.25. The sample mean of 16 i.i.d. variables has mean 0.5 and variance 0.25/16 = 0.015625.",
         "Here ε = 0.25, so ε² = 0.0625. The bound is 0.015625 / 0.0625 = 0.25, so the upper bound is 0.25."
       ]
+    },
+    "ma1004-2024-t3-quiz2-na-q163": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "c"
+      ],
+      "optionIds": [
+        "a",
+        "b",
+        "c"
+      ],
+      "steps": [
+        "Two random variables are independent exactly when every joint probability equals the product of its marginals. The entries must also sum to 1, which fixes a. Summing the table gives 3/16 + a + 1/2 + 1/4 = 1, so a = 1/16.",
+        "The marginals are P(X=0)=1/4, P(X=1)=1/2, P(X=2)=1/4 and P(Y=0)=1/4, P(Y=1)=1/2, P(Y=2)=1/4. Each cell matches its product of marginals, for example P(0,0)=1/16=(1/4)(1/4) and P(1,1)=1/4=(1/2)(1/2). So X and Y are independent, which makes option a correct.",
+        "Independence implies zero covariance, so the correlation coefficient is 0 and option b is correct. Zero correlation means there is no linear relationship, so option c is also correct.",
+        "E[X]=1 and E[Y]=1. Computing E[XY] from the table gives 1/4+1/4+1/4+1/4=1, which equals E[X]E[Y]. So option d is false. The correct options are a, b and c."
+      ]
     }
   }
 }

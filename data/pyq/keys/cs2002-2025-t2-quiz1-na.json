@@ -166,6 +166,18 @@
         "Inserting in order: 12 goes to slot 2; 42 (home 2, taken) goes to slot 3; 35 goes to slot 5; 28 goes to slot 8; 63 (home 3, taken, then 4) goes to slot 4; 55 (home 5, taken, then 6) goes to slot 6.",
         "Now the occupied slots are 2, 3, 4, 5, 6 and 8. Key 23 has home slot 3, which is occupied, so it probes 4, 5 and 6 (all occupied), and then slot 7, which is empty. So 23 is stored at index 7, which is option d."
       ]
+    },
+    "cs2002-2025-t2-quiz1-na-q56": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "c",
+        "d"
+      ],
+      "steps": [
+        "Selection sort works by repeatedly moving the smallest element of the unsorted part to the end of the sorted prefix. So after k completed outer iterations, the first k positions hold the k smallest elements of the original list, already in their final sorted order.",
+        "Option a is false because the first k elements are not just sorted relative to each other; they are exactly the k smallest elements overall. Option b is false because L[k] has not been placed yet, so it is only an arbitrary remaining element and not necessarily the (k+1)th smallest.",
+        "Option c is true: the first k elements are the k smallest, and they sit in their final sorted positions. Option d is also true: the remaining n-k elements are the n-k largest, but the swaps can leave them in any order, so they are not necessarily sorted."
+      ]
     }
   }
 }

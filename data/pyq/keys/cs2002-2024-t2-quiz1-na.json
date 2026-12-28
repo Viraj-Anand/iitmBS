@@ -158,6 +158,24 @@
         "For statement 1, f <= c1*g for large n and g <= c2*h for large n, so f <= c1*c2*h for large n. Hence f = O(h), and statement 1 is true.",
         "For statement 2, f <= c1*h and g <= c2*h for large n, so f + g <= (c1 + c2)*h. Hence f + g = O(h), and statement 2 is true. Both statements are true, so the answer is the option stating that both Statements 1 and 2 are true."
       ]
+    },
+    "cs2002-2024-t2-quiz1-na-q27": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "c",
+        "e"
+      ],
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "Recall the key facts about BFS on an unweighted graph: it explores vertices layer by layer from the source, so the path it finds to each vertex uses the fewest edges, and in a directed graph an edge can go from a deeper layer back to a shallower one.",
+        "Option c is true: since BFS reaches every vertex at its minimum number of edges from the source before any longer route, the BFS paths are shortest paths measured in number of edges.",
+        "Option e is false for a directed graph: an edge (x, y) only guarantees that y's layer is at most one more than x's layer, so a back edge from a deep layer to layer 0 makes the layers differ by much more than 1. Option d is false: BFS on an adjacency matrix needs O(n^2) time to scan the matrix, not O(m + n). Option b is false: BFS-based methods such as Kahn's algorithm can detect cycles in a directed graph by checking whether all vertices get processed. Option a is not a reliable truth for a directed graph: one BFS from a vertex only finds the vertices reachable from it, so it does not directly give the connected components.",
+        "Only option c is true."
+      ]
     }
   }
 }

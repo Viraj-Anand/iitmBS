@@ -160,6 +160,22 @@
         "Option b keeps Emp_ID -> Scientist_Name inside Scientists(Emp_ID, Scientist_Name, Project_ID), where Emp_ID is not a key, so it is not in BCNF. Option c keeps Project_Name -> Budget inside Technicians, where Project_Name is not a key, so it is not in BCNF. Option d keeps Project_Name -> Budget inside Projects(Project_ID, Project_Name, Budget), where Project_Name is not a key, so it is not in BCNF.",
         "Only option a yields a decomposition in which every table is in BCNF, so option a is the answer."
       ]
+    },
+    "cs2001-2023-t3-quiz2-na-q86": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "d"
+      ],
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "Recall that a relation is in 3NF when every non-prime attribute depends only on a candidate key, with no transitive dependency through a non-key attribute. Here Participant_Country determines Country_Leader_Name and Country_GDP, but Participant_Country is not a key of the original relation, so that is a transitive dependency.",
+        "Issue_Discussed is not determined by any functional dependency, so it must be part of the candidate key (Participant_ID, Issue_Discussed). Removing Issue_Discussed from the Country table leaves Country keyed by Participant_Country with only its own attributes, which removes the transitive dependency.",
+        "Putting the issues in their own table, keyed by Participant_ID and Issue_Discussed, and linking it to the Participants table with a foreign key keeps every table in 3NF. Option d is wrong because the issue table would also carry Participant_Country, which is determined by Participant_ID, so that creates a transitive dependency again. Options a and b are wrong because they merge or move attributes in ways that do not remove the transitive dependency.",
+        "Option c is the correct change: remove Issue_Discussed from Country and create a separate issues table linked to Participants through a foreign key."
+      ]
     }
   }
 }

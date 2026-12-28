@@ -140,6 +140,33 @@
         "Option b uses a while loop that runs while i < n. Each pass appends the next Fibonacci number, increments i, and prints the first i numbers, so it runs exactly n times and prints lines 1 to n correctly.",
         "Option c uses i <= n, so it runs one extra time and prints an (n+1)th line, which is wrong. Options a, b and d print exactly the n required lines with a space after every number and print() at the end of each line."
       ]
+    },
+    "cs1002-2022-t3-quiz1-an-q92": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "This is a cover notice rather than a Python question. It asks whether you are sure you have to write the exam for Introduction to Python (Foundation Level, Semester 2 / Direct Entry Diploma), and tells you to check your hall ticket against the subjects you registered for.",
+        "The notice names the subject in capital letters at the top of the paper. The check is whether that exact subject appears on your hall ticket, which you can confirm against your registration.",
+        "Choose YES, since this paper is the Introduction to Python exam you are meant to sit. If the subject on your hall ticket does not match, the answer would be NO and you should check the subjects registered at the top of the hall ticket."
+      ]
+    },
+    "cs1002-2022-t3-quiz1-an-q101": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "d"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "The input is split into words, and the output must print the words in reverse order, with the first word (index 0) printed last and without a trailing space. A loop over the indices must therefore run from n-1 down to 1 with a space after each word, and then the first word is printed on its own.",
+        "Option a does this: range(n - 1, 0, -1) visits indices 6 down to 1 for the seven-word example, printing 'python in code to how know ' with a space after each, and then print(words[0]) adds 'i' and a newline. The result is 'python in code to how know i', which matches the example.",
+        "Option b uses range(n - 1, -2, -1), which also includes index -1 (the last word again), so it prints an extra 'python '. Option c uses range(n - 1, -1, -1), which includes index 0 in the loop, so 'i' is printed twice. Option d never calls input(), so sentence is undefined and it also loops over the wrong range, so it fails."
+      ]
     }
   }
 }

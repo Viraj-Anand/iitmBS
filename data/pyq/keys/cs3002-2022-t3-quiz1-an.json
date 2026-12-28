@@ -32,16 +32,22 @@
       ]
     },
     "cs3002-2022-t3-quiz1-an-q66": {
-      "optionIds": [
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
         "a",
         "b",
-        "c",
-        "d"
+        "c"
+      ],
+      "optionIds": [
+        "a",
+        "b"
       ],
       "steps": [
-        "The faulty location must be reached, and the program state at that location must become incorrect.",
-        "That bad state must propagate so the final state is incorrect.",
-        "The tester must also observe the incorrect result, so reachability, infection, propagation, and revealability are all required."
+        "Think of the fault-observation conditions in terms of what must happen at the faulty location itself: the test must reach that location, and the program's state there must already be wrong.",
+        "Option a is needed. The test case must reach the faulty location, otherwise the faulty code never runs and nothing can be observed there.",
+        "Option b is needed. The program state at that location must be incorrect (the fault must infect the state), which is what makes the error visible at that point.",
+        "Options c and d are not required for the observation at that location. A wrong final state (propagation) and the tester seeing the error (revealability) are later, separate conditions about whether the failure reaches the output, so they are not part of what must be true together at the location."
       ]
     },
     "cs3002-2022-t3-quiz1-an-q60": {

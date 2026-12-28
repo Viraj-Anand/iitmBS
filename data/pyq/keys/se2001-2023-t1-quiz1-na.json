@@ -149,6 +149,32 @@
         "In the listing, a first character of '-' marks a regular file and 'd' marks a directory. So docker_notes.txt, emacs_notes.txt and vim_notes.txt are regular files, while vim, x, y and z are directories and fail the -f test.",
         "The files printed are docker_notes.txt, emacs_notes.txt and vim_notes.txt, which are options a, b and c. The directories x, y and z are not printed."
       ]
+    },
+    "se2001-2023-t1-quiz1-na-q247": {
+      "model": "claude-haiku-5-5",
+      "value": "80",
+      "steps": [
+        "In shell arithmetic, the form $(( expression )) evaluates the expression with integer arithmetic and substitutes the result, and variables inside can be used by name without a dollar sign.",
+        "First, c takes the value of a + b, which is 12 + 56 = 68.",
+        "Next, d takes the value of a + c, which is 12 + 68 = 80, so the final value of d is 80."
+      ]
+    },
+    "se2001-2023-t1-quiz1-na-q257": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "d"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "The loop reads pattern.txt one line at a time and echoes each line to the screen, so the net effect is to print the file's contents to standard output.",
+        "Option a, cat pattern.txt, also prints the file's contents to standard output, so it matches the script's behaviour.",
+        "Option b (cat pattern.txt | cat > pattern.txt) writes to the file instead of printing it, and the truncating redirect can empty the file before it is read. Option c (cat > pattern.txt) reads from the keyboard and writes to the file, so neither prints the file. Option d (grep . pattern.txt) drops blank lines, which the loop keeps as empty echoes.",
+        "Only option a gives the same output as the script, so a is the only correct choice."
+      ]
     }
   }
 }

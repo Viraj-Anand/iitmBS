@@ -172,6 +172,20 @@
         "The pattern ^(Task|Project) ID: [0-9]+ means a line must begin with either Task or Project, then the text \" ID: \", then one or more digits ([0-9]+). Lines that match this are the only ones printed by grep.",
         "Option a describes exactly this: lines starting with Task or Project, followed by \" ID: \" and one or more digits, have their output redirected to overwrite results.txt. Option b is wrong because the ^ anchor means the word is not matched anywhere in the line, and the + means one or more digits, not exactly one. Option c is wrong because a single > overwrites rather than appends (appending would need >>). Option d is wrong because it only mentions Task, while the pattern also accepts Project."
       ]
+    },
+    "se2001-2025-t2-quiz1-na-q239": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a",
+        "d",
+        "e"
+      ],
+      "steps": [
+        "Break down the command ls -lai /usr/bin: ls lists directory contents, -l gives a long listing, -a includes hidden entries, -i shows inode numbers, and /usr/bin is the target directory.",
+        "Option a is correct because ls is the command that lists directory contents. Option d is correct because -i prints the inode number of each file.",
+        "Options b and c are wrong. The -1 flag (one entry per line) is not used here; the command uses -l, which is a long listing. The -a flag shows hidden files rather than hiding them.",
+        "Option e is correct because /usr/bin holds user command executables, so the listing is mostly those programs. So the correct options are a, d and e."
+      ]
     }
   }
 }

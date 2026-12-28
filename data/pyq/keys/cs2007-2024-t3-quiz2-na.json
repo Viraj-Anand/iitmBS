@@ -145,6 +145,25 @@
         "The MSE of ridge is its variance plus its squared bias. The variance term is sigma squared times the trace of W X'X W, where W = (X'X + lambda I)^(-1). Its derivative at lambda = 0 is -2 sigma squared times the trace of (X'X)^(-2), which is strictly negative because the noise variance sigma squared is 1 here. The squared bias term, lambda squared times w'(X'X + lambda I)^(-2) w, has zero derivative at lambda = 0.",
         "So the total ridge MSE is strictly less than the ML MSE for all sufficiently small lambda > 0. This means a positive lambda exists with MSE of ML greater than MSE of ridge, so the statement is true. The tempting FALSE answer would only be right if ridge could never beat OLS, which the derivative argument rules out."
       ]
+    },
+    "cs2007-2024-t3-quiz2-na-q121": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "d",
+        "e"
+      ],
+      "optionIds": [
+        "d",
+        "e"
+      ],
+      "steps": [
+        "Check each statement against what we know about decision trees and k-NN: a question's usefulness is judged by its information gain, a k-NN prediction uses stored training points, and tree depth is a hyperparameter tuned on validation data, while a shallow tree has high bias.",
+        "The first statement is false: a question described as better does not always have a larger information gain, so the ranking cannot be guaranteed. The second is false: k-NN stores the training data and needs it to find the k nearest neighbours at prediction time.",
+        "The third is false: a split f_k <= theta can leave one side empty when theta is below (or at/above) all feature values, so it does not always give two non-empty sets.",
+        "The fourth is true: the maximum depth is a hyperparameter and is normally selected with cross validation. The fifth is true: a depth that is too small gives a shallow tree that cannot capture the pattern, so it underfits. The correct options are d and e."
+      ]
     }
   }
 }

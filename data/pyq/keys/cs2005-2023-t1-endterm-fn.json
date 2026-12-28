@@ -257,6 +257,24 @@
         "The background thread stops by itself once count reaches 1000000, but only if it gets there before the main thread sets stopRequested. The timing of two threads is not fixed, so the main thread may read a count anywhere from 0 up to 1000000.",
         "Option a (0) is wrong because the background thread starts and runs while the main thread sleeps. Option b (1000000) is possible but not guaranteed, since the main thread may read before the count finishes. Option d (999999) is not forced either. So the output is some whole number between 0 and 1000000, which is option c."
       ]
+    },
+    "cs2005-2023-t1-endterm-fn-q96": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "c"
+      ],
+      "optionIds": [
+        "b",
+        "d"
+      ],
+      "steps": [
+        "Collections.sort with a Comparator puts elements in the order where compare(x, y) < 0 means x comes first. The expected output lists people from oldest (Indra, 76) to youngest (Rikki, 26), so the sort must be descending by age.",
+        "A descending comparator must return a negative value when the first person is older. Subtracting the first age from the second, b.getAge() - a.getAge(), does this, so the comparator must be written with b first.",
+        "Option a (a.getAge() - b.getAge()) and option c (a.getAge() - b.getAge() with typed parameters) both sort ascending, giving Rikki 26 first, so they are wrong. Options b and d both compute b.getAge() - a.getAge(), once as an expression and once inside a block with an explicit return, so both produce the required order.",
+        "The correct options are b and d."
+      ]
     }
   }
 }

@@ -256,6 +256,24 @@
         "Convolutional Neural Networks, Logistic Regression and Support Vector Machines are discriminative. They model P(y|x) or a decision function directly and never model how the data x itself is generated for each class.",
         "The generative models in the list are Naive-Bayes (option b) and Quadratic Discriminant Analysis (option e)."
       ]
+    },
+    "da5006-2024-t2-quiz2-na-q145": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "c"
+      ],
+      "optionIds": [
+        "a",
+        "d"
+      ],
+      "steps": [
+        "Soft attention computes a weighted average over all source positions using smooth attention weights, so the whole mechanism is differentiable and can be trained directly with backpropagation. This makes option a true.",
+        "Hard attention picks a location stochastically, so gradients cannot pass through the sampling step directly. Training hard attention therefore needs variance reduction techniques (for example REINFORCE with a baseline), which means option b is wrong because it describes hard attention, not soft attention.",
+        "Soft attention touches every source position to form its weighted sum, so its cost grows with the size of the input. Hard attention looks at only a few selected positions, so it is cheaper for large inputs. Option c is therefore false.",
+        "At test time, hard attention only needs to process the selected location(s), so its inference overhead is low. Soft attention must compute weights and combine features over the whole input, so option d is true."
+      ]
     }
   }
 }

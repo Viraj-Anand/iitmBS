@@ -163,6 +163,22 @@
         "The largest original value is 2.",
         "2 / 4 = 0.5."
       ]
+    },
+    "cs2008-2023-t3-quiz2-an-q200": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "Count how many binary classifiers each multi-class strategy trains: One-vs-Rest trains one classifier per class, while One-vs-One trains one classifier for every pair of classes.",
+        "One-vs-Rest (OneVsRestClassifier) uses exactly n classifiers, so it does not exceed n. MultiOutputClassifier fits one model per output target, not per class, so it is not counted in terms of the number of classes.",
+        "One-vs-One (OneVsOneClassifier) trains n(n-1)/2 classifiers, one for each pair of classes. This equals n only for 3 classes and exceeds n for 4 or more classes, so it is the method that needs more than n classifiers in general.",
+        "The answer is the One-vs-One option, OneVsOneClassifier. Output-code classifiers can also use more than n classifiers if their code size is set above 1, but the standard pairwise method that always needs more than n as classes grow is One-vs-One."
+      ]
     }
   }
 }

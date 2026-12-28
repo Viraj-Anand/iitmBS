@@ -167,6 +167,34 @@
         "Here n = 8 and S = 5.2 + 0.8 + 3.4 + 2.5 + 1.1 + 4.0 + 6.3 + 2.9 = 26.2. Setting the derivative of the log-likelihood n·ln(λ) − λ·S to zero gives λ = n/S = 8/26.2 ≈ 0.3053.",
         "This value lies inside the interval (0, 2), so the constraint from the prior does not move the maximum. The MAP estimate is therefore about 0.31."
       ]
+    },
+    "cs2007-2025-t2-endterm-an-q185": {
+      "model": "claude-haiku-5-5",
+      "value": "1",
+      "steps": [
+        "A random forest combines its trees by averaging each class probability over all trees, then picks the class with the larger average.",
+        "Average P(+1) across the three trees: (0.7 + 0.4 + 0.8) / 3 = 1.9 / 3, which is about 0.633. Average P(-1): (0.3 + 0.6 + 0.2) / 3 = 1.1 / 3, which is about 0.367. These sum to 1, as they should.",
+        "Since 0.633 is greater than 0.367, class +1 has the higher average probability, so the final predicted label is 1."
+      ]
+    },
+    "cs2007-2025-t2-endterm-an-q179": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c",
+        "d"
+      ],
+      "optionIds": [
+        "b",
+        "c",
+        "d"
+      ],
+      "steps": [
+        "Recall how a decision tree grows: it repeatedly picks the best split on a feature and threshold (or category) by a purity measure such as Gini or entropy, and overfitting comes from growing the tree too deep, not too shallow.",
+        "Option a is false: a tree that is too shallow underfits, and overfitting happens when the maximum depth is set too large. Option b is true: the algorithm evaluates every feature and picks the best split, so the order of the columns in the dataset does not change the result.",
+        "Option c is true: the greedy splitting makes trees unstable, so small changes in the training data can change the chosen splits and the resulting structure. Option d is true: numerical features are split by thresholds and categorical features are split by category groups, so both types are supported.",
+        "The true statements are b, c and d. Option a is the only one that is wrong."
+      ]
     }
   }
 }

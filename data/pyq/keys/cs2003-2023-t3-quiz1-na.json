@@ -153,6 +153,56 @@
         "Option c is wrong for the same reason as option b: the a element has no href attribute. It also has the head section without a closing head tag, which does not match the tree.",
         "Option d matches the tree exactly: html contains head (with title \"My title\") and body (with h1 \"A heading\" and an a element with href and text \"Link text\"). Option d is the correct answer."
       ]
+    },
+    "cs2003-2023-t3-quiz1-na-q109": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "Each viewer has its own connection, so the server must hold a separate copy of the 2 GB video for every viewer who is watching at the same moment. The RAM needed is therefore 2 GB multiplied by the peak number of simultaneous viewers.",
+        "The curve peaks at about 17 (in hundreds) at around the 45-minute mark, which is 1700 viewers. Nothing else on the curve is higher.",
+        "Peak RAM = 1700 × 2 GB = 3400 GB, which is 3.4 TB, since 1 TB is 1000 GB. That matches option d, while option b (3.4 GB) wrongly drops the unit, and options a and c use the wrong peak or unit."
+      ]
+    },
+    "cs2003-2023-t3-quiz1-na-q114": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "c",
+        "d"
+      ],
+      "optionIds": [
+        "a",
+        "c"
+      ],
+      "steps": [
+        "The diagram's line has a double bar (||) at both ends, which in crow's foot notation means exactly one on each side, so the relationship is one-to-one with mandatory participation on both sides.",
+        "Check each pair for one-to-one. A person has exactly one passport and each passport belongs to one person, and a person has exactly one birth certificate, so both fit.",
+        "A person can have many mobile numbers and many fingerprints, so Person - Mobile number and Person - Fingerprint are one-to-many, not one-to-one, and do not match the diagram. The correct options are Person - Passport and Person - Birth certificate."
+      ]
+    },
+    "cs2003-2023-t3-quiz1-na-q116": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "c",
+        "d"
+      ],
+      "optionIds": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "steps": [
+        "Work out each element's styles from the cascade. The id rule (#id) beats the class rule (.class), which beats the plain span rule. So SPAN 1 gets aqua background, red text and a purple border. SPAN 2 gets yellow background, blue text and a purple border. SPAN 3 gets yellow background, red text and no border.",
+        "Inserting a rule into the span block affects every span, so it can add a border to SPAN 3 or change its colour, even though the id and class rules still win for SPAN 1 and SPAN 2.",
+        "Option d (blank) keeps SPAN 3 without a border and the spans inline, matching the sample output. Option a (inline-block with a border) puts all three spans in a row with borders, and SPAN 1 keeps its red text from the id rule.",
+        "Option c (colour blue and a border on span) gives all three spans a border in a row, and SPAN 3 becomes blue because the later colour in the same span rule overrides red. Option b (display block with colour blue) stacks the spans vertically, leaves SPAN 3 without a border and turns it blue, which matches its sample output. So all four options are correct."
+      ]
     }
   }
 }

@@ -389,6 +389,27 @@
         "Here N(d1) = 0.4, so the put's delta is 0.4 minus 1, which equals -0.6. The information about N(d2) is not needed, since delta depends only on d1.",
         "A delta of -0.6 means that when the stock price rises by Rs 1, the put price falls by about Rs 0.6. The option stating a Rs 0.6 decrease is therefore correct, while the claims of an increase, or a decrease of Rs 0.4, are wrong."
       ]
+    },
+    "ms3034-2025-t1-endterm-an-q69": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "optionIds": [
+        "a",
+        "b",
+        "c"
+      ],
+      "steps": [
+        "Covariance equals correlation times the two standard deviations, and a 50/50 portfolio has expected return equal to the weighted average of the two expected returns. The portfolio standard deviation uses the two-asset variance formula: w1^2 s1^2 + w2^2 s2^2 + 2 w1 w2 Cov.",
+        "Covariance = 0.8 x 0.20 x 0.25 = 0.04, which is 4% in decimal form, so the covariance statement holds. Expected return of the 50/50 portfolio = 0.5 x 14% + 0.5 x 18% = 16%, so that statement holds too.",
+        "Portfolio variance = 0.25 x 0.04 + 0.25 x 0.0625 + 2 x 0.25 x 0.25 x 0.04 = 0.01 + 0.015625 + 0.02 = 0.045625. Its square root is about 0.2136, i.e. 21.36%, so the standard deviation statement is correct.",
+        "For a 15% expected return, solve w x 14 + (1 - w) x 18 = 15, which gives w = 0.75 in security A and 0.25 in security B. The statement with 25% in A and 75% in B is therefore wrong, because the weights are reversed. The correct answers are a, b and c."
+      ]
     }
   }
 }

@@ -131,6 +131,34 @@
         "Nullspace: T(A) = 0 forces a = 0 and b = 0, so A is the zero matrix. The nullspace is {0}, which has dimension 0, so T is one-one and the statement that its nullspace is a 2-dimensional subspace of V is false.",
         "Range: the image vectors (a, b, a+b, 0) form a 2-dimensional subspace of R^4, so the range is 2-dimensional. Since R^4 is 4-dimensional, T is not onto, which makes 'one-one but not onto' correct and 'onto but not one-one' false."
       ]
+    },
+    "ma1003-2023-t2-quiz2-na-q23": {
+      "model": "claude-haiku-5-5",
+      "value": "4",
+      "steps": [
+        "The matrix of T with respect to a basis has, as its j-th column, the coordinates of T applied to the j-th basis vector, written in terms of that same basis. Here the domain and co-domain use the same basis {(1,1,1), (1,1,0), (1,0,0)}.",
+        "Apply T to each basis vector: T(1,1,1) = (3, -1, 1), T(1,1,0) = (2, 0, 1), and T(1,0,0) = (1, 1, 1).",
+        "Write a vector (a, b, c) as p(1,1,1) + q(1,1,0) + r(1,0,0). Then p = c, q = b - c, r = a - b. Converting the three images gives the columns (1, -2, 4), (1, -1, 2) and (1, 0, 0), so A = [[1, 1, 1], [-2, -1, 0], [4, 2, 0]].",
+        "Reading off the entries gives b = 1, e = -1 and h = 2, so 2b + 2e + 2h = 2 - 2 + 4 = 4."
+      ]
+    },
+    "ma1003-2023-t2-quiz2-na-q20": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "c"
+      ],
+      "optionIds": [
+        "b",
+        "d"
+      ],
+      "steps": [
+        "A basis of V1 is a set of vectors that spans the solution space of AX = 0 and is linearly independent. So first solve AX = 0 for the given matrix A.",
+        "Row 2 gives x1 = x2. Row 1 gives 2x1 + x1 + 4x3 = 0, so x3 = -3x1/4. Row 3 is then also satisfied, so V1 is the line of multiples of (4, 4, -3), which is one-dimensional.",
+        "A single nonzero vector forms a basis of V1 exactly when it is a nonzero multiple of (4, 4, -3). The vector (-4/3, -4/3, 1) is -1/3 times (4, 4, -3), and the vector (-4, -4, 3) is -1 times (4, 4, -3), so both are bases. The vector (1, 5, 2) and the vector (1/5, 1, 2/5) are not proportional to (4, 4, -3), so they are not bases.",
+        "The options that form a basis of V1 are b and d."
+      ]
     }
   }
 }

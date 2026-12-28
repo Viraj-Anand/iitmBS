@@ -154,6 +154,50 @@
         "From Figure-2, the Total SS is 19817291.7 and the Residual SS is 1324070.51, so the regression SS is 19817291.7 - 1324070.51 = 18493221.19.",
         "As a check, R Square = 1 - Residual SS / Total SS = 1 - 1324070.51 / 19817291.7 = 0.933186, which matches the given R Square, so X2 = 18493221.19."
       ]
+    },
+    "ms2002-2024-t1-quiz1-na-q228": {
+      "model": "claude-haiku-5-5",
+      "value": "139",
+      "steps": [
+        "The F statistic in the ANOVA table is the mean square for regression divided by the mean square for residuals, where each mean square is the sum of squares divided by its degrees of freedom.",
+        "Residual SS is 1324070.51 with 10 degrees of freedom, so the residual mean square is 132407.051.",
+        "Regression SS is the total SS minus the residual SS: 19817291.7 - 1324070.51 = 18493221.19. With 1 degree of freedom, the regression mean square is also 18493221.19.",
+        "X4 = 18493221.19 / 132407.051 ≈ 139.67. This matches the check from R Square: (0.933186 / 0.066814) × 10 ≈ 139.67."
+      ]
+    },
+    "ms2002-2024-t1-quiz1-na-q234": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "The chi-squared test of independence has the null hypothesis that the two variables (city and brand) are independent. Reject the null only if the computed chi-squared statistic exceeds the critical value 6.63, and rejecting it means the variables are not independent.",
+        "Row totals are 470 (Chennai) and 484 (Mumbai), column totals are 630 (Brand A) and 324 (Brand B), and the grand total is 954. Expected counts are about 310.38 (Chennai, A), 159.62 (Chennai, B), 319.62 (Mumbai, A) and 164.38 (Mumbai, B).",
+        "Summing (observed - expected)^2 / expected over the four cells gives about 5.06 + 9.83 + 4.91 + 9.55, which is about 29.35. This is far greater than 6.63, so the null hypothesis of independence is rejected. The option saying 'fail to reject' and the option saying 'independent' are both wrong."
+      ]
+    },
+    "ms2002-2024-t1-quiz1-na-q237": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "132000",
+      "value": "52800.00",
+      "steps": [
+        "Work out how many of the 600 expected applications come from TV Watchers. The past data says 20% are Procrastinators and 40% are Mobile Gamers, so the rest (40%) are TV Watchers. That gives 600 x 0.40 = 240 TV Watcher applications.",
+        "Find the split of TV Watcher applications by completion status. 40% are Half Completed and 20% are Blank, so the remaining 40% are Fully Completed.",
+        "Find the expected fee per TV Watcher application: 0.40 x Rs. 100 + 0.40 x Rs. 200 + 0.20 x Rs. 500 = Rs. 40 + Rs. 80 + Rs. 100 = Rs. 220.",
+        "Multiply by the 240 expected TV Watcher applications: 240 x Rs. 220 = Rs. 52,800. So the expected revenue from the TV Watcher category is 52800.00."
+      ]
+    },
+    "ms2002-2024-t1-quiz1-na-q223": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "0.66",
+      "value": "-0.67",
+      "steps": [
+        "For a linear demand curve, the point price elasticity of demand is E = (dD/dP) × (P/D), where dD/dP is the slope of the demand curve and D is the demand at that price.",
+        "From D(P) = 5000 – 20P, the slope dD/dP is –20. At P = 100, demand is D = 5000 – 20 × 100 = 3000.",
+        "Substituting gives E = (–20) × (100 / 3000) = –0.6667, which rounds to –0.67. The magnitude is 0.67, so demand is inelastic at this price (|E| < 1)."
+      ]
     }
   }
 }

@@ -200,6 +200,21 @@
         "The true branch reaches the inner condition t2 - t1 > 0 (where t2 = z*z and t1 = y*y). This splits again: the true branch assigns res = t3/(t2 - t1) and returns (one leaf), and the false branch calls abort(0) (one leaf).",
         "Counting the start node, the outer condition node, the inner condition node, and the three leaves gives 6 nodes in total, which matches option b."
       ]
+    },
+    "cs3002-2023-t1-quiz2-na-q67": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "d"
+      ],
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "In a do-while loop, the body runs first and the loop keeps going only while the condition r % d != 0 holds. So a 'true' outcome of the loop test means r % d != 0 (continue), and the final 'false' means r % d == 0 (exit).",
+        "For n trues followed by a false, the first n fresh values r1 to rn must each satisfy r_i % d != 0, and the next value r_(n+1) must satisfy r_(n+1) % d == 0 so the loop exits.",
+        "The correct PC is therefore (AND over i in [1,n] of r_i % d != 0) AND (r_(n+1) % d == 0). This is option c. Option a flips both comparisons, and options b and d use indices shifted by s, which is wrong because the symbolic values are indexed from 1 to n+1."
+      ]
     }
   }
 }

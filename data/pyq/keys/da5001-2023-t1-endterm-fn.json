@@ -2,6 +2,13 @@
   "paperId": "da5001-2023-t1-endterm-fn",
   "questions": {
     "da5001-2023-t1-endterm-fn-q247": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "c",
+        "d"
+      ],
       "optionIds": [
         "a",
         "b",
@@ -9,9 +16,10 @@
         "d"
       ],
       "steps": [
-        "Batch works on a bounded, already-complete collection; streaming sees arriving records.",
-        "Streaming therefore cannot assume a finished dataset and is used when latency must be low.",
-        "Size is not a hard divider, so a, b, c, d."
+        "The key distinction is how data is consumed: batch processing works on a bounded, stored collection of data, while streaming processing handles data as it arrives, often as an unbounded flow with real-time demands.",
+        "Options a, b, c and d all describe this difference correctly. Batch works on a set of elements taken together, while streaming handles each element individually as it streams in (a). Batch runs on static, stored data, while streaming runs on continuously changing data (b). Because batch data is complete and fixed, it can assume the input is fully specified, which streaming cannot (c). Batch therefore has high latency, while streaming is needed for real-time latencies (d).",
+        "Option e is wrong. Data size is not what separates the two models. Streaming systems are designed for unbounded data that may grow without limit, so they are not restricted to smaller data sets. The difference lies in bounded versus unbounded data and in the latency requirement, not in how massive the data can be.",
+        "So the correct selections are a, b, c and d, and e is not included."
       ]
     },
     "da5001-2023-t1-endterm-fn-q248": {
@@ -27,14 +35,22 @@
       ]
     },
     "da5001-2023-t1-endterm-fn-q249": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "c"
+      ],
       "optionIds": [
         "c",
         "e"
       ],
       "steps": [
-        "Kafka parallelism follows partition count and the brokers that host them.",
-        "Ten partitions on two brokers saturates those nodes; add brokers and add partitions.",
-        "Extra topics or RAM do not increase that fan-out, so c and e."
+        "Kafka scales throughput horizontally: work is spread across brokers, and each topic's partitions are the unit of parallelism that brokers and consumers share. So the fix is to add brokers and/or add partitions, not just to add resources to existing machines.",
+        "Options a and b are wrong because more memory or more disks on the existing two brokers only make each broker bigger (vertical scaling). They do not add a new broker to take the incoming load, and extra disk does not address velocity.",
+        "Option c is right: adding new brokers spreads the partitions and their read and write traffic across more machines, which raises the cluster's ingest capacity.",
+        "Option e is right: doubling the partitions of the single topic from 10 to 20 gives more parallel units that can be spread across the brokers and read by the application in parallel.",
+        "Option d is wrong because the question asks how to scale Kafka itself. Rerouting data into multiple topics means changing the producer logic and splitting the data, rather than scaling the Kafka cluster. Answer: c and e."
       ]
     },
     "da5001-2023-t1-endterm-fn-q250": {
@@ -201,13 +217,18 @@
       ]
     },
     "da5001-2023-t1-endterm-fn-q267": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c"
+      ],
       "optionIds": [
         "d"
       ],
       "steps": [
-        "Hourly answers need a 1-hour streaming window, not a next-day Dataproc batch.",
-        "Files landing in GCS should be pushed to Pub/Sub so Dataflow can ingest continuously.",
-        "She then changes Dataflow/PaaS schedule without a developer, option d."
+        "The business needs near-real-time totals every hour, so the data must be processed as a stream rather than as a once-a-day batch, and the owner must be able to run and reschedule the job herself without a developer.",
+        "Files arriving in GCS are standalone objects, so a Cloud Function can publish each new file to Pub/Sub, giving the pipeline a proper streaming source. Spark Streaming with a 1-hour window and a move to Dataflow (Apache Beam) then gives hourly per-customer totals, and Dataflow lets the business user start, stop and reschedule the job without developer help.",
+        "Option a keeps a batch job that runs hourly on Dataproc, which still needs developers to change the code and jobs. Option b and option c leave the source as GCS files with no Pub/Sub ingestion, so they lack a clean streaming feed. Option d is the only choice that covers ingestion, streaming windows and self-service management together, so it is the best answer."
       ]
     },
     "da5001-2023-t1-endterm-fn-q259": {

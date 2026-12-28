@@ -235,6 +235,66 @@
         "A2 = [[-1,2],[3,1]] and A4 = [[-5,-3],[6,5]] both have trace 0 and determinant -7, so they have the same characteristic polynomial x^2 - 7 with distinct real roots. Both are diagonalisable to the same diagonal matrix, so they are similar, and hence also equivalent. Option d, which says they are not similar, is wrong.",
         "With P = [[2,1],[-1,0]] (determinant 1), P^(-1) = [[0,-1],[1,2]]. Then A2 P = [[-4,-1],[5,3]] and P^(-1)(A2 P) = [[-5,-3],[6,5]] = A4. So option c is correct. The correct options are b and c."
       ]
+    },
+    "ma1003-2023-t2-endterm-fn-q63": {
+      "model": "claude-haiku-5-5",
+      "value": "3",
+      "steps": [
+        "The matrix A is taken with respect to the basis beta in the domain and gamma in the codomain, while B uses the standard basis for both. Since beta is the standard basis, A equals Q^(-1) B, where Q is the matrix whose columns are the vectors of gamma, so B = QA.",
+        "Write Q with columns (1,1,0), (0,1,1), (1,0,1). That gives Q = [[1,0,1],[1,1,0],[0,1,1]]. Multiplying by A = [[0,1,-1],[0,0,0],[1,0,1]] gives B = [[1,1,0],[0,1,-1],[1,0,1]].",
+        "Check: the first column of B should be T(e1), which is the first column of A written in gamma-coordinates, namely 0(1,1,0) + 0(0,1,1) + 1(1,0,1) = (1,0,1). This matches the first column of B.",
+        "The trace of B is the sum of its diagonal entries, 1 + 1 + 1 = 3."
+      ]
+    },
+    "ma1003-2023-t2-endterm-fn-q42": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b"
+      ],
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "The steepest downhill direction at a point is the negative of the gradient of the height function z = 20 - 0.4x^2 - 0.3y^2, since the gradient points in the direction of steepest ascent.",
+        "The gradient is (-0.8x, -0.6y). At the point (1, -1) this gives (-0.8, 0.6), which is the direction of steepest uphill.",
+        "Taking the negative gives (0.8, -0.6), which has length 1, so it is already a unit vector. This is the direction the skier should start skiing, which is option d; option b is the uphill direction and the others are not the gradient direction."
+      ]
+    },
+    "ma1003-2023-t2-endterm-fn-q44": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "d"
+      ],
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "Use the linearity of matrix multiplication: if A x1 = b and A x2 = b, then A(alpha x1 + beta x2) = (alpha + beta) b, and the combination is a solution only when alpha + beta = 1 (or b = 0). Also, a homogeneous system Ax = 0 always has the trivial solution x = 0, and it has only that solution exactly when the columns of A are linearly independent.",
+        "Option a is false: with b not equal to 0, the combination x1 itself (alpha = 1, beta = 0) is a solution even though b is not 0, so the claimed 'if and only if b = 0' fails. Option b is false: the combination is a solution only when alpha + beta = 1, not for every alpha and beta.",
+        "Option c is false: when there are fewer equations than variables, Ax = 0 has infinitely many solutions (free variables exist), not a unique one.",
+        "Option d is true: if Ax = 0 has a unique solution, that solution must be the trivial one x = 0, which means the only linear combination of the columns of A giving the zero vector is the trivial one, so the columns are linearly independent. Final answer: only option d."
+      ]
+    },
+    "ma1003-2023-t2-endterm-fn-q62": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "c"
+      ],
+      "optionIds": [
+        "a",
+        "c"
+      ],
+      "steps": [
+        "The matrix A is the matrix of T with respect to the bases beta (standard) and gamma, so the matrix B with respect to the standard basis for both is B = M_gamma * A, where M_gamma has the gamma vectors (1,1,0), (0,1,1), (1,0,1) as its columns. Rank and nullity are then read from B.",
+        "Multiplying gives B = [[1, 1, 0], [0, 1, -1], [1, 0, 1]]. Its third column (0, -1, 1) equals (1, 0, 1) minus (1, 1, 0), so the column space is spanned by (1, 0, 1) and (1, 1, 0), and the rank is 2.",
+        "Since B has 3 columns and rank 2, the nullity is 1. Solving Bx = 0 gives x2 = x3 and x1 = -x2, so the null space is spanned by the single vector (-1, 1, 1). The option claiming a two-vector spanning set for the null space is therefore false, and so is the option saying rank 1 and nullity 2.",
+        "The correct statements are the column space description (option a) and rank 2 with nullity 1 (option c)."
+      ]
     }
   }
 }

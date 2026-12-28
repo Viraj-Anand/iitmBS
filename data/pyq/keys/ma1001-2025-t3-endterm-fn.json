@@ -154,6 +154,16 @@
         "Here g(f(x)) = log(1 + (sqrt(x+4))^2) = log(1 + x + 4) = log(x + 5). The expression sqrt(x+4) needs x + 4 ≥ 0, and g accepts every real input because 1 + t^2 is always positive, so the domain is x ≥ -4, that is [-4, ∞).",
         "Option a is wrong because the composition is log(x + 5), not log(2x + 5). Option c is wrong because the domain is [-4, ∞), not [-6, -1]. Option b is right because [-4, ∞) is the domain. Option d is right because the composition simplifies to log(x + 5) on its domain."
       ]
+    },
+    "ma1001-2025-t3-endterm-fn-q16": {
+      "model": "claude-haiku-5-5",
+      "value": "4",
+      "steps": [
+        "A minimum-cost connected subset of links is a minimum spanning tree, so with 7 computers we need 6 links. Kruskal's method, grouped by weight, shows how many different choices reach the minimum total.",
+        "Weight 1 links (C0-C3 and C1-C4) and weight 2 links (C0-C1 and C3-C5) never form a cycle, so all four are forced. Weight 3 link C1-C5 would close a cycle, so it is never chosen.",
+        "Weight 4 links C1-C2 and C2-C5 both join the same two parts (the big group and C2), so exactly one of them must be chosen: 2 ways. Weight 5 links C3-C6 and C5-C6 both join C6 to the big group, so exactly one must be chosen: 2 ways.",
+        "The number of ways is 1 x 1 x 1 x 2 x 2 = 4, giving the minimum total cost 15 (hundreds of rupees)."
+      ]
     }
   }
 }

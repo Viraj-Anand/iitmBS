@@ -111,6 +111,94 @@
         "With pos = 2, the position embedding's first two elements are p[0] = sin(2) ≈ 0.909297 and p[1] = cos(2) ≈ -0.416147.",
         "Add these to the word embedding: h[0] = 0.1 + 0.909297 ≈ 1.009297 and h[1] = 0.2 - 0.416147 ≈ -0.216147. Their sum is 0.3 + sin(2) + cos(2) ≈ 0.7932."
       ]
+    },
+    "da5004-2024-t3-quiz1-na-q278": {
+      "model": "claude-haiku-5-5",
+      "value": "48000",
+      "steps": [
+        "The output layer of the decoder is a linear projection that maps each decoder hidden vector of size d_model to a score for every token in the target vocabulary, so its weight matrix has shape d_model x |V_t|.",
+        "Here d_model = 64 and the target vocabulary size |V_t| = 750 (it includes special tokens), so the weight matrix has 64 x 750 entries.",
+        "Counting only the weights, the output layer has 64 x 750 = 48000 parameters. The configuration does not mention a bias term, so none is added."
+      ]
+    },
+    "da5004-2024-t3-quiz1-na-q277": {
+      "model": "claude-haiku-5-5",
+      "value": "230656",
+      "steps": [
+        "Count the weights of one encoder layer and one decoder layer separately, since the encoder and decoder share the same configuration. Each multi-head attention block has per-head W_Q, W_K and W_V matrices of size 64 x 16 and an output matrix W_O of size 64 x 64, and the FFNN has two weight matrices of size 64 x 256 and 256 x 64 with no biases.",
+        "One multi-head attention block has 4 heads x 3 x (64 x 16) = 12288 weights for Q, K and V, plus 64 x 64 = 4096 for the output projection, giving 16384. The FFNN has 2 x (64 x 256) = 32768 weights. Each layer norm has a gain and a bias of size 64, so 128 per layer norm.",
+        "An encoder layer has one attention block, one FFNN and two layer norms: 16384 + 32768 + 256 = 49408 parameters. A decoder layer has two attention blocks (masked self-attention and cross-attention), one FFNN and three layer norms: 2 x 16384 + 32768 + 384 = 65920 parameters.",
+        "With N = 2, the encoder contributes 2 x 49408 = 98816 and the decoder contributes 2 x 65920 = 131840. The total is 98816 + 131840 = 230656 parameters (embedding and output layers excluded)."
+      ]
+    },
+    "da5004-2024-t3-quiz1-na-q279": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "32000",
+      "value": "80000",
+      "steps": [
+        "The embedding layer is a lookup table with one row per vocabulary token and one column per embedding dimension, so its parameter count is vocabulary size times d_embed. The model has a source embedding and a target embedding.",
+        "The source embedding has |V_s| × d_embed = 500 × 64 = 32,000 parameters.",
+        "The target embedding has |V_t| × d_embed = 750 × 64 = 48,000 parameters.",
+        "Adding both gives 32,000 + 48,000 = 80,000 parameters in the embedding layers in total."
+      ]
+    },
+    "da5004-2024-t3-quiz1-na-q284": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "12.5",
+      "value": "10.276",
+      "steps": [
+        "Layer normalization normalizes each sample across its own features, so each column of X is normalized separately using its mean and population standard deviation (divide by 3, not 2).",
+        "Column 1 is (1, 4, -3) with mean 2/3 and variance (1/9 + 100/9 + 121/9)/3 = 74/9, so sigma_1 = sqrt(74)/3 ≈ 2.8674. Column 2 is (2, 7, 5) with mean 14/3 and variance 114/27 = 38/9, so sigma_2 = sqrt(38)/3 ≈ 2.0548.",
+        "Column 3 is (3, 11, -2) with mean 4 and squared deviations 1, 49, 36 summing to 86, so variance 86/3 and sigma_3 = sqrt(86/3) ≈ 5.3541. The epsilon of 10^-6 changes these values negligibly.",
+        "Adding the three standard deviations gives sigma_1 + sigma_2 + sigma_3 ≈ 2.8674 + 2.0548 + 5.3541 ≈ 10.276."
+      ]
+    },
+    "da5004-2024-t3-quiz1-na-q288": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "-1",
+      "value": "0.6406",
+      "steps": [
+        "Top-k sampling keeps only the k most probable next words, then renormalises their probabilities so they sum to 1. Here k = 3, and the relevant distribution is the zeroth row of the matrix, since the only input is [start].",
+        "In the zeroth row, the vocabulary order gives seismology the 6th entry, 0.41. The three largest entries are 0.41 (seismology), 0.14 (ground) and 0.09 (is), which sum to 0.64.",
+        "Renormalising over these three words gives P(seismology | [start]) = 0.41 / 0.64 = 0.6406, approximately 0.64."
+      ]
+    },
+    "da5004-2024-t3-quiz1-na-q283": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "9",
+      "value": "7.243",
+      "steps": [
+        "Batch normalization normalizes each feature (each row of X) across the 3 samples, using the mean and the population variance (divide by 3), with sigma = sqrt(variance + epsilon).",
+        "Row 1 (1, 2, 3): mean 2, variance 2/3, so sigma1 = sqrt(0.666667 + 0.000001) ≈ 0.816497. Row 2 (4, 7, 11): mean 22/3, variance 8.2222, so sigma2 ≈ 2.867442. Row 3 (-3, 5, -2): mean 0, variance 38/3 = 12.6667, so sigma3 ≈ 3.559026.",
+        "Adding the three standard deviations gives 0.816497 + 2.867442 + 3.559026 ≈ 7.243. The answer is about 7.243."
+      ]
+    },
+    "da5004-2024-t3-quiz1-na-q287": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "-1",
+      "value": "0.00042312",
+      "steps": [
+        "The probability of a sentence under a GPT model is the product of the conditional probabilities of each token given the tokens before it. Row 0 of the matrix is the distribution after [start], and each later row is the distribution after the previous tokens, so the four words each read their probability from the row for their position.",
+        "Using the vocabulary order (start, breaking, ground, a, is, seismology, study, experience, earthquake, [end]): P(seismology | [start]) is row 0, column 6, which is 0.41. P(is | seismology) is row 1, column 5, which is 0.43. P(earthquake | seismology is) is row 2, column 9, which is 0.04. P(study | seismology is earthquake) is row 3, column 7, which is 0.06.",
+        "Multiply the four values: 0.41 x 0.43 x 0.04 x 0.06 = 0.00042312."
+      ]
+    },
+    "da5004-2024-t3-quiz1-na-q286": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "1.6",
+      "value": "1.637",
+      "steps": [
+        "The probability of a sentence under a GPT model is the product of the conditional probabilities of each token given the tokens before it, starting from [start]. Row 0 is conditioned on [start], row 1 on the first word, and so on.",
+        "Reading the matrix, the needed factors are: seismology given [start] = 0.41 (row 0); is given seismology = 0.43 (row 1); a given seismology is = 0.29 (row 2); ground given ... a = 0.48 (row 3); breaking given ... ground = 0.29 (row 4); experience given ... breaking = 0.23 (row 5).",
+        "These are also the greedy choices at each row (the highest value in each row), so the greedy output really is 'seismology is a ground breaking experience'.",
+        "Multiply: p = 0.41 x 0.43 x 0.29 x 0.48 x 0.29 x 0.23 = 0.00163688 (approximately), so 1000 x p is about 1.637."
+      ]
     }
   }
 }

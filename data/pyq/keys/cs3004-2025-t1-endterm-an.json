@@ -305,6 +305,26 @@
         "In the η3 run, y drops from 0.5 to almost exactly 0 in a single step. That means 1 - 2η is about 0, so η3 is about 0.5.",
         "In the η1 run, y alternates sign with large magnitude (for example 0.5, then about -0.4, then about 0.3). That means 1 - 2η is negative with magnitude near 0.8, so η1 is about 0.9, the largest rate. Ordering them gives η2 < η3 < η1, which is option a."
       ]
+    },
+    "cs3004-2025-t1-endterm-an-q220": {
+      "model": "claude-haiku-5-5",
+      "value": "-0.67",
+      "steps": [
+        "The sigmoid is increasing in its pre-activation, so over unit-norm inputs the output is largest when the dot product w·x is largest. By Cauchy-Schwarz, w·x is maximised over unit vectors when x points in the same direction as w, that is x* = w / ||w||.",
+        "Here w = (-2, 2, 1), so ||w|| = sqrt(4 + 4 + 1) = 3. Therefore x* = (-2/3, 2/3, 1/3).",
+        "So a = -2/3, which is -0.67 to two decimal places."
+      ]
+    },
+    "cs3004-2025-t1-endterm-an-q224": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "0.25",
+      "value": "1.00",
+      "steps": [
+        "In CBOW the input is built only from the context word embeddings (columns of the word matrix), and the true label's embedding enters the loss only through the context matrix. So a gradient step on the word embedding of the target word only changes it if that word appears in the input.",
+        "Here the sample is context \"two\" with target \"three\". The forward pass uses only the word-matrix column for \"two\", which is (1, 1). The column for \"three\" in W_word, which is (1, 2), does not appear anywhere in the loss, so its gradient is zero.",
+        "Hence one gradient descent step with eta = 1 leaves the word embedding of \"three\" unchanged at (a, b) = (1, 2), so b - a = 2 - 1 = 1.00."
+      ]
     }
   }
 }

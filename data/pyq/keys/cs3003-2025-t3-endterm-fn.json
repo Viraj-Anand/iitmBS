@@ -193,6 +193,37 @@
         "The root is MAX, and the nodes on the path alternate between MAX and MIN levels. Counting from the root, the path 2, 14, 4, 10, N puts N at depth 4, an even depth, so N is a MAX node.",
         "Because N is a MAX node, the eval chosen for N can only prune its own remaining children by reaching the beta bound from its MIN ancestor. That is an alpha cutoff, so the answer is option a, Alpha Cutoff."
       ]
+    },
+    "cs3003-2025-t3-endterm-fn-q19": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "optionIds": [
+        "a",
+        "c",
+        "d"
+      ],
+      "steps": [
+        "In GraphPlan, two actions in the same layer are mutex when they have inconsistent effects (one adds what the other deletes), when one deletes a precondition of the other (interference), or when their preconditions are mutex (competing needs).",
+        "Option a is competing needs: if a precondition P of action a and a precondition Q of action b are mutex, then a and b are mutex. Option c is interference: if P is a precondition of a and b deletes P, then b destroys a's precondition, so they are mutex. Option d is inconsistent effects: if a adds P and b deletes P, their effects contradict each other, so they are mutex.",
+        "Option b is not a mutex condition. Both actions need P and both delete it, but their effects do not contradict each other and neither destroys the other's precondition, so this pair alone does not make them mutex. The answer is options a, c and d."
+      ]
+    },
+    "cs3003-2025-t3-endterm-fn-q8": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "2",
+      "value": "4",
+      "steps": [
+        "Alpha-Beta prunes the remaining children of a MIN node once its value falls to or below alpha, where alpha is the best value already secured by MAX ancestors. Here the path is root 2 (MAX), 14 (MIN), 4 (MAX), 10 (MIN), N (MAX), so N is a child of the MIN node with current value 10, and its siblings are that node's other children.",
+        "The MAX ancestors on the path are the root (2) and the depth-2 node (4), so alpha for the MIN node holding 10 is max(2, 4) = 4. A cutoff of N's siblings happens when N's eval drops the MIN node's value to alpha or below, i.e. N must be at most 4.",
+        "Among the allowed even values, the cutoff threshold is N = 4. Any value at or below 4 would also trigger the cutoff, but 4 is the value at the threshold where alpha equals the MIN node's value, so the answer is 4."
+      ]
     }
   }
 }

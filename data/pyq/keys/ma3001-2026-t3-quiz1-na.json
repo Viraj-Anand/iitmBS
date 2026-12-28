@@ -170,6 +170,49 @@
         "Option d is ((X) ∪ A_{k+1}) ∩ (B ∪ A_{k+1}) ∩ B. Since B ∩ (B ∪ A_{k+1}) = B by absorption, this reduces to (X ∪ A_{k+1}) ∩ B, so it is a valid intermediate form.",
         "The other options fail: option a and option c have the wrong combination of ∪ and ∩ in the outer or inner parts, so they do not reduce to (X ∪ A_{k+1}) ∩ B. Option b is a union of the wrong pieces, and option e replaces the union with an intersection on the A_{k+1} part, giving a different set. Therefore option d is the correct choice for (B)."
       ]
+    },
+    "ma3001-2026-t3-quiz1-na-q18": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "The proof is an induction that rewrites a union of intersections as an intersection with B. Each time a set identity is applied, it is one of the standard laws: distributive, absorption, associative, idempotent, or De Morgan's.",
+        "After the inductive hypothesis, the proof has the form [((A_1 u ... u A_k) n B) u A_(k+1)] n [((A_1 u ... u A_k) n B) u B]. The step that follows removes the second bracket, using ((X n B) u B) = B, which is the absorption law. That is property (II).",
+        "Check the alternatives: the associative law only regroups unions, idempotence (X u X = X) is not used here, and De Morgan's laws do not appear anywhere. So the absorption law is the one that fits.",
+        "Hence property (II) is the Absorption Law, option d."
+      ]
+    },
+    "ma3001-2026-t3-quiz1-na-q13": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "The contrapositive of a statement 'if P then Q' is 'if not Q then not P'. It always has the same truth value as the original statement, unlike the converse or inverse.",
+        "Here P is 'n^2 is even' and Q is 'n is even'. Negating both and swapping them gives 'if n is not even, then n^2 is not even'.",
+        "Option d states exactly this: 'If n is not even, then n^2 is not even'. Option c ('If n^2 is odd, then n is odd') swaps the parts without negating them correctly, so it is the inverse, not the contrapositive. Option b ('If n is even, then n^2 is even') is the converse of the original, which is a different statement. Option a is a rewording of d using 'odd' in place of 'not even', so the answer is d."
+      ]
+    },
+    "ma3001-2026-t3-quiz1-na-q17": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "d"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "The blank (A) comes from the distributive law: a set X united with (C intersect B) equals (X union C) intersect (X union B). Here X is ((A_1 union ... union A_k) intersect B) and C is A_{k+1}.",
+        "Since X = (A_1 union ... union A_k) intersect B is a subset of B, the absorption law gives X union B = B. So the second factor in the distributed form collapses to B.",
+        "Therefore (A) equals [((union of A_i for i = 1 to k) intersect B) union A_{k+1}] intersect B, which is the expression in the option whose second factor is just B. The option that puts the union of A_i for i = 1 to k in the second factor is wrong, because that factor should be B, and the option using a union with B instead of an intersection is also wrong."
+      ]
     }
   }
 }

@@ -26,16 +26,23 @@
       ]
     },
     "bt4001-2024-t2-quiz2-na-q161": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "c",
+        "d"
+      ],
       "optionIds": [
         "b",
         "c",
         "d"
       ],
       "steps": [
-        "K-means can stop at a local minimum, so the clustering it returns need not be the global optimum.",
-        "Each iteration compares every point with every centroid, which is polynomial in the number of points and the number of clusters.",
-        "The same nearest-centroid update works for vectors of any fixed dimension.",
-        "The initial centroids may be chosen by hand or by a deterministic rule, so randomness is not required."
+        "K-means alternates between assigning points to their nearest centroid and recomputing centroids, so its quality depends on the starting centroids and the algorithm only guarantees a local optimum of the within-cluster squared error.",
+        "Option a is false: the initial centroids are commonly chosen randomly, but they need not be, and methods such as k-means++ or deterministic heuristics are also used. Option b is true: because the result depends on the starting centroids, K-means can converge to a local optimum that is not the global one.",
+        "Option c is true under the usual course analysis: each iteration costs O(n k d) for n points, k clusters and d dimensions, so the running time is polynomial in the number of points and clusters. Option d is true: the algorithm only needs distances between points and centroids, so it applies in any number of dimensions, although its quality can suffer from the curse of dimensionality.",
+        "The true statements are b, c and d; option a is the only false one."
       ]
     },
     "bt4001-2024-t2-quiz2-na-q147": {

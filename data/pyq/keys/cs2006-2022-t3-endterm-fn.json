@@ -77,13 +77,21 @@
       ]
     },
     "cs2006-2022-t3-endterm-fn-q330": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "d"
+      ],
       "optionIds": [
         "a"
       ],
       "steps": [
-        "Scaling out is often useful as traffic grows, but it is not always the preferred choice. A small vertical increase can be simpler for some deployments.",
-        "Horizontal scaling clones the app behind a load balancer, horizontal partitioning splits rows into tables of the same structure, and diagonal scaling clones servers and then scales those clones up.",
-        "The false statement is the claim that scaling out is always preferred."
+        "Recall the basic scaling ideas: vertical scaling adds resources to one machine, horizontal scaling adds more machines (clones) behind a load balancer, horizontal partitioning splits table rows across identically structured tables, and diagonal scaling combines scaling up and scaling out.",
+        "Option a is false. Scaling out is often a good choice when traffic grows, but the word \"always\" is wrong, because cost, complexity, and the application's design can make scaling up or another approach more suitable.",
+        "Option b is true. Horizontal scaling clones the application as many times as needed and places a load balancer in front to spread traffic evenly across the copies.",
+        "Options c and d are true. Horizontal partitioning gives each piece the same table structure, and diagonal scaling mixes cloning with scaling up the servers, so these statements describe valid concepts.",
+        "Only option a is false."
       ]
     },
     "cs2006-2022-t3-endterm-fn-q331": {
@@ -118,13 +126,18 @@
       ]
     },
     "cs2006-2022-t3-endterm-fn-q314": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b"
+      ],
       "optionIds": [
         "a"
       ],
       "steps": [
-        "A session cookie has no Max-Age or Expires, so the browser drops it when the browsing session ends.",
-        "That is the property that distinguishes session cookies from persistent cookies.",
-        "They are still ordinary cookies during the session, but the unique true statement among the choices is deletion on close."
+        "A session cookie is a cookie with no Expires or Max-Age set, so it lasts only for the browsing session and is discarded when the browser is closed, as in the first option.",
+        "The third option is false: cookies are attached automatically to every request sent to their origin domain by default, so the 'not sent with each request' statement is wrong. Because that option is false, 'All of these' cannot be the answer.",
+        "The second option is also true for the same reason, so this question has two correct-looking statements. The standard textbook answer for session cookies is the one about deletion when the browser window closes, which is option a."
       ]
     },
     "cs2006-2022-t3-endterm-fn-q315": {

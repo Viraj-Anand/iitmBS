@@ -133,6 +133,20 @@
         "That condition holds for every architecture listed. A feed-forward network, a convolutional network, a recurrent network (where backpropagation through time runs within one sequence), and a transformer each produce a gradient for a single sample from that sample and the weights only. So a mini-batch of 32 samples can be spread across the 32 workers, with the master as the 33rd machine.",
         "The answer is all four options: Fully connected feed forward network, Convolutional Neural network, Reccurent Neural Network and Transformers. Recurrence or attention inside a single sample does not stop the samples in a batch from being processed on different machines."
       ]
+    },
+    "cs3004-2023-t3-endterm-fn-q87": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "c",
+        "d",
+        "e"
+      ],
+      "steps": [
+        "The requirement has two parts: the learning rate must be separate for each parameter, and it must be able to go down on steep directions and up on gentle ones. Plain gradient descent with a scheduler, or line search, uses one global rate for all parameters, so options a and f are out.",
+        "AdaGrad also gives each parameter its own rate, but it divides by the sum of all past squared gradients. That sum only grows, so each rate can only shrink over time and never recovers on a gentle surface, so option b is out.",
+        "RMSProp, Adam and NADAM give each parameter its own rate and divide by an exponentially decaying average of recent squared gradients. When a parameter's gradients become small, its average falls and its effective rate rises again, while steep parameters get a smaller rate.",
+        "So the algorithms that satisfy the requirements are Adam (option c), NADAM (option d) and RMSProp (option e)."
+      ]
     }
   }
 }

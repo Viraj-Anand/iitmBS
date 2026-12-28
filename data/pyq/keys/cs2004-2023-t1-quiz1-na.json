@@ -156,6 +156,25 @@
         "The partial derivatives are: df/dp = 2p + q - 2, df/dq = 2q + p - 2, df/dr = 2r + s, df/ds = 2s + r. At the point (1, 3, 5, 1) these give 3, 5, 11 and 7, so the gradient is [3, 5, 11, 7].",
         "The required line passes through [1, 2, 3, 4] and has direction [3, 5, 11, 7], so it is [1, 2, 3, 4] + α[3, 5, 11, 7]. This is the first option. The other options either swap the point and direction or use the wrong components, such as [5, 3, 11, 7] or [0, 4, 10, 2]."
       ]
+    },
+    "cs2004-2023-t1-quiz1-na-q122": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "c",
+        "d"
+      ],
+      "optionIds": [
+        "a",
+        "c"
+      ],
+      "steps": [
+        "A classification problem assigns each input to one of a fixed set of discrete labels, such as spam or not spam, or belonging to a person or not. Predicting a continuous numeric value is regression, and learning from labelled examples is supervised learning.",
+        "Option a is true: email spam detection assigns each email to one of two classes, spam or not spam. Option c is also true: deciding whether handwriting belongs to a particular person is a yes or no label learned from past labelled data.",
+        "Option b is false: a house price is a continuous number, so predicting it from previous data is a regression problem, not classification. Option d is false: estimating the probability that a poem was written by Shakespeare uses past labelled examples (known authorship), so it is supervised learning, not unsupervised.",
+        "The true statements are a and c."
+      ]
     }
   }
 }

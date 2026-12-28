@@ -156,6 +156,51 @@
         "The page sets out rules that affect grading, such as entering only one right answer for NAT-type questions and the definition of the natural numbers including 0. So the instructions are not just background reference material, which rules out the option saying they are only for reference and not for evaluation.",
         "The instructions do appear above the answer options, so the statement that they have been mentioned above is true. The correct choice is option a."
       ]
+    },
+    "ma1001-2024-t2-endterm-fn-q50": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "b",
+        "c"
+      ],
+      "steps": [
+        "Recall that a relation is symmetric if (x, y) in the relation implies (y, x) is in it, and transitive if (x, y) and (y, z) in the relation imply (x, z) is in it.",
+        "R1 says 7 divides (x - y), which is congruence modulo 7. This is symmetric, because 7 divides (x - y) exactly when it divides (y - x). It is also transitive, because 7 dividing (x - y) and (y - z) gives 7 dividing (x - z). So R1 is symmetric and transitive, which makes option a false and option c true.",
+        "R2 says x + y = 2. It is symmetric, because x + y = 2 gives y + x = 2, so option b is true. It is not transitive: (0, 2) and (2, 0) are in R2, but (2, 0) and (0, 2) would need to give (0, 0), and 0 + 0 is not 2. So the statement that R2 is transitive is false.",
+        "The correct options are b (R2 is symmetric) and c (R1 is symmetric)."
+      ]
+    },
+    "ma1001-2024-t2-endterm-fn-q51": {
+      "model": "claude-haiku-5-5",
+      "value": "3",
+      "steps": [
+        "A graph with an odd cycle cannot be coloured with 2 colours, so we need at least 3. Here the outer ring 5-6-7-8-9 is a 5-cycle, which is odd.",
+        "Check that 3 colours are enough: colour the outer vertices 5=A, 6=B, 7=A, 8=B, 9=C. Each inner vertex is joined to one outer vertex (0 to 5, 1 to 6, 2 to 7, 3 to 8, 4 to 9) and to two other inner vertices in the star.",
+        "Colour the inner vertices 0=B, 2=C, 4=A, 1=C, 3=A. Every edge joins two different colours: the outer cycle, the spokes, and the star edges 0-2, 2-4, 4-1, 1-3, 3-0 all check out.",
+        "So the graph (the Petersen graph) can be coloured with 3 colours and no fewer, giving a chromatic number of 3."
+      ]
+    },
+    "ma1001-2024-t2-endterm-fn-q54": {
+      "model": "claude-haiku-5-5",
+      "value": "108",
+      "steps": [
+        "The minimum cost spanning tree (MCST) on 7 vertices has 6 edges, and Kruskal's algorithm finds it by adding the cheapest edges first while skipping any edge that closes a cycle. Read the upper triangle of the symmetric matrix to list the edges: V3-V6 = 4, V4-V5 = 8, V3-V7 = 12, V6-V7 = 20, V1-V2 = 24, V1-V7 = 28, V2-V4 = 32, V1-V5 = 36.",
+        "Go through the edges in increasing weight. Take V3-V6 (4), V4-V5 (8), V3-V7 (12). Skip V6-V7 (20) because V6 and V7 are already connected through V3. Take V1-V2 (24), then V1-V7 (28), which joins the two groups.",
+        "Now the tree has 6 edges. Take V2-V4 (32), which connects the group {V4, V5} to the rest. The next edge V1-V5 (36) is not needed.",
+        "The chosen edges are 4, 8, 12, 24, 28, 32, so the total is 4 + 8 + 12 + 24 + 28 + 32 = 108."
+      ]
+    },
+    "ma1001-2024-t2-endterm-fn-q56": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "4",
+      "value": "334",
+      "steps": [
+        "At an intersection the two functions are equal, so set v(t) = s(t): 4t^2 + 2t = 20 + 4t - t^2, which simplifies to 5t^2 - 2t - 20 = 0. The two roots t1 and t2 give the two intersection points, and their Y-coordinates are alpha = v(t1) and beta = v(t2).",
+        "Vieta's formulas for 5t^2 - 2t - 20 = 0 give t1 + t2 = 2/5 and t1*t2 = -4. Then t1^2 + t2^2 = (t1 + t2)^2 - 2t1*t2 = 4/25 + 8 = 204/25.",
+        "Summing the Y-coordinates: alpha + beta = 4(t1^2 + t2^2) + 2(t1 + t2) = 816/25 + 4/5 = 836/25 = 33.44. So 10(alpha + beta) = 334.4.",
+        "Applying the floor function to 334.4 gives the final answer 334."
+      ]
     }
   }
 }

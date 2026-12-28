@@ -140,6 +140,26 @@
         "Option b is wrong because its else branch sends male students with Mathematics < Physics and female students with Mathematics >= Physics into count2. Option c is wrong because its else branch only catches female students with Mathematics >= Physics, which is the wrong group.",
         "So the correct code fragments are a and d."
       ]
+    },
+    "cs1001-2024-t2-quiz1-na4-q68": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "c",
+        "d",
+        "e"
+      ],
+      "optionIds": [
+        "c",
+        "d",
+        "e"
+      ],
+      "steps": [
+        "A sanity check looks at whether each value has the data type its field should hold and whether the value itself makes sense for that field.",
+        "Row 1 (SeqNo \"C1\") and Row 2 (Name \"was\") are text fields holding text, so their types are correct and they are not flagged. Row 1 is an identifier, and Row 2 is a valid string even if it reads oddly.",
+        "Row 3 (Pages \"-20\") is wrong on both counts: Pages should be a whole number, so storing it as text is an incorrect data type, and a negative page count is an invalid value. Row 4 (Year \"twentyfour\") is text where a numeric year is expected, so its data type is incorrect."
+      ]
     }
   }
 }

@@ -154,6 +154,19 @@
         "The support here is x ≥ 0 and y ≥ 0, which is a product set. The density c·e^(-x)·e^(-2y) factorises into a function of x times a function of y, so the variables can be separated.",
         "Normalising gives c·∫e^(-x)dx·∫e^(-2y)dy = c·1·(1/2) = 1, so c = 2. The marginals are f_X(x) = e^(-x) for x ≥ 0 and f_Y(y) = 2e^(-2y) for y ≥ 0, and their product is 2e^(-x-2y), which equals the joint density everywhere. So X and Y are independent: option a (Yes) is correct, and option b (No) is wrong."
       ]
+    },
+    "ma1004-2024-t3-endterm-fn-q119": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "b",
+        "d"
+      ],
+      "steps": [
+        "Both samples are normal with known variances (9 and 25), so the sample mean difference is normal and the variances add: Var(Xbar - Ybar) = 9/16 + 25/8, not the difference 9/16 - 25/8.",
+        "Hence Xbar - Ybar ~ N(mu1 - mu2, 9/16 + 25/8), which matches option d. Option a is wrong because it subtracts the variance terms instead of adding them.",
+        "Because the population variances are known, the test is a Z-test, not a t-test, so option c is wrong. Option b correctly names the Z-test with the difference of sample means as the basis of the statistic (in practice it is standardised by the square root of 9/16 + 25/8 under H0).",
+        "So the correct options are b and d."
+      ]
     }
   }
 }

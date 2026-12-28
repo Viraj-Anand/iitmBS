@@ -226,6 +226,21 @@
         "The missing entry is X[1][1]. Row 1 is [7, nan, 2]. Comparing on columns 0 and 2 only, the rescale factor is 3/2 = 1.5. Distances to the other rows: row 0 gives sqrt((4^2 + 3^2) x 1.5) = sqrt(37.5) = about 6.12; row 2 gives sqrt((5^2 + 6^2) x 1.5) = sqrt(91.5) = about 9.57; row 3 gives sqrt((2^2 + 1^2) x 1.5) = sqrt(7.5) = about 2.74.",
         "The two nearest rows are row 3 (distance about 2.74) and row 0 (distance about 6.12). Both have a value in column 1: row 3 has 1 and row 0 has 6. With uniform weights the imputed value is (1 + 6) / 2 = 3.5, so the printed output is 3.5."
       ]
+    },
+    "cs2008-2024-t3-quiz2-na-q135": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b"
+      ],
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "Recall that warm_start=True makes a model keep its learned coefficients from a previous fit() call and continue from them, instead of starting from scratch. Perceptron is a subclass of SGDClassifier, so it accepts this parameter without error.",
+        "The code calls clf.fit(X_train, y_train) only once. There is no earlier training session for the model to resume from, so the first fit starts from zero-initialised parameters exactly as it would with warm_start=False.",
+        "So the warm-start setting makes no difference here, and the code runs normally with no error and no reset behaviour to describe. The correct choice is that warm_start=True has no effect in this case."
+      ]
     }
   }
 }

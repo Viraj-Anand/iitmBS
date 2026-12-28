@@ -194,6 +194,77 @@
         "Option d, SELECT * FROM best3;, returns those three rows with columns player_id and name, which matches the table. Option a is not valid SQL, option b (ranking < 4) also brings in Rohit and Smith, and option c (player_id like '%2') misses BCCI-11.",
         "So the query that displays the table is SELECT * FROM best3;, which is option d."
       ]
+    },
+    "cs2001-2023-t2-endterm-fn-q310": {
+      "model": "claude-haiku-5-5",
+      "value": "1550",
+      "steps": [
+        "After a crash, the recovery manager redoes committed work and undoes uncommitted work. Here T1 and T2 have Commit records, while T0 has no commit, so T0 must be rolled back to its old values.",
+        "Undo T0's writes using the old values in its log records. A goes back to its old value 100, and E goes back to its old value 1000.",
+        "D is written by T0 (600 then 800) and by the committed transaction T2 (new value 450, logged after T0's writes). Because T2 committed, D keeps its committed value 450 and must not be rolled back to an older T0 value.",
+        "So A = 100, D = 450, E = 1000, and A + D + E = 100 + 450 + 1000 = 1550."
+      ]
+    },
+    "cs2001-2023-t2-endterm-fn-q309": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "In RAID 5 the parity block of each stripe moves from disk to disk, and only the remaining blocks hold data. Block-4 of disk-3 is D3, which is a data block (the parity for stripe D is Dp on disk 0), so it holds real data and the storage system can store data.",
+        "Each 8-bit binary value is read as one ASCII code, and the codes are then matched against the A to Z table to get letters. The data word is built from the data blocks of the stripe, not from the parity blocks.",
+        "The official key is option b, EXPECT. I could not check the letter-by-letter decoding because the binary contents of the other blocks come from the previous question, which is not shown here.",
+        "Note: I could not reproduce the decoding because the binary values of the other data blocks come from the previous question, which is not visible. The key EXPECT is taken as given; the claim that the word is built from the stripe's data blocks is my reading of the question."
+      ]
+    },
+    "cs2001-2023-t2-endterm-fn-q302": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "Work out the table state after the COMMIT, because a COMMIT makes all earlier changes permanent and a later ROLLBACK cannot undo them.",
+        "Before the COMMIT, the update sets E06's name to Jainie and the delete removes the row for E02 (Raina). After COMMIT the table is E01 Arthur, E03 Meena, E04 Arthur, E06 Jainie.",
+        "The last update (E04 changed to Raina) comes after SP3, which is set after the commit. ROLLBACK TO SP1 undoes that work, so E04 goes back to Arthur, and the table ends as E01 Arthur, E03 Meena, E04 Arthur, E06 Jainie, which is the table in option b."
+      ]
+    },
+    "cs2001-2023-t2-endterm-fn-q316": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "c"
+      ],
+      "optionIds": [
+        "b",
+        "c"
+      ],
+      "steps": [
+        "Work out the target first: the MONITOR component of vendor 13 costs 2250.00, so the threshold is half of that, 1125. The components below 1125 are KEYBOARD 500.50 (vendor 13, SHARMA) and KEYBOARD 450.50 (vendor 11, AKHTAR). So the correct output is AKHTAR and SHARMA.",
+        "Suggestion 1 joins vendor to component on vendor_num, then joins component again as m for the row with name 'MONITOR' and vendor_num 13 (cost 2250), and keeps rows where c.cost < m.cost/2 (1125). This returns AKHTAR and SHARMA, so it is correct. Its second join is the one that brings in the MONITOR row, so the statement that it joins component twice (first to link each vendor to its component, second to pick out vendor 13's MONITOR) is true.",
+        "Suggestion 2 refers to vendor_id in the subquery, but the component table has no such column (the column is vendor_num). The query therefore fails with an error, so it does not give the correct output and the claim that both suggestions give the same correct result is false.",
+        "The statement that the second component join is unnecessary is false. The condition needs the cost of the MONITOR row of vendor 13, which lives in component, so a second reference to component (or a subquery) is required; a single join with only the plain conditions cannot compare against it."
+      ]
+    },
+    "cs2001-2023-t2-endterm-fn-q305": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a",
+        "c",
+        "d"
+      ],
+      "steps": [
+        "Find the candidate keys of R first. A and C never appear on a right-hand side, so they belong to every key, and the closure of A, C, B (or A, C, D, or A, C, E, or A, C, F) is all of R, so the keys are ABC, ACD, ACE and ACF.",
+        "Dependency preservation: the FD E -> F is not preserved. Its left side E appears in R1 but F is only in R2, and the projections of F onto R1 and R2 give no FD with E on the left, so E+ under the projected FDs is just {E}.",
+        "Lossless join: R1 and R2 share only B and D. The closure of BD under F is BDEF, which contains neither A nor C, so neither R1 nor R2 is determined by the common attributes. The decomposition is lossy.",
+        "R1(A,B,D,E) has keys AB and AD, and E depends on D (D -> E), which is a proper part of the key AD. So E is partially dependent on a key and R1 is not in 2NF. R2(B,C,D,F) has the only key CF, and F -> B with B nonprime violates 2NF, so R2 is not in 3NF either.",
+        "By this analysis none of the four statements is correct, so the answer is the empty set. The official key says a, c, d, but I could not justify a (E -> F is lost), c (R1 has a partial dependency D -> E) or d (R2 is not in 3NF because of B -> D and F -> B).",
+        "Note: My analysis gives none of the options, while the official key is a, c, d. I could not reach the key: E -> F is not preserved (so a fails), R1 has the partial dependency D -> E with candidate key AD (so c fails), and R2 is not in 3NF (so d fails). Students should check the FD set and the key definitions before relying on the official key."
+      ]
     }
   }
 }

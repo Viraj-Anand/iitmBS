@@ -151,6 +151,17 @@
         "The exponentials are e^1 = 2.71828, e^2 = 7.38906 and e^3 = 20.08554, with sum 30.19288. This gives probabilities of about 0.09003, 0.24473 and 0.66524, which sum to 1.",
         "Rounding to two decimals gives 0.09, 0.24 and 0.67, since 0.66524 is above 0.665. So the printed tensor is tensor([0.09, 0.24, 0.67]), which matches option a. Option b wrongly rounds the third value down to 0.66."
       ]
+    },
+    "da5006-2026-t3-quiz1-na-q10": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "22",
+      "value": "22",
+      "steps": [
+        "A 3 x 3 window with stride 1 and no padding on a 5 x 5 image gives a 3 x 3 output, so output position (3,3) is the window in the bottom-right corner of the image, covering rows 3 to 5 and columns 3 to 5.",
+        "That window contains the values 19, 26, 28 (row 3), 22, 17, 18 (row 4) and 24, 20, 27 (row 5).",
+        "Sorted, these nine values are 17, 18, 19, 20, 22, 24, 26, 27, 28, so the median (the 5th value) is 22, which is the value at output position (3,3)."
+      ]
     }
   }
 }

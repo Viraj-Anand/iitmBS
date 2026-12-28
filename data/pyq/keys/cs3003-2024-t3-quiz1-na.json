@@ -2,13 +2,22 @@
   "paperId": "cs3003-2024-t3-quiz1-na",
   "questions": {
     "cs3003-2024-t3-quiz1-na-q35": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b",
+        "c"
+      ],
       "optionIds": [
-        "b"
+        "b",
+        "c"
       ],
       "steps": [
-        "A search is complete when it is guaranteed to find a goal whenever a goal is reachable.",
-        "Breadth-first search has that guarantee on finite and infinite locally finite graphs. Depth-first search can follow an infinite branch, and best-first search and hill climbing can ignore the branch that leads to the goal.",
-        "The complete algorithm among the options is b."
+        "An algorithm is complete if it is guaranteed to find a solution whenever one exists, in a finite state space with a systematic search that keeps track of visited states.",
+        "Breadth-First Search is complete: it explores states level by level, so it reaches any solution at a finite depth. Best-First Search with a closed list is also complete on a finite state space, because it keeps expanding untried states until it reaches a goal.",
+        "Depth-First Search is not complete in general: it can dive down an infinite or cyclic branch forever and never backtrack to the branch that contains the solution. Hill Climbing is not complete either: it only moves to better neighbours, so it can stop at a local maximum or plateau that is not a goal.",
+        "So the options that are complete are Breadth-First Search and Best-First Search."
       ]
     },
     "cs3003-2024-t3-quiz1-na-q37": {
@@ -170,6 +179,22 @@
         "Trace the figure from J: J-F-K-H-E-L-D-I-M-G and back to J. That is 10 different cities.",
         "Starting from D in the same direction gives D-I-M-G-J-F-K-H-E-L, which is the same cycle with another starting city.",
         "So J,F,K,H,E,L,D,I,M,G and D,I,M,G,J,F,K,H,E,L are valid. The versions that repeat J or D at the end have 11 entries, so they are not valid path representations."
+      ]
+    },
+    "cs3003-2024-t3-quiz1-na-q34": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "The sign is an instruction, not a report of past events, so the question is whether any option can be read directly from what it says.",
+        "The sign tells the reader to ask for printed graph sheets for pages 1 to 4. This means the sheets are available on request and are not handed out automatically.",
+        "Nothing on the sign says whether the sheets were actually given to anyone, or whether graph sheets were used. Option a (provided) and option c (did not use them) cannot be confirmed from the sign.",
+        "The closest match is option b, that printed graph sheets were not provided, since the sign implies they must be requested. This is an inference, not something the sign states outright, so no option is a clean fit."
       ]
     }
   }

@@ -136,6 +136,16 @@
         "Stem 2 has leaves 4 and 7 (2 scores), stem 3 has 1, 1, 5, 8, 9 (5 scores), stem 4 has 1, 3, 6, 8 (4 scores), and stem 5 has 0, 0 (2 scores). So there are 13 students in all.",
         "The passing scores are the 4 scores on stem 4 (41, 43, 46, 48) and the 2 scores on stem 5 (50, 50), giving 6 students. The proportion who passed is 6/13, which is the second option."
       ]
+    },
+    "ma1002-2025-t3-endterm-fn-q3": {
+      "model": "claude-haiku-5-5",
+      "value": "0.5",
+      "steps": [
+        "For a uniform distribution on (a, b), the mean is (a + b)/2, the variance is (b - a)^2/12, and P(c < X < d) = (d - c)/(b - a) whenever a ≤ c < d ≤ b.",
+        "From the mean, (a + b)/2 = 8, so a + b = 16. From the variance, (b - a)^2/12 = 4/3, so (b - a)^2 = 16 and b - a = 4 (taking the positive root, since b > a).",
+        "Solving a + b = 16 and b - a = 4 gives a = 6 and b = 10, so X is uniform on (6, 10) with density 1/4.",
+        "Therefore P(7 < X < 9) = (9 - 7)/(10 - 6) = 2/4 = 0.5, which is 0.5 to one decimal place."
+      ]
     }
   }
 }

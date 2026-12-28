@@ -163,6 +163,32 @@
         "Option b uses \\| as alternation, so /^#\\|^$/d deletes every line that starts with # and every empty line. Option c runs /^#/d and then /^$/d, which also deletes both kinds of line. Both are correct.",
         "Since options b and c both work, option d (none of these) is wrong. The answer is b and c."
       ]
+    },
+    "se2001-2023-t2-quiz2-na-q239": {
+      "model": "claude-haiku-5-5",
+      "value": "46",
+      "steps": [
+        "The pipeline prints the numbers 1 to 50, rewrites any doubled digit (11, 22, 33, 44) into a single digit, sorts the results numerically, removes duplicate lines, and counts the lines with wc -l.",
+        "The sed pattern only changes the four doubled-digit numbers 11, 22, 33 and 44, turning them into 1, 2, 3 and 4. The other 46 numbers are left unchanged.",
+        "Each of 1, 2, 3 and 4 already appears in the list as itself, so those four rewritten values are duplicates. No other two numbers produce the same output.",
+        "So the 50 numbers collapse to 50 - 4 = 46 distinct values. Sorting puts duplicates next to each other, so uniq removes exactly those four, and wc -l outputs 46."
+      ]
+    },
+    "se2001-2023-t2-quiz2-na-q240": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "c"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "In AWK, a pattern like /regex/ selects the lines that match it, and arr[FILENAME]++ counts those selected lines for each file. The END block then prints each filename with its count.",
+        "The pattern /^[0-9].*[0-9]*$/ begins with ^[0-9], so the line must start with a digit. The trailing [0-9]* can match nothing, so the line does not have to end with a digit.",
+        "So the command counts, for each file, the lines that start with a digit, and prints the filename with that count. The statement saying lines that start with numbers is the correct one."
+      ]
     }
   }
 }

@@ -117,6 +117,86 @@
         "Option a (command > output.txt 2>&1) is correct. stdout is first sent to output.txt, and then stderr is sent to that same place. Option c (command &> output.txt) is also correct, since Bash's &> shorthand sends both stdout and stderr to the file.",
         "Option b (command 2>&1 > output.txt) is wrong. stderr is pointed at the original stdout (the terminal) before stdout is moved to the file, so errors still appear on screen. Option d (command 1>&2 > output.txt) is wrong for the same reason. It sends stdout to stderr's original destination and only then moves stdout to the file, so stderr is never written to the file."
       ]
+    },
+    "se2001-2024-t2-quiz1-na-q164": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a",
+        "b"
+      ],
+      "steps": [
+        "SSH stores the host key it saw for each server in ~/.ssh/known_hosts. The 'REMOTE HOST IDENTIFICATION HAS CHANGED' warning means the key the server presented now differs from the key stored for that host name or IP.",
+        "Option a is likely: if the remote VM's SSH host key was regenerated (for example after a reinstall or a new VM built from the same address), the key no longer matches the stored one, so the warning appears.",
+        "Option b is likely too: if the IP address now belongs to a different machine with a different host key, the entry stored for that address no longer matches, which triggers the same warning.",
+        "Option c is unlikely, since a corrupted known_hosts file usually gives a parsing error rather than a key mismatch. Option d is wrong, because a server that is down gives a connection refused or timeout error, not this warning.",
+        "The likely causes are the remote VM's SSH host key changing and the IP address now being tied to a different host key, so the answer is a and b."
+      ]
+    },
+    "se2001-2024-t2-quiz1-na-q171": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "d"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "Think about how to get one total: grep with the -E option and the pattern \"ERROR|WARNING\" matches any line containing either word, and piping its output into wc -l counts those matching lines.",
+        "Option a does exactly this, so it gives a single total for both words. The count is per matching line, which is the intended measure here.",
+        "Option b chains two greps, so it keeps only lines containing both ERROR and WARNING, which is not the total. Option c runs two separate counts and prints them one after another rather than adding them. Option d uses wc -w, which counts words in the matched lines, not the lines themselves.",
+        "Only option a gives the combined total, so the answer is a."
+      ]
+    },
+    "se2001-2024-t2-quiz1-na-q159": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "mkdir and touch only create directories and files, and rmdir removes a directory only when it is empty. Check that subdir is empty before the rmdir line runs.",
+        "The script creates mydir, then subdir and subdir1 inside it, then puts file3.txt inside subdir1. Nothing is ever placed inside subdir, so it is empty when rmdir mydir/subdir runs.",
+        "So every command succeeds: rmdir removes the empty subdir silently and the script exits with status 0. No command prints anything, and no error occurs, so the text options and the error-code option do not match what the script does."
+      ]
+    },
+    "se2001-2024-t2-quiz1-na-q166": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b"
+      ],
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "A symbolic link stores its target as typed, and a relative target is resolved relative to the directory that contains the link, not the directory you are standing in. So the link's location and the target path must be worked out together.",
+        "The link name must be projects/current, so the link itself has to sit inside projects. Options that create it as plain current in the working directory put it in the wrong place, which rules out the option that writes ln -s projects/2024 current.",
+        "Options a and b create projects/2024 correctly, but their link target is projects/2024. Resolved from inside projects, that becomes projects/projects/2024, which does not exist, so the link is broken.",
+        "The option that runs ln -s 2024 projects/current stores the relative target 2024. Resolved from inside projects, it points to projects/2024, and ls -l projects then shows current pointing to 2024. Only this option creates the working link and verifies it."
+      ]
+    },
+    "se2001-2024-t2-quiz1-na-q172": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "d"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "In a basic regular expression (BRE), the plain vertical bar | is an ordinary character. Only \\| acts as an OR operator, so an option only works as an alternation if it uses \\|.",
+        "Options b, c and d separate the 10.x.x.x and 192.168.x.x patterns with a plain |. Read as BRE, that bar is a literal character, so these patterns would only match text containing a literal bar and none of the listed IP addresses match.",
+        "Option a uses \\| correctly: (10\\.|192\\.168\\.) followed by [0-9]{1,3}\\.[0-9]{1,3}. This matches 10.0.0.1, 10.255.255.254, 192.168.0.1 and 192.168.255.254, and it does not match 172.16.0.1, 172.31.255.254, 8.8.8.8 or the other public or link-local addresses in the list.",
+        "So the only regular expression that matches the Class A and Class C private addresses is option a."
+      ]
     }
   }
 }

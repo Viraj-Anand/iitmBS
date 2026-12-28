@@ -128,6 +128,48 @@
         "Set the prior mean equal to 2: alpha / beta = 2. Rearranging gives beta = alpha / 2, which is option a.",
         "The tempting option d, beta = 2/alpha, would be correct only under the scale parameterization (mean = alpha times beta), which is not the convention used for a Poisson-Gamma model. Options b and c do not satisfy alpha / beta = 2."
       ]
+    },
+    "ma1004-2025-t1-endterm-an-q421": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "2.67",
+      "value": "1.43",
+      "steps": [
+        "The problem does not state the prior, so this solution assumes the standard conjugate setup: λ has a Gamma prior with shape 1 and rate β (an exponential prior). With Poisson data, the posterior is Gamma(1 + Σx, β + n), so its mean is (1 + Σx)/(β + n).",
+        "The data sum is 2+3+4+5+3+4+6+5+4+3 = 39, and there are n = 10 days. So the posterior is Gamma(40, β + 10) and its mean is 40/(β + 10).",
+        "Setting the posterior mean equal to 3.5 gives 40/(β + 10) = 3.5, so β + 10 = 40/3.5 = 11.4286. Therefore β = 1.4286, which is 1.43 to two decimal places."
+      ]
+    },
+    "ma1004-2025-t1-endterm-an-q412": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "c",
+        "d"
+      ],
+      "optionIds": [
+        "a",
+        "c"
+      ],
+      "steps": [
+        "Recall that an estimator is unbiased when its expected value equals the true parameter, and that MSE equals variance plus squared bias. Apply this to each estimator, using E(X_i) = mu and Var(X_i) = sigma^2.",
+        "The estimator mu1 is the sample mean, so E(mu1) = mu and it is unbiased. The estimator mu3 = (X1 + X2)/2 also has E(mu3) = mu, so it is unbiased, which makes the statement that mu3 is biased false. For mu2, E(mu2) = n*mu/(n+2), so its bias is -2*mu/(n+2), which matches the bias stated in the third option.",
+        "Variances are Var(mu1) = sigma^2/n and Var(mu3) = sigma^2/2. For n >= 3, sigma^2/2 is larger than sigma^2/n, so mu3 does not have lower variance than mu1. The MSE of mu2 is (n*sigma^2 + 4*mu^2)/(n+2)^2, which is smaller than sigma^2/n whenever mu^2 < (n+1)*sigma^2/n, so mu2 does not always have higher MSE than mu1.",
+        "The correct statements are the first (mu1 is unbiased) and the third (mu2 is biased with bias -2mu/(n+2))."
+      ]
+    },
+    "ma1004-2025-t1-endterm-an-q423": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "The level of significance is the probability of rejecting H0 (mu = 7.5) when it is true, which is P(sample mean > 7.7) computed with the standard error sigma/sqrt(n) = 1.2/sqrt(n).",
+        "With n = 64, the standard error is 1.2/8 = 0.15, so z = (7.7 - 7.5)/0.15 = 1.33 and the level of significance is P(Z > 1.33) ≈ 0.09.",
+        "With n = 100 and the same cut-off 7.7, the standard error is 1.2/10 = 0.12, so z = 0.2/0.12 = 1.67 and the level of significance is P(Z > 1.67) ≈ 0.05.",
+        "A larger sample shrinks the standard error, so keeping the same threshold makes the test less likely to reject under H0. The significance level therefore falls from 0.09 to 0.05, which is option d."
+      ]
     }
   }
 }

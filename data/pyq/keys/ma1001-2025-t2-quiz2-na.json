@@ -164,6 +164,18 @@
         "Since 2^(5x) is continuous, lim b_n = 2^(5 × lim a_n) = 2^(5 × 2/5) = 2^2.",
         "So the limit of {b_n} is 4."
       ]
+    },
+    "ma1001-2025-t2-quiz2-na-q17": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "2",
+      "value": "0",
+      "steps": [
+        "Since f(x) is a real number, |f(x)|^2 equals f(x)^2, so the function to check is g(x) = f(x)^2 = x^2(25 - x^2) = 25x^2 - x^4, wherever f is defined.",
+        "The square root in f(x) = x*sqrt(25 - x^2) requires |x| ≤ 5, so the domain is [-5, 5]. The absolute value and the square root never create a corner or cusp here, because the square root is removed by squaring.",
+        "On the domain, g(x) = 25x^2 - x^4 is a polynomial, so its derivative g'(x) = 50x - 4x^3 exists at every point of (-5, 5). At the endpoints x = ±5, the one-sided derivatives also exist, so there is no point where the function fails to be differentiable.",
+        "Hence |f(x)|^2 is differentiable at every point of its domain, and the number of points where it is not differentiable is 0."
+      ]
     }
   }
 }

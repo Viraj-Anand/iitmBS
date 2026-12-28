@@ -158,6 +158,22 @@
         "Here the claim is that the variance is greater than sigma squared, and the mean is not the quantity being tested. So the test statistic should be the sample variance S^2, which is scaled by sigma squared to give (n-1)S^2/sigma^2.",
         "Under the null hypothesis, (n-1)S^2/sigma^2 follows a chi-square distribution with n-1 degrees of freedom when the data are normal, so the right test is the chi-square test. The option pairing the sample variance with the chi-square test is the correct one."
       ]
+    },
+    "ma1004-2023-t2-endterm-an-q31": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "d"
+      ],
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "Under squared error loss, Risk(θ̂, θ) = Var(θ̂) + Bias², so Risk equals Var only when the estimator is unbiased, meaning E(θ̂) = θ.",
+        "Each Xi is Uniform(0, θ), so E(Xi) = θ/2. Check the expectation of each option using this.",
+        "Option a: 25 terms, each with mean θ/2, divided by 50, gives E = θ/4. Option b: (X1 + X50)/2 gives E = θ/2. Option c: the sample mean gives E = θ/2. Option d: X1 + X2 + X49 − X50 gives E = θ/2 + θ/2 + θ/2 − θ/2 = θ/2.",
+        "None of the four options has expectation θ, so none is unbiased. For each one the bias is nonzero, so Risk is strictly larger than Var. None of the options can satisfy Risk = Var, so the answer is none of the given options."
+      ]
     }
   }
 }

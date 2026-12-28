@@ -254,6 +254,40 @@
         "For this data the unique labels sorted alphabetically are bird, cat, dog, fish, so bird=0, cat=1, dog=2, fish=3. The encoded output is [1, 2, 3, 1, 0, 2, 0], which uses only the values 0, 1, 2 and 3, so option a is true. Option b is false because transforming the unseen label \"elephant\" raises a ValueError rather than returning an integer.",
         "Option c is false because the integers follow alphabetical order, not frequency: dog and cat occur twice, but cat=1 and dog=2 simply because of their alphabetical positions, and bird (also twice) gets 0. Option d is true because inverse_transform([2]) returns classes_[2], which is \"dog\"."
       ]
+    },
+    "cs2008-2024-t1-quiz1-na-q210": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b",
+        "c"
+      ],
+      "optionIds": [
+        "b",
+        "c"
+      ],
+      "steps": [
+        "A histogram shows how the values of one numerical feature are spread out across bins, so it reveals the shape of the distribution: its skew, its modes, and its spread.",
+        "Left or right skew is visible from whether the long tail of the bars extends to the left or to the right, so the skew option is revealed.",
+        "Peaks in the bar heights show the modes of the distribution, so the modes option is revealed. Missing values are not drawn as bars, so a histogram does not show them, and the scale of the features is not what the distribution shape is about.",
+        "So the correct options are (b) skew of the distribution and (c) modes in the distribution."
+      ]
+    },
+    "cs2008-2024-t1-quiz1-na-q195": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b"
+      ],
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "A step slice like 1::2 on the column axis picks every second column starting from index 1, which gives the odd-indexed columns (indices 1, 3, 5, 7: age, parch, class, alive).",
+        "Option a, df.iloc[1:2], selects row 1 rather than columns. Option b, df.iloc[:,1:2], takes only column 1 (age) because the stop 2 excludes column 3. Option d, df.loc[:,1:2], uses label-based selection on column names, so integer positions do not pick the odd columns.",
+        "Option c, df[:,1::2], is the only option that uses the step 1::2 on the column axis, so it is the one that selects the odd-indexed columns. Note that plain df[...] indexing with a tuple is not valid pandas syntax, so the intended form would be df.iloc[:,1::2]."
+      ]
     }
   }
 }

@@ -121,6 +121,56 @@
         "The question asks for sentences whose average is less than the dataset average. Line 16 tests whether C > B, which selects the wrong sentences. It should test C < B, so the conditional on line 16 is wrong (option c).",
         "Because lines 15 and 16 contain errors, option d (no mistake) is false. The answer is options b and c."
       ]
+    },
+    "cs1001-2024-t2-quiz1-na1-q3": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "c",
+        "d"
+      ],
+      "optionIds": [
+        "c",
+        "d"
+      ],
+      "steps": [
+        "A sanity check looks for values that fall outside their allowed range or that break the rules the dataset must follow, such as a score range or a total that should equal the sum of its parts.",
+        "Row 6 is a mistake: Physics is 145, which is above the maximum of 100 for a single subject score, so it is out of range. Row 1 is not a mistake, because a card number of 1 is a valid whole-number identifier.",
+        "Row 8 is a mistake: the three subject scores add up to 62 + 145 + 91 = 298, not 398, and a total of 398 is also above the possible maximum of 300 for three subjects. Row 4 is not a mistake, because 30 November is a valid day and month even though the year is missing.",
+        "The rows with mistakes are Row 6 (Physics score out of range) and Row 8 (Total score out of range), so the correct options are c and d."
+      ]
+    },
+    "cs1001-2024-t2-quiz1-na1-q2": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "Look at what the attachment contains: the Scores, Words, Library, Olympics and Shopping Bills datasets, each with rows and columns that other questions in this set can be answered from.",
+        "A data attachment described as just for reference and not for evaluation would mean nothing in it is needed to answer any question. The datasets here hold the information that later questions depend on, so that statement is wrong.",
+        "The statement that the useful data has been mentioned above is correct, since the attachment is meant to be used for answering questions. Option a is the right choice."
+      ]
+    },
+    "cs1001-2024-t2-quiz1-na1-q6": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c"
+      ],
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "Trace the first loop: it moves every row from Table 1 to Table 2, and it keeps A equal to the largest Year seen so far (since A starts at 0 and is replaced whenever X.Year > A). So when the loop ends, A holds the most recent year in the dataset.",
+        "The second loop moves every row back from Table 2 to Table 1 and adds 1 to count only when Y.Year != A. So count is incremented for every book whose year is not the most recent year.",
+        "Therefore count equals the total number of books minus the number of books published in the most recent year, that is, the number of books NOT published in the most recent year. None of the options states this exactly. Option d (published in the most recent year) is the closest in meaning, since it uses the same reference year but the opposite condition, and option c can never be right because count is never 0 for a dataset with older books.",
+        "Option a and option b use the least recent year, which the code never tracks, so they are wrong. The correct meaning is not listed, so the answer is flagged as not matching any option."
+      ]
     }
   }
 }

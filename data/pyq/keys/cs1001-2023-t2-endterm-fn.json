@@ -278,6 +278,65 @@
         "Option c is correct for the same reason. It uses length(L) <= 1, so it also handles the empty list that arises when an even-length palindrome such as bb is reduced to nothing.",
         "Option b is wrong because it tests length(L) == 1 only. For an even-length palindrome like bb, the recursion reaches an empty list, which has length 0, so the base case is missed and first(L) fails. Option d is wrong because when first and last match it returns True immediately without checking the inner letters, so abca would be wrongly accepted."
       ]
+    },
+    "cs1001-2023-t2-endterm-fn-q160": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "The question asks about the data attachments shown (Scores, Words, Library, Olympics and Shopping Bills), so consider whether these tables are meant to be used to answer questions.",
+        "Option a says the data is useful and has been mentioned above. The tables and sample cards are supplied so that the questions can be worked out from them, which matches this statement.",
+        "Option b says the data is only for reference and not for evaluation. This is the wrong choice because the attached datasets are there to be used in the evaluated questions, so option a is the correct one."
+      ]
+    },
+    "cs1001-2023-t2-endterm-fn-q176": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "The matrix entry M[i][j] is set to 1 only when two conditions both hold: the nodes have the same last value (same part of speech) and isCompatible(A[i], A[j]) returns True.",
+        "isCompatible returns True only when first(P) - first(Q) == -1, that is, when the letter count of node i is exactly one less than the letter count of node j. So same part of speech alone does not create an edge.",
+        "The statement claims that every pair of nodes with the same part of speech is never connected. This is false: two nouns whose letter counts differ by exactly 1 (for example 3 and 4) satisfy both conditions, so M[i][j] = 1 and they are connected. Only same-part-of-speech pairs with letter counts differing by other amounts, or equal, are unconnected.",
+        "Hence the statement is not true in general, so the answer is FALSE (option b)."
+      ]
+    },
+    "cs1001-2023-t2-endterm-fn-q187": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "e"
+      ],
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "The DFS procedure visits neighbours in column order (0 to 4) and records parents[j] = i the first time a node j is reached, so keys(P) lists the nodes in the order they are discovered.",
+        "Reading the graph, the edges are 0-2, 0-4, 1-2, 1-4, 1-3 and 2-3. Starting from node 0 (already a key with P[0] = -1), the search first moves from 0 to 2, since 2 is the only unvisited neighbour of 0 with a smaller column index than 4.",
+        "From 2 the search moves to 1 (the first unvisited neighbour in column order), then from 1 it reaches 3 and then 4. Nodes 3 and 4 are reached after 1, and the remaining neighbour checks add no new keys.",
+        "So the keys are added in the order 0, 2, 1, 3, 4, which gives keys(P) = [0, 2, 1, 3, 4]. This matches option d; option a is wrong because it puts 4 before 1, and option b and c are wrong because they order the later nodes differently."
+      ]
+    },
+    "cs1001-2023-t2-endterm-fn-q180": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c"
+      ],
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "The procedure copies M into tempMat and, for every pair of edges i to k and k to j in M, it is meant to mark tempMat[i][j] as 1. So newMatrix holds the original edges plus all two-step paths, and A and B read entries (1,0) and (5,0) of that matrix.",
+        "From the picture, the edges are 0→2, 2→3, 3→0, 2→1, 1→4, 4→5 and 5→2. Vertex 1 has only one out-edge, to 4, and 4 has only one out-edge, to 5, so the two-step paths from 1 end at 5. There is no path from 1 to 0 of length 1 or 2, so newMatrix[1][0] = 0 and A = 0.",
+        "Vertex 5 has no direct edge to 0. Its two-step paths go 5→2→3 or 5→2→1, which end at 3 or 1, not 0. So newMatrix[5][0] = 0 and B = 0.",
+        "Both values are 0, so the answer is option d. The result is the same even if the line tempMat[i][j] == 1 is read literally as a comparison, since then newMatrix is just M and M[1][0] and M[5][0] are both 0."
+      ]
     }
   }
 }

@@ -177,6 +177,26 @@
         "For the line at (1,-1) in direction (0,1): f(1,-1) = 1/3 and f_y(1,-1) = 2/9, so the points are (1, -1+t, 1/3 + 2t/9). The point (1,2,1) needs t = 3, which gives height 1/3 + 2/3 = 1, so it lies on the line. The point (1,-2,1) needs t = -1, which gives height 1/9, so it does not.",
         "The difference of two points on L_(x,y)(1,0) is t(1, 0, f_x(x,y)) for some real t, so it lies in the one-dimensional subspace spanned by (1, 0, f_x(x,y)). That makes the last statement correct, so the answer is options b, c and e."
       ]
+    },
+    "ma1003-2025-t3-endterm-fn-q7": {
+      "model": "claude-haiku-5-5",
+      "value": "1",
+      "steps": [
+        "The minimum distance from a point P to a subspace W is the length of the residual P minus its orthogonal projection onto W. Since the spanning vectors may not be orthogonal, first check them.",
+        "Let u = (1,0,1) and v = (1,4,-1). Then u·v = 1 - 1 = 0, so they are orthogonal. Projecting P = (0,3,0) gives proj = (P·u/u·u) u + (P·v/v·v) v = 0·u + (12/18) v = (2/3, 8/3, -2/3).",
+        "The residual is P - proj = (-2/3, 1/3, 2/3). Check: it is orthogonal to u (-2/3 + 2/3 = 0) and to v (-2/3 + 4/3 - 2/3 = 0). Its squared length is (4 + 1 + 4)/9 = 1, so the distance is 1."
+      ]
+    },
+    "ma1003-2025-t3-endterm-fn-q2": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "A has two rows, so its rank is at most 2. Rank 1 happens only when the second row is a multiple of the first row, and the first row is (1, -2, 3), so the second row must be 4 times it: k1 = -8 and k2 = 12.",
+        "Under rank 1, k1 + k2 = 4 and k1 - k2 = -20. So the statements claiming k1 + k2 = 20 and k1 - k2 = 4 are both false.",
+        "If k1 = k2 = k, the 2x2 minor from columns 1 and 2 is k + 8, and the minor from columns 1 and 3 is k - 12. These cannot both be zero, so the rank is at least 2. Since the rank is at most 2, it equals 2, which makes the statement 'if k1 = k2 then rank A = 1' false and 'if k1 = k2 then rank A = 2' true."
+      ]
     }
   }
 }

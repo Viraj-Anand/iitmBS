@@ -153,6 +153,17 @@
         "Options a and b are constant in θ, so they cannot be the posterior: the posterior depends on θ, and a constant factor is absorbed by normalisation. Option d uses power 1 instead of power n, which is wrong because n independent observations each contribute a factor 1/θ.",
         "Option c, Posterior ∝ (1/θ)^n, gives the correct θ-dependence. The posterior is therefore proportional to θ^(-n) on the interval from the maximum observation to 1, and option c is the correct choice."
       ]
+    },
+    "ma1004-2022-t3-endterm-fn-q22": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "The sample mean T is Normal with mean μ and variance 16/100 = 0.16, so its standard deviation is 0.4 = 2/5. Under H0 (μ = -1), a test that rejects when T > c has size P(T > c) = 0.05 when c is the 95th percentile of this distribution.",
+        "Standardising, T > c is the same as Z > (c + 1)/(2/5) when μ = -1. Setting this equal to 0.05 gives (c + 1)/(2/5) = F_Z^{-1}(0.95), so c = (2/5)F_Z^{-1}(0.95) - 1.",
+        "This matches the option (2F_Z^{-1}(0.95))/5 - 1. The option with +1 has the wrong sign on the shift, and the options using 0.05 or the factor 4 do not match the standard deviation 0.4 or the 95th percentile."
+      ]
     }
   }
 }

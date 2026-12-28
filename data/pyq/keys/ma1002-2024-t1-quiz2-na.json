@@ -174,6 +174,35 @@
         "Here P(X) = 4/5 and P(Y) = 1/5, while P(co-education | X) = 1/6 and P(co-education | Y) = 5/6.",
         "The numerator is (4/5)(1/6) = 4/30. The denominator is 4/30 + (1/5)(5/6) = 4/30 + 5/30 = 9/30. So the probability is 4/9, which is about 0.44 to two decimal places."
       ]
+    },
+    "ma1002-2024-t1-quiz2-na-q50": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "Treat the 6 performers as distinct people. The number of circular arrangements of n distinct people is (n-1)!, so the total here is 5! = 120, and the answer must be a count out of these.",
+        "Fix one violinist in a seat to remove rotations. The second violinist must not be in either of the two seats next to the fixed one, which leaves 3 allowed seats out of the 5 remaining seats.",
+        "Once the second violinist is placed in one of those 3 seats, the other 4 performers fill the remaining 4 seats in 4! = 24 ways. So the count is 3 × 24 = 72.",
+        "Check by subtraction: the 120 total arrangements minus the 2 × 24 = 48 arrangements where the violinists sit side by side gives 72. The answer is option c, 72."
+      ]
+    },
+    "ma1002-2024-t1-quiz2-na-q48": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "d"
+      ],
+      "optionIds": [
+        "b",
+        "d"
+      ],
+      "steps": [
+        "Think about how the performers are picked for seats in the circle. Each performer takes one seat in turn, so the choosing happens one after another, not all at once.",
+        "Once a performer has been placed in a seat, that performer is not put back into the pool to be chosen again. So each draw uses up a performer, which means the selection is without replacement.",
+        "So the selection is not simultaneous (option b) and it is without replacement (option d). Options a and c are wrong because the performers are chosen one by one and nobody can be picked twice."
+      ]
     }
   }
 }

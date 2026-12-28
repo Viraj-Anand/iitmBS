@@ -114,6 +114,44 @@
         "Compute A*A = [[0, -1], [1, 0]] times [[0, 1], [-1, 0]] = identity, and AA* = [[0, 1], [-1, 0]] times [[0, -1], [1, 0]] = identity as well. So A is normal, which means A is unitarily diagonalizable (its eigenvalues are i and -i, with orthonormal eigenvectors). Therefore 'A is unitarily diagonalizable' is true and 'A is not unitarily diagonalizable' is false.",
         "The correct options are b (A is not Hermitian) and c (A is unitarily diagonalizable)."
       ]
+    },
+    "cs2004-2023-t3-quiz2-na-q141": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "The sample covariance matrix is found by centring the data (subtracting the mean of each coordinate) and then averaging the outer products of the centred points. Here the given prefactor is 1/4, so the matrix is (1/4) times the sum of the centred outer products.",
+        "The data points are (4,1), (2,3), (5,4), (1,0). The mean is ((4+2+5+1)/4, (1+3+4+0)/4) = (3, 2). The centred points are (1,-1), (-1,1), (2,2), (-2,-2).",
+        "Summing the centred products gives: sum of x-deviation squared = 1+1+4+4 = 10, sum of y-deviation squared = 1+1+4+4 = 10, and sum of x-times-y deviations = -1-1+4+4 = 6. So the sum matrix is [[10, 6], [6, 10]], and C = (1/4)[[10, 6], [6, 10]].",
+        "This matches option b. The other options do not fit: option a uses uncentred values (46, 30, 36), and options c and d have diagonal or off-diagonal entries that do not match the centred sums."
+      ]
+    },
+    "cs2004-2023-t3-quiz2-na-q134": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "A Schur decomposition needs U with orthonormal columns, where the first column of U is a unit eigenvector for the eigenvalue -1. Since [0,1,0]^T is already a unit vector, the first column of U must be [0,1,0]^T, and the remaining columns must complete an orthonormal basis.",
+        "Among the options, only the one whose first column is [0,1,0]^T and whose columns are orthonormal is a candidate. The identity matrix option fails because A itself is not upper triangular (its (2,1) entry is 1), and the option with columns (1,1,0) and (1,0,0) is not orthonormal.",
+        "Option with columns e2, e1, e3 gives U^T A U = [[-1, 1, 0], [0, 1, 1], [0, 0, 1]]. Its entries below the diagonal are all zero, so it is upper triangular, and the first column is indeed the eigenvector for -1. The option with columns e3, e1, e2 fails because its first column is not an eigenvector."
+      ]
+    },
+    "cs2004-2023-t3-quiz2-na-q137": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "A matrix is positive definite in the standard sense only if it is symmetric (equal to its transpose) and x^T A x > 0 for every nonzero vector x.",
+        "Check symmetry first: the (1,3) entry is 1 but the (3,1) entry is 0, so A is not equal to its transpose. The symmetry requirement already fails, so A cannot be positive definite. (The symmetric part of A happens to give a positive quadratic form, but that does not make A itself positive definite.)",
+        "So the answer is No, option b."
+      ]
     }
   }
 }

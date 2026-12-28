@@ -176,6 +176,17 @@
         "Check the behaviour options. BFS does compute reachability, because on a connected graph every vertex is visited from the source. It also traverses the graph level by level, since it visits vertices in order of their distance from the source. And it can detect cycles, because in an undirected graph a non-tree edge to an already visited vertex (other than the parent) shows a cycle.",
         "So the true statements are: BFS computes reachability, BFS traverses the graph level by level, and BFS can be used to detect cycles. The two complexity statements are false."
       ]
+    },
+    "cs2002-2024-t3-quiz1-na-q69": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "A stable sort keeps tuples with equal keys in their original relative order, so only the 0-th values get reordered and ties must stay as they appeared in the input.",
+        "Among the key 2 tuples, (2, 'B') comes before (2, 'E') in the input, and among the key 8 tuples, (8, 'A') comes before (8, 'D'). Sorting by the 0-th value gives (1, 'C'), (2, 'B'), (2, 'E'), (8, 'A'), (8, 'D'), (9, 'F').",
+        "Option a puts (8, 'D') before (8, 'A') and option b puts (2, 'E') before (2, 'B'), so both break stability. Option c also puts (2, 'E') before (2, 'B'), which is wrong. Only option d keeps every tie in its original order, so it is the stable result."
+      ]
     }
   }
 }

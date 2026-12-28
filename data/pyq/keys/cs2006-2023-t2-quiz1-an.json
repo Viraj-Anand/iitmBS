@@ -2,13 +2,17 @@
   "paperId": "cs2006-2023-t2-quiz1-an",
   "questions": {
     "cs2006-2023-t2-quiz1-an-q153": {
+      "model": "claude-haiku-5-5",
       "optionIds": [
+        "a",
+        "c",
         "d"
       ],
       "steps": [
-        "A user's inbox, a user database, and signed-in recommendations are stored as part of the system.",
-        "A countdown timer in a game is momentary interface state. It is not system-level state.",
-        "The example that is not system-level state is the countdown timer."
+        "System level state is application-wide data that the system maintains and shares across all users, such as a central user database, and it persists independently of any one person's session. User-specific or transient state is not system level.",
+        "The LinkedIn user database is shared by the whole platform and stored persistently by the system, so it is system level state and should not be selected.",
+        "The Gmail inbox of a given user and the YouTube recommendations after signing in both belong to one particular user's account, so they are user level state. The countdown timer in a game is temporary state held by the running game instance, not system wide state, so it is also not system level.",
+        "The options that are not examples of system level state are a (Gmail inbox of a given user), c (YouTube recommendations after signing in) and d (countdown timer in a game)."
       ]
     },
     "cs2006-2023-t2-quiz1-an-q154": {

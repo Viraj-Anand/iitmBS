@@ -231,6 +231,51 @@
         "The code sets kernel='rbf', so the model is not using a linear kernel. The statement that it uses a linear kernel because of the dataset is false. The statement about C is true, since a small C allows a wider margin with more training error and a large C fits the training data more closely.",
         "The correct options are b and c."
       ]
+    },
+    "cs2008-2023-t3-quiz2-na-q205": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "RandomizedSearchCV samples n_iter parameter combinations from param_distributions and scores each one with cv-fold cross-validation, so the number of candidate settings is n_iter and each candidate is validated with cv folds.",
+        "Here n_iter=12 and cv=3, so 12 candidate parameter combinations are tried, and each one is evaluated with 3-fold cross-validation. That makes option a the true statement.",
+        "Option b is false: random_state=0 is passed only to the RandomForestClassifier, not to RandomizedSearchCV, so the sampled parameter combinations are not fixed by it. Option c is false: range objects are valid sequences for param_distributions, so no error is raised.",
+        "Since option a is true, option d (all options are incorrect) is false, and the answer is a."
+      ]
+    },
+    "cs2008-2023-t3-quiz2-na-q200": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b"
+      ],
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "Recall how many binary classifiers each multi-class strategy trains. OneVsRest trains one per class, and OneVsOne trains one per pair of classes, which is n(n-1)/2.",
+        "OneVsRest uses exactly n classifiers, so it does not exceed n. OneVsOne uses n(n-1)/2, which is not a fixed multiple of n and only exceeds n for larger class counts, so it is not the best fit for the wording of the question.",
+        "OutputCodeClassifier assigns each class a binary code word in a code book. Its size is set by code_size, a fraction of n; a value above 1 gives more classifiers than one-vs-the-rest, so it always needs more than n classifiers when code_size is greater than 1.",
+        "MultiOutputClassifier is for problems with several target outputs, one classifier per output, and is not a class-count strategy. So the answer is OutputCodeClassifier."
+      ]
+    },
+    "cs2008-2023-t3-quiz2-na-q210": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c",
+        "d"
+      ],
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "The metric is set by metric='minkowski' with p=1. In Minkowski distance, p=1 gives the Manhattan distance, p=2 gives Euclidean, so the choice of p decides which distance is used.",
+        "With p=1 the distance between two points is the sum of the absolute differences across all features. So the Euclidean claim is wrong, and the Manhattan claim with the sum of absolute differences is right.",
+        "With weights='distance', each neighbour is weighted by the inverse of its distance to the query point, so nearer neighbours matter more. This weighting is relative to the query point, not to the decision boundary, so the statement about the decision boundary is wrong. Far-away outliers are down-weighted, so the claim that outliers gain stronger influence is also wrong.",
+        "Only the Manhattan statement is true, so the answer is option c alone."
+      ]
     }
   }
 }

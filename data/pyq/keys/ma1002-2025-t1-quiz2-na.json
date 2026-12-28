@@ -146,6 +146,17 @@
         "Mutual exclusivity (option b) fails: A and C both contain (1,2), so they overlap. Exhaustiveness (option c) fails: outcomes such as (2,3) lie in none of A, B, C.",
         "Option d is true: B and C are disjoint, so B union C has 6 outcomes. A within B union C is only (1,2), so P(A | B union C) = 1/6."
       ]
+    },
+    "ma1002-2025-t1-quiz2-na-q205": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "120",
+      "value": "720",
+      "steps": [
+        "When arranging people around a circular table, rotations of the same seating count as one arrangement, and fixing one person's seat removes that rotational freedom so the remaining seats are distinguishable.",
+        "With the specific person locked into a fixed seat, the other 6 people can be placed into the remaining 6 seats in a line-up order, giving 6! ways.",
+        "Computing 6! = 6 x 5 x 4 x 3 x 2 x 1 = 720, so the answer is 720."
+      ]
     }
   }
 }

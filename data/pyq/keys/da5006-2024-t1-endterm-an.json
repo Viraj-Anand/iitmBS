@@ -356,6 +356,87 @@
         "Option a is wrong because the method is about training stability and resolution, not unlimited variation. Option b is wrong because mini-batches are still used. Option d is wrong because the layers are added and trained, not kept fixed.",
         "Because the coarse resolutions are learned first, the network sets up large-scale structure (overall layout and shapes) before it shifts to finer-scale details. That is the advantage named in option c."
       ]
+    },
+    "da5006-2024-t1-endterm-an-q172": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b"
+      ],
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "Recall how Grad-CAM builds its weights: each feature map A^k of a chosen convolutional layer gets a weight alpha_k^c, and the final heatmap is a ReLU of the weighted sum of the feature maps.",
+        "Those weights are computed by averaging the gradients of the target class score y^c with respect to each feature map over its spatial positions. So the weight of a feature map comes from how strongly the class score responds to that map.",
+        "The class activation map is the output heatmap that results from the weighting, not the thing doing the weighting. The global average pooling is only the averaging operation applied to the gradients, and guided backpropagation is a different visualisation method that Grad-CAM does not use for the weights.",
+        "The component responsible for weighting each feature map is the gradient of the target class score with respect to the feature maps, which is option d."
+      ]
+    },
+    "da5006-2024-t1-endterm-an-q165": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "Recall how both encodings are built: each local descriptor is assigned to its nearest visual word from a codebook, and the image is then summarised using only those assignments and, for VLAD, the residuals from each centre.",
+        "BoW keeps only a histogram of how many descriptors fall into each visual word, so it discards any spatial arrangement of the features. VLAD goes further by summing the residuals (descriptor minus cluster centre) per word, which captures how the descriptors differ from their centres, not where they sit or how they relate to each other in the image.",
+        "So neither representation encodes spatial relationships between local descriptors. The option saying VLAD captures them while BoW does not is tempting but wrong, because VLAD's residuals describe appearance deviation from the codebook, not geometry. Spatial information would need something like spatial pyramids or geometric verification, which neither method includes. The answer is option d."
+      ]
+    },
+    "da5006-2024-t1-endterm-an-q162": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "Recall that a SIFT descriptor is built from local image measurements, and ask which of its components actually describes the local appearance around a keypoint in a way that tolerates changes in lighting and small shifts in viewpoint.",
+        "Scale space representation (the Difference of Gaussians pyramid) mainly helps the detector find keypoints at their characteristic scale. It is not what describes the appearance of the patch, so it is not the descriptor's own property. Keypoint detection only chooses where to compute features, and orientation assignment only normalises rotation.",
+        "The descriptor is a histogram of gradient orientations and magnitudes over a 4x4 grid of subregions. Gradients are unaffected by a uniform brightness offset, and the vector is normalised and clipped, which removes the effect of contrast changes. Coarse spatial binning tolerates small viewpoint shifts.",
+        "So the property that gives SIFT its resilience to scale, viewpoint and illumination changes in the descriptor itself is the histogram of gradients, option b."
+      ]
+    },
+    "da5006-2024-t1-endterm-an-q200": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "12288",
+      "value": "27",
+      "steps": [
+        "In self-attention, the learnable parameters are the query, key and value projection matrices, and each one maps a token of dimension d to dimension d, so it has d × d weights. The number of parameters therefore depends on the token dimension, not on how many tokens there are.",
+        "When each pixel is a token, the token is its RGB value, so its dimension is d = 3 (from the 3 channels of the 64 × 64 × 3 image).",
+        "With three projection matrices (query, key, value) of size 3 × 3 each, the total is 3 × (3 × 3) = 27 parameters, which is the answer for blank (a)."
+      ]
+    },
+    "da5006-2024-t1-endterm-an-q201": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "64",
+      "value": "110592",
+      "steps": [
+        "Each 8 × 8 × 3 patch is flattened into one token, so the token dimension is 8 × 8 × 3 = 192. The self-attention weights act on this token length, not on the number of patches.",
+        "Self-attention uses three learned projection matrices (Query, Key and Value), each of size 192 × 192. The same counting for pixel tokens (dimension 3) gives 3 × 3 × 3 = 27 parameters.",
+        "The number of parameters is therefore 3 × 192 × 192 = 3 × 36864 = 110592. This is the value for blank (b)."
+      ]
+    },
+    "da5006-2024-t1-endterm-an-q186": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "6.56",
+      "value": "3.36",
+      "steps": [
+        "The cornerness score here is the Harris response R = det(M) - k * trace(M)^2, where M is the 2x2 matrix of summed products of the image gradients (Ix^2, IxIy, Iy^2) over a window around the pixel, and k is taken as the usual 0.04.",
+        "Using central differences (Ix = I[right] - I[left], Iy = I[below] - I[above]) on the 3x3 window centred on the middle pixel, the only nonzero gradients are Ix = 1 at the pixel left of centre, Ix = -1 at the pixel right of centre, Iy = 1 above centre and Iy = -1 below centre (the diagonal neighbours give zero gradient in this direction).",
+        "This gives Sum(Ix^2) = 2, Sum(Iy^2) = 2 and Sum(IxIy) = 0, so M = [[2, 0], [0, 2]], with det(M) = 4 and trace(M) = 4.",
+        "So R = 4 - 0.04 * 4^2 = 4 - 0.64 = 3.36. The two eigenvalues are equal (both 2), which is a corner-like response, and the score is positive and reasonably large."
+      ]
     }
   }
 }

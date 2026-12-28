@@ -174,6 +174,25 @@
         "The curl command sends a POST request to /api/data. The handler checks for 'GET', then 'PUT', then 'DELETE'. None of these match 'POST', so the else branch runs and returns the Unsupported operation heading.",
         "The output on the other terminal is <h1>Unsupported operation</h1>, which is option b. Option a is wrong because the code never has a success message for adding data."
       ]
+    },
+    "cs2003-2025-t3-quiz1-na-q89": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b"
+      ],
+      "optionIds": [
+        "a",
+        "b",
+        "c"
+      ],
+      "steps": [
+        "Recall how an img element behaves when its file cannot be loaded: the browser falls back to the alt text and, when there is no usable image, shows a broken-image placeholder. The alt attribute is also required by the HTML5 specification for img elements, unless an exception applies.",
+        "Option a is true: when logo.png fails to load, the browser shows the alt text \"Company Logo\" in place of the image. Option b is also true: a missing image file is displayed by the browser as a broken-image icon, usually together with the alt text.",
+        "Option c is true: HTML5 requires the alt attribute on img elements (except in a few special cases), so the snippet here has it as expected. Option d is false: img accepts PNG, JPEG, GIF, SVG and other image formats, and logo.png fails only if the file is missing or unreadable, not because of its type.",
+        "So the true statements are a, b and c, and the answer is a, b, c."
+      ]
     }
   }
 }

@@ -173,6 +173,26 @@
         "To minimise the count, fill the first 8 levels completely. Those levels hold 1 + 2 + 4 + ... + 128 = 2^8 - 1 = 255 elements.",
         "The 9th level must contain at least one element for the height to be 9, so the minimum total is 255 + 1 = 256, which is 2^8."
       ]
+    },
+    "cs2002-2024-t2-quiz2-na-q30": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "c"
+      ],
+      "optionIds": [
+        "a",
+        "c",
+        "d"
+      ],
+      "steps": [
+        "Recall the key facts about heap sort: it always runs in O(n log n) time, it sorts in place using only a constant amount of extra memory, and it is not a stable sort because heap operations swap elements that are far apart.",
+        "Option a is true: heap sort takes O(n log n) time whatever the order of the input, since building the heap and repeatedly extracting the maximum always take about log n steps per element.",
+        "Option b is false: its worst case is also O(n log n), not O(n^2). Quicksort is the sort whose worst case is O(n^2), so the statement mixes up the two algorithms.",
+        "Option c is true: heap sort rearranges the array in place, so it needs only O(1) extra space apart from the input array.",
+        "Option d is true: heap sort is not stable, and the reason given is correct, since swaps during heapify can change the relative order of equal elements. So the correct options are a, c and d."
+      ]
     }
   }
 }

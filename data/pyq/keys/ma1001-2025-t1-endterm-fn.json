@@ -205,6 +205,19 @@
         "The derivatives of the two pieces must also match at 0. For x < 0 the derivative is 3x^2 + 5, which equals 5 at 0. For x > 0 the derivative is m cos(x) - n sin(x), which equals m at 0, so m = 5.",
         "Therefore m + n = 5 + 1 = 6."
       ]
+    },
+    "ma1001-2025-t1-endterm-fn-q29": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a",
+        "d"
+      ],
+      "steps": [
+        "Read the edges from the picture: 0-1, 0-2, 0-4, 1-3, 1-4, 2-3, 3-5, 5-6, 5-7, 6-7. In BFS, each node is visited in order of its distance from the start, and a node is only discovered from a neighbour already visited. In DFS, you go as deep as possible along one neighbour before backtracking.",
+        "BFS from 0 can give 0, 1, 4, 2, 3, 5, 6, 7: the start 0 is followed by its neighbours 1, 4, 2, then 3 (found from 1), then 5 (found from 3), then 6 and 7 (found from 5). This matches the sequence in the first BFS option, so that option is correct.",
+        "The BFS option 01423765 is wrong because 6 and 7 can only be reached through 5, so 7 cannot appear before 5. The DFS option 04123576 is wrong because 2 is not adjacent to 1, so after 0, 4, 1 the next node cannot be 2.",
+        "DFS from 0 can go 0 to 4 to 1 to 3 to 2 (2 is a dead end, since its neighbours 0 and 3 are visited), then back to 3 to 5 to 6 to 7. This gives 04132567, so the last DFS option is correct. The correct answers are a and d."
+      ]
     }
   }
 }

@@ -179,6 +179,76 @@
         "Options a, c, d and e (Big Analog Data, Constant connection, Real time, Spectrum of insights) are all standard IoT principles listed in the course material.",
         "Quality Control is a general manufacturing or business process that IoT can support, but it is not one of the 7 principles of IoT, so it is the option that does not belong."
       ]
+    },
+    "ms4001-2022-t3-endterm-fn-q128": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "1341",
+      "value": "1342",
+      "steps": [
+        "The economic order quantity (EOQ) is the lot size that balances setup cost and holding cost, given by EOQ = sqrt(2 x annual demand x ordering cost / holding cost per unit per year).",
+        "Annual demand D = 300 units per day x 300 days = 90,000 units. The fixed cost per lot is S = Rs. 1000, and the holding cost per unit per year is H = 20% of Rs. 500 = Rs. 100.",
+        "Substitute into the formula: EOQ = sqrt(2 x 90,000 x 1000 / 100) = sqrt(1,800,000), which is about 1341.6. So the economic order quantity is about 1342 LCD TVs per lot."
+      ]
+    },
+    "ms4001-2022-t3-endterm-fn-q123": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "400",
+      "value": "600",
+      "steps": [
+        "Total inventory in the system is the sum of cycle inventory and pipeline (in-transit) inventory. Cycle inventory is half the shipment size, and pipeline inventory is weekly demand multiplied by the transit time in weeks.",
+        "For Product B shipped by Sea, the shipment size is 400 units, so the average cycle inventory is 400 / 2 = 200 units.",
+        "Sea transit takes 4 weeks and demand is 100 units per week, so the pipeline inventory is 100 x 4 = 400 units. Adding the two gives 200 + 400 = 600 units, which is the total inventory in the system."
+      ]
+    },
+    "ms4001-2022-t3-endterm-fn-q129": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "670",
+      "value": "671",
+      "steps": [
+        "This is an economic order quantity (EOQ) problem: the average inventory with instantaneous replenishment is half the lot size Q, where Q = sqrt(2 x annual demand x fixed cost per lot / holding cost per unit per year).",
+        "Annual demand D = 300 units per day x 300 days = 90,000 units. The fixed cost per lot S = Rs. 1000. The holding cost per unit per year H = 20% of Rs. 500 = Rs. 100.",
+        "Optimal lot size Q = sqrt(2 x 90,000 x 1000 / 100) = sqrt(1,800,000), which is about 1341.6 units. The average inventory is Q/2, which is about 670.8, so roughly 671 LCD TVs."
+      ]
+    },
+    "ms4001-2022-t3-endterm-fn-q118": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "1195000",
+      "value": "995000",
+      "steps": [
+        "Use backward recursion: for each order quantity in period 2, total profit = immediate profit in period 2 (sales revenue minus material cost, ordering cost and holding cost on ending stock) + future profit of Rs. 7,47,500, then pick the largest.",
+        "With 10 units on hand and demand 20, the units sold are min(20, 10 + order). Ordering 0 sells only 10 units (revenue Rs. 2,00,000, no ordering or material cost), giving a total of Rs. 9,47,500.",
+        "Ordering 10 sells all 20 units (revenue Rs. 4,00,000), costs Rs. 1,50,000 for material and Rs. 2500 for the order, and leaves no stock. Immediate profit is Rs. 2,47,500, so the total is Rs. 9,95,000.",
+        "Ordering 20 also sells 20 units (revenue Rs. 4,00,000) but costs Rs. 3,00,000 for material, Rs. 2500 for the order and Rs. 2500 holding on 10 leftover units. Immediate profit is Rs. 95,000, so the total is Rs. 8,42,500.",
+        "The best choice is to order 10 units, giving the maximum profit of Rs. 9,95,000."
+      ]
+    },
+    "ms4001-2022-t3-endterm-fn-q125": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "2868000",
+      "value": "2068000",
+      "steps": [
+        "Product A is shipped by Sea in lots of 400 units. Its annual transport cost is Rs. 90 per unit, and its holding cost is 20% of Rs. 20,000, i.e. Rs. 4,000 per unit per year. The movement cost includes both the transport charge and the cost of holding stock while it is in transit.",
+        "Annual demand for A is 100 x 52 = 5,200 units, so 5,200 / 400 = 13 Sea shipments a year. Transport cost is 13 x (400 x 90) = Rs. 4,68,000.",
+        "Each shipment spends 4 weeks in transit, so on average 100 x 4 = 400 units of A are in transit at any time. Holding them for a year costs 400 x 4,000 = Rs. 16,00,000. Equivalently, 13 x 400 units x (4/52) years x 4,000 gives the same figure.",
+        "Total cost for moving Product A by Sea is 4,68,000 + 16,00,000 = Rs. 20,68,000, which is entered as 2068000."
+      ]
+    },
+    "ms4001-2022-t3-endterm-fn-q124": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "2472000",
+      "value": "2472000",
+      "steps": [
+        "Break the Air movement cost of Product A into three parts: transport cost, holding cost of cycle inventory (average Q/2 on hand), and holding cost of pipeline inventory (demand during the transit time). Holding cost per unit per year is 20% of Rs. 20,000, which is Rs. 4,000.",
+        "Air ships exactly 100 units per shipment, and demand is 100 units per week, so there are 52 shipments a year. Transport cost = 52 x 100 x Rs. 360 = Rs. 18,72,000.",
+        "Cycle inventory averages 100 / 2 = 50 units, so its holding cost = 50 x Rs. 4,000 = Rs. 2,00,000. Pipeline inventory is demand x transit time = 100 x 1 = 100 units in transit at all times, so its holding cost = 100 x Rs. 4,000 = Rs. 4,00,000.",
+        "Total cost for moving Product A by Air = 18,72,000 + 2,00,000 + 4,00,000 = Rs. 24,72,000, which is 2472000 in the rupee format the question's example asks for (this is 24.72 lakh)."
+      ]
     }
   }
 }

@@ -109,6 +109,49 @@
         "Since rank T = 2 < 3, T is not one-to-one and not onto, so T is not invertible and cannot be an isomorphism R^3 to R^3. The nullity is 1, not 2.",
         "So the correct statements are: the rank of T is 2 (option a) and T cannot be an isomorphism (option d). Options b and c are false."
       ]
+    },
+    "ma1003-2025-t2-quiz2-na-q129": {
+      "model": "claude-haiku-5-5",
+      "value": "-1",
+      "steps": [
+        "An orthogonal transformation has a matrix A = [[a, b], [c, d]] whose columns are orthonormal: each column has length 1 and the two columns are perpendicular to each other.",
+        "With a = 1, the first column is (1, c). Its length must be 1, so 1 + c^2 = 1, which gives c = 0. The second column is (b, d), which must be perpendicular to (1, 0), so b = 0. Its length must also be 1, so d^2 = 1, giving d = 1 or d = -1.",
+        "The condition det(A) < 0 rules out d = 1, because det(A) = d when b = c = 0. So d = -1, and A = [[1, 0], [0, -1]], a reflection across the x-axis, which indeed has determinant -1.",
+        "Therefore b + c + d = 0 + 0 + (-1) = -1."
+      ]
+    },
+    "ma1003-2025-t2-quiz2-na-q135": {
+      "model": "claude-haiku-5-5",
+      "value": "1",
+      "steps": [
+        "The kernel of T is the set of (x1, x2, x3, x4) with x1 + x2 = 0 and x2 - x3 + x4 = 0. Solving gives every kernel vector in the form (a, -a, b, a + b), so the kernel has dimension 2 and a basis is {(1, -1, 0, 1), (0, 0, 1, 1)}.",
+        "For the given set to be a basis of the kernel, each vector must lie in the kernel and the two vectors must be linearly independent. The vector (-1, 1, k^2, k - 1) has the form (a, -a, b, a + b) with a = -1 and b = k^2, so it lies in the kernel exactly when k - 1 = k^2 - 1, i.e. k^2 - k = 0, giving k = 0 or k = 1.",
+        "For k = 0 the vector becomes (-1, 1, 0, -1), which is -1 times (1, -1, 0, 1), so the set is linearly dependent and fails. For k = 1 the vector is (-1, 1, 1, 0), which is not a multiple of (1, -1, 0, 1), so the two vectors are independent and form a basis of the 2-dimensional kernel. Hence k = 1."
+      ]
+    },
+    "ma1003-2025-t2-quiz2-na-q137": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "d",
+        "f"
+      ],
+      "steps": [
+        "The kernel of T is the set of vectors sent to zero, and two real vector spaces are isomorphic exactly when they have the same dimension, so we only need the dimension of the kernel.",
+        "Solving T(x, y, z) = (0, 0, 0) gives x + z = 0, y = 0 and x + y + z = 0. These reduce to y = 0 and z = -x, so the kernel is {(x, 0, -x)}, which is spanned by (1, 0, -1) and has dimension 1.",
+        "Checking the options: the trivial space {0} has dimension 0, the diagonal 2 x 2 matrices and the yz-plane have dimension 2, and the solution space of Ax = 0 for invertible A is {0}, so none of these match. The 2 x 2 scalar matrices (multiples of the identity) form a 1-dimensional space, and the x-axis is also 1-dimensional, so both are isomorphic to the kernel."
+      ]
+    },
+    "ma1003-2025-t2-quiz2-na-q132": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "-2",
+      "value": "-1",
+      "steps": [
+        "Similar matrices have the same trace and the same determinant. Build A column by column from T: T(1,0,0)=(1,2,3), T(0,1,0)=(2,-1,1), T(0,0,1)=(0,α,β), so with α = -2, A = [[1,2,0],[2,-1,-2],[3,1,β]].",
+        "Trace matching: trace(A) = 1 + (-1) + β = β, and trace(B) = 1 + (-5) + 3 = -1, so the trace condition gives β = -1.",
+        "Determinant check: det(B) = 3 + 36 - 39 = 0, while det(A) = -5β + 5α = -5β - 10. For β = -1 this gives det(A) = -5, which does not equal 0. Setting det(A) = 0 would need β = -2, which contradicts the trace condition.",
+        "Since no value of β satisfies both the trace and determinant conditions, A cannot be similar to B for α = -2. The trace alone suggests β = -1, but the determinant rules it out, so no real β works."
+      ]
     }
   }
 }

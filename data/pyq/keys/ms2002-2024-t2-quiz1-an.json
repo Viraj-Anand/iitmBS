@@ -150,6 +150,18 @@
         "Total probability of Level-3 is 0.4 x 0.25 + 0.3 x 0.25 + 0.3 x 0.75 = 0.1 + 0.075 + 0.225 = 0.4. The posterior probabilities are 0.1/0.4 = 25% for the BSc Program, 0.075/0.4 = 18.75% for NPTEL, and 0.225/0.4 = 56.25% for A Random Dude Certification.",
         "The highest posterior is for A Random Dude Certification at 56.25%, so the programme most likely completed by an unplaced student such as Dr. Milo is A Random Dude Certification. The student's personality traits given in the question do not change this calculation."
       ]
+    },
+    "ms2002-2024-t2-quiz1-an-q77": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "770",
+      "value": "270",
+      "steps": [
+        "Use the total probability rule: the share of all students in Level-2 is the sum, over the three programmes, of (share of students in that programme) times (share of that programme's graduates in Level-2).",
+        "Programme shares are 40% for the IITM BSc Program, 30% for the IITM NPTEL Analytics Certification, and the remaining 30% for A Random Dude Certification. Level-2 rates are 45% for the BSc Program, 30% for NPTEL, and 0% for A Random Dude, because its graduates are 25% Level-1 and the rest Level-3.",
+        "Compute 0.40 x 0.45 + 0.30 x 0.30 + 0.30 x 0 = 0.18 + 0.09 + 0 = 0.27, so 27% of all students are in Level-2.",
+        "Out of 1000 students, 0.27 x 1000 = 270 are in Level-2."
+      ]
     }
   }
 }

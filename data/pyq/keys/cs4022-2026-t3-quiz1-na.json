@@ -180,6 +180,37 @@
         "The question text appears to have lost a superscript. Reading the entry count as 2^22 (the standard form of this question), the virtual space 16 GB = 2^34 bytes divided by 2^22 entries gives a page size of 2^12 bytes.",
         "2^12 bytes is 4 KB, so the page frame size is 4 KB. The other options (2 KB, 8 KB, 16 KB) would need 2^23, 2^21 or 2^20 entries, which does not match this reading."
       ]
+    },
+    "cs4022-2026-t3-quiz1-na-q12": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "The number of page frames in RAM is the physical memory size divided by the page size, since each frame holds exactly one page.",
+        "Physical memory is 256 MB = 2^28 bytes and the page size is 16 KB = 2^14 bytes, so the frame count is 2^28 / 2^14 = 2^14 = 16384 frames.",
+        "The 32-bit virtual address space does not limit the number of frames, because it only bounds the number of virtual pages. The option reading 2^14 frames is the correct one, which is option b."
+      ]
+    },
+    "cs4022-2026-t3-quiz1-na-q13": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "Each fork() makes a copy of the process with the same variable values at that moment. The child gets pid 0 and the parent gets the child's pid, and the two then run independently, so their print order is not fixed.",
+        "The first fork happens with x = 3. The child adds 2 and prints Child A: 5. The parent multiplies by 2 and prints Parent A: 6. Option d (Child A: 6, Parent A: 5) is wrong because it swaps these values.",
+        "Both processes then call the second fork with their current x. The Parent A copy (x = 6) gives Child B: 9 (6 + 3) and Parent B: 11 (6 + 5). The Child A copy (x = 5) would give lines with 8 and 10, which none of the options show. Option c is wrong because it prints 9 and 11 with the wrong labels.",
+        "Option a lists Child A: 5, Parent A: 6, Child B: 9, Parent B: 11. Every value and label matches the trace, and this is a valid interleaving of the processes, so it is the best answer. Option b has the same lines in a different order, which is also possible, so the choice between a and b depends on the intended ordering."
+      ]
     }
   }
 }

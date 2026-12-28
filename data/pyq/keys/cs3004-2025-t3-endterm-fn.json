@@ -143,6 +143,25 @@
         "AdaGrad, RMSProp and AdaDelta adapt the per-parameter learning rate using running sums or averages of squared gradients (or squared updates). They do not keep a running average of the gradients themselves, so they are not counted as momentum methods here.",
         "The optimizers that use momentum or a momentum-like mechanism are NAG (option a) and ADAM (option e)."
       ]
+    },
+    "cs3004-2025-t3-endterm-fn-q6": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "c",
+        "d"
+      ],
+      "optionIds": [
+        "a",
+        "c"
+      ],
+      "steps": [
+        "A neuron saturates when its activation sits in a flat region of the function, such as the ends of sigmoid or tanh, where the derivative is close to zero. Learning then slows down because the gradient passed back through that neuron is tiny.",
+        "Option a is true: ReLU is linear for positive inputs and has a gradient of 1 there, so it saturates far less often than tanh. Option b is false: tanh is zero-centred, which helps training, but it still saturates at both ends, so it does not solve the problem.",
+        "Option c is true: Leaky ReLU keeps a small nonzero slope for negative inputs, so it never becomes completely flat in the way standard ReLU can, which reduces the saturation/vanishing-gradient issue. Option d is false: a saturated neuron has a near-zero gradient, so its weights change only very slowly, not stop changing entirely.",
+        "The correct options are a and c."
+      ]
     }
   }
 }

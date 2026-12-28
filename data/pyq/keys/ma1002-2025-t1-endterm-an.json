@@ -166,6 +166,27 @@
         "With a = 15, the digital column is 40 + 30 + 15 = 85 customers, and the cash column is 20 + 25 + 20 = 65, which gives 85 + 65 = 150 as a check.",
         "The proportion preferring digital payments is 85/150 = 0.5667, which is 0.57 to two decimal places."
       ]
+    },
+    "ma1002-2025-t1-endterm-an-q357": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b",
+        "d"
+      ],
+      "optionIds": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "steps": [
+        "For an exponential distribution with mean 2 minutes, the rate is λ = 1/2, and the standard deviation equals the mean, so the variance is the square of the mean.",
+        "Since the mean is 2, the standard deviation is 2 minutes and the variance is 2² = 4 minutes², so the first two statements are both true.",
+        "The cumulative probability is P(X ≤ k) = 1 − e^(−λk) = 1 − e^(−0.5k), so the statement about resolving within k minutes is true. P(X > 3) = e^(−λ·3) = e^(−1.5), so the statement about taking more than 3 minutes is also true.",
+        "All four options are correct: the standard deviation is 2 minutes, the variance is 4 minutes², P(X ≤ k) = 1 − e^(−0.5k), and P(X > 3) = e^(−1.5)."
+      ]
     }
   }
 }

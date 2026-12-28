@@ -167,6 +167,28 @@
         "On [1.5, 2] the graph falls from 0.4 to -1, so f is decreasing there, not increasing. On [2, 4] the graph rises from -1 at x = 2 through 0 at x = 3 up to 1 at x = 4 (the filled point (4, 1)), so f is strictly increasing and therefore one-one and invertible there.",
         "So the true statements are option c (f is invertible on [2, 4]) and option d (f is constant on [-2, 1.5])."
       ]
+    },
+    "ma1001-2023-t1-quiz2-na-q61": {
+      "model": "claude-haiku-5-5",
+      "value": "4",
+      "steps": [
+        "Read f(x) as x raised to the power 4 log_x x. Since log_x x = 1 for any valid base x (x > 0, x ≠ 1), f(x) simplifies to x^4 on its domain.",
+        "The function g(x) = sqrt(2x) is defined for x ≥ 0, so h(x) = f(g(x)) = (sqrt(2x))^4 = (2x)^2 = 4x^2.",
+        "Setting h(x) = 64 gives 4x^2 = 64, so x^2 = 16, which gives x = 4 or x = -4. Only x = 4 lies in the domain of g, and it also satisfies the restrictions on the logarithm base, so the answer is x = 4."
+      ]
+    },
+    "ma1001-2023-t1-quiz2-na-q60": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a",
+        "b"
+      ],
+      "steps": [
+        "A function of the form x^(log_x of something) needs a positive base x, and a logarithm with base x needs x > 0 and x not equal to 1. Also, a square root needs its inside to be non-negative, and a fraction needs a non-zero denominator.",
+        "For f(x) = x^(4 log_x x), the domain is x > 0 with x ≠ 1, which is (0, 1) ∪ (1, ∞), so the first option is true. For h(x) = f(g(x)) with g(x) = √(2x), substituting √(2x) for x in f gives (√(2x))^(4 log_(√(2x)) √(2x)), which is exactly the second option, so that one is true.",
+        "The third option uses √x as the base of the logarithm and the power base √(2x), which does not match the substitution g(x) = √(2x) in both places, so it is false. For the fourth option, 1/√(g(x)) = 1/(2x)^(1/4) needs 2x > 0, so the domain is (0, ∞), not [0, ∞) since 0 makes the denominator zero; this option is false.",
+        "The true statements are a and b, so the answer is options a and b."
+      ]
     }
   }
 }

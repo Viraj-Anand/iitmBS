@@ -163,6 +163,17 @@
         "Option c works: m.getOrDefault(i, 0) + 1 gives 1 for a new key and adds 1 to an existing count. Option d also works: it puts 1 when the key is absent and puts the old count plus 1 when it is present. Both produce 1 to 2, 2 to 1, 3 to 1, and HashMap prints small Integer keys in ascending order.",
         "So the correct options are c and d."
       ]
+    },
+    "cs2005-2026-t1-quiz2-na-q6": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "SArr is declared as Object[], and Object has no process() method, so a plain call like SArr[i].process() will not compile. The fix is a cast to a type that declares process(), and the cast must work for both array elements.",
+        "Casting to Boarding or CheckIn fails at runtime for one of the two elements: at index 0 the element is a CheckIn, so casting it to Boarding throws ClassCastException, and at index 1 the element is a Boarding, so casting it to CheckIn throws ClassCastException.",
+        "Casting to the interface Service works for both elements because CheckIn and Boarding both implement it. Java then uses dynamic dispatch, so the loop prints Check-In Service and then Boarding Service, which is the required output."
+      ]
     }
   }
 }

@@ -121,6 +121,25 @@
         "AdaGrad, RMSProp, Adam and NADAM each keep a running record of squared gradients for every parameter and divide the base learning rate by it. That makes the effective learning rate local to each parameter and dependent on its past gradient magnitudes.",
         "So the correct options are b (AdaGrad), c (Adam), d (NADAM) and e (RMSProp)."
       ]
+    },
+    "cs3004-2023-t2-quiz2-na-q78": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "optionIds": [
+        "a",
+        "b"
+      ],
+      "steps": [
+        "A vanishing gradient happens when an activation saturates, so its derivative is close to zero over a large input range. During backpropagation these small derivatives multiply across layers and shrink the gradient.",
+        "Logistic Sigmoid and Tanh both squash their input into a bounded range (0 to 1 and -1 to 1). For large positive or negative inputs their derivatives approach zero, so they are the classic cases prone to vanishing gradients.",
+        "ReLU, Leaky ReLU and MaxOut are piecewise linear with a constant slope on at least one side, so they do not saturate in the same way. GELU and ReLU6 are not the standard examples the question is testing, and the answer is the two saturating functions: Logistic Sigmoid and Tanh."
+      ]
     }
   }
 }

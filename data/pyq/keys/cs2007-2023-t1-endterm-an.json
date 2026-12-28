@@ -246,6 +246,30 @@
         "Expanding the feature map [1, x1, x1^2, x2^2] gives the dot product 1*1 + x1*y1 + x1^2*y1^2 + x2^2*y2^2, which is exactly 1 + x1y1 + x1^2y1^2 + x2^2y2^2, the given kernel.",
         "The other options fail: [1, x1^2 + x2^2] produces cross terms like x1^2 y2^2 and omits x1y1, [1, x1^2, x2^2] drops the x1y1 term, and the mapping with x1 + x1^2 + x2^2 in its second slot does not reproduce the kernel's terms. So the answer is the option with [1, x1, x1^2, x2^2]."
       ]
+    },
+    "cs2007-2023-t1-endterm-an-q103": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "The perceptron algorithm is guaranteed to converge only if the training data is linearly separable, so the key question is whether a line can split the positive and negative points.",
+        "The point (2, 0) is a convex combination of the negative points: it is the midpoint of (2, -1) and (2, 1), both labelled -1. It is also a convex combination of the positive points: (2, 0) = (5/9)(6, 0) + (2/9)(-3, 1) + (2/9)(-3, -1), all labelled +1.",
+        "Since one point lies inside the convex hull of both classes, no line can put all positives on one side and all negatives on the other. The data is not linearly separable.",
+        "Without separability, the perceptron never reaches a weight vector with zero training error, so its updates never stop. The answer is that it will never converge."
+      ]
+    },
+    "cs2007-2023-t1-endterm-an-q100": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "With a Beta(a, b) prior and k ones in n Bernoulli observations, the posterior is Beta(a + k, b + n - k). So the prior and posterior shapes reveal k.",
+        "The green prior peaks at about 1.86 near p = 0.5, which matches Beta(3, 3) (peak height 30/16 = 1.875 at p = 0.5). The blue posterior peaks at about 2.95 near p = 0.7.",
+        "With n = 6, the posterior is Beta(3 + k, 9 - k). Testing k = 5 gives Beta(8, 4), whose mode is 7/10 = 0.7 and whose peak height is about 2.94, which matches the graph. Other values of k give peaks at the wrong location or height (k = 4 gives mode 0.6 and height about 2.76; k = 6 gives mode 0.8 and height about 3.32).",
+        "So the dataset contains 5 ones (and one zero)."
+      ]
     }
   }
 }

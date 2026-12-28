@@ -42,26 +42,37 @@
       ]
     },
     "cs3002-2022-t3-quiz1-fn-q63": {
-      "optionIds": [
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
         "a",
         "b",
-        "c",
-        "d"
+        "c"
+      ],
+      "optionIds": [
+        "a",
+        "b"
       ],
       "steps": [
-        "Observation of a fault needs the location to be reached and the state there to be wrong.",
-        "The infected state must reach the output, so the final state is incorrect.",
-        "The tester must see that wrong result, which completes reachability, infection, propagation, and revealability."
+        "This is about the RIPR model: a fault can only show up at a location if the test first reaches that location and the program state there is corrupted (infection). Later effects on the output are a separate matter.",
+        "Option a is needed: the test case must reach the location, otherwise the faulty code never runs there. Option b is needed: the program state at that location must be incorrect (infected), otherwise there is no error to observe at that point.",
+        "Option c is not required for observing the error at that location. The final state being incorrect is propagation, which only matters for the output, and an error can be seen at a location even if it later gets masked. Option d describes the goal (revealing the error), not one of the conditions that must hold together at the location.",
+        "So the correct selections are a and b."
       ]
     },
     "cs3002-2022-t3-quiz1-fn-q65": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b"
+      ],
       "optionIds": [
         "a"
       ],
       "steps": [
-        "The stronger criterion is the one satisfied by T1, and it subsumes the criterion satisfied by T2.",
-        "Every test set that satisfies the stronger criterion also satisfies the weaker one, so T1 satisfies C2.",
-        "T2 need not satisfy C1, and coverage subsumption does not transfer a particular fault detection from one test set to the other."
+        "Recall that coverage criterion C1 subsumes C2 means every test set that satisfies C1 on a code base also satisfies C2 on that same code base. Subsumption says nothing in the reverse direction.",
+        "T1 satisfies C1 on B, so by subsumption T1 must also satisfy C2 on B. That makes the statement that T1 necessarily satisfies C2 correct.",
+        "The reverse does not hold: T2 satisfies C2 but that gives no guarantee that it satisfies the stronger criterion C1, so the statement about T2 satisfying C1 is wrong. Also, satisfying a coverage criterion does not guarantee that one specific test set exposes the same faults as another, so the fault-exposure statement is wrong. Since option a is correct, 'None of these' is also wrong."
       ]
     },
     "cs3002-2022-t3-quiz1-fn-q59": {

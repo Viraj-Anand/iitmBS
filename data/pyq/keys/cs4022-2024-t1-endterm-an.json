@@ -30,14 +30,21 @@
       ]
     },
     "cs4022-2024-t1-endterm-an-q123": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "c"
+      ],
       "optionIds": [
         "a",
         "c"
       ],
       "steps": [
-        "Every hart runs main, but only core 0 does the one-time init while others spin.",
-        "They do not all follow the same path, and they are not truly simultaneous on that setup.",
-        "A and C are the incorrect statements."
+        "In xv6, every CPU core starts running at entry and then calls main, but main checks the core ID: only core 0 performs the one-time system setup (memory, devices, processes), while the other cores take a different branch.",
+        "Option a is incorrect because the cores do not follow the same path; core 0 does the setup and the other cores spin on a shared 'started' flag. Option b is correct because it describes exactly this split: all cores run main, but core 0 takes a different path.",
+        "Option c is incorrect because the cores do not proceed through main together: the other cores wait for core 0 to finish setup before continuing their own initialization. Option d is correct because it describes this waiting on the started flag.",
+        "So the incorrect statements are a and c."
       ]
     },
     "cs4022-2024-t1-endterm-an-q124": {
@@ -85,12 +92,18 @@
       ]
     },
     "cs4022-2024-t1-endterm-an-q128": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b"
+      ],
       "optionIds": [
         "a"
       ],
       "steps": [
-        "4 GB / 4 KB = 2^{20} page-table entries.",
-        "That is the first option 2^{20}."
+        "The number of page table entries equals the number of virtual pages, which is the virtual address space size divided by the page frame size.",
+        "Here 4 GB = 2^32 bytes and 4 KB = 2^12 bytes, so the number of pages is 2^32 / 2^12 = 2^20.",
+        "The option that gives 2^20 entries is option a (the one written as 2Bytes 20 10). Option b (2^30) confuses the number of bytes with the number of entries, option c gives no count, and option d is not needed because a matches."
       ]
     },
     "cs4022-2024-t1-endterm-an-q131": {

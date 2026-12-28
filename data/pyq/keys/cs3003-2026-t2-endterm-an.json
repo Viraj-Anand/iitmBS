@@ -194,6 +194,15 @@
         "For k = 5 there are 32 leaves 0 to 31. Repeating the same pass gives bottom values 1, 3, ..., 31; then MIN gives 1, 5, 9, ..., 29; then MAX gives 5, 13, 21, 29; then MIN gives 5 and 21; and the root gives 21. The values 1, 5, 21 fit the pattern (2^(k+1) - 1)/3.",
         "So for an odd k-ply tree the minimax value is (2^(k+1) - 1)/3. For example, k = 3 gives 5 and k = 5 gives 21."
       ]
+    },
+    "cs3003-2026-t2-endterm-an-q20": {
+      "model": "claude-haiku-5-5",
+      "steps": [
+        "The worst case is a start where the goal's bottom block sits at the bottom of a tower of all the other blocks, so every block above it must be removed before any goal stacking can begin. Each unstack needs the block below it to be clear, so these unstacks happen one after another.",
+        "With n = 2^(k^2) blocks, the n-1 blocks above the bottom block need n-1 sequential unstacks, one per time step. Putdowns of the removed blocks can share time steps with the next unstack, so no extra steps are needed, and the bottom block is clear after step n-1.",
+        "The goal tower then needs n-1 sequential stacks, each placing the next block on the one just placed. The first stack cannot happen before step n, and each later stack takes one step, so the last stack happens at step 2n-2. Pickups of the next block can overlap with the current stack, so the arms are never the bottleneck.",
+        "So the worst-case makespan is 2n-2 = 2^(k^2+1) - 2 (with n = 2^(k^2)), which is the answer, since the k^2 arms are more than enough for this schedule."
+      ]
     }
   }
 }

@@ -177,6 +177,17 @@
         "The favourable count is 276 + 276 + 2304 = 2856, so the exact probability is 2856 / (C(26,2) x C(26,2)) = 2856 / 105625, which is about 0.027.",
         "Option c has the correct denominator (26C2 x 26C2) but its numerator 2C2 x 24C2 = 276 only counts the case where both red cards are queens, so it misses the other cases. None of the options gives the full count, so the closest choice is option c, though it is not exactly correct."
       ]
+    },
+    "ma1004-2025-t1-quiz1-na-q173": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "120",
+      "value": "119.52",
+      "steps": [
+        "Markov's inequality says that for a non-negative random variable X and a positive constant a, P(X ≥ a) ≤ E(X)/a. Here the event X > 249 is contained in X ≥ 249, so P(X > 249) ≤ E(X)/249.",
+        "The analyst's upper bound is 0.48, so E(X)/249 = 0.48 is the bound that Markov's inequality gives.",
+        "Solving for the mean gives E(X) = 0.48 × 249 = 119.52."
+      ]
     }
   }
 }

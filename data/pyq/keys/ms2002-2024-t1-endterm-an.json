@@ -256,6 +256,50 @@
         "In a chi-square goodness of fit test, the expected frequencies come from the hypothesised distribution stated in the null hypothesis, so the chi-square statistic and its p-value are both calculated under that assumption. Options a, b and e tie the p-value to the null being false or to the alternative, which is not how it is defined, and option c confuses the p-value with the significance level, which is a fixed threshold chosen in advance.",
         "So the p-value is the chance of observing the sample when the null hypothesis is true, which is option d."
       ]
+    },
+    "ms2002-2024-t1-endterm-an-q370": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "440",
+      "value": "1360",
+      "steps": [
+        "Profit equals (selling price minus unit cost) times the quantity sold. Here the quantity sold is the demand 23000 - 10*P1, and the unit cost is Rs. 420, so profit = (P1 - 420)(23000 - 10*P1).",
+        "Expanding gives a downward-opening quadratic in P1, so the maximum is where its derivative is zero: d(profit)/dP1 = (23000 - 10*P1) - 10*(P1 - 420) = 0.",
+        "Simplifying gives 23000 - 10*P1 - 10*P1 + 4200 = 0, so 27200 = 20*P1, which gives P1 = 1360.",
+        "Check: profit is zero at P1 = 420 and at P1 = 2300 (where demand hits zero), and the midpoint of these two roots is (420 + 2300)/2 = 1360, which confirms the maximum."
+      ]
+    },
+    "ms2002-2024-t1-endterm-an-q366": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b",
+        "c"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "An empirical distribution is built directly from observed data: each observed value (or interval) gets a relative frequency, and those frequencies form the distribution.",
+        "A PDF or PMF is a theoretical model of a distribution, not something needed to construct an empirical one, so option a is wrong. Summary statistics such as the mean or variance are computed from the data and are not required to build the distribution, so option c is wrong.",
+        "Since sample data is essential and the other choices are not required, option d ('None of these') is also wrong. The only required item is sample data, option b."
+      ]
+    },
+    "ms2002-2024-t1-endterm-an-q361": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b"
+      ],
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "To judge whether a newly added variable improves a regression model, compare the Adjusted R Square of the new model with that of the earlier model, since adjusted R Square penalises extra variables.",
+        "From Figure-2, Multiple R is 0.948, so R Square is 0.948 squared, about 0.899. With 19 observations and 2 predictors, Adjusted R Square is about 1 - (1 - 0.899) x 18/16, which is about 0.886.",
+        "Figure-2 does not show the earlier model's R Square or Adjusted R Square, so there is nothing to compare against. Whether the new variable is the right choice cannot be judged, so the answer is that we cannot say."
+      ]
     }
   }
 }

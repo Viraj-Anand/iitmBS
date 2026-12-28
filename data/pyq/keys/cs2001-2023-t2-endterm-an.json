@@ -196,6 +196,86 @@
         "For block-3 row, the surviving blocks are 0100 (Disk 1), 1110 (Disk 2) and 1111 (Disk 3). First, 0100 XOR 1110 = 1010.",
         "Then 1010 XOR 1111 = 0101, which is the lost block on Disk 4. Check: 0100 XOR 1110 XOR 1111 XOR 0101 = 0000, so the row is consistent. The answer is 0101, not 1101, 1110 or 1010."
       ]
+    },
+    "cs2001-2023-t2-endterm-an-q312": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "Recall that a relation in Fourth Normal Form (4NF) must be in BCNF, and that for every non-trivial multivalued dependency X ->> Y, X must be a superkey. Since BCNF implies 2NF, a relation in 4NF has no partial dependencies.",
+        "Check option a: 4NF implies BCNF, BCNF implies 3NF, and 3NF implies 2NF, so a 4NF relation has no partial dependency of a non-prime attribute on part of a candidate key. This option holds.",
+        "Check option b: trivial dependencies are allowed in 4NF. The definition only restricts non-trivial multivalued dependencies, so 'no trivial dependency' does not hold.",
+        "Check option c: 4NF places no requirement that a relation has more than one multivalued dependency. A relation may have none or just one, so this option does not hold, and option d is false because option a is correct."
+      ]
+    },
+    "cs2001-2023-t2-endterm-an-q323": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "In RAID-5, parity blocks are spread across the disks and the data blocks are the non-parity blocks. Each 8-bit group of binary data is decoded by matching its value to a letter in the ASCII table given.",
+        "From Figure 2, the parity blocks are Ap, Bp, Cp and Dp, so every other labelled block (A1, A2, A3, B1, B2, B3, C1, C2, C3, D1, D2, D3) holds data that must be read in stripe order.",
+        "Decode each 8-bit block from the previous question's binary values into its ASCII letter and read the letters in order to get the six-letter word.",
+        "The official key gives EXPORT (option b). I could not verify this from the working, because the binary values from the previous question are not shown here.",
+        "Note: The binary values from the previous question were not provided, so I could not decode the blocks myself. The answer EXPORT (option b) is taken from the official key and is not independently verified."
+      ]
+    },
+    "cs2001-2023-t2-endterm-an-q319": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "Work through the statements in order, remembering that COMMIT makes changes permanent and also erases every savepoint defined before it.",
+        "The update of E06 to Jainie is committed, so it stays. The COMMIT then removes SP1, so the final ROLLBACK TO SP1 refers to a savepoint that no longer exists and undoes nothing.",
+        "After the committed update, the table is E01 Arthur, E02 Raina, E03 Meena, E04 Arthur, E06 Jainie. The delete of E02 and the update of E04 to Raina both stay in effect, giving E01 Arthur, E03 Meena, E04 Raina, E06 Jainie, which is the table in the third option."
+      ]
+    },
+    "cs2001-2023-t2-endterm-an-q324": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "A schedule can be produced by strict two-phase locking only if it is conflict serializable and every exclusive lock is held until the transaction commits. So check the conflicts between transactions and where each commit falls.",
+        "In S1, T2 writes B (W2(B)) and T1 later writes B (W1(B)) before Com2. Under strict 2PL, T2 keeps its exclusive lock on B until it commits, so T1 cannot write B at that point. S1 therefore cannot be produced by strict 2PL, even though its conflict graph (only T2 before T1) is acyclic.",
+        "In S2, the only cross-transaction conflicts are T1 before T3 on C (W1(C) before R3(C)) and T1 before T3 on A (R1(A) before W3(A)). T1 commits at Com1 before T3 touches C or A, so T1 can release its locks at commit. T2 works only on B and never conflicts with the others, so S2 can be produced by strict 2PL.",
+        "Only S2 can be strict two-phase lockable, so the answer is 'Only S2'."
+      ]
+    },
+    "cs2001-2023-t2-endterm-an-q316": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "c",
+        "d"
+      ],
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "Check each property using the functional dependencies N→Q, S→T, Q→S, S→N, T→NQ, and the key of the whole relation. M and P never appear on a right-hand side, so every key contains M and P; the candidate keys are MPN, MPQ, MPS and MPT.",
+        "Lossless join test: the common attributes of R1 and R2 are N and Q. The closure of {N,Q} is {N,Q,S,T}, which contains all of R1 (needs M) or all of R2 (needs P)? It contains neither, so the decomposition is lossy. Option 'lossless' is false.",
+        "Dependency preservation: the FD S→T is not contained in R1 (its attributes are M,N,Q,S, no T) or R2 (no S). Starting from S and using only the projected FDs of R1 and R2, the closure gives S,N,Q but never T, so S→T is lost. Option 'dependency preserving' is false.",
+        "R1(M,N,Q,S) has projected FDs N→Q, Q→S, S→N with keys MN, MQ, MS. Every right-hand attribute is prime (Q, S, N are all in some key), so R1 satisfies 3NF. Option 'R1 is in 3NF' is true.",
+        "R2(N,P,Q,T) has key PT. The FD T→N partially depends on the key (T is a proper subset of PT and N is non-prime), so R2 is not in 2NF. Option 'R2 is in 2NF' is false. Only the statement that R1 is in 3NF is true."
+      ]
     }
   }
 }

@@ -50,13 +50,18 @@
       ]
     },
     "da5005-2024-t3-quiz1-na-q226": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b"
+      ],
       "optionIds": [
         "a"
       ],
       "steps": [
-        "Recall is 80/100=0.8 and precision is 80/100=0.8.",
-        "F1 is the harmonic mean of those two.",
-        "That F1 is 0.80."
+        "The F1 score is the harmonic mean of precision and recall, where precision = TP / (TP + FP) and recall = TP / (TP + FN).",
+        "Here the tool correctly finds 80 relevant clauses (TP = 80), flags 20 irrelevant ones as relevant (FP = 20), and misses 20 of the 100 relevant clauses (FN = 20). So precision = 80/100 = 0.80 and recall = 80/100 = 0.80.",
+        "Since precision and recall are both 0.80, F1 = 2 x 0.80 x 0.80 / (0.80 + 0.80) = 0.80, which is option a. The tempting options b, c and d do not match the harmonic mean of these values."
       ]
     },
     "da5005-2024-t3-quiz1-na-q227": {

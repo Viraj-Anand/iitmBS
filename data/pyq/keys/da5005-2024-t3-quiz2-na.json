@@ -139,6 +139,23 @@
         "Option c is wrong because SMT is data-driven and does not depend on hand-written linguistic rules or manually defined grammars. Option d is correct because EBMT splits an unseen input into smaller fragments, finds matching examples for those fragments in its database, and recombines the retrieved translations.",
         "The correct statements are a, b and d; only c is false."
       ]
+    },
+    "da5005-2024-t3-quiz2-na-q163": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c",
+        "d"
+      ],
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "LoRA freezes the pretrained weight matrices and learns only a low-rank update, written as a product of two small matrices, while QLoRA additionally stores the frozen base model in a quantized (typically 4-bit) format.",
+        "Option a is wrong because LoRA does not drop any part of the network at inference; it uses the full model, with the low-rank update added to or merged into the original weights. Option b is wrong because QLoRA does not switch between full and low-rank matrices during inference.",
+        "Option c is wrong because QLoRA quantizes the frozen base model weights, not the low-rank adapter matrices, which are kept in higher precision for training.",
+        "Option d is correct: LoRA approximates each weight update with two low-rank matrices, so far fewer parameters must be stored and trained. Only this statement is correct."
+      ]
     }
   }
 }

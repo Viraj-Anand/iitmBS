@@ -34,16 +34,23 @@
       ]
     },
     "cs2001-2026-t1-endterm-an-q14": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b",
+        "d"
+      ],
       "optionIds": [
         "b",
         "c",
         "d"
       ],
       "steps": [
-        "RAID 1 keeps a mirror copy and does not stripe data across disks. RAID 3 uses bit striping with one dedicated parity disk.",
-        "RAID 4 uses the same dedicated parity idea, but the striping unit is a whole block rather than a bit.",
-        "RAID 2 uses several Hamming parity disks, not one designated parity drive, so statement a does not hold.",
-        "The correct statements are b, c and d."
+        "Recall how each RAID level stores data: RAID 1 mirrors, RAID 2 uses bit-level striping with Hamming-code check disks, RAID 3 uses bit-level striping with one dedicated parity disk, and RAID 4 uses block-level striping with a dedicated parity disk.",
+        "Option a is wrong because RAID 2 does not use a single designated parity drive. It spreads Hamming error-correcting check bits over several check disks, while the single dedicated parity disk belongs to RAID 3 and RAID 4.",
+        "Option b is correct because RAID 1 keeps a full mirror copy of each disk and does not stripe data across disks. Option c is correct because RAID 3 stripes data at the bit level and keeps its parity on one dedicated disk. Option d is correct because RAID 4 stripes in units of disk blocks, whereas RAID 3 stripes single bits.",
+        "So the correct statements are b, c and d, and the incorrect one is a."
       ]
     },
     "cs2001-2026-t1-endterm-an-q17": {

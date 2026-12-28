@@ -147,6 +147,29 @@
         "Because the drink types have no natural order, a median cannot be found, so the statement that the median is not defined is true. The claim that the median is Mountain Dew or Mirinda is false, since ordering by count gives a middle pair of Sprite and Pepsi (counts 10 and 12), and Mountain Dew and Mirinda are not medians anyway. The claim that the mode is not defined is false because the mode exists.",
         "The correct options are b and d."
       ]
+    },
+    "ma1002-2024-t3-quiz1-na2-q78": {
+      "model": "claude-haiku-5-5",
+      "value": "18",
+      "steps": [
+        "Read the stem and leaf diagram as ages: 14, 15, 18 (stem 1); 21, 22, 24 (stem 2); 31, 31, 32, 33 (stem 3). That gives n = 10 values in ascending order.",
+        "For the 25th percentile, compute n × 25/100 = 10 × 0.25 = 2.5. This is not a whole number, so the percentile is the value at the next whole position, the 3rd ordered observation.",
+        "The 3rd smallest age is 18, so the 25th percentile is 18 years."
+      ]
+    },
+    "ma1002-2024-t3-quiz1-na2-q82": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a",
+        "c"
+      ],
+      "steps": [
+        "A pie chart shows each category's share of the whole, so the shares should add up to 100%, and the mode is the category with the largest share or frequency.",
+        "The percentages are Orange 10%, Apple 15%, Grapes 20%, Mango 25% and Guava 30%. Adding them gives 100%, so the statement that the slices add up to 100% is correct.",
+        "Guava has the largest share at 30%, so it is the mode. The statement that the mode is Guava is correct.",
+        "The median needs the data to be ordered numerically. Fruit names are categories with no natural order, so a median is not meaningful here, even though ordering by percentage would put Grapes in the middle. The statement about the median is therefore not correct.",
+        "Pie charts do represent each value by a slice whose area and angle are proportional to the value, so they do not break the area principle. The claim that the chart is misleading for this reason is false. The correct statements are a and c."
+      ]
     }
   }
 }

@@ -129,6 +129,26 @@
         "R1 consists of pairs (x, 2x) with x and 2x both in S = {1, ..., 18}. This needs 2x ≤ 18, so x = 1, ..., 9, giving 9 pairs. R2 consists of pairs (x, x²) with x² ≤ 18, so x = 1, 2, 3, 4, giving the pairs (1,1), (2,4), (3,9), (4,16).",
         "A pair in both relations satisfies 2x = x², which gives x = 2 (x = 0 is not in S). So the only common pair is (2, 4), and R1 \\ R2 has 9 − 1 = 8 pairs. The same count holds if 0 is included in N, since the extra pair (0,0) is in both relations and cancels out in the difference."
       ]
+    },
+    "ma1001-2025-t1-quiz1-na3-q14": {
+      "model": "claude-haiku-5-5",
+      "value": "16",
+      "steps": [
+        "The degree of a product of polynomials is the sum of the degrees of the factors, provided the leading coefficients multiply to something nonzero.",
+        "Here p(x) = -(x+4)^7 (x-4)^3 (x+12)^6 has three non-constant factors with exponents 7, 3 and 6, and the constant factor -1 has degree 0.",
+        "The degree is 7 + 3 + 6 = 16. The leading term is -x^16, whose coefficient -1 is nonzero, so the degree is exactly 16."
+      ]
+    },
+    "ma1001-2025-t1-quiz1-na3-q12": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "10",
+      "value": "9",
+      "steps": [
+        "A pair (x, y) belongs to R1 exactly when x and y are both in S and y = 2x, so we need to count the values of x in S for which 2x is also in S.",
+        "Here S = {1, 2, ..., 18}, taking N to start at 1. The condition 2x ≤ 18 means x ≤ 9, and x must be at least 1.",
+        "So x can be any of 1, 2, 3, 4, 5, 6, 7, 8, 9, giving the pairs (1,2), (2,4), (3,6), ..., (9,18). That is 9 pairs, so the cardinality of R1 is 9."
+      ]
     }
   }
 }

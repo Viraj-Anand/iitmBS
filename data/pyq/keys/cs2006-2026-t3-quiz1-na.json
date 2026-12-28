@@ -181,6 +181,20 @@
         "Check the emit option. $emit only sends the event and its payload to the parent. The parent's handleEnroll method is what updates totalFees (by adding payload.fee), so $emit does not update totalFees directly.",
         "The true statements are a, b and d. Option c is false because nested object mutation does not log the prop warning, and option e is false because the parent's handler, not the emit, updates totalFees."
       ]
+    },
+    "cs2006-2026-t3-quiz1-na-q9": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a",
+        "b",
+        "e"
+      ],
+      "steps": [
+        "Work out each statement using hoisting: var declarations are hoisted and start as undefined, function declarations are hoisted with their full body, and let or const variables sit in a temporal dead zone until their line runs, where accessing them throws a ReferenceError (even with typeof).",
+        "Option a is true: var a is hoisted, so console.log(a) runs before the assignment and prints undefined. Option b is true: greet is a function declaration, so it is fully hoisted and typeof greet gives \"function\".",
+        "Option c is false: hello is declared with var and assigned a function expression on a later line, so at the time of typeof it is still undefined and typeof gives \"undefined\", not \"function\". Option d is false: b is declared with let, so console.log(b) is in the temporal dead zone and throws a ReferenceError, which the catch logs as \"ReferenceError\", not undefined.",
+        "Option e is true: c is a const still in its temporal dead zone, and typeof on such a variable throws a ReferenceError (unlike typeof on a never-declared name), so the catch block logs \"ReferenceError\". The correct options are a, b and e."
+      ]
     }
   }
 }

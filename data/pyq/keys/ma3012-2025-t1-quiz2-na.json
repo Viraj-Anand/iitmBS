@@ -23,6 +23,22 @@
         "For part (c), substituting the estimates into the model gives the fitted line: y hat = 26.857 + 0.1831 x.",
         "For part (d), the t value for x is 62.172 with p-value 4.98e-12, which is far below 0.05 (and the F-test gives the same p-value). So we reject H0 and conclude that the slope is significantly different from zero. Since the slope is positive, there is a strong, statistically significant positive linear relationship: larger houses tend to sell for higher prices. The multiple R-squared of 0.9979 also shows that size explains about 99.8% of the variation in selling price."
       ]
+    },
+    "ma3012-2025-t1-quiz2-na-q193": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "A linear zero estimator l^T Y has expectation zero for every beta, so l^T X beta = 0 for all beta, which means X^T l = 0. Equivalently, l is orthogonal to the column space of X, so l is in C(X)^perp = Null(X^T).",
+        "Checking the options against this: l in C(X)^perp (option a) and l in Null(X^T) (option c) both hold. Since p^T beta is estimable, p lies in the row space of X, which equals columnspace(X^T X), so option e holds too.",
+        "Option b (p in columnspace(X)) and option d (l in Null(X)) are not implied. Both are generally false: the estimable condition concerns X^T, not X, and the zero-estimator condition uses X^T l = 0, not X l = 0.",
+        "So for question 1 the correct selections are a, c and e. These do not match the two options shown (a: written answers on the answer sheet, b: not applicable), and the sheet contains six multi-part questions rather than a single choice, so the closest option is b with noneFit set."
+      ]
     }
   }
 }

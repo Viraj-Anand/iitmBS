@@ -23,7 +23,13 @@ function applyOverlay(overlay) {
     const question = paper.questions.find((item) => item.questionId === questionId);
     if (!question || question.skipFromScore) continue;
     const official = question.answer?.source === "official";
-    if (official && (key.optionIds?.length || key.value != null) && !sameAnswer(key, question.answer)) {
+    // A corrected key replaces the official answer, which is kept as officialKey in the overlay.
+    const overridden = official && key.override === true && (key.optionIds?.length || key.value != null);
+    if (overridden) {
+      question.answer = key.value != null
+        ? { kind: "nat", value: String(key.value).trim(), tolerance: 0, source: "generated" }
+        : { kind: question.type, optionIds: [...new Set(key.optionIds.map((id) => String(id).toLowerCase()))], source: "generated" };
+    } else if (official && (key.optionIds?.length || key.value != null) && !sameAnswer(key, question.answer)) {
       console.warn(`${questionId}: overlay ${key.optionIds || key.value} disagrees with official ${question.answer.optionIds || question.answer.value}, steps not applied`);
       question.solution = { status: "missing", steps: [] };
       continue;
@@ -40,7 +46,7 @@ function applyOverlay(overlay) {
       }
     }
     const steps = (key.steps || []).filter(Boolean).map((step) => ({ html: `<p>${escapeHtml(step)}</p>` }));
-    if (steps.length) question.solution = { status: official ? "reviewed" : "generated", steps };
+    if (steps.length) question.solution = { status: official && !overridden ? "reviewed" : "generated", steps };
     if (question.answer || steps.length) applied += 1;
   }
   fs.writeFileSync(paperPath, JSON.stringify(paper));

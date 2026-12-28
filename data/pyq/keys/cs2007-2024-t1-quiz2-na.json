@@ -141,6 +141,34 @@
         "From the figure, x4 lies on the boundary line, so w^T x4 = 0. Points x1, x2 and x3 are on the same side as w, so their scores are positive. The point x5 is on the opposite side, so w^T x5 < 0. Measuring distance from the boundary, x1 is closest to it, then x2, then x3 is farthest, so 0 < w^T x1 < w^T x2 < w^T x3.",
         "Therefore the chain 0 < w^T x1 < w^T x2 < w^T x3 holds, w^T x4 = 0 holds, and w^T x5 < 0 holds. The ordering 0 < w^T x2 < w^T x1 < w^T x3 fails because x2 is farther from the boundary than x1, and w^T x3 < 0 fails because x3 lies on the positive side. So the correct options are a, b and d."
       ]
+    },
+    "cs2007-2024-t1-quiz2-na-q198": {
+      "model": "claude-haiku-5-5",
+      "value": "1",
+      "steps": [
+        "The prediction for a new point x is w^T phi(x). Since w = phi(X) alpha with alpha = [2.3, -1.0, 0.4, -0.7]^T, this equals alpha^T K(X, x), where K(X, x) holds the kernel values k(x_i, x) between each training point and the new point.",
+        "For the degree-three polynomial kernel k(x_i, x) = (x_i^T x + 1)^3, the new point x = [0, 0, 0, 0]^T gives x_i^T x = 0 for every training point, so each kernel value is (0 + 1)^3 = 1.",
+        "So K(X, x) is the vector of all ones, and the prediction is alpha^T times that vector, which is 2.3 - 1.0 + 0.4 - 0.7 = 1.0."
+      ]
+    },
+    "cs2007-2024-t1-quiz2-na-q204": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b",
+        "d"
+      ],
+      "optionIds": [
+        "b",
+        "d"
+      ],
+      "steps": [
+        "Check each statement against how decision trees and k-NN actually work: a split only has value if it produces a useful partition, and k-NN is a lazy learner that stores the data and uses it at prediction time.",
+        "Option b is true because k-NN predicts a test point by finding its k nearest training points, so the training dataset must be available at prediction time. Option d is true because the maximum depth is a hyperparameter that is normally tuned with cross validation.",
+        "Option a is false because information gain is not guaranteed to be higher for a question labelled as \"better\"; the statement does not hold always. Option c is false because a threshold question f_k <= theta can send every point to one side if theta is below (or at/above) all values, giving an empty set.",
+        "Option e is false because a maximum depth that is too low causes underfitting, not overfitting; overfitting happens when the tree is allowed to grow too deep. So the true statements are b and d."
+      ]
     }
   }
 }

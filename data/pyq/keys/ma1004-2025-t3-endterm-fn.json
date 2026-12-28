@@ -123,6 +123,46 @@
         "The likelihood is p^4 (1-p)^4, so the posterior is Beta(3 + 4, 4 + 4) = Beta(7, 8).",
         "The posterior mean of a Beta(7, 8) distribution is 7 / (7 + 8) = 7/15 = 0.4667, which is 0.47 to two decimal places."
       ]
+    },
+    "ma1004-2025-t3-endterm-fn-q17": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "The method of moments sets the population mean E[X] equal to the sample mean. Here E[X] = P(X=1) = 1 - e^(-λ) for a 0/1 variable.",
+        "The sample (0, 1, 1, 0, 1) has three 1s out of five values, so the sample mean is 3/5.",
+        "Setting 1 - e^(-λ) = 3/5 gives e^(-λ) = 2/5, so λ = -ln(2/5), which is positive as required. The option ln(2/5) is negative, so it cannot be the estimate, and the other two options do not come from this equation."
+      ]
+    },
+    "ma1004-2025-t3-endterm-fn-q12": {
+      "model": "claude-haiku-5-5",
+      "value": "51.37",
+      "steps": [
+        "Since the variance is unknown and must be estimated by the sample standard deviation, use the one-sided t-test with n - 1 = 24 degrees of freedom. The test statistic is (Xbar - 50) / (S / sqrt(n)), and H0 is rejected when Xbar exceeds 50 + t(0.05, 24) * S / sqrt(n).",
+        "With S = 4 and n = 25, the standard error is S / sqrt(n) = 4 / 5 = 0.8. The one-sided 5% critical value from the t table is t(0.05, 24) = 1.7109.",
+        "So c = 50 + 1.7109 × 0.8 = 50 + 1.3687 = 51.3687, which is 51.37 to two decimal places. The observed mean 52.4 exceeds 51.37, so H0 is rejected at the 5% level."
+      ]
+    },
+    "ma1004-2025-t3-endterm-fn-q9": {
+      "model": "claude-haiku-5-5",
+      "value": "9",
+      "steps": [
+        "Power is the probability of rejecting H0 when the true mean is the alternative value. Under H0 the sample mean is Normal with mean 500 and standard deviation 20/√64 = 2.5, so the test statistic is standardised with this standard error.",
+        "Under the alternative mu = 507, the power is P(X̄ > 505.83 | mu = 507). Standardising gives Z = (505.83 − 507)/2.5 = −1.17/2.5 ≈ −0.468, so the blank E is −0.468.",
+        "This makes the power P(Z > −0.468) = 1 − P(Z ≤ −0.468) = 1 − F_Z(−0.468) ≈ 0.68, which matches the option for the probability value. The blank E, the z-value used in the standardisation, is therefore −0.468."
+      ]
+    },
+    "ma1004-2025-t3-endterm-fn-q7": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "3",
+      "value": "3",
+      "steps": [
+        "Under the null hypothesis, the sample mean of 64 packets is normally distributed (the population standard deviation is known), with mean equal to the hypothesised value 500 and variance equal to sigma squared divided by n.",
+        "Here sigma is 20 and n is 64, so the variance of the sample mean is 20^2 / 64 = 400 / 64 = 6.25. This is the value that fills blank C.",
+        "So the correct option for blank C is the one showing 6.25, which is option 3. The other options are unrelated: 0.32 is the standard error, 500 is the mean (blank B), and 0.468 and -0.468 are later z-values."
+      ]
     }
   }
 }

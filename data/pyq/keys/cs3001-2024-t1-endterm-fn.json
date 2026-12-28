@@ -13,13 +13,16 @@
       ]
     },
     "cs3001-2024-t1-endterm-fn-q46": {
+      "model": "claude-haiku-5-5",
       "optionIds": [
-        "b"
+        "b",
+        "d"
       ],
       "steps": [
-        "Canary deployment exposes a change to a small subset of users and expands it only if that subset is healthy.",
-        "Letting users pick a version is versioned deployment, and cutting over to a second environment is blue-green deployment.",
-        "The statement that describes canary deployment is the incremental rollout to a small subset."
+        "Canary deployment releases a new version gradually: it is first exposed to a small subset of users, and the rollout is widened only if the new version behaves well.",
+        "Option b is correct because the change is rolled out incrementally to a small group of users. Option a is wrong because users do not choose versions; the team controls which users get the new build.",
+        "Option c describes blue-green deployment, not canary. Canary does not create a full separate production environment and switch all users over at once.",
+        "Option d is correct because during a canary rollout two versions run side by side in production, which adds maintenance and routing complexity. So the correct options are b and d."
       ]
     },
     "cs3001-2024-t1-endterm-fn-q47": {

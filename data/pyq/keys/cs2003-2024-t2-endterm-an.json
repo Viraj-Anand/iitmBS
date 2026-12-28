@@ -337,6 +337,53 @@
         "With access=admin, the code looks up emp['admin'], which is 'manoj'. Since 'manoj' is not equal to 'sumit', the condition emp[access] != user is true, so the view returns with error = True.",
         "The template therefore shows the error branch with user = sumit and access = admin, which renders as 'Hi sumit, admin access denied.'"
       ]
+    },
+    "cs2003-2024-t2-endterm-an-q255": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "The question asks for a command that shows the packages installed in the active virtual environment, so it needs a pip subcommand that reports installed packages.",
+        "Running pip list inside the activated virtual environment prints every installed package with its version. That is the direct way to list installed packages.",
+        "The ls and ls -la options only show files and folders in a directory on disk, so they do not show installed Python packages. pip freeze also reports installed packages, but it writes them in requirements-file format and is mainly used to generate requirements.txt, so pip list is the intended answer."
+      ]
+    },
+    "cs2003-2024-t2-endterm-an-q267": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "Query arguments from request.args are strings, so the + operator joins them as text rather than adding them, while the minus and multiply operators use int() and give numeric results.",
+        "URL 1 (operator=two) runs the subtraction branch: 4 - 2 = 2, which matches output c. URL 2 (operator=three) runs the multiply branch: 4 x 2 = 8, which matches output a.",
+        "URL 3 (operator=one) runs the addition branch with the string values '4' and '2', so a+b gives '42' and the rendered text is 4 + 2 = 42, which matches output d. So the correct matching is 1-c, 2-a, 3-d, which is option c."
+      ]
+    },
+    "cs2003-2024-t2-endterm-an-q281": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c",
+        "d"
+      ],
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "The SQL query selects all rows from Student where name equals 'Ram'. In Flask-SQLAlchemy, filter_by takes keyword arguments like name='Ram', and .all() returns every matching row as a list.",
+        "Option a passes the bare string 'Ram' positionally to filter_by, which needs a keyword such as name='Ram', so it raises an error. Option b uses get(name='Ram'), but get expects a primary key value, not a column name, and it returns a single object, so .all() fails on it.",
+        "Option d writes Student.name = 'Ram' inside filter(), which is an assignment rather than a comparison, so it is a syntax error. It would need == to work.",
+        "Only option c, Student.query.filter_by(name = 'Ram').all(), correctly filters rows by the name column and returns all matches, behaving the same as the SQL query."
+      ]
     }
   }
 }

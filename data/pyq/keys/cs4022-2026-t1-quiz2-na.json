@@ -13,15 +13,21 @@
       ]
     },
     "cs4022-2026-t1-quiz2-na-q3": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c",
+        "d"
+      ],
       "optionIds": [
         "b",
         "c",
         "d"
       ],
       "steps": [
-        "A mutex may be implemented with a spinlock, but ordinary mutexes block rather than busy-wait.",
-        "A blocking semaphore initialized to 1 is a mutex.",
-        "A wait queue avoids waking every waiter, which is the thundering-herd fix."
+        "A blocking mutex puts a waiting thread to sleep, while a spinlock makes the thread busy-wait. So a statement about whether mutexes busy-wait depends on whether the mutex is blocking or spinning.",
+        "Option a is wrong because a standard (blocking) mutex does not busy-wait; the waiting thread is put on a queue and sleeps until the lock is released. Option b is right because a mutex can be built on top of a spinlock, which busy-waits only briefly to protect the mutex's internal state.",
+        "Option c is right: a blocking semaphore initialised to 1 acts as a binary semaphore, which behaves like a mutex for mutual exclusion. Option d is right: the thundering herd problem happens when a release wakes every waiting thread at once, and keeping waiters in a queue lets only one be woken at a time."
       ]
     },
     "cs4022-2026-t1-quiz2-na-q4": {

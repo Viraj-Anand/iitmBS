@@ -194,6 +194,23 @@
         "No, because every edge must have at least one end in the cover. So the vertices outside a vertex cover form an independent set, and the reverse is also true.",
         "So the maximum independent set size = total vertices - minimum vertex cover size = 27 - 17 = 10."
       ]
+    },
+    "cs2002-2025-t1-endterm-an-q39": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "d"
+      ],
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "Dynamic programming speeds up a recursive solution by storing the results of sub-problems (by memoization or tabulation) so that each one is worked out only once.",
+        "Option d is true for this reason: once a sub-problem's answer is stored, it is looked up rather than computed again.",
+        "Option a is false because DP reduces time complexity (for example, exponential recursion becomes polynomial), though it does use extra space for the stored results. Option c is false for the same reason, since it decreases time, not increases it.",
+        "Option b is false: DP does not automatically remove stack overflow, since memoized recursion still uses the call stack, and tabulation is only one of the two approaches. So only option d is correct."
+      ]
     }
   }
 }

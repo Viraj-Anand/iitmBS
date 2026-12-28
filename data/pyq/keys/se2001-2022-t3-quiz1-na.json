@@ -172,6 +172,53 @@
         "The file contains no digits, so grep [0-9] matches no line and prints nothing, which differs from the file. grep [.] looks for a literal dot, which only appears in the lines ending in \"earth.\" and \"W. Purkey\", so it prints just those two lines, also different.",
         "The options whose output differs from the file are c (empty output) and d (only two of the lines)."
       ]
+    },
+    "se2001-2022-t3-quiz1-na-q237": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "This is not a subject-knowledge question. It is a notice asking you to confirm, against your hall ticket, that this paper (Diploma Level: System Commands) is the one you registered for.",
+        "The notice tells you to check the section at the top of your hall ticket for the subjects registered by you. Only that document can settle the matter, and it is not shown in the image.",
+        "Taking the paper as it is presented, the answer is Yes: you are writing the System Commands exam when this is the paper you have been given and it matches your registration. If your hall ticket lists a different subject, the answer would be No."
+      ]
+    },
+    "se2001-2022-t3-quiz1-na-q254": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "d"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "The trailing & in Case 2 tells the shell to run the preceding command (read line) as a background job, so the shell does not wait for it before moving on.",
+        "In Case 2, read line & is the only command with &, so only read line is sent to background. echo Home is a normal foreground command and runs right after the background job is started, so option b is wrong.",
+        "Nothing in the script kills background jobs or uses fg, so option c (background processes will be killed) and option d (fg brings read line back to foreground) are not statements about this script.",
+        "So the only correct statement is that the read line command runs in the background, which is option a."
+      ]
+    },
+    "se2001-2022-t3-quiz1-na-q249": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "c",
+        "e"
+      ],
+      "optionIds": [
+        "b",
+        "e"
+      ],
+      "steps": [
+        "The =~ operator in [[ ]] tests whether the line matches a regular expression, and the match is not anchored, so the loop breaks when any four consecutive characters fit the pattern: one digit from 0-3, one letter from a-g, one digit from 1-3, then one of x, y, z.",
+        "Option a (8iadaz) fails: its only digit is 8, which is outside 0-3. Option c (jkjkjkjk2j2yjkjk) fails: each digit 2 is followed by j, which is not in a-g. Option d (.a.a.a.2.2.1.) fails: each digit is followed by a dot.",
+        "Option f (1a2w01231) fails: the sequence 1a2 is followed by w, which is not in x, y, z, and no other digit-letter pair appears.",
+        "Option b (3g2z) matches exactly: 3 is in 0-3, g is in a-g, 2 is in 1-3, and z is in xyz. Option e (00210132a1z01231) also contains such a run, namely 2a1z, so the loop breaks on both b and e."
+      ]
     }
   }
 }

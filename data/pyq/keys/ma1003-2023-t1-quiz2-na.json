@@ -126,6 +126,18 @@
         "Apply T to a general element of W: T(x, 0, -x) = (0, x - (-x)) = (0, 2x). The image is therefore the set of all vectors (0, t) in R^2, which is a one-dimensional subspace.",
         "The rank of T is the dimension of its image, which is 1. (Rank 2 is a tempting wrong answer because T maps into R^2, but its image is only the line {(0, t)}, since the first coordinate is always 0 and the second is forced to be a multiple of x on W.)"
       ]
+    },
+    "ma1003-2023-t1-quiz2-na-q10": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a",
+        "c"
+      ],
+      "steps": [
+        "Two matrices of the same size are equivalent exactly when they represent the same linear map under some pair of ordered bases, which is the same as having the same rank. Here B is 3 by 2, and its columns are T(e1) = (1, 1, 3) and T(e2) = (1, -1, 1).",
+        "These two columns are linearly independent, since neither is a multiple of the other, so B has rank 2. Any other 3 by 2 matrix of rank 2 is equivalent to B, so options 'A is equivalent to B' and 'there exist invertible C and D with BD = CA' are the ones that hold, while 'A is not equivalent to B' and 'there are no such C and D' fail.",
+        "The question's statement of A is not shown in the given data, so this reasoning assumes A is the matrix of the same map T with respect to other ordered bases. Under that assumption A = P^(-1) B Q for invertible P (3 by 3) and Q (2 by 2), which gives BQ = PA, so options a and c are correct."
+      ]
     }
   }
 }

@@ -88,11 +88,15 @@
       ]
     },
     "cs2004-2022-t2-quiz2-na-q125": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "3.45",
       "value": "4.3",
       "steps": [
-        "Substitute height 1000 over pi r squared into the cost 2000 times the two base areas plus 1000 times the lateral area.",
-        "The cost reduces to 4000 pi r squared plus 2 times 10 to the 6 over r.",
-        "Setting the derivative to zero gives r cubed equal to 250 over pi, so r is about 4.3."
+        "Take the volume as 1000 m³ = πr²h, so h = 1000/(πr²). The cost is the side area times 1000 rupees per m² plus the two bases at 2000 rupees each, so C = 1000·2πrh + 2·2000·πr².",
+        "Substituting h gives C = 2000πr·1000/(πr²) + 4000πr² = 2,000,000/r + 4000πr². The pi cancels in the side term, leaving a function of r alone.",
+        "Differentiate: dC/dr = −2,000,000/r² + 8000πr. Setting this to zero gives r³ = 2,000,000/(8000π) = 250/π, so r = (250/π)^(1/3) ≈ 4.30 m.",
+        "The second derivative 4,000,000/r³ + 8000π is positive for r > 0, so this critical point is a minimum. The radius that gives minimum cost is about 4.3 m."
       ]
     },
     "cs2004-2022-t2-quiz2-na-q127": {

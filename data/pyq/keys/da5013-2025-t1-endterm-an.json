@@ -227,6 +227,23 @@
         "Option a builds nn.MaxPool2d(kernel_size=2, stride=2) and applies it in forward, which matches this standard downsampling step exactly.",
         "Option b uses average pooling instead of max pooling, which is not the pooling used in the original U-Net. Option c uses a 3x3 window with stride 1, which does not halve the spatial size. Option d uses a 4x4 window with stride 4, which reduces the size by four and does not match the standard U-Net design."
       ]
+    },
+    "da5013-2025-t1-endterm-an-q187": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "c"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "A single image gives no direct depth cue such as a second viewpoint, so the question asks which difficulty exists because the input is monocular and not because of depth estimation in general.",
+        "Option a is the monocular-specific challenge: one image cannot tell the network the absolute scale of the scene, so a small nearby object and a large distant one can look identical.",
+        "Option b describes stereo or multi-view triangulation, which needs two views, so it is not a challenge of monocular estimation. Option d describes using LiDAR or structured light, which is an alternative to predicting depth, not a challenge of it.",
+        "Option c (textureless regions and lighting changes) is a difficulty for depth estimation in general, including stereo methods, so it is not specific to the monocular case. The only answer is a."
+      ]
     }
   }
 }

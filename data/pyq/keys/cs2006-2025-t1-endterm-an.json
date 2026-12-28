@@ -79,6 +79,12 @@
       ]
     },
     "cs2006-2025-t1-endterm-an-q143": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "d"
+      ],
       "optionIds": [
         "a",
         "b",
@@ -86,10 +92,10 @@
         "e"
       ],
       "steps": [
-        "Vue writes a list render as an alias, then in or of, then the source collection.",
-        "The alias may be a name or a pair of item and index, and of is an alias for in.",
-        "as is not a v-for delimiter, so that form is invalid.",
-        "The valid forms are a, b, d, and e."
+        "Vue's v-for directive takes the form \"alias in list\" or \"alias of list\", where the alias can be a single name or a parenthesised pair such as (item, index) to also get the position.",
+        "Check the forms that use a single name: \"item in array\" and \"Item of array\" are both valid, since Vue accepts either the keyword in or of and any valid identifier as the alias, and capital letters do not matter.",
+        "Check the paired forms: \"(item, index) in array\" and \"(item, index) of array\" are both valid, while \"(item, index) as array\" is not, because as is not a v-for keyword.",
+        "So the correct usages are a, b, d and e, and option c is the only incorrect one."
       ]
     },
     "cs2006-2025-t1-endterm-an-q144": {

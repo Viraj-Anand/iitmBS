@@ -22,13 +22,19 @@
       ]
     },
     "cs3003-2025-t2-quiz1-na-q52": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "d"
+      ],
       "optionIds": [
         "c"
       ],
       "steps": [
-        "Reversing a path list on a symmetric TSP is the same cycle, so it is not a new tour.",
-        "Reversing an adjacency list generally does not encode the reverse tour.",
-        "Reversing an ordinal chromosome does decode to a different tour, which is option c."
+        "Reversing a raw list only gives a genuinely new tour if the reversed list still decodes into a valid tour that differs from the original. For a symmetric TSP, a tour and its reverse have the same cost and are the same tour.",
+        "Path representation: reversing [1,2,3,4,5] gives [5,4,3,2,1], which is the same cycle traversed backwards. In a symmetric TSP this is not a new tour, so option a is wrong.",
+        "Adjacency representation: for the tour 1-2-3-4-5-1 the list is [2,3,4,5,1]. Reversing it gives [1,5,4,3,2], which makes city 1 adjacent to itself, so it is not a valid tour. Option b is wrong.",
+        "Ordinal representation: the list [1,2,1,1,1] decodes to the tour 2,4,3,1,5, while its reversal [1,1,1,2,1] decodes to the different valid tour 1,3,2,5,4. So reversal gives a new tour here, and option c is correct."
       ]
     },
     "cs3003-2025-t2-quiz1-na-q55": {
@@ -164,6 +170,19 @@
         "From D the nearest is B (23). From B the nearest is C (10). From C, compare E (24) with A (45) and go to E.",
         "Only A is left: E to A costs 64. Then close the tour with A to D, which costs 80.",
         "Tour D,B,C,E,A costs 23 + 10 + 24 + 64 + 80 = 201. Leaving out the return edge would wrongly give 121."
+      ]
+    },
+    "cs3003-2025-t2-quiz1-na-q53": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "5,5,1,2,2,1",
+      "value": "551221",
+      "steps": [
+        "Ordinal representation: for each city in the path, write its position (1-based) within the list of cities not yet used, taking the remaining cities in index order A,B,C,D,E,F, then remove that city from the list.",
+        "Start with the list A,B,C,D,E,F. The first city E is at position 5, so write 5 and remove E, leaving A,B,C,D,F.",
+        "Next city F is at position 5 of A,B,C,D,F, so write 5 and remove F, leaving A,B,C,D. Next city A is at position 1, so write 1 and leave B,C,D.",
+        "Next city C is at position 2 of B,C,D, so write 2 and leave B,D. Next city D is at position 2 of B,D, so write 2 and leave B. The last city B is at position 1, so write 1.",
+        "The ordinal representation of P1 is 5,5,1,2,2,1."
       ]
     }
   }

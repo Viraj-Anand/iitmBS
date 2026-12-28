@@ -106,6 +106,17 @@
         "The training set has 1000 classes with 32 samples each, so 32000 samples in total. Since every batch holds 32 samples from a single class, each class forms exactly one batch, giving 1000 batches per epoch.",
         "Over 32 epochs the parameters are updated 1000 × 32 = 32000 times."
       ]
+    },
+    "cs3004-2023-t2-quiz1-na-q54": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "1024000",
+      "value": "32000",
+      "steps": [
+        "Each parameter update in SGD uses one batch, so the number of updates equals the number of batches processed over all epochs.",
+        "The training set has 1000 classes with 32 samples each, giving 32000 samples. With batches of size 32 (each batch from a single class), each class forms exactly one batch, so there are 1000 batches per epoch.",
+        "Over 32 epochs the network sees 32 × 1000 = 32000 batches, so the parameters are updated 32000 times."
+      ]
     }
   }
 }

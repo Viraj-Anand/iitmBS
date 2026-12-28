@@ -146,6 +146,38 @@
         "Differentiate: dP/dp = -8p + 3570. Setting this to zero gives p = 3570/8 = 446.25, which is a maximum because the coefficient of p^2 is negative.",
         "So the profit-maximising selling price is p = 446.25 (demand at this price is 785 units, which is positive, so the answer is valid)."
       ]
+    },
+    "ms2002-2025-t1-quiz2-an-q243": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "e"
+      ],
+      "steps": [
+        "Latent demand is the demand that exists on the demand-response curve but cannot be served because it lies beyond a capacity or availability limit, so it is the area under the curve past the maximum quantity available.",
+        "Option e fits this definition: the area obtained when quantity is pushed beyond the identified maximum quantity is the demand the business cannot fulfil, which is the latent demand.",
+        "Options a and b are only changes in price around the optimal point, which move along the curve and give revenue trade-offs rather than unmet demand. Option d, reducing quantity below the optimal quantity, describes lost sales from supply, not latent demand. Option c confuses the optimal price with the maximum available price, which is not the source of latent demand."
+      ]
+    },
+    "ms2002-2025-t1-quiz2-an-q244": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c",
+        "d"
+      ],
+      "optionIds": [
+        "c",
+        "d"
+      ],
+      "steps": [
+        "The dual has one variable for each primal constraint and one constraint for each primal decision variable. So with two less-than-or-equal constraints and three decision variables, the dual has two dual variables and three dual constraints, not three dual variables.",
+        "Complementary slackness says a non-binding primal constraint must have a zero dual variable. The first constraint is not binding (LHS < RHS), so its dual variable is zero. The second constraint is binding, so its dual variable is allowed to be positive, which is the usual case.",
+        "Therefore the statement that there are two decision variables in the dual is correct, and the statement that the dual variable for the second constraint is non-zero is correct. The statement that there are three dual variables is wrong. The statement that the second dual variable is zero is wrong, since a binding constraint is exactly the case where its dual value can be positive. (Strictly, a binding constraint can have a zero dual in a degenerate case, but the intended reading is that it is non-zero.)"
+      ]
     }
   }
 }

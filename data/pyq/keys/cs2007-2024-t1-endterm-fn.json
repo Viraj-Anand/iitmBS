@@ -154,6 +154,42 @@
         "For option c, kernels such as the RBF (Gaussian) kernel correspond to feature maps phi(X) with infinite dimension, so option c is true. Option d is false because the feature dimension is not bounded below by the original dimension. For example, if the data in R^2 is used with k(x, y) = x_1 y_1, the feature map is one-dimensional, which is smaller than 2.",
         "The correct options are a and c."
       ]
+    },
+    "cs2007-2024-t1-endterm-fn-q249": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "d"
+      ],
+      "optionIds": [
+        "c",
+        "e"
+      ],
+      "steps": [
+        "In a soft margin SVM, the support vectors are the points that lie on either margin line or inside the margin (or on the wrong side), since only these have non-zero Lagrange multipliers. Every other point can be removed without changing the optimal weight vector.",
+        "From the plot, C and I lie on the pink margin w^Tx = 8, F lies on the blue margin w^Tx = -8, and A sits between the two margins on the wrong side of the black boundary. N lies beyond the pink margin, so it is not a support vector.",
+        "So the support vectors are exactly {F, A, C, I}. Option c states this directly, and option e says the same thing from the other side: every point other than F, A, C, I plays no role in determining the weight vector.",
+        "Options a and b are false because they leave out A or C, or wrongly include N. Option d is false because it claims N plays a role, but N is not a support vector."
+      ]
+    },
+    "cs2007-2024-t1-endterm-fn-q245": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "c"
+      ],
+      "optionIds": [
+        "b",
+        "d"
+      ],
+      "steps": [
+        "Zero training loss means the model fits every label exactly, so y must equal X^T w for some w. Since X^T has shape (n, d), this is possible exactly when y lies in the column space of X^T, and the normal equation then projects y back onto itself.",
+        "Option a is false because the columns of X live in R^d while y lives in R^n, so y cannot be in their span in general. Option b is true: if y is a combination of the columns of X^T, the projection X^T(XX^T)^(-1)X applied to y returns y, so the loss is zero.",
+        "In options c and d the label vector is y = 0, so the normal equation gives w* = (XX^T)^(-1) X 0 = 0, which predicts 0 for every point and gives zero loss. The condition on the data is not needed for this conclusion, provided XX^T is invertible.",
+        "Option c is excluded because its condition (every data point has coordinates summing to 0) forces 1^T X = 0, which makes XX^T singular, so the normal equation solution does not exist. Option d's condition is a cubic sum that does not affect invertibility, so it gives zero loss. The answer is b and d."
+      ]
     }
   }
 }

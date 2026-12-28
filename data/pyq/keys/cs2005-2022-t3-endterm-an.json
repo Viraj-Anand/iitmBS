@@ -256,6 +256,17 @@
         "Since join() blocks until the thread has completed, the put of D happens before the iterator is created. The iteration therefore runs with no concurrent modification, so no ConcurrentModificationException is thrown and there is no deadlock.",
         "LinkedHashMap keeps insertion order, so the entries print in the order A, B, C, D. The only option that shows all four entries in that order with the correct values is the one listing A => 1, B => 2, C => 3, D => 4."
       ]
+    },
+    "cs2005-2022-t3-endterm-an-q12": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "When a method is called, its activation record is pushed onto the call stack, and it is popped when that method returns, so the top of the stack is always the method currently executing.",
+        "Line 16 is a comment that sits inside methodThree, after the call c.methodOne() on line 15. The call to methodOne has already returned by this point, so its activation record has been popped.",
+        "Since methodThree is still running (it was called from main and has not returned), its activation record is the one at the top of the stack during execution of line 16, so the answer is methodThree."
+      ]
     }
   }
 }

@@ -138,6 +138,17 @@
         "Option a is wrong because it adds for Non-Fiction and subtracts for Fiction, so it tests whether Non-Fiction outnumbers Fiction. Option c is wrong because its else branch subtracts for every row that is not an A-Fiction book, including books by other authors. Option d is wrong because it returns True when the count equals 0, which is the tie case, not the case with more Fiction books.",
         "Only option b gives count = (Fiction books by A) minus (Non-Fiction books by A), and returns True when this is greater than 0."
       ]
+    },
+    "cs1001-2025-t3-quiz1-na-q18": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "When a question shows a data attachment, the key test is whether the data is meant to be used to answer questions in the evaluation or is only background information.",
+        "The attachment here contains real records: Scores, Words, Library, Olympics tables and the sample cards for the Shopping Bills dataset. These are the kind of tables that exam questions query, filter or total, so they are provided to be worked on.",
+        "So the statement that the useful data has been mentioned above is correct, while the claim that the attachment is only for reference and not for evaluation is wrong."
+      ]
     }
   }
 }

@@ -308,6 +308,34 @@
         "The model is then set up so that these deviations measure how badly the derived weights fit the judgments, which is the poorness of fit. The objective is to make that total as small as possible.",
         "Distance from an ideal point is a different idea (as in TOPSIS or compromise programming), and it does not come from pairwise comparisons, so options a, b, d and e are not the objective here. The objective function is to minimize the poorness of fit, which is option c."
       ]
+    },
+    "ms2002-2024-t2-endterm-fn-q359": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "Conjoint analysis estimates part-worths (utility weights) for each attribute from the respondent's preference data, and the estimation method depends on how that data was collected.",
+        "Regression needs a numeric rating or score for each profile, and the statistical approach is for choice or count-type data. Neither matches data collected as pairwise comparisons, where the respondent only says which of two profiles is preferred.",
+        "With pairwise preference data and continuous attribute values, the part-worths can be estimated by setting up an optimization problem that makes the utility of the preferred profile exceed that of the other, minimizing violations. So the optimization approach is the answer, and option d is wrong because it includes the statistical approach alongside it."
+      ]
+    },
+    "ms2002-2024-t2-endterm-fn-q354": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "d"
+      ],
+      "optionIds": [
+        "b",
+        "c"
+      ],
+      "steps": [
+        "A test is decided by comparing the p-value with the significance level: if p-value is at most alpha, reject the null hypothesis; if it is greater than alpha, do not reject it. The decision is always about the null hypothesis, never the alternative.",
+        "Here the p-value is 0.067. At the 5% level, 0.067 is greater than 0.05, so the null hypothesis is not rejected. At the 10% level, 0.067 is less than 0.10, so the null hypothesis is rejected.",
+        "So the true statements are: at 5% the null hypothesis is not rejected (option b), and at 10% the null hypothesis is rejected (option c). The statements that say the null is rejected at 5% (a) or not rejected at 10% (d) are false, and the statements about rejecting or not rejecting the alternative hypothesis (e to h) are not valid decisions, so option i (none of these) is also false. The answer is b and c."
+      ]
     }
   }
 }

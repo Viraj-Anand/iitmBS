@@ -305,6 +305,25 @@
         "Here ||u||^2 = 1^2 + 2^2 + (-2)^2 = 9, so the condition gives ||v||^2 = 9.",
         "Taking the non-negative square root, ||v|| = 3."
       ]
+    },
+    "ma1003-2023-t3-endterm-an-q228": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "c",
+        "d"
+      ],
+      "optionIds": [
+        "c",
+        "d"
+      ],
+      "steps": [
+        "Check each statement against the basic facts: orthogonal projections never increase length, rows of a matrix are orthonormal exactly when the Gram matrix AA^T equals the identity, and scalar multiples preserve orthogonality up to a factor.",
+        "Option c is true: if A = alpha*I with alpha nonzero, then T(u) = alpha*u and T(v) = alpha*v, so their inner product is alpha^2 times (u . v), which is zero exactly when u and v are orthogonal. Option d is also true: the (i, j) entry of AA^T is the dot product of row i and row j, so AA^T = I says precisely that the rows are orthonormal.",
+        "Option a is false, since orthonormal bases are guaranteed to exist for finite-dimensional spaces, and the claim fails in general for infinite-dimensional ones. Option b is false: take T mapping e1 to e2 and e2 to e2 in R^2 with W = span(e1); then T(W) and T(W-perp) both equal span(e2), so their intersection is not {0}.",
+        "Option e is false: for any vector v, ||P_W(v)|| <= ||v||, since v splits into orthogonal parts P_W(v) and v - P_W(v), and the Pythagorean theorem gives ||v||^2 = ||P_W(v)||^2 + ||v - P_W(v)||^2. So the projection can never be longer than the original vector."
+      ]
     }
   }
 }

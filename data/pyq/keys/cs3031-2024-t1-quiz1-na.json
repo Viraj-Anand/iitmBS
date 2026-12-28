@@ -89,6 +89,17 @@
         "With n = 6, the count is 2 x 2 x 2 x 2 x 2 x 2 = 2^6 = 64 different bit patterns.",
         "Each distinct bit pattern can stand for one character, so the system can represent 64 distinct characters."
       ]
+    },
+    "cs3031-2024-t1-quiz1-na-q134": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "2",
+      "value": "3",
+      "steps": [
+        "A 3x8 decoder output is a 3-input AND of the input lines or their complements, so the worst path goes through a NOT gate (for a complemented input) and then through the AND gates.",
+        "Each output needs a 3-input AND, which cannot be built from one 2-input AND gate, so it takes two levels of 2-input ANDs, each adding 1 ns. Outputs that use only uncomplemented inputs, such as the one for input 111, need just these 2 ns.",
+        "The worst-case path goes through one NOT gate (1 ns) followed by two levels of 2-input AND gates (2 ns), giving 1 + 2 = 3 ns. The maximum delay of the decoder is 3 ns."
+      ]
     }
   }
 }

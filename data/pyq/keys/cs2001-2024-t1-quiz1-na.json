@@ -156,6 +156,33 @@
         "The course entity has no multivalued attributes, so it needs one table (c_id, name, dept_name, credits). The many-to-many relationship needs one more table holding the pairs of student id and c_id, giving 1 + 1 = 2 tables for course and the relationship.",
         "Adding the student tables (3) and the course-related tables (2) gives 3 + 2 = 5 tables in total, so the answer is 5."
       ]
+    },
+    "cs2001-2024-t1-quiz1-na-q99": {
+      "model": "claude-haiku-5-5",
+      "value": "3",
+      "steps": [
+        "A left outer join keeps every row of the left table (Players), and the WHERE clause then filters the joined result by the name pattern. Here the pattern 'J%' matches names beginning with J.",
+        "The names starting with J are Jake (Player_ID 2), John (Player_ID 4) and Joseph (Player_ID 5). Jake and John each match exactly one row in Points, so each gives one output row.",
+        "Joseph (Player_ID 5) has no matching row in Points, so the left outer join still keeps him with NULL values in the Points columns, and the name filter still passes. The total is 3 rows."
+      ]
+    },
+    "cs2001-2024-t1-quiz1-na-q93": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "d"
+      ],
+      "optionIds": [
+        "b",
+        "d"
+      ],
+      "steps": [
+        "Read the cardinalities from the diagram: the arrow on the Produces line points to Company, so each item is produced by at most one company, while a company can produce many items. The single line from Items to Orders means not every item must be ordered, and the double line from Customer to Orders shows that a customer must take part in orders.",
+        "Option b is correct: because the Items to Orders connection is a single line (partial participation), an item may exist that no customer has ever ordered.",
+        "Option d is correct: Customer relates to Orders in a one-to-many way, so one customer can place many orders, each for a different item, and can therefore buy more than one item.",
+        "Options a and c are wrong. Option a is false because the double line on the Company side of Produces makes every company produce at least one item. Option c is false because the arrow means a company can produce many items; it is the item that is limited to one company."
+      ]
     }
   }
 }

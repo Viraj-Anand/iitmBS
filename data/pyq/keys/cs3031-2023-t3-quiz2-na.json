@@ -129,6 +129,18 @@
         "A master-slave JK flip-flop avoids this because the master stage takes the inputs during the clock high phase, while the slave stage is isolated from the inputs and changes its output only on the falling edge. The output therefore changes at most once per clock pulse.",
         "A regular, level-triggered JK flip-flop has no such isolation, so its output can keep toggling during the pulse. The statement is therefore correct, and the option that says TRUE is the answer."
       ]
+    },
+    "cs3031-2023-t3-quiz2-na-q169": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "32",
+      "value": "18.8",
+      "steps": [
+        "Use the given gate delays: XOR = 4 ns, AND = 2 ns (half of XOR), OR = 1.6 ns. In a ripple carry adder, each stage's carry-out feeds the next stage's carry-in, so the total time is set by the longest carry chain plus the final sum XOR.",
+        "Inside a full adder, the carry-in only passes through one AND gate and then the OR gate, so Cin to Cout takes 2 + 1.6 = 3.6 ns. The first full adder's carry-out is slower, because A and B pass through the first XOR, then an AND, then the OR: 4 + 2 + 1.6 = 7.6 ns.",
+        "Chain the carries: Cout of stage 1 is at 7.6 ns, stage 2 at 7.6 + 3.6 = 11.2 ns, stage 3 at 14.8 ns, and stage 4 at 18.4 ns. The carry-out of the last stage is therefore 18.4 ns.",
+        "The last sum bit depends on the carry-in of stage 4, which arrives at 14.8 ns. It then passes through one XOR (4 ns), so the sum S3 is ready at 14.8 + 4 = 18.8 ns. This is later than the carry-out at 18.4 ns, so the total propagation time of the adder is 18.8 ns."
+      ]
     }
   }
 }

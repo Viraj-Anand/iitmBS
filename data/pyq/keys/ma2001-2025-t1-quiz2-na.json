@@ -13,6 +13,17 @@
         "For Q6(b), there are n choices of captain, each giving 2^(n-1) teams from part (a), so the total number of teams of all sizes is n times 2^(n-1).",
         "For Q6(c), count the teams by size k: choose the k members in C(n,k) ways and the captain in k ways, giving k times C(n,k) teams of size k. Summing over k gives the left side, which equals the total from part (b), namely n times 2^(n-1)."
       ]
+    },
+    "ma2001-2025-t1-quiz2-na-q189": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "The matrix gives the edges directly: a 1 in row i, column j means vertices i and j are joined. Count the edges and check connectivity to see whether G is a tree.",
+        "Reading the matrix gives the edges 1-2, 1-3, 2-4, 2-5. That is 4 edges on 5 vertices, and all vertices are connected, so G is a tree. A tree is bipartite, planar and 2-colourable, so (a) and (b) are true, while (c) 'not planar' and (d) 'not bipartite' are false.",
+        "The correct answer is statements (a) and (b). Neither of the two options shown on this page ('I have written answers on the answer sheets' or 'Not applicable') matches this, so none of the listed options fits."
+      ]
     }
   }
 }

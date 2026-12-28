@@ -374,6 +374,48 @@
         "This gives sin²(Δφ/2) ≈ 5.37 × 10⁻⁹ and the second term ≈ 3.14 × 10⁻⁸, so a ≈ 3.679 × 10⁻⁸ and √a ≈ 1.918 × 10⁻⁴. Then the central angle is 2·arcsin(√a) ≈ 3.836 × 10⁻⁴ rad.",
         "Multiplying by 6371000 m gives a distance of about 2,444 m. A quick check (about 2.26 km east-west and 0.93 km north-south) agrees. None of the options matches exactly, but 2,346 m (option b) is the closest, so it is the answer."
       ]
+    },
+    "se2002-2024-t3-endterm-fn-q343": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "Break the question into its filter conditions and find the log field that each one depends on: the time window (Saturday, 10:00 to before 21:00), the HTTP method (GET), the page path (under /telugump3/), and the success condition (status 200 to 299).",
+        "The time window needs the Time field, which holds the day and clock time of each visit. The GET condition needs the Method field, and the path condition needs the URL field, because the Request field bundles method, URL and protocol together and would need splitting anyway.",
+        "The success condition needs the Status field. Option a has Request, URL and Method but no Status, so it cannot check for successful responses. Options b and d each miss one of the required fields (Size and Referer are not needed here), so the set Time, Method, URL, Status is the only complete one.",
+        "Option c (Time, Method, URL, Status) is the set of fields needed to filter these requests."
+      ]
+    },
+    "se2002-2024-t3-endterm-fn-q322": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "d"
+      ],
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "Text to Columns with the Delimited option splits each cell only at the delimiter characters you tick (such as comma, space, or tab). Without a delimiter, there is nothing to split on.",
+        "Here none of the delimiter boxes are ticked, so Excel finds no split point in entries like OrderID123. Each entry is kept whole, and no numeric part is pulled out.",
+        "So the new column will be unchanged: it holds the same full text, such as OrderID123, and option c is correct."
+      ]
+    },
+    "se2002-2024-t3-endterm-fn-q345": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "A datetime object's weekday() method returns an integer from 0 to 6 with Monday as 0, so the day you need to test for is the one with its own number in that scheme.",
+        "Counting from Monday as 0, Tuesday is 1, Wednesday 2, Thursday 3, Friday 4, Saturday 5 and Sunday 6. So the check timestamp.weekday() == 5 picks out Saturday, while == 6 would pick out Sunday.",
+        "The strftime('%A') check also works in an English locale, but its output depends on the system language setting. dayname() is not a method of Python's datetime objects, so the check in that option would raise an error. The best answer is therefore: Check if timestamp.weekday() == 5."
+      ]
     }
   }
 }

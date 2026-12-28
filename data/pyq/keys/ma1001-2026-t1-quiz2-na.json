@@ -142,6 +142,25 @@
         "For x ≤ x0 we get h(x) ≤ 0, so g(x) ≥ f(x). This makes option d true. Option e is false, since it claims the opposite inequality for x < x0.",
         "Option b is false: h is strictly increasing with h(x0) = 0, so h(x1) > 0 for every x1 > x0, meaning f and g can never meet again to the right of x0."
       ]
+    },
+    "ma1001-2026-t1-quiz2-na-q5": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "c"
+      ],
+      "optionIds": [
+        "a",
+        "c",
+        "d"
+      ],
+      "steps": [
+        "To find the inverse, write y = (4x - 1)/(x + 3), then solve for x in terms of y. The domain of g is the range of f, and the range of g is the domain of f.",
+        "Cross-multiplying gives xy + 3y = 4x - 1, so x(y - 4) = -(3y + 1), giving x = (3y + 1)/(4 - y). So g(x) = (3x + 1)/(4 - x), which matches option a, while option b (with 3x - 1 in the numerator) is wrong.",
+        "Since f(x) = 4 - 13/(x + 3), the value 13/(x + 3) can be any nonzero real, so f never takes the value 4. The range of f is R \\ {4}, so the domain of g is R \\ {4}, making option c correct.",
+        "The domain of f is R \\ {-3}, and the range of g equals this domain. So the range of g is R \\ {-3}, making option d correct. The correct options are a, c and d."
+      ]
     }
   }
 }

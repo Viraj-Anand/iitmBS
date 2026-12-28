@@ -324,6 +324,63 @@
         "For the dashboard view, username and roll fill the path variables, giving /student/mad1/cs2003. The extra term = \"jan2024\" is not a route variable, so it appears as ?term=jan2024. The third option wrongly puts jan2024 in the path and omits the query string, while the fourth option gives /student/mad1/cs2003?term=jan2024.",
         "So the correct statements are the second option (output /library?user=mad1_cs2003) and the fourth option (output /student/mad1/cs2003?term=jan2024)."
       ]
+    },
+    "cs2003-2024-t1-endterm-an-q273": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "Data consumed equals bandwidth multiplied by the time each user stayed connected. Convert Mbps times hours to megabits using 3600 seconds per hour, then divide by 8 for megabytes and by 1000 for gigabytes.",
+        "Read the connection windows from the graph: user 1 is connected 0 to 4 hours at 8 Mbps; user 2 is connected 8 to 14 hours (6 Mbps for 8 to 12, then 8 Mbps for 12 to 14); user 3 is connected 16 to 24 hours (2 Mbps for 16 to 20, then 10 Mbps for 20 to 24).",
+        "In Mbps-hours, user 1 gives 8 x 4 = 32, user 2 gives 6 x 4 + 8 x 2 = 40, and user 3 gives 2 x 4 + 10 x 4 = 48. The total is 120 Mbps-hours.",
+        "120 Mbps-hours = 120 x 3600 = 432000 megabits = 54000 megabytes = 54 GB. The answer is 54 GB, option b."
+      ]
+    },
+    "cs2003-2024-t1-endterm-an-q282": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a",
+        "c"
+      ],
+      "steps": [
+        "The -m option makes pytest run only the tests carrying the given marker, so the summary '1 passed, 3 deselected' means exactly one test is selected and it passes.",
+        "In the code, return sum sits inside the for loop, so square(x) returns x after the first pass. That makes square(10) = 10, square(4) = 4, square(5) = 5 and square(6) = 6.",
+        "So testcase_2 (square(4) == 4) and testcase_4 (square(6) == 6) pass, while testcase_1 and testcase_3 fail. Selecting marker2 or marker4 gives one passing test, which matches the output. Selecting marker1 or marker3 would give a failing test."
+      ]
+    },
+    "cs2003-2024-t1-endterm-an-q276": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "Recall what a stateful server does: it remembers information about each client or session across requests, so its response can depend on earlier interactions.",
+        "Check option a against this definition: a stateful server does answer based on the previous state, so it is true. Option b is false because the protocol used has nothing to do with statefulness, and FTP is not what defines it.",
+        "Options c and d describe the opposite, stateless behaviour. Sending large amounts of repeated data happens because the client must resend context with every request, and saying the server keeps no state is the definition of stateless, not stateful.",
+        "Only option a is correct."
+      ]
+    },
+    "cs2003-2024-t1-endterm-an-q259": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "To let one book have many sections but not the reverse, the foreign key must sit on the Section side (many sections point to one book), and the Book side needs a relationship that returns its sections.",
+        "Option a puts book_id = Column(Integer, ForeignKey(\"book_table.id\")) in Section, so each section row stores exactly one book id. This gives the many-to-one direction required.",
+        "Option a also puts books = relationship(\"Section\") in Book, which lets a book reach its many sections. The name is slightly misleading, but the mapping works.",
+        "Option b puts the foreign key in Book pointing to section_table, and option d does the same in reverse, so both reverse the direction. Option c's relationship in Book points back to Book itself, which is wrong. So option a is the answer."
+      ]
     }
   }
 }

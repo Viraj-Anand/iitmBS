@@ -139,6 +139,40 @@
         "With Novel/Delhi/BookWorld and Magazine/Mumbai/ReadersHub already present, the MVD requires Novel/Delhi/ReadersHub and Magazine/Mumbai/BookWorld. Option b (F=Magazine, G=BookWorld, H=ReadersHub, I=Delhi, J=Mumbai) gives exactly the four tuples Novel-Delhi-BookWorld, Magazine-Mumbai-ReadersHub, Novel-Delhi-ReadersHub, Magazine-Mumbai-BookWorld, which is the full combination, so the MVD holds.",
         "Option a fails because it lacks Magazine-Mumbai-BookWorld. Option c collapses the rows into duplicates (only two distinct tuples), so the required swapped tuples are missing. Option d puts Mumbai with Novel and Delhi with Magazine-free pairs, which would need extra tuples that are not present. So the answer is option b."
       ]
+    },
+    "cs2001-2025-t2-quiz2-na-q182": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "d"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "For an injection to return every row, the WHERE clause must be true for every row of course, whatever the credits value. An AND with a false-for-some-rows condition filters rows out, while an OR with an always-true condition keeps them all.",
+        "Option a (credits = 4 AND 'a' = 'a') reduces to credits = 4, so it returns only the rows with 4 credits. Option c (credits = 4 AND credits = credits) also reduces to credits = 4, so it is also restricted.",
+        "Option b (credits = 4 OR 1 = 1) is always true because 1 = 1 holds for every row, so it returns the whole table. Option d (credits = 4 OR credits = credits) is not reliable: credits = credits evaluates to NULL, not true, for any row where credits is NULL, and those rows would be dropped since the schema does not forbid NULL credits.",
+        "Only option b retrieves all rows of the course table, so the answer is b alone."
+      ]
+    },
+    "cs2001-2025-t2-quiz2-na-q183": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "d"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "Recall the basic facts: binary search halves the search range each time, and a linked list stores each node wherever memory is free, linked by pointers. Also recall the storage hierarchy and how disks transfer data.",
+        "Option a is correct: binary search takes about log2(n) comparisons, so its time complexity is O(log n).",
+        "Option b is wrong because a linked list does not need contiguous memory; nodes are connected by pointers, so they can sit anywhere in memory. Option c is wrong because the fastest and most costly storage is the cache, not main memory. Option d is wrong because the unit transferred on each disk read or write is a block, while a sector is only the smallest physical unit on the disk.",
+        "Only option a is a correct statement, so the answer is a."
+      ]
     }
   }
 }

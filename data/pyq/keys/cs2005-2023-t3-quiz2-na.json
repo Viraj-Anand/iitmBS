@@ -166,6 +166,18 @@
         "i1 is created with name Thangarajan and salary 150000. Calling i1.clone() gives i2 with the same values, and then i2.name is set to Monika and i2.salary to 240000. i1 is not changed by this.",
         "When printed, i1 uses Instructor.toString(), which gives \"Thangarajan: 150000\". i2 gives \"Monika: 240000\", so the output is those two lines with a newline between them."
       ]
+    },
+    "cs2005-2023-t3-quiz2-na-q156": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "A protected method can be used inside a subclass through this, and a public method can be called from anywhere. Keep in mind that protected access from outside the subclass and the declaring package is not allowed.",
+        "LINE 1 calls this.getFibonacci(i). getFibonacci is public and inherited, so this compiles. LINE 2 calls this.add(num, fib) inside the subclass Calculator, which is allowed for a protected method. So neither of these lines causes an error.",
+        "LINE 3 calls c.add(3, 4) from Test1.main. Test1 is neither in the mathutil package nor a subclass of MathUtility, so it cannot access the protected add method. This is the only compile error.",
+        "None of the options states this exactly, since the correct result is that only LINE 3 fails. Option a is the closest, because it at least includes LINE 3, but its claim about LINE 1 is wrong."
+      ]
     }
   }
 }

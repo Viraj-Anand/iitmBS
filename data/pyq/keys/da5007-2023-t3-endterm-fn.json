@@ -251,6 +251,43 @@
         "Expected SARSA is also on-policy: its target averages Q(s', a') over the actions weighted by the current policy's probabilities, so it still evaluates the policy being followed. Q-Learning, DQN and Double DQN are off-policy because their targets use a max over next actions, which is the greedy policy rather than the one being followed.",
         "So the on-policy algorithms in the list are SARSA (option a) and Expected SARSA (option b). Option f is false because at least two options are on-policy."
       ]
+    },
+    "da5007-2023-t3-endterm-fn-q138": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "The output layer of a DQN produces Q values, and the choice of output activation should match the range of values the Q function can take.",
+        "Sigmoid squashes its output into (0, 1), and ReLU outputs only values from 0 upward. Since a Q value can be any real number, including negative values and values above 1, neither activation can represent it correctly.",
+        "Option a is wrong because backpropagation works through non-linear activations, so the problem is not trainability but the restricted output range. Option b is wrong because ReLU cannot output negative Q values, and those are possible.",
+        "So the correct choice is option c: we cannot use either ReLU or sigmoid, because the Q value could be any real number."
+      ]
+    },
+    "da5007-2023-t3-endterm-fn-q132": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "optionIds": [
+        "a",
+        "c",
+        "d"
+      ],
+      "steps": [
+        "Policy search methods optimise the policy directly, mapping observations to actions, rather than first learning a value function. Their advantages are that the policy can be a simpler object to represent, that they handle continuous action spaces naturally, and that they can work from observations when the state is only partially observable.",
+        "Option a is correct: a policy is often a simpler description of good behaviour than a full value function over states. Option c is correct: with continuous actions, there is no need to maximise over actions at every step, so policy search works better than value-based methods there.",
+        "Option d is correct: because the policy acts on observations, policy search is more robust to partial observability than value-based methods that rely on estimating values of underlying states.",
+        "Option b is wrong: policy gradient methods typically have high-variance updates and converge only to a local optimum, so they do not generally converge better than function approximation based methods. Option e is therefore wrong as well, since a, c and d are valid advantages."
+      ]
     }
   }
 }

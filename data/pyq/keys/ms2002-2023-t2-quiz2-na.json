@@ -154,6 +154,51 @@
         "X4 = 13438.61805 / 18 = 746.59 (rounded to two decimals). As a check, the square root of 746.59 is about 27.32, which matches the Standard Error of 27.32379716.",
         "So the value of X4 is 746.59."
       ]
+    },
+    "ms2002-2023-t2-quiz2-na-q216": {
+      "model": "claude-haiku-5-5",
+      "value": "0.675",
+      "steps": [
+        "For a constant elasticity demand curve, Q = A × P^(-e), so the log-log relation ln(Q2/Q1) = -e × ln(P2/P1) holds exactly. The elasticity is therefore e = ln(Q1/Q2) / ln(P2/P1) in magnitude, with the sign taken as negative for a downward-sloping demand curve.",
+        "For this question, ln(Q2/Q1) = ln(1500/2400) = ln(0.625), which is about -0.4700. Also ln(P2/P1) = ln(200/100) = ln(2), which is about 0.6931.",
+        "Dividing gives -0.4700 / 0.6931, which is about -0.678. So the elasticity is -0.678, a magnitude of about 0.678.",
+        "Rounded to two decimal places, the elasticity is -0.68 (magnitude 0.68). The tempting arc-elasticity shortcut would give about -0.69, but the constant elasticity curve calls for the log formula, so the answer is 0.68 in magnitude."
+      ]
+    },
+    "ms2002-2023-t2-quiz2-na-q219": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b",
+        "c"
+      ],
+      "optionIds": [
+        "a",
+        "c"
+      ],
+      "steps": [
+        "Recall what logistic regression models: it estimates the probability that a binary (yes/no) outcome occurs, using the log-odds of that event as a linear function of the predictors.",
+        "Option a, predicting binary outcomes, is a core application: the model outputs a probability for one of two classes, such as default or no default.",
+        "Option c, predicting the odds of a specific event occurring, is also a core application: the exponentiated coefficients give odds ratios, and the model's output is the log-odds of the event.",
+        "Option b, predicting a multi-class output, is not the standard application. Basic logistic regression handles only two classes, and multi-class problems need an extension such as multinomial logistic regression, so it is not selected here. The answer is options a and c."
+      ]
+    },
+    "ms2002-2023-t2-quiz2-na-q210": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "Latent demand is demand that exists in the market but cannot be served, because the price the firm would ideally charge is blocked by a ceiling. It is the area under the demand-response curve that is left unrealised for that reason.",
+        "Option a is wrong: lowering price below the optimal price adds quantity sold, but that is extra realised sales at a lower margin, not unmet demand. Option b is wrong: raising price beyond the optimal price reduces quantity, which is lost sales rather than latent demand.",
+        "Option d is wrong for the same reason: a quantity below the optimal quantity is a shortfall in sales, not demand that exists but goes unserved.",
+        "Option c is right: when the optimal price lies above the maximum price that can be offered, the curve area between the capped price and the optimal price is demand that exists but cannot be captured, which is latent demand."
+      ]
     }
   }
 }

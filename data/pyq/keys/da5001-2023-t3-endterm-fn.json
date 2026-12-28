@@ -197,6 +197,102 @@
         "In options a, c and d, the pandas_udf is applied to predict (directly or as pandas_udf(predict, schema)), so imagenet_model_udf() returns a valid UDF that can be called on col(\"content\"). In option b, the @pandas_udf decorator sits on the outer imagenet_model_udf instead, so imagenet_model_udf() returns a Column rather than a callable UDF.",
         "Because of this, imagenet = imagenet_model_udf() is a Column object in option b, and the next line imagenet(col(\"content\")) tries to call a Column, which raises a TypeError when the code runs. The other three options build a proper pandas UDF and do not fail in this way, so option b is the snippet that gives a runtime error."
       ]
+    },
+    "da5001-2023-t3-endterm-fn-q30": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "d"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "The constraints are: lower the cost of the pipeline, keep recall (so false negatives do not increase), and keep execution time close to the current roughly 3 seconds per image. Any option must be checked against all three.",
+        "Option a swaps in a different pre-compressed PyTorch model. Its recall is not guaranteed to match the best-recall model, so it risks more false negatives and is not verified against the current recall.",
+        "Option c only removes the Spark Streaming framework and keeps the same GPU machine, so the hardware cost is unchanged. Option d moves to CPUs and trains a new pipeline, which discards the proven high-recall model and gives no guarantee on recall or on the 10-20% timing window.",
+        "Option b compresses the best-recall model just enough to fit the time budget and then measures its recall. This cuts cost while keeping the recall-based check on false negatives, so it is the best option."
+      ]
+    },
+    "da5001-2023-t3-endterm-fn-q24": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c"
+      ],
+      "optionIds": [
+        "e"
+      ],
+      "steps": [
+        "In Kafka, a topic's partitions are the unit of parallelism: producers write to partitions and consumers read from them in parallel, so throughput is limited by how many partitions can be spread across brokers. Try the cheapest change that adds parallelism before buying hardware.",
+        "The topic has only 10 partitions spread over 2 brokers, so there is room to add parallelism without new machines. Adding partitions to this existing topic is a single administrator command, and the producers spread records across the new partitions without any change to the streaming application.",
+        "Options a and c only add disks or memory to brokers that already exist, which does not increase the number of partitions being served in parallel, and they still cost money. Option b adds brokers, which is the most expensive route and is not needed as a first step.",
+        "Option d means building more topics and rewriting the application to route data to them, which costs developer effort and splits the data across topics unnecessarily. Doubling the partitions of the single topic from 10 to 20 is the cheapest first step, so the answer is option e."
+      ]
+    },
+    "da5001-2023-t3-endterm-fn-q38": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "A producer callback is a function that runs when a send finishes, so the question is which callback name is meant for the success case. The options come in success and failure pairs, and the one that names the success case directly is the answer.",
+        "The code creates a KafkaProducer connected to localhost:9092, and its send results are handled through callbacks. A success callback runs only when the broker acknowledges the message, while a failure callback runs when the send errors.",
+        "on_failure and on_completion are not the right choice: on_failure handles errors, and on_completion is a generic hook that fires on both outcomes rather than only on success. on_acknowledge describes the broker's action, not the callback name.",
+        "on_success is the callback that handles successful message sends, paired with on_failure for errors."
+      ]
+    },
+    "da5001-2023-t3-endterm-fn-q44": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "d"
+      ],
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "The batch job runs once a day, so the fix is to make the processing continuous: use a streaming pipeline with a 5-minute window, a fully managed service the business leader can control, and a messaging source that delivers each incoming file as an event.",
+        "Option a is wrong because running the same batch code every 5 minutes still needs the developer to change the schedule or code for any new window, and it does not give a true streaming window. Option b is wrong because it keeps Dataproc, which needs cluster management, and the window size stays hard-coded in the Spark code.",
+        "Option d is close, but it reads the per-minute files straight from GCS. It does not set up an event-driven source, so the streaming pipeline has no clean arrival signal to react to.",
+        "Option c is best. A Cloud Function turns each per-minute file arriving in GCS into a Pub/Sub message, Pub/Sub feeds a streaming job with a 5-minute window, and Dataflow runs it as a managed service, so the leader can manage execution and change the window without involving us."
+      ]
+    },
+    "da5001-2023-t3-endterm-fn-q25": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "e"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "The key idea is that the ETL's business time (when the weekly sum must run, relative to the week's end) is defined in local time, so a change in time zone and weekend pattern shifts it, while the underlying events (daily sales records) do not change.",
+        "After the move to India, the week runs Monday to Friday and the weekend is Saturday and Sunday, so leadership's 9AM report moves to Monday morning India time. The weekly sum therefore needs to run at Monday 3AM India time instead of Sunday 3AM Middle East time, and the 8AM pipeline schedule shifts with it.",
+        "Option a is the only one that makes this adjustment. Option c is wrong because it ignores the change in the week definition and the reporting day, and option b overstates it, since the pipeline only needs a time change, not a rewrite. Options d and e are wrong because the event (end of week, daily sales events) stays the same, and the business time does change."
+      ]
+    },
+    "da5001-2023-t3-endterm-fn-q43": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b"
+      ],
+      "optionIds": [
+        "b",
+        "c"
+      ],
+      "steps": [
+        "The job runs once a minute but takes over 10 minutes, so the goal is to cut the shuffle and join work in each micro-batch rather than change the processing model. Broadcasting a small static lookup table and aggregating before a join both reduce data movement.",
+        "Option about broadcasting the pages DataFrame helps: pages is a small reference table, so broadcasting it sends one copy to each executor and avoids shuffling the large clicks stream for the join.",
+        "Option that groups clicks by pageId and counts before joining with pages also helps: the stream is reduced to one row per page before the join, so far less data is shuffled. Selecting pagename and count gives the same result as the original when each pageId maps to one page name.",
+        "Converting to a batch job on a cron schedule is not the right fix, since streaming does not carry a large inherent overhead here; the slowness comes from the join and aggregation work itself. Reversing the join order to pages.join(clicks) and then grouping by pageName just repeats the same shuffle-heavy plan, so it gives no real gain. Therefore the correct options are the broadcast option and the pre-aggregate-then-join option."
+      ]
     }
   }
 }

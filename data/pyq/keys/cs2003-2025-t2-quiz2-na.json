@@ -175,6 +175,25 @@
         "The size must be an integer and the colour a string placed in that order. So the URL should look like /text/size/20/red, which gives size 20 and colour red. The output then shows the text in red with a 20px font.",
         "The URL http://127.0.0.1:5000/text/size/20/red is the only option that follows this path pattern. The options with ?text=...&size=... or ?size=...&text=... use query strings that the route does not read, and /text/size/red/20 would fail the int converter for size."
       ]
+    },
+    "cs2003-2025-t2-quiz2-na-q50": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b"
+      ],
+      "optionIds": [
+        "a",
+        "b",
+        "d"
+      ],
+      "steps": [
+        "Flask-SQLAlchemy models expose a query property (GlassRepair.query), and db.session.query(GlassRepair) also works. Subtracting two Python date objects gives a timedelta, whose .days attribute is the number of days between them.",
+        "Since broken_at and fixed_at are db.Date columns, r.fixed_at - r.broken_at is a timedelta, so (r.fixed_at - r.broken_at).days gives the correct integer. Option a does this directly on GlassRepair.query.all(), and option b does the same inside a loop with a delta variable, so both return the (id, days) pairs.",
+        "Option d also works: it takes the integer .days, wraps it in timedelta(days=...), and reads .days again, which just returns the same integer, so it is roundabout but correct.",
+        "Option c fails because GlassRepair.query is a Query object and cannot be called with column arguments; the query is not built that way, so it raises an error. The correct answers are a, b and d."
+      ]
     }
   }
 }

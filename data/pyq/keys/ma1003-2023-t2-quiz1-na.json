@@ -145,6 +145,16 @@
         "Option c, x = 1, does not contain (0,0), so it is not closed under scalar multiplication and fails. Option d solves to the single point x = y = 1/5, which does not contain the origin, so it fails.",
         "The subsets that are vector spaces are V1 (option a) and V2 (option b)."
       ]
+    },
+    "ma1003-2023-t2-quiz1-na-q8": {
+      "model": "claude-haiku-5-5",
+      "value": "9",
+      "steps": [
+        "A system Ax = b has infinitely many solutions exactly when rank(A) = rank([A|b]) < 3, the number of unknowns. So we row reduce the coefficient matrix and find when its rank drops below 3.",
+        "Row reduce A: R2 - R1 gives [0 1 1], R3 - R1 gives [0 2 α-3], and then R3 - 2R2 gives [0 0 α-5]. So rank(A) is 2 when α = 5, and 3 otherwise. Hence α must equal 5.",
+        "With α = 5, row reduce the augmented matrix [1 1 3 | 2; 1 2 4 | 3; 1 3 5 | β]. The same operations give last row [0 0 0 | β-4], so the system is consistent only when β = 4.",
+        "With α = 5 and β = 4 the rank of both matrices is 2, so there are infinitely many solutions. Therefore α + β = 5 + 4 = 9."
+      ]
     }
   }
 }

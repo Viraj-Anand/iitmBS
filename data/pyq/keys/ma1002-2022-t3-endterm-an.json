@@ -124,6 +124,30 @@
         "Setting E(X) = 2 gives 0.1·x2 + 1.8 = 2, so 0.1·x2 = 0.2 and x2 = 2. Check: P(0)=0.3, P(2)=0.1, P(3)=0.6, and E(X) = 0 + 0.2 + 1.8 = 2.",
         "So the required value is x2 = 2."
       ]
+    },
+    "ma1002-2022-t3-endterm-an-q160": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "Sort the original data: 12, 15, 17, 19, 21 (n = 5). The 50th percentile (median) of the old data is 17. Adding 4 to every observation gives the new data 16, 19, 21, 23, 25.",
+        "Using the percentile rule for ungrouped data, compute np/100. For the 75th percentile of the new data, 5 x 0.75 = 3.75, which is not a whole number, so take the next whole position, the 4th value.",
+        "The 4th value of the new sorted data 16, 19, 21, 23, 25 is 23, so the 75th percentile of the new data is 23.",
+        "The required difference is 23 - 17 = 6, which is option b."
+      ]
+    },
+    "ma1002-2022-t3-endterm-an-q163": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "0.607",
+      "value": "0.607",
+      "steps": [
+        "The battery life is exponential with mean 100 hours, so the rate is 1/100 and the survival function is P(T > t) = e^(-t/100). The exponential distribution is memoryless, so P(T > a + b | T > a) = P(T > b).",
+        "The machine has already run 40 hours, and the deal needs 50 more hours of running without a battery replacement, so the total life needed is 90 hours. The required probability is P(T > 90 | T > 40).",
+        "By memorylessness, P(T > 90 | T > 40) = P(T > 50) = e^(-50/100) = e^(-0.5).",
+        "Using e = 2.718, e^(-0.5) = 1/sqrt(2.718) ≈ 1/1.64867 ≈ 0.60655, which rounds to 0.607."
+      ]
     }
   }
 }

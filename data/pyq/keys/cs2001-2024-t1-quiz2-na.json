@@ -160,6 +160,24 @@
         "The second option still keeps Team_Name in Races, which depends only on Driver_ID, so a partial dependency survives. The third option loses Team_Name and Race information and is lossy. The fourth option ties Driver_Name to Team_Name, which is not a valid dependency, so it is also wrong.",
         "The decomposition that achieves 2NF is option a: Drivers (Driver_ID, Driver_Name), Races (Driver_ID, Race, Points) and Teams (Driver_ID, Team_Name, Team_Budget)."
       ]
+    },
+    "cs2001-2024-t1-quiz2-na-q96": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "c"
+      ],
+      "optionIds": [
+        "b",
+        "d"
+      ],
+      "steps": [
+        "A functional dependency X -> Y holds only if any two tuples that agree on X also agree on Y, so a constant column makes every dependency that starts from it a strong requirement.",
+        "Since marks is the same for every student, name -> marks and roll_no -> marks always hold, because the right side is constant and so can never differ between two tuples.",
+        "With marks constant, marks -> roll_no would force every student to have the same roll number, which is impossible for distinct students. Likewise, marks -> name would force every student to have the same name, which cannot be guaranteed.",
+        "So the dependencies that cannot be held in the student table are marks -> roll_no (option b) and marks -> name (option d)."
+      ]
     }
   }
 }

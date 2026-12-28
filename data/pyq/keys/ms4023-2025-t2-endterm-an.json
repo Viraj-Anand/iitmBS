@@ -299,6 +299,28 @@
         "Without y, the best allocation is x in slot a (10 x 3 = 30) and z in slot b (5 x 1 = 5), so the others get 35. With y in place, the others (x and z) get only x's 30 in slot a, since z gets nothing. The harm y causes is 35 - 30 = 5, so the VCG price for slot b is 5 in total, which is 1 per click on the 5 clicks.",
         "So the VCG price for slot b is 5."
       ]
+    },
+    "ms4023-2025-t2-endterm-an-q378": {
+      "model": "claude-haiku-5-5",
+      "value": "200",
+      "steps": [
+        "The contested garment principle gives each creditor the part of the estate that the other creditor cannot claim, then splits the disputed remainder equally between them.",
+        "Here the estate is 500, and creditor 1 claims 400 while creditor 2 claims 300. Creditor 2's undisputed part is 500 minus creditor 1's claim of 400, which is 100. Creditor 1's undisputed part is 500 minus creditor 2's claim of 300, which is 200.",
+        "The disputed amount is 500 - 100 - 200 = 200, and it is split equally, so each creditor gets 100 of it. Creditor 2 therefore receives 100 + 100 = 200.",
+        "Check: creditor 1 gets 200 + 100 = 300, and 300 + 200 = 500, so the whole estate is distributed. Creditor 2 gets 200 units."
+      ]
+    },
+    "ms4023-2025-t2-endterm-an-q370": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "0.4025",
+      "value": "0.405",
+      "steps": [
+        "Use Bayes' theorem: the probability that item came from A given it is defective equals P(A) times P(defective given A), divided by the sum of P(machine) times P(defective given machine) over all three machines.",
+        "The prior probabilities are P(A) = 0.50, P(B) = 0.30, P(C) = 0.20, and the defect rates are 0.03, 0.04, 0.05 respectively.",
+        "The total probability of a defective item is 0.50 x 0.03 + 0.30 x 0.04 + 0.20 x 0.05 = 0.015 + 0.012 + 0.010 = 0.037.",
+        "So the probability that the defective item came from machine A is 0.015 / 0.037 = 15/37, which is about 0.405."
+      ]
     }
   }
 }

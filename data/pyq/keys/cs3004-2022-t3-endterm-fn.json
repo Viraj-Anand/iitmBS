@@ -198,6 +198,49 @@
         "Option a is false: RNNs can be stacked into several layers (deep or stacked RNNs), so having more than one hidden layer is possible. Option b is true: repeated multiplication by small factors makes gradients vanish over long sequences. Option c is also true: repeated multiplication by large factors makes gradients explode, which is why gradient clipping is used.",
         "Option d is false: ReLU's derivative is 1 for positive inputs, which helps, but the repeated multiplication by the recurrent weight matrix still causes vanishing or exploding gradients, so ReLU alone does not solve the problem. The correct options are b and c."
       ]
+    },
+    "cs3004-2022-t3-endterm-fn-q69": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a",
+        "c",
+        "d"
+      ],
+      "steps": [
+        "Recall the usual picture: high bias means underfitting, so the model is wrong on training data and on validation data, while high variance means overfitting, so the model fits training data well but generalises poorly.",
+        "Option a is correct: high bias gives high training error and high validation error, because the model is too simple to capture the pattern.",
+        "Option c is correct: high variance gives low training error and high validation error, because the model memorises the training samples. Option b is wrong because it says high variance gives high training error, which describes high bias instead.",
+        "Option d is correct: if the distribution is known and there is no noise, the true function can be used directly, so there is no estimation variance and no bias, and both can be zero."
+      ]
+    },
+    "cs3004-2022-t3-endterm-fn-q70": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c",
+        "d"
+      ],
+      "optionIds": [
+        "c",
+        "d"
+      ],
+      "steps": [
+        "Dropout as in Srivastava et al. treats p as the probability of keeping a unit, so with p = 0.75 each neuron is kept with probability 0.75 and dropped with probability 0.25 in each training iteration.",
+        "Under this convention, option c is correct: about 25% of neurons are dropped at each iteration. Option b is wrong because it swaps the two numbers, since 75% is the keep rate, not the drop rate.",
+        "Option a is wrong because dropout removes neurons, not weights, and only during training. At inference all neurons are active, and the outgoing weights are scaled by p, so option d (multiplication by p) is correct and option e (multiplication by 1 - p) is wrong.",
+        "Option f is wrong because dropout is routinely combined with other regularizers such as L2 weight decay, and it is compatible with SGD training. The correct statements are c and d."
+      ]
+    },
+    "cs3004-2022-t3-endterm-fn-q80": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "259648",
+      "value": "259648",
+      "steps": [
+        "A convolutional layer has one 3D filter per output channel, and each filter has (kernel height × kernel width × input depth) weights plus one bias. The number of output channels is 64, so the total is 64 × (13 × 13 × input depth + 1).",
+        "The input is written as 250 × 250 × 3 × 8, so the depth seen by each kernel is 3 × 8 = 24 channels. Each filter therefore has 13 × 13 × 24 = 4056 weights.",
+        "Adding the bias gives 4057 parameters per filter, and multiplying by the 64 filters gives 64 × 4057 = 259648 parameters in total."
+      ]
     }
   }
 }

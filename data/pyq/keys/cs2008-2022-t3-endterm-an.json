@@ -289,6 +289,22 @@
         "Statement 2 is FALSE. With warm_start=True, SGDClassifier keeps the coefficients learned in the previous fit call and starts the next fit from them, so repeated calls continue training and can give different results. The statement reverses this behaviour.",
         "So the first statement is correct and the second is incorrect, which matches option a."
       ]
+    },
+    "cs2008-2022-t3-endterm-an-q190": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "Recall that a decision tree splits a node by picking a feature and a rule for dividing the samples, and the number of children depends on the type of split used.",
+        "Option a is wrong because a split is not always binary; a categorical feature can give a multi-way split. Option b is wrong because the word \"always\" fails: a binary split is common for numerical features, so the child count is not always two or more.",
+        "Option d is wrong because a decision tree split depends only on the ordering of the numerical values, so rescaling the feature (its scale) does not change the chosen split.",
+        "Option c is correct: for a categorical feature, a multi-way split typically creates one child per category, so the number of new children depends on the cardinality (number of distinct values) of that feature."
+      ]
     }
   }
 }

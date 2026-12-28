@@ -163,6 +163,19 @@
         "P(X=0) = (3/10)(2/9) = 6/90 = 1/15, since both draws are dark. P(X=1) = 2 × (7/10)(3/9) = 42/90 = 7/15, since milk then dark or dark then milk. P(X=2) = (7/10)(6/9) = 42/90 = 7/15, since both draws are milk.",
         "The three probabilities add to 1/15 + 7/15 + 7/15 = 1, so they form a valid PMF. The option with 7/15 at X=0 and 1/15 at X=1 is wrong, and the options that omit X=0 or use 1/2 and 7/10 do not match these values. The PMF is the table with X=0, 1, 2 giving 1/15, 7/15, 7/15."
       ]
+    },
+    "ma1004-2023-t3-quiz1-na-q59": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "For x, y in {0, 1, 2}, the joint PMF is f(x, y) = (2x + y)/27, so each cell of the table is (2x + y)/27 with x as the column and y as the row.",
+        "Row Y = 0 gives (x = 0, 1, 2): 0/27, 2/27, 4/27. Row Y = 1 gives 1/27, 3/27, 5/27. Row Y = 2 gives 2/27, 4/27, 6/27.",
+        "Option a matches all nine cells exactly. The probabilities sum to 27/27 = 1, as they should.",
+        "Option b fails because its Y = 1 row is 2/27, 4/27, 6/27 instead of 1/27, 3/27, 5/27. Options c and d fail on several cells, for example c has 1/27 in the Y = 0, X = 1 cell where the formula gives 2/27.",
+        "The correct table is option a."
+      ]
     }
   }
 }

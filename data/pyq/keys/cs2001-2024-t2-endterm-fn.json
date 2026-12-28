@@ -202,6 +202,53 @@
         "The update setting E06 to Jainie happens before SP2, so it is kept. The delete of E02 and the update of E04 to Raina both happen after SP2, so they are undone.",
         "The table therefore has E01 Arthur, E02 Raina, E03 Meena, E04 Arthur and E06 Jainie. This is the table in the option where E02 is still present, E04 stays Arthur and E06 is Jainie, which is option a."
       ]
+    },
+    "cs2001-2024-t2-endterm-fn-q128": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "Read the participation markings in the diagram. The Reads relationship between Student and Book has plain lines and no arrowhead, so it is many-to-many, and the Student side is partial (no total-participation marking). The Writes relationship has a thick hollow arrow on the Author side, which marks total participation: every author must have written at least one book.",
+        "Option b is correct: since Student participation in Reads is partial, a student may exist who has read no book. Option a is wrong because the total participation on the Author side means every author has written at least one book.",
+        "Option d is wrong because Reads is many-to-many (no arrowhead toward Book), so a student can read many books. Option c is wrong because the arrowhead on the Writes relationship points to Author, meaning each book has one author, but an author can write many books, so the author is not limited to one book.",
+        "Only option b is correct."
+      ]
+    },
+    "cs2001-2024-t2-endterm-fn-q126": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "500",
+      "value": "100",
+      "steps": [
+        "Use the standard recovery idea: transactions with a commit record (T1 and T2) keep their writes, and the uncommitted transaction T0 (started, never committed, listed as active at checkpoint L) must be undone using its old values.",
+        "Redo the committed work: B becomes 300 (T1), D becomes 700 and C becomes 1000 (T2). The later write B 400 to 500 by T0 is also repeated during the redo pass.",
+        "Undo the loser T0 in reverse order of its log records: B 500 is restored to 400, C 600 is restored to 500, and A 200 is restored to 100.",
+        "So on disk A = 100, B = 400, C = 500, D = 700, giving (B+C)-(A+D) = (400+500)-(100+700) = 900-800 = 100."
+      ]
+    },
+    "cs2001-2024-t2-endterm-fn-q119": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "c",
+        "d"
+      ],
+      "optionIds": [
+        "a",
+        "d"
+      ],
+      "steps": [
+        "Conflict serializability is checked with a precedence graph: draw an edge Ti to Tj when an operation of Ti conflicts with a later operation of Tj (same item, at least one write, different transactions). The schedule is conflict serializable if this graph has no cycle. Two-phase locking needs every transaction to acquire all its locks before releasing any.",
+        "The conflicting pairs in S are: R1(A) before W3(A) gives T1 to T3; W1(C) before R3(C) gives T1 to T3; R3(B) before W2(B) gives T3 to T2. The two reads of B (R2(B) and R3(B)) do not conflict. The graph T1 to T3 to T2 has no cycle, so S is conflict serializable (serial order T1, T3, T2), which makes the statement that S is conflict serializable correct.",
+        "For 2PL, T2 must hold a lock on B from its read at position 2 and upgrade to an exclusive lock before W2(B). If it takes only a shared lock, T3 can also read B while T2 holds it, but T3 still holds its shared lock on B until it has obtained its later locks on C and A (before W3(A)), which is after W2(B). So T2 cannot get the exclusive lock in time. If T2 takes an exclusive lock early instead, R3(B) is blocked. So no 2PL locking can produce S, and it is not two-phase lockable.",
+        "Because the schedule is not two-phase lockable, it cannot be strict two-phase lockable either (strict 2PL is a special case of 2PL). Being conflict serializable does not imply being 2PL-lockable. So the correct options are that S cannot be two-phase lockable and that S is conflict serializable."
+      ]
     }
   }
 }

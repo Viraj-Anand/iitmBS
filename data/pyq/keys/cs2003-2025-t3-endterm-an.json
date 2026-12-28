@@ -354,6 +354,34 @@
         "Option a counts all 5 rows of Requests into a single total with no GROUP BY, so it gives one row instead of one per customer. Option c joins customers to services on c.id = s.id, which matches unrelated ids, and it does not use the Requests table at all. Option d lists each customer with a service_id but performs no counting.",
         "Option b joins Customers to Requests on c.id = r.customer_id and groups by c.name. This gives Rohan Sharma 2, Meera Iyer 1 and Arjun Patel 2, which is the correct count of service requests for each customer."
       ]
+    },
+    "cs2003-2025-t3-endterm-an-q19": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "A click handler can be attached in more than one way: by assigning a function to the element's onclick property, by calling addEventListener with the \"click\" event, or by writing an onclick attribute directly in the HTML.",
+        "The first option sets document.getElementById(\"myBtn\").onclick to a function that shows an alert. This is valid JavaScript and runs when the button is clicked, though it replaces any earlier onclick handler on that button.",
+        "The second option calls addEventListener(\"click\", function...) on the same button. This is the standard modern method and also runs the alert on click, and unlike the onclick property it can hold several listeners.",
+        "The third option puts onclick=\"alert('Clicked!')\" directly on the button tag. The browser runs that code on click, so it is also a valid way to attach a click listener.",
+        "Since all three options correctly attach a click handler to the button with id myBtn, the correct choice is d, All of these."
+      ]
+    },
+    "cs2003-2025-t3-endterm-an-q8": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "d"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "The groupby filter in Jinja2 groups items by the given attribute, but it only merges neighbouring items with the same value. It does not sort the list first unless you add the sort filter.",
+        "The products list is ordered Groceries (Rice), Electronics (Headphones), Groceries (Soap). Because the list is not sorted, groupby creates three separate groups in that order, not two.",
+        "So the rendered output is: Groceries with Rice costs 40, then Electronics with Headphones costs 300, then Groceries with Soap costs 10. This matches the first option."
+      ]
     }
   }
 }

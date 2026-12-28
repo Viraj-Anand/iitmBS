@@ -173,6 +173,17 @@
         "Option c is wrong: the round trip for 2000 km is 2 x 10 ms = 20 ms, not 50 ms. Option d: with a 20 ms round-trip latency and one request handled at a time, the rate is 1 / 0.02 s = 50 requests per second. The 1 KB response size does not change this latency-limited figure, so d is correct.",
         "Correct options are a, b and d. Option c is the only incorrect statement."
       ]
+    },
+    "cs2003-2025-t1-quiz1-na-q72": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "Text colour in CSS comes from the most specific rule that matches the element containing the text, and only falls back to inheritance when no rule matches that element directly.",
+        "The text sits inside an h3 element, and the stylesheet has a rule h3 { color: red; } that matches this h3 directly. So the h3 is red, and it does not inherit from its parent div.",
+        "The div rules (blue from div, yellow from #s1, green from .s2) only style the div itself. Their colours would reach the text only through inheritance, which the h3's own rule overrides, so the printed text is red."
+      ]
     }
   }
 }

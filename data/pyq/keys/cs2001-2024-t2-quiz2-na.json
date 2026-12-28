@@ -159,6 +159,22 @@
         "Option d splits the data into Employee(Emp_ID, Associate_Name), Projects(Project_ID, Project_Name), Departments(Department_ID, Department_Name, Project_ID) and Salary(Department_ID, Emp_ID, Salary). Each table's determinant is its key: Emp_ID, Project_ID, Department_ID and (Department_ID, Emp_ID) respectively, so every table is in BCNF.",
         "Option d is the correct answer."
       ]
+    },
+    "cs2001-2024-t2-quiz2-na-q3": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "d"
+      ],
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "Find the candidate keys of D first: the closure of R is {P, Q, R, S}, and the same holds for P, Q and S, so each single attribute is a candidate key and every attribute is prime.",
+        "Any subschema D1 or D2 keeps the cycle of dependencies, since the projected FDs still link each of its attributes to the others. For example, {P, Q, R} gets P to Q, Q to R and R to P, so each single attribute there is again a key.",
+        "So every attribute of D1 and D2 is prime and every dependency has a superkey on its left side. Neither schema has a partial or transitive dependency, so both are in BCNF, and therefore in both 2NF and 3NF.",
+        "The condition that D1 and D2 share an attribute plays no part in this, so the answer is that D1 and D2 are in both 2NF and 3NF."
+      ]
     }
   }
 }

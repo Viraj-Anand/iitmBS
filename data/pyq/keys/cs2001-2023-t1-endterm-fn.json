@@ -264,6 +264,39 @@
         "Conversely, any set containing Y and at least one of W or X is a super key. For example, {W, Y} gives W+ = {W, V, X, U}, and with Y we get Z too, so the closure is everything. Similarly {X, Y} gives X+ = {X, W, V, U}, plus Y and Z.",
         "So a super key is Y, plus a non-empty subset of {W, X} (3 choices), plus any subset of the free attributes {U, V, Z} (2^3 = 8 choices). The total is 3 x 8 = 24."
       ]
+    },
+    "cs2001-2023-t1-endterm-fn-q334": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "d"
+      ],
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "Recall the backup types: an incremental backup stores only files changed since the last backup of any kind, while a differential backup stores files changed since the last full backup. A full backup stores everything.",
+        "Backup x holds only D. D is the file that changed after the incremental backup, so x records changes since the last backup, which makes it incremental. If x were differential, it would also have to contain B and C, which were changed since the full backup.",
+        "Backup z holds E, F, G and H, which are all the changes since the full backup y (E was already in the incremental, and F, G, H came after it). So z is a differential backup, not a full backup. The diagram does not show the contents of y, so nothing forces y to be ABCD.",
+        "So the only correct statement is that x should be an incremental backup."
+      ]
+    },
+    "cs2001-2023-t1-endterm-fn-q324": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "d"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "Reverse the list first: 96, 2, 74, 56, 25, 34, 12, 45, 20. With early (proactive) splitting, any 4-key node met on the way down is split before the key is inserted, so the middle key moves up into the parent.",
+        "After inserting 96, 2, 74 the root is [2, 74, 96]. Inserting 56 splits it, so 74 becomes the root with children [2] and [56, 96]. Inserting 25 and 34 gives [2, 25, 34] on the left.",
+        "Inserting 12 meets the full node [2, 25, 34] on the way down, so 25 moves up and the root becomes [25, 74]. Then 45 goes into [34, 45] and 20 goes into [2, 12, 20].",
+        "The final tree has root [25, 74] with leaves [2, 12, 20], [34, 45] and [56, 96]. So the internal node keys are 25 and 74. Option b contains both of these (plus 45, which is actually a leaf key), so it is the closest match, but no option lists exactly 25 and 74."
+      ]
     }
   }
 }

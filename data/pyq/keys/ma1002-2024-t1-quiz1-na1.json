@@ -149,6 +149,19 @@
         "In Figure Q.1, the Female bar has about 23% No and about 77% Yes, while the Male bar has about 25% No and about 75% Yes. The two row profiles are nearly identical, so the willingness split does not depend on gender.",
         "Therefore the chart shows no association between Gender and Willingness, because the row relative frequencies are approximately the same. The option saying there is an association because the rows are the same is self-contradictory, and the two options saying the rows are different do not match the bars, which are almost equal."
       ]
+    },
+    "ma1002-2024-t1-quiz1-na1-q42": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a",
+        "d"
+      ],
+      "steps": [
+        "Check each percentage against the right base: a percentage of Polo shirts uses the Polo column total, and a percentage of Small shirts uses the Small row total. Association between size and style is tested with a chi-square test of independence.",
+        "Polo column total is 35 + 20 + 20 = 75, and the Medium Polo count is 20, so 20/75 = 26.67%. That makes the first option correct. For the Small row, the Small Print count is 40 out of a row total of 25 + 35 + 40 = 100, which is 40%, not 25%, so the second option is wrong (25% is the Button-down share).",
+        "The grand total is 300, with column totals 135, 75 and 90. Expected counts are 45, 25, 30 for each size row (since the row totals are all 100 and the column shares are 0.45, 0.25, 0.30). The chi-square sum is about 16.22 (Small) + 1.56 (Medium) + 9.33 (Large) = 27.11.",
+        "With 4 degrees of freedom the 5% critical value is 9.488, and 27.11 is far above it, so size and style are associated. The option stating an association is correct, and the option saying there is no association is wrong. Final answer: the Polo-Medium percentage option and the association option."
+      ]
     }
   }
 }

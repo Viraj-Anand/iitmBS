@@ -223,6 +223,20 @@
         "Guns N' Roses and Led Zeppelin both start with 100, so they share a bucket. Iron Maiden (0111...) splits the 01 bucket to depth 3, giving 010 Pantera and 011 Black Sabbath and Iron Maiden. Slipknot (0100...) joins Pantera in the 010 bucket.",
         "The final distribution is: Pink Floyd and Dream Theater together; Black Sabbath and Iron Maiden together; Opeth alone; Guns N' Roses and Led Zeppelin together; Aerosmith alone; Pantera and Slipknot together. This matches option c, which is the only option with this grouping. Its bucket labels for the Black Sabbath bucket and Aerosmith bucket look inconsistent with the depths reached, and option c also has a typo ('Back Sabbath'), so the grouping is the deciding factor."
       ]
+    },
+    "cs2001-2025-t2-endterm-fn-q10": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a",
+        "b",
+        "c"
+      ],
+      "steps": [
+        "Check each option using the standard tests: lossless join (the common attribute B must functionally determine all of R1 or all of R2), dependency preservation (every FD must be enforceable inside R1 or R2), and normal forms (every FD's left side must be a superkey in that relation, or the right side must be prime for 3NF).",
+        "Lossless: R1 and R2 share only B. B+ = {B, D, E, F} under the given FDs, which is all of R2, so B determines R2 and the decomposition is lossless. Dependency preservation: every given FD (B→DE, E→F, D→E, D→B, F→BD) has both sides inside R2 = {B, D, E, F}, so all are preserved.",
+        "Normal forms: R1 = {A, B, C} has no nontrivial FDs of its own, and its only key is ABC (A and C never appear on a right side, and BC+ misses A), so R1 is in BCNF and therefore 3NF. R2 has keys B, D and F, but E→F has a left side E that is not a superkey (E+ = {E, F}), so R2 is not in BCNF.",
+        "The correct options are a (dependency preserving), b (lossless) and c (R1 is in 3NF). Option d is false because R2 violates BCNF through E→F."
+      ]
     }
   }
 }

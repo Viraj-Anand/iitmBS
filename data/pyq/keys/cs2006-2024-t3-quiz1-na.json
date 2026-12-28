@@ -169,6 +169,28 @@
         "With filterActive set to true, the computed property runs this.items.filter((item) => item.id !== 2). This removes the object with id 2, which is Item 2, and keeps the objects with id 1 and id 3.",
         "The v-for renders the remaining items in order, so the ul shows Item 1 and Item 3. The answer is option a."
       ]
+    },
+    "cs2006-2024-t3-quiz1-na-q153": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "A regular method called on an object sets this to that object, and an arrow function takes its this from the enclosing function rather than from how it is later called.",
+        "Here person.talk() runs talk with this equal to person. The body of talk is return () => ..., so talk returns an arrow function, and talkReturn holds that function rather than a string.",
+        "The arrow function was created inside talk, so its this is person. When console.log(talkReturn()) calls it, this.name is 'Jeremy', giving the text Jeremy says Hello!. The global var name = 'Taylor' is never used, so the answer is the option Jeremy says Hello!."
+      ]
+    },
+    "cs2006-2024-t3-quiz1-na-q152": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "The mapped array gets a rank from the mapping object, and the sort is ascending by rank, so the smallest rank prints first. Object keys are strings, but JavaScript converts a numeric id like 1 to the key \"1\" when you look it up.",
+        "Looking up each id gives grape (id 1) rank 4, apple (id 2) rank 3, orange (id 3) rank 2, and banana (id 4) rank 1.",
+        "Sorting by rank ascending gives banana (1), orange (2), apple (3), grape (4), and the final map prints these names in that order. The output is banana, orange, apple, grape, which is option c."
+      ]
     }
   }
 }

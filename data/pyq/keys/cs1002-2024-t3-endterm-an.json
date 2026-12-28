@@ -203,6 +203,38 @@
         "Option a stops at range(11), which ends at 10, so 11 is never reached and 1331 is missing. Option c uses range(10) with x % 2 == 0, which picks even numbers starting from 0, giving the wrong values. Option d uses range(3, 12, 2), which starts at 3 and drops 1, so the first cube 1 is missing.",
         "The correct options are b and e, since both produce exactly [1, 27, 125, 343, 729, 1331]."
       ]
+    },
+    "cs1002-2024-t3-endterm-an-q2": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "The page is a 'Useful Data' attachment: it explains example code blocks, how range works, the // operator and how SAT answers should be entered, so it is there to help the student while answering the questions.",
+        "Option a only says that the Useful Data section appears above. That is a plain fact about where the text sits and does not describe what the attachment is for.",
+        "Option b says the attachment is only a reference and is not itself evaluated. That matches the purpose of the page, which supplies background information rather than asking the student to answer anything, so b is the correct choice."
+      ]
+    },
+    "cs1002-2024-t3-endterm-an-q20": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "The function returns True only when questions_left is 0, and questions_left comes from find_this, which returns the count it was given (it adds 1 once for each step down to 0). So True requires total_questions minus len(questions_answered) to equal exactly 0, that is, the total must equal the number of answered questions.",
+        "Option b: 10 total and a list of 10 answered questions gives 10 - 10 = 0, so find_this(0) returns 0, questions_left is 0, and the function returns True.",
+        "Option c (10 total, 9 answered) leaves 1 question and returns False. Option d (8 total, 7 answered) also leaves 1 and returns False. Option a (5 total, 6 answered) gives -1, which never reaches 0 in find_this, so the recursion never stops and it does not return True.",
+        "The only set of arguments that makes the function return True is option b: 10, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]."
+      ]
     }
   }
 }

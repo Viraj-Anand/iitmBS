@@ -223,6 +223,21 @@
         "The differences are 3.0 - 2.5 = 0.5, -0.5 - 0.0 = -0.5, 2.0 - 2.0 = 0.0 and 7.0 - 8.0 = -1.0. Their squares are 0.25, 0.25, 0.0 and 1.0, which sum to 1.5, so the true MSE is 1.5 / 4 = 0.375.",
         "Option a takes absolute values, so it computes Mean Absolute Error (0.5), not MSE. Option d sums without dividing by the count, giving 1.5, not 2.5. Options b and c use the correct squared-difference mean, but both print 0.625 when the value is 0.375. So no option shows the correct result; option b is the correct implementation, and its printed output should be 0.375."
       ]
+    },
+    "da5013-2024-t3-endterm-an-q242": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "d"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "A super-resolution generator must actually enlarge the image, so it needs an upsampling stage, typically a Conv2d that expands channels followed by nn.PixelShuffle, which trades channels for spatial size. Options b and c have no PixelShuffle or other upscaling, so their output stays the same size as the input and they cannot be super-resolution generators.",
+        "In option a, the first 9x9 conv (3 to 64 channels, padding 4) keeps the height and width, then the 3x3 conv expands 64 to 256 channels. PixelShuffle(2) turns 256 channels into 64 channels with twice the height and width, and the final 3x3 conv maps 64 back to 3 colour channels. The channel counts line up at every layer, so the network runs and gives a 2x larger RGB output.",
+        "Option d follows the same upsampling pattern but adds a separate refine block (a 3x3 conv on 3 channels followed by Tanh) that is not part of the standard SRGAN generator. Option a is the clean SRGAN-style generator: a large initial conv, ReLU, a PixelShuffle upsampling block, and a final conv to RGB."
+      ]
     }
   }
 }

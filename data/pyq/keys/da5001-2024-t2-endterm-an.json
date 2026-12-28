@@ -75,33 +75,49 @@
       ]
     },
     "da5001-2024-t2-endterm-an-q179": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "d"
+      ],
       "optionIds": [
         "c"
       ],
       "steps": [
-        "She must change the window later without a developer.",
-        "Land files on Pub/Sub and run a 5-minute window on Dataflow.",
-        "That PaaS path is c."
+        "The requirement is near-real-time totals refreshed every 5 minutes, with the window adjustable by the business user without developer help. That calls for a streaming design with a managed, event-driven ingestion path rather than a batch job re-run on a schedule.",
+        "Changing only the schedule (option a) still leaves a batch job that needs a developer to change, and the files arrive as standalone objects, so a true stream is needed. Keeping Dataproc and just switching to Spark Streaming with a 5-minute window (option b) does not give the business leader a managed way to run and adjust the job.",
+        "Option d reads the GCS files directly into a streaming job on Dataflow with no event-based feed, so it is less robust for continuous per-minute file arrivals. Option c is the only choice that routes each arriving file into Pub/Sub, uses a 5-minute streaming window, runs on the managed Dataflow service, and lets the business leader manage the execution herself.",
+        "Therefore option c is the best answer."
       ]
     },
     "da5001-2024-t2-endterm-an-q180": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c"
+      ],
       "optionIds": [
         "e"
       ],
       "steps": [
-        "Kafka fan-out follows partition count.",
-        "Doubling partitions is an admin change with no new hardware or app rewrite.",
-        "That cheapest first try is e."
+        "In Kafka, throughput scales through partitions: each partition can be written to and read from in parallel, and partitions are spread across the brokers. So the first lever to pull is the partition count, before buying hardware.",
+        "The topic already has 10 partitions on a 2-broker cluster. Adding disks (a), memory (c) or brokers (b) all cost hardware money, and rerouting data into new topics (d) needs application changes. None of these is the cheapest first step.",
+        "Doubling the topic's partitions to 20 is a configuration change done by an administrator. It needs no new hardware and no change to the streaming application, so it is the cheapest first option, which is option e."
       ]
     },
     "da5001-2024-t2-endterm-an-q181": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "e"
+      ],
       "optionIds": [
         "a"
       ],
       "steps": [
-        "Daily 1AM local stays; Indiaâ€™s week ends Sunday.",
-        "The weekly rollup therefore moves to Monday 3AM India time.",
-        "That business-time change is a."
+        "Separate the three notions of time in an ETL pipeline: event time (when a sale happens), business time (the logical period the result describes, such as which week it covers), and operational time (when the job actually runs). Only the business-time definition decides which records get summed.",
+        "Under the old setup the week ran Sunday to Thursday, so the weekly sum at Sunday 3AM Middle East time covered the previous Sunday to Thursday. After the move to India the week runs Monday to Friday, so the week now closes on Friday night and the sum must be taken at Monday 3AM India time.",
+        "Event time (individual sales timestamps) and the daily 1AM computation do not depend on the weekday definition, so they stay as they are. The only thing that changes is the business time attached to the final weekly sum, which must move to Monday 3AM India time. The correct answer is therefore the first option: the business time for the final weekly sum changes to Monday 3AM India time instead of Sunday 3AM Middle East time."
       ]
     },
     "da5001-2024-t2-endterm-an-q182": {
@@ -145,13 +161,18 @@
       ]
     },
     "da5001-2024-t2-endterm-an-q186": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "d"
+      ],
       "optionIds": [
         "b"
       ],
       "steps": [
-        "Keep the best-recall model and compress it only until it still meets the SLA.",
-        "A random half-size PyTorch model or a CPU rewrite can hurt recall.",
-        "That is b."
+        "The goal is to cut cost while keeping the recall of the best model and staying close to its roughly 3 second per image latency. The usual way to do this is to shrink the model that already performs best (for example by pruning, quantization or distillation) and then check that recall has not dropped.",
+        "Option a swaps in a different pre-compressed model, but nothing guarantees it keeps the high recall of the current model, so it risks more false negatives. Option c only removes Spark overhead while still running on the same expensive GPU, so it does not significantly reduce cost. Option d moves to CPUs and retrains from scratch, which means losing the proven recall and likely missing the latency target.",
+        "Option b compresses the highest recall model just enough to meet the time budget and then measures recall on the same evaluation data. This directly targets the cost and latency goals while keeping false negatives under control, because recall is verified rather than assumed."
       ]
     },
     "da5001-2024-t2-endterm-an-q188": {

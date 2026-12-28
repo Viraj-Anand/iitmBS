@@ -158,6 +158,17 @@
         "For n2: 25/n2 = 0.0417 gives n2 = 25/0.0417, which is about 599.5, so n2 is approximately 600 (the value 0.0417 is a rounded form of 1/24).",
         "The difference n2 - n1 is therefore approximately 600 - 400 = 200 (about 199.5 using the unrounded value)."
       ]
+    },
+    "ma1004-2023-t3-quiz2-na-q67": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "Recall that a Normal(μ, σ²) random variable has MGF exp(μλ + σ²λ²/2), and MGF of a sum of independent variables is the product of their MGFs.",
+        "Matching the given MGF e^(2λ²) with exp(σ²λ²/2) gives σ²/2 = 2, so X has mean 0 and variance 4, i.e. X ~ Normal(0, 4).",
+        "Since X1, X2, X3, X4 are i.i.d., their sum Y has mean 4×0 = 0 and variance 4×4 = 16, so Y ~ Normal(0, 16), which is the option with variance 16."
+      ]
     }
   }
 }

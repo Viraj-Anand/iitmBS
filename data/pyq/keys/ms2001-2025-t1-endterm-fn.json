@@ -208,6 +208,22 @@
         "Raising the approval cutoff of the credit score admits only applicants with stronger repayment records, which lowers the share of loans that default. Decreasing the cutoff, increasing approval limits, or giving more loans all bring in more risky borrowers and expand exposure, so losses would grow.",
         "Raising the interest rate is not a fix for losses: it makes repayment harder for borrowers and can push more of them into default. So the option that cuts losses is: Increase approval cutoff of credit score (option d)."
       ]
+    },
+    "ms2001-2025-t1-endterm-fn-q266": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "SUBTOTAL takes a function number that selects the calculation, such as SUM, AVERAGE, COUNT or MAX, so it is not limited to sums. Its key feature is that rows hidden by a filter are left out of the result.",
+        "Option a is wrong because SUBTOTAL is not limited to sums, and it does ignore filtered rows. Option c is wrong because the rows it skips are the ones hidden by filters, not the ones hidden manually.",
+        "Option d is wrong because SUBTOTAL only works on the visible rows of the range it is given, so hidden filtered rows do not count. Only option b describes SUBTOTAL correctly: it performs many calculations and ignores rows hidden by filters."
+      ]
     }
   }
 }

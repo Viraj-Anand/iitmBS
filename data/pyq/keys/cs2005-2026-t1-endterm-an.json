@@ -252,6 +252,20 @@
         "The prices are Pen 15.5, Notebook 82.3, Eraser 8.9 and Bag 75.0. Notebook (82.3) and Bag (75.0) satisfy the condition, so they go under true.",
         "Pen (15.5) and Eraser (8.9) fail the condition, so they go under false. Printing marksMap.get(false) gives [Pen, Eraser], since toString returns the name. This is option c."
       ]
+    },
+    "cs2005-2026-t1-endterm-an-q16": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a",
+        "b"
+      ],
+      "steps": [
+        "Track the size field: each adder adds 1000, and each remover subtracts 500 only when size is strictly greater than 500. Both methods are synchronized, so each print reflects one whole operation, and the outputs depend on the order in which the threads run.",
+        "Option a is impossible. Its third line says size = 1000 after an add, which would need the size to be 0 just before it. But the earlier operations (one add of 1000, then one remove of 500) leave size at 500, and size can never return to 0 after the first add, so the printed value would have to be 1500.",
+        "Option b is impossible. It shows sizes of -500 and -1000, but a remove only happens when size is greater than 500, so size can never go negative. Also, the 0 value cannot appear after an add.",
+        "Option c is possible. Two adds give 1000 then 2000, a remove gives 1500, and another remove gives 1000, which is a valid order of execution.",
+        "Option d is possible. An add gives 1000, a remove gives 500, an add gives 1500, and a remove gives 1000, which is also a valid order. So the answer is a and b, the two outputs that can never occur."
+      ]
     }
   }
 }

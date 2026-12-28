@@ -333,6 +333,25 @@
         "Option b is false because LLM usage is not automatically free for academic research, since providers still charge for usage unless a specific free tier or grant applies. Option d is false because more complex prompts and longer responses use more tokens and cost more, so cost is not fixed.",
         "The true statements are a and c."
       ]
+    },
+    "se2002-2025-t1-endterm-fn-q291": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b"
+      ],
+      "optionIds": [
+        "a",
+        "b",
+        "d"
+      ],
+      "steps": [
+        "Split the requirement into two parts: performing spatial operations such as buffering on geometries, and showing the results on an interactive map. Pick the libraries that cover each part.",
+        "Shapely provides geometry objects and operations, including buffer(), so it can compute buffers directly. GeoPandas builds on Shapely, offers buffer() on GeoDataFrames and GeoSeries, and can also draw interactive maps with explore().",
+        "Folium builds interactive Leaflet maps for displaying geographic data, so it fits the visualisation part. Matplotlib makes static plots and does not give an interactive map, so it is the one option that does not fit.",
+        "The suitable libraries are Geopandas, Folium and Shapely, which is options a, b and d."
+      ]
     }
   }
 }

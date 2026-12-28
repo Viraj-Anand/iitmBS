@@ -138,6 +138,35 @@
         "With val % 2 == 0, the value 4 is even so it becomes 4*2 = 8, the value 3 is odd so it becomes 3+5 = 8, and the value 2 is even so it becomes 2*2 = 4. The new output is ['OG', 8, 'TAC', 8, 4].",
         "Option a matches this new output exactly, so it is true. Option c is also true because 3 becomes 8 in the new output, although it was already 8 before the change. Option b is false because the output keeps 'OG' (the code reverses the upper-case string and never produces 'GO'), and option d is false because 4 now becomes 8, not 9."
       ]
+    },
+    "cs1002-2026-t2-quiz1-na-q2": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "This is a meta-question about the exam instructions, so the task is to check which option matches the note printed in the question itself.",
+        "The note says that for every NAT question the answer will always be an integer and not a float. That is a rule the student must follow when entering the answer, so it is not merely background.",
+        "Option b says the instructions are just for reference and not for evaluation. That is false, because the integer-format rule does affect how the answer is marked.",
+        "Option a says the instructions have been mentioned above. That is true, since the integer-format note appears right above the options, so the answer is a."
+      ]
+    },
+    "cs1002-2026-t2-quiz1-na-q7": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "Work out the characters of s by index: P(0) y(1) T(2) h(3) 0(4) n(5) 2(6) 0(7) 2(8) 6(9). Note that the fifth character is a zero, not the letter o, and the string has a capital T.",
+        "Option a checks whether \"Th\" appears as a substring. It does, at indices 2 and 3, so it evaluates to True.",
+        "Option b lowercases s to \"pyth0n2026\", which still contains a zero, so it cannot equal \"python2026\" and is False. Option c slices indices 2 to 5, giving \"Th0n\", which is not \"Thon\", so it is False.",
+        "Option d reverses the string and takes the first character, which is the last character \"6\", not \"P\", so it is False. Only option a is True."
+      ]
     }
   }
 }

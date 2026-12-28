@@ -366,6 +366,18 @@
         "The conservation sums run over all u and all w, but variables exist only for actual edges, so the sums automatically reduce to in-edges and out-edges of v. Writing it that way changes nothing, so option c is not a real error.",
         "Option b is wrong because the objective must sum over the edges entering t, not over neighbours of u. The LP therefore is a valid formulation, so the answer is option a."
       ]
+    },
+    "cs4021-2023-t2-endterm-fn-q241": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "The question's algorithm is not shown in the text, so I checked each instance against the optimum and against the usual greedy choices (earliest start, earliest finish, shortest interval, longest interval). A greedy is only suboptimal where it can be trapped into picking one long interval that blocks two or more shorter ones.",
+        "Instance 1 (1-5, 3-7, 6-9, 8-10): the optimum is 2, for example 1-5 and 6-9, and no three intervals are pairwise disjoint. Earliest finish, earliest start and shortest-first each also return 2, so this instance is not the failing case.",
+        "Instance 2 (2-5, 6-10, 11-15, 1-10): the optimum is 3, namely 2-5, 6-10 and 11-15. A greedy that takes the earliest-starting interval picks 1-10 first, which blocks 2-5 and 6-10, and then only 11-15 fits, giving 2. Longest-first also gives 2, while earliest-finish and shortest-first reach 3.",
+        "Instance 3 (1-5, 6-8, 9-11, 12-15) has four pairwise disjoint intervals, so every greedy returns the optimum of 4. Therefore the only instance where the algorithm gives a suboptimal answer is Instance 2, which is option b."
+      ]
     }
   }
 }

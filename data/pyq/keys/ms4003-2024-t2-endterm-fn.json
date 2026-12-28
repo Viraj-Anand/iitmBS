@@ -387,6 +387,44 @@
         "Option a is wrong because the full span cannot be performance data, since it would overlap the observation period. Option b is wrong because April to July 2024 is the performance period, not the observation period. Option e is wrong because it leaves February to April 2024 unassigned and does not match a clean split.",
         "Option c is the correct statement: January 2021 to April 2024 is used as observation data. Option d also follows from the same split, but option c is the statement about the model-building window that the question is testing."
       ]
+    },
+    "ms4003-2024-t2-endterm-fn-q238": {
+      "model": "claude-haiku-5-5",
+      "value": "112865",
+      "steps": [
+        "Use present value formulas at 6.5%: a perpetuity of C per year is worth C / r, and a 2-year annuity of C per year is worth C × (1 − 1/1.065²) / 0.065.",
+        "Sully's perpetuity: 40,000 / 0.065 = about ₹6,15,385 (₹6,15,384.6).",
+        "Jake's 2-year annuity: 1.065² = 1.134225, so the annuity factor is (1 − 0.881659) / 0.065 = about 1.820626. Jake's present value is 4,00,000 × 1.820626 = about ₹7,28,250.",
+        "Sully's payments are not worth more. They are worth about ₹1,12,866 less than Jake's, so the gap in Jake's favour is about ₹1,12,866, and the answer to 'how much more' comes out negative for Sully."
+      ]
+    },
+    "ms4003-2024-t2-endterm-fn-q216": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "Recall measures the share of actual risky customers that the model correctly flags: recall = true positives / (true positives + false negatives). So a model tuned for high recall is one that tries hard not to miss risky customers.",
+        "Option a describes specificity (correct identification of non-risky customers), which recall does not measure, so it is not the direct consequence. Option d describes a high false negative rate, which is the opposite of what high recall means.",
+        "Option c (many non-risky customers flagged as risky) is a real side effect of pushing recall up, since the model casts a wide net and lowers precision. However, it describes the cost of the trade-off, not what recall itself guarantees.",
+        "The direct outcome of optimizing for high recall is that most risky customers are correctly identified, which is option b."
+      ]
+    },
+    "ms4003-2024-t2-endterm-fn-q235": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "14.59",
+      "value": "1458.8",
+      "steps": [
+        "The price-earnings ratio is the market price per share divided by the earnings per share (net income divided by number of shares outstanding).",
+        "Shares outstanding = common stock / par value per share = 1,06,800 / 1 = 1,06,800 shares. So EPS = 39,900 / 1,06,800 = about ₹0.3736 per share.",
+        "P/E = 5.45 / 0.3736 = about 14.59 times. Expressed as a percentage, this is 14.59 × 100 = about 1458.8%.",
+        "So the price-earnings ratio is about 14.59 times, which is 1458.8% when expressed in percentage."
+      ]
     }
   }
 }

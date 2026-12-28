@@ -197,6 +197,15 @@
         "Since 29.4 is far above the 5% critical value of 7.81, damage and delivery service are associated, so the statement that they are associated is correct and the statement that they are not associated is wrong.",
         "The share of damaged items is 40% for A, 16.7% for B, 26.9% for C and 10% for D. Service D has the lowest damage rate, so the manager should choose service D to reduce complaints, which makes the statement about D correct and the one about B wrong."
       ]
+    },
+    "ma1002-2022-t2-quiz1-na3-q82": {
+      "model": "claude-haiku-5-5",
+      "value": "-1",
+      "steps": [
+        "The correlation coefficient measures how closely the points lie on a straight line, and it equals Cov(x, y) divided by the product of the standard deviations of x and y.",
+        "Here y = n - i = n - x, so every pair of points lies exactly on a straight line with slope -1. Then Cov(x, y) = -Var(x), and since y = n - x has the same spread as x, the standard deviations of x and y are equal.",
+        "So the correlation is -Var(x) / (sd(x) x sd(x)) = -1. This is a perfect negative linear relationship, so the answer is -1 (the variables are not uncorrelated, and the value is not +1 because y decreases as x increases)."
+      ]
     }
   }
 }

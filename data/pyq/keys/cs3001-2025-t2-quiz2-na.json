@@ -42,13 +42,18 @@
       ]
     },
     "cs3001-2025-t2-quiz2-na-q137": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c"
+      ],
       "optionIds": [
         "d"
       ],
       "steps": [
-        "The screens are clickable, and users try to carry out a test order.",
-        "A prototype that can be operated, even when built in presentation software, is an interactive prototype.",
-        "A digital mock-up is only a static picture, and a storyboard or paper prototype is not this clickable trial."
+        "Prototypes are classified by whether they are hand-drawn or digital, and by whether users can interact with them. A storyboard is a sequence of sketches, a paper prototype is hand-drawn screens, and a digital mock-up is a static visual design.",
+        "The startup's prototype is built from clickable images of app screens in PowerPoint, so it is digital and users can click through it. The task of placing a test order means users are simulating real use of the app, which static images or drawings cannot do.",
+        "The interactive prototype is the option that matches clickable, navigable screens that simulate app behaviour, so the answer is the interactive prototype."
       ]
     },
     "cs3001-2025-t2-quiz2-na-q138": {
@@ -214,6 +219,23 @@
         "The mixed team makes this semi-detached: initial effort = 3.0 * 6^1.12 = 22.32 person-months.",
         "Multiply the drivers: 1.15 * 1.08 * 1.10 * 0.95 = 1.298 (approx).",
         "Final effort = 22.32 * 1.298 = 28.97 person-months. The multipliers are multiplied together, not added."
+      ]
+    },
+    "cs3001-2025-t2-quiz2-na-q147": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "c"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "Recall the UML relationships: inheritance means one class extends another, association means one class holds a reference to or uses another, dependency is a temporary use, composition means strong whole-part ownership, and implementing an interface is realization.",
+        "Seller calls Inventory's viewInventory(sellerID) method to fetch products, so Seller and Inventory are linked by a usage relationship, which is an association. Option a is wrong because no class extends another, so there is no inheritance.",
+        "Inventory implements InventoryInterface, which is realization rather than dependency, so option c is wrong. Option d is wrong because the scenario never shows Seller owning or composing the interface.",
+        "Only the statement that Seller and Inventory have an association relationship can be identified from this scenario."
       ]
     }
   }

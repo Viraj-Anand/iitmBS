@@ -123,14 +123,20 @@
       ]
     },
     "da5001-2023-t1-endterm-an-q308": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "c"
+      ],
       "optionIds": [
         "c",
         "e"
       ],
       "steps": [
-        "Kafka parallelism follows partition count and the brokers that host them.",
-        "Ten partitions on two brokers saturates those nodes; add brokers and add partitions.",
-        "Extra topics or RAM do not increase that fan-out, so c and e."
+        "Kafka scales throughput horizontally: a topic's partitions are spread across brokers, and each partition is handled by one broker, so more brokers and more partitions let the load be shared out. Adding memory or disks to existing brokers does not add parallel capacity.",
+        "Here the cluster has only 2 brokers and the topic has 10 partitions, so the load is concentrated on two machines. Adding new brokers gives the cluster more nodes to host partitions, which fixes the bottleneck. Increasing the partitions of this topic (for example from 10 to 20) lets the incoming data be spread across more partition leaders and across all the brokers.",
+        "Increasing memory (option a) or adding disks (option b) to existing brokers does not add parallel capacity, so these are wrong. Creating extra topics and rerouting the input (option d) is a workaround that changes the application rather than scaling Kafka itself. The correct choices are adding new brokers (option c) and doubling the partitions of the topic (option e)."
       ]
     },
     "da5001-2023-t1-endterm-an-q309": {
@@ -146,6 +152,13 @@
       ]
     },
     "da5001-2023-t1-endterm-an-q310": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "c",
+        "d"
+      ],
       "optionIds": [
         "a",
         "b",
@@ -153,9 +166,9 @@
         "d"
       ],
       "steps": [
-        "Batch works on a bounded, already-complete collection; streaming sees one arriving record at a time.",
-        "Streaming therefore cannot assume a finished dataset and is used when latency must be low.",
-        "Size is not a hard divider, so a, b, c, d."
+        "The key idea is how each model handles data: batch processing works on a bounded, stored collection of data, while streaming processing works on data that keeps arriving, usually one element or small window at a time, and must give results with low delay.",
+        "Options a, b, c and d all describe this correctly. Batch works on a set of elements taken together (a), on static data at rest (b), and can assume the dataset is complete and fully specified (c), which is why its results can take a long time (high latency, d). Streaming handles elements individually as they arrive (a), data that is changing (b), data that may be incomplete at any moment (c), and must respond in real time (d).",
+        "Option e is wrong. Size is not what separates the two models: streaming systems are built to handle unbounded, very large volumes of data over time, and batch processing does not inherently handle larger data sets. So the answer is a, b, c and d."
       ]
     },
     "da5001-2023-t1-endterm-an-q311": {
@@ -201,13 +214,19 @@
       ]
     },
     "da5001-2023-t1-endterm-an-q315": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c"
+      ],
       "optionIds": [
         "d"
       ],
       "steps": [
-        "Hourly answers need a 1-hour streaming window, not a next-day Dataproc batch.",
-        "Files landing in GCS should be pushed to Pub/Sub so Dataflow can ingest continuously.",
-        "She then changes Dataflow/PaaS schedule without a developer, option d."
+        "The business leader needs near-real-time totals every hour and wants to control the job herself. That calls for a streaming pipeline with event ingestion through Pub/Sub, and a managed runner such as Dataflow where operators can start, stop and update jobs from the console without developer help.",
+        "Option a fails because it still runs in batch on a scheduler, and it leaves the leader needing developers to change the code. Option b keeps the job on Dataproc, which is cluster-based and not designed for her to control with no developer involvement, and it still reads from GCS files directly.",
+        "Option c moves to Dataflow with a 1-hour window, but it keeps the source as the per-minute standalone files in GCS. Those files are not a stream the pipeline can consume directly, so ingestion is not properly set up.",
+        "Option d is the only one that covers every requirement: a Cloud Function pushes each per-minute file from GCS into Pub/Sub, the streaming job reads from Pub/Sub with a 1-hour window, and it runs on Dataflow so the leader can manage it herself. That is the best option."
       ]
     },
     "da5001-2023-t1-endterm-an-q302": {

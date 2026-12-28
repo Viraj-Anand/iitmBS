@@ -282,6 +282,22 @@
         "Matching dept_id values on both sides: employees have dept_id 10, 20 and 99, while departments have 10, 20 and 30. Only 10 and 20 appear in both tables, so Alice (10) and Bob (20) should remain and Charlie (99) should be dropped.",
         "An inner merge keeps just Alice and Bob, which is exactly the required result. Option a (outer) would keep Charlie and add the Sales department, option b (left) would keep Charlie with a missing dept_name, and option d (cross) would pair every employee with every department, so only option c (how='inner') is correct."
       ]
+    },
+    "da4001-2026-t1-quiz2-na-q17": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "Gradient tracking in PyTorch is switched off for a block of code by the torch.no_grad() context manager, which is the standard way to stop autograd from building a computation graph during evaluation.",
+        "The option that wraps the validation forward pass in a with torch.no_grad(): block is correct, because no operations inside it are recorded for backpropagation.",
+        "Calling optimizer.zero_grad() before the forward pass is wrong, since it only clears the stored gradients from earlier updates and does not stop new gradients from being tracked. Calling model.eval() is also wrong, since it only switches layers such as dropout and batch normalisation to inference behaviour and leaves autograd running. Setting requires_grad=False by hand on every parameter is a manual workaround that changes the model itself and has to be undone before training, so it is not the correct evaluation-phase approach here."
+      ]
     }
   }
 }

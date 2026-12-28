@@ -295,6 +295,21 @@
         "Option b, the minimum number of samples needed to split a node, is min_samples_split in sklearn, so it is a hyperparameter. Option c, the height of the tree, is controlled by max_depth, which is also a hyperparameter.",
         "Option a, the number of features, describes the dataset rather than a setting of the tree, so it is not a hyperparameter. Option d, the diameter of the tree, is not a sklearn constructor setting at all; it is a graph property of the fitted tree. The correct options are b and c."
       ]
+    },
+    "cs2008-2022-t3-endterm-fn-q202": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "d"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "Statement 1 is correct: scikit-learn's ROC curve and ROC AUC for multi-label classification need the target labels binarized (one column per label) so that each label gets its own ROC curve, which is why the output must be binarized first.",
+        "Statement 2 is incorrect. warm_start=True only makes a repeated fit() call start from the weights of the previous call instead of resetting them. It does not make each execution produce different results: a fresh run with a fixed random_state is still deterministic, and the warm-started run just continues training from the saved weights.",
+        "So the first statement is correct and the second is incorrect, which matches option a."
+      ]
     }
   }
 }

@@ -305,6 +305,26 @@
         "A moving average replaces each pixel with the mean of its neighbourhood, so it is a genuine local operation and statement b is true. Convolution in the spatial domain equals multiplication in the frequency domain, so statement c is false.",
         "Since statement b is true, the claim in option d that all the statements are false cannot hold. The false statements are a and c."
       ]
+    },
+    "da5006-2025-t1-quiz1-na-q175": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c",
+        "d"
+      ],
+      "optionIds": [
+        "a",
+        "c",
+        "d"
+      ],
+      "steps": [
+        "Recall the standard roles of the methods: momentum accumulates past gradients to speed up movement through flat regions and saddle points, RMSProp rescales learning rates using a decaying average so they do not shrink to zero, Adagrad accumulates all past squared gradients so its learning rate keeps diminishing, and Adam combines momentum with RMSProp-style scaling.",
+        "Option b is true: the noise in SGD can help the parameters escape local minima and saddle points, as long as the gradient still carries useful direction information nearby.",
+        "Option a is false: momentum helps in flat regions and saddle points because the accumulated velocity keeps the parameters moving, rather than causing oscillations there. Overshoot-type oscillation near a minimum is a separate effect and is not caused by flat regions or saddle points.",
+        "Option c is false: the diminishing learning rate problem belongs to Adagrad, and RMSProp was introduced to overcome it, not the other way round. Option d is false: Adam combines momentum with RMSProp, not RMSProp with Adagrad.",
+        "So the false statements are a, c and d, and the only true statement is b."
+      ]
     }
   }
 }

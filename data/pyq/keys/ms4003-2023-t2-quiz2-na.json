@@ -245,6 +245,22 @@
         "Option a is wrong because WoE is not an accuracy measure; accuracy is judged with metrics such as the confusion matrix or the Gini coefficient. Option b is wrong because the total information in a feature is summarised by Information Value, which is built from the WoE values, not by WoE itself.",
         "Option d is wrong because it describes a plain good-to-bad ratio for the whole dataset, while WoE compares the distribution of good and bad cases across the bins of one feature. Option c is correct: summing the WoE-weighted differences across bins gives Information Value, which measures how well the feature distinguishes default from non-default cases."
       ]
+    },
+    "ms4003-2023-t2-quiz2-na-q187": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b"
+      ],
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "Recall what a roll forward rate tracks in credit risk. It measures how accounts move from one delinquency or risk bucket to another (for example, from current to 30 days past due) between two dates.",
+        "Check the options against that idea. Total outstanding debt (option a) is a balance measure, not a movement measure, and a change in credit scores (option c) is not what roll rates measure.",
+        "Option b describes default probability in general. A roll rate is an observed flow between buckets, so it is related to default risk but is not itself a forecast of default likelihood.",
+        "The option that matches tracking movement of borrowers between credit risk categories over time is option d."
+      ]
     }
   }
 }

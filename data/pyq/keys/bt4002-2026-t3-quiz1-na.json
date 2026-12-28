@@ -339,6 +339,17 @@
         "This shortens some shortest paths. For example, B reaches D in 3 steps (B-C-F-D) before and in 2 steps (B-A-D) after, so closeness changes for B. Many shortest paths that used to pass through D or F now go through A-D, so betweenness of other nodes like B, C, E and F can change.",
         "Eigenvector centrality depends on the scores of neighbours, so a change at A and D spreads to nodes connected to them, such as B, E and F, and their scores can change too. So options b, c and d can change for nodes other than A and D, while degree centrality cannot."
       ]
+    },
+    "bt4002-2026-t3-quiz1-na-q25": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "3",
+      "value": "4",
+      "steps": [
+        "The degree distribution N(k) counts how many nodes have degree k, so the peak is the degree value shared by the largest number of nodes.",
+        "Reading the edges from the figure gives these degrees: A = 3, B = 4, C = 6, D = 4, E = 3, F = 6, G = 4, H = 2. The degree sum is 32, which matches 2 times the 16 edges.",
+        "Counting nodes per degree gives N(2) = 1, N(3) = 2, N(4) = 3 and N(6) = 2. The largest count is 3, at degree 4, so the maximum peak of N(k) is at k = 4."
+      ]
     }
   }
 }

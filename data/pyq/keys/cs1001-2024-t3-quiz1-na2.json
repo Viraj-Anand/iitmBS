@@ -130,6 +130,32 @@
         "The next row checked after a full stop is \"Mornings,\" (after \"surroundings.\"), which starts with \"mo\", so count becomes 2. The \"motivate\" and \"motion\" rows are not checked because they come right after a row that did not end with a full stop.",
         "The total count at the end of the execution is 2."
       ]
+    },
+    "cs1001-2024-t3-quiz1-na2-q68": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a",
+        "c",
+        "d",
+        "e"
+      ],
+      "steps": [
+        "A sanity check looks for values that do not match the type the field should hold, or values that are impossible for that field, such as a negative page count or a year written as a word.",
+        "Row 1 is a mistake: SeqNo is a sequence number and should be numeric, but \"C1\" mixes a letter and a digit, so its data type is wrong. Row 2 is not a mistake: Name is text, and \"was\" is a valid string for a name field.",
+        "Row 3 has two mistakes. Pages is stored as the text \"-20\" rather than a number, which is an incorrect data type. The value -20 is also impossible, since a book cannot have negative pages, which makes it an invalid value.",
+        "Row 4 is a mistake: Year should be a number, but \"twentyfour\" is written as text, so its data type is incorrect. So the rows with mistakes are Row 1, Row 3 and Row 4, which gives options a, c, d and e."
+      ]
+    },
+    "cs1001-2024-t3-quiz1-na2-q60": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "The outer loop takes each word X and the inner loop compares it with each word Y. Statement 1 is checked before Y is read, so it can only test X, and Statement 2 is the test that the pair qualifies as nouns, given X is already a noun.",
+        "Statement 1 must be X.PartOfSpeech == \"Noun\", so only noun words X enter the inner loop. Statement 2 then needs X.PartOfSpeech == Y.PartOfSpeech, which forces Y to be a noun too, since X is already a noun.",
+        "Statement 3 sits in the else branch, after the letter-count check fails, so it must test the full stop condition: X.Word and Y.Word both end with a full stop. This gives the complete condition of both nouns with the same letter count or both ending in a full stop, which is option a."
+      ]
     }
   }
 }

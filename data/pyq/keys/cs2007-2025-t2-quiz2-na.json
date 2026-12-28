@@ -150,6 +150,19 @@
         "The root has 400 positive and 600 negative patients, so its entropy is -0.4 log2(0.4) - 0.6 log2(0.6) = 0.4(1.32) + 0.6(0.74) = 0.972. The headache-present branch has 350 patients (300 positive, 50 negative), with entropy 0.86(0.22) + 0.14(2.84) = 0.5868. The headache-absent branch has 650 patients (100 positive, 550 negative), with entropy 0.15(2.74) + 0.85(0.23) = 0.6065.",
         "The weighted child entropy is 0.35(0.5868) + 0.65(0.6065) = 0.2054 + 0.3942 = 0.5996. So the information gain is 0.972 - 0.5996 = 0.3724, which is 0.37 to two decimal places."
       ]
+    },
+    "cs2007-2025-t2-quiz2-na-q163": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a",
+        "c"
+      ],
+      "steps": [
+        "This is least squares: X^T w is the vector of predictions for the n data points, and minimising the squared error makes X^T w* the projection of y onto the column space of X^T. Each column of X^T is a feature (a row of X), so that column space is the span of the features.",
+        "Since the data points are the columns of X, they live in R^d, while the labels and predictions live in R^n. So projecting y onto the span of the data points is not the same operation, and the statement about the data-point subspace is false.",
+        "The solution w* lies in R^d. When w* is the minimum-norm solution (or whenever d is at most n with X of full rank), w* can be written as a combination of the data points, X alpha, so it lies in their span. The statement that w* lies in the span of the data points is therefore true.",
+        "The statement that w* lies in the span of the features is false, because the features are rows of X and live in R^n, not in R^d where w* lives. So the correct options are a and c."
+      ]
     }
   }
 }

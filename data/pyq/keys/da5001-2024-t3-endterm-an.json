@@ -218,6 +218,22 @@
         "The differences (prediction minus truth) are 0.5, -0.5, 0.0 and -1.0. Their squares are 0.25, 0.25, 0.0 and 1.0, which sum to 1.5 and average to 0.375. Option a takes absolute values instead, so it computes MAE (0.5), not MSE. Option d sums the squares without averaging, so it gives 1.5, not 2.5.",
         "Options b and c both implement MSE correctly, since squaring then averaging over four values is the same thing. However, both print 0.625 when the true result is 0.375, so the printed output is wrong. Option b is the standard MSE implementation, so it is the best choice, but its real output is 0.375, which matches none of the printed values."
       ]
+    },
+    "da5001-2024-t3-endterm-an-q242": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "d"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "A super-resolution generator must increase spatial size, so it needs an upsampling step. In PyTorch, nn.PixelShuffle(upscale_factor=2) does this by turning 4 times as many channels into a doubled height and width, so the layer before it must output 256 channels to yield 64 channels after shuffling.",
+        "Option a follows this pattern: a 9x9 conv from 3 to 64 channels, ReLU, a 3x3 conv from 64 to 256 channels, PixelShuffle(2) (256 channels become 64 channels at twice the height and width), and a final 3x3 conv from 64 back to 3 colour channels. Each layer's channel counts match the previous layer's output.",
+        "Options b and c have no upsampling layer at all, so their output is the same size as the input and they cannot do super-resolution. Option d does upsample correctly, but its extra refine block ending in Tanh is not part of the SRGAN generator design, so it is not the correct implementation.",
+        "Option a is the only snippet that both upsamples the image and has consistent layer shapes without extra non-standard layers, so it is the correct answer."
+      ]
     }
   }
 }

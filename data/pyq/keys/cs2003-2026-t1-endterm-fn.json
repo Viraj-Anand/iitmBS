@@ -362,6 +362,17 @@
         "For missing code 2, the object must be named user_post and use the column names title, description and user_id, which match the UserPosts model. Option a's UserPosts(title=..., description=..., user_id=...) does this. Options b and d use post_title, post_description and post_user_id, which are not columns, and option c names the object user_post_data, which breaks the db.session.add(user_post) call.",
         "Option a is the only choice where both blocks create the correct objects with valid column names and the variables match what the later lines use, so it is the answer."
       ]
+    },
+    "cs2003-2026-t1-endterm-fn-q17": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "The csv.reader returns each row as a list of strings, and the first row is the header (id, name, course1, course2, course3). To get the expected output, the header must be skipped with next(rows), and only the marks columns must be compared, which is done with the slice r[2:].",
+        "Without the slice, max(r) would compare the id and name columns too, giving values like 'Ram Kumar', so the options that do not slice (b and d) are wrong. Without next(rows), the header would add 'course3' to the output, so that is wrong as well.",
+        "For the rows after the header, max of the marks gives '90' for Ram Kumar (max of '90', '56', '78'), '76' for David John (max of '67', '76', '71') and '81' for Sanju (max of '56', '61', '81'). The comparison is on strings, but this still gives the right maxima here. The code that skips the header and slices from index 2 therefore prints ['90', '76', '81']. That is option c."
+      ]
     }
   }
 }

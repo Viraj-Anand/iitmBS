@@ -169,6 +169,29 @@
         "Option a is wrong because first_name and last_name are parts of name, not separate composite attributes, and annual_income is not derived. Option c is wrong because name is composite, not multivalued, and mobile_no is multivalued, not composite. Option d is wrong because name is composite, not multivalued, and monthly_salary is derived, not composite.",
         "Option b matches every attribute: id is simple, name is composite, mobile_no is multivalued, and monthly_salary is derived, so option b is the correct choice."
       ]
+    },
+    "cs2001-2023-t1-quiz1-na-q84": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "b",
+        "e"
+      ],
+      "steps": [
+        "A TRC or DRC query must return the right attributes (emp_name and dob of employees) and must join employee, department and designation on their keys: employee.dept_id = department.dept_id and employee.desg_id = designation.desg_id, with the filters dept_name = 'Finance' and salary > 50000 combined by AND.",
+        "Option a is wrong because its output variable s is never tied to the employee relation, and it returns no name or dob. Option c is wrong because it joins with OR instead of AND and compares e with s instead of using the right join conditions.",
+        "Option d is wrong because its DRC has no join conditions between the three relations (the dept_id and desg_id of the employee tuple are never equated to the department and designation keys), so it becomes a cross product.",
+        "Options b and e are correct. Option b uses the TRC form with s.emp_name = e.emp_name, s.dob = e.dob, e.dept_id = d.dept_id, e.desg_id = de.desg_id, d.dept_name = 'Finance' and de.salary > 50000 all joined by AND. Option e is the DRC form with the same joins written as d = x and e = p, the Finance and salary > 50000 filters, and output <b, c> giving emp_name and dob."
+      ]
+    },
+    "cs2001-2023-t1-quiz1-na-q79": {
+      "model": "claude-haiku-5-5",
+      "value": "1",
+      "steps": [
+        "The symbol between the relations is a join, not a plain Cartesian product. Here ABC and BQR share the attribute b, so the operation is a natural join on b, followed by the selection c > a and the projection onto q and r.",
+        "Only b values present in both tables can join: 1, 2 (b = 3 and 4 have no match in BQR, and 5 has no match in ABC). The b = 1 pairs give (a, b, c, q, r) = (1, 1, 2, 4, 2), and the b = 2 pairs come from ABC tuple (5, 2, 5) joined with BQR tuples (2, 3, 4) and (2, 7, 1).",
+        "Apply c > a: the joined row (1, 1, 2, 4, 2) has 2 > 1, so it survives. Both b = 2 rows have c = 5 and a = 5, so 5 > 5 is false and they are removed.",
+        "Only one tuple remains, and projecting onto q and r gives (4, 2). The number of tuples fetched is 1."
+      ]
     }
   }
 }

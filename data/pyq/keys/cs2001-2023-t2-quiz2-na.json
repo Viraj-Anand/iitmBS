@@ -163,6 +163,25 @@
         "Now (0,1,2,3,4) and (0,1,6,7,8) share B = 1, so B ->> D forces (0,1,6,3,8), which is option d. Taking D = 7 with A, C, E from (0,1,2,3,4) gives (0,1,2,7,4), which is not an option.",
         "Options a and c are not forced. The set {(0,1,2,3,4), (0,5,6,7,8), (0,1,6,7,8), (0,5,2,3,4), (0,1,6,3,8), (0,1,2,7,4), (0,5,6,3,8), (0,5,2,7,4)} satisfies both MVDs and contains neither (0,1,2,7,8) nor (0,1,6,3,4). So the tuples that must be in R are (0,5,2,3,4) and (0,1,6,3,8)."
       ]
+    },
+    "cs2001-2023-t2-quiz2-na-q66": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c",
+        "d"
+      ],
+      "optionIds": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "steps": [
+        "A uni-temporal relation records only one kind of time: either valid time (when the fact is true in the real world) or transaction time (when the fact was recorded in the database). A bi-temporal relation records both kinds.",
+        "Option a is true: a uni-temporal relation can store only valid time, as in a relation that tracks when facts hold in the real world. Option b is also true: it can store only transaction time, as in an append-only log of when rows were recorded.",
+        "Option c is true when read as \"either valid time or transaction time\", since a uni-temporal relation holds exactly one of these. Option d is true: a bi-temporal relation holds both valid time and transaction time. All four options are therefore correct."
+      ]
     }
   }
 }

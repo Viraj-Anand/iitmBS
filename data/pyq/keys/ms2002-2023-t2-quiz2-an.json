@@ -130,6 +130,46 @@
         "Here n = 150 and k = 9, so with R2 = 0.8 the adjusted R-square works out to about 1 - 0.2 x 149/140, which is roughly 0.787. The stated value of 0.92 is higher than the R-square of 0.8, so the reported figures cannot come from this model.",
         "Because the numbers are internally inconsistent, none of the conclusions can be drawn. Option a is also wrong on its face, since R-square rose from 0.75 to 0.8 and the adjusted value rises too once computed correctly. Option b is unsupported by these figures, and option c is wrong because 150 observations is ample for 9 variables. So the answer is option d, none of these."
       ]
+    },
+    "ms2002-2023-t2-quiz2-an-q210": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "Latent demand is the demand that exists in the market but is not realised at the chosen price. On a demand-response curve it is the extra quantity customers would buy if the price were lowered.",
+        "Lowering the price below the identified optimal price moves along the curve to higher quantities, and the area swept out between the curve and the optimal price line is the latent demand.",
+        "Raising the price above the optimal price, or reducing the quantity below the optimal quantity, describes lost sales or reduced volume, not untapped demand. Changing the optimal price relative to the maximum available price is a supply or capacity question, not the definition of latent demand.",
+        "So the area that gives latent demand is the one obtained when the price is reduced below the identified optimal price: option a."
+      ]
+    },
+    "ms2002-2023-t2-quiz2-an-q216": {
+      "model": "claude-haiku-5-5",
+      "value": "0.675",
+      "steps": [
+        "For a constant elasticity demand curve Q = A * P^(-e), the elasticity between two points is e = ln(Q2/Q1) / ln(P2/P1), taking its magnitude for the answer.",
+        "Here Q2/Q1 = 1500/2400 = 0.625, so ln(0.625) = -0.4700. Also P2/P1 = 200/100 = 2, so ln(2) = 0.6931.",
+        "The ratio is -0.4700 / 0.6931 = -0.678, so the elasticity is -0.68 in sign convention, which means a magnitude of 0.68. The midpoint (arc) formula would give a different value, but the constant elasticity model calls for the logarithmic form."
+      ]
+    },
+    "ms2002-2023-t2-quiz2-an-q219": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b",
+        "c"
+      ],
+      "optionIds": [
+        "a",
+        "c"
+      ],
+      "steps": [
+        "Logistic regression is a classification method that models the probability of a categorical outcome, most commonly a yes/no (binary) outcome, by passing a linear combination of predictors through the logistic (sigmoid) function.",
+        "Option a is correct: the basic use of logistic regression is predicting a binary outcome, such as whether a customer will default or not, or whether a email is spam.",
+        "Option c is correct: the model is fitted on the log-odds, so exponentiating its coefficients gives odds ratios, and the fitted model gives the odds of the event occurring for given predictor values.",
+        "Option b is not the standard application: predicting a multi-class output needs an extension such as multinomial logistic regression, not the basic binary logistic model that this question is about. So the answer is a and c."
+      ]
     }
   }
 }

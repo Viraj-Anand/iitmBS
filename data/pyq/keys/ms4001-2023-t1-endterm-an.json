@@ -204,6 +204,43 @@
         "High work-in-process is not a disadvantage of a product layout; it is a feature of a process layout, where batches wait between departments. A product layout keeps work flowing continuously, so in-process inventory is low. Needing specialized supervision is a feature of process layout, where each department has its own specialists, so it is not the product layout's disadvantage.",
         "The disadvantages of a product layout are therefore: Option a (lack of flexibility) and Option b (high risk, if a machine breaks down the entire line stops)."
       ]
+    },
+    "ms4001-2023-t1-endterm-an-q4": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "optionIds": [
+        "a",
+        "b",
+        "d"
+      ],
+      "steps": [
+        "The order-up-to level is the stock target a replenishment policy aims to reach: it covers expected demand during the lead time (plus any review period) and adds safety stock to absorb variability.",
+        "So the calculation needs the expected demand, which comes from the sales forecast, and the lead time over which that demand must be covered. Safety stock is added on top of this demand-during-lead-time figure, so it is also an input.",
+        "On-hand inventory is not an input to the order-up-to level itself. It is used afterwards, when the order quantity is found by subtracting the stock on hand (and on order) from the order-up-to level. The correct inputs are the sales forecast, the lead time and the safety stock."
+      ]
+    },
+    "ms4001-2023-t1-endterm-an-q7": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "c"
+      ],
+      "optionIds": [
+        "b",
+        "d"
+      ],
+      "steps": [
+        "The Vehicle Routing Problem extends the Travelling Salesman Problem by adding practical side constraints such as vehicle capacity and limits on route length or distance, and by allowing several vehicles from a depot.",
+        "Subtour elimination is needed in both problems, since both require a single connected tour or set of routes without disconnected cycles, so it is not unique to VRP. A starting point (depot) is also present in both, since a tour in TSP is anchored at a starting city, so it does not separate the two problems.",
+        "Capacity restrictions (option b) are a defining feature of VRP and are absent from the basic TSP. Distance traveled restrictions (option d), such as a maximum route length per vehicle, are likewise added in VRP and not in TSP. So the answer is options b and d."
+      ]
     }
   }
 }

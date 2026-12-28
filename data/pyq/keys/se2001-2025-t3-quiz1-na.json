@@ -157,6 +157,40 @@
         "The first octets are 10, 172, 192, 8, 127, 15, 130, 1, 100 and 200. Checking each against the ranges: 10 matches, 8 matches, 15 matches, 1 matches and 100 matches. The octets 172, 192, 127, 130 and 200 fail, because 17, 19, 127 (above 126), 13 and 200 do not fit any alternative.",
         "The command therefore prints 5, the count of lines that match (10.0.0.1, 8.8.8.8, 15.12.34.56, 1.2.3.4 and 100.50.25.75)."
       ]
+    },
+    "se2001-2025-t3-quiz1-na-q140": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "d"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "A pattern like ID: [0-9]{3}$ matches a line only when exactly three digits sit right after \"ID: \" and the line ends there, so a four-digit ID such as 2222 is excluded.",
+        "Checking the file: 102, 215 and 330 are exactly three digits and match. abc, xyz, 22A and A111 contain non-digits, and 2222 has four digits, so none of those should appear.",
+        "Option a, egrep \"ID: [0-9]{3}$\", is the only command that targets exactly three digits and returns 102, 215 and 330. Option b, {2,3}, would also accept two-digit IDs, which is not what is asked. Option c, {3,}, would include 2222. Option d searches for \"^AID:\", which never occurs because the file says \"ID:\"."
+      ]
+    },
+    "se2001-2025-t3-quiz1-na-q145": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "d"
+      ],
+      "optionIds": [
+        "a",
+        "d"
+      ],
+      "steps": [
+        "Work through each command in order: the move must put main.py into ProjectB, the delete must remove the now-empty ProjectA, and the listing must show ProjectB's contents. Check that each command does what its step asks.",
+        "Option a moves main.py with mv, removes the empty ProjectA with rmdir (which only works on empty directories, and it is empty after the move), and lists ProjectB with ls. All three steps are done correctly.",
+        "Option d also works: mv moves main.py, and rm -rf removes the directory. Because ProjectA is empty after the move, the recursive force flag does nothing extra, so the directory is deleted and ls shows ProjectB correctly.",
+        "Option b fails because rm without -r cannot delete a directory, so ProjectA remains. Option c copies main.py with cp instead of moving it, and its final ls checks ProjectA rather than ProjectB. The correct choices are a and d."
+      ]
     }
   }
 }

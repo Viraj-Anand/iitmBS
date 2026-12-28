@@ -223,6 +223,33 @@
         "Middle vertex 1 (in: 0; out: 2, 4) gives 2 pairs, vertex 2 (in: 1, 3; out: 5) gives 2, vertex 3 (in: 0, 4; out: 2) gives 2, vertex 4 (in: 1, 5; out: 3) gives 2, and vertex 5 (in: 2; out: 4) gives 1. Vertex 0 has no incoming edges and gives 0. None of these pairs has a direct edge between i and k, and no pair has i equal to k.",
         "The total is 2 + 2 + 2 + 2 + 1 = 9, so the final value of count is 9, which is option d."
       ]
+    },
+    "cs1001-2026-t1-endterm-fn-q19": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "The getAdjMatrix procedure sets matrix[i][j] = 1 only when i is not equal to j and the difference diff is between 10 and 20 inclusive, where diff = D[i][Subject] - D[j][Subject]. So matrixPh[i][j] = 1 is decided by the Physics score difference between i and j.",
+        "Since diff is i's score minus j's score, the condition 10 <= diff <= 20 means i's Physics score is at least 10 and at most 20 marks higher than j's Physics score.",
+        "Option b states exactly this: i scored at least 10 and at most 20 more marks in Physics than j. Option a reverses the roles of i and j with a wrong range, option c and option d describe j being ahead of i, which is the opposite direction."
+      ]
+    },
+    "cs1001-2026-t1-endterm-fn-q11": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b",
+        "c"
+      ],
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "A dictionary key can be any immutable value, such as an integer, a tuple or a string, so a key is not always a string. Option a is therefore false.",
+        "Two different keys can hold equal or different values, since nothing in a dictionary forces them to match. So when a != b, D[a] == D[b] may or may not hold, which makes option b true.",
+        "Options c and d are wrong. Option c fails when a and b are the same key, because then a != b is False. Option d fails because rest([3, 4, 7]) returns everything except the first element, giving [4, 7], not [3, 4]."
+      ]
     }
   }
 }

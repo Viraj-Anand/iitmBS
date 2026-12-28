@@ -27,15 +27,21 @@
       ]
     },
     "cs3004-2024-t3-quiz2-na-q75": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b",
+        "c"
+      ],
       "optionIds": [
         "a",
         "b"
       ],
       "steps": [
-        "Logistic sigmoid and tanh flatten for large positive and large negative inputs, so backpropagated gradients shrink toward zero.",
-        "ReLU and Leaky ReLU keep a nonzero slope on the positive side, and Leaky ReLU also keeps one on the negative side.",
-        "Maxout passes the gradient of a linear piece, so it is not in the saturating family.",
-        "The activations that are prone to vanishing gradients are logistic sigmoid and tanh."
+        "The vanishing gradient problem happens when an activation function saturates, so its derivative becomes close to zero for large positive or negative inputs. Back-propagated gradients then shrink layer by layer.",
+        "Logistic sigmoid squashes its input into (0, 1), and its derivative is at most 0.25 and falls towards zero for large |x|. Tanh also saturates at -1 and +1, with derivative 1 - tanh^2(x) that vanishes for large |x|. So both are prone to vanishing gradients.",
+        "ReLU, Leaky ReLU, GELU and Maxout do not saturate in the positive region. ReLU and Leaky ReLU have a constant derivative of 1 for positive inputs, GELU's derivative tends to 1 for large positive inputs, and Maxout is piecewise linear. So they are not prone to this problem in the same way."
       ]
     },
     "cs3004-2024-t3-quiz2-na-q76": {

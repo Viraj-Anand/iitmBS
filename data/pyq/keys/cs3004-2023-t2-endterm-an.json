@@ -131,6 +131,28 @@
         "Because each decoder step builds its own weighted context vector from all encoder hidden states, the decoder can draw on the words that matter most for the current output, which is how it picks up the context of words in the sentence.",
         "So the statement is True (option a). The tempting option b fails only if you read the statement as claiming attention creates context from nothing; the encoder states already hold contextual information, and attention lets the decoder use it selectively."
       ]
+    },
+    "cs3004-2023-t2-endterm-an-q79": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "optionIds": [
+        "a",
+        "b",
+        "d",
+        "e"
+      ],
+      "steps": [
+        "Regularization techniques reduce high variance (overfitting) by constraining the model or making training more robust, for example by penalising large weights, injecting noise, enlarging the training set, or randomly removing network units during training.",
+        "Adding an L2 norm of the weights to the loss penalises large weights, which directly regularises the parameters, so it is correct. Adding noise to the input samples and augmenting existing samples to create more training data both make the learned function smoother and less sensitive to small input changes, so they are also correct.",
+        "Randomly dropping hidden layers during training (as in stochastic depth) forces the network not to rely on any single layer, which is a regularisation technique, so it is correct. Adding noise to the output prediction does not regularise the network's parameters and is not a standard variance-reduction technique, so it is wrong.",
+        "The techniques that reduce variance are: adding an L2 norm of weights to the loss (a), adding noise to the input samples (b), augmenting the dataset (d), and randomly dropping hidden layers during training (e). Option c is the only one that does not apply."
+      ]
     }
   }
 }

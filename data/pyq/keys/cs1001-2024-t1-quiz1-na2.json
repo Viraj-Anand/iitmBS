@@ -162,6 +162,17 @@
         "Statement 1 must require X to be a noun, so it should be X.PartOfSpeech == \"Noun\". Statement 2 must check that Y is also a noun; since X is already a noun, X.PartOfSpeech == Y.PartOfSpeech guarantees this. Options that use the wrong first condition (Option b, Option d) or put the full-stop check in the wrong place (Option c) fail here.",
         "Statement 3 sits in the else branch, so it runs only when the letter counts differ. It must check that both words end with a full stop, which is X.Word and Y.Word end with a full stop. This avoids double counting pairs that satisfy both conditions, so Option a is correct."
       ]
+    },
+    "cs1001-2024-t1-quiz1-na2-q56": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "The attached tables (Scores, Words, Library, Olympics and the Shopping Bills cards) are sample datasets that the questions in this set are built on, so their purpose should be judged against that.",
+        "Option b claims the attachment is only for reference and is never used for evaluation. That is the wrong reading, because the questions depend on values in these tables to produce their answers.",
+        "Option a says the useful data has been given above, which matches this purpose. So option a is the correct statement."
+      ]
     }
   }
 }

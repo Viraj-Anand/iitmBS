@@ -264,6 +264,41 @@
         "Option c: (1, -1, 0, 0), (1, 0, 1, 0) and (1, 0, 0, 1) all satisfy a + b = c + d. They are independent: the c and d coordinates force the coefficients of the last two vectors to be zero, and then the first is forced to be zero too. So option c is a basis.",
         "Option d: (0, 1, 1, 0), (1, 0, 1, 0) and (0, 0, 1, -1) all lie in V (each has a + b = c + d). Looking at the first, second and fourth coordinates shows the only dependence is trivial, so they are independent and form a basis. Hence the sets in options c and d form bases for V."
       ]
+    },
+    "ma1003-2023-t2-endterm-an-q56": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "Row 2 is the affine plane x + y - 2z = 5. Its associated subspace is the plane through the origin with the same left side, x + y - 2z = 0, and its dimension equals the dimension of that subspace.",
+        "Check the candidate subspaces against x + y - 2z = 0. The vector (2, -1, 3) gives 2 - 1 - 6 = -7, so it is not in that plane, which rules out (2). The nullspace of A is only spanned by (1, 2, 1), a line, which rules out (c). Both (1, -1, 0) and (0, 2, 1) give 0 when substituted, so span{(1, -1, 0), (0, 2, 1)} is exactly the plane, and this is (a).",
+        "The span of (1, -1, 0) and (0, 2, 1) is two-dimensional, so the affine subspace has dimension 2. In the dimension column, the value 2 sits against entry (1). So (ii) matches (a) and (1)."
+      ]
+    },
+    "ma1003-2023-t2-endterm-an-q55": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "An affine subspace L_U = p + U, where U is the solution set of the associated homogeneous system. For Row 1, the equations x - y + z = 1 and x - z = 1 (the middle one is just a multiple of the first) give the direction space U = {(a, b, c): a = c, b = a + c}, so U = span{(1, 2, 1)}, which is a line, so dim U = 1.",
+        "Check the options for U. The span in (a), span{(1,-1,0),(0,2,1)}, does not contain (1,2,1): matching the first coordinate forces coefficients 1 and 1, which gives second coordinate 1 instead of 2. The span in (b), span{(2,-1,3)}, is not a multiple of (1,2,1) either. So (a) and (b) are wrong.",
+        "The nullspace of A (option c) is the solution set of x - y + z = 0, -2x + 2y - 2z = 0, x - z = 0. This is the same as U, so it is span{(1, 2, 1)}. The rank of A is 2, so the nullity is 1, consistent with this.",
+        "So Row 1 matches (c). Its dimension is 1, which is the dimension value 1 (label (2)), not the value 2 (label (1)). Hence the answer is (i) → (c) → (2)."
+      ]
+    },
+    "ma1003-2023-t2-endterm-an-q57": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "An affine subspace is a base point plus an associated subspace U, so for Row 3 we need to find the direction vectors of U, which are the solutions of the homogeneous system x + 2y = 0 and 3y + z = 0.",
+        "Solving gives x = -2y and z = -3y, so U = span{(-2, 1, -3)}, which is one-dimensional. Since (-2, 1, -3) = -1 times (2, -1, 3), this is exactly the subspace span{(2, -1, 3)} listed in the table.",
+        "The nullspace of A is span{(1, 2, 1)} (from x = z and y = 2x), which is not the same subspace, and the span of (1, -1, 0) and (0, 2, 1) does not contain (-2, 1, -3). So Row 3 pairs with span{(2, -1, 3)}, the subspace labelled (b).",
+        "This subspace has dimension 1, and the only option that pairs (iii) with (b) is the one ending in (3), so the correct option is (iii) → (b) → (3)."
+      ]
     }
   }
 }

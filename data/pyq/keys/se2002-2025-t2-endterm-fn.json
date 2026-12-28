@@ -372,6 +372,34 @@
         "Option a passes python 3.11 to uv init, which expects a directory path, so it does not set a Python version at all.",
         "Option c runs uv init to create the project, installs Python 3.11 with uv python install, and then adds pandas and numpy with uv add. This is the only sequence made of valid commands that achieves all three goals, so it is the correct answer."
       ]
+    },
+    "se2002-2025-t2-endterm-fn-q365": {
+      "model": "claude-haiku-5-5",
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "OpenRefine's Cluster and Edit feature groups cell values that are probably variants of the same thing, using key-collision fingerprinting and n-gram distance measures.",
+        "Fingerprinting ignores case, punctuation, extra spaces and word order, so it groups spelling and formatting variants. The n-gram measure catches near-matches such as \"Microsoft Corp\" and \"Microsoft Corporation\", which share most of their characters.",
+        "Simple find and replace only fixes the exact strings you type in, so it would miss variants you have not anticipated. Regular expressions only match patterns and cannot tell that two different strings refer to the same company. Manual standardization works but is slow and error-prone on a large dataset.",
+        "The clustering option is therefore the most effective technique. Its clusters still need a human check, because an abbreviation like \"MSFT\" is not similar in spelling and may not be grouped automatically."
+      ]
+    },
+    "se2002-2025-t2-endterm-fn-q362": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "c"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "To find unique values in one column with low memory use, pick the method that works directly on the Series and returns only the distinct values, without building a copy of the data or a Python-level collection of all 50,000 entries.",
+        "Option a, df['treatment'].unique().tolist(), uses a hash-based lookup on the column and returns just the distinct treatment values as an array, which is then converted to a short Python list. It creates no intermediate DataFrame.",
+        "Option b, list(set(df['treatment'])), iterates over all 50,000 values in plain Python and builds a set of Python objects, which is slower and uses more memory. Option c makes a full de-duplicated copy of the Series, and option d builds a groupby object with per-group counts, which adds overhead that is not needed just to list unique values.",
+        "So the most memory-efficient choice is option a: df['treatment'].unique().tolist()."
+      ]
     }
   }
 }

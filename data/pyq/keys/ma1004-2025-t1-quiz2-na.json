@@ -160,6 +160,17 @@
         "The sample mean Y of 10 independent identically distributed variables has E[Y] = E[X] = 0.5, since the mean of an average equals the common mean.",
         "Because the variables are independent, Var(Y) = Var(X)/10 = (1/12)/10 = 1/120. So option a (E[Y] = 0.5) and option d (Var(Y) = 1/120) are correct, while option b (E[Y] = 0.05) and option c (Var(Y) = 1/12, which is the variance of a single X, not the mean) are wrong."
       ]
+    },
+    "ma1004-2025-t1-quiz2-na-q247": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "0.31",
+      "value": "0.38",
+      "steps": [
+        "Each X_i is Bernoulli with p = 0.5, so S is Binomial(100, 0.5). By the Central Limit Theorem, S is approximately normal with mean 100 × 0.5 = 50 and variance 100 × 0.5 × 0.5 = 25, so standard deviation 5.",
+        "Since S takes only whole-number values, apply a continuity correction: P(48 ≤ S ≤ 52) ≈ P(47.5 < S < 52.5).",
+        "Standardise the limits: z = (47.5 − 50)/5 = −0.5 and z = (52.5 − 50)/5 = 0.5. So the probability is Φ(0.5) − Φ(−0.5) = 2 × 0.1915 = 0.3830, which is about 0.38. This is close to the exact binomial value of about 0.39, whereas skipping the continuity correction would give about 0.31."
+      ]
     }
   }
 }

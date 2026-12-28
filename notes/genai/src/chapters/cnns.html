@@ -1,0 +1,112 @@
+<!-- Sources: lectures week 4 (famous architectures, transfer learning, U-Net), notebooks Transfer_Learning and Image_Segmentation_UNET; torchvision documentation; Ronneberger et al. 2015, He et al. 2015, Szegedy et al. 2014. Numbers own. -->
+<section id="famous">
+<h2>Famous networks</h2>
+<h3 id="table">One idea each</h3>
+<div class="scroll"><table><thead><tr><th>Network</th><th>Year</th><th>Its idea</th></tr></thead><tbody>
+<tr><td>LeNet-5</td><td>1998</td><td>convolution, pooling, dense layers, for digits</td></tr>
+<tr><td>AlexNet</td><td>2012</td><td>deep, ReLU, dropout, trained on graphics cards</td></tr>
+<tr><td>VGG</td><td>2014</td><td>only 3×3 filters, many of them</td></tr>
+<tr><td>GoogLeNet</td><td>2014</td><td>Inception: several filter sizes side by side</td></tr>
+<tr><td>ResNet</td><td>2015</td><td>skip connections, so that very deep networks can learn</td></tr>
+</tbody></table></div>
+{{M:table}}
+<h3 id="incep">Inception: side by side</h3>
+<p>The same input goes through 1×1, 3×3, 5×5 and pooling at once. Padding keeps height and width equal, so the results can be laid behind each other. <b>The channels are added up.</b> 1×1 layers in front of 3×3 and 5×5 first make the input thinner, which saves most of the weights.</p>
+{{Q:incep}}
+{{Q:bottle}}
+<h3 id="res">ResNet: learn the difference</h3>
+<div class="key">$$y=F(x)+x$$</div>
+<p>The block learns only what has to change. The path around it carries the gradient straight back, because the slope of $x$ is 1. If height, width or channels change, the shortcut needs a 1×1 convolution, otherwise the sum does not fit.</p>
+<div class="demo" id="d-skip"><h4>With and without the shortcut</h4><p class="hint">Each layer multiplies the gradient by its slope. Add layers.</p><div class="body"></div></div>
+{{M:res}}
+{{Q:res}}
+</section>
+
+<section id="tl">
+<h2>Transfer learning</h2>
+<h3 id="freeze">Freeze and replace</h3>
+<p>Take a network trained on a million pictures, keep its layers and train only a new last layer. The old features fit most pictures.</p>
+<pre data-py><code>import torch
+from torch import nn
+body = nn.Sequential(nn.Conv2d(3, 16, 3), nn.ReLU(), nn.AdaptiveAvgPool2d(1), nn.Flatten())
+model = nn.Sequential(body, nn.Linear(16, 1000))
+for p in model.parameters():
+    p.requires_grad = False
+model[1] = nn.Linear(16, 5)
+print(sum(p.numel() for p in model.parameters()),
+      sum(p.numel() for p in model.parameters() if p.requires_grad))</code></pre>
+<pre class="out"><code>533 85</code></pre>
+<p>The new layer can learn, because it was made <b>after</b> the freezing. It has $(16+1)\cdot5=85$ parameters.</p>
+<ul><li><code>in_features</code> of the new layer is the number of features that arrive, not the old number of classes. Read it from the old layer: <code>model.fc.in_features</code>.</li>
+<li>Use the same <code>Normalize</code> values as in the first training.</li>
+<li>With more data, free the last blocks as well and use a small learning rate: fine-tuning.</li></ul>
+{{M:freeze}}
+{{Q:head}}
+{{Q:tl}}
+<h3 id="augm">Augmentation</h3>
+<p>Random crops, mirroring, small turns and colour changes give new pictures without new labels. They belong only to the training pictures, and must not change the meaning.</p>
+</section>
+
+<section id="seg">
+<h2>One class for each pixel: U-Net</h2>
+<h3 id="unet">Down, up, and across</h3>
+<p>Segmentation asks for each pixel what it belongs to. A U-Net first goes down: the map becomes smaller and deeper, and the network learns <b>what</b> is in the picture. Then it goes up again to full size. On the way up it gets the map of the same level from the way down, laid behind its own. These <b>skip connections</b> bring back the fine borders, <b>where</b> things are.</p>
+<div class="demo" id="d-unet"><h4>Does the size come back?</h4><p class="hint">Change the size of the picture. When do the maps no longer fit together?</p><div class="body"></div></div>
+<p>Each level halves the size and rounds down. The way up doubles exactly. So the size must be divisible by $2^{\text{levels}}$.</p>
+<div class="scroll"><table><thead><tr><th></th><th>ResNet</th><th>U-Net</th></tr></thead><tbody>
+<tr><td>Shortcut</td><td>adds: $F(x)+x$</td><td>concatenates: <code>torch.cat(dim=1)</code></td></tr>
+<tr><td>Channels after it</td><td>the same</td><td>added up</td></tr>
+<tr><td>Purpose</td><td>gradient flow</td><td>fine borders</td></tr>
+</tbody></table></div>
+{{M:unet}}
+{{Q:fit}}
+{{Q:cat}}
+<h3 id="updice">Going up, and scoring</h3>
+<p><code>nn.ConvTranspose2d(k=2, stride=2)</code> doubles the size with learned weights. In general: $\text{out}=(n-1)s-2p+k$.</p>
+<p>If the object covers few pixels, accuracy says nothing. Compare the areas: $\text{IoU}=\frac{\text{overlap}}{\text{union}}$ and $\text{Dice}=\frac{2\cdot\text{overlap}}{\text{sum of both}}$.</p>
+{{M:updice}}
+{{Q:iou}}
+</section>
+
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-f1"><h4>Networks on paper</h4><p class="hint">Channels, sizes, frozen layers.</p><div class="body"></div></div>
+<h3 id="p-inc">Count an Inception module</h3>
+<p>Input 192 channels. Branches: 1×1 with 64. 1×1 with 96, then 3×3 with 128. 1×1 with 16, then 5×5 with 32. Pooling, then 1×1 with 32. How many channels come out, and how many weights has the second branch (with biases)?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Out: $64+128+32+32=256$. The inner 96 and 16 do not count.</li><li>1×1: $(192+1)\cdot96=18\,528$.</li><li>3×3: $(9\cdot96+1)\cdot128=110\,720$.</li><li>Together 129 248. Without the 1×1 layer: $(9\cdot192+1)\cdot128=221\,312$.</li></ol></details>
+{{Q:p_inc}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Why do skip connections help?</summary>
+<p>"The gradient has a direct way back, so early layers keep learning. And a block can do nothing by setting its weights to zero, so more layers do not make the network worse."</p></details>
+<details class="more"><summary>When would you not freeze the pretrained layers?</summary>
+<p>"When I have many labelled pictures, or when they look quite different from the old ones, such as X-rays. Then I free the layers from the end, with a small learning rate."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

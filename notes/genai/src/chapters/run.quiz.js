@@ -1,0 +1,21 @@
+module.exports=({group,num,mcq,multiq,mc,multi,nm,r})=>{const code=t=>`<code>${t}</code>`;
+const T=(k,q,a,tol,h,w)=>nm(k,[[a]],x=>({q,a:x,tol,h,w:w||[[-9e9,'']],s:'Open the solution below to see each step.'}));
+group('Compute');
+num('Inputs of the last layer','t3',[[32,64,3],[28,32,2],[64,16,4]],(n,c,k)=>({q:`<p>Pictures of ${n} × ${n}. ${k} blocks, each a convolution that keeps the size and a MaxPool 2. The last one has ${c} channels. How many inputs has the linear layer?</p>`,a:c*Math.floor(n/2**k)**2,w:[[c*n*n,'Each pooling halves the size.'],[Math.floor(n/2**k)**2,'Times the channels.']],h:`Halve ${k} times, square, times channels.`,s:`<p>Width ${Math.floor(n/2**k)}. $${c}\\cdot${Math.floor(n/2**k)}^2=${c*Math.floor(n/2**k)**2}$.</p>`}));
+num('Last batch','t2',[[1437,32],[60000,256],[900,128]],(n,b)=>({q:`<p>${n} pictures, batches of ${b}. How many pictures are in the last batch?</p>`,a:n%b,w:[[Math.ceil(n/b),'That is the number of batches.'],[b,'It does not divide evenly.']],h:'The rest of the division.',s:`<p>$${n}-${Math.floor(n/b)}\\cdot${b}=${n%b}$.</p>`}));
+group('Understand');
+mcq('expected Double','traps','The message says: expected scalar type Float but found Double. What is the reason?',[['The data came from NumPy as float64, the weights are float32',1,'Right. Convert with .float().'],['The batch is too large',0,'Then the memory would be the topic.'],['The labels are missing',0,'It is about a type.'],['The loss was calculated twice',0,'Double is the name of a type.']],'What does NumPy use by default?','torch.tensor(a, dtype=torch.float32) avoids it from the start.');
+multiq('Before the long training','order','Which checks take a minute and save hours?',[['Send one batch through the model',1],['Compare the first loss with ln of the number of classes',1],['Overfit a single batch',1],['Double the size of the model',0],['Test on the test set after every change',0]],'Small and cheap.','The test set is used once, at the end.');
+
+T('t1','What is the spread of the training pixels? Two decimals.',.376,.006,'After dividing by 16, only the training part.',[[.306,'That is the mean.'],[6.01,'Divide by 16 first.']]);
+T('t2','How many pictures are in the last batch?',29,.01,'1437 pictures, 64 at a time.',[[23,'That is the number of batches.'],[64,'It does not divide evenly.']]);
+T('t3','How many parameters?',6090,.01,'Two convolutions and one linear layer with 128 inputs.',[[6032,'The biases are missing.']]);
+T('t4','Which loss do you expect? One decimal.',2.3,.11,'Ten classes, no knowledge.',[[1,'It is ln 10.'],[0,'The network knows nothing yet.']]);
+T('t5','How many per cent are right? A difference of 1.5 is fine.',98,1.61,'Do not forget net.eval() for the test.');
+T('t6','How many per cent are right? A difference of 10 is fine.',65,10.01,'Same network, moved pictures, eval mode.',[[98,'That is without the shift.'],[10,'That would be pure guessing.']]);
+T('t7','How many parameters?',4614,.01,'Four layers: 64 to 32, 32 to 6 and back.',[[4480,'The biases are missing.'],[2278,'That is only the encoder.']]);
+T('t8','What is the weight? Three decimals.',.665,.0015,'The last row may see everything.',[[1,'Only the first row has a single weight.']]);
+T('t9','How many parameters has the projection?',120,.01,'(2 · 2 · 1 + 1) times 24.',[[96,'With bias.'],[1920,'All patches share it.']]);
+T('t10','How many numbers can learn?',276,.01,'2 times (128 + 10).',[[1290,'That is the frozen last layer.'],[2560,'Add the two tables.']]);
+mc('trap','net(x) fails: expected 4D input, got 3D. x has the shape (64, 8, 8). What helps?',[['x.unsqueeze(1)',1,'Right. The channel axis is missing: (64, 1, 8, 8).'],['x.unsqueeze(0)',0,'Then 64 would be the channels.'],['x.flatten(1)',0,'A convolution needs pictures.'],['x.float()',0,'The type is not the problem.']],'Batch, channels, height, width.','unsqueeze(-1) would put the axis at the end, also wrong.');
+};

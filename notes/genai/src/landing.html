@@ -1,0 +1,31 @@
+<body class="land">
+<a class="skip" href="#content">Skip to the page</a>
+{{GLYPHS}}
+<header class="top"><nav aria-label="Shortcuts">{{LINKS}}</nav><button type="button" id="theme"></button></header>
+<main id="content">
+<div class="hero g-hero">
+<div class="g-txt"><h1>{{SITE}}</h1><p class="l-lead">{{INTRO}}</p>
+<p class="ctl l-go"><a class="btn" id="go" href="{{FIRST}}">Start the first chapter</a><a class="btn quiet" href="#chapters">See the weeks</a></p><p class="stop" id="stop" hidden></p>
+<div class="g-ask"><h2 id="cq">Draw me a digit</h2><div id="dg" role="group" aria-labelledby="cq"></div></div></div>
+<svg id="pix" viewBox="0 0 160 160" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Noise"></svg>
+<div class="g-strip"><div id="fr" role="group" aria-label="Steps from noise to digit"></div>
+<div class="g-foot"><p class="l-say" id="cw" role="status"></p><p class="ctl"><button type="button" class="btn" id="again">Start from noise</button><a href="diffusion.html">How it works</a></p></div></div>
+</div>
+<section class="pic" aria-labelledby="pt"><h2 id="pt">The course as a network</h2>
+<div class="g-net"><div class="g-lay"><h3>Basics</h3><a href="tensors.html" data-c="tensors">Tensors and shapes</a><a href="neuron.html" data-c="neuron">Neurons and activations</a><a href="backprop.html" data-c="backprop">Loss and backpropagation</a><a href="loop.html" data-c="loop">The training loop</a><a href="optim.html" data-c="optim">Optimisers</a></div>
+<div class="g-lay"><h3>Pictures</h3><a href="conv.html" data-c="conv">Convolution and pooling</a><a href="cnns.html" data-c="cnns">Famous networks and U-Net</a><a href="vit.html" data-c="vit">Vision transformers and scores</a></div>
+<div class="g-lay"><h3>Sequences</h3><a href="rnn.html" data-c="rnn">Recurrent networks</a><a href="lstm.html" data-c="lstm">LSTM and GRU</a><a href="seq2seq.html" data-c="seq2seq">Encoder and decoder</a><a href="attention.html" data-c="attention">Embeddings and attention</a></div>
+<div class="g-lay"><h3>Transformers</h3><a href="transformer.html" data-c="transformer">The transformer</a><a href="models.html" data-c="models">BERT, GPT and tokens</a><a href="gpt.html" data-c="gpt">Build a small GPT</a></div>
+<div class="g-lay"><h3>Something new</h3><a href="gen.html" data-c="gen">Generative models and autoencoders</a><a href="gan.html" data-c="gan">GANs</a><a href="diffusion.html" data-c="diffusion">VAE and diffusion</a></div>
+<div class="g-lay"><h3>Use them</h3><a href="rag.html" data-c="rag">Prompting and RAG</a><a href="lora.html" data-c="lora">Fine-tuning with LoRA</a><a href="run.html" data-c="run">Practice run</a></div></div></section>
+<section id="chapters" aria-labelledby="ct"><div class="ch-h"><h2 id="ct">Week by week</h2>
+<div class="srch"><label for="q" class="vh">Search all topics</label><input type="search" id="q" placeholder="Search all topics" autocomplete="off" spellcheck="false"></div></div>
+<div class="all" id="all" data-n="{{TOTAL}}" hidden></div>
+<div id="res" hidden></div>
+<div id="list">
+{{LIST}}</div></section>
+</main>
+<script>const TOPICS={{TOPICS}};
+{{JS}}</script>
+</body>
+</html>

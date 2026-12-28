@@ -1,0 +1,100 @@
+<!-- Sources: Introduction to Attention and Transformers lecture slides (weeks 9, 10), notebook machine_translation; Mikolov et al. 2013; Bahdanau et al. 2014; Vaswani et al. 2017. Numbers own. -->
+<section id="words">
+<h2>Words as vectors</h2>
+<h3 id="onehot">From one-hot to embedding</h3>
+<p>A one-hot vector is as long as the vocabulary, with a single 1. Any two different words have the dot product 0 and the distance $\sqrt2$. So "cat" is as far from "kitten" as from "tractor".</p>
+<p>An <b>embedding</b> is a short, dense vector for each word, learned so that similar words lie close together. <code>nn.Embedding(V, d)</code> is a table with $V\cdot d$ learned numbers and no bias. Looking up row 7 is the same as multiplying the one-hot vector of word 7 by the table.</p>
+<pre data-py><code>import torch
+from torch import nn
+emb = nn.Embedding(1000, 16)
+ids = torch.tensor([[4, 9, 2], [7, 7, 0]])
+v = emb(ids)
+print(v.shape, emb.weight.numel(), torch.equal(v[1, 0], v[1, 1]))</code></pre>
+<pre class="out"><code>torch.Size([2, 3, 16]) 16000 True</code></pre>
+<p>The input holds word numbers, <code>int64</code>, smaller than $V$. A new last axis of length $d$ is added.</p>
+{{M:onehot}}
+{{Q:emb}}
+{{Q:hot}}
+<h3 id="w2v">Learn from the neighbours</h3>
+<p>Words that appear in similar surroundings have similar meanings. <b>CBOW</b> guesses a word from its neighbours, <b>skip-gram</b> guesses the neighbours from the word. Skip-gram is better for rare words, CBOW is faster. The softmax over the whole vocabulary is expensive, so one only separates the true neighbour from a few random words: <b>negative sampling</b>. Similarity is measured by the cosine. With good vectors, king − man + woman lands near queen.</p>
+<p>These vectors are <b>static</b>: "bank" has one vector, whether it is about money or a river. Attention makes the vector depend on the sentence.</p>
+{{M:w2v}}
+{{Q:cos}}
+</section>
+
+<section id="attn">
+<h2>Look where it matters</h2>
+<h3 id="bah">Attention in translation</h3>
+<p>Instead of one context vector, the decoder looks at <b>all</b> encoder states at every step. It gives each a score, softmax makes weights of them, and the weighted mean is the context for this one word.</p>
+<div class="key">$$e_i=\text{score}(s_{t-1},h_i)\qquad\alpha=\text{softmax}(e)\qquad c_t=\sum_i\alpha_ih_i$$</div>
+<p>Two scores: Bahdanau, additive, $v^\top\tanh(W_1s+W_2h_i)$, a small network. Luong, multiplicative, $s^\top h_i$, cheaper.</p>
+<div class="demo" id="d-att"><h4>Whom does it look at?</h4><p class="hint">Three encoder states. Turn the query and watch the weights.</p><div class="body"></div></div>
+{{M:bah}}
+{{Q:ctx}}
+<h3 id="qkv">Query, key, value</h3>
+<p>Think of a library. The <b>query</b> is what you look for, the <b>key</b> is what stands on the back of each book, the <b>value</b> is what is inside. Compare the query with all keys, and take the contents in proportion.</p>
+<div class="key">$$\text{Attention}(Q,K,V)=\text{softmax}\!\Big(\frac{QK^\top}{\sqrt{d_k}}\Big)V$$</div>
+<ul><li>$Q$ and $K$ must have the same width $d_k$, because of the dot product. $K$ and $V$ must have the same number of rows.</li>
+<li>The table of weights has the shape (queries, keys). Each <b>row</b> adds up to 1.</li>
+<li>The result has the shape (queries, width of $V$).</li>
+<li>Changing $V$ changes the result, never the weights.</li></ul>
+<pre data-py><code>import math
+Q = torch.tensor([[2., 0.]])
+K = torch.tensor([[1., 0.], [0., 1.], [1., 1.]])
+V = torch.tensor([[10.], [20.], [30.]])
+s = Q @ K.T / math.sqrt(2)
+w = s.softmax(dim=-1)
+print(s.round(decimals=2), w.round(decimals=2), (w @ V).round(decimals=1))</code></pre>
+<pre class="out"><code>tensor([[1.4100, 0.0000, 1.4100]]) tensor([[0.4500, 0.1100, 0.4500]]) tensor([[20.]])</code></pre>
+{{M:qkv}}
+{{Q:shape}}
+{{Q:vdouble}}
+<h3 id="scale">Why divide by the root?</h3>
+<p>A dot product of two random vectors with $d_k$ numbers has the variance $d_k$. For $d_k=512$ typical scores are about ±23. Softmax then gives almost everything to one place, its slope is nearly 0, and learning stops. Dividing by $\sqrt{d_k}$ brings the variance back to 1.</p>
+<div class="demo" id="d-scale"><h4>With and without the root</h4><p class="hint">Raise the width. What do the weights look like?</p><div class="body"></div></div>
+{{M:scale}}
+{{Q:scale}}
+</section>
+
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-q1"><h4>Attention on paper</h4><p class="hint">Scores, weights, mean.</p><div class="body"></div></div>
+<h3 id="p-att">One query by hand</h3>
+<p>Query $(1,1)$, keys $(2,0)$ and $(0,0)$, values 6 and 2, $d_k=2$. What comes out?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Dot products: 2 and 0.</li><li>Divided by $\sqrt2$: 1.414 and 0.</li><li>Softmax: $e^{1.414}=4.11$ and 1. Weights 0.804 and 0.196.</li><li>$0.804\cdot6+0.196\cdot2=5.22$.</li></ol></details>
+{{Q:p_att}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Explain attention without formulas.</summary>
+<p>"For each word the model asks: which other words matter to me now? It gives each a weight and mixes their information in that proportion. The weights are calculated anew for each sentence."</p></details>
+<details class="more"><summary>Do attention weights explain a decision?</summary>
+<p>"They show where the model looked, not why it decided. With many layers and heads one picture can mislead, so I treat them as a hint."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

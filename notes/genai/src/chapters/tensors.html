@@ -1,0 +1,120 @@
+<!-- Sources: lectures 1.2 to 1.9, notebook Pytorch Fundamentals; PyTorch documentation. Examples own. -->
+<section id="make">
+<h2>A tensor has a shape, a type and a place</h2>
+<h3 id="three">Three things to check</h3>
+<p>Everything in PyTorch is a tensor: a box of numbers with any number of axes. A grey picture has 2 axes, a colour picture 3, a batch of colour pictures 4. When something fails, look at three things first.</p>
+<pre data-py><code>import torch
+x = torch.tensor([[1, 2, 3], [4, 5, 6]])
+print(x.shape, x.ndim, x.dtype, x.device)
+print(torch.tensor([1.0, 2.0]).dtype, torch.arange(0, 10, 4), torch.zeros(2, 1).shape)
+print((x + 0.5).dtype, x.float().mean())</code></pre>
+<pre class="out"><code>torch.Size([2, 3]) 2 torch.int64 cpu
+torch.float32 tensor([0, 4, 8]) torch.Size([2, 1])
+torch.float32 tensor(3.5000)</code></pre>
+<ul><li><code>shape</code>: whole numbers in the wrong places give most errors.</li>
+<li><code>dtype</code>: whole numbers become <code>int64</code>, decimals <code>float32</code>. A mean of <code>int64</code> raises an error, so convert with <code>.float()</code>.</li>
+<li><code>device</code>: two tensors must be on the same device. <code>x.to('cuda')</code> gives a copy there.</li></ul>
+<p>NumPy works only on the CPU. A tensor on the graphics card needs <code>x.cpu().numpy()</code>, and one that is part of a training step <code>x.detach().cpu().numpy()</code>. On the CPU, <code>numpy()</code> and <code>torch.from_numpy()</code> share the memory: change one and the other changes too.</p>
+{{M:three}}
+{{Q:gpu}}
+<h3 id="seed">The same random numbers again</h3>
+<p><code>torch.rand</code> draws evenly between 0 and 1, <code>torch.randn</code> from a bell curve with mean 0 and spread 1. <code>torch.manual_seed(42)</code> before a draw repeats it. Two draws after one seed differ from each other.</p>
+{{Q:seed}}
+</section>
+
+<section id="shape">
+<h2>Change the shape</h2>
+<h3 id="view">reshape, permute, squeeze</h3>
+<div class="scroll"><table><thead><tr><th>Call</th><th>What it does</th><th>(2, 3, 4) becomes</th></tr></thead><tbody>
+<tr><td><code>reshape(6, 4)</code>, <code>reshape(-1, 4)</code></td><td>same order in memory, other cuts</td><td>(6, 4)</td></tr>
+<tr><td><code>permute(0, 2, 1)</code></td><td>puts the axes in a new order</td><td>(2, 4, 3)</td></tr>
+<tr><td><code>transpose(1, 2)</code></td><td>exchanges two axes</td><td>(2, 4, 3)</td></tr>
+<tr><td><code>unsqueeze(0)</code></td><td>adds an axis of length 1</td><td>(1, 2, 3, 4)</td></tr>
+<tr><td><code>squeeze()</code></td><td>removes all axes of length 1</td><td>(2, 3, 4)</td></tr>
+<tr><td><code>flatten(1)</code></td><td>joins all axes from axis 1 on</td><td>(2, 12)</td></tr>
+</tbody></table></div>
+<p>Two shapes that look alike can hold different things. <code>reshape(3, 2)</code> and <code>.T</code> of a (2, 3) tensor both have the shape (3, 2), but the numbers stand in other places.</p>
+<pre data-py><code>x = torch.arange(6).reshape(2, 3)
+print(x.reshape(3, 2).tolist(), x.T.tolist())
+img = torch.zeros(28, 28)
+print(img.unsqueeze(0).unsqueeze(0).shape, torch.zeros(8, 3, 5, 5).flatten(1).shape)</code></pre>
+<pre class="out"><code>[[0, 1], [2, 3], [4, 5]] [[0, 3], [1, 4], [2, 5]]
+torch.Size([1, 1, 28, 28]) torch.Size([8, 75])</code></pre>
+<p><code>view</code> does the same as <code>reshape</code> but never copies. After <code>permute</code> it therefore often fails, while <code>reshape</code> works.</p>
+<div class="demo" id="d-shape"><h4>Follow the shape</h4><p class="hint">Say the new shape before you press.</p><div class="body"></div></div>
+{{M:view}}
+{{Q:perm}}
+{{Q:flat}}
+<h3 id="join">stack or cat</h3>
+<p><code>torch.cat</code> joins along an axis that exists. <code>torch.stack</code> makes a new one. Four tensors of shape (3,) give (12,) with <code>cat</code>, (4, 3) with <code>stack(dim=0)</code> and (3, 4) with <code>stack(dim=1)</code>.</p>
+{{M:join}}
+{{Q:stack}}
+</section>
+
+<section id="calc">
+<h2>Calculate</h2>
+<h3 id="mat">Three kinds of multiplication</h3>
+<ul><li><code>a * b</code>: number by number.</li>
+<li><code>a @ b</code>: rows times columns. (n, m) @ (m, k) gives (n, k).</li>
+<li>With more axes, the last two are multiplied, the others are a batch: (8, 5, 4) @ (8, 4, 7) gives (8, 5, 7).</li></ul>
+{{Q:mat}}
+<h3 id="broad">Broadcasting</h3>
+<p>If the shapes differ, PyTorch compares them <b>from the right</b>. Two lengths fit if they are equal or one of them is 1. Missing axes count as 1. The short side is repeated in thought.</p>
+<div class="demo" id="d-broad"><h4>Do they fit?</h4><p class="hint">Choose two shapes and compare from the right.</p><div class="body"></div></div>
+{{M:broad}}
+{{Q:broad}}
+<h3 id="dim">What does dim mean?</h3>
+<p><code>sum(dim=0)</code> makes axis 0 disappear: it adds down the rows. For a (2, 3) tensor, <code>sum(dim=0)</code> has the shape (3,) and <code>sum(dim=1)</code> has (2,). <code>keepdim=True</code> leaves an axis of length 1, so that you can divide by the result.</p>
+<pre data-py><code>x = torch.tensor([[1., 2., 3.], [4., 5., 6.]])
+print(x.sum(dim=0), x.sum(dim=1), x.argmax(dim=1))
+print((x / x.sum(dim=1, keepdim=True)).round(decimals=2))
+print(x[:, 1], x[0], x[x > 3])</code></pre>
+<pre class="out"><code>tensor([5., 7., 9.]) tensor([ 6., 15.]) tensor([2, 2])
+tensor([[0.1700, 0.3300, 0.5000],
+        [0.2700, 0.3300, 0.4000]])
+tensor([2., 5.]) tensor([1., 2., 3.]) tensor([4., 5., 6.])</code></pre>
+{{M:dim}}
+</section>
+
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-t1"><h4>Tensors on paper</h4><p class="hint">Write the shape next to every line.</p><div class="body"></div></div>
+<h3 id="p-path">Follow a batch</h3>
+<p>A batch has the shape (16, 3, 32, 32). What is the shape after <code>x.mean(dim=1)</code>, then <code>.flatten(1)</code>, then <code>.unsqueeze(1)</code>?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>The mean over the channels removes axis 1: (16, 32, 32).</li><li>flatten(1) joins the rest: (16, 1024).</li><li>unsqueeze(1) adds an axis at place 1: (16, 1, 1024).</li></ol></details>
+{{Q:p_path}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>What is the difference between view and reshape?</summary>
+<p>"Both change the shape and keep the order of the numbers. view needs the numbers to lie next to each other in memory and never copies. reshape copies if it has to. After permute I use reshape."</p></details>
+<details class="more"><summary>Your model runs but learns nothing. How can a shape be the reason?</summary>
+<p>"Broadcasting hides mistakes. If predictions have the shape (32, 1) and targets (32,), their difference is (32, 32) without an error, and the loss is nonsense. I compare shapes before the loss."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

@@ -1,0 +1,101 @@
+<!-- Sources: Introduction to CNN lecture slides, notebook CNN_Fundamentals, lectures week 3; PyTorch documentation of Conv2d and MaxPool2d. Numbers own. -->
+<section id="slide">
+<h2>A small window that slides</h2>
+<h3 id="op">What a filter calculates</h3>
+<p>A layer that connects every pixel with every neuron needs far too many weights and forgets which pixels are neighbours. A filter, also called a kernel, is a small table of weights. It is laid on a piece of the picture, multiplies number by number and adds up. Then it moves on. The same few weights are used everywhere, so an edge is found wherever it is.</p>
+<div class="demo" id="d-conv"><h4>Slide the filter</h4><p class="hint">Move the window. Where does the edge filter give large numbers?</p><div class="body"></div></div>
+{{M:op}}
+{{Q:hand}}
+<h3 id="size">How large is the result?</h3>
+<div class="key">$$\text{out}=\left\lfloor\frac{n+2p-k}{s}\right\rfloor+1$$</div>
+<p>$n$ is the input size, $k$ the kernel, $p$ the padding on each side, $s$ the stride. Always round <b>down</b> before you add 1.</p>
+<ul><li>$k=3,p=1,s=1$ and $k=5,p=2,s=1$ keep the size.</li>
+<li>Stride 2 halves it.</li>
+<li>With <code>dilation=d</code> the filter has gaps. Take $d(k-1)+1$ instead of $k$.</li></ul>
+<pre data-py><code>import torch
+from torch import nn
+x = torch.zeros(1, 3, 32, 32)
+for c in (nn.Conv2d(3, 8, 3), nn.Conv2d(3, 8, 3, padding=1), nn.Conv2d(3, 8, 5, stride=2, padding=1)):
+    print(tuple(c(x).shape))</code></pre>
+<pre class="out"><code>(1, 8, 30, 30)
+(1, 8, 32, 32)
+(1, 8, 15, 15)</code></pre>
+<p>Three channels go in, eight come out: the number of <b>filters</b> decides the depth, not the size.</p>
+{{M:size}}
+{{Q:size}}
+{{Q:grow}}
+</section>
+
+<section id="count">
+<h2>Count the weights</h2>
+<h3 id="par">Parameters of a convolution</h3>
+<p>Each filter is as deep as its input. So one filter has $k\cdot k\cdot c_{\text{in}}$ weights and one bias.</p>
+<div class="key">$$(k\cdot k\cdot c_{\text{in}}+1)\cdot c_{\text{out}}$$</div>
+<p>The size of the picture does not appear. <code>nn.Conv2d(3, 64, 3)</code> has $(27+1)\cdot64=1792$ parameters for a thumbnail and for a poster.</p>
+<p>A <b>1×1 convolution</b> does not look at neighbours. It mixes the channels of each pixel and changes their number, cheaply: from 256 to 64 channels with $256\cdot64$ weights.</p>
+{{M:par}}
+{{Q:par}}
+<h3 id="bn">BatchNorm</h3>
+<p>For each channel it subtracts the mean of the batch and divides by the spread. Then it multiplies by a learned $\gamma$ and adds a learned $\beta$. That is <b>2 learned numbers for each channel</b>. When testing it uses a running mean stored during training.</p>
+{{Q:bn}}
+</section>
+
+<section id="pool">
+<h2>Shrink the map</h2>
+<h3 id="mp">Pooling</h3>
+<p>Max pooling keeps the largest number of each window, average pooling the mean. It learns nothing and leaves the number of channels alone. The stride of <code>nn.MaxPool2d(2)</code> is the kernel size, here 2. <b>Global average pooling</b> makes one number of each channel: (10, 10, 64) becomes 64 numbers.</p>
+{{M:mp}}
+{{Q:pool}}
+<h3 id="rf">Receptive field</h3>
+<p>How much of the picture does one neuron see? After one 3×3 layer 3 pixels in width, after two layers 5, after three 7. A stride makes all later steps larger.</p>
+<div class="key">$$r\leftarrow r+(k-1)\cdot j\qquad j\leftarrow j\cdot s\qquad\text{start: }r=1,\ j=1$$</div>
+<p>$j$ is the distance in the picture between two neighbours of the map. Pooling counts like a convolution. Padding changes nothing.</p>
+<div class="demo" id="d-rf"><h4>What does it see?</h4><p class="hint">Build a stack of layers. Watch what a stride does to the layers after it.</p><div class="body"></div></div>
+<p>Three 3×3 layers see as much as one 7×7 layer, with $3\cdot9=27$ instead of 49 weights for each pair of channels, and with three bent functions instead of one.</p>
+{{M:rf}}
+{{Q:rf}}
+{{Q:rf2}}
+</section>
+
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-c1"><h4>Convolutions on paper</h4><p class="hint">Size for each layer, then the parameters.</p><div class="body"></div></div>
+<h3 id="p-net">A whole small network</h3>
+<p>Input (3, 64, 64). Conv 3→16, kernel 3, padding 1. MaxPool 2. Conv 16→32, kernel 3, no padding. MaxPool 2. Flatten. Linear to 10. How many inputs has the linear layer, and how many parameters the network?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>64 stays 64, pooling makes 32, the second conv 30, pooling 15.</li><li>Inputs: $32\cdot15\cdot15=7200$.</li><li>Conv 1: $(27+1)\cdot16=448$. Conv 2: $(144+1)\cdot32=4640$. Linear: $7201\cdot10=72\,010$.</li><li>Together 77 098. Most sit in the linear layer.</li></ol></details>
+{{Q:p_net}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Why convolution instead of a dense layer?</summary>
+<p>"The weights are shared, so there are few of them. Neighbouring pixels are treated together. And a shifted object gives a shifted answer instead of quite another one."</p></details>
+<details class="more"><summary>What is a 1×1 convolution good for?</summary>
+<p>"It changes the number of channels at low cost and mixes their information. Inception and ResNet use it as a bottleneck before the expensive 3×3 layer."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

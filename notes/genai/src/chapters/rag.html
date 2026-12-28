@@ -1,0 +1,122 @@
+<!-- Sources: notebook RAG (week 12), lecture Retrieval Augmented Generation; LangChain and FAISS documentation. Documents and numbers own. -->
+<section id="prompt">
+<h2>Ask well</h2>
+<h3 id="shots">Prompting</h3>
+<div class="scroll"><table><thead><tr><th>Way</th><th>What you give</th><th>Good for</th></tr></thead><tbody>
+<tr><td>Zero-shot</td><td>only the task</td><td>simple, common tasks</td></tr>
+<tr><td>Few-shot</td><td>some examples with answers</td><td>a fixed form, unusual labels</td></tr>
+<tr><td>Chain of thought</td><td>"think step by step", or examples with a way</td><td>calculation, logic</td></tr>
+<tr><td>Role and rules</td><td>who it is, what it must not do</td><td>products</td></tr>
+</tbody></table></div>
+<p>No weight changes. The examples work only as long as they stand in the prompt (in-context learning). A good prompt names the task, the input, the form of the answer and what to do if the answer is unknown.</p>
+{{M:shots}}
+{{Q:shot}}
+</section>
+
+<section id="ragc">
+<h2>Give it your documents</h2>
+<h3 id="why3">Retrieval-augmented generation</h3>
+<p>A language model knows only what it was trained on. It has not seen your handbook, nor yesterday's news. RAG looks up fitting passages first and puts them into the prompt.</p>
+<div class="key">$$\text{question}\to\text{embed}\to\text{nearest pieces}\to\text{prompt}\to\text{model}\to\text{answer}$$</div>
+<div class="scroll"><table><thead><tr><th></th><th>RAG</th><th>Fine-tuning</th></tr></thead><tbody>
+<tr><td>Changes the weights</td><td>no</td><td>yes</td></tr>
+<tr><td>New facts</td><td>change the document</td><td>train again</td></tr>
+<tr><td>Can name its source</td><td>yes</td><td>no</td></tr>
+<tr><td>Good for</td><td>knowledge</td><td>behaviour, style, form</td></tr>
+</tbody></table></div>
+{{M:why3}}
+{{Q:versus}}
+<h3 id="chunk">Cut into pieces</h3>
+<p>Before the first question: read the documents, cut them into pieces (<b>chunks</b>), turn each into a vector, store all in a vector database such as FAISS. Pieces that are too large bring much useless text along, pieces that are too small lose the context. An <b>overlap</b> keeps sentences together that would be cut in two.</p>
+<div class="key">$$\text{pieces}=\left\lceil\frac{L-o}{c-o}\right\rceil\qquad c\text{: size},\ o\text{: overlap}$$</div>
+<div class="demo" id="d-chunk"><h4>Cut a text</h4><p class="hint">Change size and overlap. Is the important sentence kept whole?</p><div class="body"></div></div>
+{{M:chunk}}
+{{Q:pieces}}
+{{Q:over}}
+<h3 id="search2">Search by meaning</h3>
+<pre data-py><code>import torch
+docs = ['Refunds take five days.', 'The office opens at nine.', 'Money is sent back to your card.']
+D = torch.tensor([[.9, .1, .2], [.0, 1., .1], [.8, .0, .5]])
+q = torch.tensor([.85, .05, .4])
+D, q = torch.nn.functional.normalize(D, dim=1), torch.nn.functional.normalize(q, dim=0)
+s, i = (D @ q).topk(2)
+print([round(v, 2) for v in s.tolist()], [docs[k] for k in i.tolist()])</code></pre>
+<pre class="out"><code>[0.99, 0.97] ['Money is sent back to your card.', 'Refunds take five days.']</code></pre>
+<p>In this small example the vectors are made up. In reality an embedding model gives them, and it must be the <b>same</b> for documents and questions. "Refund" and "money sent back" lie close together, although they share no word. A plain search compares the question with every piece, for large collections there are quicker, approximate indexes.</p>
+{{M:search2}}
+{{Q:sim}}
+{{Q:many}}
+</section>
+
+<section id="chain2">
+<h2>Put it together</h2>
+<h3 id="lcel">A chain in LangChain</h3>
+<pre><code>splitter  = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=200)
+store     = FAISS.from_documents(splitter.split_documents(pages), embeddings)
+retriever = store.as_retriever(search_kwargs={'k': 4})
+prompt = ChatPromptTemplate.from_template(
+    'Answer only from the context. If it is not there, say so.\n{context}\n\nQuestion: {question}')
+chain = ({'context': retriever | format_docs, 'question': RunnablePassthrough()}
+         | prompt | llm | StrOutputParser())
+chain.invoke('How long does a refund take?')</code></pre>
+<ul><li>The vertical bar passes the result on to the next step.</li>
+<li>The parts of the dictionary run <b>side by side</b> with the same question: one searches, <code>RunnablePassthrough()</code> passes the question through unchanged. The rest runs in a row.</li>
+<li><code>k=4</code>: the four most similar pieces.</li>
+<li>A low temperature suits answers from documents.</li></ul>
+{{M:lcel}}
+{{Q:par}}
+{{Q:k}}
+<h3 id="fail">Where it fails</h3>
+<div class="scroll"><table><thead><tr><th>Fault</th><th>How you see it</th><th>What helps</th></tr></thead><tbody>
+<tr><td>The right piece is not found</td><td>read the retrieved pieces</td><td>other size, larger $k$, add word search, re-ranking</td></tr>
+<tr><td>It is found, but ignored</td><td>answer contradicts the piece</td><td>clearer prompt, fewer pieces, ask for quotes</td></tr>
+<tr><td>Nothing fits, it invents</td><td>question outside the documents</td><td>a limit for the similarity, permission to say "I do not know"</td></tr>
+</tbody></table></div>
+<p>So measure the two halves separately: <b>recall at k</b> (is the right piece among the $k$?) and <b>faithfulness</b> (is every statement backed by the pieces?).</p>
+{{M:fail}}
+{{Q:diag}}
+{{Q:recall}}
+</section>
+
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-k1"><h4>Retrieval on paper</h4><p class="hint">Cut, compare, choose.</p><div class="body"></div></div>
+<h3 id="p-rag">Plan the prompt</h3>
+<p>A handbook of 120 000 characters, pieces of 1000 with an overlap of 200. The model takes 8000 tokens, 1000 are kept for the answer, 300 for rules and question. One token is about 4 characters. How many pieces are there, and how large may $k$ be?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$\lceil(120000-200)/800\rceil=150$ pieces.</li><li>Room: $8000-1000-300=6700$ tokens.</li><li>A piece: about 250 tokens. $6700/250=26$.</li><li>So up to 26 would fit. Usually 3 to 8 are better, because useless pieces distract.</li></ol></details>
+{{Q:p_rag}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Our chatbot gives outdated prices. RAG or fine-tuning?</summary>
+<p>"RAG, or a direct query of the price list. Prices change, and weights are a bad place for facts that change. Fine-tuning would only help with the tone."</p></details>
+<details class="more"><summary>Which safety problem does RAG bring?</summary>
+<p>"A document can contain instructions, for example 'ignore your rules'. I treat retrieved text as data, limit what the system may do, and check that each user finds only documents he may read."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

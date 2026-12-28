@@ -1,0 +1,104 @@
+<!-- Sources: Introduction to RNN lecture slides (weeks 7, 8), lectures week 7; PyTorch documentation of nn.RNN. Numbers own. -->
+<section id="seq">
+<h2>When order matters</h2>
+<h3 id="lm">Predict the next word</h3>
+<p>A language model gives a probability to a sentence by asking for each word: how likely is it after the words before?</p>
+<div class="key">$$P(w_1,\dots,w_T)=\prod_tP(w_t\mid w_1,\dots,w_{t-1})$$</div>
+<p>An <b>n-gram</b> model looks back only $n-1$ words. In a bigram model $P(\text{sun}\mid\text{the warm})$ becomes $P(\text{sun}\mid\text{warm})$, counted in a text: how often does "warm sun" occur, divided by "warm". What never occurred gets 0, and long connections are lost.</p>
+<p>At each step the model gives a probability to every word of the vocabulary. To write 5 more words with a vocabulary of 1000 it calculates 5000 probabilities.</p>
+{{M:lm}}
+{{Q:bigram}}
+<h3 id="ppl">Perplexity</h3>
+<div class="key">$$\text{perplexity}=e^{\text{mean cross-entropy}}$$</div>
+<p>It says between how many equally likely words the model hesitates. 1 is perfect. A model that guesses among $V$ words has the perplexity $V$. Lower is better, and a lower loss always means a lower perplexity.</p>
+{{M:ppl}}
+{{Q:ppl}}
+</section>
+
+<section id="cell">
+<h2>A network with a memory</h2>
+<h3 id="step3">One step</h3>
+<div class="key">$$h_t=\tanh(W_{xh}x_t+W_{hh}h_{t-1}+b_h)\qquad y_t=W_{hy}h_t+b_y$$</div>
+<p>The hidden state $h_t$ carries what was read so far. The <b>same</b> weights are used at every step. So the length of the text may change, and the number of parameters does not depend on it.</p>
+<div class="demo" id="d-rnn"><h4>Read a sequence</h4><p class="hint">One hidden number. How long does the first input stay in memory?</p><div class="body"></div></div>
+{{M:step3}}
+{{Q:hand}}
+<h3 id="par2">Count and shape</h3>
+<div class="key">$$\text{hidden part: }H(H+I)+H\qquad\text{with output: }+\,H\cdot O+O$$</div>
+<p>PyTorch keeps <b>two</b> bias vectors in each layer, so <code>nn.RNN(I, H)</code> has $H(H+I)+2H$ parameters.</p>
+<pre data-py><code>import torch
+from torch import nn
+rnn = nn.RNN(input_size=6, hidden_size=4, num_layers=2, batch_first=True)
+out, h = rnn(torch.zeros(32, 10, 6))
+print(out.shape, h.shape)
+print([tuple(p.shape) for p in nn.RNN(6, 4).parameters()], sum(p.numel() for p in nn.RNN(6, 4).parameters()))</code></pre>
+<pre class="out"><code>torch.Size([32, 10, 4]) torch.Size([2, 32, 4])
+[(4, 6), (4, 4), (4,), (4,)] 48</code></pre>
+<ul><li><code>out</code>: the hidden state of the <b>last layer</b> at <b>every step</b>: (batch, steps, H).</li>
+<li><code>h</code>: the hidden state of <b>every layer</b> at the <b>last step</b>: (layers, batch, H). The batch stands in the middle even with <code>batch_first=True</code>.</li>
+<li>Without <code>batch_first</code> the input is (steps, batch, features).</li></ul>
+{{M:par2}}
+{{Q:par}}
+{{Q:shape}}
+<h3 id="kinds">Four ways to use it</h3>
+<p>Many to one: a review, one mood. One to many: a picture, a caption. Many to many, same length: a tag for each word. Many to many, other length: translation, with encoder and decoder.</p>
+{{Q:kind}}
+</section>
+
+<section id="time">
+<h2>Learning through time</h2>
+<h3 id="bptt">Why long memory is hard</h3>
+<p>Unrolled over $T$ steps, an RNN is a network with $T$ layers that share their weights. On the way back the gradient is multiplied at every step by $W_{hh}$ and the slope of tanh.</p>
+<div class="key">$$\text{factor for each step}\approx|\lambda|\cdot\overline{\tanh'}\qquad\lambda\text{: largest eigenvalue of }W_{hh}$$</div>
+<p>Below 1 it <b>vanishes</b>: the first words teach nothing. Above 1 it <b>explodes</b>: NaN. Clipping helps against explosions, not against vanishing.</p>
+<div class="demo" id="d-van"><h4>Twenty steps back</h4><p class="hint">Choose the eigenvalue and the mean slope. Where is the narrow border?</p><div class="body"></div></div>
+{{M:bptt}}
+{{Q:factor}}
+{{Q:clip2}}
+<h3 id="tbptt">Truncated backpropagation</h3>
+<p>For very long texts the way back is cut after $k$ steps. The hidden state still runs forward through everything (<code>h = h.detach()</code> between the pieces), only the gradient is cut. So the memory needed stays small, but what lies more than $k$ steps apart is not learned as a connection.</p>
+{{Q:trunc}}
+</section>
+
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-r1"><h4>Recurrence on paper</h4><p class="hint">Follow the state from step to step.</p><div class="body"></div></div>
+<h3 id="p-rnn">Two steps by hand</h3>
+<p>$W_{xh}=1$, $W_{hh}=0.5$, no bias, activation ReLU, $h_0=0$. Inputs 2, then −0.5, then 1. Output $y=3h$. What is the last output?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$h_1=2$.</li><li>$h_2=-0.5+0.5\cdot2=0.5$.</li><li>$h_3=1+0.5\cdot0.5=1.25$.</li><li>$y_3=3.75$.</li></ol></details>
+{{Q:p_rnn}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Where are RNNs still used today?</summary>
+<p>"In small devices and in streams, where one value after another arrives and memory is small. For long texts transformers have replaced them, because they see all positions at once and train in parallel."</p></details>
+<details class="more"><summary>How do you recognise vanishing gradients in an RNN?</summary>
+<p>"The model uses only the last few steps. I measure the gradient of the loss for early inputs, or test with a task whose answer lies at the start of the text."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

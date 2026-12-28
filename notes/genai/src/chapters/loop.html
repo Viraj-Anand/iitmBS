@@ -1,0 +1,129 @@
+<!-- Sources: notebooks Pytorch Workflow, Fashion MNIST Classification, Customer Churn Prediction; lectures 2.4 to 2.11; PyTorch documentation. Data own. -->
+<section id="data">
+<h2>Bring the data in</h2>
+<h3 id="dl">Dataset and DataLoader</h3>
+<p>A <code>Dataset</code> knows how many rows there are and gives back one of them. A <code>DataLoader</code> makes batches out of it. For your own data write three methods.</p>
+<pre data-py><code>import torch
+from torch import nn
+from torch.utils.data import Dataset, DataLoader
+class Rides(Dataset):
+    def __init__(self, n):
+        g = torch.Generator().manual_seed(0)
+        self.x = torch.rand(n, 3, generator=g)
+        self.y = self.x @ torch.tensor([[2.], [-1.], [0.5]]) + 0.3
+    def __len__(self):
+        return len(self.x)
+    def __getitem__(self, i):
+        return self.x[i], self.y[i]
+data = Rides(100)
+dl = DataLoader(data, batch_size=32, shuffle=True)
+print(len(data), len(dl), [len(x) for x, _ in dl])</code></pre>
+<pre class="out"><code>100 4 [32, 32, 32, 4]</code></pre>
+<p>100 rows in batches of 32 give 4 batches, the last one with 4 rows. <code>drop_last=True</code> leaves it out. That helps when a network expects a fixed batch size. Shuffle the training data, not the test data.</p>
+<div class="key">$$\text{batches}=\lceil n/\text{batch}\rceil\qquad\text{updates}=\text{batches}\cdot\text{epochs}$$</div>
+{{M:dl}}
+{{Q:batches}}
+<h3 id="norm">Scale the numbers</h3>
+<p><code>ToTensor()</code> turns a picture with values 0 to 255 into a tensor (channels, height, width) with values 0 to 1. <code>Normalize(mean, std)</code> then calculates $(x-\text{mean})/\text{std}$ for each channel. With mean 0.5 and spread 0.5 the values lie between −1 and 1. The order matters: first <code>ToTensor</code>, then <code>Normalize</code>.</p>
+{{M:norm}}
+{{Q:norm}}
+</section>
+
+<section id="train">
+<h2>Five lines that train</h2>
+<h3 id="five">The training step</h3>
+<pre data-py><code>torch.manual_seed(0)
+model = nn.Linear(3, 1)
+opt = torch.optim.SGD(model.parameters(), lr=0.5)
+loss_fn = nn.MSELoss()
+for epoch in range(60):
+    for x, y in dl:
+        opt.zero_grad()
+        pred = model(x)
+        loss = loss_fn(pred, y)
+        loss.backward()
+        opt.step()
+print([round(v, 2) for v in model.weight[0].tolist()], round(model.bias.item(), 2))</code></pre>
+<pre class="out"><code>[2.0, -1.0, 0.5] 0.3</code></pre>
+<ol class="steps"><li><code>zero_grad</code>: clear the old gradients.</li><li>forward: calculate the predictions.</li><li>loss: compare with the target.</li><li><code>backward</code>: calculate the gradients.</li><li><code>step</code>: change the weights.</li></ol>
+<p>The model found the numbers behind the data: 2, −1, 0.5 and 0.3.</p>
+<div class="demo" id="d-loop"><h4>Forget one line</h4><p class="hint">Leave out a line and train. How does the loss behave?</p><div class="body"></div></div>
+{{M:five}}
+{{Q:order}}
+<h3 id="accum">Forgetting on purpose</h3>
+<p>If the memory holds only 8 rows, but you want the effect of 32, call <code>backward()</code> four times and <code>step()</code> once. This is <b>gradient accumulation</b>. Divide the loss by 4, so that the sum becomes a mean.</p>
+<div class="key">$$\text{updates}=\frac{n}{\text{batch}\cdot\text{accumulation}}\cdot\text{epochs}$$</div>
+{{M:accum}}
+{{Q:accum}}
+</section>
+
+<section id="test">
+<h2>Test without cheating</h2>
+<h3 id="eval">eval and no_grad are two things</h3>
+<div class="scroll"><table><thead><tr><th>Call</th><th>What it changes</th><th>What it does not change</th></tr></thead><tbody>
+<tr><td><code>model.eval()</code></td><td>Dropout off, BatchNorm uses its stored values</td><td>gradients are still recorded</td></tr>
+<tr><td><code>torch.no_grad()</code></td><td>no notes for gradients: less memory, faster</td><td>Dropout stays on</td></tr>
+</tbody></table></div>
+<p>For testing you want both. Afterwards call <code>model.train()</code> again.</p>
+<pre data-py><code>torch.manual_seed(1)
+net = nn.Sequential(nn.Dropout(0.5), nn.Linear(8, 1))
+x = torch.ones(1, 8)
+with torch.no_grad():
+    print(torch.equal(net(x), net(x)))
+net.eval()
+print(torch.equal(net(x), net(x)), net(x).requires_grad)</code></pre>
+<pre class="out"><code>False
+True True</code></pre>
+{{M:eval}}
+{{Q:evalm}}
+<h3 id="drop">Dropout</h3>
+<p>In training, dropout sets each value to 0 with the probability $p$ and divides the others by $1-p$, so that the mean stays the same. The network cannot rely on single neurons and overfits less. When testing it does nothing.</p>
+{{Q:drop}}
+<h3 id="save">Save and load</h3>
+<p><code>torch.save(model.state_dict(), 'm.pt')</code> stores the weights only. To load them, first build the same model, then <code>model.load_state_dict(torch.load('m.pt'))</code>, then <code>model.eval()</code>.</p>
+<p>How do weights start? Not with zeros: then all neurons of a layer would get the same gradient and stay equal. Xavier suits sigmoid and tanh, He (Kaiming) suits ReLU.</p>
+{{M:save}}
+</section>
+
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-l1"><h4>Training on paper</h4><p class="hint">Count batches, follow the mode.</p><div class="body"></div></div>
+<h3 id="p-count">How many updates?</h3>
+<p>50 000 pictures, batch size 128, 10 epochs, <code>drop_last=False</code>, 2 steps of accumulation. How often do the weights change, if a rest of batches at the end of an epoch gives no update?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Batches: $\lceil50000/128\rceil=391$.</li><li>Updates in an epoch: $\lfloor391/2\rfloor=195$.</li><li>Ten epochs: 1950.</li></ol></details>
+{{Q:p_count}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>The training loss does not fall. What do you check?</summary>
+<p>"I try to overfit a single batch. If that fails, the code is wrong: zero_grad, the step, the loss, the shapes, the labels. If it works, I look at the learning rate and the data."</p></details>
+<details class="more"><summary>Validation loss rises while training loss falls. What now?</summary>
+<p>"That is overfitting. I stop at the best validation epoch, add dropout, weight decay or augmentation, or get more data."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

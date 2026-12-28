@@ -1,0 +1,153 @@
+<!-- Sources: notebook Transformers (week 12), lectures Custom Tokenization, Self-Attention Head, Multi-Head Self Attention, GPT Language Model. Text and code own. -->
+<section id="prep2">
+<h2>Text in, pairs out</h2>
+<h3 id="chars">Letters as tokens</h3>
+<p>You build a small GPT from nothing. The simplest tokens are letters. Two dictionaries translate there and back.</p>
+<pre data-py><code>import torch
+from torch import nn
+import torch.nn.functional as F
+torch.manual_seed(3)
+text = 'the cat sat on the mat. the dog sat on the log. ' * 40
+chars = sorted(set(text))
+stoi = {c: i for i, c in enumerate(chars)}
+encode = lambda s: [stoi[c] for c in s]
+decode = lambda ids: ''.join(chars[i] for i in ids)
+data = torch.tensor(encode(text))
+V, T, d, h, L = len(chars), 16, 32, 4, 2
+print(V, data.shape, decode(encode('a cat')))
+def batch(B=16):
+    i = torch.randint(len(data) - T, (B,))
+    return torch.stack([data[j:j + T] for j in i]), torch.stack([data[j + 1:j + T + 1] for j in i])
+x, y = batch()
+print(x.shape, y.shape, torch.equal(x[:, 1:], y[:, :-1]))</code></pre>
+<pre class="out"><code>14 torch.Size([1920]) a cat
+torch.Size([16, 16]) torch.Size([16, 16]) True</code></pre>
+<p>The last start is <code>len(data) - T - 1</code>, because <code>y</code> needs one letter more.</p>
+{{M:chars}}
+{{Q:last}}
+</section>
+
+<section id="build">
+<h2>Build the model</h2>
+<h3 id="head2">Attention with several heads</h3>
+<pre data-py><code>class Attention(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.qkv = nn.Linear(d, 3 * d, bias=False)
+        self.out = nn.Linear(d, d, bias=False)
+        self.register_buffer('mask', torch.tril(torch.ones(T, T)).bool())
+    def forward(self, x):
+        B, t, _ = x.shape
+        q, k, v = self.qkv(x).view(B, t, 3, h, d // h).permute(2, 0, 3, 1, 4)
+        s = q @ k.transpose(-2, -1) / (d // h) ** 0.5
+        s = s.masked_fill(~self.mask[:t, :t], float('-inf'))
+        return self.out((s.softmax(-1) @ v).transpose(1, 2).reshape(B, t, d))
+print(sum(p.numel() for p in Attention().parameters()), 4 * d * d)</code></pre>
+<pre class="out"><code>4096 4096</code></pre>
+<ul><li>One layer makes Q, K and V at once.</li>
+<li><code>register_buffer</code>: belongs to the model, moves to the graphics card with it, but is not learned.</li>
+<li><code>[:t, :t]</code>, because a text may be shorter than $T$.</li></ul>
+{{M:head2}}
+{{Q:buffer}}
+<h3 id="blk">Block and model</h3>
+<pre data-py><code>class Block(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.a, self.n1, self.n2 = Attention(), nn.LayerNorm(d), nn.LayerNorm(d)
+        self.f = nn.Sequential(nn.Linear(d, 4 * d), nn.GELU(), nn.Linear(4 * d, d))
+    def forward(self, x):
+        x = x + self.a(self.n1(x))
+        return x + self.f(self.n2(x))
+class GPT(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.tok, self.pos = nn.Embedding(V, d), nn.Embedding(T, d)
+        self.blocks = nn.Sequential(*[Block() for _ in range(L)])
+        self.norm, self.head = nn.LayerNorm(d), nn.Linear(d, V, bias=False)
+    def forward(self, ids):
+        x = self.tok(ids) + self.pos(torch.arange(ids.shape[1]))
+        return self.head(self.norm(self.blocks(x)))
+model = GPT()
+s = model(x)
+print(s.shape, sum(p.numel() for p in model.parameters()))
+print(round(F.cross_entropy(s.view(-1, V), y.view(-1)).item(), 1), 'against ln V =', round(torch.tensor(float(V)).log().item(), 1))</code></pre>
+<pre class="out"><code>torch.Size([16, 16, 14]) 26624
+2.8 against ln V = 2.6</code></pre>
+<p>The model gives scores for the next letter at <b>every</b> place: (batch, places, vocabulary). Before training the loss lies near $\ln V$.</p>
+{{M:blk}}
+{{Q:params}}
+{{Q:start}}
+</section>
+
+<section id="learn">
+<h2>Train and write</h2>
+<h3 id="trn">Training</h3>
+<pre data-py><code>opt = torch.optim.AdamW(model.parameters(), lr=3e-3)
+for step in range(301):
+    x, y = batch()
+    loss = F.cross_entropy(model(x).view(-1, V), y.view(-1))
+    opt.zero_grad(); loss.backward(); opt.step()
+print(loss.item() &lt; 0.5)</code></pre>
+<pre class="out"><code>True</code></pre>
+<h3 id="wr">Writing</h3>
+<pre data-py><code>@torch.no_grad()
+def write(start, n, temp=0.5):
+    ids = torch.tensor([encode(start)])
+    for _ in range(n):
+        s = model(ids[:, -T:])[:, -1] / temp
+        ids = torch.cat([ids, torch.multinomial(s.softmax(-1), 1)], dim=1)
+    return decode(ids[0].tolist())
+model.eval()
+print(write('the d', 40))</code></pre>
+<pre class="out"><code>the dog sat on the log. the cat sat on the ma</code></pre>
+<ul><li><code>[:, -T:]</code>: cut to the context length, because there are only $T$ places.</li>
+<li><code>[:, -1]</code>: only the scores at the last place count for the next letter.</li>
+<li>Draw one letter, append it, ask again.</li></ul>
+<div class="demo" id="d-write"><h4>One letter after another</h4><p class="hint">A model that only counts pairs of letters. Compare it with the GPT above.</p><div class="body"></div></div>
+{{M:wr}}
+{{Q:lastpos}}
+{{Q:crop}}
+</section>
+
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-j1"><h4>Building a GPT on paper</h4><p class="hint">Follow the shapes.</p><div class="body"></div></div>
+<h3 id="p-bug">Find the mistake</h3>
+<p>Someone's training loss falls to 0.01 within minutes, but the model writes nonsense. In the code stands <code>y = data[i:i+T]</code> and the mask is missing. What is wrong?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li><code>y</code> equals <code>x</code>. The model only has to copy the letter it sees.</li><li>Even with the right shift, without the mask each place sees the next letter: again it copies.</li><li>When writing, the next letter is not there, so nothing useful was learned.</li><li>Rule: a loss that is too good too early is a leak.</li></ol></details>
+{{Q:p_bug}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>What did you learn from building a GPT yourself?</summary>
+<p>"That the idea is small: a table, some blocks, a shift by one place. Most mistakes are leaks: a missing mask or a wrong shift. And that writing is a loop around the model, not part of it."</p></details>
+<details class="more"><summary>How would you make writing faster?</summary>
+<p>"Store keys and values of the old tokens, so that only the new one is calculated. Then serve several requests together, use smaller number types, or let a small model propose words that the large one checks."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

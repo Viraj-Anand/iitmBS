@@ -1,0 +1,95 @@
+<!-- Sources: Introduction to RNN lecture slides, lectures week 8 (memory based RNN, bidirectional), notebook sentiment-analysis; PyTorch documentation of nn.LSTM and nn.GRU. Numbers own. -->
+<section id="gates">
+<h2>Gates decide what stays</h2>
+<h3 id="lstm">LSTM</h3>
+<p>An LSTM has two memories. The <b>cell state</b> $C_t$ is the long memory, a conveyor belt on which little changes. The <b>hidden state</b> $h_t$ is the short one that is shown to the outside. Three gates with values from 0 to 1 decide what is kept, written and shown.</p>
+<div class="key">$$f_t,i_t,o_t=\sigma(W_\bullet[h_{t-1},x_t]+b_\bullet)\qquad\tilde C_t=\tanh(W_C[h_{t-1},x_t]+b_C)$$</div>
+<div class="key">$$C_t=f_t\odot C_{t-1}+i_t\odot\tilde C_t\qquad h_t=o_t\odot\tanh(C_t)$$</div>
+<ul><li>$f$, forget gate: how much of the old memory stays. 1 keeps all.</li><li>$i$, input gate: how much of the new candidate $\tilde C$ is written.</li><li>$o$, output gate: how much is shown.</li></ul>
+<p>$\odot$ multiplies number by number. Gates lie strictly between 0 and 1, the candidate and $h$ between −1 and 1. The cell state itself has no limit.</p>
+<div class="demo" id="d-lstm"><h4>Turn the gates</h4><p class="hint">How do you keep the old memory untouched? How do you replace it?</p><div class="body"></div></div>
+{{M:lstm}}
+{{Q:cell}}
+{{Q:range}}
+<h3 id="whyg">Why the gradient survives</h3>
+<p>Along the cell state each step multiplies the gradient by $f_t$ only, not by a weight table and tanh. If the gate stays near 1, the gradient stays too. That is why one often starts the bias of the forget gate at 1. Gates do not make vanishing impossible, but the network can now choose to remember.</p>
+{{M:whyg}}
+{{Q:keep}}
+<h3 id="gru">GRU: two gates, one memory</h3>
+<div class="key">$$z_t,r_t=\sigma(\dots)\qquad h_t=(1-z_t)\odot h_{t-1}+z_t\odot\tilde h_t$$</div>
+<p>The update gate $z$ mixes old and new, the reset gate $r$ decides how much of the old state enters the candidate. There is no separate cell state. (PyTorch writes $z$ the other way round: there 1 means keep.)</p>
+{{M:gru}}
+</section>
+
+<section id="cnt">
+<h2>Count and shape</h2>
+<h3 id="four2">Four, three, one</h3>
+<div class="scroll"><table><thead><tr><th>Layer</th><th>Blocks</th><th>Parameters, one bias each</th><th>PyTorch, two biases each</th></tr></thead><tbody>
+<tr><td>RNN</td><td>1</td><td>$H(H+I)+H$</td><td>$H(H+I)+2H$</td></tr>
+<tr><td>GRU</td><td>3</td><td>$3[H(H+I)+H]$</td><td>$3[H(H+I)+2H]$</td></tr>
+<tr><td>LSTM</td><td>4</td><td>$4[H(H+I)+H]$</td><td>$4[H(H+I)+2H]$</td></tr>
+</tbody></table></div>
+<p>Three gates and the candidate make four blocks for the LSTM. A second layer has the input size $H$.</p>
+{{M:four2}}
+{{Q:par}}
+<h3 id="bi">Read from both sides</h3>
+<p>In "the <b>bank</b> was steep and wet" the meaning becomes clear only later. A bidirectional layer reads once from left to right and once from right to left, with separate weights, and lays both states side by side. So the parameters double, and so does the last axis of the output: $2H$. It needs the whole text, so it suits classification and tagging, but not writing the next word.</p>
+<pre data-py><code>import torch
+from torch import nn
+lstm = nn.LSTM(10, 16, num_layers=2, bidirectional=True, batch_first=True)
+out, (h, c) = lstm(torch.zeros(4, 25, 10))
+print(out.shape, h.shape, c.shape)
+last = torch.cat([h[-2], h[-1]], dim=1)
+print(last.shape, nn.Linear(2 * 16, 3)(last).shape)</code></pre>
+<pre class="out"><code>torch.Size([4, 25, 32]) torch.Size([4, 4, 16]) torch.Size([4, 4, 16])
+torch.Size([4, 32]) torch.Size([4, 3])</code></pre>
+<p><code>h</code> has layers × directions = 4 entries. The last two belong to the last layer: forward, then backward. An LSTM returns two memories, a GRU only <code>h</code>.</p>
+{{M:bi}}
+{{Q:bishape}}
+{{Q:bipar}}
+<h3 id="padd">Texts of different length</h3>
+<p>Short texts are filled up with a padding number. <code>nn.Embedding(V, d, padding_idx=0)</code> keeps its vector at 0, and <code>pack_padded_sequence</code> stops each text at its real end, so that the last state is not washed out by padding.</p>
+</section>
+
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-s1"><h4>Gates on paper</h4><p class="hint">Blocks, directions, layers.</p><div class="body"></div></div>
+<h3 id="p-cls">A mood classifier</h3>
+<p>Vocabulary 5000, embedding 64, one bidirectional LSTM with 32 hidden numbers (PyTorch), then a linear layer to one output. How many parameters?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Embedding: $5000\cdot64=320\,000$, no bias.</li><li>LSTM, one direction: $4(32\cdot96+64)=12\,544$. Two: 25 088.</li><li>Linear: $(64+1)\cdot1=65$.</li><li>Together 345 153. The word table is by far the largest part.</li></ol></details>
+{{Q:p_cls}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>LSTM or GRU?</summary>
+<p>"They are usually equally good. A GRU has a quarter fewer parameters and is a little faster, so I start with it when data is scarce. For very long memory I also try an LSTM."</p></details>
+<details class="more"><summary>Can you use a bidirectional network for live subtitles?</summary>
+<p>"Not directly, because it needs the end of the sentence. I would use one direction, or wait for a short piece and read that from both sides."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

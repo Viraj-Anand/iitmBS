@@ -1,0 +1,122 @@
+<!-- Sources: Optimization Strategies lecture slides (week 5), notebooks Gradient_Descent and Advanced_Optimization; PyTorch documentation of torch.optim and lr_scheduler. Numbers own. -->
+<section id="shapeof">
+<h2>What the ground looks like</h2>
+<h3 id="convex">Convex or not</h3>
+<p>A function is convex if the line between two points of its graph never lies below the graph. Then there are no false valleys: every point with slope 0 is a global minimum.</p>
+<div class="key">$$f(\lambda x+(1-\lambda)y)\le\lambda f(x)+(1-\lambda)f(y)$$</div>
+<ul><li>In one dimension: $f''(x)\ge0$ everywhere. In more: the Hessian is positive semidefinite.</li>
+<li>Convex: $x^2$, $e^x$, $|x|$, $-\ln x$, every straight line. Not convex: $x^3$, $\sin x$, $\ln x$.</li>
+<li>A straight line is convex and concave.</li>
+<li>A <b>set</b> is convex if the line between two of its points stays inside. The intersection of convex sets is convex, their union need not be.</li></ul>
+<p>The loss of a neural network is not convex. In many dimensions a point with slope 0 is mostly a <b>saddle</b>: up in some directions, down in others.</p>
+{{M:convex}}
+{{Q:convex}}
+{{Q:saddle}}
+<h3 id="gd2">Step size and batch</h3>
+<p>Too small a step takes forever, too large a step jumps out of the valley. For $f(x)=\frac a2x^2$ each step multiplies $x$ by $1-\eta a$. So it converges only if $\eta<2/a$.</p>
+<p>The whole data set gives an exact but slow step, one row a quick and noisy one. Mini-batches of 32 to 512 are the compromise. The noise even helps to leave saddles.</p>
+{{M:gd2}}
+{{Q:gd}}
+</section>
+
+<section id="methods">
+<h2>Better steps</h2>
+<h3 id="mom">Momentum</h3>
+<p>In a narrow valley plain descent zigzags. Momentum remembers the direction, like a heavy ball: the zigzag cancels, the way along the valley adds up.</p>
+<div class="key">$$v\leftarrow\beta v+g\qquad w\leftarrow w-\eta v$$</div>
+<p>With a constant slope the speed grows up to $g/(1-\beta)$: with $\beta=0.9$ ten times the plain step. Some books write $v\leftarrow\beta v+\eta g$, which moves the same.</p>
+<div class="demo" id="d-opt"><h4>Race through a narrow valley</h4><p class="hint">Same start, 40 steps. Change the learning rate and compare the paths.</p><div class="body"></div></div>
+{{M:mom}}
+{{Q:mom}}
+<h3 id="ada">A step size for each weight</h3>
+<div class="scroll"><table><thead><tr><th>Method</th><th>Remembers</th><th>Step</th></tr></thead><tbody>
+<tr><td>Adagrad</td><td>sum of all $g^2$</td><td>$\eta g/\sqrt{G}$, only ever becomes smaller</td></tr>
+<tr><td>RMSProp</td><td>fading mean of $g^2$</td><td>$\eta g/\sqrt{E}$, can grow again</td></tr>
+<tr><td>Adam</td><td>fading mean of $g$ and of $g^2$</td><td>$\eta\,\hat m/\sqrt{\hat v}$</td></tr>
+<tr><td>AdamW</td><td>like Adam</td><td>weight decay is applied separately</td></tr>
+</tbody></table></div>
+<p>Adam is momentum plus RMSProp. Its means start at 0, so they are corrected at first: $\hat m=m/(1-\beta_1^t)$. Because of this correction the first step has the size $\eta$, whatever the size of the gradient. Defaults: $\beta_1=0.9$, $\beta_2=0.999$, $\eta=0.001$.</p>
+<pre data-py><code>import torch
+for g in (0.01, 5.0):
+    w = torch.tensor(1.0, requires_grad=True)
+    opt = torch.optim.Adam([w], lr=0.1)
+    (g * w).backward()
+    opt.step()
+    print(round(w.item(), 3))</code></pre>
+<pre class="out"><code>0.9
+0.9</code></pre>
+{{M:ada}}
+{{Q:adam}}
+{{Q:adagrad}}
+</section>
+
+<section id="sched">
+<h2>Change the learning rate on the way</h2>
+<h3 id="lrs">Schedulers</h3>
+<p>Large steps at first, small ones at the end.</p>
+<div class="scroll"><table><thead><tr><th>Scheduler</th><th>Rule</th></tr></thead><tbody>
+<tr><td><code>StepLR(step_size=s, gamma=g)</code></td><td>times $g$ every $s$ epochs: $\eta_0g^{\lfloor t/s\rfloor}$</td></tr>
+<tr><td><code>ExponentialLR(gamma=g)</code></td><td>times $g$ every epoch</td></tr>
+<tr><td><code>CosineAnnealingLR(T_max=T)</code></td><td>half a cosine down: $\frac{\eta_0}{2}(1+\cos\frac{\pi t}{T})$</td></tr>
+<tr><td><code>ReduceLROnPlateau(patience=p)</code></td><td>smaller if a measure has not improved for more than $p$ epochs</td></tr>
+</tbody></table></div>
+<pre data-py><code>opt = torch.optim.SGD([torch.zeros(1, requires_grad=True)], lr=0.1)
+sch = torch.optim.lr_scheduler.StepLR(opt, step_size=2, gamma=0.5)
+for epoch in range(6):
+    print(round(opt.param_groups[0]['lr'], 4), end=' ')
+    opt.step()
+    sch.step()</code></pre>
+<pre class="out"><code>0.1 0.1 0.05 0.05 0.025 0.025 </code></pre>
+<p>Call <code>opt.step()</code> before <code>sch.step()</code>. The scheduler of a plateau needs the value: <code>sch.step(val_loss)</code>. A scheduler only changes the rate. It remembers no gradients, so it can be combined with momentum.</p>
+{{M:lrs}}
+{{Q:step}}
+{{Q:cos}}
+<h3 id="clip">Clipping</h3>
+<p>If a gradient is longer than a limit, shorten it but keep its direction: <code>nn.utils.clip_grad_norm_(params, 1.0)</code>, between <code>backward</code> and <code>step</code>. It protects recurrent networks from explosions.</p>
+{{Q:clip}}
+<adv><h3 id="nag">Looking ahead, and half precision</h3>
+<p>Nesterov momentum measures the slope at the place where the momentum will bring it: $v\leftarrow\beta v+g(w-\eta\beta v)$. So it brakes earlier. <b>Mixed precision</b> calculates with 16 bits where possible. Very small gradients would become 0 there, so the loss is multiplied by a large number before <code>backward</code> and the gradients are divided by it again: <code>torch.amp.GradScaler</code>.</p></adv>
+</section>
+
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-o1"><h4>Steps on paper</h4><p class="hint">Keep a table: gradient, memory, weight.</p><div class="body"></div></div>
+<h3 id="p-two">Two steps with momentum</h3>
+<p>$f(w)=w^2$, start $w=4$, $v=0$, $\eta=0.1$, $\beta=0.9$, $v\leftarrow\beta v+g$. Where is $w$ after two steps?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$g=8$, $v=8$, $w=4-0.8=3.2$.</li><li>$g=6.4$, $v=0.9\cdot8+6.4=13.6$, $w=3.2-1.36=1.84$.</li><li>Without momentum it would be $4\cdot0.8^2=2.56$.</li></ol></details>
+{{Q:p_two}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Adam or SGD with momentum?</summary>
+<p>"Adam is quick and forgiving, my default for transformers and for a first try, usually as AdamW. SGD with momentum and a good schedule often generalises a little better on pictures, but needs more tuning."</p></details>
+<details class="more"><summary>How do you find a learning rate?</summary>
+<p>"I raise it step by step over a few hundred batches and plot the loss. I take about a tenth of the value where the loss explodes, then add a warm-up and a decay."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

@@ -1,0 +1,107 @@
+<!-- Sources: Week 11 slides (generative models for images, DDPM, DDIM, guidance, latent diffusion); Kingma and Welling 2013; Ho et al. 2020; Song et al. 2020; Ho and Salimans 2022; Rombach et al. 2022. Numbers own. -->
+<section id="vae">
+<h2>VAE: an orderly latent space</h2>
+<h3 id="bell">A small hill instead of a point</h3>
+<p>The encoder of a variational autoencoder gives no single code, but the mean $\mu$ and spread $\sigma$ of a small bell curve. The code is drawn from it. So neighbouring codes must give similar pictures. A second term of the loss draws all these hills towards one bell curve around 0. Then a random code from this curve gives a sensible picture.</p>
+<div class="key">$$L=\underbrace{\lVert x-\hat x\rVert^2}_{\text{rebuild}}+\underbrace{D_{KL}(\mathcal N(\mu,\sigma^2)\,\|\,\mathcal N(0,1))}_{\text{order}}\qquad D_{KL}=\tfrac12\sum(\mu^2+\sigma^2-\ln\sigma^2-1)$$</div>
+<p>Drawing a random number has no slope. The <b>reparameterisation trick</b> moves the randomness aside: $z=\mu+\sigma\cdot\varepsilon$ with $\varepsilon$ from the standard bell curve. Now the gradient passes to $\mu$ and $\sigma$.</p>
+<pre data-py><code>import torch
+torch.manual_seed(0)
+mu = torch.tensor([1.0, 0.0], requires_grad=True)
+logvar = torch.tensor([0.0, 0.0], requires_grad=True)
+z = mu + torch.exp(0.5 * logvar) * torch.randn(2)
+kl = 0.5 * (mu ** 2 + logvar.exp() - logvar - 1).sum()
+kl.backward()
+print(z.shape, kl.item(), mu.grad)</code></pre>
+<pre class="out"><code>torch.Size([2]) 0.5 tensor([1., 0.])</code></pre>
+<p>The network gives the logarithm of the variance, so that the variance is always positive. VAE pictures are somewhat blurry, because the squared error prefers the mean of all sharp possibilities. If the KL term is too strong, the decoder learns to ignore the code: <b>posterior collapse</b>.</p>
+{{M:bell}}
+{{Q:klv}}
+{{Q:role}}
+</section>
+
+<section id="ddpm">
+<h2>Diffusion: from noise to picture</h2>
+<h3 id="fwd">Forward: add noise</h3>
+<p>Take a picture and add a little noise, $T$ times, until nothing is left of it. Nothing is learned here. The noise schedule $\beta_t$ says how much each step adds.</p>
+<div class="key">$$x_t=\sqrt{\bar\alpha_t}\,x_0+\sqrt{1-\bar\alpha_t}\,\varepsilon\qquad\alpha_t=1-\beta_t,\quad\bar\alpha_t=\prod_{s\le t}\alpha_s$$</div>
+<p>So you can jump to any step at once. $\bar\alpha_t$ falls from nearly 1 to nearly 0: the share of the picture shrinks, that of the noise grows.</p>
+<div class="demo" id="d-fwd"><h4>Drown the picture</h4><p class="hint">Move t. When can you no longer see the figure?</p><div class="body"></div></div>
+{{M:fwd}}
+{{Q:abar}}
+{{Q:xt}}
+<h3 id="rev">Backward: guess the noise</h3>
+<p>A network, usually a U-Net or a transformer, gets the noisy picture and the step $t$ and guesses which noise was added. The loss is surprisingly simple:</p>
+<div class="key">$$L=\lVert\varepsilon-\varepsilon_\theta(x_t,t)\rVert^2$$</div>
+<ol class="steps"><li>Take a real picture $x_0$, a random step $t$ and random noise $\varepsilon$.</li><li>Calculate $x_t$ with the formula.</li><li>Guess the noise, compare, take a gradient step.</li></ol>
+<p>To make a new picture, start with pure noise and go back step by step. At each step remove part of the guessed noise and add a little fresh noise, except in the last step.</p>
+<div class="key">$$x_{t-1}=\frac1{\sqrt{\alpha_t}}\Big(x_t-\frac{\beta_t}{\sqrt{1-\bar\alpha_t}}\varepsilon_\theta\Big)+\sigma_tz$$</div>
+<p>From the guessed noise one can also calculate the guessed picture: $\hat x_0=(x_t-\sqrt{1-\bar\alpha_t}\,\varepsilon_\theta)/\sqrt{\bar\alpha_t}$.</p>
+{{M:rev}}
+{{Q:loss}}
+{{Q:x0}}
+<h3 id="ddim">DDIM: fewer steps</h3>
+<p>DDPM needs about 1000 small steps. DDIM uses the <b>same trained network</b>, but leaves out the fresh noise. Then the way is fixed and one can take large jumps: 20 to 50 steps are often enough. The same starting noise always gives the same picture, so one can walk between two pictures.</p>
+{{M:ddim}}
+{{Q:ddim}}
+</section>
+
+<section id="ctrl">
+<h2>Tell it what you want</h2>
+<h3 id="cfg">Classifier-free guidance</h3>
+<p>The network also gets a text, turned into vectors by CLIP or a similar model. In training the text is left out now and then, so the network can do both. When drawing, one asks it twice, with and without text, and exaggerates the difference.</p>
+<div class="key">$$\hat\varepsilon=\varepsilon_{\text{without}}+s\,(\varepsilon_{\text{with}}-\varepsilon_{\text{without}})$$</div>
+<p>$s=0$ ignores the text, $s=1$ is the plain answer, $s\approx7$ follows the text closely. Too much makes pictures loud and alike.</p>
+{{M:cfg}}
+{{Q:cfg}}
+<h3 id="ldm">Latent diffusion</h3>
+<p>1000 steps on 512 × 512 × 3 numbers are expensive. So an autoencoder first squeezes the picture, for example to 64 × 64 × 4, that is 48 times fewer numbers. Diffusion runs there, and the decoder makes the large picture at the end. The text enters the U-Net through <b>cross-attention</b>: the picture asks, the words answer. This is the idea behind Stable Diffusion.</p>
+{{M:ldm}}
+{{Q:ldm}}
+{{Q:who}}
+<adv><h3 id="more3">Schedules, transformers, flows</h3>
+<p>The linear schedule destroys small pictures too early. A cosine schedule for $\bar\alpha$ leaves more useful steps. <b>DiT</b> replaces the U-Net by a transformer on patches of the latent picture. <b>Flow matching</b> learns the direction of a straight way from noise to picture, which needs even fewer steps. <b>ControlNet</b> adds a drawing or a pose as a second condition. <b>Distillation</b> teaches a student to do several steps in one.</p></adv>
+</section>
+
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-d1"><h4>Noise on paper</h4><p class="hint">Products first, then roots.</p><div class="body"></div></div>
+<h3 id="p-dif">There and back</h3>
+<p>$\beta=(0.1,0.2)$. A pixel has $x_0=2$, the noise is $\varepsilon=-0.5$. What is $x_2$? The network guesses $\varepsilon_\theta=-0.5$. Which $\hat x_0$ follows?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$\bar\alpha_2=0.9\cdot0.8=0.72$.</li><li>$x_2=0.849\cdot2+0.529\cdot(-0.5)=1.432$.</li><li>$\hat x_0=(1.432+0.265)/0.849=2$. A perfect guess gives the picture back.</li></ol></details>
+{{Q:p_dif}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Why did diffusion overtake GANs?</summary>
+<p>"Training is a simple squared error, so it is stable, and it covers all kinds of pictures. The price is many steps when drawing. DDIM, latent space and distillation have made that much cheaper."</p></details>
+<details class="more"><summary>Which risks do you see in using picture generators?</summary>
+<p>"Copied styles and pictures from the training data, prejudices in what is shown, and forged photos. I would mark generated pictures, filter requests, and keep people responsible for what is published."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

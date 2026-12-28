@@ -1,0 +1,100 @@
+<!-- Sources: lectures week 11 (Vision Transformers, evaluation metrics for image generation), Week11 diffusion slides; Dosovitskiy et al. 2020; Salimans et al. 2016; Heusel et al. 2017; Radford et al. 2021. Numbers own. -->
+<section id="vt">
+<h2>A picture as a sentence</h2>
+<h3 id="patch">Patches are words</h3>
+<p>A vision transformer (ViT) cuts the picture into squares, the patches. Each patch is flattened to one row of numbers and brought to the width $d$ by <b>one</b> linear layer that all patches share. A learned <code>[CLS]</code> token is put in front, a learned vector for the place is added. Then comes an ordinary encoder. The output at <code>[CLS]</code> goes into the classifier.</p>
+<div class="key">$$N=\frac{H\cdot W}{P^2}\qquad\text{length: }N+1\qquad\text{projection: }(P^2C)\cdot d$$</div>
+<pre data-py><code>import torch
+from torch import nn
+x = torch.zeros(2, 3, 96, 96)
+P, d = 16, 64
+by_conv = nn.Conv2d(3, d, kernel_size=P, stride=P)
+t = by_conv(x).flatten(2).transpose(1, 2)
+print(t.shape, by_conv.weight.numel(), P * P * 3 * d)
+cls = torch.zeros(1, 1, d).expand(2, -1, -1)
+print(torch.cat([cls, t], dim=1).shape)</code></pre>
+<pre class="out"><code>torch.Size([2, 36, 64]) 49152 49152
+torch.Size([2, 37, 64])</code></pre>
+<p>A convolution with kernel = stride = $P$ does cutting and projecting in one step, with the same number of weights.</p>
+<div class="demo" id="d-patch"><h4>Cut it up</h4><p class="hint">Smaller patches: what grows, what shrinks?</p><div class="body"></div></div>
+{{M:patch}}
+{{Q:n}}
+{{Q:proj}}
+{{Q:flat}}
+<h3 id="vs">ViT or CNN?</h3>
+<p>A CNN has built-in knowledge: neighbours matter, and a shifted object stays the same. A ViT must learn this from data. So with few pictures the CNN is better, with very many the ViT overtakes it. From the first layer each patch can look at any other, while a CNN sees far only after many layers.</p>
+{{M:vs}}
+{{Q:vs}}
+</section>
+
+<section id="score">
+<h2>How good are made pictures?</h2>
+<h3 id="is">Inception Score</h3>
+<p>A ready classifier looks at the generated pictures. Two wishes: for each picture it should be <b>sure</b> what it shows, $p(y\mid x)$ sharp. And over all pictures many <b>different</b> classes should appear, $p(y)$ flat.</p>
+<div class="key">$$IS=\exp\big(\mathbb E_x\,D_{KL}(p(y\mid x)\,\|\,p(y))\big)$$</div>
+<p>Higher is better. The smallest value is 1, when every picture gets the same answer. With $K$ classes the largest is $K$. It never looks at real pictures.</p>
+{{M:is}}
+{{Q:is1}}
+<h3 id="fid">FID</h3>
+<p>The Fréchet Inception Distance compares real and generated pictures. A network turns each picture into features, then the means and covariances of both sets are compared.</p>
+<div class="key">$$FID=\lVert\mu_r-\mu_g\rVert^2+\text{Tr}\big(\Sigma_r+\Sigma_g-2(\Sigma_r\Sigma_g)^{1/2}\big)$$</div>
+<p><b>Lower</b> is better, 0 for equal sets. For diagonal covariances it is simple: add $(\sigma_r-\sigma_g)^2$ for each feature. It notices a mode collapse, because the spread becomes too small.</p>
+<div class="demo" id="d-fid"><h4>Two hills</h4><p class="hint">One feature. Move and widen the generated hill.</p><div class="body"></div></div>
+{{M:fid}}
+{{Q:fidmean}}
+{{Q:fidcov}}
+<h3 id="clip3">CLIP score, and an overview</h3>
+<p>CLIP was trained to bring pictures and their descriptions close together. The CLIP score is the cosine between a picture and its prompt. It tells whether the picture shows <b>what was asked for</b>, not whether it is beautiful.</p>
+<div class="scroll"><table><thead><tr><th>Score</th><th>Better is</th><th>Needs real pictures</th><th>Asks</th></tr></thead><tbody>
+<tr><td>IS</td><td>higher</td><td>no</td><td>clear and varied?</td></tr>
+<tr><td>FID</td><td>lower</td><td>yes</td><td>like the real ones?</td></tr>
+<tr><td>CLIP</td><td>higher</td><td>no</td><td>does it fit the text?</td></tr>
+<tr><td>BLEU (text)</td><td>higher</td><td>reference text</td><td>same words?</td></tr>
+<tr><td>Perplexity (text)</td><td>lower</td><td>real text</td><td>how surprised?</td></tr>
+</tbody></table></div>
+{{M:clip3}}
+{{Q:compare}}
+</section>
+
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-v1"><h4>Patches and scores on paper</h4><p class="hint">Count patches, then weights.</p><div class="body"></div></div>
+<h3 id="p-fid">FID by hand</h3>
+<p>Two features. Real: means (1, 2), covariance diag(4, 9). Generated: means (1, 4), covariance diag(1, 16). What is the FID?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Means: $0^2+2^2=4$.</li><li>Spreads are the roots: 2 and 3 against 1 and 4.</li><li>$(2-1)^2+(3-4)^2=2$.</li><li>Together 6. With the trace: $4+9+1+16-2(2+12)=2$. The same.</li></ol></details>
+{{Q:p_fid}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>FID went down. Is the new model better?</summary>
+<p>"Probably, if both used the same number of pictures, the same real set and the same preprocessing. I also look at samples, because FID can miss faults that people see at once, such as hands with six fingers."</p></details>
+<details class="more"><summary>When would you choose a ViT?</summary>
+<p>"If a pretrained one exists for similar pictures, nearly always worth a try. From nothing with a few thousand pictures I would take a CNN."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

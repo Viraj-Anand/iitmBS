@@ -1,0 +1,120 @@
+<!-- Sources: Introduction to Attention and Transformers lecture slides (weeks 9, 10); Vaswani et al. 2017; PyTorch documentation. Numbers own. -->
+<section id="self">
+<h2>Every word looks at every word</h2>
+<h3 id="heads">Self-attention with several heads</h3>
+<p>In self-attention query, key and value all come from the same sentence, through three learned tables $W_Q,W_K,W_V$. So each word gathers what it needs from the others. One head can follow one relation. <b>Several heads</b> look for different ones at the same time: the width $d$ is divided, each head works with $d_k=d/h$, the results are laid side by side and mixed by $W_O$.</p>
+<div class="key">$$d_k=d/h\qquad\text{weights: }4d^2\ \text{(without bias)}\qquad\text{scores for each head: }(T,T)$$</div>
+<p>The number of heads does <b>not</b> change the number of weights, because $h$ heads of width $d/h$ add up to $d$. $h$ must divide $d$.</p>
+<pre data-py><code>import torch
+from torch import nn
+B, T, d, h = 2, 10, 24, 4
+x = torch.zeros(B, T, d)
+q = nn.Linear(d, d, bias=False)(x)
+q = q.view(B, T, h, d // h).transpose(1, 2)
+print(q.shape, (q @ q.transpose(-2, -1)).shape)
+n = lambda k: sum(p.numel() for p in nn.MultiheadAttention(d, k, bias=False).parameters())
+print(n(1), n(4), 4 * d * d)</code></pre>
+<pre class="out"><code>torch.Size([2, 4, 10, 6]) torch.Size([2, 4, 10, 10])
+2304 2304 2304</code></pre>
+{{M:heads}}
+{{Q:head}}
+{{Q:hpar}}
+<h3 id="mask">Do not look ahead</h3>
+<p>A decoder writes from left to right. In training it sees the whole answer at once, so the places to the right must be hidden. The scores there are set to $-\infty$ <b>before</b> softmax. Then they get exactly 0, and each row still adds up to 1. If you set the weights to 0 <b>after</b> softmax, the rows add up to less than 1, and the hidden words have already influenced the sum.</p>
+<div class="demo" id="d-mask"><h4>Who may see whom?</h4><p class="hint">Switch the mask on. How many places does the first word look at?</p><div class="body"></div></div>
+<pre data-py><code>s = torch.zeros(3, 3)
+m = torch.tril(torch.ones(3, 3)).bool()
+print(s.masked_fill(~m, float('-inf')).softmax(-1).round(decimals=2))</code></pre>
+<pre class="out"><code>tensor([[1.0000, 0.0000, 0.0000],
+        [0.5000, 0.5000, 0.0000],
+        [0.3300, 0.3300, 0.3300]])</code></pre>
+{{M:mask}}
+{{Q:mask}}
+{{Q:masked}}
+</section>
+
+<section id="block">
+<h2>One block, many times</h2>
+<h3 id="parts">The parts</h3>
+<ul><li><b>Attention</b>: exchange between places.</li>
+<li><b>Feed-forward</b>: two linear layers with a bent function between them, for each place alone. The inner width is usually $4d$. Here lies about two thirds of the weights of a block.</li>
+<li><b>Residual connection</b>: $x+\text{sublayer}(x)$, a direct way for the gradient.</li>
+<li><b>LayerNorm</b>: normalises over the features of <b>one</b> place, independent of the batch.</li></ul>
+<div class="scroll"><table><thead><tr><th></th><th>Formula</th><th>Where</th></tr></thead><tbody>
+<tr><td>Post-norm</td><td>LayerNorm$(x+f(x))$</td><td>original transformer</td></tr>
+<tr><td>Pre-norm</td><td>$x+f(\text{LayerNorm}(x))$</td><td>GPT-2 and most since then, trains more calmly</td></tr>
+</tbody></table></div>
+<p>BatchNorm calculates the mean of one feature over the batch. For texts of different length and small batches that is unreliable, so transformers use LayerNorm.</p>
+{{M:parts}}
+{{Q:ffn}}
+{{Q:res}}
+<h3 id="ped">Encoder and decoder</h3>
+<div class="scroll"><table><thead><tr><th>Attention</th><th>Q from</th><th>K, V from</th><th>Mask</th></tr></thead><tbody>
+<tr><td>Encoder, self</td><td>encoder</td><td>encoder</td><td>only padding</td></tr>
+<tr><td>Decoder, masked self</td><td>decoder</td><td>decoder</td><td>the future</td></tr>
+<tr><td>Decoder, cross</td><td><b>decoder</b></td><td><b>encoder</b></td><td>only padding</td></tr>
+</tbody></table></div>
+<p>In cross-attention the scores have the shape (target length, source length). The decoder asks, the source answers.</p>
+{{M:ped}}
+{{Q:cross}}
+{{Q:where}}
+</section>
+
+<section id="pos">
+<h2>Where does a word stand?</h2>
+<h3 id="pe">Positional encoding</h3>
+<p>Attention alone does not know the order: "dog bites man" and "man bites dog" would be the same bag. So a vector for the place is added to each word vector.</p>
+<div class="key">$$PE(p,2i)=\sin\frac{p}{10000^{2i/d}}\qquad PE(p,2i+1)=\cos\frac{p}{10000^{2i/d}}$$</div>
+<p>Each $i$ from 0 to $d/2-1$ gives one sine and one cosine, together $d$ numbers. Small $i$ swing quickly, large $i$ slowly, like the hands of a clock. Nothing is learned here. The other way is a learned table with (context length · $d$) numbers, as in BERT and GPT-2.</p>
+<div class="demo" id="d-pe"><h4>The pattern of the places</h4><p class="hint">Each column is one place. Which rows change quickly?</p><div class="body"></div></div>
+{{M:pe}}
+{{Q:pe}}
+{{Q:petab}}
+<h3 id="cost">What it costs</h3>
+<p>Every word looks at every word: work and memory for the scores grow with $T^2$. Twice the length means four times the work. In return all places are calculated at the same time, while an RNN must go step by step.</p>
+{{M:cost}}
+{{Q:cost}}
+</section>
+
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-b1"><h4>Transformers on paper</h4><p class="hint">Shapes, masks, weights.</p><div class="body"></div></div>
+<h3 id="p-block">Count a block</h3>
+<p>$d=32$, 4 heads, inner width 128, all linear layers with bias, two LayerNorms with scale and shift. How many parameters?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Attention: $4\cdot(32\cdot32+32)=4224$.</li><li>Feed-forward: $(32+1)\cdot128+(128+1)\cdot32=4224+4128=8352$.</li><li>LayerNorm: $2\cdot2\cdot32=128$.</li><li>Together 12 704. The heads do not appear.</li></ol></details>
+{{Q:p_block}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Why did transformers replace RNNs?</summary>
+<p>"They see all places at once, so training runs in parallel on graphics cards. And any two words are one step apart, so far connections are learned as easily as near ones. The price is the square of the length."</p></details>
+<details class="more"><summary>What does the feed-forward part do if attention does everything?</summary>
+<p>"Attention only mixes. It is linear in the values. The feed-forward part brings the bent function and works on each word by itself. Much of the stored knowledge seems to sit there."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

@@ -1,0 +1,104 @@
+<!-- Sources: Introduction to ANN lecture slides (weeks 1, 2), notebook XOR Problem, lectures 1.17 to 2.1; PyTorch documentation of nn.Linear and activations. Numbers own. -->
+<section id="one">
+<h2>One neuron</h2>
+<h3 id="sum">Weigh, add, decide</h3>
+<p>A neuron multiplies each input by a weight, adds a bias and sends the sum through an activation function.</p>
+<div class="key">$$z=w_1x_1+w_2x_2+\dots+b\qquad a=g(z)$$</div>
+<p>The oldest form is the McCulloch-Pitts neuron: inputs 0 or 1, all weights 1, output 1 as soon as the sum reaches a threshold $\theta$. With two inputs, $\theta=1$ gives OR and $\theta=2$ gives AND. The perceptron added weights that are learned.</p>
+{{M:sum}}
+{{Q:mp}}
+<h3 id="xor">What one neuron cannot do</h3>
+<p>The border of a neuron is a straight line. So it can separate classes only if a straight line can. XOR (exactly one input is 1) is the famous case that fails: (0,1) and (1,0) belong together, (0,0) and (1,1) too, and no line separates the pairs.</p>
+<div class="demo" id="d-xor"><h4>Try to separate them</h4><p class="hint">Move the line. AND and OR are possible. Is XOR?</p><div class="body"></div></div>
+<p>A hidden layer solves it: one neuron for OR, one for AND, and the output takes "OR but not AND". Another way is an unusual activation. A neuron that fires only if the sum is near 1 can represent XOR alone, because its border is two lines. The limit belongs to activations that only rise.</p>
+{{M:xor}}
+{{Q:xor}}
+</section>
+
+<section id="acts">
+<h2>Activation functions</h2>
+<h3 id="four">Four curves to know</h3>
+<div class="scroll"><table><thead><tr><th>Name</th><th>Formula</th><th>Output</th><th>Largest slope</th><th>Use</th></tr></thead><tbody>
+<tr><td>sigmoid</td><td>$\frac{1}{1+e^{-z}}$</td><td>0 to 1</td><td>0.25 at $z=0$</td><td>output for yes/no</td></tr>
+<tr><td>tanh</td><td>$\frac{e^z-e^{-z}}{e^z+e^{-z}}$</td><td>−1 to 1</td><td>1 at $z=0$</td><td>recurrent networks</td></tr>
+<tr><td>ReLU</td><td>$\max(0,z)$</td><td>0 and up</td><td>1 for $z>0$</td><td>hidden layers</td></tr>
+<tr><td>softmax</td><td>$\frac{e^{z_k}}{\sum_je^{z_j}}$</td><td>shares that add up to 1</td><td></td><td>output for many classes</td></tr>
+</tbody></table></div>
+<div class="demo" id="d-act"><h4>Curve and slope</h4><p class="hint">Move z far to the right. What happens to the slope of sigmoid and tanh?</p><div class="body"></div></div>
+<p>The slopes can be written with the output itself: $\sigma'=\sigma(1-\sigma)$ and $\tanh'=1-\tanh^2$.</p>
+{{M:four}}
+{{Q:act}}
+{{Q:slope}}
+<h3 id="why">Why not leave them out?</h3>
+<p>Without a bent function, two layers in a row are one layer: $W_2(W_1x)=(W_2W_1)x$. However deep, the network could draw only straight borders.</p>
+<h3 id="vanish">Vanishing slopes, dead neurons</h3>
+<p>In training the slopes of all layers are multiplied. With sigmoid each factor is at most 0.25. After ten layers that leaves at most $0.25^{10}\approx0.000001$: the first layers learn nothing. ReLU has the slope 1 for positive sums. Its own problem: if the sum is negative for all rows, the slope is 0 and the neuron never comes back. <b>Leaky ReLU</b> keeps a small slope of 0.01 there.</p>
+{{M:vanish}}
+{{Q:vanish}}
+</section>
+
+<section id="net">
+<h2>Layers</h2>
+<h3 id="count">Count the parameters</h3>
+<p><code>nn.Linear(in, out)</code> has a weight table of the shape (out, in) and out biases.</p>
+<div class="key">$$\text{parameters}=(\text{in}+1)\cdot\text{out}$$</div>
+<pre data-py><code>import torch
+from torch import nn
+net = nn.Sequential(nn.Linear(8, 5), nn.ReLU(), nn.Linear(5, 3))
+print(net[0].weight.shape, net[0].bias.shape)
+print(sum(p.numel() for p in net.parameters()), net(torch.zeros(4, 8)).shape)</code></pre>
+<pre class="out"><code>torch.Size([5, 8]) torch.Size([5])
+63 torch.Size([4, 3])</code></pre>
+<p>$(8+1)\cdot5+(5+1)\cdot3=63$. ReLU has nothing to learn. The batch size does not appear.</p>
+{{M:count}}
+{{Q:params}}
+<h3 id="uat">What the theorem promises</h3>
+<p>The universal approximation theorem says: with one hidden layer and enough neurons, <b>there is</b> a network that comes as close as you like to any continuous function on a limited range. It does not say how many neurons are needed, how much data, or whether training will find these weights.</p>
+{{M:uat}}
+{{Q:uat}}
+</section>
+
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-n1"><h4>Neurons on paper</h4><p class="hint">Sum first, then the curve.</p><div class="body"></div></div>
+<h3 id="p-fwd">Two layers by hand</h3>
+<p>Input $(1,2)$. Hidden layer with ReLU: neuron 1 has the weights $(1,-1)$ and the bias 0, neuron 2 has $(0.5,1)$ and the bias $-1$. Output with sigmoid: weights $(3,2)$, bias $-2$. What comes out?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Neuron 1: $1-2=-1$, ReLU gives 0.</li><li>Neuron 2: $0.5+2-1=1.5$, stays 1.5.</li><li>Output: $3\cdot0+2\cdot1.5-2=1$, sigmoid gives $1/(1+e^{-1})=0.731$.</li></ol></details>
+{{Q:p_fwd}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Why is ReLU so popular?</summary>
+<p>"It is cheap, and its slope is 1 for positive inputs, so gradients survive many layers. The price is dead neurons. If I see many zeros, I lower the learning rate or use Leaky ReLU or GELU."</p></details>
+<details class="more"><summary>Sigmoid or softmax at the output?</summary>
+<p>"Softmax if exactly one class is true, because the shares compete. Sigmoid for each class if several can be true at once."</p></details>
+<details class="more"><summary>Why does a network need a bias?</summary>
+<p>"Without it every border goes through the origin, and an input of zeros always gives the same output."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

@@ -1,0 +1,119 @@
+<!-- Sources: notebook LLM finetuning (week 12), lectures LLM Finetuning; Hu et al. 2021 (LoRA), Dettmers et al. 2023 (QLoRA); Hugging Face PEFT documentation. Numbers own. -->
+<section id="how2">
+<h2>Teach a finished model</h2>
+<h3 id="stages">From raw model to assistant</h3>
+<div class="scroll"><table><thead><tr><th>Stage</th><th>Data</th><th>Learns</th></tr></thead><tbody>
+<tr><td>Pretraining</td><td>huge amounts of text</td><td>language and knowledge, by guessing the next word</td></tr>
+<tr><td>Instruction tuning</td><td>some thousand questions with good answers</td><td>to answer instead of just continuing</td></tr>
+<tr><td>Preference tuning</td><td>pairs of answers, one is better</td><td>helpful, polite, careful</td></tr>
+</tbody></table></div>
+<p>Full fine-tuning changes all weights. For 7 billion numbers in <code>float32</code> the weights alone need 28 GB. Gradients need the same again, and Adam keeps two more numbers for each weight. Together about 112 GB.</p>
+{{M:stages}}
+{{Q:mem}}
+<h3 id="lo">LoRA: a narrow side road</h3>
+<p>The change that fine-tuning makes is usually simple. So leave the large table $W$ frozen and learn only a product of two narrow tables beside it.</p>
+<div class="key">$$h=Wx+\frac{\alpha}{r}\,B\,A\,x\qquad A:(r,d_{\text{in}}),\ B:(d_{\text{out}},r)$$</div>
+<div class="key">$$\text{learned: }r\,(d_{\text{in}}+d_{\text{out}})\quad\text{instead of}\quad d_{\text{in}}\cdot d_{\text{out}}$$</div>
+<ul><li>$r$, the <b>rank</b>, is small: 4 to 64. $\alpha$ scales the side road.</li>
+<li>$B$ starts at 0, so at first the model behaves exactly as before. $A$ starts random, otherwise neither would get a gradient.</li>
+<li>After training one can add $\frac\alpha rBA$ to $W$. Then it costs no extra time.</li>
+<li>Many small side roads for many tasks fit to one large model.</li></ul>
+<div class="demo" id="d-lora"><h4>How much is left to learn?</h4><p class="hint">Change the rank. When would LoRA learn as many numbers as the full table?</p><div class="body"></div></div>
+<pre data-py><code>import torch
+from torch import nn
+class LoRA(nn.Module):
+    def __init__(self, base, r=4, alpha=8):
+        super().__init__()
+        self.base, self.s = base.requires_grad_(False), alpha / r
+        self.A = nn.Parameter(torch.randn(r, base.in_features) * 0.01)
+        self.B = nn.Parameter(torch.zeros(base.out_features, r))
+    def forward(self, x):
+        return self.base(x) + self.s * (x @ self.A.T @ self.B.T)
+torch.manual_seed(0)
+base = nn.Linear(256, 128)
+m, x = LoRA(base), torch.randn(3, 256)
+print(torch.equal(m(x), base(x)))
+print(sum(p.numel() for p in m.parameters() if p.requires_grad), sum(p.numel() for p in m.parameters()))</code></pre>
+<pre class="out"><code>True
+1536 34432</code></pre>
+{{M:lo}}
+{{Q:rank}}
+{{Q:bzero}}
+{{Q:scale2}}
+</section>
+
+<section id="peft">
+<h2>In practice</h2>
+<h3 id="cfg2">PEFT settings</h3>
+<pre><code>bnb = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type='nf4',
+                         bnb_4bit_compute_dtype=torch.bfloat16)
+model = AutoModelForCausalLM.from_pretrained(name, quantization_config=bnb)
+model = prepare_model_for_kbit_training(model)
+cfg = LoraConfig(task_type='CAUSAL_LM', r=16, lora_alpha=32, lora_dropout=0.05,
+                 target_modules=['q_proj', 'v_proj'])
+model = get_peft_model(model, cfg)
+model.print_trainable_parameters()</code></pre>
+<div class="scroll"><table><thead><tr><th>Setting</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>task_type</code></td><td><code>'CAUSAL_LM'</code> for GPT-like models, <code>'SEQ_CLS'</code> to classify texts, <code>'SEQ_2_SEQ_LM'</code> for T5. It must fit the model and the task.</td></tr>
+<tr><td><code>r</code>, <code>lora_alpha</code></td><td>rank and scale</td></tr>
+<tr><td><code>target_modules</code></td><td>which layers get a side road, often query and value</td></tr>
+<tr><td><code>lora_dropout</code></td><td>dropout on the side road</td></tr>
+</tbody></table></div>
+{{M:cfg2}}
+{{Q:task}}
+{{Q:model}}
+<h3 id="qlo">Quantisation and QLoRA</h3>
+<p>Quantising means storing numbers more coarsely: <code>int8</code> or 4 bits instead of 32. A scale turns them back when calculating. The answers get a little worse, the memory falls to an eighth. <b>QLoRA</b> loads the frozen model with 4 bits and trains side roads in normal precision beside it. So 7 billion weights need about 3.5 GB, and one graphics card is enough.</p>
+{{M:qlo}}
+{{Q:bits}}
+{{Q:step3}}
+<h3 id="data2">The data decides</h3>
+<p>A few hundred to a few thousand <b>good</b> examples beat many poor ones. Use exactly the chat template the model was trained with. Keep a test set aside that contains no near copies of training examples. Compare with the plain model and a good prompt. Watch for <b>forgetting</b>: does it still do its old tasks?</p>
+{{M:data2}}
+{{Q:over2}}
+<adv><h3 id="rlhf">Learning from preferences</h3>
+<p>In <b>RLHF</b> people compare two answers. A reward model learns to predict their choice, and the language model is trained by reinforcement learning towards a high reward, but not too far from its old self. <b>DPO</b> leaves out the reward model: it raises the probability of the better answer relative to the worse one directly, with an ordinary loss. Other light methods beside LoRA: <b>adapters</b> (small layers in between) and <b>prefix or prompt tuning</b> (learned vectors in front of the text).</p></adv>
+</section>
+
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-u1"><h4>Side roads on paper</h4><p class="hint">Count only what learns.</p><div class="body"></div></div>
+<h3 id="p-lora">Plan a fine-tuning</h3>
+<p>24 layers, width 1024. LoRA with $r=8$ on $W_Q$ and $W_V$ (each 1024 × 1024). 6400 examples, batch 4, accumulation 8, 3 epochs. How many numbers learn, and how many updates are made?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>One table: $8\cdot(1024+1024)=16\,384$.</li><li>48 tables: 786 432.</li><li>Batches: 1600 in an epoch, updates: 200.</li><li>Three epochs: 600 updates.</li></ol></details>
+{{Q:p_lora}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>How do you choose the rank?</summary>
+<p>"I start with 8 or 16 and double it only if the validation loss is still better. Simple tasks such as a fixed form need little. More layers with a side road often help more than a higher rank."</p></details>
+<details class="more"><summary>After fine-tuning the model is worse at everything else. Why?</summary>
+<p>"It forgot, because the training was too long, the rate too high or the data too narrow. I stop earlier, mix in general examples, and test old tasks as well."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

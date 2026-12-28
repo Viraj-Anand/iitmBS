@@ -1,0 +1,116 @@
+<!-- Sources: Introduction to Attention and Transformers lecture slides (from transformers to LLMs), notebook HuggingFace Inference, lectures weeks 10 and 11; Devlin et al. 2018; Radford et al. 2018, 2019; Hugging Face documentation. Examples own. -->
+<section id="kinds2">
+<h2>Three kinds of language models</h2>
+<h3 id="three3">Read, write, or both</h3>
+<div class="scroll"><table><thead><tr><th></th><th>BERT</th><th>GPT</th><th>T5, BART</th></tr></thead><tbody>
+<tr><td>Parts</td><td>encoder only</td><td>decoder only, no cross-attention</td><td>both</td></tr>
+<tr><td>Sees</td><td>left and right</td><td>only the left</td><td>source fully, answer from the left</td></tr>
+<tr><td>Trained by</td><td>guessing hidden words (MLM), and whether two sentences follow each other (NSP)</td><td>guessing the next word (CLM)</td><td>repairing damaged text</td></tr>
+<tr><td>Good for</td><td>classify, tag, search</td><td>write, chat, code</td><td>translate, summarise</td></tr>
+</tbody></table></div>
+<p>In BERT 15 per cent of the words are chosen: 80 per cent of them become <code>[MASK]</code>, 10 per cent another word, 10 per cent stay. <code>[CLS]</code> stands at the front and is used for the whole sentence, <code>[SEP]</code> separates sentences.</p>
+{{M:three3}}
+{{Q:which}}
+{{Q:bert}}
+<h3 id="xy">Input and target of a GPT</h3>
+<p>The target is the same text, moved by one place. From one piece of $T+1$ tokens you get $T$ tasks at once.</p>
+<pre data-py><code>import torch
+ids = torch.tensor([5, 8, 2, 9, 4])
+x, y = ids[:-1], ids[1:]
+for t in range(len(x)):
+    print(x[:t + 1].tolist(), '->', y[t].item())</code></pre>
+<pre class="out"><code>[5] -&gt; 8
+[5, 8] -&gt; 2
+[5, 8, 2] -&gt; 9
+[5, 8, 2, 9] -&gt; 4</code></pre>
+{{M:xy}}
+{{Q:xy}}
+</section>
+
+<section id="tok">
+<h2>Text to numbers</h2>
+<h3 id="bpe">Tokens</h3>
+<p>Whole words make a huge table and leave new words unknown. Single letters make very long texts. <b>Subwords</b> lie between. Byte pair encoding (BPE) starts with letters and joins the most frequent neighbouring pair, again and again.</p>
+<div class="demo" id="d-bpe"><h4>Join the most frequent pair</h4><p class="hint">Press Join. Which pieces arise from a few words?</p><div class="body"></div></div>
+{{M:bpe}}
+{{Q:pair}}
+<h3 id="hf">Hugging Face in five lines</h3>
+<pre><code>from transformers import AutoTokenizer, AutoModelForSequenceClassification
+tok = AutoTokenizer.from_pretrained('bert-base-uncased')
+b = tok(['good tea', 'the bus was very late'], padding=True, truncation=True, return_tensors='pt')
+model = AutoModelForSequenceClassification.from_pretrained('bert-base-uncased', num_labels=2)
+logits = model(**b).logits                       # (2, 2)
+text = tok.batch_decode(b['input_ids'], skip_special_tokens=True)</code></pre>
+<ul><li><code>input_ids</code>: token numbers. <code>attention_mask</code>: 1 for real tokens, 0 for padding.</li>
+<li><code>padding=True</code> fills up to the longest text of the batch, <code>truncation=True</code> cuts what is too long.</li>
+<li><code>skip_special_tokens=True</code> removes [CLS], [SEP] and [PAD] when turning numbers back into text.</li>
+<li>Model and tokenizer must belong together, otherwise the numbers mean other words.</li></ul>
+{{M:hf}}
+{{Q:mask2}}
+{{Q:special}}
+</section>
+
+<section id="gen2">
+<h2>Choose the next word</h2>
+<h3 id="temp">Temperature, top-k, top-p</h3>
+<p>The model gives scores $z$. How do you pick a word?</p>
+<div class="key">$$p_i=\frac{e^{z_i/T}}{\sum_je^{z_j/T}}$$</div>
+<ul><li><b>Temperature</b> below 1 sharpens, above 1 flattens. Near 0 it is greedy: always the likeliest word.</li>
+<li><b>Top-k</b>: draw only among the $k$ likeliest.</li>
+<li><b>Top-p</b> (nucleus): take the likeliest words until together they reach $p$, and draw among them. So the number of candidates adapts.</li></ul>
+<div class="demo" id="d-temp"><h4>Bold or careful?</h4><p class="hint">Change temperature and limits. Which words can still be drawn?</p><div class="body"></div></div>
+{{M:temp}}
+{{Q:temp}}
+{{Q:topp}}
+<h3 id="size2">How large is it?</h3>
+<p>A GPT has: a word table $V\cdot d$, a table of places $T\cdot d$, $L$ blocks with about $12d^2$ weights each ($4d^2$ attention, $8d^2$ feed-forward), and an output layer $d\cdot V$ that often shares the word table (weight tying).</p>
+<p>Memory: 4 bytes for each number in <code>float32</code>, 2 in <code>float16</code>, 1 in <code>int8</code>. Seven billion numbers need 28, 14 or 7 GB, only for the weights.</p>
+{{M:size2}}
+{{Q:gpt}}
+{{Q:quant}}
+<adv><h3 id="modern">What newer models change</h3>
+<p><b>RoPE</b> turns query and key by an angle that depends on the place, so that their product depends only on the distance. <b>KV cache</b>: when writing, keys and values of old words are stored, and only the new word is calculated. <b>Grouped-query attention</b>: several query heads share one key and value, so the cache is smaller. <b>RMSNorm</b> leaves out the mean, <b>SwiGLU</b> adds a gate to the feed-forward part. A <b>mixture of experts</b> uses only a few of many feed-forward parts for each word.</p></adv>
+</section>
+
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-h1"><h4>Language models on paper</h4><p class="hint">Shift, share, choose.</p><div class="body"></div></div>
+<h3 id="p-gpt">Size of a small GPT</h3>
+<p>Vocabulary 1000, context 64, width 32, 2 blocks with 12 704 parameters each, a last LayerNorm, output layer without bias that shares the word table. How many parameters?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Words: $1000\cdot32=32\,000$. Places: $64\cdot32=2048$.</li><li>Blocks: 25 408. Last LayerNorm: 64.</li><li>Output: shared, so 0.</li><li>Together 59 520.</li></ol></details>
+{{Q:p_gpt}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>BERT or GPT for sorting support mails?</summary>
+<p>"A small BERT-like model, fine-tuned on some thousand labelled mails: quick, cheap, easy to measure. If there are hardly any labels, I start with a large model and a good prompt, and use its answers to build a labelled set."</p></details>
+<details class="more"><summary>Why does a language model invent facts?</summary>
+<p>"It is trained to continue text plausibly, not to check it. Where it has seen little, a plausible sentence may be false. I give it sources, ask it to quote them, and allow it to say that it does not know."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

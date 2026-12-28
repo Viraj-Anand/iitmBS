@@ -1,0 +1,4 @@
+const mem={how:'Clock on, tasks in order, solution last.',traps:'Shape, type, channel axis: check them first.'};
+module.exports={mem,sheet:[['The run',[['Pictures','input of a CNN','(N,C,H,W)\\ \\text{float32}','traps','t1'],['Labels','CrossEntropyLoss','(N,)\\ \\text{int64}','traps','t4'],['First loss','sanity check','\\approx\\ln C','how','t4'],['Testing','no learning','\\texttt{eval() + no\\_grad()}','how','t5']]]],
+mistakes:['Mean and spread of the whole data set.','No channel axis.','Softmax before the loss.','Testing in training mode.'],
+map:['A full run',[['l','Prepare','prep3',[['scale','t1'],['batches','t2']]],['l','CNN','cnn3',[['build','t3'],['train','t5'],['move the pictures','t6']]],['r','Codes, attention','gen3',[['autoencoder','t7'],['mask','t8'],['LoRA','t10']]],['r','By heart','kit',[['order of work','order'],['traps','traps']]]]]};

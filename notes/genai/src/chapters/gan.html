@@ -1,0 +1,116 @@
+<!-- Sources: Generative Models and GAN lecture slides, notebook GAN_from_Scratch; Goodfellow et al. 2014. Numbers own. -->
+<section id="game">
+<h2>Forger and detective</h2>
+<h3 id="roles">Two networks, one game</h3>
+<p>The <b>generator</b> $G$ turns noise $z$ into a picture. The <b>discriminator</b> $D$ gets real and forged pictures and says how likely each one is real, a number between 0 and 1. The better one gets, the more the other has to learn.</p>
+<div class="key">$$\min_G\max_D\ \mathbb E[\ln D(x)]+\mathbb E[\ln(1-D(G(z)))]$$</div>
+<p>For a fixed generator the best discriminator is $D^*(x)=\frac{p_{\text{data}}(x)}{p_{\text{data}}(x)+p_G(x)}$. If the forgeries are perfect, both densities are equal and $D=0.5$ everywhere: it can only guess. The value of the game is then $-2\ln2\approx-1.386$.</p>
+{{M:roles}}
+{{Q:nash}}
+{{Q:best}}
+<h3 id="gloss">Two losses for the generator</h3>
+<p>At the start the forgeries are poor and $D(G(z))$ is near 0. The original loss $\ln(1-D(G(z)))$ is flat there: the generator gets hardly any gradient. So one uses $-\ln D(G(z))$ instead, which has the same goal but is steep exactly there. This is the <b>non-saturating</b> loss.</p>
+<div class="demo" id="d-gl"><h4>Which loss still pushes?</h4><p class="hint">Move D(G(z)) towards 0, as at the start of training.</p><div class="body"></div></div>
+{{M:gloss}}
+{{Q:sat}}
+{{Q:loss}}
+</section>
+
+<section id="code">
+<h2>The training step</h2>
+<h3 id="step2">First D, then G</h3>
+<pre data-py><code>import torch
+from torch import nn
+torch.manual_seed(0)
+G = nn.Sequential(nn.Linear(4, 16), nn.ReLU(), nn.Linear(16, 9), nn.Tanh())
+D = nn.Sequential(nn.Linear(9, 16), nn.LeakyReLU(0.2), nn.Linear(16, 1), nn.Sigmoid())
+og, od = torch.optim.Adam(G.parameters(), 2e-3), torch.optim.Adam(D.parameters(), 2e-3)
+bce, real = nn.BCELoss(), torch.ones(32, 9) * 0.5
+one, zero = torch.ones(32, 1), torch.zeros(32, 1)
+
+fake = G(torch.randn(32, 4))
+od.zero_grad()
+loss_d = bce(D(real), one) + bce(D(fake.detach()), zero)
+loss_d.backward()
+od.step()
+print(G[0].weight.grad)
+
+og.zero_grad()
+loss_g = bce(D(fake), one)
+loss_g.backward()
+og.step()
+print(G[0].weight.grad.shape)</code></pre>
+<pre class="out"><code>None
+torch.Size([16, 4])</code></pre>
+<ul><li>In the step for $D$: real pictures get the label 1, forgeries 0. <code>detach()</code> cuts the way to the generator, so its gradients stay empty and no work is wasted.</li>
+<li>In the step for $G$: the forgeries get the label <b>1</b>. That is exactly the non-saturating loss. No <code>detach</code> here, the gradient must run through $D$ into $G$.</li>
+<li>The step for $G$ also fills the gradients of $D$. So <code>od.zero_grad()</code> must come before the next step of $D$.</li></ul>
+{{M:step2}}
+{{Q:detach}}
+{{Q:label}}
+<h3 id="layers2">The last layers</h3>
+<p><code>Normalize(0.5, 0.5)</code> brings real pictures to −1 to 1. So the generator ends with <b>tanh</b>, which has the same range. Pictures from 0 to 1 would need a sigmoid. The discriminator ends with a <b>sigmoid</b> and one output. Inside $D$ one uses LeakyReLU, so that the gradient for $G$ does not die.</p>
+{{Q:last}}
+{{Q:count}}
+</section>
+
+<section id="bad">
+<h2>What goes wrong</h2>
+<h3 id="faults">Three typical faults</h3>
+<div class="scroll"><table><thead><tr><th>Fault</th><th>You see</th><th>What helps</th></tr></thead><tbody>
+<tr><td>Discriminator too strong</td><td>$D$(real) near 1, $D$(fake) near 0, generator stands still</td><td>non-saturating loss, smaller rate for $D$, real label 0.9</td></tr>
+<tr><td>Mode collapse</td><td>nearly the same picture for every noise</td><td>look at whole batches at once, Wasserstein loss</td></tr>
+<tr><td>No rest</td><td>losses swing, pictures get better and worse</td><td>two learning rates, averages of weights</td></tr>
+</tbody></table></div>
+<p>In a mode collapse the generator has found one forgery that works and repeats it. The loss may look good, so <b>look at the pictures</b>. A falling loss is no sign of quality in a GAN, because the opponent changes too.</p>
+<div class="demo" id="d-gan"><h4>Watch them train</h4><p class="hint">The data has two hills. Does the generator find both?</p><div class="body"></div></div>
+{{M:faults}}
+{{Q:mode}}
+{{Q:read}}
+<adv><h3 id="wgan">Wasserstein GAN</h3>
+<p>The classic game measures how much the distributions overlap. If they do not overlap at all, the measure is constant and gives no direction. The Wasserstein distance asks how far earth must be moved to turn one hill into the other. It falls smoothly as the hills come closer. The discriminator becomes a <b>critic</b>: no sigmoid, any number as output, loss $\mathbb E[D(\text{fake})]-\mathbb E[D(\text{real})]$. Its slope must be limited, by a gradient penalty $\lambda(\lVert\nabla D\rVert-1)^2$. The critic is trained about five times for each generator step, and its loss does follow the quality.</p>
+<h3 id="cgan">Conditional GAN</h3><p>Give both networks the wanted class as an extra input. Then you can ask for a certain digit. A matching discriminator also rejects a good picture of the wrong class.</p></adv>
+</section>
+
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-a1"><h4>GANs on paper</h4><p class="hint">Who gets a gradient, and from where?</p><div class="body"></div></div>
+<h3 id="p-loss">One batch by hand</h3>
+<p>$D$ gives real pictures 0.8 and forgeries 0.3. What are the loss of $D$ (sum of both parts) and the non-saturating loss of $G$?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Real part: $-\ln0.8=0.223$.</li><li>Fake part: $-\ln(1-0.3)=0.357$.</li><li>$L_D=0.580$.</li><li>$L_G=-\ln0.3=1.204$.</li><li>At the balance, with 0.5 everywhere: $L_D=2\ln2=1.386$, $L_G=0.693$.</li></ol></details>
+{{Q:p_loss}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Why are GANs hard to train?</summary>
+<p>"There is no single loss that falls. Two networks change each other's task. If one runs away, the other gets no useful gradient. So I watch samples and scores such as FID, not only losses."</p></details>
+<details class="more"><summary>Your GAN makes only one digit. What do you do?</summary>
+<p>"That is mode collapse. I check the size of the latent space and the learning rates, let the discriminator compare whole batches, or change to a Wasserstein loss."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

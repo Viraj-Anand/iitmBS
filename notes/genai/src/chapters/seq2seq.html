@@ -1,0 +1,87 @@
+<!-- Sources: lectures week 8 (encoder-decoder) and week 9 (neural machine translation), notebook machine_translation; Papineni et al. 2002 for BLEU. Sentences own. -->
+<section id="ed">
+<h2>One network reads, another writes</h2>
+<h3 id="arch">Encoder and decoder</h3>
+<p>The encoder reads the source sentence. Its last hidden state, the <b>context vector</b>, is the starting state of the decoder, which writes the answer word by word, beginning with <code>&lt;sos&gt;</code> and ending with <code>&lt;eos&gt;</code>. So the two sentences may have different lengths.</p>
+<ul><li>The two networks have separate weights. They may differ in size and number of layers, as long as a layer in between adapts the state.</li>
+<li>They are trained <b>together</b>, with one loss at the end of the decoder.</li>
+<li>Weak point: one vector of fixed length must carry a sentence of any length. Attention removes this bottleneck in the next chapter.</li></ul>
+{{M:arch}}
+{{Q:arch}}
+<h3 id="tf">Teacher forcing</h3>
+<p>What does the decoder get as the next input? In training, one often gives it the <b>right</b> word, whatever it has just predicted. That is teacher forcing: quick and stable. In use there is no right word, so it gets its own prediction (free running, also called student forcing).</p>
+<pre><code>use_teacher = random.random() &lt; ratio
+top = logits.argmax(1)                  # its own word
+x = target[t] if use_teacher else top   # next input</code></pre>
+<p>With <code>ratio=1</code> it is always teacher forcing, with 0 never, in between a mixture. The danger of pure teacher forcing: the model never learns to go on after a mistake of its own (exposure bias). So one lowers the ratio during training.</p>
+<div class="demo" id="d-tf"><h4>One mistake</h4><p class="hint">The decoder makes a mistake at step 3. What does it read next in each mode?</p><div class="body"></div></div>
+{{M:tf}}
+{{Q:tf}}
+<h3 id="mask">Ignore the padding</h3>
+<p>In a batch short sentences are filled up. These places must not count in the loss: <code>nn.CrossEntropyLoss(ignore_index=pad_id)</code>. The scores have the shape (batch · steps, vocabulary), the targets (batch · steps,).</p>
+{{Q:pad}}
+</section>
+
+<section id="search">
+<h2>Choose the words</h2>
+<h3 id="beam">Greedy or beam</h3>
+<p><b>Greedy</b> takes the likeliest word at each step. That can lead into a dead end. <b>Beam search</b> keeps the $k$ best beginnings and extends all of them. $k=1$ is greedy. A larger $k$ looks further and costs more, but does not guarantee the best sentence.</p>
+<p>Scores are products of probabilities, so one adds logarithms. Longer sentences get smaller products, therefore the sum is divided by the length.</p>
+<div class="demo" id="d-beam"><h4>Two steps ahead</h4><p class="hint">Which first word does greedy take, and which sentence is best in the end?</p><div class="body"></div></div>
+{{M:beam}}
+{{Q:beam}}
+</section>
+
+<section id="bl">
+<h2>How good is a translation?</h2>
+<h3 id="bleu">BLEU</h3>
+<p>Count which words of the output also stand in the reference. Each word counts at most as often as it occurs in the reference (<b>clipping</b>), otherwise "the the the" would be perfect. BLEU-4 does the same for pairs, triples and groups of four and takes the geometric mean.</p>
+<div class="key">$$\text{BLEU}=BP\cdot\Big(\prod_{n=1}^Np_n\Big)^{1/N}\qquad BP=\begin{cases}1&c\ge r\\e^{1-r/c}&c<r\end{cases}$$</div>
+<p>$c$ is the length of the output, $r$ that of the reference. The factor $BP$, the brevity penalty, punishes outputs that are too short. BLEU lies between 0 and 1, higher is better. It counts words, not meaning: a good synonym gets nothing.</p>
+{{M:bleu}}
+{{Q:bleu1}}
+{{Q:bp}}
+</section>
+
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-m1"><h4>Translation on paper</h4><p class="hint">Count with clipping, follow the shapes.</p><div class="body"></div></div>
+<h3 id="p-bleu">BLEU-2 by hand</h3>
+<p>Reference: "a small dog sleeps under the table". Output: "a dog sleeps under table". Find BLEU-2.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>All 5 words occur: $p_1=5/5=1$.</li><li>Pairs: a dog, <b>dog sleeps</b>, <b>sleeps under</b>, under table. 2 of 4 occur: $p_2=0.5$.</li><li>$c=5$, $r=7$: $BP=e^{1-7/5}=0.670$.</li><li>$0.670\cdot\sqrt{1\cdot0.5}=0.474$.</li></ol></details>
+{{Q:p_bleu}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Your translator is fine in training and poor in use. Why?</summary>
+<p>"Perhaps it was trained only with teacher forcing. In use it reads its own words, and after the first mistake it stands where it has never been. I measure without teacher forcing and lower the ratio during training."</p></details>
+<details class="more"><summary>Is a higher BLEU always better?</summary>
+<p>"It is a quick comparison of two versions on the same test. It misses synonyms, and small differences say little. For a decision I let people judge a sample."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

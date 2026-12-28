@@ -1,0 +1,116 @@
+<!-- Sources: Introduction to ANN lecture slides, lectures 2.2, 2.3, 2.12 ff.; PyTorch documentation of the loss functions and autograd. Numbers own. -->
+<section id="losses">
+<h2>How wrong is it?</h2>
+<h3 id="num">Losses for numbers</h3>
+<div class="scroll"><table><thead><tr><th>Loss</th><th>Error $e=y-\hat y$</th><th>Character</th></tr></thead><tbody>
+<tr><td>MSE, <code>nn.MSELoss</code></td><td>$e^2$</td><td>smooth, but one outlier counts enormously</td></tr>
+<tr><td>MAE, <code>nn.L1Loss</code></td><td>$|e|$</td><td>calm with outliers, but a corner at 0</td></tr>
+<tr><td>Huber, <code>nn.HuberLoss</code></td><td>$\frac12e^2$ if $|e|\le\delta$, else $\delta(|e|-\frac12\delta)$</td><td>smooth near 0, straight far away</td></tr>
+</tbody></table></div>
+<div class="demo" id="d-loss"><h4>One outlier</h4><p class="hint">Move the error. Which loss grows fastest, and which slope stays limited?</p><div class="body"></div></div>
+{{M:num}}
+{{Q:huber}}
+<h3 id="ce">Cross-entropy for classes</h3>
+<p>The loss is the negative logarithm of the probability that the model gave to the <b>true</b> class. Sure and right costs nothing, sure and wrong costs very much.</p>
+<div class="key">$$L=-\ln p_{\text{true}}\qquad\text{two classes: }L=-[y\ln p+(1-y)\ln(1-p)]$$</div>
+<p>A model that knows nothing about 10 classes gives each 0.1, so its loss is $\ln10\approx2.303$. If your first loss is far above that, something is wrong.</p>
+<div class="scroll"><table><thead><tr><th>PyTorch</th><th>Give it</th><th>Target</th></tr></thead><tbody>
+<tr><td><code>nn.CrossEntropyLoss</code></td><td>raw scores (logits), shape (N, C)</td><td>class numbers (N,), <code>int64</code></td></tr>
+<tr><td><code>nn.BCEWithLogitsLoss</code></td><td>raw scores</td><td>0. and 1. as decimals, same shape</td></tr>
+<tr><td><code>nn.BCELoss</code></td><td>probabilities, after a sigmoid</td><td>0. and 1. as decimals</td></tr>
+</tbody></table></div>
+<p><code>CrossEntropyLoss</code> applies softmax itself. A softmax layer in front would apply it twice, and learning becomes slow.</p>
+<pre data-py><code>import torch
+from torch import nn
+z = torch.log(torch.tensor([[1., 1., 2.]]))
+print(nn.CrossEntropyLoss()(z, torch.tensor([2])))
+print(nn.CrossEntropyLoss()(torch.zeros(1, 10), torch.tensor([3])))
+print(nn.BCEWithLogitsLoss()(torch.tensor([0.]), torch.tensor([1.])))</code></pre>
+<pre class="out"><code>tensor(0.6931)
+tensor(2.3026)
+tensor(0.6931)</code></pre>
+{{M:ce}}
+{{Q:uniform}}
+{{Q:which}}
+</section>
+
+<section id="grad">
+<h2>Which way is down?</h2>
+<h3 id="gd">Gradient descent</h3>
+<p>The gradient says for each weight how the loss changes if the weight grows. So go the other way, in small steps.</p>
+<div class="key">$$w\leftarrow w-\eta\,\frac{\partial L}{\partial w}$$</div>
+{{M:gd}}
+<h3 id="chain">Backpropagation: the chain rule</h3>
+<p>The loss depends on the output, the output on the sum, the sum on the weight. Multiply the slopes along the way.</p>
+<div class="key">$$\frac{\partial L}{\partial w}=\frac{\partial L}{\partial a}\cdot\frac{\partial a}{\partial z}\cdot\frac{\partial z}{\partial w}$$</div>
+<p>For a sigmoid output with cross-entropy two factors cancel, and a very simple rule is left. With MSE the slope of the sigmoid stays in the product.</p>
+<div class="key">$$\text{cross-entropy: }\frac{\partial L}{\partial w}=(\hat y-y)\,x\qquad\text{MSE: }2(\hat y-y)\,\hat y(1-\hat y)\,x$$</div>
+<p>That is why cross-entropy learns quickly even when the sigmoid is flat: a confident wrong answer still gives a large gradient.</p>
+<div class="demo" id="d-back"><h4>Forward and back</h4><p class="hint">One neuron, input 2, target 1. Follow the numbers, then press Step.</p><div class="body"></div></div>
+{{M:chain}}
+{{Q:bce}}
+{{Q:deep}}
+<h3 id="auto">autograd does it for you</h3>
+<p>If <code>requires_grad=True</code>, PyTorch writes down every calculation. <code>backward()</code> goes through the notes from the end and puts the slopes into <code>.grad</code>.</p>
+<pre data-py><code>w = torch.tensor(3.0, requires_grad=True)
+(w ** 2).backward()
+print(w.grad)
+(5 * w).backward()
+print(w.grad)
+w.grad.zero_()
+y = w ** 3
+y.backward()
+print(w.grad)</code></pre>
+<pre class="out"><code>tensor(6.)
+tensor(11.)
+tensor(27.)</code></pre>
+<ul><li>Gradients are <b>added</b> to <code>.grad</code>: first 6, then $6+5=11$. Clear them before each step.</li>
+<li><code>backward()</code> needs a single number. For more, use <code>.sum()</code> or <code>.mean()</code> first.</li>
+<li>A second <code>backward()</code> through the <b>same</b> calculation raises an error, because the notes were thrown away. <code>retain_graph=True</code> keeps them.</li>
+<li><code>.detach()</code> gives the value without the notes.</li></ul>
+{{M:auto}}
+{{Q:acc}}
+</section>
+
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-g1"><h4>Slopes on paper</h4><p class="hint">Differentiate first, then add what is already there.</p><div class="body"></div></div>
+<h3 id="p-two">Back through two layers</h3>
+<p>Input $x=1$. Hidden neuron: $h=\sigma(w_1x)$ with $w_1=0$. Output: $\hat y=\sigma(w_2h)$ with $w_2=2$. Target 1, cross-entropy. What is $\partial L/\partial w_1$?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Forward: $h=\sigma(0)=0.5$, $z=2\cdot0.5=1$, $\hat y=\sigma(1)=0.731$.</li><li>At the output: $\hat y-y=-0.269$.</li><li>Back through $w_2$: $-0.269\cdot2=-0.538$.</li><li>Through the hidden sigmoid: $\cdot\,0.5\cdot0.5=-0.134$.</li><li>Times the input 1: $-0.134$. So $w_1$ will grow.</li></ol></details>
+{{Q:p_two}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Explain backpropagation in two sentences.</summary>
+<p>"The forward pass calculates the loss and keeps the values in between. The backward pass applies the chain rule from the loss to the inputs, so that one pass gives the slope for every weight."</p></details>
+<details class="more"><summary>Why cross-entropy and not MSE for classes?</summary>
+<p>"With a sigmoid or softmax, MSE keeps the slope of the curve as a factor, and that is nearly zero when the model is confidently wrong. Cross-entropy cancels it."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

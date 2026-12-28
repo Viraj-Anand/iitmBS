@@ -1,0 +1,93 @@
+<!-- Sources: Generative Models and GAN lecture slides (week 6), lecture Introduction to Latent Space; PyTorch documentation. Numbers own. -->
+<section id="two">
+<h2>Tell apart, or make new</h2>
+<h3 id="disc">Two kinds of models</h3>
+<p>A <b>discriminative</b> model learns $P(y\mid x)$: given a picture, is it a cat? It only needs the border between the classes. A <b>generative</b> model learns how the data itself is distributed: $P(x)$, or $P(x,y)$ with labels. From that you can draw new examples, and with Bayes' rule also classify.</p>
+{{M:disc}}
+{{Q:disc}}
+<h3 id="fam">The families</h3>
+<div class="scroll"><table><thead><tr><th>Family</th><th>How it makes a picture</th><th>Strong</th><th>Weak</th></tr></thead><tbody>
+<tr><td>Autoregressive (GPT, PixelCNN)</td><td>one piece after another, each depending on those before</td><td>exact probability</td><td>slow</td></tr>
+<tr><td>VAE</td><td>draw a point in a latent space, decode it</td><td>stable, diverse</td><td>blurry</td></tr>
+<tr><td>Normalising flow</td><td>bend noise with steps that can be undone</td><td>exact probability</td><td>restricted layers</td></tr>
+<tr><td>GAN</td><td>noise through a generator, judged by an opponent</td><td>sharp, fast</td><td>hard to train, may repeat itself</td></tr>
+<tr><td>Diffusion</td><td>remove noise in many small steps</td><td>sharp and diverse</td><td>many steps</td></tr>
+</tbody></table></div>
+<p>The first three are <b>likelihood</b> models: they are trained to give real data a high probability (VAE only a lower bound of it). A GAN has no probability at all, it only learns to make samples. That is called an implicit model.</p>
+{{M:fam}}
+{{Q:fam}}
+<h3 id="kl">How far apart are two distributions?</h3>
+<div class="key">$$D_{KL}(P\,\|\,Q)=\sum_xP(x)\ln\frac{P(x)}{Q(x)}$$</div>
+<ul><li>Never negative, and 0 only if both are equal.</li>
+<li>Not symmetric: $D(P\|Q)\ne D(Q\|P)$ in general. So it is no distance.</li>
+<li>Where $P$ has something and $Q$ gives 0, it is infinite.</li>
+<li>Cross-entropy is entropy plus KL. For fixed data, making cross-entropy small makes KL small.</li></ul>
+<div class="demo" id="d-kl"><h4>Push one towards the other</h4><p class="hint">P is fixed. Change Q. Which direction punishes a missing class?</p><div class="body"></div></div>
+{{M:kl}}
+{{Q:kl}}
+</section>
+
+<section id="lat">
+<h2>Squeeze and restore</h2>
+<h3 id="ae">Autoencoder</h3>
+<p>An encoder squeezes a picture into a few numbers, the code $z$. A decoder rebuilds the picture from them. The target is the input itself, so no labels are needed. Because $z$ is small, the network must find what matters.</p>
+<pre data-py><code>import torch
+from torch import nn
+enc = nn.Sequential(nn.Flatten(), nn.Linear(784, 64), nn.ReLU(), nn.Linear(64, 8))
+dec = nn.Sequential(nn.Linear(8, 64), nn.ReLU(), nn.Linear(64, 784), nn.Sigmoid(), nn.Unflatten(1, (1, 28, 28)))
+x = torch.rand(5, 1, 28, 28)
+z = enc(x)
+print(z.shape, dec(z).shape, 784 / 8)</code></pre>
+<pre class="out"><code>torch.Size([5, 8]) torch.Size([5, 1, 28, 28]) 98.0</code></pre>
+<p>Uses: smaller storage, removing noise (give it a noisy picture and ask for the clean one), and finding odd cases, because what it has never seen it rebuilds badly.</p>
+{{M:ae}}
+{{Q:ae}}
+<h3 id="space">The latent space</h3>
+<p>The space of all codes is called latent, that is hidden. In a good one, neighbouring points give similar pictures, and a walk from one point to another changes the picture smoothly. The space of a plain autoencoder has <b>holes</b>: a random point may give nonsense, because nothing asked the codes to fill the space. So a plain autoencoder is not a good generator. The VAE in a later chapter repairs exactly this.</p>
+<p>Too few latent dimensions: details and variety are lost. Too many: the network just copies.</p>
+{{M:space}}
+{{Q:space}}
+</section>
+
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-e1"><h4>Codes and distances on paper</h4><p class="hint">Follow the shape, then the logarithms.</p><div class="body"></div></div>
+<h3 id="p-kl">KL by hand</h3>
+<p>$P=(0.5,0.5)$, $Q=(0.25,0.75)$. Find both directions.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$D(P\|Q)=0.5\ln2+0.5\ln\frac{0.5}{0.75}=0.347-0.203=0.144$.</li><li>$D(Q\|P)=0.25\ln0.5+0.75\ln1.5=-0.173+0.304=0.131$.</li><li>Not equal, both positive. Single terms may be negative, the sum is not.</li></ol></details>
+{{Q:p_kl}}
+</section>
+
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Generative or discriminative for a spam filter?</summary>
+<p>"Discriminative, because I only need the decision, and it usually gives better accuracy for the same data. A generative model is worth it if I need new examples, missing inputs, or a warning for mails unlike anything seen before."</p></details>
+<details class="more"><summary>How would you find faulty parts without examples of faults?</summary>
+<p>"I train an autoencoder on good parts only. A fault is rebuilt badly, so the reconstruction error is the alarm. The limit comes from the errors of good parts kept aside."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

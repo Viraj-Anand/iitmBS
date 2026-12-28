@@ -7,7 +7,7 @@ module.exports={mem,sheet:[['State space search',[
  ['Search recipe','[[pop \u2192 goal check \u2192 expand children \u2192 push to OPEN \u2192 move popped to CLOSED ~~ pop \u2192 goal check \u2192 children expand \u2192 OPEN mein push \u2192 popped ko CLOSED mein]]','same machinery for planning, CSP too','search','search']]],
  ['DFS and BFS',[
  ['DFS','[[LIFO stack, O(b^m) time, O(bm) space, not complete, not optimal ~~ LIFO stack, O(b^m) time, O(bm) space, complete nahi, optimal nahi]]','cheap on memory, risky on infinite branches','blind','blind'],
- ['BFS','[[FIFO queue, O(b^d) time and space, complete, optimal only if equal edge costs ~~ FIFO queue, O(b^d) time aur space, complete, optimal sirf barabar edge costs mein]]','use A*/branch&bound for unequal costs','blind','blind']]],
+ ['BFS','[[FIFO queue, O(b^d) time and space, complete, optimal only if equal edge costs ~~ FIFO queue, O(b^d) time aur space, complete, optimal sirf barabar edge costs mein]]','use A*/branch and bound for unequal costs','blind','blind']]],
  ['DFID',[
  ['Idea','[[DFS re-run with depth limit raised 0,1,2,... ~~ DFS phir se chalaya jaata hai depth limit badhate hue 0,1,2,...]]','stop as soon as goal found','dfid','dfid'],
  ['Complexity','[[time O(b^d), space O(bd), complete and optimal ~~ time O(b^d), space O(bd), complete aur optimal]]','best of DFS memory + BFS guarantees','dfid','dfid']]]],

@@ -1,0 +1,38 @@
+module.exports=({group,num,mcq,multiq,mc})=>{
+
+mc('first','[[Simulated annealing accepts a worse move with probability proportional to e^(\u0394E/T). As the temperature T is gradually lowered during the run, what happens? ~~ Simulated annealing e^(\u0394E/T) ke proportional probability se ek worse move accept karta hai. Jaise jaise run ke dauraan temperature T dheere dheere kam hoti hai, kya hota hai?]]',[
+ ['[[The search increasingly stops accepting worse moves and settles into the best region found ~~ Search increasingly worse moves accept karna band kar deta hai aur mile hue best region mein settle ho jaata hai]]',1,'[[Right \u2014 as T drops, the acceptance probability for worse moves shrinks, shifting the search from exploring to exploiting. ~~ Sahi \u2014 jaise T girta hai, worse moves ke liye acceptance probability chhoti ho jaati hai, search exploring se exploiting ki taraf shift hoti hai.]]'],
+ ['[[The search accepts worse moves more and more often ~~ Search worse moves zyada se zyada baar accept karta hai]]',0,'[[That is backwards \u2014 a lower T shrinks e^(\u0394E/T) for any worse move (negative \u0394E), making acceptance less likely, not more. ~~ Ye ulta hai \u2014 kam T kisi bhi worse move (negative \u0394E) ke liye e^(\u0394E/T) ko chhota karta hai, acceptance zyada nahi, kam hoti hai.]]'],
+ ['[[Nothing changes, temperature only affects the first move ~~ Kuch nahi badalta, temperature sirf pehle move ko affect karta hai]]',0,'[[Temperature is lowered gradually throughout the whole run, continuously shifting behaviour from exploring to exploiting. ~~ Temperature poore run mein dheere dheere lowered hoti hai, behaviour ko continuously exploring se exploiting ki taraf shift karti hai.]]']
+],
+'[[Plug a lower T into e^(\u0394E/T) for a negative \u0394E (a worse move) and see what happens to the exponent. ~~ Ek negative \u0394E (worse move) ke liye e^(\u0394E/T) mein ek kam T daal ke dekho exponent ka kya hota hai.]]',
+'[[Lower T shrinks e^(\u0394E/T) toward zero for worse moves, so the search accepts fewer of them and increasingly exploits the best region found \u2014 just like a metal cooling into a stable crystal. ~~ Kam T worse moves ke liye e^(\u0394E/T) ko zero ki taraf chhota karta hai, isliye search kam worse moves accept karta hai aur increasingly best region ko exploit karta hai \u2014 bilkul ek metal ki tarah jo thanda hoke stable crystal banta hai.]]');
+
+group('[[Genetic algorithms ~~ Genetic algorithms]]');
+
+multiq('GA operators','ga','[[Which of these are standard operators applied every generation of a genetic algorithm? ~~ In mein se kaunse genetic algorithm ke har generation mein apply hone wale standard operators hain?]]',[
+ ['Selection',1],['Crossover',1],['Mutation',1],
+ ['[[Backpropagation ~~ Backpropagation]]',0]
+],
+'[[Think of the three classic GA steps: picking parents, combining them, and adding a little randomness. ~~ Teen classic GA steps socho: parents choose karna, unhe combine karna, aur thoda sa randomness add karna.]]',
+'[[Selection, crossover and mutation are the three GA operators; backpropagation belongs to training neural networks, not genetic algorithms. ~~ Selection, crossover aur mutation teen GA operators hain; backpropagation neural networks train karne se belong karta hai, genetic algorithms se nahi.]]');
+
+mcq('Why special TSP crossovers','ga','[[Why can\'t a genetic algorithm use an ordinary single-point crossover on two TSP tour chromosomes? ~~ Genetic algorithm do TSP tour chromosomes par ordinary single-point crossover kyun use nahi kar sakta?]]',[
+ ['[[It would likely produce an invalid tour with repeated or missing cities ~~ Ye likely ek invalid tour banayega jisme cities repeat ya missing ho jaayengi]]',1,'[[Right \u2014 a plain crossover doesn\'t respect the constraint that every city appears exactly once, so special crossovers like cycle, PMX and order are needed. ~~ Sahi \u2014 ek plain crossover is constraint ko respect nahi karta ki har city exactly ek baar aaye, isliye cycle, PMX aur order jaisi special crossovers chahiye.]]'],
+ ['[[It would be too slow to compute ~~ Ye compute karne mein bahut slow hoga]]',0,'[[The problem isn\'t speed \u2014 it\'s that a naive crossover breaks the tour\'s validity by duplicating or dropping cities. ~~ Problem speed nahi hai \u2014 problem ye hai ki ek naive crossover city duplicate ya drop karke tour ki validity tod deta hai.]]'],
+ ['[[TSP chromosomes can\'t be encoded as strings at all ~~ TSP chromosomes ko strings ki tarah encode hi nahi kiya ja sakta]]',0,'[[A TSP tour is encoded fine as an ordering of cities \u2014 the issue is only that ordinary crossover breaks that ordering\'s validity. ~~ TSP tour cities ki ek ordering ki tarah theek encode ho jaata hai \u2014 issue sirf ye hai ki ordinary crossover us ordering ki validity tod deta hai.]]']
+],
+'[[Picture swapping a segment of city-order between two tours \u2014 what\'s likely to go wrong with the result? ~~ Do tours ke beech city-order ka ek segment swap karna socho \u2014 result mein kya galat hone ki sambhavna hai?]]',
+'[[Ordinary crossover would duplicate some cities and drop others from the tour, so TSP needs special crossovers (cycle, PMX, order) designed to keep every city exactly once. ~~ Ordinary crossover kuch cities duplicate kar dega aur kuch tour se drop kar dega, isliye TSP ko special crossovers (cycle, PMX, order) chahiye jo har city ko exactly ek baar rakhne ke liye bane hain.]]');
+
+group('[[Ant colony optimization ~~ Ant colony optimization]]');
+
+mcq('How ACO converges','aco','[[In ant colony optimization, why do later ants increasingly follow the shorter routes found by earlier ants? ~~ Ant colony optimization mein, baad ki ants pehle wali ants ke dhoondhe hue chote routes ko increasingly kyun follow karti hain?]]',[
+ ['[[Shorter routes accumulate pheromone faster than it evaporates, making them more attractive ~~ Chote routes par pheromone evaporate hone se tez accumulate hota hai, jisse woh zyada attractive ban jaate hain]]',1,'[[Right \u2014 pheromone deposited is higher on good, short routes, and evaporation is slower than deposit there, creating a positive feedback loop. ~~ Sahi \u2014 achhe, chote routes par deposit hua pheromone zyada hota hai, aur wahan evaporation deposit se slow hota hai, ek positive feedback loop banata hai.]]'],
+ ['[[A central controller tells each ant which route to take ~~ Ek central controller har ant ko batata hai kaunsa route lena hai]]',0,'[[ACO has no central planner \u2014 the shared routing behaviour emerges purely from local pheromone trails. ~~ ACO mein koi central planner nahi hai \u2014 shared routing behaviour purely local pheromone trails se emerge hota hai.]]'],
+ ['[[Ants remember every route they have ever taken individually ~~ Ants har route jo unhone kabhi liya, individually yaad rakhti hain]]',0,'[[The memory is external and shared, in the pheromone on the path itself, not inside each ant. ~~ Memory external aur shared hai, path ke upar pheromone mein, har ant ke andar nahi.]]']
+],
+'[[Ask where the "memory" of good routes is stored in ACO \u2014 in the ants, or on the paths? ~~ Poocho ki ACO mein achhe routes ki "memory" kahan store hoti hai \u2014 ants mein, ya paths par?]]',
+'[[Pheromone builds up fastest on routes that are both short and well-travelled, since deposit outpaces evaporation there, and that buildup draws more future ants \u2014 a positive feedback loop with no central coordination. ~~ Pheromone sabse tez un routes par build hota hai jo chote aur well-travelled dono hon, kyunki wahan deposit evaporation se aage nikal jaata hai, aur ye buildup future ants ko khinchta hai \u2014 ek positive feedback loop bina kisi central coordination ke.]]');
+
+};

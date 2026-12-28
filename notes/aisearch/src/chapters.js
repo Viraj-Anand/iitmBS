@@ -1,0 +1,54 @@
+// The weeks in reading order. A week with `ready` needs chapters/<slug>.html, .quiz.js and .sheet.js. The slug week-N links it to the week wise past questions.
+const review=['Review',['cheat','check']];
+module.exports=[
+{part:'Quiz 1: weeks 1 to 4'},
+{slug:'week-1',title:'Week 1: Introduction to AI',line:'Agents, problem solving as search, and the history and philosophy of AI.',tex:'\\text{agent}\\to\\text{search}',ready:{
+ desc:'AI Search Methods week 1 in English and Hinglish: what an AI agent is, problem solving as search, state-space representation, and the history and philosophy of AI.',
+ intro:'[[Before any algorithm, AI starts with one question: what does it mean for a machine to solve a problem? This week gives you the vocabulary every later week builds on. ~~ Kisi bhi algorithm se pehle, AI ek sawaal se shuru hoti hai: machine ke liye problem solve karne ka matlab kya hai? Ye week wo vocabulary deti hai jis par baaki saare weeks banenge.]]',
+ groups:[['AI agents and problem solving',['agents']],['State-space representation',['statespace']],['History, philosophy and cognition',['history']],review],demos:{}}},
+{slug:'week-2',title:'Week 2: State Space Search: DFS, BFS and Iterative Deepening',line:'Search trees, blind search, DFS, BFS and depth-first iterative deepening.',tex:'O(b^d)',ready:{
+ desc:'AI Search Methods week 2 in English and Hinglish: state space search, general search algorithms, planning and configuration problems, blind search, DFS, BFS and depth-first iterative deepening (DFID).',
+ intro:'[[With no clue about which direction is good, a search algorithm has to be systematic about which paths it tries and in what order. This week is the three blind strategies that get it right anyway. ~~ Kis direction mein aage badhna sahi hai iska koi clue na ho toh, search algorithm ko systematic hona padta hai ki kaunse paths kis order mein try kare. Ye week teen blind strategies ke baare mein hai jo phir bhi sahi jawab deti hain.]]',
+ groups:[['State space search',['search']],['DFS and BFS',['blind']],['Iterative deepening',['dfid']],review],demos:{}}},
+{slug:'week-3',title:'Week 3: Heuristic Search and Local Search Methods',line:'Heuristic functions, hill climbing and local search in solution space.',tex:'h(N)',ready:{
+ desc:'AI Search Methods week 3 in English and Hinglish: heuristic functions, hill climbing, local maxima/plateaus/ridges, and local search in the space of solutions.',
+ intro:'[[A heuristic is an educated guess about how far the goal still is \u2014 cheap to compute, not always right, but usually enough to point you the right way. ~~ Heuristic ek educated guess hai ki goal abhi kitna door hai \u2014 compute karna sasta hai, hamesha sahi nahi hota, par usually sahi direction dikha deta hai.]]',
+ groups:[['Heuristic search',['heuristic']],['Hill climbing',['hillclimb']],['Local search in solution space',['local']],review],demos:{}}},
+{slug:'week-4',title:'Week 4: Stochastic Search, Genetic Algorithms and Ant Colony',line:'Iterated hill climbing, simulated annealing, genetic algorithms and ant colony optimization.',tex:'\\text{GA, ACO}',ready:{
+ desc:'AI Search Methods week 4 in English and Hinglish: iterated hill climbing, stochastic local search, simulated annealing, genetic algorithms, solving TSP with GAs, and ant colony optimization.',
+ intro:'[[When hill climbing keeps getting stuck, the fix is to add randomness on purpose \u2014 restart, accept a worse move sometimes, or run a whole population of guesses instead of one. ~~ Jab hill climbing baar baar atak jaaye, fix yeh hai ki jaan boojh kar randomness add karo \u2014 restart karo, kabhi-kabhi worse move accept karo, ya ek guess ke bajaye poori population chalao.]]',
+ groups:[['Stochastic local search',['stochastic']],['Genetic algorithms',['ga']],['Ant colony optimization',['aco']],review],demos:{}}},
+{part:'Quiz 2: weeks 5 to 8'},
+{slug:'week-5',title:'Week 5: TSP Optimization, Branch and Bound, A*',line:'The travelling salesman problem, branch and bound, and the A* algorithm.',tex:'f=g+h',ready:{
+ desc:'AI Search Methods week 5 in English and Hinglish: finding optimal TSP tours, shortest path with branch and bound, and the A* algorithm with its admissibility.',
+ intro:'[[A* is the one algorithm almost every paper leans on \u2014 it is branch and bound\'s lower-bound pruning, turned into a general, informed search. ~~ A* woh ek algorithm hai jis par almost har paper tikta hai \u2014 yeh branch and bound ki lower-bound pruning hai, jo ek general, informed search mein badal gayi hai.]]',
+ groups:[['TSP and branch and bound',['tsp']],['Algorithm A*',['astar']],['Admissibility of A*',['admissible']],review],demos:{}}},
+{slug:'week-6',title:'Week 6: A* Variants, Sequence Alignment and Pruning',line:'Weighted A*, IDA*, RBFS, the monotone condition, and pruning OPEN and CLOSED.',tex:'f=g+w\\,h',ready:{
+ desc:'AI Search Methods week 6 in English and Hinglish: weighted A*, space-saving versions IDA* and RBFS, the monotone (consistent) condition, sequence alignment in biology, and pruning in A*.',
+ intro:'[[A* is correct but memory-hungry. This week is about the family of tricks \u2014 weighting, iterative deepening, recursion \u2014 that trade a little bit of optimality or time for a lot less memory. ~~ A* correct hai par memory bahut khaata hai. Ye week un tricks ke baare mein hai \u2014 weighting, iterative deepening, recursion \u2014 jo thodi si optimality ya time ke badle bahut kam memory lete hain.]]',
+ groups:[['Weighted A*, IDA* and RBFS',['variants']],['The monotone condition',['monotone']],['Sequence alignment and pruning',['pruning']],review],demos:{}}},
+{slug:'week-7',title:'Week 7: Game Theory: Minimax, Alpha-Beta and SSS*',line:'Game trees, evaluation functions, minimax, alpha-beta pruning and SSS*.',tex:'\\alpha\\text{-}\\beta',ready:{
+ desc:'AI Search Methods week 7 in English and Hinglish: game theory and types of games, game trees and evaluation functions, the minimax and alpha-beta algorithms, and SSS*.',
+ intro:'[[Searching a game tree is search against an opponent who is also searching \u2014 every algorithm this week is built around that one twist. ~~ Game tree search ek aise opponent ke against search hai jo khud bhi search kar raha hai \u2014 is week ka har algorithm isi ek twist ke around banta hai.]]',
+ groups:[['Game trees and evaluation',['games']],['Minimax and alpha-beta',['minimax']],['SSS*',['sss']],review],demos:{}}},
+{slug:'week-8',title:'Week 8: Automated Planning: State Space and Goal Stack',line:'The blocks world, state space planning, and goal stack planning.',tex:'\\text{GSP}',ready:{
+ desc:'AI Search Methods week 8 in English and Hinglish: automated domain-independent planning, the blocks world domain, state space planning (forward vs backward), and goal stack planning with Sussman\'s anomaly.',
+ intro:'[[A planning problem is a search problem where the "path" is a sequence of actions and the "state" is a whole world description \u2014 same search ideas, much bigger states. ~~ Planning problem ek aisa search problem hai jahan "path" actions ka sequence hai aur "state" poori world description hai \u2014 wahi search ideas, bas states bahut bade.]]',
+ groups:[['Blocks world and state space planning',['blocks']],['Goal stack planning',['gsp']],['Sussman\'s anomaly',['anomaly']],review],demos:{}}},
+{part:'End term: weeks 9 to 12'},
+{slug:'week-9',title:'Week 9: Graphplan, Problem Decomposition and AO*',line:'Means-ends analysis, Graphplan, problem decomposition and the AO* algorithm.',tex:'\\text{AO*}',ready:{
+ desc:'AI Search Methods week 9 in English and Hinglish: means-ends analysis, the Graphplan algorithm, problem decomposition into AND-OR goal trees, and solving them with AO*.',
+ intro:'[[Some problems aren\'t solved by one path to a goal, but by splitting into sub-problems that must ALL be solved, or any ONE of several ways \u2014 that is an AND-OR tree, and AO* is how you search it. ~~ Kuch problems ek path se solve nahi hote, balki sub-problems mein split hote hain jo SAARE solve karne hain, ya kai tareekon mein se KOI EK \u2014 yahi AND-OR tree hai, aur AO* ise search karne ka tareeka hai.]]',
+ groups:[['Means-ends analysis',['mea']],['Graphplan',['graphplan']],['Problem decomposition and AO*',['aostar']],review],demos:{}}},
+{slug:'week-10',title:'Week 10: Expert Systems and the Rete Algorithm',line:'Rule-based expert systems, match-resolve-execute, and the Rete algorithm.',tex:'\\text{Rete}',ready:{
+ desc:'AI Search Methods week 10 in English and Hinglish: rule-based expert systems, the match-resolve-execute cycle, and the Rete algorithm and network for fast rule matching.',
+ intro:'[[An expert system is a huge pile of if-then rules \u2014 the hard engineering problem is checking thousands of rules against a changing set of facts without redoing all the work every cycle. Rete is the answer. ~~ Expert system if-then rules ka bada dher hai \u2014 hard engineering problem yeh hai ki badalte facts ke against hazaron rules check karo bina har cycle sab kuch dobara kiye. Rete iska jawab hai.]]',
+ groups:[['Rule-based expert systems',['expert']],['Match-resolve-execute',['mre']],['The Rete algorithm',['rete']],review],demos:{}}},
+{slug:'week-11',title:'Week 11: Constraint Satisfaction and Propagation',line:'CSPs, model-based diagnosis, arc consistency and constraint propagation.',tex:'(X,D,C)',ready:{
+ desc:'AI Search Methods week 11 in English and Hinglish: constraint satisfaction problems, model-based diagnosis, arc consistency (AC-3), the MRV heuristic, forward checking and constraint propagation.',
+ intro:'[[A CSP never asks "which path is shortest" \u2014 it asks "which assignment keeps every rule happy at once", and most of the cleverness is in ruling things out before you even guess. ~~ CSP kabhi nahi poochta "kaunsa path sabse chhota hai" \u2014 yeh poochta hai "kaunsa assignment har rule ko ek saath khush rakhta hai", aur zyadatar cleverness guess karne se pehle hi cheezein rule out karne mein hai.]]',
+ groups:[['CSP basics',['csp']],['Arc consistency and propagation',['arc']],['Model-based diagnosis',['diagnosis']],review],demos:{}}},
+{slug:'week-12',title:'Week 12: Lookahead Search and Course Summary',line:'Lookahead search and tying the whole course together.',tex:'\\text{lookahead}',ready:{
+ desc:'AI Search Methods week 12 in English and Hinglish: lookahead search, and a course summary connecting search, heuristics, games, planning and constraints.',
+ intro:'[[Every algorithm in this course answers the same question in a different setting: given limited time, how far ahead should you actually look before committing to a move? ~~ Is course ka har algorithm alag setting mein wahi sawaal answer karta hai: limited time mein, ek move commit karne se pehle aapko actually kitna aage dekhna chahiye?]]',
+ groups:[['Lookahead search',['lookahead']],['Tying it together',['summary']],review],demos:{}}}];

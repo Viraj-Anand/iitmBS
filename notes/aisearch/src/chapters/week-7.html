@@ -1,0 +1,37 @@
+<section id="games">
+<h2>Game trees and evaluation</h2>
+<p>[[A <b>game tree</b> represents a two-player game: each node is a board state, each edge is a legal move, and the tree alternates between a <b>MAX</b> player (trying to maximize the outcome) and a <b>MIN</b> player (trying to minimize it). A <b>k-ply</b> search looks k moves ahead (a "ply" is one player's move), and since real games are far too large to search to the end, leaves at depth k are scored by an <b>evaluation function</b> — a quick, heuristic estimate of how good that board position is, standing in for the unknown true outcome. ~~ Ek <b>game tree</b> do-player game represent karta hai: har node ek board state hai, har edge ek legal move hai, aur tree <b>MAX</b> player (outcome maximize karne ki koshish) aur <b>MIN</b> player (use minimize karne ki koshish) ke beech alternate karta hai. Ek <b>k-ply</b> search k moves aage dekhta hai (ek "ply" ek player ka move hai), aur kyunki real games end tak search karne ke liye bahut bade hote hain, depth k par leaves ek <b>evaluation function</b> se score hote hain — board position kitni achhi hai iska ek jaldi, heuristic estimate, jo unknown true outcome ki jagah khada hota hai.]]</p>
+<p>[[Games differ in what information is available: <b>perfect information</b> games (chess, Go — both players see the whole board) versus <b>imperfect information</b> games (card games with hidden hands), and <b>deterministic</b> games versus games with chance elements (dice, card draws). This course focuses on deterministic, perfect-information, two-player, zero-sum games — where one player's gain is exactly the other's loss. ~~ Games isme differ karte hain ki kaunsi information available hai: <b>perfect information</b> games (chess, Go — dono players poora board dekhte hain) versus <b>imperfect information</b> games (card games jahan hands hidden hain), aur <b>deterministic</b> games versus chance elements wale games (dice, card draws). Ye course deterministic, perfect-information, two-player, zero-sum games par focus karta hai — jahan ek player ka gain exactly doosre ka loss hai.]]</p>
+{{Q:first}}
+{{M:games}}
+</section>
+
+<section id="minimax">
+<h2>Minimax and alpha-beta</h2>
+<p>[[<b>Minimax</b> propagates evaluation-function scores up from the leaves: a MAX node takes the maximum of its children's values (MAX will choose the move that helps it most), a MIN node takes the minimum (MIN will choose the move that hurts MAX most), and this continues bottom-up until the root gets a single value — the score the current player can guarantee against a perfectly-playing opponent. ~~ <b>Minimax</b> evaluation-function scores ko leaves se upar propagate karta hai: ek MAX node apne children ki values ka maximum leta hai (MAX woh move choose karega jo use sabse zyada madad kare), ek MIN node minimum leta hai (MIN woh move choose karega jo MAX ko sabse zyada nuksaan pahunchaye), aur ye bottom-up chalta rehta hai jab tak root ko ek single value na mile — woh score jo current player ek perfectly-playing opponent ke against guarantee kar sakta hai.]]</p>
+<p>[[<b>Alpha-beta pruning</b> computes exactly the same result as minimax but skips branches that provably cannot change it. It tracks two bounds while descending: &alpha; (the best value MAX can already guarantee somewhere above) starting at &minus;&infin;, and &beta; (the best value MIN can already guarantee) starting at +&infin;. Whenever &alpha; &ge; &beta; at a node, the rest of that node's children can be pruned — a <b>beta cut</b> happens at a MAX node when its value exceeds &beta; (MIN would never let the game reach here), and an <b>alpha cut</b> happens at a MIN node when its value drops below &alpha; (MAX would never let the game reach here). ~~ <b>Alpha-beta pruning</b> minimax jaisa hi result compute karta hai par un branches ko skip karta hai jo provably result nahi badal sakti. Ye descend karte waqt do bounds track karta hai: &alpha; (best value jo MAX kahin upar already guarantee kar sakta hai) &minus;&infin; se shuru, aur &beta; (best value jo MIN already guarantee kar sakta hai) +&infin; se shuru. Jab bhi kisi node par &alpha; &ge; &beta; ho jaaye, us node ke baaki children prune ho sakte hain — ek <b>beta cut</b> MAX node par hota hai jab uski value &beta; se zyada ho jaaye (MIN kabhi game ko yahan tak pahunchne nahi dega), aur ek <b>alpha cut</b> MIN node par hota hai jab uski value &alpha; se neeche gir jaaye (MAX kabhi game ko yahan tak pahunchne nahi dega).]]</p>
+<div class="analogy">[[Alpha-beta is like a chess player who stops analyzing a line the moment they realize the opponent would never let the game reach it anyway — why waste time calculating a move the other side can simply avoid? ~~ Alpha-beta ek chess player jaisa hai jo ek line analyze karna tabhi rok deta hai jab use realize ho jaaye ki opponent game ko wahan tak kabhi pahunchne hi nahi dega — ek aisa move calculate karne mein time kyun waste karein jise doosra side bas avoid kar sakta hai?]]</div>
+{{M:minimax}}
+</section>
+
+<section id="sss">
+<h2>SSS*</h2>
+<p>[[<b>SSS*</b> (state space search*) is a best-first alternative to minimax that can prune more aggressively. Instead of expanding every child of every node like plain minimax, SSS* expands MAX nodes fully but at MIN nodes expands only the first (most promising) child — if that child's value is already bad enough to make the MIN node unattractive to MAX, the remaining children at that MIN node never need to be generated at all. ~~ <b>SSS*</b> (state space search*) minimax ka ek best-first alternative hai jo zyada aggressively prune kar sakta hai. Plain minimax ki tarah har node ke har child ko expand karne ke bajaye, SSS* MAX nodes ko fully expand karta hai par MIN nodes par sirf pehla (sabse promising) child expand karta hai — agar us child ki value already itni bekaar hai ki MIN node MAX ke liye unattractive ho jaaye, toh us MIN node ke baaki children ko generate karne ki zaroorat hi nahi padti.]]</p>
+<p>[[The nodes SSS* has actually reached and evaluated at any point are called its <b>initial cluster</b> — a merit-ordered frontier, similar in spirit to A*'s OPEN list, which SSS* expands from in best-first order rather than minimax's fixed left-to-right, depth-first traversal. In practice SSS* can dominate alpha-beta (never expanding more nodes), but its bookkeeping overhead often makes alpha-beta the more practical choice. ~~ Woh nodes jo SSS* ne kisi bhi point par actually reach aur evaluate kiye hain unhe uska <b>initial cluster</b> kehte hain — ek merit-ordered frontier, spirit mein A* ki OPEN list jaisa, jisse SSS* best-first order mein expand karta hai, minimax ki fixed left-to-right, depth-first traversal ke bajaye. Practice mein SSS* alpha-beta ko dominate kar sakta hai (kabhi zyada nodes expand nahi karta), par uska bookkeeping overhead often alpha-beta ko zyada practical choice banata hai.]]</p>
+{{M:sss}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+<p class="pyq"><a href="../../../practice/session/?paper=week-cs3003-7">[[Practise the past questions of week 7 ~~ Week 7 ke past questions karo]]</a></p>
+</section>

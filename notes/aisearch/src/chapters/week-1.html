@@ -1,0 +1,37 @@
+<section id="agents">
+<h2>AI agents and problem solving</h2>
+<p>[[An <b>AI agent</b> is anything that senses its environment and acts on it — a GPS app, a chess program, a robot arm. Good agents share four properties: they are persistent (they keep running, not a one-shot calculation), autonomous (they decide without a human for every step), proactive (they act toward a goal, not just react), and goal-directed (every action is in service of some objective). ~~ <b>AI agent</b> woh kuch bhi hai jo apne environment ko sense karta hai aur uspar act karta hai — ek GPS app, ek chess program, ek robot arm. Achhe agents mein 4 properties hoti hain: persistent (chalte rehte hain, ek-baar ka calculation nahi), autonomous (har step ke liye insaan ke bina decide karte hain), proactive (goal ki taraf act karte hain, sirf react nahi), aur goal-directed (har action kisi objective ki service mein hai).]]</p>
+{{Q:first}}
+<p>[[Almost every AI problem can be framed as <b>search</b>: finding the best path from the current state to a goal state. The general recipe is always the same five steps: understand the current state, identify the goal, explore the available actions, choose the best path among them, and execute it. ~~ Almost har AI problem ko <b>search</b> ki tarah frame kiya ja sakta hai: current state se goal state tak ka best path dhundna. General recipe hamesha yehi 5 steps hain: current state samjho, goal identify karo, available actions explore karo, unme se best path choose karo, aur use execute karo.]]</p>
+<div class="analogy">[[A GPS app doing a route from Agra to Delhi is a textbook search agent: it senses your current location (state), knows the destination (goal), and explores road segments (actions) before committing to one route (the solution). ~~ Agra se Delhi tak route batata GPS app ek textbook search agent hai: yeh aapki current location (state) sense karta hai, destination (goal) jaanta hai, aur road segments (actions) explore karta hai ek route commit karne se pehle (solution).]]</div>
+{{M:agents}}
+</section>
+
+<section id="statespace">
+<h2>State-space representation</h2>
+<p>[[A search problem is formally a <b>state space</b>: a graph of states connected by operators (actions that move you from one state to another), with one initial state and one or more goal states. A path through this graph has a cost, usually the sum of the costs of the operators along it. ~~ Ek search problem formally ek <b>state space</b> hai: states ka ek graph jo operators (actions jo ek state se doosri mein le jaate hain) se jude hain, ek initial state aur ek ya zyada goal states ke saath. Is graph se guzarta ek path ka ek cost hota hai, usually us path ke operators ki costs ka sum.]]</p>
+<p>[[Worked example: going from Agra to Delhi via Mathura, Palwal, Faridabad and Gurugram. If the segments cost 3, 4 and 2 respectively along one route, the path costs 3+4+2 = 9 — and the whole job of a search algorithm is finding whether a cheaper route exists and proving it's the cheapest. ~~ Worked example: Agra se Delhi, Mathura, Palwal, Faridabad aur Gurugram ke raaste. Agar ek route ke segments ki cost 3, 4 aur 2 hai, toh path ki cost 3+4+2 = 9 hai — aur search algorithm ka poora kaam yahi hai ki pata kare koi sasta route hai ya nahi, aur prove kare ki yehi sabse sasta hai.]]</p>
+<p>[[Standard terminology to know cold: <b>state</b> (a snapshot of the world), <b>initial state</b> (where you start), <b>goal state</b> (where you want to end up), and <b>operator</b> (an action that transforms one state into another). Later weeks add g(N) (actual cost from the start to node N) and h(N) (an estimated cost from N to the goal) — keep these two names in mind, they return constantly from week 3 onward. ~~ Standard terminology jo cold yaad honi chahiye: <b>state</b> (world ka ek snapshot), <b>initial state</b> (jahan se shuru), <b>goal state</b> (jahan pahunchna hai), aur <b>operator</b> (ek action jo ek state ko doosri mein badalta hai). Baad ke weeks g(N) (start se node N tak ka actual cost) aur h(N) (N se goal tak ka estimated cost) add karte hain — ye do naam yaad rakho, week 3 se baar baar aayenge.]]</p>
+{{M:statespace}}
+</section>
+
+<section id="history">
+<h2>History, philosophy and cognitive architecture</h2>
+<p>[[AI's history runs from symbolic reasoning and expert systems in the 1960s-80s, through a "knowledge is power" era, to today's data-driven machine learning. Each era asked a different version of the same question: can a machine think, or only compute? The field's philosophical core is the distinction between simulating intelligent behaviour and actually having a mind — the famous Turing Test sidesteps the question by only asking whether a machine's behaviour is indistinguishable from a human's. ~~ AI ki history symbolic reasoning aur expert systems (1960s-80s) se shuru hokar, "knowledge is power" era se guzarte hue, aaj ke data-driven machine learning tak jaati hai. Har era ne usi sawaal ka ek alag version poocha: kya machine sochti hai, ya sirf compute karti hai? Field ka philosophical core yeh distinction hai ki intelligent behaviour simulate karna aur actually mind hona alag cheezein hain — famous Turing Test is sawaal ko side-step karta hai, yeh sirf poochta hai ki kya machine ka behaviour insaan se indistinguishable hai.]]</p>
+<p>[[Cognitive architecture borrows from how humans actually think to design how machines should reason: perception feeds a working memory, long-term memory stores learned patterns, and reasoning cycles between retrieving relevant knowledge and deciding the next action. This is why so many AI ideas (production rules, means-ends analysis, chunking) have a direct analogue in cognitive psychology. ~~ Cognitive architecture isse borrow karti hai ki insaan actually kaise sochte hain, taaki machines kaise reason karein design kiya ja sake: perception ek working memory ko feed karta hai, long-term memory seekhe hue patterns store karti hai, aur reasoning relevant knowledge retrieve karne aur agla action decide karne ke beech cycle karti hai. Isiliye AI ke kayi ideas (production rules, means-ends analysis, chunking) ka direct analogue cognitive psychology mein hota hai.]]</p>
+{{M:history}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

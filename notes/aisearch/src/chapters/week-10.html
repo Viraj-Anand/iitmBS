@@ -1,0 +1,37 @@
+<section id="expert">
+<h2>Rule-based expert systems</h2>
+<p>[[A <b>rule-based expert system</b> encodes human expert knowledge as a large collection of <b>if-then rules</b> (also called <b>production rules</b>): "IF these conditions hold in working memory, THEN take this action or assert this new fact." A <b>working memory</b> holds the current set of known facts, and the <b>rule base</b> holds all the if-then rules — the system's "intelligence" comes entirely from matching facts against rule conditions and acting accordingly, not from any single central algorithm. ~~ Ek <b>rule-based expert system</b> human expert knowledge ko ek badi collection of <b>if-then rules</b> (<b>production rules</b> bhi kehte hain) ki tarah encode karta hai: "AGAR ye conditions working memory mein hold karti hain, TOH ye action lo ya ye naya fact assert karo." Ek <b>working memory</b> known facts ka current set rakhti hai, aur <b>rule base</b> saare if-then rules rakhta hai — system ki "intelligence" poori tarah se facts ko rule conditions ke against match karne aur accordingly act karne se aati hai, kisi ek central algorithm se nahi.]]</p>
+<p>[[This architecture connects directly to week 1's cognitive architecture: working memory plays the role of short-term/working memory in a cognitive model, and the rule base plays the role of long-term procedural memory — the system reasons the way a human expert might, by recognizing patterns and applying the matching learned rule. ~~ Ye architecture directly week 1 ke cognitive architecture se juda hai: working memory ek cognitive model mein short-term/working memory ka role play karti hai, aur rule base long-term procedural memory ka role play karta hai — system waise reason karta hai jaise ek human expert kare, patterns recognize karke aur matching seekha hua rule apply karke.]]</p>
+{{Q:first}}
+{{M:expert}}
+</section>
+
+<section id="mre">
+<h2>Match-resolve-execute</h2>
+<p>[[Every cycle of an expert system follows the same three-phase loop: <b>Match</b> — find every rule whose conditions (the "IF" part) are satisfied by the current working memory, giving a set of candidate rules called the <b>conflict set</b>. <b>Resolve</b> — if more than one rule matches, use a <b>conflict resolution strategy</b> to pick just one (common strategies: rule priority/specificity, recency of the matched facts, or simply the first rule found). <b>Execute</b> — fire the chosen rule, which may assert new facts, retract old ones, or take an external action, changing working memory and triggering the next Match phase. ~~ Ek expert system ka har cycle wahi teen-phase loop follow karta hai: <b>Match</b> — har aisa rule dhoondho jiski conditions ("IF" part) current working memory se satisfy hoti hon, candidate rules ka ek set dete hue jise <b>conflict set</b> kehte hain. <b>Resolve</b> — agar ek se zyada rule match karte hain, ek <b>conflict resolution strategy</b> use karo sirf ek choose karne ke liye (common strategies: rule priority/specificity, matched facts ki recency, ya simply pehla mila rule). <b>Execute</b> — chosen rule fire karo, jo naye facts assert kar sakta hai, purane retract kar sakta hai, ya ek external action le sakta hai, working memory badalte hue aur agla Match phase trigger karte hue.]]</p>
+<p>[[This match-resolve-execute cycle repeats until no rule's conditions are satisfied by working memory (quiescence) or an explicit halt action fires. The naive way to implement Match — re-checking every rule against all of working memory from scratch every single cycle — is correct but painfully slow once there are thousands of rules and facts; this performance problem is exactly what the Rete algorithm solves. ~~ Ye match-resolve-execute cycle tab tak repeat hota hai jab tak koi rule ki conditions working memory se satisfy na ho (quiescence) ya ek explicit halt action fire na ho. Match ko implement karne ka naive tareeka — har rule ko poori working memory se scratch se har single cycle mein dobara check karna — correct hai par bahut slow ho jaata hai jab hazaron rules aur facts ho jaayein; yahi performance problem hai jo Rete algorithm solve karta hai.]]</p>
+{{M:mre}}
+</section>
+
+<section id="rete">
+<h2>The Rete algorithm</h2>
+<p>[[The <b>Rete algorithm</b> (from the Latin for "net") speeds up Match dramatically by building a <b>Rete network</b>: a compiled, persistent data-flow graph of nodes representing partial rule conditions, so that when a fact changes, only the small part of the network actually affected by that change needs to be re-evaluated — instead of re-testing every rule from scratch against all of working memory every cycle. ~~ <b>Rete algorithm</b> (Latin "net" se) Match ko dramatically speed up karta hai ek <b>Rete network</b> banakar: partial rule conditions represent karte hue nodes ka ek compiled, persistent data-flow graph, taaki jab ek fact badle, sirf network ka woh chhota hissa jo actually us change se affect hua hai re-evaluate ho — har cycle poori working memory ke against har rule ko scratch se dobara test karne ke bajaye.]]</p>
+<p>[[Two key node types make this possible: <b>alpha nodes</b> test a single condition on a single fact (cheap, intra-pattern tests, like "is this fact's type == temperature?"), while <b>beta nodes</b> join together partial matches across multiple conditions (testing relationships between different facts, like "does this patient's temperature fact share the same patient-id as that symptom fact?"). Partial matches are cached at each node, so later changes only need to propagate incrementally through the network rather than retriggering a full re-match everywhere. ~~ Do key node types ise possible banate hain: <b>alpha nodes</b> ek single fact par ek single condition test karte hain (sasta, intra-pattern tests, jaise "kya is fact ka type == temperature hai?"), jabki <b>beta nodes</b> kayi conditions ke partial matches ko saath join karte hain (alag alag facts ke beech relationships test karte hue, jaise "kya is patient ke temperature fact ka wahi patient-id hai jo us symptom fact ka hai?"). Partial matches har node par cache hote hain, isliye baad ke changes ko sirf network mein incrementally propagate karna padta hai, har jagah ek full re-match trigger karne ke bajaye.]]</p>
+<div class="analogy">[[Rete is like a factory assembly line that has already pre-sorted and pre-grouped most of the parts in advance — when one new part arrives, it only needs to be slotted into the right spot and checked against its immediate neighbours, instead of re-sorting the entire warehouse from scratch. ~~ Rete ek factory assembly line jaisa hai jisne pehle se zyadatar parts ko pre-sort aur pre-group kar rakha hai — jab ek naya part aata hai, use sirf sahi jagah fit karna hota hai aur apne immediate neighbours ke against check karna hota hai, poore warehouse ko scratch se dobara sort karne ke bajaye.]]</div>
+{{M:rete}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+<p class="pyq"><a href="../../../practice/session/?paper=week-cs3003-10">[[Practise the past questions of week 10 ~~ Week 10 ke past questions karo]]</a></p>
+</section>

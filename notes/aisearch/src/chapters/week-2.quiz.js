@@ -1,0 +1,39 @@
+module.exports=({group,num,mcq,multiq,mc})=>{
+
+mc('first','[[A search tree has branching factor b=2 and the goal sits at depth d=3. DFS on this tree, before it even finds the goal, could in the worst case explore how its memory scales as\u2014 which is better for memory, DFS or BFS? ~~ Ek search tree ka branching factor b=2 hai aur goal depth d=3 par hai. DFS is tree par, goal dhoondhne se pehle bhi, worst case mein memory kaise scale karta hai\u2014 memory ke liye DFS ya BFS, kaun behtar hai?]]',[
+ ['[[DFS, because it only needs to remember one path down plus siblings, O(b\u00b7m) ~~ DFS, kyunki use sirf ek path neeche plus siblings yaad rakhne hain, O(b\u00b7m)]]',1,'[[Right \u2014 DFS\'s stack only holds the current path and unexplored siblings, not a whole level. ~~ Sahi \u2014 DFS ka stack sirf current path aur unexplored siblings rakhta hai, poora level nahi.]]'],
+ ['[[BFS, because it explores level by level ~~ BFS, kyunki yeh level by level explore karta hai]]',0,'[[Level-by-level exploring is exactly why BFS needs O(b^d) memory \u2014 it must hold a whole level at once. ~~ Level-by-level explore karna hi wajah hai ki BFS ko O(b^d) memory chahiye \u2014 use ek poora level ek saath rakhna padta hai.]]'],
+ ['[[Both use the same memory, since both visit the same nodes ~~ Dono same memory use karte hain, kyunki dono same nodes visit karte hain]]',0,'[[Visiting the same nodes eventually isn\'t the same as holding the same nodes in memory at once \u2014 that\'s where DFS and BFS differ sharply. ~~ Aakhir mein same nodes visit karna, memory mein ek saath same nodes rakhne jaisa nahi hai \u2014 yahi par DFS aur BFS sharply differ karte hain.]]']
+],
+'[[Think about what OPEN actually has to hold at any one moment for a stack vs. a queue. ~~ Socho ki ek stack vs ek queue ke liye, OPEN ko kisi ek moment par actually kya rakhna padta hai.]]',
+'[[DFS\'s stack-based OPEN holds only the current path (depth m) and its siblings, giving O(b\u00b7m); BFS\'s queue-based OPEN must hold a whole level, giving O(b^d). ~~ DFS ka stack-based OPEN sirf current path (depth m) aur uske siblings rakhta hai, O(b\u00b7m) deta hai; BFS ka queue-based OPEN ek poora level rakhna padta hai, O(b^d) deta hai.]]');
+
+group('[[Blind search ~~ Blind search]]');
+
+mcq('DFS vs BFS tradeoffs','blind','[[A state space is known to have very deep, even infinite, branches but the goal is shallow. Which blind strategy is the safer choice? ~~ Ek state space mein bahut deep, infinite tak, branches hain par goal shallow hai. Kaunsi blind strategy safer choice hai?]]',[
+ ['BFS',1,'[[Right \u2014 BFS explores level by level and will find a shallow goal quickly; DFS could get lost down an infinite branch first. ~~ Sahi \u2014 BFS level by level explore karta hai aur shallow goal jaldi dhoondh lega; DFS pehle ek infinite branch mein kho sakta hai.]]'],
+ ['DFS',0,'[[DFS could dive down the infinite branch forever and never reach the shallow goal elsewhere in the tree. ~~ DFS infinite branch mein hamesha ke liye dive kar sakta hai aur tree mein kahin aur shallow goal tak kabhi nahi pahunch sakta.]]'],
+ ['[[Either one, they perform identically here ~~ Koi bhi ek, yahan dono same perform karte hain]]',0,'[[They behave very differently when branches can be infinitely deep \u2014 that is exactly where DFS\'s lack of completeness shows up. ~~ Jab branches infinitely deep ho sakti hain, tab dono bahut alag behave karte hain \u2014 yahi par DFS ki completeness ki kami dikhti hai.]]']
+],
+'[[Ask which strategy is guaranteed to find a goal if one exists, regardless of how deep other branches go. ~~ Poocho ki kaunsi strategy guaranteed hai goal dhoondhne mein agar woh exist karta hai, chahe doosri branches kitni bhi deep ho.]]',
+'[[BFS is complete \u2014 it always finds a goal if one exists, because it never commits to one deep branch the way DFS does. ~~ BFS complete hai \u2014 agar goal exist karta hai toh hamesha dhoondh leta hai, kyunki yeh DFS ki tarah ek deep branch mein commit nahi karta.]]');
+
+mcq('BFS optimality condition','blind','[[BFS finds the path with the fewest edges. When is this path guaranteed to also be the cheapest (least total cost) path? ~~ BFS sabse kam edges wala path dhoondhta hai. Ye path kab guaranteed hota hai ki sabse sasta (least total cost) bhi hai?]]',[
+ ['[[Only when every edge has equal cost ~~ Sirf tab jab har edge ki cost barabar ho]]',1,'[[Right \u2014 with unequal edge costs, fewest edges doesn\'t mean cheapest; use A* or branch and bound instead. ~~ Sahi \u2014 unequal edge costs ke saath, kam edges ka matlab sasta nahi; A* ya branch and bound use karo.]]'],
+ ['Always',0,'[[Not always \u2014 a path with fewer, expensive edges can cost more than a path with more, cheap edges. ~~ Hamesha nahi \u2014 kam par mehenge edges wala path, zyada par sasta edges wale path se zyada cost kar sakta hai.]]'],
+ ['[[Never, BFS is never cost-optimal ~~ Kabhi nahi, BFS kabhi cost-optimal nahi hai]]',0,'[[It is cost-optimal in the special case where all edges cost the same. ~~ Ye cost-optimal hai us special case mein jab saare edges ki cost barabar ho.]]']
+],
+'[[Compare: is "fewest hops" always the same as "cheapest total distance"? ~~ Compare karo: kya "sabse kam hops" hamesha "sabse sasta total distance" ke barabar hai?]]',
+'[[BFS is only cost-optimal when all edge costs are equal \u2014 otherwise a route with more, cheaper hops can beat a route with fewer, pricier ones, so use A* or branch and bound. ~~ BFS sirf tab cost-optimal hai jab saare edge costs barabar hon \u2014 nahi toh zyada, sastey hops wala route, kam, mehenge hops wale route se behtar ho sakta hai, isliye A* ya branch and bound use karo.]]');
+
+group('[[DFID ~~ DFID]]');
+
+mcq('Why DFID works','dfid','[[DFID re-searches shallow levels of the tree on every round. Why is this not as wasteful as it sounds? ~~ DFID har round mein tree ke shallow levels ko dobara search karta hai. Ye sunne mein jitna wasteful lagta hai, utna kyun nahi hai?]]',[
+ ['[[Because the tree grows exponentially, so the final, deepest pass dominates the total cost ~~ Kyunki tree exponentially badhta hai, isliye final, sabse deep pass hi total cost ko dominate karta hai]]',1,'[[Right \u2014 most of the nodes are at the deepest level, so the extra shallow re-searches add only a small fraction to the total work. ~~ Sahi \u2014 zyadatar nodes sabse deep level par hote hain, isliye extra shallow re-searches total kaam mein sirf thoda sa add karti hain.]]'],
+ ['[[Because DFID skips nodes it has already seen ~~ Kyunki DFID un nodes ko skip karta hai jo already dekh chuka hai]]',0,'[[DFID doesn\'t remember past rounds \u2014 it genuinely re-visits shallow nodes every time; it just doesn\'t cost much to do so. ~~ DFID pichhle rounds yaad nahi rakhta \u2014 yeh genuinely shallow nodes ko har baar dobara visit karta hai; bas isme zyada cost nahi aati.]]'],
+ ['[[Because it only runs once, unlike DFS ~~ Kyunki yeh sirf ek baar chalta hai, DFS ki tarah nahi]]',0,'[[DFID is explicitly multiple rounds of DFS with an increasing limit \u2014 it runs more than once by design. ~~ DFID explicitly DFS ke multiple rounds hain ek badhte limit ke saath \u2014 yeh design se ek se zyada baar chalta hai.]]']
+],
+'[[Think geometric series: how much bigger is the deepest level than all shallower levels put together? ~~ Geometric series socho: sabse deep level, saare shallow levels ko mila kar, kitna bada hai?]]',
+'[[Because the number of nodes grows exponentially with depth, the deepest level alone outweighs the sum of all shallower levels, so repeating the shallow search each round costs relatively little. ~~ Kyunki nodes ki sankhya depth ke saath exponentially badhti hai, akela sabse deep level hi saare shallow levels ke sum se zyada hota hai, isliye har round mein shallow search repeat karna relatively kam cost karta hai.]]');
+
+};

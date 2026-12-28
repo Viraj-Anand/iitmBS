@@ -1,42 +1,29 @@
-module.exports=({mc,mcq,multiq,group})=>{
+module.exports=({group,num,mcq,multiq,mc})=>{
 
-mc('first',
- '[[A coach fixes one batsman\'s technique without checking how it affects the batting order or the team\'s required run rate, and results get worse. What does this show about systems? ~~ Ek coach ek batsman ki technique fix karta hai bina check kiye ki yeh batting order ya team ki required run rate ko kaise affect karta hai, aur results aur kharab ho jaate hain. Yeh systems ke baare mein kya dikhaata hai?]]',
- [
-  ['[[Parts interact, so changing one part without understanding the whole can make things worse ~~ Parts interact karte hain, toh poore ko samjhe bina ek part change karna cheezein aur kharab kar sakta hai]]',1,
-   '[[Right — the net run rate depends on how parts interact, not just one batsman\'s average in isolation. ~~ Sahi — net run rate iska depend karta hai ki parts kaise interact karte hain, sirf ek batsman ka average isolation mein nahi.]]'],
-  ['[[The coach should never change anyone\'s technique ~~ Coach ko kabhi kisi ki technique change nahi karni chahiye]]',0,
-   '[[The lesson isn\'t to avoid change — it\'s to understand the system\'s connections before making one. ~~ Lesson change avoid karna nahi hai — yeh hai ki ek change karne se pehle system ke connections samjho.]]'],
-  ['[[This particular batsman was simply not talented enough ~~ Yeh particular batsman simply itna talented nahi tha]]',0,
-   '[[The scenario is about a systemic interaction effect, not a judgment on individual talent. ~~ Scenario ek systemic interaction effect ke baare mein hai, individual talent ke judgment ke baare mein nahi.]]']
- ],
- '[[Think about whether the result is explained by one part alone, or by how parts interact. ~~ Socho ki result ek part se akela explain hota hai, ya parts kaise interact karte hain usse.]]',
- '[[Systems thinking means looking at the whole and the connections between parts — fixing one part in isolation can have unintended effects elsewhere. ~~ Systems thinking matlab poore ko aur parts ke beech connections ko dekhna — ek part ko isolation mein fix karne ka kahin aur unintended effect ho sakta hai.]]');
+mc('first','[[A team keeps adding overtime to hit deadlines, but errors and rework keep rising. Which kind of loop best describes this? ~~ Ek team deadlines poore karne ke liye overtime badhati rehti hai, lekin galtiyan aur rework badhte jaate hain. Yeh kaunsa loop sabse achha describe karta hai?]]',[
+ ['[[A balancing loop that pulls the system toward a worse state ~~ Ek balancing loop jo system ko aur bure state ki taraf khinchta hai]]',1,'[[Right \u2014 overwork causes rework, which causes more overwork, a loop that feeds itself in the bad direction. ~~ Sahi \u2014 overwork rework laata hai, rework aur overwork laata hai, yeh ek loop hai jo bure direction mein khud ko feed karta hai.]]'],
+ ['[[A reinforcing loop that makes the team better each week ~~ Ek reinforcing loop jo team ko har hafte behtar banata hai]]',0,'[[The outcome here gets worse, not better, so it does not show improvement. ~~ Yahan outcome behtar nahi, bura ho raha hai.]]'],
+ ['[[No loop at all, just bad luck ~~ Koi loop nahi, bas bad luck]]',0,'[[Feedback loops explain repeated patterns, so bad luck is not the best reading. ~~ Feedback loops baar-baar hone wale patterns ko samjhaate hain, toh bad luck best reading nahi hai.]]']
+],
+'[[Look for the cause that feeds back into itself. ~~ Woh cause dhoondho jo khud wapas feed hota hai.]]',
+'[[Each stage in this story causes the next, and the last one causes the first again. ~~ Is story ka har stage agle ko cause karta hai, aur aakhri wapas pehle ko.]]');
 
-group('[[Becoming a systems thinker ~~ Systems thinker banna]]');
+mcq('Spotting a delay','becoming','[[Why do systems thinkers pay attention to delays in feedback? ~~ Systems thinkers feedback mein delays pe dhyaan kyun dete hain?]]',[
+ ['[[Because effects can show up long after a change, so people may keep pushing too far ~~ Kyunki effects change ke kaafi baad dikh sakte hain, toh log zyada aage dhakelte rehte hain]]',1,'[[Right \u2014 a delayed signal hides the consequences, so the fire keeps getting fuel. ~~ Sahi \u2014 delayed signal consequences chhupa deta hai, toh aag ko fuel milta rehta hai.]]'],
+ ['[[Because delays always make results faster ~~ Kyunki delays hamesha results ko tez kar dete hain]]',0,'[[Delays slow down the visible effect, they do not speed it up. ~~ Delays visible effect ko dheema karte hain, tez nahi.]]'],
+ ['[[Because delays prove that nothing in the system matters ~~ Kyunki delays saabit karte hain ki system mein kuch bhi matter nahi karta]]',0,'[[A delay is a reason to look more carefully, not a reason to ignore the system. ~~ Delay ghaur se dekhne ka reason hai, system ko ignore karne ka nahi.]]']
+],
+'[[Think about what a delayed signal hides from the people acting on it. ~~ Socho ki ek delayed signal un logon se kya chhupa leta hai jo us pe action le rahe hain.]]',
+'[[A delayed effect can make a growing problem look harmless until it is large. ~~ Delayed effect ek badhti problem ko tab tak harmless dikha sakta hai jab tak woh bahut badi na ho jaaye.]]');
 
-mcq('becoming','becoming',
- '[[A manager blames one developer for a recurring bug, without asking whether the review process or the deployment pipeline is actually the broken part. What systems-thinking habit is missing? ~~ Ek manager ek recurring bug ke liye ek developer ko blame karta hai, bina yeh poochhe ki review process ya deployment pipeline hi broken part hai ya nahi. Kaunsi systems-thinking habit missing hai?]]',
- [
-  ['[[Resisting the urge to blame one person when the whole process may be broken ~~ Ek insaan ko blame karne ki urge resist karna jab poora process hi broken ho sakta hai]]',1,
-   '[[Right — systems thinking looks at the whole process for feedback loops and broken steps, rather than assigning blame to one part. ~~ Sahi — systems thinking poore process ko feedback loops aur broken steps ke liye dekhta hai, ek part ko blame assign karne ke bajaye.]]'],
-  ['[[Asking the developer to work faster ~~ Developer se fast kaam karne ko kehna]]',0,
-   '[[This treats the symptom at the individual level without examining whether the process itself is the real cause. ~~ Yeh symptom ko individual level par treat karta hai bina yeh examine kiye ki asal cause process khud hai ya nahi.]]'],
-  ['[[Giving the developer more training on the specific bug ~~ Developer ko us specific bug par zyada training dena]]',0,
-   '[[More training on one bug doesn\'t address whether a systemic process issue is causing it to recur. ~~ Ek bug par zyada training yeh address nahi karta ki ek systemic process issue hi use recur karwa raha hai ya nahi.]]']
- ],
- '[[Think about whether the fix targets a person or examines the whole process for a feedback loop. ~~ Socho ki fix ek person ko target karta hai ya poore process ko ek feedback loop ke liye examine karta hai.]]',
- '[[A systems thinker checks whether a recurring problem comes from the process itself before blaming one person. ~~ Ek systems thinker check karta hai ki ek recurring problem process se hi aata hai ya nahi, ek insaan ko blame karne se pehle.]]');
 
-multiq('practice','practice',
- '[[Which of these reflect good systems-thinking practice before making a change? ~~ In mein se kaunse achhi systems-thinking practice reflect karte hain ek change karne se pehle?]]',
- [
-  ['[[Mapping out who and what the change touches before making it ~~ Change karne se pehle map karna ki yeh kisko aur kya touch karta hai]]',1],
-  ['[[Making the largest possible change immediately to save time ~~ Time bachane ke liye seedha sabse bada possible change karna]]',0],
-  ['[[Preferring a small, reversible change you can observe first ~~ Ek small, reversible change prefer karna jo pehle observe kiya ja sake]]',1],
-  ['[[Ignoring downstream effects since they rarely matter ~~ Downstream effects ignore karna kyunki woh rarely matter karte hain]]',0]
- ],
- '[[Good systems-thinking practice favours small, observable, reversible steps over large, irreversible ones. ~~ Achhi systems-thinking practice large, irreversible steps ke bajaye small, observable, reversible steps favour karti hai.]]',
- '[[Mapping what a change touches and preferring small, reversible, observable changes reduces the risk of unintended side effects. ~~ Ek change kya touch karta hai yeh map karna aur small, reversible, observable changes prefer karna unintended side effects ke risk ko kam karta hai.]]');
+multiq('Systems tools','practice','[[Which of these are good ways to practise systems thinking? ~~ In mein se kaunse systems thinking practise karne ke achhe tareeke hain?]]',[
+ ['[[Draw parts as boxes and mark each arrow as giving more or giving less ~~ Parts ko boxes mein draw karo aur har arrow pe zyada ya kam likho]]',1],
+ ['[[Ask "what happens next, and then what?" before deciding ~~ Decide karne se pehle poochho "aage kya hoga, aur uske baad kya?"]]',1],
+ ['[[Fix the first visible problem and never look at the connections ~~ Pehli dikhne wali problem fix karo aur connections kabhi mat dekho]]',0],
+ ['[[Assume the first explanation you find is the whole story ~~ Maano ki jo pehli explanation mili woh poori kahani hai]]',0]
+],
+'[[Good practice means mapping the connections and asking what comes next. ~~ Achhi practice connections map karna aur poochhna hai ki aage kya hoga.]]',
+'[[Systems thinking means seeing the connections and the chain of effects, not stopping at the first visible problem. ~~ Systems thinking connections aur effects ki chain dekhna hai, pehli dikhne wali problem par ruk jaana nahi.]]');
 
-}
+};

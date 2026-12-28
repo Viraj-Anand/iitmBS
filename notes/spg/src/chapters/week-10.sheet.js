@@ -1,26 +1,25 @@
-module.exports={
- mem:{
-  view:'[[A system\'s behaviour comes from how parts interact, not any one part alone. ~~ System ka behaviour iska aata hai ki parts kaise interact karte hain, kisi ek part se akela nahi.]]',
-  becoming:'[[Ask "what else does this affect", find feedback loops, resist blaming one person. ~~ Poochho "yeh aur kya affect karta hai", feedback loops dhoondo, ek insaan ko blame karne se resist karo.]]',
-  practice:'[[Map what a change touches; prefer small, reversible, observable changes. ~~ Ek change kya touch karta hai map karo; small, reversible, observable changes prefer karo.]]'
- },
- sheet:[
-  ['The systems view',[
-   ['Definition','Behaviour from parts interacting, not one part alone','D','view','view']
-  ]],
-  ['Becoming a systems thinker',[
-   ['Ripple check','"What else does this affect?"','RC','becoming','becoming'],
-   ['Feedback loops','Effect loops back to its own cause','FL','becoming','becoming'],
-   ['No single blame','Check the process before blaming a person','NB','becoming','becoming']
-  ]],
-  ['Practice guidelines',[
-   ['Map it','See who/what a change touches','M','practice','practice'],
-   ['Small and reversible','Prefer observable steps over big irreversible ones','SR','practice','practice']
-  ]]
- ],
- mistakes:[
-  '[[Fixing one part of a system without checking how it interacts with the rest. ~~ System ke ek part ko fix karna bina check kiye ki yeh baaki ke saath kaise interact karta hai.]]',
-  '[[Blaming one person for a problem that\'s actually caused by a broken process. ~~ Ek person ko blame karna ek problem ke liye jo asal mein ek broken process se cause hoti hai.]]',
-  '[[Making a large, irreversible change instead of a small, observable one first. ~~ Pehle ek small, observable change ke bajaye ek large, irreversible change karna.]]'
- ]
+const mem={
+ view:'[[Systems thinking: look at how parts interact, and ask "what does this connect to?" before changing anything. ~~ Systems thinking: parts ke interactions dekho, aur kuch badalne se pehle poocho "yeh kis se connected hai?"]]',
+ becoming:'[[Reinforcing loops amplify change; balancing loops pull back to a target; delays hide consequences. ~~ Reinforcing loops change badhate hain; balancing loops target ki taraf wapas laate hain; delays consequences chhupate hain.]]',
+ practice:'[[Map parts as boxes and arrows; ask "what happens next, and then what?" at least twice. ~~ Parts ko boxes aur arrows se map karo; kam se kam do baar poocho "aage kya, uske baad kya?"]]'
 };
+module.exports={mem,sheet:[
+ ['Seeing the system',[
+  ['Connections','What does this part connect to?','C','view','view'],
+  ['Second-order effects','What happens after the first change?','S','view','view']
+ ]],
+ ['Loops and delays',[
+  ['Reinforcing loop','Change feeds itself in the same direction','RL','becoming','becoming'],
+  ['Balancing loop','Pulls the system back toward a target','BL','becoming','becoming'],
+  ['Delay','Effects appear late, so overshoot is likely','D','becoming','becoming']
+ ]],
+ ['Practice habits',[
+  ['Boxes and arrows','Draw parts and mark each link','BA','practice','practice'],
+  ['Ask twice','Consider what comes next, twice','A2','practice','practice']
+ ]]
+],
+mistakes:[
+ '[[Fixing the first visible symptom and ignoring the loop that produced it. ~~ Pehle dikhne wale symptom ko fix karna aur us loop ko ignore karna jo usse paida hua.]]',
+ '[[Treating a delayed effect as if it did not happen. ~~ Delayed effect ko aise treat karna jaise woh hua hi nahi.]]',
+ '[[Adding more of the same action when a balancing loop is already at work. ~~ Jab balancing loop pehle se kaam kar raha ho, tab usi action ko aur badhaana.]]'
+]};

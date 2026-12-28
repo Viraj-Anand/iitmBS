@@ -1,27 +1,24 @@
-module.exports={
- mem:{
-  sense:'[[Engineering sense: plan, think big-picture, document, improve continuously. ~~ Engineering sense: plan karo, big-picture socho, document karo, continuously improve karo.]]',
-  collab:'[[A second perspective (audit, review, collaboration) catches blind spots you can\'t see yourself. ~~ Ek second perspective (audit, review, collaboration) woh blind spots pakadta hai jo aap khud nahi dekh sakte.]]',
-  breaking:'[[Abstract, specify, deconstruct, classify (taxonomy) \u2014 and switch mental models. ~~ Abstract, specify, deconstruct, classify (taxonomy) \u2014 aur mental models switch karo.]]'
- },
- sheet:[
-  ['Engineering sense',[
-   ['Habits','Plan, think big-picture, document, improve','H','sense','sense']
-  ]],
-  ['Collaboration',[
-   ['Auditing','Someone else checks your work','A','collab','collab'],
-   ['Debriefing','What went well, what to do differently','D','collab','collab']
-  ]],
-  ['Breaking problems down',[
-   ['Abstract','Strip detail, see the core shape','Ab','breaking','breaking'],
-   ['Specify','State exactly what\'s needed','Sp','breaking','breaking'],
-   ['Deconstruct','Break into smaller pieces','De','breaking','breaking'],
-   ['Taxonomy','Classify pieces to reuse solutions','Tx','breaking','breaking']
-  ]]
- ],
- mistakes:[
-  '[[Treating engineering sense as something only engineers can have. ~~ Engineering sense ko kuch aisa maan lena jo sirf engineers ke paas ho sakta hai.]]',
-  '[[Skipping review or auditing because you\'re confident your own work is correct. ~~ Review ya auditing skip karna kyunki aap confident ho ki aapka apna kaam sahi hai.]]',
-  '[[Jumping straight to a solution without first abstracting or deconstructing the problem. ~~ Problem ko pehle abstract ya deconstruct kiye bina seedha solution par jump karna.]]'
- ]
+const mem={
+ sense:'[[Engineering sense: a rough estimate tells you where to look first. ~~ Engineering sense: rough andaza batata hai pehle kahan dekhna hai.]]',
+ collab:'[[Ask clear questions, write down assumptions, share drafts early; give feedback about the work, not the person. ~~ Saaf sawaal poocho, assumptions likho, drafts jaldi share karo; insaan nahi, kaam ke baare mein feedback do.]]',
+ breaking:'[[Split the goal into testable steps; test the least certain part first. ~~ Goal ko testable steps mein todo; sabse kam certain part pehle test karo.]]'
 };
+module.exports={mem,sheet:[
+ ['Engineering sense',[
+  ['Rough estimate','Scale first, then write code','E','sense','sense'],
+  ['Where to look','Narrow the search before detail work','W','sense','sense']
+ ]],
+ ['Working with others',[
+  ['Assumptions','Write them down so others can check','AS','collab','collab'],
+  ['Specific feedback','Name the work and the problem','FB','collab','collab']
+ ]],
+ ['Breaking it down',[
+  ['Testable steps','Small enough to check today','TS','breaking','breaking'],
+  ['Risk first','Test the least certain part early','RF','breaking','breaking']
+ ]]
+],
+mistakes:[
+ '[[Writing a lot of code before estimating whether the approach can work at all. ~~ Yeh estimate kiye bina ki approach kaam karegi bhi ya nahi, bahut saara code likh dena.]]',
+ '[[Criticising a teammate instead of the specific problem in their work. ~~ Teammate ke kaam ki specific problem ke bajaye insaan ki aalochana karna.]]',
+ '[[Leaving the riskiest part for last, when a wrong assumption would waste everything. ~~ Sabse risky part ko aakhir ke liye chhodna, jab galat assumption sab kuch waste kar sakti ho.]]'
+]};

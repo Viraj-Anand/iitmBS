@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { loadUpdates, summaryMap } from "@/lib/content";
 import { UpdatesList } from "@/components/updates-list";
 import { PageHeading } from "@/components/page-heading";
@@ -22,7 +21,7 @@ export default function UpdatesPage() {
   }));
   return (
     <div>
-      <PageHeading title={data.title} description={<>{data.sub} Missing something? <Link href="/about/contributors" className="text-accent underline underline-offset-2">Tell us</Link>.</>} />
+      <PageHeading title={data.title} description={data.sub} />
       <UpdatesList notes={notes} stems={stems} />
     </div>
   );

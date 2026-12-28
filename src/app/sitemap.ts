@@ -5,7 +5,7 @@ import { loadNotes } from "@/lib/notes";
 
 export const dynamic = "force-static";
 
-const PAGES = ["", "courses/", "practice/", "scam-alert/", "tools/calculator/", "tools/nptel/", "tools/planner/", "about/links/", "about/updates/", "about/contributors/"];
+const PAGES = ["", "courses/", "practice/", "scam-alert/", "tools/calculator/", "tools/nptel/", "tools/planner/", "about/links/", "about/updates/"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = SITE_URL.endsWith("/") ? SITE_URL : `${SITE_URL}/`;

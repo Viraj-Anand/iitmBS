@@ -18,9 +18,6 @@ const TOOLS = [
   { href: "/tools/planner", label: "Degree planner" },
   { href: "/tools/my-term", label: "My courses" },
   { href: "/tools/nptel", label: "NPTEL courses" },
-];
-const ABOUT = [
-  { href: "/about/contributors", label: "Contributors" },
   { href: "/about/updates", label: "Updates" },
 ];
 
@@ -267,18 +264,9 @@ export function Navbar({ linkSections }: { linkSections: NavSection[] }) {
             label="Tools"
             title="Tools"
             items={TOOLS}
-            active={current(path, "/tools")}
+            active={TOOLS.some((item) => current(path, item.href))}
             open={open === "tools"}
             onOpen={(next) => setOpen((selected) => next ? "tools" : selected === "tools" ? null : selected)}
-            onSelect={() => setOpen(null)}
-          />
-          <NavDisclosure
-            label="About"
-            title="About"
-            items={ABOUT}
-            active={ABOUT.some((item) => current(path, item.href))}
-            open={open === "about"}
-            onOpen={(next) => setOpen((selected) => next ? "about" : selected === "about" ? null : selected)}
             onSelect={() => setOpen(null)}
           />
         </nav>
@@ -320,12 +308,15 @@ export function Navbar({ linkSections }: { linkSections: NavSection[] }) {
           {linksNav(true)}
           <Link href="/scam-alert" aria-current={current(path, "/scam-alert") ? "page" : undefined} className={`block rounded-lg px-2 py-2.5 text-[15px] ${current(path, "/scam-alert") ? "font-medium text-accent" : "text-ink hover:bg-hover"}`} onClick={() => setMobile(false)}>Scam alert</Link>
           <div className="my-1 border-t border-line" />
-          {[{ label: "Tools", items: TOOLS }, { label: "About", items: ABOUT }].map(({ label, items }) => (
-            <NavDisclosure key={label} mobile label={label} title={label} items={items} open={open === label}
-              onOpen={(next) => setOpen(next ? label : null)}
-              onSelect={() => { setOpen(null); setMobile(false); }}
-            />
-          ))}
+          <NavDisclosure
+            mobile
+            label="Tools"
+            title="Tools"
+            items={TOOLS}
+            open={open === "Tools"}
+            onOpen={(next) => setOpen(next ? "Tools" : null)}
+            onSelect={() => { setOpen(null); setMobile(false); }}
+          />
         </nav>
       )}
     </header>
@@ -375,7 +366,6 @@ export function CommandPalette() {
       { href: "/courses", label: "All courses" },
       { href: "/about/links", label: "Important links" },
       ...TOOLS,
-      ...ABOUT,
       { href: "/account", label: "Account" },
       { href: "/scam-alert", label: "Scam alert" },
     ].filter((item) => matchesQuery(query, indexText(item.label))).slice(0, 6);
@@ -475,7 +465,6 @@ const FOOTER_LINKS = [
   { href: "/scam-alert", label: "Scam alert" },
   { href: "/tools/calculator", label: "Grade calculator" },
   { href: "/tools/nptel", label: "NPTEL courses" },
-  { href: "/about/contributors", label: "Contributors" },
   { href: "/about/updates", label: "Updates" },
 ];
 

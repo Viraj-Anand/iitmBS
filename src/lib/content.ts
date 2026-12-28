@@ -124,24 +124,6 @@ export function loadUpdates() {
   }>("updates.json");
 }
 
-export function loadContributors() {
-  return readJson<{
-    title: string;
-    sub: string;
-    groups: { id: string; title: string; intro?: string; people: { name: string }[] }[];
-    missing?: { title: string; text: string; actions?: { label: string; url: string }[] };
-    contribute?: {
-      id?: string;
-      title: string;
-      intro?: string;
-      cards: { title: string; text: string; label?: string; url?: string; label2?: string; url2?: string }[];
-      actions?: { label: string; url: string }[];
-      linkedin?: string;
-      contact?: { text?: string; links?: { label: string; url: string }[] };
-    };
-  }>("contributors.json");
-}
-
 export function loadScam() {
   type Callout = { title: string; text: string; label: string; url: string };
   return readJson<{

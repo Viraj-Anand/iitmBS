@@ -2,7 +2,8 @@
 
 Serves `papers/` and `assets/` from the `companion-pyq` R2 bucket through a Cloudflare Worker with edge cache.
 
-Live now: `https://iitmbs-pyq-cdn.iitmbs.workers.dev`
+- Custom domain: `https://data.iitmbs.co.in`
+- Fallback: `https://iitmbs-pyq-cdn.iitmbs.workers.dev`
 
 ## Why
 
@@ -16,11 +17,4 @@ npm install
 npm run deploy
 ```
 
-## Custom domain `data.iitmbs.co.in`
-
-1. At GoDaddy, set nameservers for `iitmbs.co.in` to:
-   - `may.ns.cloudflare.com`
-   - `seth.ns.cloudflare.com`
-2. Wait until the Cloudflare zone status is **Active**.
-3. Uncomment the `[[routes]]` block in `wrangler.toml` and redeploy, **or** attach an R2 custom domain in the dashboard.
-4. Change `NEXT_PUBLIC_PYQ_DATA_URL` in `.github/workflows/static.yml` to `https://data.iitmbs.co.in`.
+Custom domain `data.iitmbs.co.in` is set in `wrangler.toml` (`[[routes]]` + `custom_domain = true`) and requires the `iitmbs.co.in` zone to be Active on Cloudflare.

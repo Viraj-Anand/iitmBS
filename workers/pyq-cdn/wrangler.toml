@@ -4,11 +4,9 @@ compatibility_date = "2026-12-28"
 account_id = "c5ee3d680085aab7e66682add17316dc"
 workers_dev = true
 
-# After GoDaddy nameservers point at Cloudflare and the zone is Active,
-# uncomment and redeploy to serve PYQ files at https://data.iitmbs.co.in
-# [[routes]]
-# pattern = "data.iitmbs.co.in"
-# custom_domain = true
+[[routes]]
+pattern = "data.iitmbs.co.in"
+custom_domain = true
 
 [[r2_buckets]]
 binding = "PYQ"

@@ -39,9 +39,8 @@ jobs:
           NEXT_PUBLIC_GOATCOUNTER: vikash60
           NEXT_PUBLIC_GITHUB_OWNER: vivek-k1
           NEXT_PUBLIC_GITHUB_REPO: iitmBS
-          # Cloudflare Worker CDN in front of the R2 PYQ bucket (edge cache).
-          # After DNS for iitmbs.co.in is on Cloudflare, switch to https://data.iitmbs.co.in
-          NEXT_PUBLIC_PYQ_DATA_URL: https://iitmbs-pyq-cdn.iitmbs.workers.dev
+          # Cloudflare Worker CDN (custom domain) in front of the R2 PYQ bucket.
+          NEXT_PUBLIC_PYQ_DATA_URL: https://data.iitmbs.co.in
         run: npm run build
       - name: Setup Pages
         uses: actions/configure-pages@v5

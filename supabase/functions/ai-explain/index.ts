@@ -4,7 +4,7 @@ import { createClient } from "jsr:@supabase/supabase-js@2";
 const MODEL = "claude-haiku-5-5";
 const MAX_QUESTION = 500;
 const MAX_TOKENS = 500;
-const PYQ_BASE = (Deno.env.get("PYQ_DATA_URL") || "https://pub-74da35472abf4a1e9deb45bcfe4811ad.r2.dev").replace(/\/$/, "");
+const PYQ_BASE = (Deno.env.get("PYQ_DATA_URL") || "https://iitmbs-pyq-cdn.iitmbs.workers.dev").replace(/\/$/, "");
 const MAX_IMAGES = 3;
 const DAILY_LIMIT = 20;
 

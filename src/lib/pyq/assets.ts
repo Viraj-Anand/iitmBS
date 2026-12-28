@@ -22,11 +22,8 @@ export function pyqAsset(path: string) {
 
 /**
  * catalog.json always loads from the site's own origin, never from
- * NEXT_PUBLIC_PYQ_DATA_URL. R2's free *.r2.dev domain has no CDN acceleration
- * (Cloudflare's own docs say it isn't meant for production traffic) and was
- * taking 6–17s for this one file; the site's own GitHub Pages origin serves
- * it fast. Papers and assets stay on R2 — they're the heavy, per-file reads
- * R2 is actually for.
+ * NEXT_PUBLIC_PYQ_DATA_URL. Papers and assets load from the Worker CDN in
+ * front of R2 (NEXT_PUBLIC_PYQ_DATA_URL), which caches at Cloudflare's edge.
  */
 export function pyqCatalogUrl() {
   return asset("/pyq/catalog.json");

@@ -20,7 +20,7 @@ if (!API_KEY) {
   console.error("Missing ANTHROPIC_API_KEY in .env");
   process.exit(1);
 }
-export const BASE = (process.env.NEXT_PUBLIC_PYQ_DATA_URL || "https://pub-74da35472abf4a1e9deb45bcfe4811ad.r2.dev").replace(/\/$/, "");
+export const BASE = (process.env.NEXT_PUBLIC_PYQ_DATA_URL || "https://iitmbs-pyq-cdn.iitmbs.workers.dev").replace(/\/$/, "");
 
 export const arg = (name, fallback) => {
   const index = process.argv.indexOf(`--${name}`);

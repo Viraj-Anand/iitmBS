@@ -3,7 +3,7 @@
  *
  * One-time Cloudflare setup:
  * 1. Dash → R2 → Create bucket (e.g. companion-pyq)
- * 2. Bucket → Settings → Public access → Allow Access → copy the r2.dev URL
+ * 2. Serve papers through the edge Worker in workers/pyq-cdn (not raw *.r2.dev).
  * 3. R2 → Manage R2 API Tokens → Create Account API token
  *    (Object Read & Write on that bucket)
  *
@@ -12,10 +12,10 @@
  *   R2_ACCESS_KEY_ID=...
  *   R2_SECRET_ACCESS_KEY=...
  *   R2_BUCKET=companion-pyq
- *   NEXT_PUBLIC_PYQ_DATA_URL=https://pub-xxxx.r2.dev
+ *   NEXT_PUBLIC_PYQ_DATA_URL=https://iitmbs-pyq-cdn.iitmbs.workers.dev
  *
  * Then: npm run pyq:publish
- * Add NEXT_PUBLIC_PYQ_DATA_URL as a GitHub Actions Variable for Pages deploys.
+ * Keep NEXT_PUBLIC_PYQ_DATA_URL pointed at the Worker CDN (or data.iitmbs.co.in later).
  */
 import fs from "fs";
 import path from "path";
@@ -79,7 +79,7 @@ Add:
   R2_ACCESS_KEY_ID=
   R2_SECRET_ACCESS_KEY=
   R2_BUCKET=${bucket}
-  NEXT_PUBLIC_PYQ_DATA_URL=https://pub-xxxx.r2.dev
+  NEXT_PUBLIC_PYQ_DATA_URL=https://iitmbs-pyq-cdn.iitmbs.workers.dev
 `);
   process.exit(1);
 }
@@ -108,9 +108,8 @@ const client = new AwsClient({
   region: "auto",
 });
 
-// catalog.json is served from the site's own origin now (R2's free *.r2.dev domain has no
-// CDN acceleration and was taking 6-17s for this one small file) — only papers/ and assets/
-// need to go to R2.
+// catalog.json is served from the site's own origin (fast on GitHub Pages). Papers and
+// assets go to R2 and are read through the edge Worker CDN, not the raw *.r2.dev URL.
 // "--only id1,id2" uploads just those papers and their pictures.
 const onlyAt = process.argv.indexOf("--only");
 const only = onlyAt < 0 ? null : new Set(String(process.argv[onlyAt + 1] || "").split(",").filter(Boolean));
@@ -174,5 +173,5 @@ if (publicBase) {
   console.log(`App URL: NEXT_PUBLIC_PYQ_DATA_URL=${publicBase}`);
   console.log(`Smoke check: ${publicBase}/catalog.json`);
 } else {
-  console.log("Set NEXT_PUBLIC_PYQ_DATA_URL to your R2 public bucket URL (r2.dev or custom domain).");
+  console.log("Set NEXT_PUBLIC_PYQ_DATA_URL to the Worker CDN or data.iitmbs.co.in.");
 }

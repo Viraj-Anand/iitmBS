@@ -117,7 +117,7 @@ function readJson(file, fallback) {
 // Parsed paper JSON lives in public/pyq/papers/ only on whichever machine last ran the PYQ
 // pipeline; both sites read the same live copy from R2 at runtime, so fetch from there instead
 // of assuming a local file exists.
-const PYQ_DATA_URL = (process.env.NEXT_PUBLIC_PYQ_DATA_URL || "https://pub-74da35472abf4a1e9deb45bcfe4811ad.r2.dev").replace(/\/$/, "");
+const PYQ_DATA_URL = (process.env.NEXT_PUBLIC_PYQ_DATA_URL || "https://iitmbs-pyq-cdn.iitmbs.workers.dev").replace(/\/$/, "");
 const paperCache = new Map();
 async function loadPaper(id) {
   if (paperCache.has(id)) return paperCache.get(id);

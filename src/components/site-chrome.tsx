@@ -197,7 +197,7 @@ function NavDisclosure({ href, label, title, items, active, samePage, mobile, op
   );
 }
 
-export function Navbar({ courseSections, linkSections }: { courseSections: NavSection[]; linkSections: NavSection[] }) {
+export function Navbar({ linkSections }: { linkSections: NavSection[] }) {
   const path = usePathname();
   const { user, profile, signIn, signOut, enabled } = useCompanion();
   const [menu, setMenu] = useState(false);
@@ -223,27 +223,22 @@ export function Navbar({ courseSections, linkSections }: { courseSections: NavSe
   const [mobile, setMobile] = useState(false);
   const name = profile?.display_name || user?.user_metadata?.full_name || user?.email || "";
   const initials = String(name).trim().split(/\s+/).map((w: string) => w[0]).slice(0, 2).join("").toUpperCase() || "Me";
-  const sectionMenus = [
-    { href: "/courses", label: "Courses", title: "Show course levels", sections: courseSections },
-    { href: "/about/links", label: "Important links", title: "Show link categories", sections: linkSections },
-  ];
-
-  function sectionNav(item: (typeof sectionMenus)[number], inDrawer = false) {
-    const samePage = path.replace(/\/$/, "") === item.href;
+  const linksHref = "/about/links";
+  const linksSamePage = path.replace(/\/$/, "") === linksHref;
+  function linksNav(inDrawer = false) {
     return (
       <NavDisclosure
-        key={item.href}
-        href={item.href}
-        label={item.label}
-        title={item.title}
-        items={item.sections.map((section) => ({
-          label: section.title, href: `${samePage ? "" : item.href}#${section.id}`,
+        href={linksHref}
+        label="Important links"
+        title="Show link categories"
+        items={linkSections.map((section) => ({
+          label: section.title, href: `${linksSamePage ? "" : linksHref}#${section.id}`,
         }))}
-        active={current(path, item.href)}
-        samePage={samePage}
+        active={current(path, linksHref)}
+        samePage={linksSamePage}
         mobile={inDrawer}
-        open={open === item.href}
-        onOpen={(next) => setOpen((selected) => next ? item.href : selected === item.href ? null : selected)}
+        open={open === linksHref}
+        onOpen={(next) => setOpen((selected) => next ? linksHref : selected === linksHref ? null : selected)}
         onSelect={() => { setOpen(null); if (inDrawer) setMobile(false); }}
       />
     );
@@ -264,9 +259,9 @@ export function Navbar({ courseSections, linkSections }: { courseSections: NavSe
         )}
         <nav className={`hidden shrink-0 items-center gap-0.5 ${compact ? "" : "lg:flex"}`}>
           {user && <Link href="/dashboard" aria-current={current(path, "/dashboard") ? "page" : undefined} className={`rounded-md px-2 py-1.5 text-sm ${current(path, "/dashboard") ? "text-accent" : "text-muted hover:bg-hover hover:text-ink"}`}>My dashboard</Link>}
-          {sectionNav(sectionMenus[0])}
+          <Link href="/courses" aria-current={current(path, "/courses") ? "page" : undefined} className={`rounded-md px-2 py-1.5 text-sm ${current(path, "/courses") ? "text-accent" : "text-muted hover:bg-hover hover:text-ink"}`}>Courses</Link>
           <Link href="/practice" aria-current={current(path, "/practice") ? "page" : undefined} className={`rounded-md px-2 py-1.5 text-sm ${current(path, "/practice") ? "text-accent" : "text-muted hover:bg-hover hover:text-ink"}`}>PYQ practice</Link>
-          {sectionNav(sectionMenus[1])}
+          {linksNav()}
           <Link href="/scam-alert" className={`rounded-md px-2 py-1.5 text-sm ${current(path, "/scam-alert") ? "text-accent" : "text-muted hover:bg-hover hover:text-ink"}`}>Scam alert</Link>
           <NavDisclosure
             label="Tools"
@@ -320,9 +315,9 @@ export function Navbar({ courseSections, linkSections }: { courseSections: NavSe
       {mobile && !compact && (
         <nav aria-label="Mobile navigation" className="max-h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain border-t-2 border-accent/40 bg-bar/95 px-3 pb-4 pt-3 shadow-[0_18px_40px_-12px_rgba(0,0,0,0.35)] backdrop-blur-md lg:hidden">
           {user && <Link href="/dashboard" aria-current={current(path, "/dashboard") ? "page" : undefined} className={`block rounded-lg px-2 py-2.5 text-[15px] ${current(path, "/dashboard") ? "font-medium text-accent" : "text-ink hover:bg-hover"}`} onClick={() => setMobile(false)}>My dashboard</Link>}
-          {sectionNav(sectionMenus[0], true)}
+          <Link href="/courses" aria-current={current(path, "/courses") ? "page" : undefined} className={`block rounded-lg px-2 py-2.5 text-[15px] ${current(path, "/courses") ? "font-medium text-accent" : "text-ink hover:bg-hover"}`} onClick={() => setMobile(false)}>Courses</Link>
           <Link href="/practice" aria-current={current(path, "/practice") ? "page" : undefined} className={`block rounded-lg px-2 py-2.5 text-[15px] ${current(path, "/practice") ? "font-medium text-accent" : "text-ink hover:bg-hover"}`} onClick={() => setMobile(false)}>PYQ practice</Link>
-          {sectionNav(sectionMenus[1], true)}
+          {linksNav(true)}
           <Link href="/scam-alert" aria-current={current(path, "/scam-alert") ? "page" : undefined} className={`block rounded-lg px-2 py-2.5 text-[15px] ${current(path, "/scam-alert") ? "font-medium text-accent" : "text-ink hover:bg-hover"}`} onClick={() => setMobile(false)}>Scam alert</Link>
           <div className="my-1 border-t border-line" />
           {[{ label: "Tools", items: TOOLS }, { label: "About", items: ABOUT }].map(({ label, items }) => (

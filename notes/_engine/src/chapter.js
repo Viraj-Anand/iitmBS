@@ -87,6 +87,18 @@
   $('#clear').addEventListener('click',()=>{done.clear();try{localStorage.removeItem(K)}catch(e){}paint();syncNotes()});paint();
 })();
 
+/* reading time: counted only while this tab is visible. Kept on this device, and sent to the account about once a minute */
+(()=>{
+  const K='rl-time-'+document.body.dataset.chapter;
+  let total=0;try{total=Number(localStorage.getItem(K))||0}catch(e){}
+  let sent=-1;
+  const send=()=>{if(total===sent||!SB_URL||!COURSE)return;try{const ref=new URL(SB_URL).hostname.split('.')[0],raw=localStorage.getItem('sb-'+ref+'-auth-token');if(!raw)return;const tok=JSON.parse(raw)?.access_token;if(!tok)return;sent=total;
+    fetch(SB_URL+'/rest/v1/rpc/submit_notes_study_time',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+tok},body:JSON.stringify({p_chapter_key:COURSE+':'+document.body.dataset.chapter,p_course_code:COURSE,p_seconds:total})}).catch(()=>{})}catch(e){}};
+  setInterval(()=>{if(document.visibilityState!=='visible')return;total+=5;try{localStorage.setItem(K,String(total))}catch(e){}},5000);
+  setInterval(send,120000);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')send()});
+})();
+
 /* formulas shrink a little to fit narrow screens; what is still too wide can be scrolled, also with the keyboard */
 (()=>{
   const B=$$('main mjx-container[display=true],main .scroll,main .fig,main .csf,main .opt>span:not(.mml),main .frow>div'),W=new Map(),isM=b=>b.matches('mjx-container');

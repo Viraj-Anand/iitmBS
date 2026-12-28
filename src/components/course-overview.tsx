@@ -11,6 +11,7 @@ import { AiExplain } from "./ai-explain";
 import { useCompanion } from "./companion-provider";
 import { noteUrl, useLastRead } from "./notes/use-last-read";
 import { useQuizProgress, weekQuizTotal } from "./notes/use-quiz-progress";
+import { useStudyTime } from "./notes/use-study-time";
 import { TermSource } from "./page-heading";
 
 type Cal = { held?: boolean; weeks?: string; mode?: string } | undefined;
@@ -57,10 +58,11 @@ export function CourseOverview({ course, flat, notes, topics, questionWeeks, has
   onLecture: (index: number) => void;
   onSection: (id: string) => void;
 }) {
-  const { isDone, watchedCount } = useCompanion();
+  const { isDone, watchedCount, client, user } = useCompanion();
   const [asking, setAsking] = useState(false);
   const at = useLastRead(useMemo(() => (notes ? [notes] : []), [notes]))[notes?.slug || ""];
   const quizSolved = useQuizProgress(notes?.key || "", notes?.chapters || []);
+  const readSeconds = useStudyTime(notes?.key || "", course.code, notes?.chapters || [], client, user?.id);
   const done = watchedCount(course.code, flat.map((row) => row.key));
   const percent = flat.length ? Math.round((done / flat.length) * 100) : 0;
   const code = course.code.toLowerCase();
@@ -106,7 +108,7 @@ export function CourseOverview({ course, flat, notes, topics, questionWeeks, has
           icon={<Play aria-hidden="true" className="size-4" />}
           label={!flat.length ? "Lectures" : next ? (started ? "Next lecture" : "Start here") : "Lectures"}
           title={!flat.length ? "No lecture videos are listed yet" : next ? decodeText(next.t) : "You have watched every lecture"}
-          action={next ? <button type="button" className={SOLID} onClick={() => onLecture(flat.indexOf(next))}>{started ? "Continue" : "Start lectures"}</button> : flat.length ? <button type="button" className={SOLID} onClick={() => onLecture(0)}>Watch again</button> : null}
+          action={next ? <button type="button" className={SOLID} onClick={() => onLecture(flat.indexOf(next))}>{started ? "Resume" : "Start lectures"}</button> : flat.length ? <button type="button" className={SOLID} onClick={() => onLecture(0)}>Watch again</button> : null}
         >
           {next && <p className="mt-1 text-sm text-muted">{next.week}</p>}
           {done > 0 && (
@@ -121,7 +123,7 @@ export function CourseOverview({ course, flat, notes, topics, questionWeeks, has
             icon={<BookOpen aria-hidden="true" className="size-4" />}
             label={at ? "Continue reading" : "Notes"}
             title={at ? at.title : "Interactive notes"}
-            action={<a href={at ? noteUrl(notes.slug, at.page, at.place) : noteUrl(notes.slug)} className={SOLID}>{at ? "Continue" : "Open notes"}</a>}
+            action={<a href={at ? noteUrl(notes.slug, at.page, at.place) : noteUrl(notes.slug)} className={SOLID}>{at ? "Resume" : "Start"}</a>}
             links={<>
               {notes.pages?.length
                 ? notes.pages.map((page) => <a key={page.slug} href={noteUrl(notes.slug, page.slug)} className={PILL}>{page.title}</a>)
@@ -151,11 +153,14 @@ export function CourseOverview({ course, flat, notes, topics, questionWeeks, has
           <h2 id="weeks-title" className="text-2xl">{weeks.some((row) => row.num) ? "Week by week" : "Lectures"}</h2>
           <ol className="mt-3 border-t border-line">
             {weeks.map(({ week, wi, rows, num }) => {
-              const seen = watchedCount(course.code, rows.map((row) => row.key));
               const target = rows.find((row) => !isDone(course.code, row.key)) || rows[0];
               const here = next?.wi === wi && started;
               const chapters = (num && notes?.weeks?.[num]) || [];
               const quiz = weekQuizTotal(chapters, quizSolved);
+              // Half the week's bar is reading time (10 minutes fills it), half is questions solved; with no questions, time alone.
+              const readMinutes = Math.min(10, Math.round(chapters.reduce((sum, c) => sum + (readSeconds[c.slug] || 0), 0) / 60));
+              const timeShare = readMinutes / 10;
+              const score = quiz.total > 0 ? 0.5 * timeShare + 0.5 * (quiz.done / quiz.total) : timeShare;
               const topic = num ? topics[num] || short(syllabus.get(num)) || decodeText(rows[0].t) : decodeText(week.w);
               const cheat = chapters.length === 1 && chapters[0].cheat && !cheats ? chapters[0] : null;
               return (
@@ -172,13 +177,21 @@ export function CourseOverview({ course, flat, notes, topics, questionWeeks, has
                         {chapters.map((chapter) => <a key={chapter.slug + (chapter.place || "")} href={noteUrl(notes.slug, chapter.slug, chapter.place)} className="relative z-10 text-accent underline-offset-4 hover:underline">{chapter.title}</a>)}
                       </p>
                     )}
-                    <span role="img" aria-label={`${seen} of ${rows.length} lectures watched`} className="mt-2.5 flex max-w-xs gap-1">
-                      {rows.map((row) => <span key={row.key} className={`h-1.5 max-w-6 flex-1 rounded-full ${isDone(course.code, row.key) ? (seen === rows.length ? "bg-good" : "bg-accent") : "bg-line"}`} />)}
+                    <span role="img" aria-label={`${Math.round(score * 100)}% of this week`} className="mt-2.5 flex max-w-xs gap-1">
+                      {Array.from({ length: 10 }, (_, i) => {
+                        const fill = Math.min(1, Math.max(0, score * 10 - i));
+                        return <span key={i} className="relative h-1.5 max-w-6 flex-1 overflow-hidden rounded-full bg-line"><span className="absolute inset-y-0 left-0 bg-accent" style={{ width: `${fill * 100}%` }} /></span>;
+                      })}
                     </span>
-                    {chapters.length > 0 && notes && quiz.total > 0 && (
-                      <p className="mt-1.5 flex items-center gap-2 text-xs text-muted">
-                        <span className="bar-track h-1.5 w-16"><span className="bar-fill" style={{ width: `${Math.round((quiz.done / quiz.total) * 100)}%` }} /></span>
-                        {quiz.done} of {quiz.total} questions solved
+                    {chapters.length > 0 && notes && (
+                      <p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
+                        {quiz.total > 0 && (
+                          <span className="flex items-center gap-2">
+                            <span className="bar-track inline-block h-1.5 w-16 shrink-0 align-middle"><span className="bar-fill block" style={{ width: `${Math.round((quiz.done / quiz.total) * 100)}%` }} /></span>
+                            {quiz.done} of {quiz.total} questions solved
+                          </span>
+                        )}
+                        <span>{readMinutes} of 10 min read</span>
                       </p>
                     )}
                   </div>

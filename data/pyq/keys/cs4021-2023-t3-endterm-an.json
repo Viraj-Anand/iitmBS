@@ -253,6 +253,21 @@
         "With 5 study days, say days 36 to 40, every task is already unlocked and there are 10 task slots for the 6 tasks, so all 6 tasks can be completed. The total is 5 x 13 + 6 x 37 = 65 + 222 = 287, which is at least 280.",
         "So the minimum number of study days is 5, and the number of rest days is 42 - 5 = 37."
       ]
+    },
+    "cs4021-2023-t3-endterm-an-q24": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "b"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "The standard algorithm for this setting repeatedly picks an edge that is not yet covered and adds both of its endpoints to the cover. The edges it picks form a matching, and this is the idea behind the approximation bound.",
+        "Every vertex cover must contain at least one endpoint of each picked edge, and the picked edges are pairwise disjoint. So the optimal cover has size at least the number of picked edges.",
+        "The algorithm outputs exactly twice the number of picked edges, which is at most 2 times the optimum. This holds for every input graph, so the answer is Yes, the algorithm always outputs a 2-approximate vertex cover."
+      ]
     }
   }
 }

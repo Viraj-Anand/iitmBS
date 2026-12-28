@@ -289,6 +289,17 @@
         "Substituting the values gives KL(P||Q) = 0.9 log(0.9/0.1) + 0.1 log(0.1/0.9) = 0.9 log 9 − 0.1 log 9, since 0.9/0.1 = 9 and 0.1/0.9 = 1/9.",
         "Combining the terms gives KL(P||Q) = 0.8 log 9, so in the form c × log(d) we have c = 0.8 and d = 9."
       ]
+    },
+    "da5006-2024-t1-quiz2-na-q176": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "0.5",
+      "value": "0.5",
+      "steps": [
+        "Recall that in the GAN minimax game the discriminator D(.) outputs the probability that its input is a real sample, and training ends at the equilibrium where the generator's distribution matches the real data distribution.",
+        "At that equilibrium the optimal discriminator is D(x) = p_data(x) / (p_data(x) + p_g(x)). Since p_g equals p_data, this ratio becomes p_data / (2 p_data) for every input.",
+        "So the discriminator cannot tell real samples from generated ones, and after successful training it outputs 0.5 for every input, meaning it is no better than a random guess."
+      ]
     }
   }
 }

@@ -155,6 +155,22 @@
         "Viterbi: for flies, the best paths are Noun 0.16, Verb 0.24, Adjective 0.02. For buzz as Verb, the best predecessor is Noun (0.16x0.4x0.7=0.0448), which beats the Noun option (best 0.24x0.5x0.2=0.024). Viterbi gives Noun Noun Verb with probability 0.0448.",
         "So the answers are: (a) greedy gives Verb Noun for flies and buzz, (b) Viterbi gives Noun Verb for flies and buzz, which is the path Fruit=Noun, flies=Noun, buzz=Verb. (c) No, the two approaches do not give the same answer, because greedy only looks one step ahead and can pick a locally good tag (Verb for flies) that leads to a lower-probability overall sequence, while Viterbi finds the globally best path. None of the given options (a, b, c) is a tag sequence, so the option picked here is only a placeholder."
       ]
+    },
+    "ee4001-2026-t3-quiz1-na-q11": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": [
+        "a"
+      ],
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "The Viterbi algorithm keeps, for each time step and each state, the best probability of any state path ending in that state, along with the previous state that achieved it. Start with pi times the emission of the first observation, then at each step take the maximum over previous states of (previous score times transition) and multiply by the emission.",
+        "For t=1 (Shop): S gets 0.5 x 0.4 = 0.2 and R gets 0.5 x 0.3 = 0.15. For t=2 (Clean): S gets max(0.2 x 0.7, 0.15 x 0.4) x 0.1 = 0.014 (from S), and R gets max(0.2 x 0.3, 0.15 x 0.6) x 0.6 = 0.054 (from R).",
+        "For t=3 (Walk): S gets max(0.014 x 0.7, 0.054 x 0.4) x 0.5 = 0.0108 (from R), and R gets max(0.014 x 0.3, 0.054 x 0.6) x 0.1 = 0.00324 (from R).",
+        "The best final score is 0.0108 in state Sunny, so the most likely weather sequence is Sunny, Rainy, Sunny with probability 0.0108. None of the three listed options (answered offline, skipped, does not apply) is this answer, so the option given is only a placeholder."
+      ]
     }
   }
 }

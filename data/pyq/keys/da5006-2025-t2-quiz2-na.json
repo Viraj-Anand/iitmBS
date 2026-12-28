@@ -497,6 +497,18 @@
         "With s_2 = [1, 0] and h_1 = [1, 2], the dot product is 1 times 1 plus 0 times 2, which gives 1. For reference, the other scores are e_22 = 0 and e_23 = 2, and the softmax weights use exp(1) and exp(2) as given.",
         "So e_21 = 1."
       ]
+    },
+    "da5006-2025-t2-quiz2-na-q280": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "0.462",
+      "value": "0.0001",
+      "steps": [
+        "The alignment score is e_tj = v_a^T tanh(W1 s_t + W2 h_j). For e_23 we use decoder state s_2 and encoder state h_3, so the score is v_a^T tanh(W1 s_2 + W2 h_3).",
+        "First compute W1 s_2 = (1, 0) and W2 h_3 = [1 1; 1 1](2, 3) = (5, 5). Their sum is (6, 5).",
+        "Apply tanh elementwise to get (tanh(6), tanh(5)) ≈ (0.99999, 0.9999). Then take the dot product with v_a = (1, -1): 0.99999 - 0.9999 ≈ 0.0001.",
+        "So e_23 ≈ 0.0001 (about 0.00009 with the given tanh values, a very small score)."
+      ]
     }
   }
 }

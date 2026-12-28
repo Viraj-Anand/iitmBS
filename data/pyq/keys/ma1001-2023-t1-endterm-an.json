@@ -209,6 +209,18 @@
         "Expanding gives f(x) = -4/3 x^2 - 8x - 12 + 12 = -4/3 x^2 - 8x, so a = -4/3, b = -8 and c = 0.",
         "Therefore 3a + b + c = -4 - 8 + 0 = -12."
       ]
+    },
+    "ma1001-2023-t1-endterm-an-q16": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "2",
+      "value": "2",
+      "steps": [
+        "Read the upper limit as pi^2/4 (the stacked pi^2 over 4 in the image). Substitute x = t^2, so dx = 2t dt, and the limits change from 0 to pi/2.",
+        "The integral becomes the integral from 0 to pi/2 of 2t cos(t) dt. Integrate t cos(t) by parts to get t sin(t) + cos(t).",
+        "Evaluate: 2[(pi/2)(1) + 0 - (0 + 1)] = 2(pi/2 - 1) = pi - 2. So the integral of cos(sqrt(x)) from 0 to pi^2/4 is pi - 2.",
+        "Subtracting from pi gives pi - (pi - 2) = 2, so the final answer is 2."
+      ]
     }
   }
 }

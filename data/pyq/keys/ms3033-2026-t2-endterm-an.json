@@ -412,6 +412,18 @@
         "Firm 2 then produces q2 = (72 - 36)/2 = 18, so total output Q* = 36 + 18 = 54, and the market price is P = 80 - 54 = $26.",
         "Profits: Firm 1 earns (26 - 8) x 36 = $648 and Firm 2 earns (26 - 8) x 18 = $324. So the equilibrium total quantity is 54 (Firm 1 = 36, Firm 2 = 18), with profits of $648 for Firm 1 and $324 for Firm 2."
       ]
+    },
+    "ms3033-2026-t2-endterm-an-q11": {
+      "model": "claude-haiku-5-5",
+      "override": true,
+      "officialKey": "324",
+      "value": "648",
+      "steps": [
+        "In a Stackelberg game the leader (Firm 1) picks its output knowing how the follower (Firm 2) will react. Firm 2 maximises (80 - q1 - q2 - 8) q2, so its best response is q2 = (72 - q1)/2.",
+        "Substitute this reaction into the market quantity: Q = q1 + (72 - q1)/2 = 36 + q1/2, so the price is P = 80 - Q = 44 - q1/2. Firm 1's profit is then q1 × (44 - q1/2 - 8) = q1 × (36 - q1/2).",
+        "Maximising this profit gives 36 - q1 = 0, so q1 = 36. Firm 2 then produces q2 = (72 - 36)/2 = 18, total output is Q = 54 and the market price is P = 80 - 54 = $26. The leader's output is larger and the follower's is half of it, unlike the Cournot case.",
+        "Profits: Firm 1 earns (26 - 8) × 36 = 648 and Firm 2 earns (26 - 8) × 18 = 324. So the equilibrium is q1 = 36, q2 = 18, P = $26, with π1 = $648 and π2 = $324."
+      ]
     }
   }
 }

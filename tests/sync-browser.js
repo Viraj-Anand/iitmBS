@@ -246,7 +246,8 @@ async (page) => {
   const status = async (locator, text) =>
     poll(async () => (await locator.innerText()) === text, "Did not see sync status " + text)
   const plannerStatus = (p) => p.getByRole("status", { name: "Planner sync" })
-  const picks = (p) => p.locator("#your-courses article").getByRole("link")
+  // One article per enrolled course (Seek portal links also sit inside these cards).
+  const picks = (p) => p.locator("#your-courses article")
   const mark = (p, name = "Quiz 1") => p.locator("#score-needed").getByRole("textbox", { name, exact: true })
   const grade = (p, code) => p.getByRole("combobox", { name: "Grade for " + code })
   const val = async (locator, value) =>

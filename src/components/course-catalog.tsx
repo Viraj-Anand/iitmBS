@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { PageHeading } from "./page-heading";
 import { SeekLink } from "./seek-link";
+import { noteUrl } from "./notes/use-last-read";
 import { useEffect, useMemo, useState } from "react";
 import { indexText, matchesQuery } from "@/lib/search";
 import { decodeText } from "@/lib/utils";
@@ -36,8 +37,10 @@ function buildLevels(sections: CatalogSection[], away: Record<string, string>): 
   return levels;
 }
 
-/** away: why a course cannot be taken this term, by course code. */
-export function CourseCatalog({ sections, summaries, away }: { sections: CatalogSection[]; summaries: CourseSummary[]; away: Record<string, string> }) {
+const PILL = "inline-flex min-h-9 items-center rounded-full border border-line bg-surface px-3 text-xs text-ink hover:border-accent hover:text-accent";
+
+/** By course code. away: why a course cannot be taken this term. notes: folder of its interactive notes. pyqs: courses with past papers. */
+export function CourseCatalog({ sections, summaries, away, notes, pyqs }: { sections: CatalogSection[]; summaries: CourseSummary[]; away: Record<string, string>; notes: Record<string, string>; pyqs: string[] }) {
   const levels = useMemo(() => buildLevels(sections, away), [sections, away]);
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(levels[0].id);
@@ -100,16 +103,21 @@ export function CourseCatalog({ sections, summaries, away }: { sections: Catalog
       {codes.filter((code) => byCode[code]).map((code) => {
         const course = byCode[code];
         return (
-          <li key={code} className={`flex items-center gap-3 border-b border-line pr-4 hover:bg-hover ${wide ? "md:odd:border-r md:last:odd:col-span-2 md:last:odd:border-r-0" : ""}`}>
-            <Link href={`/courses/${course.stem}`} onClick={remember} className="group flex min-h-14 min-w-0 flex-1 items-center gap-4 py-3 pl-5">
-              <span className="mono w-[4.25rem] shrink-0 text-xs text-accent">{course.code}</span>
+          <li key={code} className={`border-b border-line hover:bg-hover xl:flex xl:items-center xl:gap-3 xl:pr-4 ${wide ? "md:odd:border-r md:last:odd:col-span-2 md:last:odd:border-r-0" : ""}`}>
+            <Link href={`/courses/${course.stem}`} onClick={remember} className="group flex min-h-14 min-w-0 flex-1 items-center gap-4 px-5 py-3 xl:pr-0">
+              <span className="mono w-[4.25rem] shrink-0 text-xs text-accent">{course.code}<span className="mt-0.5 block text-muted">{course.credits} cr</span></span>
               <span className="min-w-0 flex-1 leading-snug">
                 <span className={`group-hover:text-accent ${away[code] ? "text-muted" : "text-ink"}`}>{decodeText(course.title)}</span>
                 {away[code] && <span className="block text-xs text-muted">{away[code]}</span>}
               </span>
-              <span className="hidden shrink-0 text-xs text-muted sm:inline">{course.credits} cr</span>
             </Link>
-            <span className="flex w-[4.75rem] shrink-0 justify-end"><SeekLink href={course.seek} code={course.code} /></span>
+            {(notes[code] || pyqs.includes(code) || course.seek) && (
+              <span className="flex shrink-0 gap-2 pb-3 pl-[6.5rem] xl:grid xl:grid-cols-[3.75rem_3.5rem_4.5rem] xl:justify-items-end xl:pb-0 xl:pl-0">
+                {notes[code] && <a href={noteUrl(notes[code])} onClick={remember} aria-label={`${code} notes`} className={`${PILL} xl:col-start-1`}>Notes</a>}
+                {pyqs.includes(code) && <Link href={`/courses/${course.stem}#pyq`} onClick={remember} aria-label={`${code} past papers`} className={`${PILL} xl:col-start-2`}>PYQs</Link>}
+                <SeekLink href={course.seek} code={course.code} className="xl:col-start-3" />
+              </span>
+            )}
           </li>
         );
       })}

@@ -1,0 +1,142 @@
+<!-- Sources: lecture 4.4, slides week 4 (SQL, inner join, cartesian product). Run with sqlite3. Data own. -->
+<section id="ask">
+<h2>Asking a table</h2>
+<h3 id="sel">SELECT</h3>
+<p>SQL is <b>declarative</b>: you say what you want, and the database finds the way.</p>
+<pre data-py><code>import sqlite3
+db = sqlite3.connect(':memory:')
+db.executescript('''
+CREATE TABLE student (id INTEGER PRIMARY KEY, name TEXT NOT NULL, city TEXT);
+CREATE TABLE loan (id INTEGER PRIMARY KEY, book TEXT, days INTEGER,
+                   student_id INTEGER REFERENCES student(id));
+INSERT INTO student VALUES (1,'Asha','Pune'), (2,'Ravi','Delhi'), (3,'Mina','Pune'), (4,'Omar',NULL);
+INSERT INTO loan VALUES (10,'Emma',5,2), (11,'Dune',21,2), (12,'Gora',9,1), (13,'Emma',14,3);
+''')
+def ask(q, *v):
+    for row in db.execute(q, v): print(*row, sep=' | ')
+    print('-')
+ask("SELECT name FROM student WHERE city = 'Pune' ORDER BY name DESC")
+ask("SELECT book, days FROM loan WHERE days BETWEEN 9 AND 14 OR book LIKE 'D%'")
+ask("SELECT name FROM student WHERE city = NULL")
+ask("SELECT name FROM student WHERE city IS NULL")</code></pre>
+<pre class="out"><code>Mina
+Asha
+-
+Dune | 21
+Gora | 9
+Emma | 14
+-
+-
+Omar
+-</code></pre>
+<p>The third query finds nothing. <code>NULL</code> means unknown, and unknown is not equal to anything, not even to itself. You must ask with <code>IS NULL</code>.</p>
+<p>Written order: <code>SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT</code>. The database works in another one: FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, LIMIT.</p>
+{{M:sel}}
+{{Q:null}}
+{{Q:like}}
+<h3 id="grp">Count and group</h3>
+<pre data-py><code>ask("SELECT student_id, COUNT(*), AVG(days) FROM loan GROUP BY student_id")
+ask("SELECT book, SUM(days) FROM loan GROUP BY book HAVING SUM(days) &gt; 9")</code></pre>
+<pre class="out"><code>1 | 1 | 9&#46;0
+2 | 2 | 13&#46;0
+3 | 1 | 14&#46;0
+-
+Dune | 21
+Emma | 19
+-</code></pre>
+<p><code>WHERE</code> chooses rows <b>before</b> grouping, <code>HAVING</code> chooses groups <b>after</b> it. <code>COUNT(*)</code> counts rows, <code>COUNT(city)</code> only rows where city is not empty.</p>
+{{M:grp}}
+{{Q:having}}
+{{Q:count}}
+</section>
+<section id="join">
+<h2>Two tables at once</h2>
+<h3 id="cart">Every row with every row</h3>
+<p><code>FROM student, loan</code> puts each student beside each loan: 4 · 4 = 16 rows. Most of them are nonsense. The condition <code>student.id = loan.student_id</code> keeps those that belong together. That is an <b>inner join</b>.</p>
+<pre data-py><code>ask("SELECT COUNT(*) FROM student, loan")
+ask("""SELECT s.name, l.book FROM student s
+       JOIN loan l ON s.id = l.student_id ORDER BY s.name""")
+ask("""SELECT s.name, COUNT(l.id) FROM student s
+       LEFT JOIN loan l ON s.id = l.student_id GROUP BY s.id""")</code></pre>
+<pre class="out"><code>16
+-
+Asha | Gora
+Mina | Emma
+Ravi | Emma
+Ravi | Dune
+-
+Asha | 1
+Ravi | 2
+Mina | 1
+Omar | 0
+-</code></pre>
+<p>Omar has no loan, so the inner join drops him. A <b>left join</b> keeps every row of the left table and fills the rest with NULL. That is why <code>COUNT(l.id)</code> gives 0 for him. <code>COUNT(*)</code> would give 1.</p>
+<div class="demo" id="d-join"><h4>Watch the join</h4><p class="hint">Choose the kind of join and change who borrowed what.</p><div class="body"></div></div>
+<p>For many to many you join twice: student, link table, course.</p>
+{{M:cart}}
+{{Q:cart}}
+{{Q:left}}
+{{Q:rows}}
+</section>
+<section id="chg">
+<h2>Changing data</h2>
+<h3 id="dml">INSERT, UPDATE, DELETE</h3>
+<pre data-py><code>db.execute("INSERT INTO student (name, city) VALUES (?, ?)", ('Lena', 'Goa'))
+print(db.execute("UPDATE student SET city = 'Mumbai' WHERE city = 'Pune'").rowcount, 'changed')
+print(db.execute("DELETE FROM loan WHERE days &lt; 6").rowcount, 'deleted')
+db.commit()
+ask("SELECT * FROM student WHERE id &gt; 3")</code></pre>
+<pre class="out"><code>2 changed
+1 deleted
+4 | Omar | None
+5 | Lena | Goa
+-</code></pre>
+<div class="warn"><code>UPDATE</code> and <code>DELETE</code> without <code>WHERE</code> hit <b>all</b> rows. Try the condition with a <code>SELECT</code> first.</div>
+<p>The question marks are placeholders. Values never belong into the text of a query. Why, you will see in the chapter on scaling and security.</p>
+{{M:dml}}
+{{Q:all}}
+<adv><h3 id="win">Numbers beside the rows: window functions</h3><p><code>SELECT book, days, RANK() OVER (ORDER BY days DESC) FROM loan</code> gives each row its rank without joining rows into groups. With <code>PARTITION BY student_id</code> the ranking starts anew for each student. "The longest loan of each student" is then a one-liner: put it into a subquery and keep rank 1.</p></adv>
+</section>
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-t4"><h4>Queries on paper</h4><p class="hint">Rows, then groups, then columns.</p><div class="body"></div></div>
+<h3 id="p-never">Who never borrowed anything?</h3>
+<p>Write a query for the names of all students without a loan.</p>
+<details class="more"><summary>Solution</summary><pre data-py><code>ask("""SELECT s.name FROM student s LEFT JOIN loan l ON s.id = l.student_id
+       WHERE l.id IS NULL""")</code></pre>
+<pre class="out"><code>Omar
+Lena
+-</code></pre><p>Ravi is still there: his 21 days for Dune were not deleted. Omar and the new Lena have nothing.</p></details>
+{{Q:p_never}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>WHERE or HAVING?</summary><p>"WHERE filters rows before they are grouped, HAVING filters the finished groups. If both would work, I take WHERE, because then less has to be grouped."</p></details>
+<details class="more"><summary>A report suddenly shows double sums. What do you suspect?</summary><p>"A join with a table that has several matching rows. Each order row is repeated, and the sum counts it twice. I check the number of rows before and after the join."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

@@ -1,0 +1,123 @@
+<!-- Sources: lectures 12.1 to 12.4, slides week 12 (deployment, IaaS, PaaS, SaaS, version control, CI, containers); Git, Docker and GitHub Actions documentation. Git results run with git. Examples own. -->
+<section id="cloud">
+<h2>From the laptop to the world</h2>
+<h3 id="aas">How much do you rent?</h3>
+<p>On your laptop the app stops when you close the lid. A real server needs a fixed address, power, a good line, backups and care. You can rent these to different degrees:</p>
+<div class="scroll"><table><thead><tr><th></th><th>You get</th><th>You care for</th><th>Example</th></tr></thead><tbody><tr><td>own machine</td><td>nothing</td><td>everything</td><td>a server in the cellar</td></tr><tr><td><b>IaaS</b></td><td>a virtual machine</td><td>system, updates, database, app</td><td>EC2, Compute Engine</td></tr><tr><td><b>PaaS</b></td><td>a place for code</td><td>your app and its data</td><td>App Engine, Render, PythonAnywhere</td></tr><tr><td><b>SaaS</b></td><td>a finished program</td><td>your content</td><td>web mail, online office</td></tr></tbody></table></div>
+<p>The more you rent, the less work, and the less freedom. Functions as a service go one step further than PaaS: only a function, paid per call.</p>
+<div class="demo" id="d-aas"><h4>Who does what?</h4><p class="hint">Choose a kind and look who is responsible for each layer.</p><div class="body"></div></div>
+{{M:aas}}
+{{Q:which}}
+{{Q:patch}}
+<h3 id="prod">What changes for a real server</h3>
+<ul><li>No <code>debug=True</code>: the debugger lets visitors run code.</li><li>A <b>WSGI server</b> such as gunicorn runs several workers: <code>gunicorn -w 4 app:app</code>. In front stands nginx for https and static files.</li><li>Secrets come from the <b>environment</b>, not from the code: <code>os.environ['SECRET_KEY']</code>.</li><li>All versions are fixed in <code>requirements.txt</code>.</li><li>Logs, backups, and a signal when the site is down.</li></ul>
+{{M:prod}}
+{{Q:secret}}
+</section>
+<section id="git">
+<h2>Version control</h2>
+<h3 id="gt">Git in one picture</h3>
+<p>Git keeps every state of your project. A <b>commit</b> is a snapshot with a message and a pointer to the one before.</p>
+<div class="scroll"><table><thead><tr><th>Command</th><th>Moves changes</th></tr></thead><tbody><tr><td><code>git add f</code></td><td>working folder → staging area</td></tr><tr><td><code>git commit -m "..."</code></td><td>staging area → local history</td></tr><tr><td><code>git push</code></td><td>local history → server</td></tr><tr><td><code>git fetch</code></td><td>server → local history, your files stay as they are</td></tr><tr><td><code>git pull</code></td><td>fetch, and then merge into your files</td></tr><tr><td><code>git switch -c idea</code></td><td>new branch, a side road for a change</td></tr><tr><td><code>git merge idea</code></td><td>brings the side road back</td></tr></tbody></table></div>
+<p>Git is <b>distributed</b>: each clone holds the whole history, and you can commit without a network. Older systems (SVN) keep it on one server.</p>
+<h3 id="conf">Conflicts</h3>
+<p>Two people change different places: Git joins both by itself. Both change the <b>same lines</b>: Git asks you.</p>
+<pre data-py><code>import subprocess, tempfile, os
+d = tempfile.mkdtemp()
+def git(*a, show=False):
+    r = subprocess.run(['git', '-c', 'user.name=A', '-c', 'user.email=a@x', '-c', 'init.defaultBranch=main', *a],
+                       cwd=d, capture_output=True, text=True)
+    if show: print(r.stdout.strip())
+def save(text, msg):
+    open(d + '/menu.txt', 'w').write(text); git('add', '.'); git('commit', '-m', msg)
+git('init'); save('tea 20\n', 'start')
+git('switch', '-c', 'price'); save('tea 25\n', 'dearer')
+git('switch', 'main'); save('tea 22\n', 'a bit dearer')
+git('merge', 'price', show=True)
+print(open(d + '/menu.txt').read())</code></pre>
+<pre class="out"><code>Auto-merging menu.txt
+CONFLICT (content): Merge conflict in menu.txt
+Automatic merge failed; fix conflicts and then commit the result.
+&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+tea 22
+=======
+tea 25
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; price</code></pre>
+<p>Choose the right text, delete the three marks, then <code>git add</code> and <code>git commit</code>. If the server has commits that you do not have, <code>push</code> is refused. Then pull first, solve, and push again.</p>
+<div class="demo" id="d-git"><h4>Where is my change?</h4><p class="hint">Follow a change through the four places.</p><div class="body"></div></div>
+{{M:gt}}
+{{Q:fetch}}
+{{Q:staged}}
+{{Q:conflict}}
+{{Q:reject}}
+</section>
+<section id="ci">
+<h2>Ship without fear</h2>
+<h3 id="cicd">CI and CD</h3>
+<ul><li><b>Continuous integration</b>: everybody brings small changes together often, and a server runs all tests for each push. A fault is found after minutes.</li><li><b>Continuous delivery</b>: after the tests, a finished version lies ready, one click publishes it.</li><li><b>Continuous deployment</b>: also the click is gone.</li></ul>
+<pre><code>name: tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3&#46;12"}
+      - run: pip install -r requirements.txt
+      - run: pytest</code></pre>
+<p>To go live safely: first a few users get the new version (<b>canary</b>), or a second complete setup is prepared and then switched (<b>blue-green</b>). Going back must be as easy as going forward.</p>
+{{M:cicd}}
+{{Q:cicd}}
+<h3 id="cont">Containers</h3>
+<p>"It works on my machine" is no comfort. A <b>container</b> packs the app with its libraries and settings. It runs the same everywhere.</p>
+<pre><code>FROM python:3&#46;12-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+COPY . .
+CMD ["gunicorn", "-b", "0&#46;0&#46;0&#46;0:8000", "app:app"]</code></pre>
+<ul><li>The <b>image</b> is the recipe turned into a package, a <b>container</b> is a running copy of it.</li><li>A virtual machine brings a whole operating system. Containers share the <b>kernel</b> of the host. So they start in a second and need little space, but are less strictly separated.</li><li>Each line makes a layer that is kept. Therefore <code>requirements.txt</code> is copied first: if only your code changes, nothing is installed again.</li><li>What a container writes inside is lost with it. Data belong into a <b>volume</b> or a database.</li></ul>
+{{M:cont}}
+{{Q:vm}}
+{{Q:layer}}
+{{Q:lost}}
+<adv><h3 id="k8s">Many containers</h3><p>A web app soon has several: app, database, cache. <b>Docker Compose</b> starts them together from one file, good for one machine. <b>Kubernetes</b> spreads them over many machines, restarts broken ones, adds copies when load rises and exchanges versions one after the other. It is powerful and heavy. A small project is better off with a PaaS.</p></adv>
+</section>
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-up">How often is it down?</h3>
+<p>A host promises 99.5% availability. How many hours per year may the site be down? And if web server and database each have 99.5% and both are needed?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>A year has 8760 hours. $0.005\cdot8760=43.8$ hours.</li><li>Both must work: $0.995^2=0.990$.</li><li>So about 1% down: $0.009975\cdot8760=87.4$ hours, almost twice as much.</li></ol></details>
+{{Q:p_up}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Tell me how a change of yours reaches the users.</summary><p>"I work on a branch and open a pull request. Tests run, a colleague reads it. After the merge the pipeline builds the image and puts it on a test server. If it is fine, it goes to a few users, then to all. I watch the errors, and can go back with one step."</p></details>
+<details class="more"><summary>You have pushed a password by mistake. What now?</summary><p>"First change the password, at once. It is in the history and may have been copied already. Deleting it in a new commit is not enough. Then I clean the history and move the secret into the environment."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

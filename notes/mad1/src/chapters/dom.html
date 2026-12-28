@@ -1,0 +1,81 @@
+<!-- Sources: lectures 8.1 to 8.3, 2.4, slides week 8 (frontend, asynchronous, DOM, JavaScript). Checked in Chromium and node. Examples own. -->
+<section id="front">
+<h2>What the browser does</h2>
+<h3 id="who">Who builds the page?</h3>
+<div class="scroll"><table><thead><tr><th>Way</th><th>Built</th><th>Good</th><th>Weak</th></tr></thead><tbody><tr><td>static</td><td>once, before anybody asks</td><td>fastest, cheap, safe</td><td>same for all</td></tr><tr><td>on the server</td><td>for each request</td><td>personal, works without JavaScript</td><td>work for the server, whole page each time</td></tr><tr><td>in the browser</td><td>by JavaScript from data</td><td>smooth, only data travel</td><td>first page later, load on the device</td></tr></tbody></table></div>
+<p>With <b>asynchronous</b> requests a script fetches data in the background and changes one part. The rest of the page stays, and you can go on typing.</p>
+{{M:who}}
+{{Q:static}}
+<h3 id="nodes">The DOM</h3>
+<p>The browser reads the HTML and builds a tree of objects: the <b>Document Object Model</b>. The page you see is a picture of this tree, not of the text. Scripts change the tree, and the picture follows. "View source" shows the text that was sent, the developer tools show the tree as it is now.</p>
+<div class="demo" id="d-dom"><h4>Change the tree</h4><p class="hint">Each button runs one line. Watch the page and the tree.</p><div class="body"></div></div>
+{{M:nodes}}
+{{Q:source}}
+</section>
+<section id="js">
+<h2>First JavaScript</h2>
+<h3 id="change">Find and change</h3>
+<div class="scroll"><table><thead><tr><th>Line</th><th>Does</th></tr></thead><tbody>
+<tr><td><code>document.getElementById('x')</code></td><td>one element, or <code>null</code></td></tr><tr><td><code>document.querySelector('.a b')</code></td><td>the first that fits a CSS selector</td></tr><tr><td><code>document.querySelectorAll('li')</code></td><td>all, as a list</td></tr><tr><td><code>e.textContent = 'hi'</code></td><td>sets text, tags are shown as text</td></tr><tr><td><code>e.innerHTML = '&lt;b&gt;hi&lt;/b&gt;'</code></td><td>sets HTML. Never with input of users</td></tr><tr><td><code>e.style.color = 'red'</code></td><td>inline style</td></tr><tr><td><code>e.classList.add('on')</code></td><td>adds a class, also <code>remove</code>, <code>toggle</code></td></tr><tr><td><code>document.createElement('li')</code></td><td>new element, not yet on the page</td></tr><tr><td><code>list.append(e)</code></td><td>puts it in</td></tr><tr><td><code>e.addEventListener('click', f)</code></td><td>calls <code>f</code> at each click</td></tr></tbody></table></div>
+<p>Pass the <b>function</b>, not its result: <code>f</code>, not <code>f()</code>. With brackets it runs at once, and only its result is registered.</p>
+<div class="demo" id="d-js"><h4>Make it react</h4><p class="hint">Change the script and press Run.</p><div class="body"></div></div>
+{{M:change}}
+{{Q:null}}
+{{Q:text}}
+{{Q:call}}
+<h3 id="when">When does a script run?</h3>
+<p>A script runs as soon as the browser meets it. If it stands in the head, the body does not exist yet, and <code>getElementById</code> gives <code>null</code>. Put it at the end of the body, or write <code>&lt;script src="a.js" defer&gt;</code>.</p>
+{{M:when}}
+{{Q:defer}}
+<h3 id="lang">Not Python</h3>
+<div class="scroll"><table><thead><tr><th>JavaScript</th><th>Note</th></tr></thead><tbody><tr><td><code>let n = 1; const k = 2;</code></td><td><code>const</code> cannot be assigned again</td></tr><tr><td><code>if (a === b) { ... }</code></td><td>three signs: same type and value</td></tr><tr><td><code>'5' + 1</code></td><td><code>'51'</code>, + joins text</td></tr><tr><td><code>'5' - 1</code></td><td><code>4</code>, minus makes numbers</td></tr><tr><td><code>x =&gt; x * 2</code></td><td>short function</td></tr><tr><td><code>null, undefined</code></td><td>empty on purpose, never set</td></tr></tbody></table></div>
+<p>What you read from an input field is <b>always text</b>. Turn it into a number with <code>Number(field.value)</code>.</p>
+{{M:lang}}
+{{Q:plus}}
+{{Q:eq}}
+<adv><h3 id="fetch">Fetching data</h3><p><code>const r = await fetch('/api/cups'); const cups = await r.json();</code> asks for data without a new page. <code>await</code> stands only in functions marked <code>async</code> (or in modules). Note that <code>fetch</code> does not fail for a 404: look at <code>r.ok</code>. It fails only if no answer comes at all.</p></adv>
+</section>
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-t10"><h4>Small scripts</h4><p class="hint">Mind text and numbers.</p><div class="body"></div></div>
+<div class="demo" id="d-l3"><h4>What is on the page?</h4><p class="hint">Decide first. After the right answer you see it.</p><div class="body"></div></div>
+<h3 id="p-count">A counter for characters</h3>
+<p>A field should show how many of 100 characters are left while typing. Which event, which property?</p>
+<details class="more"><summary>Solution</summary><pre><code>const field = document.querySelector('#msg');
+const out = document.querySelector('#left');
+field.addEventListener('input', () =&gt; {
+  out.textContent = 100 - field.value.length;
+});</code></pre><p><code>input</code> fires at every change, also when pasting. <code>change</code> fires only when you leave the field.</p></details>
+{{Q:p_count}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>What is the DOM?</summary><p>"The tree of objects that the browser builds from HTML. JavaScript changes this tree, and the browser redraws the page. The HTML file on the server does not change."</p></details>
+<details class="more"><summary>When would you build pages on the server?</summary><p>"If content counts more than interaction: articles, shops, anything that search engines should find. I add JavaScript only at the places that need it."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

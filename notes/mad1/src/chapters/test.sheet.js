@@ -1,0 +1,4 @@
+const mem={lev:'Many small, few large.',reg:'First the failing test, then the repair.',box:'One from each class, and the borders.',cov:'Shows what is missing, not what is right.',ci:'Fast, alone, always the same.'};
+module.exports={mem,sheet:[['Testing',[['Levels','small to large','\\text{unit, integration, system, acceptance}','lev','lev'],['Borders','a to b','a-1,\\ a,\\ b,\\ b+1','box','box'],['Line coverage','run / all','\\frac{\\text{run lines}}{\\text{all lines}}','cov','cov'],['Branches','k ifs','2k','cov','cov'],['Paths','k separate ifs','2^k','cov','cov']]]],
+mistakes:['Testing only the middle.','Taking coverage for correctness.','Tests that need each other.','Repairing without a test.'],
+map:['Testing',[['l','Levels','why',[['unit to system','lev'],['regression','reg']]],['r','Cases','how',[['black, white','box'],['coverage','cov']]],['r','Machine','auto',[['automatic','ci']]],['l','Practice','practice',[['a password','p-pw']]]]]};

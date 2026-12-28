@@ -1,0 +1,99 @@
+<!-- Sources: lectures 2.1, 2.2, slides week 2 (ASCII, Unicode, efficiency, prefix coding, UTF-8). Examples own. -->
+<section id="code">
+<h2>Text as numbers</h2>
+<h3 id="how">How many bits per character?</h3>
+<p>A computer stores only 0 and 1. For text, each character gets a number. With $b$ bits you can write $2^b$ different numbers. So for $n$ characters you need</p>
+<div class="key">$$b=\lceil\log_2n\rceil$$</div>
+<p>Rounded <b>up</b>, because there are no half bits. The 26 small letters need 5 bits ($2^5=32$). With space and the ten digits there are 37, so 6 bits.</p>
+<div class="scroll"><table><tbody><tr><th>bits</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>16</td></tr><tr><th>characters</th><td>2</td><td>4</td><td>8</td><td>16</td><td>32</td><td>64</td><td>128</td><td>256</td><td>65 536</td></tr></tbody></table></div>
+<p>New characters cost nothing as long as there are free numbers. With 11 characters you have 4 bits and 5 free places.</p>
+{{M:how}}
+{{Q:need}}
+{{Q:free}}
+{{Q:fit}}
+<h3 id="ascii">ASCII</h3>
+<p>ASCII (1963) uses 7 bits: 128 characters. Capital A is 65, small a is 97, the digit 0 is 48, the space 32. Letters stand in order, so <code>B</code> is 66, and small and capital letters differ by exactly 32. In practice each character takes a whole byte.</p>
+<pre data-py><code>print(ord('A'), ord('a'), ord('0'), chr(66))
+print(format(ord('A'), '08b'), hex(ord('A')))
+print('Zebra' &lt; 'apple')</code></pre>
+<pre class="out"><code>65 97 48 B
+01000001 0x41
+True</code></pre>
+<p>The last line surprises many: capital letters have the smaller numbers.</p>
+{{M:ascii}}
+{{Q:asc}}
+</section>
+<section id="uni">
+<h2>All writing systems</h2>
+<h3 id="u">Unicode: one number for each character</h3>
+<p>128 characters are not enough for Hindi, Tamil or an emoji. <b>Unicode</b> gives every character of the world a number, the <b>code point</b>, written U+0905 for अ. There is room for more than a million. Unicode does not say how the number is stored. That is the job of an <b>encoding</b>.</p>
+<h3 id="utf8">UTF-8: short for common, long for rare</h3>
+<div class="scroll"><table><thead><tr><th>Bytes</th><th>Form</th><th>For</th></tr></thead><tbody>
+<tr><td>1</td><td><code>0xxxxxxx</code></td><td>ASCII</td></tr><tr><td>2</td><td><code>110xxxxx 10xxxxxx</code></td><td>é, Greek, Cyrillic</td></tr><tr><td>3</td><td><code>1110xxxx 10xxxxxx 10xxxxxx</code></td><td>Indian scripts, Chinese, ₹</td></tr><tr><td>4</td><td><code>11110xxx</code> and three more</td><td>emoji</td></tr></tbody></table></div>
+<p>The first bits say how many bytes belong together. No code is the beginning of another one, so the reader never gets lost. This is called a <b>prefix code</b>. And every old ASCII file is already a valid UTF-8 file.</p>
+<pre data-py><code>for ch in ['A', 'é', 'अ', '₹']:
+    print(ch, hex(ord(ch)), len(ch.encode('utf-8')), ch.encode('utf-8'))
+word = 'नमस्ते'
+print(len(word), len(word.encode('utf-8')), len(word.encode('utf-16-le')), len(word.encode('utf-32-le')))</code></pre>
+<pre class="out"><code>A 0x41 1 b'A'
+é 0xe9 2 b'\xc3\xa9'
+अ 0x905 3 b'\xe0\xa4\x85'
+₹ 0x20b9 3 b'\xe2\x82\xb9'
+6 18 12 24</code></pre>
+<p>UTF-32 always takes 4 bytes: simple, but four times as large for English text. <code>len</code> counts code points, not the signs you see: नमस्ते has six.</p>
+<div class="demo" id="d-utf"><h4>Look inside your own text</h4><p class="hint">Type something, also in your language.</p><div class="body"></div></div>
+{{M:utf8}}
+{{Q:u8}}
+{{Q:mix}}
+{{Q:moji}}
+</section>
+<section id="eff">
+<h2>Fewer bits for frequent letters</h2>
+<h3 id="pre">Average length</h3>
+<p>If one letter is much more frequent, give it a shorter code. For the letters A (half of the text), B (a quarter), C and D (an eighth each) take <code>0</code>, <code>10</code>, <code>110</code>, <code>111</code>:</p>
+<div class="key">$$\text{average}=\sum p_i\,l_i=\tfrac12\cdot1+\tfrac14\cdot2+\tfrac18\cdot3+\tfrac18\cdot3=1.75\text{ bits}$$</div>
+<p>With a fixed length you need 2 bits. So 12.5% are saved. But if all letters are equally frequent, this code needs 2.25 bits and is worse. A good code fits the text.</p>
+{{M:pre}}
+{{Q:avg}}
+{{Q:prefix}}
+<adv><h3 id="huff">The limit: entropy</h3><p>No code of this kind can beat the entropy $H=-\sum p_i\log_2p_i$ on average. For the letters above $H=1.75$, so the code is perfect. Huffman's method finds the best prefix code: always join the two rarest letters. It is used inside zip, PNG and JPEG.</p></adv>
+</section>
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-t2"><h4>Characters and bytes</h4><p class="hint">Count characters, then bytes.</p><div class="body"></div></div>
+<h3 id="p-alpha">A new alphabet</h3>
+<p>A language has 48 letters, 10 digits and 8 signs. A book has 600 000 characters. How large is the file with the shortest fixed code? And with one byte for each?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>66 characters. $2^6=64$ is not enough, so 7 bits.</li><li>$600\,000\cdot7/8=525\,000$ bytes, 525 KB.</li><li>With one byte each: 600 KB.</li></ol></details>
+{{Q:p_alpha}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>What is the difference between Unicode and UTF-8?</summary><p>"Unicode is the list: which character has which number. UTF-8 is one way to write these numbers as bytes. UTF-16 is another one, for the same list."</p></details>
+<details class="more"><summary>A name appears as "JosÃ©". What went wrong?</summary><p>"The bytes were written as UTF-8 and read as Latin-1. The é has two bytes, and each was shown as a character of its own. I look for the place where the encoding is not stated: file, database connection or header."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

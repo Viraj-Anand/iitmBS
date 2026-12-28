@@ -1,0 +1,78 @@
+<!-- Sources: lecture 1.9, slides week 1 (latency, response size, memory, storage). 1 KB = 1000 bytes throughout. Data own. -->
+<section id="lat">
+<h2>How long until the answer?</h2>
+<h3 id="prop">Distance costs time</h3>
+<p>Nothing is faster than light. In glass fibre and cable a signal runs at about $2\cdot10^8$ m/s, in air and vacuum at $3\cdot10^8$.</p>
+<div class="key">$$t=\frac{\text{distance}}{\text{speed}}\qquad\text{round trip}=2t$$</div>
+<p>A server 3000 km away: $3\cdot10^6/(2\cdot10^8)=0.015$ s, so 15 ms one way and 30 ms for question and answer. No money can buy this away. Only a server that stands closer helps.</p>
+<p><b>Latency</b> is this waiting time. If each request has to wait for the answer to the one before, 30 ms allow at most $1/0.030=33$ requests per second. Requests that do not wait for each other can share the time.</p>
+{{M:prop}}
+{{Q:one}}
+{{Q:dist}}
+{{Q:rps}}
+</section>
+<section id="band">
+<h2>How much fits through?</h2>
+<h3 id="bw">Bandwidth is counted in bits</h3>
+<p>Files are measured in <b>bytes</b> (B), lines in <b>bits</b> (b). One byte is 8 bits. So 80 Mbps are 10 MB per second.</p>
+<div class="key">$$\text{time}=\frac{8\cdot\text{size in bytes}}{\text{bits per second}}\qquad\text{bandwidth}=\text{requests per second}\cdot8\cdot\text{bytes per answer}$$</div>
+<ol class="steps"><li>A page of 200 KB, 500 people per second.</li><li>$200\,000\cdot8=1.6$ million bits for each page.</li><li>$500\cdot1.6=800$ Mbps for the server.</li></ol>
+<p>The headers count too. If the text is only 10 bytes and the headers 390, a small message becomes 40 times as large.</p>
+<div class="demo" id="d-bw"><h4>Two brakes</h4><p class="hint">Change size, line and distance. What makes the page slow?</p><div class="body"></div></div>
+{{M:bw}}
+{{Q:time}}
+{{Q:need}}
+{{Q:more}}
+</section>
+<section id="load">
+<h2>What the server can carry</h2>
+<h3 id="mem">Memory and disk</h3>
+<p>If each open connection needs 2 MB of memory, a machine with 16 GB can hold $16\,000/2=8000$ at once, if nothing else runs. And storage: a million users with 5 GB each are 5 million GB, that is 5 PB.</p>
+<p>Such estimates take a minute and show the right power of ten. That is what they are for.</p>
+<div class="scroll"><table><thead><tr><th>Step</th><th>KB</th><th>MB</th><th>GB</th><th>TB</th><th>PB</th></tr></thead><tbody><tr><td>bytes</td><td>$10^3$</td><td>$10^6$</td><td>$10^9$</td><td>$10^{12}$</td><td>$10^{15}$</td></tr></tbody></table></div>
+<p>Some texts use steps of 1024. Read the note in the question.</p>
+{{M:mem}}
+{{Q:users}}
+{{Q:store}}
+<adv><h3 id="little">Little's law</h3><p>In a steady state: people inside = arrivals per second times the time each one stays. 400 requests per second that take 0.25 s each mean 100 at the same time. So a server with 100 workers is just full. If the database gets slower and each takes 0.5 s, you need 200 workers, although no more users came. This explains why sites collapse suddenly.</p></adv>
+</section>
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-bus">A download on the move</h3>
+<p>A bus drives at 60 km/h away from a mast that reaches 3 km. The line gives 16 Mbps all the time. How many megabytes can a passenger load before the connection ends?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Time: $3/60$ hours $=3$ minutes $=180$ s.</li><li>Bits: $16\cdot180=2880$ megabits.</li><li>Bytes: $2880/8=360$ MB.</li></ol></details>
+{{Q:p_bus}}
+<h3 id="p-ex">An extra header</h3>
+<p>A server answers 3000 requests per second. Each answer gets a new header of 250 bytes. How much more bandwidth is needed?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$250\cdot8=2000$ bits.</li><li>$3000\cdot2000=6$ million bits per second, 6 Mbps.</li></ol></details>
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Our page takes four seconds in Brazil and half a second here. Why?</summary><p>"Probably round trips. The server is far away, and the page needs many requests one after the other. I would count them, load fewer files, and put static files on a server near the users, a CDN."</p></details>
+<details class="more"><summary>Does twice the bandwidth make the page twice as fast?</summary><p>"Only if the size is the problem. For small pages the waiting time dominates, and that stays."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

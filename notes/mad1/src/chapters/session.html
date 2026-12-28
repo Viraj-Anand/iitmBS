@@ -1,0 +1,154 @@
+<!-- Sources: lectures 9.1 to 9.3, slides week 9 (access control, security mechanisms, cookies, sessions, Flask-Login); Flask and Werkzeug documentation. Examples own. -->
+<section id="cook">
+<h2>How the server recognises you</h2>
+<h3 id="ck">Cookies</h3>
+<p>HTTP forgets you after each answer. So the server gives you a slip of paper, and you show it each time. That slip is a <b>cookie</b>: a small text that the server sends and the browser returns by itself.</p>
+<pre data-py><code>from flask import Flask, request, make_response
+app = Flask(__name__)
+
+@app.route('/count')
+def count():
+    n = int(request.cookies.get('visits', 0)) + 1
+    r = make_response(f'visit {n}')
+    r.set_cookie('visits', str(n), max_age=3600, httponly=True, samesite='Lax')
+    return r
+
+a, b = app.test_client(), app.test_client()      # two browsers
+print(a.get('/count').text, a.get('/count').text, b.get('/count').text)
+print(a.get('/count').headers['Set-Cookie'].replace('; ', '\n  '))</code></pre>
+<pre class="out"><code>visit 1 visit 2 visit 1
+visits=3
+  Expires=Mon, 28 Dec 2026 20:27:18 GMT
+  Max-Age=3600
+  HttpOnly
+  Path=/
+  SameSite=Lax</code></pre>
+<div class="scroll"><table><thead><tr><th>Setting</th><th>Effect</th></tr></thead><tbody><tr><td><code>Max-Age</code>, <code>Expires</code></td><td>how long it lives. Without them: until the browser closes</td></tr><tr><td><code>HttpOnly</code></td><td>JavaScript cannot read it</td></tr><tr><td><code>Secure</code></td><td>is sent only over https</td></tr><tr><td><code>SameSite</code></td><td>is not sent along when other sites send the request</td></tr><tr><td><code>Path</code>, <code>Domain</code></td><td>for which addresses</td></tr></tbody></table></div>
+<p>A user can change every cookie. Never write <code>role=admin</code> into one and believe it.</p>
+{{M:ck}}
+{{Q:who}}
+{{Q:flag}}
+<h3 id="se">Sessions</h3>
+<p>A <b>session</b> holds data that belong to one visitor for a while. Flask puts them into a cookie and <b>signs</b> it with the secret key. Then nobody can change it unnoticed. But anybody can <b>read</b> it: signed is not encrypted.</p>
+<pre data-py><code>from flask import session
+import base64, json
+app = Flask('two'); app.secret_key = 'keep-me-secret'
+
+@app.route('/add/&lt;x&gt;')
+def add(x):
+    session['cart'] = session.get('cart', []) + [x]
+    return ','.join(session['cart'])
+
+a, b = app.test_client(), app.test_client()
+a.get('/add/tea')
+print(a.get('/add/cup').text, '|', b.get('/add/salt').text)
+raw = a.get_cookie('session').value
+print(json.loads(base64.urlsafe_b64decode(raw.split('.')[0] + '==')))   # readable for everyone
+a.set_cookie('session', 'X' + raw[1:])
+print(a.get('/add/jam').text)                                          # forged: Flask starts anew</code></pre>
+<pre class="out"><code>tea,cup | salt
+{'cart': ['tea', 'cup']}
+jam</code></pre>
+<p>The other way: the cookie holds only a random number, and the data lie on the server. Then you can hold more, keep secrets, and end a session at once.</p>
+<div class="demo" id="d-sess"><h4>Follow the cookie</h4><p class="hint">Log in, forge the cookie, log out. Who does the server see?</p><div class="body"></div></div>
+{{M:se}}
+{{Q:sign}}
+{{Q:key}}
+{{Q:two}}
+</section>
+<section id="login">
+<h2>Log in</h2>
+<h3 id="pw">Passwords</h3>
+<p>Never store a password. Store its <b>hash</b>: a value that is easy to compute and practically impossible to turn back.</p>
+<pre data-py><code>from werkzeug.security import generate_password_hash, check_password_hash
+h1, h2 = generate_password_hash('tea4two'), generate_password_hash('tea4two')
+print(h1.split('$')[0], h1 == h2)
+print(check_password_hash(h1, 'tea4two'), check_password_hash(h1, 'Tea4two'))</code></pre>
+<pre class="out"><code>scrypt:32768:8:1 False
+True False</code></pre>
+<p>Two hashes of the same password differ, because each gets a random <b>salt</b>. So equal passwords do not stand out, and ready-made tables are of no use. And the method is slow on purpose: a guesser with a stolen table needs ages. MD5 or plain SHA-256 are too fast for passwords.</p>
+{{M:pw}}
+{{Q:salt}}
+<h3 id="fl">Flask-Login</h3>
+<pre data-py><code>from flask_login import LoginManager, UserMixin, login_user, logout_user, login_required, current_user
+app = Flask('three'); app.secret_key = 'k'
+lm = LoginManager(app); lm.login_view = 'login'
+class User(UserMixin):
+    def __init__(self, id, role): self.id, self.role = id, role
+users = {'1': User('1', 'admin'), '2': User('2', 'guest')}
+
+@lm.user_loader
+def load(id): return users.get(id)              # called for each request
+
+@app.route('/login/&lt;id&gt;')
+def login(id=None):
+    login_user(users[id]); return 'in'
+@app.route('/me')
+@login_required
+def me(): return f'{current_user.id} {current_user.role}'
+@app.route('/admin')
+@login_required
+def admin(): return 'secrets' if current_user.role == 'admin' else ('no', 403)
+@app.route('/out')
+def out(): logout_user(); return 'out'
+
+lm.login_view = None                            # plain 401 instead of a redirect
+web = app.test_client()
+codes = [web.get(u).status_code for u in ['/me', '/login/2', '/me', '/admin', '/out', '/me']]
+print(codes)</code></pre>
+<pre class="out"><code>[401, 200, 200, 403, 200, 401]</code></pre>
+{{M:fl}}
+{{Q:loader}}
+{{Q:deco}}
+</section>
+<section id="ac">
+<h2>Who may do what?</h2>
+<h3 id="aut">Two questions</h3>
+<ul><li><b>Authentication</b>: who are you? Something you know (password), have (phone), are (fingerprint). Two different kinds make two-factor login.</li><li><b>Authorisation</b>: what may you do?</li></ul>
+<div class="scroll"><table><thead><tr><th>Way to give rights</th><th>Example</th></tr></thead><tbody><tr><td>discretionary: the owner decides</td><td>you share a document</td></tr><tr><td>mandatory: a central rule decides</td><td>levels such as "secret" in an authority</td></tr><tr><td><b>role-based</b> (RBAC)</td><td>teacher may give marks, student may read their own</td></tr><tr><td>attribute-based (ABAC)</td><td>only at working hours and only in the office</td></tr></tbody></table></div>
+<p>Give each one only what they need: <b>least privilege</b>. And check on the server for each request. Hiding a button is no protection, since the address can be typed.</p>
+<div class="warn">The most common gap: <code>/orders/41</code> is mine, and I try <code>/orders/42</code>. The login is checked, but not whether the order is mine.</div>
+{{M:aut}}
+{{Q:which}}
+{{Q:owner}}
+<adv><h3 id="jwt">Tokens (JWT)</h3><p>APIs often use a <b>JSON Web Token</b> in the header <code>Authorization: Bearer ...</code>. It has three parts: header, content, signature. Like Flask's cookie it is signed, not secret, and any server with the key can check it without a database. The price: it stays valid until its end, even after a logout. So give it a short life, and add a longer refresh token that can be withdrawn.</p></adv>
+</section>
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-t12"><h4>One browser or two?</h4><p class="hint">Global data are shared, sessions are not.</p><div class="body"></div></div>
+<h3 id="p-flow">The way of a login</h3>
+<p>Write down what is sent from the click on "Log in" until the page "My orders" appears.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>POST /login with name and password, over https.</li><li>The server looks up the user, compares the hash, writes the user id into the session.</li><li>Answer: 302 to /orders, with <code>Set-Cookie: session=...</code>.</li><li>GET /orders, the browser adds <code>Cookie: session=...</code>.</li><li>The server checks the signature, loads the user, asks for <b>their</b> orders, and sends 200.</li></ol></details>
+{{Q:p_flow}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Cookie or session?</summary><p>"The cookie is the carrier: a text in the browser. The session is the idea: data that belong to one visitor. The session needs something to recognise the visitor, usually a cookie."</p></details>
+<details class="more"><summary>What do you answer at a failed login?</summary><p>"Name or password is wrong, without saying which one. Otherwise people can find out who has an account. And after some attempts I slow it down."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

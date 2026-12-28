@@ -1,0 +1,106 @@
+<!-- Sources: lectures 5.1 to 5.3, 5.5, slides week 5 (CRUD, POST, redirect), screencasts 5.x; Flask documentation. Examples own. -->
+<section id="form">
+<h2>From the form into the program</h2>
+<h3 id="req">request.form</h3>
+<p>A form with <code>method="post"</code> sends its pairs in the body. Flask puts them into <code>request.form</code>. Often one function does both: with GET it shows the form, with POST it takes the data.</p>
+<pre data-py><code>from flask import Flask, request, redirect, url_for, render_template_string
+app = Flask(__name__)
+notes = {1: 'buy tea'}
+
+PAGE = '''&lt;form method="post"&gt;&lt;input name="text"&gt;&lt;button&gt;Add&lt;/button&gt;&lt;/form&gt;
+{% for id, t in notes.items() %}&lt;p&gt;{{ id }}: {{ t }}&lt;/p&gt;{% endfor %}'''
+
+@app.route('/notes', methods=['GET', 'POST'])
+def all_notes():
+    if request.method == 'POST':
+        text = request.form.get('text', '').strip()
+        if not text:
+            return 'Please write something', 400
+        notes[max(notes, default=0) + 1] = text
+        return redirect(url_for('all_notes'))
+    return render_template_string(PAGE, notes=notes)
+
+@app.route('/notes/&lt;int:id&gt;')
+def one(id):
+    return notes.get(id) or ('not found', 404)
+
+web = app.test_client()
+r = web.post('/notes', data={'text': ' call Mina '})
+print(r.status_code, r.headers['Location'], notes)
+print(web.post('/notes', data={'text': '  '}).status_code)
+print(web.get('/notes').text.split('\n')[1])</code></pre>
+<pre class="out"><code>302 /notes {1: 'buy tea', 2: 'call Mina'}
+400
+&lt;p&gt;1: buy tea&lt;/p&gt;&lt;p&gt;2: call Mina&lt;/p&gt;</code></pre>
+<div class="scroll"><table><thead><tr><th>Where</th><th>Holds</th></tr></thead><tbody><tr><td><code>request.args</code></td><td>what stands behind <code>?</code></td></tr><tr><td><code>request.form</code></td><td>pairs from a form in the body</td></tr><tr><td><code>request.values</code></td><td>both together</td></tr><tr><td><code>request.get_json()</code></td><td>a JSON body</td></tr><tr><td><code>request.files</code></td><td>uploads, if the form has <code>enctype="multipart/form-data"</code></td></tr></tbody></table></div>
+{{M:req}}
+{{Q:where}}
+{{Q:both}}
+<h3 id="prg">Post, redirect, get</h3>
+<p>If the answer to a POST is a page, the browser remembers the POST. The user presses F5, and the note is saved twice. So answer with a <b>redirect</b>: the browser fetches the list with GET, and F5 only repeats the harmless GET.</p>
+<p><code>url_for('all_notes')</code> takes the name of the <b>function</b>, not the path. Parameters of the route go into the path, all others behind the question mark:</p>
+<pre data-py><code>with app.test_request_context():
+    print(url_for('one', id=2), url_for('one', id=2, sort='new'))
+print(web.post('/notes', data={'text': 'sleep'}, follow_redirects=True).status_code)</code></pre>
+<pre class="out"><code>/notes/2 /notes/2?sort=new
+200</code></pre>
+{{M:prg}}
+{{Q:f5}}
+{{Q:urlfor}}
+{{Q:reqs}}
+</section>
+<section id="four">
+<h2>Four things to do with data</h2>
+<h3 id="crud">Create, read, update, delete</h3>
+<div class="scroll"><table><thead><tr><th>Action</th><th>SQL</th><th>HTTP in an API</th><th>In plain forms</th></tr></thead><tbody><tr><td>Create</td><td>INSERT</td><td>POST</td><td>POST /notes/new</td></tr><tr><td>Read</td><td>SELECT</td><td>GET</td><td>GET /notes/3</td></tr><tr><td>Update</td><td>UPDATE</td><td>PUT, PATCH</td><td>POST /notes/3/edit</td></tr><tr><td>Delete</td><td>DELETE</td><td>DELETE</td><td>POST /notes/3/delete</td></tr></tbody></table></div>
+<p>HTML forms know only GET and POST. That is why the last column has its own addresses.</p>
+<div class="warn">Never delete with a plain link. A link sends GET, and search engines, browsers that load pages ahead and virus scanners follow links. They would delete your data without anybody clicking.</div>
+<div class="demo" id="d-crud"><h4>Watch request and table</h4><p class="hint">Use the buttons and see which request each one sends.</p><div class="body"></div></div>
+{{M:crud}}
+{{Q:link}}
+{{Q:match}}
+<h3 id="state">Where the data live</h3>
+<p>The dictionary above is a <b>global variable</b>. All visitors share it, it survives from request to request, and it is empty after a restart. With several server processes each one even has its own copy. For a real app you need a database.</p>
+{{M:state}}
+{{Q:glob}}
+<adv><h3 id="lost">Two people edit at once</h3><p>Asha and Ravi open note 3. Asha saves, then Ravi saves, and Asha's change is gone. This is a <b>lost update</b>. A cure: store a version number, send it with the form as a hidden field, and update only <code>WHERE id = 3 AND version = 7</code>. If no row was changed, somebody else was faster. Then show both texts. It is called optimistic locking, because it hopes that this happens rarely.</p></adv>
+</section>
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-t6"><h4>Requests in turn</h4><p class="hint">Keep the state in mind from one request to the next.</p><div class="body"></div></div>
+<h3 id="p-edit">Design the routes</h3>
+<p>An app for recipes: list, one recipe, a form for a new one, save, change, delete. Only HTML forms. Which routes with which methods?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li><code>GET /recipes</code> and <code>GET /recipes/5</code>.</li><li><code>GET /recipes/new</code> shows the form, <code>POST /recipes/new</code> saves and redirects to the new recipe.</li><li><code>GET</code> and <code>POST /recipes/5/edit</code> in the same way.</li><li><code>POST /recipes/5/delete</code>, then redirect to the list.</li><li>Write <code>&lt;int:id&gt;</code>, so that "new" is not taken for an id.</li></ol></details>
+{{Q:p_edit}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Why redirect after a POST?</summary><p>"So that reloading does not send the form again. The user ends on a normal page that can be reloaded and saved as a bookmark."</p></details>
+<details class="more"><summary>Why url_for and not the path as text?</summary><p>"If the path changes, I change it at one place. And it escapes special characters for me."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

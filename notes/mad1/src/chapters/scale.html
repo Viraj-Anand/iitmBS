@@ -1,0 +1,106 @@
+<!-- Sources: lectures 7.2 to 7.5, slides week 7 (SQL and NoSQL, ACID, scaling, replication, security, SQL injection, buffer overflow). Examples own. -->
+<section id="kinds">
+<h2>Tables are not the only way</h2>
+<h3 id="nosql">Kinds of NoSQL</h3>
+<div class="scroll"><table><thead><tr><th>Kind</th><th>Stores</th><th>Good for</th><th>Example</th></tr></thead><tbody><tr><td>document</td><td>JSON-like objects, each may look different</td><td>catalogues, content</td><td>MongoDB</td></tr><tr><td>key and value</td><td>a value for each key</td><td>sessions, caches</td><td>Redis, DynamoDB</td></tr><tr><td>column family</td><td>rows with very many, mostly empty columns</td><td>huge amounts of writing</td><td>Cassandra</td></tr><tr><td>graph</td><td>points and links</td><td>friends of friends</td><td>Neo4j</td></tr><tr><td>time series</td><td>values with a time</td><td>sensors, logs</td><td>InfluxDB</td></tr></tbody></table></div>
+<p>The name is read as "not only SQL". You gain freedom of form and easy spreading over machines. You lose joins and many guarantees. If your data have clear relations, start with a relational database.</p>
+{{M:nosql}}
+{{Q:kind}}
+<h3 id="acid">ACID</h3>
+<p>Transfer 500 from Asha to Ravi: two changes. A <b>transaction</b> joins them.</p>
+<ul><li><b>Atomic</b>: all or nothing. No crash can leave half a transfer.</li><li><b>Consistent</b>: rules such as "no negative balance" hold afterwards.</li><li><b>Isolated</b>: others do not see the state in between.</li><li><b>Durable</b>: after the commit it stays, even if the power fails.</li></ul>
+<pre data-py><code>import sqlite3
+db = sqlite3.connect(':memory:')
+db.executescript("CREATE TABLE acc (name TEXT, money INT CHECK (money &gt;= 0));"
+                 "INSERT INTO acc VALUES ('Asha', 300), ('Ravi', 50);")
+def pay(a, b, n):
+    try:
+        with db:                                     # commit at the end, rollback on an error
+            db.execute('UPDATE acc SET money = money + ? WHERE name = ?', (n, b))
+            db.execute('UPDATE acc SET money = money - ? WHERE name = ?', (n, a))
+        print('paid', end=' ')
+    except sqlite3.IntegrityError: print('refused', end=' ')
+    print(db.execute('SELECT * FROM acc').fetchall())
+pay('Asha', 'Ravi', 200)
+pay('Asha', 'Ravi', 200)</code></pre>
+<pre class="out"><code>paid [('Asha', 100), ('Ravi', 250)]
+refused [('Asha', 100), ('Ravi', 250)]</code></pre>
+<p>The second transfer had already given Ravi 200. The rollback takes it back.</p>
+<p>Many large systems take <b>BASE</b> instead: basically available, soft state, <b>eventually consistent</b>. After a change, some see the old value for a while. For the number of likes that is fine, for a bank account it is not.</p>
+{{M:acid}}
+{{Q:letter}}
+{{Q:base}}
+</section>
+<section id="grow">
+<h2>More users</h2>
+<h3 id="out">Up or out</h3>
+<div class="scroll"><table><thead><tr><th></th><th>Scale up (vertical)</th><th>Scale out (horizontal)</th></tr></thead><tbody><tr><td>How</td><td>a larger machine</td><td>more machines behind a load balancer</td></tr><tr><td>Good</td><td>no change in the program</td><td>almost no limit, one may fail</td></tr><tr><td>Weak</td><td>limit, price, one point of failure, restart</td><td>the servers must be stateless, data harder to keep equal</td></tr></tbody></table></div>
+<p>Web servers are easy to multiply. The database is the hard part:</p>
+<ul><li><b>Replication</b>: copies of all data. One main copy takes the writes, others serve reads. If a copy lags behind, you read old values for a moment.</li><li><b>Sharding</b>: each machine holds a part, for example by customer number. Helps for writing too, but questions across parts become hard.</li><li><b>Backups</b> are something else. A replica repeats a wrong <code>DELETE</code> at once.</li></ul>
+{{M:out}}
+{{Q:servers}}
+{{Q:repl}}
+{{Q:backup}}
+</section>
+<section id="inj">
+<h2>SQL injection</h2>
+<h3 id="sqli">When input becomes a command</h3>
+<pre data-py><code>db.executescript("CREATE TABLE user (name TEXT, pw TEXT); INSERT INTO user VALUES ('admin','x9!'), ('mina','q2?');")
+def login_bad(name, pw):
+    q = f"SELECT name FROM user WHERE name = '{name}' AND pw = '{pw}'"
+    return q, db.execute(q).fetchall()
+def login_good(name, pw):
+    return db.execute('SELECT name FROM user WHERE name = ? AND pw = ?', (name, pw)).fetchall()
+
+evil = "' OR '1'='1"
+for part in login_bad('admin', evil): print(part)
+print(login_good('admin', evil))</code></pre>
+<pre class="out"><code>SELECT name FROM user WHERE name = 'admin' AND pw = '' OR '1'='1'
+[('admin',), ('mina',)]
+[]</code></pre>
+<p>The visitor's quotation mark ends the text, and the rest is read as SQL. <code>'1'='1'</code> is always true, so all users come back.</p>
+<p>The cure is not cleaning by hand but <b>placeholders</b>: command and values travel separately, and a value can never become a command. An ORM does this for you, as long as you do not build <code>text()</code> with an f-string.</p>
+<div class="demo" id="d-inj"><h4>Look at the query</h4><p class="hint">Type a name as an attacker would, and compare.</p><div class="body"></div></div>
+<p>Two more protections: the database user of the app gets only the rights it needs, and error messages with SQL never go to the visitor. The same idea exists for the shell: never pass input to <code>os.system</code>.</p>
+{{M:sqli}}
+{{Q:true}}
+{{Q:cure}}
+<adv><h3 id="cap">CAP</h3><p>If the network between copies breaks, a system must choose. Either it refuses some answers and stays <b>consistent</b>, or it answers everywhere and stays <b>available</b>, but with values that may differ. Without a broken network you can have both. So CAP is not "choose two of three" for every day, but a question about bad days.</p></adv>
+</section>
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-choose">Which store for what?</h3>
+<p>A shop has orders with payments, a catalogue with very different products (a book has pages, a shirt a size), login sessions, and "people also bought". Which store for each?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Orders and payments: relational, because of transactions.</li><li>Catalogue: document store, or a JSON column in the same relational database.</li><li>Sessions: key and value, with an end date.</li><li>"Also bought": can be worked out at night and stored as a table. A graph database pays only for deep paths.</li><li>And at the start: one relational database for everything. Each further system wants care.</li></ol></details>
+{{Q:p_choose}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>SQL or NoSQL?</summary><p>"I ask for relations, transactions and size. My default is relational. I leave it when I can name the reason: forms that keep changing, or more writes than one machine can take."</p></details>
+<details class="more"><summary>The site must take ten times more visitors. What do you do first?</summary><p>"Measure where the time goes. Usually: indexes, a cache for what is read often, then more web servers, then read copies of the database. Splitting the data comes last."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

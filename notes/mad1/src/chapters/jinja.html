@@ -1,0 +1,118 @@
+<!-- Sources: lectures 3.5, 3.6, screencasts 3.1 to 3.3 (command line arguments, Jinja2), slides week 3 (templates); Jinja documentation. Examples own. -->
+<section id="args">
+<h2>Input from the command line</h2>
+<h3 id="argv">sys.argv</h3>
+<p>What you type behind the name of the program arrives as a list of <b>strings</b>.</p>
+<pre><code>python bill.py tea 3 "two sugars"</code></pre>
+<p>Then <code>sys.argv</code> is <code>['bill.py', 'tea', '3', 'two sugars']</code>. Place 0 is the program itself. Quotation marks keep words together. And <code>'3'</code> is text: <code>'3' * 2</code> is <code>'33'</code>.</p>
+{{M:argv}}
+{{Q:len}}
+{{Q:plus}}
+<h3 id="main">if __name__ == "__main__"</h3>
+<p>If you start a file, its <code>__name__</code> is <code>"__main__"</code>. If another file imports it, it is the name of the file. So the block below runs only at a direct start.</p>
+{{M:main}}
+{{Q:imp}}
+</section>
+<section id="tpl">
+<h2>Text with holes</h2>
+<h3 id="str">Three ways in Python</h3>
+<pre data-py><code>from string import Template
+name, n = 'Asha', 3
+print(f'{name} takes {n + 1} cups')                      # f-string: filled at once
+print('{who} takes {k} cups'.format(who=name, k=n))      # format: filled later
+t = Template('&#36;who takes &#36;k cups')                   # string.Template: dollar signs
+print(t.substitute(who=name, k=n))
+print(t.safe_substitute(who=name))
+try: t.substitute(who=name)
+except KeyError as e: print('KeyError', e)</code></pre>
+<pre class="out"><code>Asha takes 4 cups
+Asha takes 3 cups
+Asha takes 3 cups
+Asha takes &#36;k cups
+KeyError 'k'</code></pre>
+<p><code>substitute</code> demands all values, <code>safe_substitute</code> leaves the hole. None of the three knows loops or conditions inside the text. For HTML we need more.</p>
+{{M:str}}
+{{Q:safe}}
+<h3 id="jin">Jinja2</h3>
+<div class="scroll"><table><thead><tr><th>Sign</th><th>Does</th></tr></thead><tbody><tr><td><code>{{ x }}</code></td><td>prints a value</td></tr><tr><td><code>{% for ... %}</code></td><td>loops, conditions, blocks</td></tr><tr><td><code>{# note #}</code></td><td>comment, never sent</td></tr></tbody></table></div>
+<pre data-py><code>from jinja2 import Template
+page = Template('''{% for d in drinks if d.price &lt; 40 %}
+{{ loop.index }}. {{ d.name|upper }}{% if loop.last %} (last){% endif %}
+{%- else %}
+nothing
+{%- endfor %}''')
+drinks = [{'name': 'tea', 'price': 20}, {'name': 'shake', 'price': 90}, {'name': 'coffee', 'price': 35}]
+print(page.render(drinks=drinks))
+print(page.render(drinks=[]))</code></pre>
+<pre class="out"><code>
+1. TEA
+2. COFFEE (last)
+
+nothing</code></pre>
+<ul><li><code>d.name</code> works for attributes <b>and</b> for keys of a dictionary.</li><li>Inside a loop: <code>loop.index</code> counts from 1, <code>loop.index0</code> from 0, and there are <code>loop.first</code>, <code>loop.last</code>, <code>loop.length</code>.</li><li><code>else</code> of a <code>for</code> comes when nothing was looped.</li><li>A <b>filter</b> stands behind a bar: <code>upper</code>, <code>lower</code>, <code>length</code>, <code>join(', ')</code>, <code>round(1)</code>, <code>default('?')</code>, <code>first</code>, <code>sort</code>.</li><li>A minus sign, <code>{%-</code> or <code>-%}</code>, eats the white space on that side.</li><li>An <b>unknown name</b> prints nothing. No error appears. Only going one step further, <code>x.y.z</code> with unknown <code>y</code>, raises <code>UndefinedError</code>.</li></ul>
+<div class="demo" id="d-jin"><h4>Turn the wheel of a loop</h4><p class="hint">Change data and template, and follow each round.</p><div class="body"></div></div>
+{{M:jin}}
+{{Q:idx}}
+{{Q:undef}}
+{{Q:scope}}
+</section>
+<section id="inherit">
+<h2>One frame for all pages</h2>
+<h3 id="ext">Inheritance</h3>
+<pre data-py><code>from jinja2 import Environment, DictLoader
+env = Environment(loader=DictLoader({
+  'base.html': '&lt;h1&gt;{% block title %}Shop{% endblock %}&lt;/h1&gt;{% block body %}Nothing here{% endblock %}&lt;footer&gt;',
+  'tea.html': '{% extends "base.html" %}{% block body %}{{ super() }}, or: {{ what }}{% endblock %} lost'}))
+print(env.get_template('tea.html').render(what='tea'))</code></pre>
+<pre class="out"><code>&lt;h1&gt;Shop&lt;/h1&gt;Nothing here, or: tea&lt;footer&gt;</code></pre>
+<ul><li>The child says <code>extends</code> and fills <b>blocks</b>.</li><li>A block the child leaves out keeps the text of the parent.</li><li><code>super()</code> puts in the text of the parent.</li><li>What the child writes <b>outside</b> of blocks is not shown.</li></ul>
+{{M:ext}}
+{{Q:block}}
+{{Q:lost}}
+<h3 id="esc">Escaping</h3>
+<p>In Flask, templates that end in <code>.html</code> turn <code>&lt;</code> into <code>&amp;lt;</code>. So the name <code>&lt;script&gt;...</code> is shown as text and not run. With <code>|safe</code> you switch this off. Do that only for text you have written yourself. Careful: plain Jinja2, as above, does <b>not</b> escape unless you say <code>autoescape=True</code>.</p>
+{{M:esc}}
+{{Q:esc}}
+<adv><h3 id="ssti">Never build the template from input</h3><p><code>render_template_string("Hello " + name)</code> is dangerous. If the name is <code>{{ 7*7 }}</code>, the page says "Hello 49": the visitor runs code on your server, and can go much further than sums. This is server-side template injection. Pass input as a <b>value</b>: <code>render_template_string("Hello {{ n }}", n=name)</code>.</p></adv>
+</section>
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-t3"><h4>Templates on paper</h4><p class="hint">Follow loop and condition round by round.</p><div class="body"></div></div>
+<h3 id="p-list">Write a template</h3>
+<p>Given is <code>marks = {'Asha': 81, 'Ben': 38}</code>. Print one <code>li</code> for each person, with "pass" from 40 on and "again" below.</p>
+<details class="more"><summary>Solution</summary><pre data-py><code>t = Template("{% for n, m in marks.items() %}&lt;li&gt;{{ n }}: {{ 'pass' if m &gt;= 40 else 'again' }}&lt;/li&gt;{% endfor %}")
+print(t.render(marks={'Asha': 81, 'Ben': 38}))</code></pre>
+<pre class="out"><code>&lt;li&gt;Asha: pass&lt;/li&gt;&lt;li&gt;Ben: again&lt;/li&gt;</code></pre></details>
+{{Q:p_list}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Why templates, and not strings in Python?</summary><p>"HTML and logic stay apart, a designer can work on the page, frames are shared by inheritance, and values are escaped automatically."</p></details>
+<details class="more"><summary>How much logic may a template have?</summary><p>"Loops and simple conditions for the display. As soon as it calculates or asks the database, I move it into Python."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

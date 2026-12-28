@@ -1,0 +1,4 @@
+const mem={pers:'Memory forgets, disk keeps.',key:'Unique, never empty, never changed.',card:'The key goes to the many side.',er:'The sign beside a box counts that box.'};
+module.exports={mem,sheet:[['Tables',[['Primary key','each table','\\text{unique, not empty}','key','key'],['Foreign key','points to a key','\\text{must exist}','key','key'],['One to many','key on the many side','\\texttt{book.author\\_id}','card','card'],['Many to many','third table','\\texttt{(student\\_id, course\\_id)}','card','card'],['Crow\'s foot','ends of the line','\\text{bar: 1, circle: 0, foot: many}','er','er']]]],
+mistakes:['Putting the foreign key on the one side.','Reading the sign at the wrong end of the line.','Lists with commas in one cell.','A key that can change.'],
+map:['Tables',[['l','Keep','keep',[['memory, disk','pers'],['keys','key']]],['r','Relations','rel',[['three kinds','card'],['ER diagram','er']]],['l','Practice','practice',[['a clinic','p-clinic']]]]]};

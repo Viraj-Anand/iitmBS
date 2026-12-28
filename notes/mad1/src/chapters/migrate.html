@@ -1,0 +1,128 @@
+<!-- Out of syllabus. Sources: Flask documentation (application factories, blueprints), Alembic and Flask-Migrate documentation. Examples own, run. -->
+<section id="fac">
+<h2>Order in a growing app</h2>
+<h3 id="cf">A function that builds the app</h3>
+<p>One file with 40 routes is hard to read. And if models import <code>app</code> and <code>app.py</code> imports the models, you get a <b>circular import</b>. The cure: a function builds the app, and extensions are created without it.</p>
+<pre data-py><code>from flask import Flask, Blueprint, url_for
+from flask_sqlalchemy import SQLAlchemy
+db = SQLAlchemy()                                    # extensions.py: no app yet
+
+class Note(db.Model):                                # models.py
+    id = db.Column(db.Integer, primary_key=True)
+    text = db.Column(db.String, nullable=False)
+
+notes = Blueprint('notes', __name__, url_prefix='/notes')     # notes/routes.py
+@notes.route('/')
+def index(): return {'n': Note.query.count()}
+
+admin = Blueprint('admin', __name__, url_prefix='/admin')     # admin/routes.py
+@admin.route('/')
+def index(): return 'admin'
+
+def create_app(**settings):                          # __init__.py
+    app = Flask(__name__)
+    app.config.update(SQLALCHEMY_DATABASE_URI='sqlite:///:memory:', **settings)
+    db.init_app(app)
+    app.register_blueprint(notes)
+    app.register_blueprint(admin)
+    return app
+
+one, two = create_app(), create_app(TESTING=True)
+with one.app_context(): db.create_all(); db.session.add(Note(text='x')); db.session.commit()
+with two.app_context(): db.create_all()
+print(one.test_client().get('/notes/').get_json(), two.test_client().get('/notes/').get_json(), two.testing)
+with one.test_request_context(): print(url_for('notes.index'), url_for('admin.index'))</code></pre>
+<pre class="out"><code>{'n': 1} {'n': 0} True
+/notes/ /admin/</code></pre>
+<ul><li>A <b>blueprint</b> is a set of routes that can be hung into an app, with a prefix. Both have a function <code>index</code>, because the name is now <code>notes.index</code>.</li><li><code>init_app</code> joins extension and app later.</li><li>Tests build their own app with their own settings, as many as they like.</li><li>Inside a function use <code>current_app</code> instead of importing <code>app</code>.</li></ul>
+<pre><code>shop/
+  __init__.py     create_app
+  extensions.py   db, login
+  models.py
+  notes/          routes.py, templates/
+  admin/          routes.py, templates/
+migrations/
+tests/
+config.py</code></pre>
+{{M:cf}}
+{{Q:url}}
+{{Q:circ}}
+</section>
+<section id="mig">
+<h2>Changing a table that is full</h2>
+<h3 id="ver">Migrations</h3>
+<p><code>create_all()</code> never changes an existing table, and deleting it is no choice when customers are in it. A <b>migration</b> is a small file with two functions: <code>upgrade</code> does the change, <code>downgrade</code> takes it back. It lies in Git, so every machine makes the same steps in the same order.</p>
+<pre><code>flask db init                      # once: makes the folder migrations
+flask db migrate -m "add colour"   # compares models and database, writes a file
+# read the file!
+flask db upgrade                   # carries it out
+flask db downgrade                 # one step back</code></pre>
+<p>The database remembers in a table which step it has reached. The idea in 15 lines:</p>
+<pre data-py><code>import sqlite3
+steps = [
+  "CREATE TABLE cup (id INTEGER PRIMARY KEY, name TEXT)",
+  "ALTER TABLE cup ADD COLUMN ml INTEGER DEFAULT 200",
+  "ALTER TABLE cup RENAME COLUMN name TO title",
+]
+def upgrade(con):
+    now = con.execute('PRAGMA user_version').fetchone()[0]
+    for i, sql in enumerate(steps[now:], now + 1):
+        con.execute(sql); con.execute(f'PRAGMA user_version = {i}')
+        print('step', i, end='; ')
+    print('at', max(now, len(steps)))
+
+con = sqlite3.connect(':memory:')
+con.execute(steps[0]); con.execute('PRAGMA user_version = 1')
+con.execute("INSERT INTO cup (name) VALUES ('blue')")
+upgrade(con); upgrade(con)
+print(con.execute('SELECT * FROM cup').fetchall())</code></pre>
+<pre class="out"><code>step 2; step 3; at 3
+at 3
+[(1, 'blue', 200)]</code></pre>
+<div class="warn">Read the generated file. A renamed column looks to the tool like "delete one, add another", and the data would be gone.</div>
+<div class="demo" id="d-mig"><h4>Three machines</h4><p class="hint">Write migrations and carry them out. Who is behind?</p><div class="body"></div></div>
+{{M:ver}}
+{{Q:all}}
+{{Q:rename}}
+<h3 id="zero">Without stopping</h3>
+<p>While the new version is rolled out, old and new code run side by side. So change in two steps: <b>expand</b>, then <b>contract</b>. To rename a column: add the new one, write into both, copy the old values, read only the new one, and drop the old one in a later version. At each moment, old and new code work.</p>
+{{M:zero}}
+{{Q:zero}}
+</section>
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-null">A new column that must not be empty</h3>
+<p>The table <code>user</code> has 50 000 rows. You add <code>phone</code> with <code>nullable=False</code>. The migration fails. Why, and how does it work?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>The old rows would have no value, and that is forbidden.</li><li>Add the column as nullable.</li><li>Fill the old rows, or ask the users at their next login.</li><li>In a second migration set NOT NULL. Or give a <code>server_default</code>, if there is a sensible one.</li></ol></details>
+{{Q:p_null}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>What is a blueprint for?</summary><p>"It groups routes, templates and static files of one part of the app. I can give it a prefix, test it alone, and several people work without stepping on each other's toes."</p></details>
+<details class="more"><summary>How do you change a database schema in production?</summary><p>"With migrations in Git, tried on a copy of the real data, with a backup before. Changes that old code cannot stand are split into two releases."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

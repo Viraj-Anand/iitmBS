@@ -1,0 +1,102 @@
+<!-- Sources: lectures 6.1 to 6.3, slides week 6 (REST, constraints, idempotent, CRUD, encodings); Fielding 2000, RFC 9110. Examples own. -->
+<section id="why">
+<h2>Rules for the web</h2>
+<h3 id="six">REST in six conditions</h3>
+<p>Programs talk to servers too: phone apps, other servers, scripts. They need no pages, but data. <b>REST</b> (representational state transfer, Roy Fielding, 2000) is a style for that. It is no protocol and no library.</p>
+<div class="scroll"><table><thead><tr><th>Condition</th><th>Means</th></tr></thead><tbody>
+<tr><td>client and server</td><td>separate, each can change alone</td></tr><tr><td><b>stateless</b></td><td>each request brings all that is needed, the server keeps no memory of the talk</td></tr><tr><td>cacheable</td><td>answers say whether they may be stored</td></tr><tr><td>layered</td><td>the client does not know whether a proxy or load balancer stands between</td></tr><tr><td>uniform interface</td><td>things have addresses, and the same few methods work for all</td></tr><tr><td>code on demand</td><td>optional: the server may send code, for example JavaScript</td></tr></tbody></table></div>
+<p>Stateless does not mean that the server stores no data. Notes stay in the database. It means that it does not remember <b>where you are</b> in the conversation. So any of ten servers can answer your next request.</p>
+{{M:six}}
+{{Q:state}}
+{{Q:layer}}
+<h3 id="res">Resources</h3>
+<p>A <b>resource</b> is a thing with an address. The address names the thing, the method says what to do. So use nouns: <code>GET /books/5</code>, not <code>/getBook?id=5</code>. What travels is a <b>representation</b>, mostly JSON, sometimes HTML or XML of the same thing.</p>
+<div class="demo" id="d-rest"><h4>Find the request</h4><p class="hint">Put method and address together.</p><div class="body"></div></div>
+{{M:res}}
+{{Q:noun}}
+</section>
+<section id="idem">
+<h2>Doing it twice</h2>
+<h3 id="idp">Safe and idempotent</h3>
+<p>The network drops, and the client does not know whether the request arrived. May it try again?</p>
+<ul><li><b>Safe</b>: changes nothing. GET, HEAD.</li><li><b>Idempotent</b>: doing it twice has the same effect as doing it once. All safe methods, and PUT and DELETE.</li></ul>
+<div class="scroll"><table><thead><tr><th>Method</th><th>Safe</th><th>Idempotent</th><th>Twice</th></tr></thead><tbody><tr><td>GET</td><td>yes</td><td>yes</td><td>same page</td></tr><tr><td>PUT</td><td>no</td><td>yes</td><td>price is 30, and again 30</td></tr><tr><td>DELETE</td><td>no</td><td>yes</td><td>gone, and still gone</td></tr><tr><td>POST</td><td>no</td><td>no</td><td>two orders</td></tr><tr><td>PATCH</td><td>no</td><td>not guaranteed</td><td>"add 5" gives 10</td></tr></tbody></table></div>
+<p>The second DELETE may answer 404. It is idempotent all the same, because the <b>state of the server</b> counts, not the code.</p>
+<pre data-py><code>store = {}
+def put(id, body): store[id] = body
+def post(body): store[len(store) + 1] = body
+def delete(id): store.pop(id, None)
+for _ in range(3): put(1, 'tea')
+print(store)
+for _ in range(3): post('tea')
+print(store)
+for _ in range(3): delete(4)
+print(store)</code></pre>
+<pre class="out"><code>{1: 'tea'}
+{1: 'tea', 2: 'tea', 3: 'tea', 4: 'tea'}
+{1: 'tea', 2: 'tea', 3: 'tea'}</code></pre>
+{{M:idp}}
+{{Q:which}}
+{{Q:count}}
+{{Q:patch}}
+<h3 id="codes">Which code for what?</h3>
+<div class="scroll"><table><thead><tr><th>Situation</th><th>Code</th></tr></thead><tbody><tr><td>read, changed</td><td>200</td></tr><tr><td>created</td><td>201, with a <code>Location</code> header</td></tr><tr><td>done, nothing to say</td><td>204, no body</td></tr><tr><td>input is broken or incomplete</td><td>400</td></tr><tr><td>not logged in, not allowed</td><td>401, 403</td></tr><tr><td>no such thing</td><td>404</td></tr><tr><td>clashes, for example the name is taken</td><td>409</td></tr></tbody></table></div>
+<p>Never send 200 with <code>{"error": "..."}</code>. Programs look at the code first.</p>
+{{M:codes}}
+{{Q:made}}
+</section>
+<section id="fmt">
+<h2>How data travel</h2>
+<h3 id="json">JSON</h3>
+<pre data-py><code>import json
+order = {'id': 7, 'items': ['tea', 'cup'], 'paid': True, 'note': None}
+text = json.dumps(order)
+print(text, type(text).__name__)
+print(json.loads(text)['items'][1])
+print(json.loads(json.dumps({1: 'a', 'b': (2, 3)})))</code></pre>
+<pre class="out"><code>{"id": 7, "items": ["tea", "cup"], "paid": true, "note": null} str
+cup
+{'1': 'a', 'b': [2, 3]}</code></pre>
+<p>JSON knows objects, lists, text, numbers, <code>true</code>, <code>false</code> and <code>null</code>. Keys are always text in double quotation marks. So the key 1 comes back as <code>'1'</code>, and a tuple as a list. A date has to be sent as text.</p>
+<p>The header <code>Content-Type</code> says what I send, <code>Accept</code> says what I would like to get.</p>
+{{M:json}}
+{{Q:key}}
+<adv><h3 id="level">How RESTful is it?</h3><p>The Richardson model has four levels. 0: one address, everything by POST. 1: an address for each thing. 2: methods and codes used correctly. 3: answers contain links to the next steps, so that the client need not build addresses (HATEOAS). Most APIs that call themselves REST stop at level 2, and that is fine.</p></adv>
+</section>
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-lib">An API for a library</h3>
+<p>Books, members, loans. A member borrows and returns books. Write the most important requests.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li><code>GET /books?author=tagore</code> searches, <code>GET /books/12</code> shows one.</li><li>Borrowing creates a thing, the loan: <code>POST /loans</code> with <code>{"book": 12, "member": 3}</code>, answer 201.</li><li>If the book is already lent: 409.</li><li>Returning: <code>PATCH /loans/88</code> with <code>{"returned": "2026-05-02"}</code>. The loan stays, for the history.</li><li><code>GET /members/3/loans</code> lists the loans of one member.</li></ol></details>
+{{Q:p_lib}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>PUT or PATCH?</summary><p>"PUT sends the whole thing and replaces it, missing fields are lost. PATCH sends only what changes. PUT can be repeated safely, PATCH only if it sets values and does not add to them."</p></details>
+<details class="more"><summary>A payment request times out. What does the client do?</summary><p>"A plain repeat could charge twice. So the client sends an idempotency key with the request, a random text. If the server has seen it, it returns the first result instead of paying again."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

@@ -1,0 +1,106 @@
+<!-- Sources: lectures 2.3, 2.4, slides week 2 (markup, HTML, DOM). Lists, forms and nesting as asked in past papers. Examples own. -->
+<section id="mark">
+<h2>Marking up text</h2>
+<h3 id="sem">Say what it is, not how it looks</h3>
+<p>Markup adds signs to a text that are not part of the text. There are three kinds:</p>
+<div class="scroll"><table><thead><tr><th>Kind</th><th>Says</th><th>Example</th></tr></thead><tbody><tr><td>presentational</td><td>how it looks</td><td>bold in a word processor, <code>&lt;b&gt;</code></td></tr><tr><td>procedural</td><td>what to do, step by step</td><td>"go down 2 cm, take font 14"</td></tr><tr><td>descriptive, semantic</td><td>what it is</td><td><code>&lt;h1&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;strong&gt;</code></td></tr></tbody></table></div>
+<p>HTML should be semantic. A screen reader can jump from heading to heading only if they are headings, and not just large bold text. The look is the job of CSS.</p>
+{{M:sem}}
+{{Q:sem}}
+<h3 id="doc">The skeleton</h3>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;Shown in the tab&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Shown on the page&lt;/h1&gt;
+  &lt;p&gt;A &lt;em&gt;short&lt;/em&gt; text.&lt;/p&gt;
+  &lt;img src="cup.jpg" alt="A cup of tea"&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>An <b>element</b> is the opening tag, the content and the closing tag. <b>Attributes</b> stand in the opening tag. Some elements have no content and no closing tag: <code>img</code>, <code>br</code>, <code>input</code>, <code>meta</code>, <code>link</code>. Elements must nest: <code>&lt;b&gt;&lt;i&gt;x&lt;/i&gt;&lt;/b&gt;</code>, never crossed.</p>
+<p>Several spaces and line breaks in the code become <b>one</b> space on the page. For a new line you need <code>&lt;br&gt;</code> or a new paragraph.</p>
+{{M:doc}}
+{{Q:title}}
+{{Q:space}}
+</section>
+<section id="often">
+<h2>Lists, links, tables</h2>
+<h3 id="list">Lists that count</h3>
+<pre><code>&lt;ol type="A" start="3"&gt;
+  &lt;li&gt;Milk&lt;/li&gt;
+  &lt;li&gt;Bread
+    &lt;ol&gt;&lt;li&gt;white&lt;/li&gt;&lt;li&gt;brown&lt;/li&gt;&lt;/ol&gt;
+  &lt;/li&gt;
+  &lt;li value="9"&gt;Tea&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+<p>Milk is C, Bread is D, white and brown are <b>1</b> and <b>2</b>, Tea is I. The inner list does not take over the <code>type</code>. The types are <code>1 A a I i</code>, and <code>reversed</code> counts down. <code>ul</code> makes dots.</p>
+<h3 id="link">Links and tables</h3>
+<ul><li><code>href="/about"</code> starts at the root of the site, <code>href="about"</code> beside the present page, <code>href="#top"</code> jumps to the element with <code>id="top"</code>.</li><li>In a table <code>tr</code> is a row, <code>td</code> a cell, <code>th</code> a heading. <code>colspan="2"</code> makes a cell two columns wide, <code>rowspan="2"</code> two rows high.</li></ul>
+<div class="demo" id="d-html"><h4>Your first page</h4><p class="hint">Change the code and press Run.</p><div class="body"></div></div>
+{{M:list}}
+{{Q:ol}}
+{{Q:href}}
+{{Q:span}}
+</section>
+<section id="form">
+<h2>Forms</h2>
+<h3 id="inp">What is sent?</h3>
+<pre><code>&lt;form action="/order" method="post"&gt;
+  &lt;label&gt;Name &lt;input name="who" required&gt;&lt;/label&gt;
+  &lt;input type="radio" name="size" value="s"&gt; small
+  &lt;input type="radio" name="size" value="l" checked&gt; large
+  &lt;input type="checkbox" name="extra" value="milk"&gt; milk
+  &lt;button&gt;Order&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+<ul><li>Sent are pairs <code>name=value</code>. A field <b>without a name</b> is never sent.</li><li>Radio buttons with the <b>same name</b> form a group: only one can be chosen. With different names all can be on.</li><li>A checkbox that is not ticked sends nothing at all.</li><li><code>method</code> is GET if you leave it out. Then the pairs go into the address: <code>/order?who=Asha&amp;size=l</code>.</li><li>A <code>button</code> inside a form submits it, unless it has <code>type="button"</code>.</li></ul>
+<p>The browser can check simple things itself: <code>required</code>, <code>type="email"</code>, <code>type="number" min="1" max="9"</code>, <code>maxlength</code>, <code>pattern="[A-Z]{3}[0-9]{2}"</code>. <code>placeholder</code> only shows a grey hint in the empty field, it is no value.</p>
+{{M:inp}}
+{{Q:noname}}
+{{Q:radio}}
+{{Q:query}}
+{{Q:ph}}
+<adv><h3 id="acc">Why every field needs a label</h3><p>A <code>label</code> is more than text. A click on it moves into the field, and a screen reader reads it aloud. Either put the field inside, or join them with <code>for="x"</code> and <code>id="x"</code>. A placeholder does not replace it: it vanishes as soon as you type.</p></adv>
+</section>
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does the browser show?</h3>
+<div class="demo" id="d-l1"><h4>Be the browser</h4><p class="hint">Decide first. After the right answer you see the page.</p><div class="body"></div></div>
+<h3 id="p-form">What arrives?</h3>
+<p>A form with <code>action="/find"</code> has no <code>method</code>. The fields: <code>name="q"</code> with "red tea", a checkbox <code>name="new" value="1"</code> that is not ticked, and a text field without a name with "abc". Which address does the browser open?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>No method: GET, so the pairs go into the address.</li><li>The checkbox sends nothing, the field without a name neither.</li><li>A space becomes +: <code>/find?q=red+tea</code>.</li></ol></details>
+{{Q:p_form}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Why use nav, main and article instead of div?</summary><p>"They say what the part is. Screen readers can jump there, search engines understand the page, and the code reads more easily. For pure grouping without meaning, div is fine."</p></details>
+<details class="more"><summary>What is the difference between id and class?</summary><p>"An id stands once per page, for one element: a jump target, a label, a script. A class can be on many elements, and one element can have several."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

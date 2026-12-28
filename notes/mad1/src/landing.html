@@ -1,0 +1,35 @@
+<body class="land">
+<a class="skip" href="#content">Skip to the page</a>
+{{GLYPHS}}
+<header class="top"><nav aria-label="Shortcuts">{{LINKS}}</nav><button type="button" id="theme"></button></header>
+<main id="content">
+<div class="hero">
+<div class="l-in a-head"><h1>{{SITE}}</h1><p class="l-lead">{{INTRO}}</p>
+<p class="ctl l-go"><a class="btn" id="go" href="{{FIRST}}">Start the first chapter</a><a class="btn quiet" href="#chapters">See the weeks</a></p><p class="stop" id="stop" hidden></p></div>
+<section class="a-stage l-in" aria-labelledby="aq">
+<div class="a-ask"><h2 id="aq">Send a request, then break something</h2><div id="arq" role="group" aria-label="Requests"></div></div>
+<div class="a-line" id="al"><span id="adot" aria-hidden="true"></span>
+<div class="a-st a-br" data-s="0"><h3>Browser</h3><p class="a-adr" id="au"></p><div id="ap"></div></div>
+<div class="a-st" data-s="1"><h3>Route</h3><pre></pre><button type="button" aria-pressed="false">Delete the route</button></div>
+<div class="a-st" data-s="2"><h3>Database</h3><pre></pre><button type="button" aria-pressed="false">Drop the table</button></div>
+<div class="a-st" data-s="3"><h3>Template</h3><pre></pre><button type="button" aria-pressed="false">Rename the file</button></div></div>
+<p class="l-say" id="aw" role="status"></p>
+</section>
+</div>
+<section class="pic" aria-labelledby="pt"><h2 id="pt">An app, layer by layer</h2>
+<ol class="a-slab"><li style="--i:0"><h3>What people see</h3><p><a href="html.html" data-c="html">HTML and forms</a><a href="css.html" data-c="css">CSS: which rule wins</a><a href="dom.html" data-c="dom">The browser and JavaScript</a><a href="beyond.html" data-c="beyond">Beyond plain HTML</a></p></li>
+<li style="--i:1"><h3>On the way</h3><p><a href="app.html" data-c="app">What an app is made of</a><a href="http.html" data-c="http">HTTP and curl</a><a href="speed.html" data-c="speed">Latency and bandwidth</a><a href="https.html" data-c="https">HTTPS and logging</a><a href="xss.html" data-c="xss">Attacks in the browser</a></p></li>
+<li style="--i:2"><h3>The server</h3><p><a href="flask.html" data-c="flask">First routes</a><a href="mvc.html" data-c="mvc">MVC and good interfaces</a><a href="jinja.html" data-c="jinja">Templates with Jinja2</a><a href="crud.html" data-c="crud">Forms and CRUD</a><a href="valid.html" data-c="valid">Checking input and finding text</a><a href="rest.html" data-c="rest">REST</a><a href="api.html" data-c="api">APIs with Flask-RESTful</a><a href="session.html" data-c="session">Cookies, sessions and login</a></p></li>
+<li style="--i:3"><h3>The data</h3><p><a href="bits.html" data-c="bits">Text as bits</a><a href="tables.html" data-c="tables">Tables, keys and relations</a><a href="sql.html" data-c="sql">SQL</a><a href="orm.html" data-c="orm">Models with SQLAlchemy</a><a href="rel.html" data-c="rel">Relationships and backref</a><a href="memory.html" data-c="memory">Memory, search and indexes</a></p></li>
+<li style="--i:4"><h3>Keeping it alive</h3><p><a href="test.html" data-c="test">Testing</a><a href="pytest.html" data-c="pytest">pytest</a><a href="deploy.html" data-c="deploy">Going live</a><a href="scale.html" data-c="scale">More data, more users, more thieves</a><a href="migrate.html" data-c="migrate">Growing apps</a><a href="run.html" data-c="run">Practice run</a></p></li></ol></section>
+<section id="chapters" aria-labelledby="ct"><div class="ch-h"><h2 id="ct">Week by week</h2>
+<div class="srch"><label for="q" class="vh">Search all topics</label><input type="search" id="q" placeholder="Search all topics" autocomplete="off" spellcheck="false"></div></div>
+<div class="all" id="all" data-n="{{TOTAL}}" hidden></div>
+<div id="res" hidden></div>
+<div id="list">
+{{LIST}}</div></section>
+</main>
+<script>const TOPICS={{TOPICS}};
+{{JS}}</script>
+</body>
+</html>

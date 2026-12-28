@@ -1,0 +1,79 @@
+<!-- Sources: lectures 3.1 to 3.7, 5.1, 5.4, slides weeks 3 and 5 (MVC, heuristics, wireframes, WCAG principles); Nielsen's ten heuristics, WCAG 2. Examples own. -->
+<section id="mvc">
+<h2>Model, view, controller</h2>
+<h3 id="roles">Three jobs</h3>
+<p>MVC is a <b>design pattern</b>: a proven way to divide the work, not a library. It comes from Smalltalk, around 1979.</p>
+<div class="scroll"><table><thead><tr><th>Part</th><th>Job</th><th>In a Flask app</th></tr></thead><tbody><tr><td><b>Model</b></td><td>the data and their rules</td><td>SQLAlchemy classes</td></tr><tr><td><b>View</b></td><td>what the user sees and uses</td><td>Jinja2 templates</td></tr><tr><td><b>Controller</b></td><td>takes the action, asks the model, chooses the view</td><td>functions with a route</td></tr></tbody></table></div>
+<p>A user sends a form. The way is: <b>view → controller → model → view</b>. The form stands in the view, the controller receives it, changes the model, and shows a view again.</p>
+<div class="demo" id="d-mvc"><h4>Whose job is it?</h4><p class="hint">Sort each line of code.</p><div class="body"></div></div>
+<p>The use: a new design touches only templates. Another database touches only models. And the same model can serve a web page and a phone app.</p>
+{{M:roles}}
+{{Q:flow}}
+{{Q:whose}}
+<h3 id="act">Actions and controllers</h3>
+<p>An <b>action</b> is one thing the user can do: show the list, save a note. A controller groups the actions that belong together, for example all for notes. Keep it thin: rules such as "a title has at most 80 characters" belong in the model, so that every way into the app keeps them.</p>
+{{M:act}}
+{{Q:rule}}
+</section>
+<section id="ui">
+<h2>Views for people</h2>
+<h3 id="heur">Usability heuristics</h3>
+<p>Jakob Nielsen's ten rules of thumb, in short:</p>
+<div class="scroll"><table><thead><tr><th>Rule</th><th>Example</th></tr></thead><tbody>
+<tr><td>show what is going on</td><td>"Uploading, 60%"</td></tr><tr><td>speak the user's language</td><td>"Address not found" instead of "Error 0x80"</td></tr><tr><td>give a way back</td><td>Undo, Cancel</td></tr><tr><td>be consistent</td><td>Save is always at the same place</td></tr><tr><td>prevent errors</td><td>a calendar instead of free text for a date</td></tr><tr><td>recognise, do not recall</td><td>show the last searches</td></tr><tr><td>shortcuts for experts</td><td>Ctrl+S</td></tr><tr><td>nothing superfluous</td><td>five fields instead of twenty</td></tr><tr><td>help with errors</td><td>say what is wrong and how to repair it</td></tr><tr><td>help and documentation</td><td>short, at the place where it is needed</td></tr></tbody></table></div>
+{{M:heur}}
+{{Q:undo}}
+{{Q:recall}}
+<h3 id="wire">From sketch to page</h3>
+<p>First understand the users and their tasks. Then a <b>wireframe</b>: boxes and labels without colours. It is cheap to change, and people talk about the order of things instead of the shade of blue. Then a prototype to click, tests with real users, and only then code.</p>
+{{M:wire}}
+{{Q:wire}}
+</section>
+<section id="acc">
+<h2>For everyone</h2>
+<h3 id="wcag">Accessibility: four principles</h3>
+<p>The WCAG, the guidelines of the W3C, ask four questions. Can everyone ...</p>
+<ul><li><b>perceive</b> it? Text for pictures (<code>alt</code>), captions, enough contrast, not only colour.</li><li><b>operate</b> it? Everything also with the keyboard, enough time, nothing that flashes quickly.</li><li><b>understand</b> it? Plain language, the same behaviour everywhere, clear errors.</li><li>Is it <b>robust</b>? Clean HTML that old browsers and screen readers can read.</li></ul>
+<p>Sun on the screen, a broken arm, a loud train: accessible pages help everybody at some time.</p>
+{{M:wcag}}
+{{Q:alt}}
+{{Q:princ}}
+<adv><h3 id="contrast">Contrast in numbers</h3><p>From two colours you calculate their relative luminance $L$ between 0 and 1. The contrast is $(L_1+0.05)/(L_2+0.05)$, the lighter one on top. Black on white has 21. Level AA asks for at least 4.5 for normal text and 3 for large text. Light grey <code>#aaa</code> on white has only 2.3.</p></adv>
+</section>
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-bad">Repair a page</h3>
+<p>After "Delete" a page shows only "Err 17". There is no question before, and no way back. The button is a red picture without text. What breaks which rule, and how would you repair it?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>"Err 17": language of the user, help with errors. Better: "The note could not be deleted, you are offline. Try again."</li><li>No way back: offer Undo for some seconds, that is better than one more question.</li><li>Picture without text: a screen reader says nothing. Add text or an <code>alt</code>.</li><li>Only red as a sign: some cannot see it. Write "Delete".</li></ol></details>
+{{Q:p_bad}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Explain MVC with an example.</summary><p>"A shop: the model knows products and stock, and that stock cannot go below zero. The template shows a product. The controller takes the click on Buy, asks the model to reserve one, and shows the cart or a message."</p></details>
+<details class="more"><summary>Does Flask force you to use MVC?</summary><p>"No. You can put everything into one function. For anything larger I separate routes, models and templates, because then I can test and change each part alone."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

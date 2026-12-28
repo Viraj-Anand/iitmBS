@@ -1,0 +1,146 @@
+<!-- Sources: lecture 10.5, slides week 10, screencast pytest (fixtures, scope, markers, conftest); pytest documentation. All results run with pytest 9. Examples own. -->
+<section id="first">
+<h2>The first test</h2>
+<h3 id="ass">Functions with assert</h3>
+<pre data-py><code># pytest -q test_price.py
+import pytest
+
+def price(n, child=False):
+    if n &lt; 1: raise ValueError('at least one')
+    return n * (60 if child else 100)
+
+def test_adult(): assert price(2) == 200
+def test_child(): assert price(3, child=True) == 180
+def test_zero():
+    with pytest.raises(ValueError): price(0)
+def test_group(): assert price(10) == 900
+def helper(): assert False</code></pre>
+<pre class="out"><code>1 failed, 3 passed</code></pre>
+<p>pytest collects by <b>name</b>: files <code>test_*.py</code> or <code>*_test.py</code>, in them functions <code>test_*</code> and classes <code>Test*</code>. <code>helper</code> is never run. If an <code>assert</code> is false, the test fails, and pytest shows both sides: <code>assert 1000 == 900</code>. The other tests go on.</p>
+<div class="scroll"><table><thead><tr><th>Sign with -v</th><th>Short</th><th>Means</th></tr></thead><tbody><tr><td>PASSED</td><td><code>.</code></td><td>fine</td></tr><tr><td>FAILED</td><td><code>F</code></td><td>an assert was false, or the test raised an error</td></tr><tr><td>ERROR</td><td><code>E</code></td><td>a fixture failed before or after the test</td></tr><tr><td>SKIPPED</td><td><code>s</code></td><td>left out on purpose</td></tr><tr><td>XFAIL, XPASS</td><td><code>x X</code></td><td>expected to fail: did so, or surprised us</td></tr></tbody></table></div>
+<p>Useful options: <code>-v</code> one line for each test, <code>-k word</code> only names with this word, <code>-x</code> stop at the first failure, <code>-s</code> show what is printed, <code>file.py::test_x</code> only this one.</p>
+{{M:ass}}
+{{Q:collect}}
+{{Q:raises}}
+</section>
+<section id="fix">
+<h2>Fixtures</h2>
+<h3 id="fx">Prepared things</h3>
+<p>Many tests need the same preparation. A <b>fixture</b> is a function that prepares it. A test asks for it by writing its name as a <b>parameter</b>.</p>
+<pre data-py><code># pytest -q test_cart.py
+import pytest
+
+@pytest.fixture
+def cart():
+    c = ['tea']          # prepare
+    yield c              # hand over, the test runs now
+    c.clear()            # tidy up, also after a failure
+
+def test_add(cart):
+    cart.append('cup')
+    assert len(cart) == 2
+def test_again(cart):
+    assert cart == ['tea']</code></pre>
+<pre class="out"><code>2 passed</code></pre>
+<p>Both pass: each test gets a <b>fresh</b> cart. That is the scope <code>function</code>, the default. With <code>scope='module'</code> it is made once per file, with <code>'session'</code> once for the whole run. Then the second test above would find two things and fail.</p>
+<div class="demo" id="d-fix"><h4>Watch pytest at work</h4><p class="hint">Choose the scope, and go step by step.</p><div class="body"></div></div>
+<p>Fixtures can use other fixtures. Put them into <code>conftest.py</code>, and all test files in the folder know them without import. Some come with pytest: <code>tmp_path</code> (an empty folder), <code>capsys</code> (what was printed), <code>monkeypatch</code> (replace something for one test).</p>
+{{M:fx}}
+{{Q:fresh}}
+{{Q:scope}}
+{{Q:yield}}
+</section>
+<section id="mark">
+<h2>Marks</h2>
+<h3 id="mk">Sort, skip, repeat</h3>
+<pre data-py><code># pytest -q -m "not slow" test_mark.py
+import pytest
+
+@pytest.mark.slow
+def test_big(): assert sum(range(10**6)) &gt; 0
+
+@pytest.mark.skip(reason='no printer here')
+def test_print(): assert False
+
+@pytest.mark.xfail
+def test_known_bug(): assert round(2&#46;675, 2) == 2&#46;68
+
+@pytest.mark.parametrize('n, want', [(1, 'odd'), (4, 'even'), (0, 'even')])
+def test_kind(n, want):
+    assert ('odd' if n % 2 else 'even') == want</code></pre>
+<pre class="out"><code>3 passed, 1 skipped, 1 deselected, 1 xfailed, 1 warning</code></pre>
+<ul><li><code>-m slow</code> runs only tests with this mark, <code>-m "not slow"</code> all others (deselected).</li><li><code>parametrize</code> makes one test from each line: here three.</li><li>Register your own marks in <code>pytest.ini</code>, otherwise pytest warns about a possible typing error.</li></ul>
+{{M:mk}}
+{{Q:param}}
+{{Q:cross}}
+{{Q:msel}}
+<h3 id="fl">Testing a Flask app</h3>
+<pre data-py><code># pytest -q test_web.py
+import pytest
+from flask import Flask, request
+
+def create_app():
+    app = Flask(__name__); notes = []
+    @app.route('/notes', methods=['GET', 'POST'])
+    def n():
+        if request.method == 'POST':
+            if not request.form.get('t'): return 'empty', 400
+            notes.append(request.form['t']); return 'ok', 201
+        return {'notes': notes}
+    return app
+
+@pytest.fixture
+def web():
+    app = create_app(); app.testing = True
+    return app.test_client()
+
+def test_start(web): assert web.get('/notes').get_json() == {'notes': []}
+def test_save(web):
+    assert web.post('/notes', data={'t': 'tea'}).status_code == 201
+    assert web.get('/notes').get_json()['notes'] == ['tea']
+def test_empty(web): assert web.post('/notes').status_code == 400</code></pre>
+<pre class="out"><code>3 passed</code></pre>
+<p>Each test gets a new app with empty data, because a function builds it. For a database use <code>sqlite:///:memory:</code> in the same way. Never test against the real one.</p>
+{{M:fl}}
+{{Q:why}}
+<adv><h3 id="mock">Standing in for others</h3><p>A test should not send real mails or ask a real payment service. Replace the function for this one test: <code>monkeypatch.setattr('shop.mail.send', lambda to, text: sent.append(to))</code>. Replace it <b>where it is used</b>: if <code>orders.py</code> says <code>from mail import send</code>, patch <code>orders.send</code>. Too many stand-ins are dangerous: then you only test your own ideas about the others.</p></adv>
+</section>
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does pytest report?</h3>
+<div class="demo" id="d-t14"><h4>Count the results</h4><p class="hint">Which tests are collected, and what happens to each?</p><div class="body"></div></div>
+<h3 id="p-count">How many tests?</h3>
+<p>A file has <code>test_a</code>, <code>test_b</code> with a parametrize of 5 cases, <code>check_c</code>, and a class <code>TestX</code> with <code>test_d</code> and <code>helper</code>. How many tests are run?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li><code>test_a</code>: 1.</li><li><code>test_b</code>: 5.</li><li><code>check_c</code> and <code>helper</code>: the names do not fit.</li><li><code>TestX.test_d</code>: 1. Together 7.</li></ol></details>
+{{Q:p_count}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>What is a fixture good for?</summary><p>"It prepares what tests need and tidies up afterwards, at one place. The test itself then shows only what it checks. With the scope I decide whether each test gets a fresh one or all share an expensive one."</p></details>
+<details class="more"><summary>When is scope='session' dangerous?</summary><p>"When tests change the thing. Then the order decides whether they pass. I share only what is not changed, for example a started server."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

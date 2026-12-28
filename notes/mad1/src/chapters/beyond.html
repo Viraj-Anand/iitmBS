@@ -1,0 +1,96 @@
+<!-- Sources: lectures 11.1 to 11.5, slides week 11 (custom elements, SGML, XML, XHTML, frameworks, JavaScript in HTML5); WHATWG HTML. Custom element example checked in Chromium. Examples own. -->
+<section id="own">
+<h2>Your own tags</h2>
+<h3 id="ce">Custom elements</h3>
+<p>HTML has a fixed set of tags. What if you need the same small thing on 30 pages, for example a rating with stars? Browsers let you <b>define</b> a tag yourself:</p>
+<pre><code>class TeaRating extends HTMLElement {
+  connectedCallback() {                       // when it is put on the page
+    const n = Number(this.getAttribute('value'));
+    this.textContent = '★'.repeat(n) + '☆'.repeat(5 - n);
+  }
+}
+customElements.define('tea-rating', TeaRating);</code></pre>
+<pre><code>&lt;tea-rating value="4"&gt;&lt;/tea-rating&gt;</code></pre>
+<ul><li>The name <b>must contain a hyphen</b>. So it can never clash with a future tag of HTML.</li><li>It needs a closing tag, <code>&lt;tea-rating/&gt;</code> does not work.</li><li>An unknown tag is no error. It behaves like an empty <code>span</code>, until it is defined.</li><li>With <code>static observedAttributes = ['value']</code> and <code>attributeChangedCallback</code> it reacts to changes.</li></ul>
+<p>Together with the <b>shadow DOM</b> (its own hidden tree, styles from outside do not get in) and <code>&lt;template&gt;</code> (HTML that is not shown until it is copied) this is called <b>web components</b>.</p>
+<div class="demo" id="d-ce"><h4>Define a tag</h4><p class="hint">Change the class and press Run.</p><div class="body"></div></div>
+{{M:ce}}
+{{Q:name}}
+{{Q:unknown}}
+</section>
+<section id="fw">
+<h2>Why frameworks?</h2>
+<h3 id="state">Page and data drift apart</h3>
+<p>With plain JavaScript you change data <b>and</b> page yourself. The cart gets a third item: update the list, the number at the top, the sum, the button. Forget one, and the page lies. This is the main problem of large pages.</p>
+<p>A framework lets you <b>describe</b> what the page looks like for given data. If the data change, it changes the page. This is called declarative, the other way imperative.</p>
+<div class="scroll"><table><thead><tr><th>Name</th><th>Idea</th></tr></thead><tbody><tr><td>React</td><td>functions return the page as a value, a copy (virtual DOM) is compared and only the differences are applied</td></tr><tr><td>Vue</td><td>templates in HTML, data are watched</td></tr><tr><td>Angular</td><td>complete kit for large teams, TypeScript</td></tr><tr><td>Svelte</td><td>is translated beforehand, little code in the browser</td></tr></tbody></table></div>
+<p>The common parts are <b>components</b>: pieces with their own look, data and behaviour, that can be nested like tags. The price: more code to load, tools for building, and something new to learn every few years. For a page with little interaction, HTML from the server and some lines of script are enough.</p>
+{{M:state}}
+{{Q:decl}}
+{{Q:need}}
+<h3 id="spa">One page for everything</h3>
+<p>A <b>single page application</b> loads one HTML file and then only data. Links are caught by a script, which changes the content and the address. It feels like a program. But the first load is heavier, the back button has to be cared for, and without JavaScript nothing is there. A <b>progressive web app</b> can also be installed and works offline.</p>
+{{M:spa}}
+{{Q:spa}}
+</section>
+<section id="old">
+<h2>Where the angle brackets come from</h2>
+<h3 id="xml">SGML, XML, XHTML, HTML5</h3>
+<div class="scroll"><table><thead><tr><th>Language</th><th>What it is</th></tr></thead><tbody><tr><td>SGML</td><td>1986, a very general rule book for markup languages, large and hard</td></tr><tr><td>HTML</td><td>at first an application of SGML, for documents with links</td></tr><tr><td>XML</td><td>1998, a strict and simple form: you choose the tags, for any data</td></tr><tr><td>XHTML</td><td>HTML written by the rules of XML</td></tr><tr><td>HTML5</td><td>its own rules, which also say exactly how to read <b>faulty</b> pages</td></tr></tbody></table></div>
+<p>XML is unforgiving. Every tag is closed, names care about capitals, attributes stand in quotation marks, there is exactly one root. One mistake, and nothing is shown:</p>
+<pre data-py><code>import xml.etree.ElementTree as ET
+from html.parser import HTMLParser
+def try_xml(s):
+    try: return [e.tag for e in ET.fromstring(s).iter()]
+    except ET.ParseError as e: return 'refused: ' + str(e).split(':')[0]
+for s in ['&lt;a&gt;&lt;b&gt;x&lt;/b&gt;&lt;c/&gt;&lt;/a&gt;', '&lt;a&gt;&lt;b&gt;x&lt;/a&gt;&lt;/b&gt;', '&lt;a&gt;&lt;br&gt;&lt;/a&gt;', '&lt;a&gt;&lt;/a&gt;&lt;b&gt;&lt;/b&gt;']:
+    print(s, '-&gt;', try_xml(s))</code></pre>
+<pre class="out"><code>&lt;a&gt;&lt;b&gt;x&lt;/b&gt;&lt;c/&gt;&lt;/a&gt; -&gt; ['a', 'b', 'c']
+&lt;a&gt;&lt;b&gt;x&lt;/a&gt;&lt;/b&gt; -&gt; refused: mismatched tag
+&lt;a&gt;&lt;br&gt;&lt;/a&gt; -&gt; refused: mismatched tag
+&lt;a&gt;&lt;/a&gt;&lt;b&gt;&lt;/b&gt; -&gt; refused: junk after document element</code></pre>
+<p>XHTML wanted this for the web. It failed, because users do not want an error page for a missing bracket. XML itself lives on: SVG pictures, office files, RSS, many interfaces between companies. For data between programs JSON has mostly taken over.</p>
+{{M:xml}}
+{{Q:well}}
+{{Q:why5}}
+<adv><h3 id="ts">Beyond JavaScript: TypeScript and WebAssembly</h3><p><b>TypeScript</b> adds types: <code>function price(n: number): number</code>. Mistakes are found before the page runs, then it is translated into plain JavaScript. <b>WebAssembly</b> is a compact machine-like code that browsers run almost as fast as a normal program. C, C++ or Rust can be translated into it: games, video editing, even Python in the browser. It does not replace JavaScript, which still handles the page.</p></adv>
+</section>
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What appears?</h3>
+<div class="demo" id="d-l4"><h4>Tags of your own</h4><p class="hint">Decide first. After the right answer you see the page.</p><div class="body"></div></div>
+<h3 id="p-cart">Three places, one number</h3>
+<p>A page shows the number of items in the cart at the top, beside the button and in the list. A script adds an item and changes only the list. How do you avoid this kind of bug without a framework?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Keep the data at one place: <code>let cart = []</code>. The page is never the source.</li><li>Write one function <code>render()</code> that draws all three places from <code>cart</code>.</li><li>Each action changes <code>cart</code> and then calls <code>render()</code>.</li><li>That is already the idea of a framework. It only adds: draw what has changed, and call it by itself.</li></ol></details>
+{{Q:p_cart}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>React or Vue?</summary><p>"Both can build the app. I look at what the team knows, what the existing code uses, and who will maintain it. The difference between them is smaller than the difference between a tidy and an untidy project."</p></details>
+<details class="more"><summary>When would you use no framework at all?</summary><p>"For pages that are mostly read. The server sends HTML, and a few lines add what is missing. It loads faster and still works in five years."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

@@ -1,0 +1,79 @@
+<!-- Sources: lectures 1.1 to 1.6, 12.1; slides week 1. Examples own. -->
+<section id="what">
+<h2>What an app is made of</h2>
+<h3 id="parts">Storage, logic, face</h3>
+<p>Take a mail program. It must keep the mails, find and sort them, and show them. Nearly every app has these three parts:</p>
+<ul><li><b>Storage:</b> the data that must survive a restart.</li><li><b>Computation:</b> what happens to the data.</li><li><b>Presentation:</b> what the user sees and touches.</li></ul>
+<p>The question is always: which part runs where?</p>
+<div class="scroll"><table><thead><tr><th>Kind</th><th>Runs</th><th>Good</th><th>Weak</th></tr></thead><tbody>
+<tr><td>desktop</td><td>on one computer</td><td>fast, works offline, full access to the machine</td><td>one version for each system, updates</td></tr>
+<tr><td>mobile</td><td>on the phone</td><td>camera, location, always there</td><td>small screen, battery, app stores</td></tr>
+<tr><td>web</td><td>partly in the browser, partly on a server</td><td>one version for all, always up to date</td><td>needs the network, less access to the device</td></tr></tbody></table></div>
+{{M:parts}}
+{{Q:web}}
+</section>
+<section id="arch">
+<h2>Who talks to whom?</h2>
+<h3 id="cs">Client and server</h3>
+<p>The <b>server</b> holds the data and waits. A <b>client</b> asks, the server answers. The two words describe <b>roles</b>, not machines. On your laptop the browser, the web server and the database can all run at once. And the same program can be both: a web server is a client of its database.</p>
+<h3 id="p2p">Peer to peer</h3>
+<p>Here all members are equal. Each one asks and answers, as in BitTorrent. No single machine can bring the network down, but it is harder to find things, to update and to trust.</p>
+<div class="demo" id="d-net"><h4>Switch off a machine</h4><p class="hint">Click a machine. Who can still talk to whom?</p><div class="body"></div></div>
+{{M:cs}}
+{{Q:role}}
+{{Q:peer}}
+<h3 id="port">Address and port</h3>
+<p>To reach a server program you need the machine and the door:</p>
+<pre><code>http://127&#46;0&#46;0&#46;1:5000/notes?page=2</code></pre>
+<ul><li><code>http</code>: the protocol</li><li><code>127&#46;0&#46;0&#46;1</code>: the machine. This one is always "myself", also called <code>localhost</code>.</li><li><code>5000</code>: the port. Without a number the browser takes 80 for http and 443 for https.</li><li><code>/notes</code>: the path</li><li><code>?page=2</code>: the query string</li></ul>
+<p>A name like <code>example.org</code> is first turned into an address by <b>DNS</b>, the phone book of the internet. With <code>host='0&#46;0&#46;0&#46;0'</code> a server listens on all network cards of its machine. Then others in the same network can reach it too.</p>
+{{M:port}}
+{{Q:port}}
+{{Q:lan}}
+</section>
+<section id="web">
+<h2>Why the web won</h2>
+<h3 id="hist">From papers to platform</h3>
+<p>Around 1990 Tim Berners-Lee at CERN joined three simple ideas: an address for each document (URL), a language with links (HTML) and a protocol to fetch it (HTTP). At first pages were <b>static</b>: a file on a disk. Then programs behind the server built pages for each request, and later scripts in the browser changed the page without loading it again.</p>
+<p>The web is <b>stateless</b> at heart: each request stands alone, the server forgets you at once. Logins, carts and "page 2" need extra work, as you will see with cookies.</p>
+{{M:hist}}
+{{Q:static}}
+<adv><h3 id="thin">Thin or thick client?</h3><p>If the server builds the whole page, the client is thin: simple devices are enough, search engines see everything, but each click costs a round trip. If the browser gets only data and builds the page itself, the client is thick: smooth, but more code to load and more ways to fail. Many sites mix both: the first page comes finished from the server, later changes arrive as data.</p></adv>
+</section>
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-who">Name the roles</h3>
+<p>A phone shows bus times. It asks a server of the city. That server reads its database, and it asks a weather service for storm warnings. Who is client, who is server?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Phone and city server: the phone is the client.</li><li>City server and database: the city server is the client.</li><li>City server and weather service: again the city server is the client.</li><li>So one program has both roles, depending on whom it talks to.</li></ol></details>
+{{Q:p_who}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Web app or native app?</summary><p>"I ask what it needs from the device and how often it changes. A form or a catalogue is a web app: one version, no installation. For heavy camera work or use without a network I would go native."</p></details>
+<details class="more"><summary>What happens when you type an address and press Enter?</summary><p>"DNS turns the name into an address. The browser opens a connection, for https with an encrypted handshake, and sends a GET request. The server answers with HTML. The browser reads it, fetches styles, scripts and pictures, and draws the page."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

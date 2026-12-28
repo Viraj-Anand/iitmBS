@@ -1,0 +1,73 @@
+<!-- Sources: lectures 4.1 to 4.3, slides week 4 (persistent storage, keys, relations, ER diagrams). Data own. -->
+<section id="keep">
+<h2>Data that survive</h2>
+<h3 id="pers">From memory to disk</h3>
+<p>Variables die with the program. <b>Persistent</b> data are still there after a restart. You could write lists into a file, for example with <code>pickle</code> or as CSV. That works for one program and little data. But who prevents two programs from writing at once? Who finds one row in a million, or stops a mark for a student who does not exist? A <b>database</b> does.</p>
+<div class="scroll"><table><thead><tr><th>Way</th><th>Good for</th><th>Trouble</th></tr></thead><tbody><tr><td>file, CSV</td><td>small data, exchange</td><td>no types, no links, read everything to find one</td></tr><tr><td>spreadsheet</td><td>people who type and look</td><td>copies, hard to use from a program</td></tr><tr><td>relational database</td><td>tables with links and rules</td><td>the form must be planned</td></tr><tr><td>NoSQL</td><td>changing forms, very large amounts</td><td>fewer guarantees</td></tr></tbody></table></div>
+{{M:pers}}
+{{Q:pers}}
+<h3 id="key">Keys</h3>
+<p>Two students can have the same name. So each row needs a value that is <b>unique</b>: the <b>primary key</b>. It is never empty and should never change. A number that counts up is a good choice, a phone number a bad one.</p>
+<p>If a row in one table points to a row in another, it stores the other's key. That is a <b>foreign key</b>.</p>
+<div class="scroll"><table><thead><tr><th colspan="2">student</th><td></td><th colspan="3">loan</th></tr></thead><tbody><tr><td><b>id</b></td><td>name</td><td></td><td><b>id</b></td><td>book</td><td>student_id</td></tr><tr><td>1</td><td>Asha</td><td></td><td>10</td><td>Emma</td><td>2</td></tr><tr><td>2</td><td>Ravi</td><td></td><td>11</td><td>Dune</td><td>2</td></tr><tr><td>3</td><td>Asha</td><td></td><td>12</td><td>Gora</td><td>1</td></tr></tbody></table></div>
+<p>The database can refuse a loan with <code>student_id = 9</code>. This rule is called <b>referential integrity</b>. A key may also consist of several columns: a <b>composite key</b>, such as (student, course) for a mark.</p>
+{{M:key}}
+{{Q:pk}}
+{{Q:fk}}
+</section>
+<section id="rel">
+<h2>How many belong to how many?</h2>
+<h3 id="card">Three kinds of relation</h3>
+<div class="scroll"><table><thead><tr><th>Kind</th><th>Example</th><th>Where does the key go?</th></tr></thead><tbody><tr><td>one to one</td><td>person and passport</td><td>into either table, marked unique</td></tr><tr><td>one to many</td><td>author and books</td><td>into the table on the <b>many</b> side: book gets author_id</td></tr><tr><td>many to many</td><td>students and courses</td><td>into a third table with both keys</td></tr></tbody></table></div>
+<p>Ask twice: how many books can one author have? How many authors can one book have? Only both answers together give the kind. And ask the owner of the data: as soon as books may have two authors, it is many to many.</p>
+<div class="demo" id="d-rel"><h4>Link two tables</h4><p class="hint">Choose the kind of relation, then click a name and a course.</p><div class="body"></div></div>
+{{M:card}}
+{{Q:kind}}
+{{Q:side}}
+{{Q:third}}
+<h3 id="er">Read an ER diagram</h3>
+<p>Boxes are <b>entities</b> (things), lines are relations. In the crow's foot style the ends of the line tell the numbers. The sign next to a box says how many of <b>this</b> box belong to one of the other.</p>
+<svg viewBox="0 0 560 150" role="img" aria-label="One customer has zero or more orders, one order belongs to exactly one customer" style="max-width:560px"><rect x="20" y="45" width="130" height="60" rx="6" class="g0"/><rect x="410" y="45" width="130" height="60" rx="6" class="g0"/><text x="85" y="80" text-anchor="middle" class="lab strong">customer</text><text x="475" y="80" text-anchor="middle" class="lab strong">order</text><path d="M150 75H410M168 62V88M178 62V88M388 75L410 60M388 75L410 90" class="ln"/><circle cx="380" cy="75" r="8" class="ln" style="fill:var(--bg)"/><text x="180" y="125" text-anchor="middle" class="lab">exactly one</text><text x="375" y="125" text-anchor="middle" class="lab">zero or more</text></svg>
+<ul><li>Two bars at customer: each order has <b>exactly one</b> customer.</li><li>Circle and crow's foot at order: a customer has <b>zero or more</b> orders.</li><li>A bar with a crow's foot would mean one or more, a circle with a bar zero or one.</li></ul>
+{{M:er}}
+{{Q:er1}}
+{{Q:er2}}
+<adv><h3 id="nf">Say each thing once: normal forms</h3><p>If each loan also stored the address of the student, a move would need changes in many rows, and one would be forgotten. First normal form: one value per cell, no lists. Second: nothing depends on only a part of a composite key. Third: nothing depends on another column that is not a key. In short: every column tells something about the key, the whole key, and nothing but the key. For reports, people sometimes break this on purpose to read faster.</p></adv>
+</section>
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-clinic">Tables for a clinic</h3>
+<p>A clinic has doctors and patients. A patient can see many doctors, a doctor many patients. For each visit the date and the reason are stored. Each doctor has one room, each room one doctor. Which tables, which keys?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li><code>doctor(id, name, room)</code> with room unique: one to one, so no table of its own is needed.</li><li><code>patient(id, name)</code>.</li><li>Many to many: <code>visit(id, doctor_id, patient_id, date, reason)</code>. Date and reason belong to the visit, not to one of the persons.</li><li>The key (doctor_id, patient_id) would be wrong for visit: the same two may meet twice.</li></ol></details>
+{{Q:p_clinic}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Why not use the e-mail address as primary key?</summary><p>"It can change, and then all foreign keys would have to change too. I take a number as key and mark the address as unique."</p></details>
+<details class="more"><summary>How do you store a list in a table?</summary><p>"Usually not as text with commas, because I could not search or join it. A list is a sign for a second table with a foreign key."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

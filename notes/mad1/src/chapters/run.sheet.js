@@ -1,0 +1,4 @@
+const mem={how:'Each part is a function, each test a fresh app.',traps:'commit, int, name, function name.'};
+module.exports={mem,sheet:[['Building an app',[['Frame','fresh each time','\\texttt{def create\\_app(uri)}','how','base'],['Object or 404','one line','\\texttt{db.get\\_or\\_404(Plant, id)}','how','t3'],['After a POST','always','\\texttt{redirect(url\\_for("one", id=p.id))}','how','t4'],['Guard for all','before each request','\\texttt{@app.before\\_request}','how','t6'],['Try it','no browser','\\texttt{app.test\\_client()}','how','how']]]],
+mistakes:['Checking only in the form.','The same rule at two places.','Tests that share a database.'],
+map:['One small app',[['l','Data','data2',[['tables','t1'],['a rule','t2']]],['r','Pages','pages',[['list','t3'],['add','t4'],['water, delete','t5']]],['r','Doors','more2',[['login','t6'],['API','t7'],['tests','t8'],['a mistake','t9']]],['l','By heart','kit',[['order','order'],['traps','traps']]]]]};

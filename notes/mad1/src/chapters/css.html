@@ -1,0 +1,92 @@
+<!-- Sources: lectures 2.5, 2.6, screencasts 2.1 to 2.4; W3C Selectors for specificity. Examples own. -->
+<section id="where">
+<h2>Style apart from content</h2>
+<h3 id="three">Three places for CSS</h3>
+<div class="scroll"><table><thead><tr><th>Place</th><th>Looks like</th><th>Good for</th></tr></thead><tbody><tr><td>inline</td><td><code>&lt;p style="color: red"&gt;</code></td><td>one element, hard to maintain</td></tr><tr><td>internal</td><td><code>&lt;style&gt; p { color: red } &lt;/style&gt;</code> in the head</td><td>one page</td></tr><tr><td>external</td><td><code>&lt;link rel="stylesheet" href="s.css"&gt;</code></td><td>the whole site, one file for all pages</td></tr></tbody></table></div>
+<p>A rule has a <b>selector</b> and declarations: <code>p.note { color: navy; margin: 8px }</code>.</p>
+{{M:three}}
+{{Q:place}}
+<h3 id="sel">Selectors</h3>
+<div class="scroll"><table><thead><tr><th>Selector</th><th>Finds</th></tr></thead><tbody>
+<tr><td><code>p</code></td><td>all paragraphs</td></tr><tr><td><code>.note</code></td><td>all with the class note</td></tr><tr><td><code>#top</code></td><td>the one with the id top</td></tr><tr><td><code>p.note</code></td><td>paragraphs with the class note</td></tr><tr><td><code>.a.b</code></td><td>elements with both classes</td></tr><tr><td><code>div p</code></td><td>p anywhere inside a div</td></tr><tr><td><code>div &gt; p</code></td><td>p directly inside a div</td></tr><tr><td><code>h2 + p</code></td><td>the p right after an h2</td></tr><tr><td><code>h2, h3</code></td><td>both kinds</td></tr><tr><td><code>a:hover</code></td><td>a link under the mouse</td></tr><tr><td><code>input[type=text]</code></td><td>by attribute</td></tr></tbody></table></div>
+<p>A space, a comma and nothing at all mean three different things: <code>.a .b</code> inside, <code>.a, .b</code> or, <code>.a.b</code> and.</p>
+{{M:sel}}
+{{Q:both}}
+{{Q:child}}
+</section>
+<section id="win">
+<h2>Which rule wins?</h2>
+<h3 id="spec">Specificity</h3>
+<p>Several rules may set the same property for one element. Then compare in this order:</p>
+<ol class="steps"><li><code>!important</code> beats everything normal.</li><li>An inline <code>style</code> beats every selector.</li><li>Count the selector: (ids, classes, elements). Compare from the left.</li><li>If all is equal, the <b>later</b> rule wins.</li></ol>
+<div class="key">$$(\text{ids},\ \text{classes, attributes, pseudo-classes},\ \text{elements})$$</div>
+<div class="scroll"><table><tbody><tr><td><code>p</code></td><td>(0, 0, 1)</td></tr><tr><td><code>.note</code></td><td>(0, 1, 0)</td></tr><tr><td><code>div p.note</code></td><td>(0, 1, 2)</td></tr><tr><td><code>nav a:hover</code></td><td>(0, 1, 2)</td></tr><tr><td><code>#top</code></td><td>(1, 0, 0)</td></tr><tr><td><code>*</code></td><td>(0, 0, 0)</td></tr></tbody></table></div>
+<p>It is not a sum. One id beats any number of classes, one class any number of elements. The order of the names in <code>class="b a"</code> does not matter, only the order of the <b>rules</b>.</p>
+<div class="demo" id="d-spec"><h4>Duel of two rules</h4><p class="hint">Choose two selectors for the same paragraph.</p><div class="body"></div></div>
+{{M:spec}}
+{{Q:cls}}
+{{Q:order}}
+{{Q:idel}}
+<h3 id="inh">Inheritance</h3>
+<p>Some properties pass from parent to child: colour, font, line height. Others do not: margin, border, width, background. An <b>inherited</b> value is the weakest of all. Any rule that hits the element itself, even <code>*</code>, beats it.</p>
+{{M:inh}}
+{{Q:inherit}}
+</section>
+<section id="box">
+<h2>Boxes and small screens</h2>
+<h3 id="bm">The box model</h3>
+<p>Each element is a box: content, around it <b>padding</b>, then the <b>border</b>, then the <b>margin</b> outside.</p>
+<div class="key">$$\text{visible width}=\text{width}+2\,\text{padding}+2\,\text{border}$$</div>
+<p><code>width: 200px; padding: 20px; border: 5px solid</code> gives 250 px. With <code>box-sizing: border-box</code> the 200 px already hold padding and border. <code>padding: 10px 20px</code> means top and bottom 10, left and right 20. Four values go clockwise from the top.</p>
+{{M:bm}}
+{{Q:width}}
+<h3 id="resp">Responsive</h3>
+<p>One page for phone and desktop: relative widths, boxes that wrap, and <b>media queries</b>:</p>
+<pre><code>.cards { display: flex; flex-wrap: wrap; gap: 12px }
+@media (max-width: 600px) { .side { display: none } }</code></pre>
+<p>The tag <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code> tells the phone not to pretend that it is 980 px wide. <b>Bootstrap</b> is a finished set of classes. Its grid has 12 columns: <code>class="col-12 col-md-4"</code> takes the full width on a phone and a third from medium screens on.</p>
+<div class="demo" id="d-css"><h4>Style it yourself</h4><p class="hint">Change the rules and press Run.</p><div class="body"></div></div>
+{{M:resp}}
+{{Q:boot}}
+{{Q:media}}
+<adv><h3 id="vars">Variables and layers</h3><p><code>:root { --main: navy } a { color: var(--main) }</code>: change one line, and the whole site follows. That is how dark themes work. <code>@layer base, theme;</code> puts whole groups of rules in order: a rule in a later layer wins, whatever its specificity. That ends the race of ever longer selectors.</p></adv>
+</section>
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">Which colour?</h3>
+<div class="demo" id="d-l2"><h4>Find the winner</h4><p class="hint">Count, compare, and only then look at the order.</p><div class="body"></div></div>
+<h3 id="p-count">Count it</h3>
+<p>Order these by strength: <code>ul li a</code>, <code>.menu a</code>, <code>#nav</code>, <code>.menu .item</code>, <code>body #nav a</code>.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>(0,0,3), (0,1,1), (1,0,0), (0,2,0), (1,0,2).</li><li>From weak to strong: <code>ul li a</code>, <code>.menu a</code>, <code>.menu .item</code>, <code>#nav</code>, <code>body #nav a</code>.</li></ol></details>
+{{Q:p_count}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Your rule has no effect. How do you find out why?</summary><p>"I open the developer tools and look at the element. There I see all rules that hit it, and the beaten ones are crossed out. Mostly another selector is stronger, or the class name has a typing error."</p></details>
+<details class="more"><summary>When do you use !important?</summary><p>"Almost never. The next person needs another !important to beat mine. I rather make the selectors simple and equal in strength, so that the order decides."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

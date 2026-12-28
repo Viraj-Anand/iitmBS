@@ -1,0 +1,96 @@
+<!-- Sources: lectures 7.1, 7.2, slides week 7 (memory hierarchy, latency, throughput, density, organisation, binary search, hash, index). 1 GB = 10^9 bytes. Numbers rounded orders of magnitude. Examples own. -->
+<section id="hier">
+<h2>Fast and small, large and slow</h2>
+<h3 id="lev">The memory hierarchy</h3>
+<div class="scroll"><table><thead><tr><th>Kind</th><th>Size</th><th>Waiting time</th><th>If 1 ns were 1 second</th></tr></thead><tbody><tr><td>register</td><td>about 1 KB</td><td>0.3 ns</td><td>a blink</td></tr><tr><td>cache (SRAM)</td><td>MB</td><td>1 to 10 ns</td><td>some seconds</td></tr><tr><td>main memory (DRAM)</td><td>GB</td><td>100 ns</td><td>almost two minutes</td></tr><tr><td>solid state disk</td><td>TB</td><td>100 µs</td><td>more than a day</td></tr><tr><td>hard disk</td><td>TB</td><td>10 ms</td><td>four months</td></tr></tbody></table></div>
+<p>The further down, the cheaper per byte, the larger and the slower. DRAM and SRAM forget when the power goes, disks do not. A hard disk is slow because an arm has to move and the disk must turn. Once it is in place, it reads quickly. So reading <b>in a row</b> is much faster there than jumping.</p>
+{{M:lev}}
+{{Q:order}}
+{{Q:seek}}
+<h3 id="bw">Waiting time and flow</h3>
+<p><b>Latency</b>: how long until the first byte comes. <b>Throughput</b>: how many bytes per second then follow. For memory:</p>
+<div class="key">$$\text{throughput}=\text{width in bytes}\cdot\text{clock}\cdot\text{transfers per tick}$$</div>
+<ol class="steps"><li>A memory bus 64 bits wide moves 8 bytes at once.</li><li>Clock 1.5 GHz, <b>DDR</b> (double data rate): two transfers per tick.</li><li>$8\cdot1.5\cdot2=24$ GB per second.</li></ol>
+<div class="demo" id="d-mem"><h4>How long does a job wait?</h4><p class="hint">Many small reads or one large one? Compare the stores.</p><div class="body"></div></div>
+{{M:bw}}
+{{Q:ddr}}
+{{Q:reads}}
+</section>
+<section id="search">
+<h2>Finding one row in a million</h2>
+<h3 id="big">How work grows</h3>
+<div class="scroll"><table><thead><tr><th>Structure</th><th>Search</th><th>Insert</th><th>1 million rows</th></tr></thead><tbody><tr><td>list, no order</td><td>$O(n)$</td><td>$O(1)$</td><td>up to 1 000 000 looks</td></tr><tr><td>sorted array</td><td>$O(\log n)$</td><td>$O(n)$, others must move</td><td>20 looks</td></tr><tr><td>balanced tree</td><td>$O(\log n)$</td><td>$O(\log n)$</td><td>about 20</td></tr><tr><td>hash table</td><td>$O(1)$ on average</td><td>$O(1)$</td><td>1 or 2</td></tr></tbody></table></div>
+<p>Halving: 1 000 000, 500 000, 250 000 ... After 20 steps one is left, since $2^{20}\approx10^6$. If $n$ doubles, only one step more is needed. That is the strength of $\log n$.</p>
+<pre data-py><code>def looks(n, target):
+    lo, hi, k = 0, n - 1, 0
+    while lo &lt;= hi:
+        k += 1
+        mid = (lo + hi) // 2
+        if mid == target: return k
+        lo, hi = (mid + 1, hi) if mid &lt; target else (lo, mid - 1)
+print([max(looks(n, t) for t in range(0, n, max(1, n // 5000))) for n in (15, 1000, 1_000_000)])</code></pre>
+<pre class="out"><code>[4, 10, 20]</code></pre>
+{{M:big}}
+{{Q:steps}}
+{{Q:double}}
+<h3 id="idx">Indexes</h3>
+<p>An <b>index</b> is a second, sorted structure: value and place of the row, like the index of a book. The database finds the entry in a tree and jumps to the row.</p>
+<pre data-py><code>import sqlite3
+db = sqlite3.connect(':memory:')
+db.execute('CREATE TABLE person (id INTEGER PRIMARY KEY, city TEXT, age INT)')
+db.executemany('INSERT INTO person (city, age) VALUES (?, ?)', ((f'c{i % 500}', i % 90) for i in range(50_000)))
+def plan(q): print(db.execute('EXPLAIN QUERY PLAN ' + q).fetchone()[3])
+q = "SELECT * FROM person WHERE city = 'c7'"
+plan(q)
+db.execute('CREATE INDEX i_city ON person (city, age)')
+plan(q)
+plan(q + ' AND age &gt; 40')
+plan('SELECT * FROM person WHERE age &gt; 40')</code></pre>
+<pre class="out"><code>SCAN person
+SEARCH person USING COVERING INDEX i_city (city=?)
+SEARCH person USING COVERING INDEX i_city (city=? AND age&gt;?)
+SCAN person</code></pre>
+<ul><li><b>SCAN</b>: read every row. <b>SEARCH</b>: go through the index. <b>COVERING</b>: the index already holds all that is asked, the table is not even opened.</li><li>An index on (city, age) helps for city, and for city with age. For age alone it does not: the phone book is no use if you know only the first name.</li><li>A B-tree index also serves ranges (<code>&gt;</code>, <code>BETWEEN</code>) and <code>ORDER BY</code>. A hash index serves only <code>=</code>.</li><li>The price: each <code>INSERT</code> has to update all indexes, and they take space.</li><li>The primary key has an index already.</li></ul>
+{{M:idx}}
+{{Q:range}}
+{{Q:pair}}
+{{Q:cost}}
+<adv><h3 id="btree">Why B-trees and not binary trees?</h3><p>The disk always delivers a whole page, often 4 to 16 KB. A binary tree would use one entry of it. A <b>B-tree</b> fills the page with some hundred keys. With 300 children per node, $300^3=27$ million rows need only three levels, so three reads. The upper levels stay in memory anyway, and often only one read from the disk is left.</p></adv>
+</section>
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-search">Search on a disk</h3>
+<p>A file has 8 million sorted records on a hard disk. Each look costs 10 ms. How long does a search take from start to end in the worst case, and how long with halving?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>One after the other, if each needed its own jump: $8\cdot10^6\cdot0.01=80\,000$ s, 22 hours. In truth reading in a row is faster, but still minutes.</li><li>Halving: $2^{23}=8.4$ million, so 23 looks.</li><li>$23\cdot10=230$ ms.</li></ol></details>
+{{Q:p_search}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>A query is slow. What do you do?</summary><p>"I ask for its plan with EXPLAIN. If it scans a large table for few rows, I add an index on the columns in WHERE and JOIN, and measure again."</p></details>
+<details class="more"><summary>Why not an index on every column?</summary><p>"Each one slows down writing and takes memory. And for columns with few different values it hardly helps: if half of the rows fit, reading everything is quicker."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

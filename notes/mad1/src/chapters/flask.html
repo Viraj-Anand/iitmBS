@@ -1,0 +1,143 @@
+<!-- Sources: screencast 4.1, lecture 5.5, slides week 5 (routes, decorators, basic routing); Flask documentation. Examples own. -->
+<section id="small">
+<h2>The smallest app</h2>
+<h3 id="hello">A function for each address</h3>
+<pre data-py><code>from flask import Flask
+app = Flask(__name__)
+
+@app.route('/')
+def home():
+    return '&lt;h1&gt;Welcome&lt;/h1&gt;'
+
+@app.route('/tea/&lt;kind&gt;')
+def tea(kind):
+    return f'One {kind} tea'
+
+@app.route('/cups/&lt;int:n&gt;')
+def cups(n):
+    return str(n * 2)
+
+web = app.test_client()                    # a browser for tests, no server needed
+for url in ['/', '/tea/green', '/cups/4', '/cups/four', '/tea/']:
+    r = web.get(url)
+    print(url, r.status_code, r.text[:20].split('\n')[0])</code></pre>
+<pre class="out"><code>/ 200 &lt;h1&gt;Welcome&lt;/h1&gt;
+/tea/green 200 One green tea
+/cups/4 200 8
+/cups/four 404 &lt;!doctype html&gt;
+/tea/ 404 &lt;!doctype html&gt;</code></pre>
+<p>Start it with <code>flask --app app run --debug</code>, or with <code>app.run(debug=True)</code> at the end of the file. It listens at <code>http://127&#46;0&#46;0&#46;1:5000</code>. With debug, the server restarts when you save, and errors show the traceback. Never use debug on a public server.</p>
+<ul><li><code>&lt;kind&gt;</code> takes one part of the path, without a slash, and gives it to the function as text.</li><li><code>&lt;int:n&gt;</code> takes only whole numbers and turns them into <code>int</code>. For <code>/cups/four</code> no route fits: 404. There are also <code>float</code> and <code>path</code> (with slashes).</li><li>The name in the brackets must be the name of the parameter.</li></ul>
+{{M:hello}}
+{{Q:conv}}
+{{Q:notfound}}
+<h3 id="ret">What a function may return</h3>
+<p>Text becomes a page with the code 200. A dictionary or a list becomes JSON. A pair sets the code: <code>return 'gone', 404</code>. A number alone is an error: <code>return 5</code> gives 500, you need <code>str(5)</code>. The same happens if a function returns nothing.</p>
+{{M:ret}}
+{{Q:num}}
+{{Q:tuple}}
+</section>
+<section id="deco">
+<h2>What the @ does</h2>
+<h3 id="dec">Decorators</h3>
+<p>A decorator is a function that takes a function. <code>@app.route('/x')</code> writes the function into a table: this address, this function. It returns the function unchanged.</p>
+<pre data-py><code>routes = {}
+def route(path):
+    def keep(f):
+        routes[path] = f
+        return f
+    return keep
+
+@route('/hi')
+def hello(): return 'Hello'
+
+print(routes['/hi'](), hello.__name__)
+print(app.url_map)</code></pre>
+<pre class="out"><code>Hello hello
+Map([&lt;Rule '/static/&lt;filename&gt;' (HEAD, GET, OPTIONS) -&gt; static&gt;,
+ &lt;Rule '/' (HEAD, GET, OPTIONS) -&gt; home&gt;,
+ &lt;Rule '/tea/&lt;kind&gt;' (HEAD, GET, OPTIONS) -&gt; tea&gt;,
+ &lt;Rule '/cups/&lt;n&gt;' (HEAD, GET, OPTIONS) -&gt; cups&gt;])</code></pre>
+<p>The function name is the name of the route, the <b>endpoint</b>. So two route functions must not have the same name. If you wrap functions yourself, use <code>functools.wraps</code>. Otherwise all have the name of the wrapper, and Flask complains.</p>
+{{M:dec}}
+{{Q:order}}
+{{Q:same}}
+</section>
+<section id="qs">
+<h2>More than a path</h2>
+<h3 id="args">Query string and methods</h3>
+<pre data-py><code>from flask import request
+shop = Flask('shop')
+
+@shop.route('/find')
+def find():
+    word = request.args.get('q', 'nothing')
+    page = request.args.get('page', 1, type=int)
+    return f'{word}, page {page + 1}'
+
+@shop.route('/note', methods=['GET', 'POST'])
+def note():
+    return 'saved' if request.method == 'POST' else 'form'
+
+web = shop.test_client()
+for r in [web.get('/find?q=tea&amp;page=3'), web.get('/find'), web.get('/find?page=x'),
+          web.post('/note'), web.delete('/note')]:
+    print(r.status_code, r.text.split('\n')[0][:30])</code></pre>
+<pre class="out"><code>200 tea, page 4
+200 nothing, page 2
+200 nothing, page 2
+200 saved
+405 &lt;!doctype html&gt;</code></pre>
+<ul><li>What stands behind <code>?</code> is <b>not</b> part of the route. It is in <code>request.args</code>, always as text.</li><li><code>request.args['q']</code> gives <b>400</b> if q is missing. <code>.get('q')</code> gives <code>None</code>.</li><li><code>type=int</code> converts. If that fails, the default is taken.</li><li>A route without <code>methods</code> takes only GET (and HEAD, OPTIONS). Others get 405.</li></ul>
+<div class="demo" id="d-route"><h4>Which route answers?</h4><p class="hint">Type an address and choose a method.</p><div class="body"></div></div>
+{{M:args}}
+{{Q:text}}
+{{Q:miss}}
+{{Q:meth}}
+<adv><h3 id="ctx">Why can request be a global name?</h3><p>Many requests run at the same time, but <code>request</code> looks like one variable. It is a stand-in: behind it Flask keeps the data of the request that the current thread or task is working on. Outside of a request you get "Working outside of request context". In tests you create one with <code>app.test_request_context('/x?y=1')</code>. The same trick gives you <code>g</code>, <code>session</code> and <code>current_app</code>.</p></adv>
+</section>
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-t5"><h4>Flask on paper</h4><p class="hint">Find the route, then the types.</p><div class="body"></div></div>
+<h3 id="p-calc">A small calculator</h3>
+<p>Write a route so that <code>/mul/6?by=7</code> answers 42 and <code>/mul/6</code> answers 6.</p>
+<details class="more"><summary>Solution</summary><pre data-py><code>calc = Flask('calc')
+@calc.route('/mul/&lt;int:a&gt;')
+def mul(a):
+    return str(a * request.args.get('by', 1, type=int))
+web = calc.test_client()
+print(web.get('/mul/6?by=7').text, web.get('/mul/6').text)</code></pre>
+<pre class="out"><code>42 6</code></pre></details>
+{{Q:p_calc}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Path or query string?</summary><p>"What names the thing goes into the path: /books/12. What only filters or sorts goes into the query: /books?sort=year. The path is needed, the query is optional."</p></details>
+<details class="more"><summary>Is the server of app.run good enough for a real site?</summary><p>"No. It is made for development. For a real site I use a WSGI server such as gunicorn, with nginx in front."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

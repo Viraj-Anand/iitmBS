@@ -1,0 +1,105 @@
+<!-- Sources: lectures 7.x, 8.x, screencasts week 7 and 8 (validation in browser and server, full text search with SQLite FTS5); SQLite FTS5 documentation. Examples own. -->
+<section id="three">
+<h2>Trust no input</h2>
+<h3 id="where">Three places to check</h3>
+<div class="scroll"><table><thead><tr><th>Where</th><th>Use</th><th>Can be avoided?</th></tr></thead><tbody><tr><td>HTML: <code>required</code>, <code>pattern</code>, <code>type</code></td><td>quick help while typing, no code</td><td>yes, easily</td></tr><tr><td>JavaScript</td><td>rules between fields, friendly messages</td><td>yes: switched off, or curl</td></tr><tr><td>server</td><td>the only real protection</td><td>no</td></tr></tbody></table></div>
+<p>In front of the server the <b>database</b> stands as the last guard, with <code>NOT NULL</code>, <code>UNIQUE</code> and <code>CHECK</code>. The checks in the browser are for the comfort of honest people. The checks on the server are against everyone.</p>
+<pre data-py><code>import re
+def check(form):
+    err = {}
+    name = form.get('name', '').strip()
+    if not 2 &lt;= len(name) &lt;= 40: err['name'] = '2 to 40 characters, please'
+    if not re.fullmatch(r'[^@\s]+@[^@\s]+\.[^@\s]+', form.get('mail', '')): err['mail'] = 'this is no address'
+    try:
+        n = int(form.get('cups', ''))
+        if not 1 &lt;= n &lt;= 20: err['cups'] = 'from 1 to 20'
+    except ValueError: err['cups'] = 'a whole number, please'
+    return err
+print(check({'name': ' Asha ', 'mail': 'a@b.in', 'cups': '3'}))
+print(check({'name': 'A', 'mail': 'a@b', 'cups': '3&#46;5'}))
+print(check({'name': 'Ravi', 'mail': 'r@x.org', 'cups': '-4'}))</code></pre>
+<pre class="out"><code>{}
+{'name': '2 to 40 characters, please', 'mail': 'this is no address', 'cups': 'a whole number, please'}
+{'cups': 'from 1 to 20'}</code></pre>
+<p>Collect <b>all</b> errors and show them beside their fields. Keep what the user has typed. And say what is allowed, rather than list what is forbidden: such a list is never complete.</p>
+{{M:where}}
+{{Q:curl}}
+{{Q:allow}}
+<h3 id="re">Patterns</h3>
+<div class="scroll"><table><thead><tr><th>Sign</th><th>Means</th></tr></thead><tbody><tr><td><code>[A-Z]</code>, <code>[^0-9]</code></td><td>one of these, none of these</td></tr><tr><td><code>\d</code>, <code>\w</code>, <code>\s</code>, <code>.</code></td><td>digit, letter or digit or _, white space, any</td></tr><tr><td><code>? * +</code></td><td>none or one, any number, at least one</td></tr><tr><td><code>{3}</code>, <code>{2,5}</code></td><td>exactly three, two to five</td></tr><tr><td><code>(a|b)</code></td><td>a or b</td></tr></tbody></table></div>
+<p>In HTML, <code>pattern</code> must fit the <b>whole</b> value. In Python only <code>re.fullmatch</code> does that. <code>re.search</code> is content with a part.</p>
+<div class="demo" id="d-re"><h4>Test a pattern</h4><p class="hint">Which lines pass?</p><div class="body"></div></div>
+{{M:re}}
+{{Q:pat}}
+{{Q:full}}
+</section>
+<section id="textfind">
+<h2>Search in text</h2>
+<h3 id="like">LIKE is not enough</h3>
+<p><code>WHERE text LIKE '%tea%'</code> reads every row, because the word can stand anywhere. An ordinary index does not help. It also finds "steam", and it knows no order of importance.</p>
+<p>A <b>full text index</b> turns the table round: for each word, a list of the rows in which it stands. SQLite has this built in, as FTS5:</p>
+<pre data-py><code>import sqlite3
+db = sqlite3.connect(':memory:')
+db.execute("CREATE VIRTUAL TABLE doc USING fts5(title, body, tokenize='porter')")
+db.executemany('INSERT INTO doc VALUES (?, ?)', [
+  ('Green tea', 'Water at 70 degrees keeps it mild.'),
+  ('Steam engines', 'Steam pushes the piston.'),
+  ('Brewing', 'Tea, tea and more tea: brewed black.'),
+  ('Coffee', 'Grind, pour water, wait.')])
+def find(q): print(q, '-&gt;', [r[0] for r in db.execute('SELECT title FROM doc WHERE doc MATCH ? ORDER BY rank', (q,))])
+find('tea'); find('water NOT tea'); find('brew'); find('bod*'); find('title:tea'); find('"black tea"')
+print([r[0] for r in db.execute("SELECT title FROM doc WHERE body LIKE '%tea%' OR title LIKE '%tea%'")])</code></pre>
+<pre class="out"><code>tea -&gt; ['Brewing', 'Green tea']
+water NOT tea -&gt; ['Coffee']
+brew -&gt; ['Brewing']
+bod* -&gt; []
+title:tea -&gt; ['Green tea']
+"black tea" -&gt; []
+['Green tea', 'Steam engines', 'Brewing']</code></pre>
+<ul><li>Words are compared whole: "steam" is not found.</li><li><code>AND</code>, <code>OR</code>, <code>NOT</code> in capitals, <code>word*</code> for beginnings, quotation marks for a phrase, <code>title:</code> for one column.</li><li><code>porter</code> cuts endings: brew finds brewing and brewed (English only).</li><li><code>rank</code> puts the best first: often in this row, rare in all others.</li></ul>
+<p>The index is a copy. If the original table changes, the index must follow, best with <b>triggers</b> in the database.</p>
+{{M:like}}
+{{Q:slow}}
+{{Q:not}}
+{{Q:stem}}
+<adv><h3 id="bm">How the order is made: BM25</h3><p>For each word: how often it stands in the document (with less and less gain, ten times is not ten times better), divided by a value for the length, and multiplied by its rarity $\ln\left(1+\frac{N-n+0.5}{n+0.5}\right)$, where $N$ is the number of documents and $n$ of those with the word. "Tea" in a tea shop is worth little, "bergamot" much. Elasticsearch works with the same formula.</p></adv>
+</section>
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-t11"><h4>Checks and patterns</h4><p class="hint">Whole or part?</p><div class="body"></div></div>
+<h3 id="p-date">Check a booking</h3>
+<p>A form has two dates, from and to, and a number of guests. Which checks belong where?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>HTML: <code>type="date"</code>, <code>required</code>, <code>type="number" min="1" max="8"</code>.</li><li>JavaScript: "to" must be later than "from", with a message at the field.</li><li>Server: all of that again, and in addition: is the room free, is the date not in the past?</li><li>Database: <code>CHECK (d_to &gt; d_from)</code>. And the check "is it free" and the saving must be in one transaction, otherwise two people get the same room.</li></ol></details>
+{{Q:p_date}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>If the server checks everything, why check in the browser?</summary><p>"For the user. The answer comes at once, without a round trip and without losing the typed text. It is comfort, not security."</p></details>
+<details class="more"><summary>How would you add a search to a shop?</summary><p>"First the full text search of the database we have. It handles words, endings and ranking. A system such as Elasticsearch only when we need typing errors, synonyms or many filters."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

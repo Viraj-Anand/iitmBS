@@ -1,0 +1,5 @@
+/* time for a page: round trips plus transfer */
+(()=>{let k=300,b=20,d=3000,n=4;const p=svg(620,110,'Waiting and transfer'),m=say();
+  function draw(){const w=n*2*d*1e3/2e8*1e3,t=k*8/b,s=w+t,f=v=>v/s*560;p.replaceChildren(S('rect',{x:30,y:25,width:f(w),height:40,class:'f-o'}),S('rect',{x:30+f(w),y:25,width:f(t),height:40,class:'f-b'}),S('text',{x:30,y:92,class:'lab strong'},`waiting ${w.toFixed(0)} ms`),S('text',{x:590,y:92,class:'lab strong','text-anchor':'end'},`transfer ${t.toFixed(0)} ms`));
+    m.textContent=`Together ${s.toFixed(0)} ms. ${w>t*1.5?'The distance is the brake: fewer round trips or a closer server help, more bandwidth hardly.':t>w*1.5?'The size is the brake: smaller files or a faster line help.':'Both cost about the same.'}`}
+  body('d-bw').append(row(slider('Size of the page',10,3000,10,k,v=>v+' KB',v=>{k=v;draw()}),slider('Line',1,200,1,b,v=>v+' Mbps',v=>{b=v;draw()}),slider('Distance',10,12000,10,d,v=>v+' km',v=>{d=v;draw()}),slider('Round trips one after the other',1,20,1,n,v=>v,v=>{n=v;draw()})),p,m);draw()})();

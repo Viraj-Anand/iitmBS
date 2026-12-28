@@ -1,0 +1,253 @@
+<!-- Sources: practice tasks of the course (small CRUD app, login, API, tests). App, tasks and data own, run with Flask 3, Flask-SQLAlchemy 3 and pytest 9. -->
+<section id="start2">
+<h2>One small app, step by step</h2>
+<h3 id="how">How to use this page</h3>
+<p>You build a plant diary: which plants do I have, and when did I water them? Create a folder, install <code>flask flask-sqlalchemy pytest</code>, and write the code of each task yourself. Then type in your result. Open the solution only afterwards.</p>
+<p>To test without a browser, use <code>app.test_client()</code>. If you prefer to click, add <code>create_app().run(debug=True)</code> at the end.</p>
+<h3 id="base">The frame</h3>
+<p>Each task adds one <b>part</b>: a function that hangs its routes into the app. So the app grows, and tests can build a fresh one at any time.</p>
+<pre data-py><code>from datetime import date, timedelta
+from flask import Flask, request, redirect, url_for, session, abort, render_template_string
+from flask_sqlalchemy import SQLAlchemy
+db = SQLAlchemy()
+parts = []
+
+def create_app(uri='sqlite:///:memory:'):
+    app = Flask(__name__)
+    app.config.update(SQLALCHEMY_DATABASE_URI=uri, SECRET_KEY='change-me')
+    db.init_app(app)
+    for part in parts: part(app)
+    with app.app_context(): db.create_all()
+    return app</code></pre>
+{{M:how}}
+</section>
+<section id="data2">
+<h2>Data</h2>
+<h3 id="t1">Task 1: two tables</h3>
+<p>Write the models. <code>Plant</code>: id, name (needed, at most 40 characters, unique), every (days between two waterings, 7 if nothing is given). <code>Watering</code>: id, day (a date), and its plant. One plant has many waterings, and they go when the plant goes. How many columns do both tables have together?</p>
+{{Q:t1}}
+<details class="more"><summary>Solution</summary><pre data-py><code>class Plant(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(40), nullable=False, unique=True)
+    every = db.Column(db.Integer, nullable=False, default=7)
+    waterings = db.relationship('Watering', backref='plant', cascade='all, delete-orphan')
+
+class Watering(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    day = db.Column(db.Date, nullable=False)
+    plant_id = db.Column(db.Integer, db.ForeignKey('plant.id'), nullable=False)
+print(len(Plant.__table__.columns) + len(Watering.__table__.columns))</code></pre>
+<pre class="out"><code>6</code></pre><p>3 and 3. <code>waterings</code> and <code>plant</code> are no columns.</p></details>
+<h3 id="t2">Task 2: is it thirsty?</h3>
+<p>Give <code>Plant</code> a method <code>due(today)</code>: the date of the last watering plus <code>every</code> days, or <code>today</code> if it was never watered. A fern (every 3 days) was watered on 4 and on 9 March 2026. On which day of March is it due?</p>
+{{Q:t2}}
+<details class="more"><summary>Solution</summary><pre data-py><code>def due(self, today):
+    if not self.waterings: return today
+    return max(w.day for w in self.waterings) + timedelta(days=self.every)
+Plant.due = due                       # in your file: write it inside the class
+
+with create_app().app_context():
+    fern = Plant(name='fern', every=3, waterings=[Watering(day=date(2026, 3, 9)), Watering(day=date(2026, 3, 4))])
+    print(fern.due(date(2026, 3, 10)))</code></pre>
+<pre class="out"><code>2026-03-12</code></pre><p>The rule belongs to the model: the page, the API and the tests all use the same one. <code>max</code>, because the order in the list is not guaranteed.</p></details>
+</section>
+<section id="pages">
+<h2>Pages</h2>
+<h3 id="t3">Task 3: the list</h3>
+<p>Route <code>/</code> shows all plants in alphabetical order, each as a link to <code>/plants/&lt;id&gt;</code>. If there are none, it says "No plants yet". With the plants fern and aloe (added in this order), which id stands in the first link?</p>
+{{Q:t3}}
+<details class="more"><summary>Solution</summary><pre data-py><code>LIST = '''&lt;h1&gt;My plants&lt;/h1&gt;
+{% for p in plants %}&lt;p&gt;&lt;a href="{{ url_for('one', id=p.id) }}"&gt;{{ p.name }}&lt;/a&gt;&lt;/p&gt;
+{% else %}No plants yet{% endfor %}'''
+ONE = '&lt;h1&gt;{{ p.name }}&lt;/h1&gt;{% for w in p.waterings %}&lt;li&gt;{{ w.day }}&lt;/li&gt;{% endfor %}'
+
+def pages(app):
+    @app.route('/')
+    def index():
+        return render_template_string(LIST, plants=Plant.query.order_by(Plant.name).all())
+    @app.route('/plants/&lt;int:id&gt;')
+    def one(id):
+        return render_template_string(ONE, p=db.get_or_404(Plant, id))
+parts.append(pages)
+
+app = create_app(); web = app.test_client()
+print(web.get('/').text.split('\n')[1])
+with app.app_context():
+    for n in ['fern', 'aloe']: db.session.add(Plant(name=n)); db.session.commit()
+print(web.get('/').text)
+print(web.get('/plants/9').status_code)</code></pre>
+<pre class="out"><code>No plants yet
+&lt;h1&gt;My plants&lt;/h1&gt;
+&lt;p&gt;&lt;a href="/plants/2"&gt;aloe&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href="/plants/1"&gt;fern&lt;/a&gt;&lt;/p&gt;
+
+404</code></pre><p>In your folder the two texts are files in <code>templates/</code>, used with <code>render_template('list.html', ...)</code>.</p></details>
+<h3 id="t4">Task 4: add a plant</h3>
+<p>Add <code>/plants/new</code>: GET shows the form, POST saves and redirects to the new plant. The name must have 1 to 40 characters after cutting spaces and must be new, <code>every</code> must be a whole number from 1 to 90. Otherwise answer 400 and say what is wrong. Which code does a <b>successful</b> POST give?</p>
+{{Q:t4}}
+<details class="more"><summary>Solution</summary><pre data-py><code>FORM = '''&lt;form method="post"&gt;&lt;p&gt;{{ error }}&lt;/p&gt;
+&lt;label&gt;Name &lt;input name="name" value="{{ request.form.name }}" required maxlength="40"&gt;&lt;/label&gt;
+&lt;label&gt;Every &lt;input name="every" type="number" min="1" max="90" value="{{ request.form.every or 7 }}"&gt; days&lt;/label&gt;
+&lt;button&gt;Save&lt;/button&gt;&lt;/form&gt;'''
+
+def check(name, every):
+    if not 1 &lt;= len(name) &lt;= 40: return 'The name needs 1 to 40 characters.'
+    if not (every.isdigit() and 1 &lt;= int(every) &lt;= 90): return 'Days: a whole number from 1 to 90.'
+    if Plant.query.filter_by(name=name).first(): return 'This name is taken.'
+    return ''
+
+def adding(app):
+    @app.route('/plants/new', methods=['GET', 'POST'])
+    def new():
+        error = ''
+        if request.method == 'POST':
+            name, every = request.form.get('name', '').strip(), request.form.get('every', '7')
+            error = check(name, every)
+            if not error:
+                p = Plant(name=name, every=int(every))
+                db.session.add(p); db.session.commit()
+                return redirect(url_for('one', id=p.id))
+        return render_template_string(FORM, error=error), 400 if error else 200
+parts.append(adding)
+
+web = create_app().test_client()
+for f in [{'name': ' fern ', 'every': '3'}, {'name': 'fern', 'every': '3'}, {'name': 'ivy', 'every': '0'}, {'name': 'ivy', 'every': '2&#46;5'}]:
+    r = web.post('/plants/new', data=f)
+    print(r.status_code, r.headers.get('Location') or r.text.split('&lt;p&gt;')[1].split('&lt;/p&gt;')[0])</code></pre>
+<pre class="out"><code>302 /plants/1
+400 This name is taken.
+400 Days: a whole number from 1 to 90.
+400 Days: a whole number from 1 to 90.</code></pre><p>Two people could still take the same name in the same moment. Then <code>unique</code> in the table refuses the second one, and you should catch the <code>IntegrityError</code>.</p></details>
+<h3 id="t5">Task 5: water and delete</h3>
+<p>Two small forms with one button each: <code>POST /plants/&lt;id&gt;/water</code> notes today's date, but only once per day. <code>POST /plants/&lt;id&gt;/delete</code> removes the plant with its waterings. A plant gets "water" three times on the same day. How many rows has the table <code>watering</code> then?</p>
+{{Q:t5}}
+<details class="more"><summary>Solution</summary><pre data-py><code>def acting(app):
+    @app.post('/plants/&lt;int:id&gt;/water')
+    def water(id):
+        p = db.get_or_404(Plant, id)
+        if date.today() not in [w.day for w in p.waterings]:
+            p.waterings.append(Watering(day=date.today())); db.session.commit()
+        return redirect(url_for('one', id=id))
+    @app.post('/plants/&lt;int:id&gt;/delete')
+    def delete(id):
+        db.session.delete(db.get_or_404(Plant, id)); db.session.commit()
+        return redirect(url_for('index'))
+parts.append(acting)
+
+app = create_app(); web = app.test_client()
+web.post('/plants/new', data={'name': 'fern', 'every': '3'})
+for _ in range(3): web.post('/plants/1/water')
+with app.app_context(): print(Watering.query.count())
+print(web.get('/plants/1/delete').status_code, web.post('/plants/1/delete').status_code)
+with app.app_context(): print(Plant.query.count(), Watering.query.count())</code></pre>
+<pre class="out"><code>1
+405 302
+0 0</code></pre><p><code>@app.post(...)</code> is short for <code>methods=['POST']</code>. A GET gives 405, so no crawler can delete anything.</p></details>
+</section>
+<section id="more2">
+<h2>Doors and machines</h2>
+<h3 id="t6">Task 6: only for me</h3>
+<p>Looking is free, changing needs a login. Add <code>/login</code> with one password from the settings, compared by hash. Protect all POST requests except the login itself. Which code does a stranger get for <code>POST /plants/new</code>, if you do not redirect?</p>
+{{Q:t6}}
+<details class="more"><summary>Solution</summary><pre data-py><code>from werkzeug.security import generate_password_hash, check_password_hash
+HASH = generate_password_hash('green thumb')      # in real life: from the environment
+
+def guarding(app):
+    @app.before_request
+    def guard():
+        if request.method == 'POST' and request.endpoint != 'login' and not session.get('ok'):
+            abort(401)
+    @app.route('/login', methods=['GET', 'POST'])
+    def login():
+        if request.method == 'POST' and check_password_hash(HASH, request.form.get('pw', '')):
+            session['ok'] = True
+            return redirect(url_for('index'))
+        return '&lt;form method="post"&gt;&lt;input type="password" name="pw"&gt;&lt;button&gt;Go&lt;/button&gt;&lt;/form&gt;'
+parts.append(guarding)
+
+app = create_app(); me, other = app.test_client(), app.test_client()
+me.post('/login', data={'pw': 'green thumb'})
+new = {'name': 'fern', 'every': '3'}
+print(other.post('/plants/new', data=new).status_code, me.post('/plants/new', data=new).status_code, other.get('/').status_code)</code></pre>
+<pre class="out"><code>401 302 200</code></pre><p>One guard for all is safer than a decorator on each route: a new route cannot be forgotten. The real thing also needs a CSRF token in each form.</p></details>
+<h3 id="t7">Task 7: data for programs</h3>
+<p><code>GET /api/plants</code> gives a list of objects with id, name and due (as text, <code>2026-03-12</code>). With <code>?thirsty=1</code> it gives only those that are due today or earlier. aloe was watered 2 days ago (every 14), fern 3 days ago (every 3), and ivy never. How many come back with <code>?thirsty=1</code>?</p>
+{{Q:t7}}
+<details class="more"><summary>Solution</summary><pre data-py><code>def api(app):
+    @app.get('/api/plants')
+    def api_plants():
+        today = date.today()
+        rows = [(p, p.due(today)) for p in Plant.query.order_by(Plant.name)]
+        if request.args.get('thirsty'): rows = [(p, d) for p, d in rows if d &lt;= today]
+        return [{'id': p.id, 'name': p.name, 'due': d.isoformat()} for p, d in rows]
+parts.append(api)
+
+app = create_app()
+ago = lambda n: [Watering(day=date.today() - timedelta(days=n))]
+with app.app_context():
+    db.session.add_all([Plant(name='aloe', every=14, waterings=ago(2)), Plant(name='fern', every=3, waterings=ago(3)), Plant(name='ivy')])
+    db.session.commit()
+web = app.test_client()
+print([p['name'] for p in web.get('/api/plants?thirsty=1').get_json()], len(web.get('/api/plants').get_json()))</code></pre>
+<pre class="out"><code>['fern', 'ivy'] 3</code></pre><p>With many plants, <code>p.waterings</code> in the loop sends one query for each. Add <code>.options(selectinload(Plant.waterings))</code>.</p></details>
+<h3 id="t8">Task 8: tests</h3>
+<p>Write a fixture that gives a logged-in client of a fresh app, and tests for: empty list, add, name taken, days out of range (0, 91 and "x" with parametrize), and a stranger. How many tests does pytest report?</p>
+{{Q:t8}}
+<details class="more"><summary>Solution</summary><pre><code>import pytest
+from plants import create_app
+
+@pytest.fixture
+def app(): return create_app()
+@pytest.fixture
+def me(app):
+    c = app.test_client(); c.post('/login', data={'pw': 'green thumb'}); return c
+
+def add(c, name='fern', every='3'): return c.post('/plants/new', data={'name': name, 'every': every})
+
+def test_empty(me): assert 'No plants yet' in me.get('/').text
+def test_add(me): assert add(me).status_code == 302 and 'fern' in me.get('/').text
+def test_taken(me): add(me); assert add(me).status_code == 400
+@pytest.mark.parametrize('every', ['0', '91', 'x'])
+def test_range(me, every): assert add(me, every=every).status_code == 400
+def test_stranger(app): assert add(app.test_client()).status_code == 401</code></pre><p>1 + 1 + 1 + 3 + 1 = 7. The function <code>add</code> is no test, its name does not begin with test.</p></details>
+<h3 id="t9">Task 9: a mistake on purpose</h3>
+<p>In <code>due</code>, replace <code>max</code> by taking the last element, <code>self.waterings[-1].day</code>. Do your tests notice? Probably not. Write one test that fails with this change: waterings on 9 March and then 4 March, every 3 days. What day of March does the wrong version say?</p>
+{{Q:t9}}
+<details class="more"><summary>Solution</summary><pre data-py><code>with create_app().app_context():
+    p = Plant(name='fern', every=3, waterings=[Watering(day=date(2026, 3, 9)), Watering(day=date(2026, 3, 4))])
+    wrong = p.waterings[-1].day + timedelta(days=p.every)
+    print(wrong.day, p.due(date(2026, 3, 20)).day)</code></pre>
+<pre class="out"><code>7 12</code></pre><p>Breaking the code on purpose shows whether the tests are awake. Tools that do this automatically are called mutation testing.</p></details>
+</section>
+<section id="kit">
+<h2>What to know by heart</h2>
+<h3 id="order">The order of work</h3>
+<ol class="steps"><li>Things and relations on paper, then models.</li><li>Routes as a list: method, path, what comes back.</li><li>Read pages first, then forms: check, save, redirect.</li><li>Rights on the server, for each changing request.</li><li>Tests with a fresh app, borders included.</li><li>Before going live: no debug, secrets outside, migrations, backup.</li></ol>
+<h3 id="traps">Where time is lost</h3>
+<ul><li>Forgetting <code>commit()</code>.</li><li>Text from forms used as a number.</li><li>A field without <code>name</code>.</li><li>A changed model and an old database file.</li><li><code>url_for</code> with a path instead of the function name.</li><li>Unknown names in templates, which print nothing.</li></ul>
+{{M:traps}}
+{{Q:trap}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

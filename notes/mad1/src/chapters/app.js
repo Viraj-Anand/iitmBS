@@ -1,0 +1,6 @@
+/* client-server star against a peer-to-peer mesh; click a node to switch it off */
+(()=>{let mode='star',off=new Set;const p=svg(620,250,'Machines and connections'),m=say(),P=[[310,125],[90,60],[90,190],[310,28],[530,60],[530,190]];
+  function draw(){const E=[];for(let i=0;i<6;i++)for(let j=i+1;j<6;j++)if(mode==='mesh'||i===0)E.push([i,j]);const ok=i=>!off.has(i);
+    p.replaceChildren(...E.filter(([a,b])=>ok(a)&&ok(b)).map(([a,b])=>S('path',{d:`M${P[a]}L${P[b]}`,class:'ln'})),...P.map(([x,y],i)=>{const g=S('g',{role:'button',tabindex:0,style:'cursor:pointer','aria-label':`Machine ${i+1}`});g.append(S('circle',{cx:x,cy:y,r:23,class:ok(i)?(mode==='star'&&!i?'f-o':'f-b'):'f-m'}),S('text',{x,y:y+40,class:'lab','text-anchor':'middle'},mode==='star'?(i?'client':'server'):'peer'));const f=()=>{ok(i)?off.add(i):off.delete(i);draw()};g.addEventListener('click',f);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}});return g}));
+    const n=6-off.size;m.textContent=mode==='star'?(ok(0)?`${n-1} clients can use the server.`:'The server is off. Nobody can do anything.'):`${n} peers still reach each other.`}
+  body('d-net').append(row(choice('Kind',[['Client and server','star'],['Peer to peer','mesh']],mode,v=>{mode=v;off=new Set;draw()}),btn('All on',()=>{off=new Set;draw()},'btn quiet')),p,m);draw()})();

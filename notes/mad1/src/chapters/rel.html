@@ -1,0 +1,142 @@
+<!-- Sources: screencasts week 5 (relationships in Flask-SQLAlchemy), slides week 5; SQLAlchemy documentation (relationship, backref, back_populates, cascade). Examples own. -->
+<section id="one">
+<h2>One to many</h2>
+<h3 id="fk">Key and relationship</h3>
+<p>Two lines, two jobs. The <b>foreign key</b> is a real column in the table. The <b>relationship</b> exists only in Python and lets you walk from object to object.</p>
+<pre data-py><code>from flask import Flask
+from flask_sqlalchemy import SQLAlchemy
+app = Flask(__name__)
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///:memory:'
+db = SQLAlchemy(app); app.app_context().push()
+
+class Author(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String)
+    books = db.relationship('Book', backref='author')
+
+class Book(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    title = db.Column(db.String)
+    author_id = db.Column(db.Integer, db.ForeignKey('author.id'))
+
+db.create_all()
+a = Author(name='Asha')
+a.books.append(Book(title='Rain'))
+b = Book(title='Salt', author=a)
+db.session.add(a)
+db.session.commit()
+print([x.title for x in a.books], b.author.name, b.author_id)
+print([c.name for c in Author.__table__.columns])</code></pre>
+<pre class="out"><code>['Rain', 'Salt'] Asha 1
+['id', 'name']</code></pre>
+<ul><li><code>ForeignKey('author.id')</code>: name of the <b>table</b> and column, small letters.</li><li><code>relationship('Book')</code>: name of the <b>class</b>.</li><li><code>backref='author'</code> creates the way back, <code>book.author</code>. One line serves both directions.</li><li><code>a.books</code> is a list, <code>b.author</code> one object or <code>None</code>.</li><li>Table <code>author</code> has no column books.</li></ul>
+<p>Instead of <code>backref</code> you can write a relationship on each side and join them with <code>back_populates</code>. It is longer, but everything is visible.</p>
+<div class="demo" id="d-ref"><h4>Walk between objects</h4><p class="hint">Move a book and watch key, list and back reference.</p><div class="body"></div></div>
+{{M:fk}}
+{{Q:names}}
+{{Q:side}}
+{{Q:back}}
+{{Q:col}}
+</section>
+<section id="many">
+<h2>Many to many</h2>
+<h3 id="sec">A table in the middle</h3>
+<pre data-py><code>choice = db.Table('choice',
+    db.Column('student_id', db.ForeignKey('student.id'), primary_key=True),
+    db.Column('course_id', db.ForeignKey('course.id'), primary_key=True))
+
+class Student(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String)
+    courses = db.relationship('Course', secondary=choice, backref='students')
+
+class Course(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    title = db.Column(db.String)
+
+db.create_all()
+art, sql = Course(title='Art'), Course(title='SQL')
+mina, omar = Student(name='Mina', courses=[art, sql]), Student(name='Omar', courses=[sql])
+db.session.add_all([mina, omar]); db.session.commit()
+print([s.name for s in sql.students], db.session.query(choice).count())
+mina.courses.remove(sql); db.session.commit()
+print([s.name for s in sql.students], db.session.query(choice).count(), Course.query.count())</code></pre>
+<pre class="out"><code>['Mina', 'Omar'] 3
+['Omar'] 2 2</code></pre>
+<p><code>secondary</code> names the link table. You never touch it yourself: <code>append</code> adds a row there, <code>remove</code> takes one away. The course itself stays.</p>
+<p>As soon as the link has data of its own, such as a mark or a date, make it a real class with two foreign keys. Then use two one-to-many relationships.</p>
+{{M:sec}}
+{{Q:rows}}
+{{Q:mark}}
+<h3 id="uselist">One to one</h3>
+<p>Same as one to many, plus <code>uselist=False</code> in the relationship: then you get one object instead of a list. Add <code>unique=True</code> to the foreign key, so that the database keeps the rule too.</p>
+{{M:uselist}}
+{{Q:uselist}}
+</section>
+<section id="trap">
+<h2>Three traps</h2>
+<h3 id="casc">What happens to the children?</h3>
+<pre data-py><code>db.session.delete(a); db.session.commit()
+print([(x.title, x.author_id, x.author) for x in Book.query.all()])</code></pre>
+<pre class="out"><code>[('Rain', None, None), ('Salt', None, None)]</code></pre>
+<p>The books stay without an author: their key is set to NULL. If they should go too, write <code>cascade='all, delete-orphan'</code> in the relationship. If the column has <code>nullable=False</code> and no cascade is set, deleting the author fails.</p>
+{{M:casc}}
+{{Q:orphan}}
+<h3 id="np">Many small questions: N + 1</h3>
+<p>A relationship is loaded when you first touch it (<b>lazy</b>). In a loop over 50 authors with <code>a.books</code>, this means 1 query for the authors and 50 for the books.</p>
+<pre data-py><code>from sqlalchemy import event
+from sqlalchemy.orm import selectinload
+n = [0]
+event.listen(db.engine, 'before_cursor_execute', lambda *a: n.__setitem__(0, n[0] + 1))
+db.session.add_all([Student(name=f's{i}', courses=[art]) for i in range(20)]); db.session.commit()
+
+def count(q):
+    db.session.expire_all(); n[0] = 0
+    for s in q.all(): s.courses
+    return n[0]
+print(count(Student.query), count(Student.query.options(selectinload(Student.courses))))</code></pre>
+<pre class="out"><code>23 2</code></pre>
+<p>22 students: 23 queries, or 2. For the page it makes the difference between slow and fast.</p>
+{{M:np}}
+{{Q:np}}
+<adv><h3 id="lazy">Other ways of loading</h3><p><code>joinedload</code> fetches all with one join: good for "one" sides such as <code>book.author</code>. <code>selectinload</code> sends a second query with all ids: good for lists. <code>lazy='dynamic'</code>, seen in older code, returns a query instead of a list, so that you can write <code>a.books.filter(...)</code>. Its modern form is <code>WriteOnlyMapped</code>.</p></adv>
+</section>
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-t8"><h4>Both directions</h4><p class="hint">A change on one side shows on the other.</p><div class="body"></div></div>
+<h3 id="p-blog">Models for a blog</h3>
+<p>A user writes many posts. A post can have many tags, a tag many posts. A post has many comments, and they go with the post. Which relationships do you write?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>User: <code>posts = relationship('Post', backref='user')</code>, Post: <code>user_id</code>.</li><li>Table <code>post_tag</code> with two keys, Post: <code>tags = relationship('Tag', secondary=post_tag, backref='posts')</code>.</li><li>Post: <code>comments = relationship('Comment', backref='post', cascade='all, delete-orphan')</code>, Comment: <code>post_id</code>.</li></ol></details>
+{{Q:p_blog}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>What is the difference between ForeignKey and relationship?</summary><p>"The foreign key is a column and a rule in the database. The relationship is a convenience in Python: it uses the key to load the objects. Without the key the relationship does not work, without the relationship I would write the joins myself."</p></details>
+<details class="more"><summary>A page with a list needs three seconds. What do you check?</summary><p>"I count the queries. If the number grows with the length of the list, it is the N + 1 problem, and I load the related rows together."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

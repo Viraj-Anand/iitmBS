@@ -1,0 +1,9 @@
+/* click pairs under a cardinality rule */
+(()=>{const A=['Asha','Ravi','Mina'],B=['Maths','Music','Tea'];let kind='1n',L=[],sel=null;const p=svg(620,230,'Links between names and courses'),m=say(),h=el('pre',{class:'out'});
+  function add(a,b){const i=L.findIndex(l=>l[0]===a&&l[1]===b);if(i>=0){L.splice(i,1);m.textContent='Link removed.';return}
+    if(kind!=='nn'&&L.some(l=>l[1]===b)){m.textContent=`Refused: ${B[b]} already belongs to somebody, and here it may have only one.`;return}
+    if(kind==='11'&&L.some(l=>l[0]===a)){m.textContent=`Refused: ${A[a]} already has one, and here only one is allowed.`;return}L.push([a,b]);m.textContent='Linked.'}
+  function draw(){const y=i=>45+i*70,box=(x,i,t,on,f)=>{const g=S('g',{role:'button',tabindex:0,style:'cursor:pointer','aria-label':t});g.append(S('rect',{x,y:y(i)-22,width:120,height:44,rx:7,class:on?'sel':'g0'}),S('text',{x:x+60,y:y(i)+5,class:'lab strong','text-anchor':'middle'},t));g.addEventListener('click',f);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}});return g};
+    p.replaceChildren(...L.map(([a,b])=>S('path',{d:`M190 ${y(a)}L430 ${y(b)}`,class:'c-b'})),...A.map((t,i)=>box(70,i,t,sel===i,()=>{sel=sel===i?null:i;draw()})),...B.map((t,i)=>box(430,i,t,false,()=>{if(sel===null)m.textContent='First click a name.';else add(sel,i);draw()})));
+    const s=[...L].sort((a,b)=>a[0]-b[0]||a[1]-b[1]);h.textContent=kind==='nn'?'choice(student_id, course_id)\n'+(s.map(([a,b])=>`${a+1}  ${b+1}`).join('\n')||'(empty)'):`course(id, title, student_id${kind==='11'?' unique':''})\n`+B.map((t,i)=>`${i+1}  ${t}  ${(x=>x?x[0]+1:'NULL')(L.find(l=>l[1]===i))}`).join('\n')}
+  body('d-rel').append(row(choice('Kind',[['one to one','11'],['one to many','1n'],['many to many','nn']],kind,v=>{kind=v;L=[];sel=null;m.textContent='The table below shows where the keys are stored.';draw()})),p,m,h);m.textContent='The table below shows where the keys are stored.';draw()})();

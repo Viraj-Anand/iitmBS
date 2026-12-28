@@ -1,0 +1,4 @@
+const mem={prop:'Distance over speed, twice for the round trip.',bw:'Bytes times 8.',mem:'Same units, then divide.'};
+module.exports={mem,sheet:[['Speed',[['One way','cable: 2e8 m/s','t=d/v','prop','prop'],['Round trip','question and answer','2d/v','prop','prop'],['Requests in turn','each waits','1/\\text{round trip}','prop','prop'],['Transfer','size in bytes','\\frac{8\\cdot\\text{size}}{\\text{bps}}','bw','bw'],['Bandwidth','server','\\text{requests/s}\\cdot8\\cdot\\text{bytes}','bw','bw'],['Connections','memory','\\frac{\\text{memory}}{\\text{per connection}}','mem','mem']]]],
+mistakes:['Mixing up bits and bytes.','Forgetting the way back.','Leaving kilometres in the formula.','Hoping that more bandwidth lowers the waiting time.'],
+map:['Speed',[['l','Waiting','lat',[['distance','prop']]],['r','Bandwidth','band',[['bits','bw']]],['r','Load','load',[['memory, disk','mem']]],['l','Practice','practice',[['on the move','p-bus'],['extra header','p-ex']]]]]};

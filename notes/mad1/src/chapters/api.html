@@ -1,0 +1,195 @@
+<!-- Sources: lectures 6.3 to 6.5, slides week 6 (OpenAPI, YAML), screencast Flask-RESTful; Flask-RESTful documentation, OpenAPI 3. Examples own. -->
+<section id="fr">
+<h2>An API with Flask</h2>
+<h3 id="resc">A class for each resource</h3>
+<p>Flask-RESTful gives each resource a class and each method a function.</p>
+<pre data-py><code>from flask import Flask, request
+from flask_restful import Api, Resource, abort
+app = Flask(__name__)
+api = Api(app)
+cups = {1: {'name': 'blue', 'ml': 200}}
+
+class Cup(Resource):
+    def get(self, id):
+        if id not in cups:
+            abort(404, message=f'no cup {id}')
+        return cups[id]
+    def delete(self, id):
+        cups.pop(id, None)
+        return '', 204
+
+class Cups(Resource):
+    def get(self):
+        return list(cups.values())
+    def post(self):
+        data = request.get_json()
+        if 'name' not in data:
+            return {'message': 'name is missing'}, 400
+        id = max(cups, default=0) + 1
+        cups[id] = {'name': data['name'], 'ml': data.get('ml', 250)}
+        return {'id': id, **cups[id]}, 201
+
+api.add_resource(Cups, '/api/cups')
+api.add_resource(Cup, '/api/cups/&lt;int:id&gt;')
+
+web = app.test_client()
+def show(r): print(r.status_code, r.get_data(as_text=True).strip())
+show(web.get('/api/cups/1'))
+show(web.get('/api/cups/9'))
+show(web.post('/api/cups', json={'name': 'red'}))
+show(web.post('/api/cups', json={'ml': 5}))
+show(web.put('/api/cups/1', json={}))
+show(web.delete('/api/cups/1'))</code></pre>
+<pre class="out"><code>200 {"name": "blue", "ml": 200}
+404 {"message": "no cup 9"}
+201 {"id": 2, "name": "red", "ml": 250}
+400 {"message": "name is missing"}
+405 {"message": "The method is not allowed for the requested URL."}
+204 </code></pre>
+<ul><li>A method that the class does not have gives <b>405</b> automatically.</li><li>Return dictionaries and lists, not HTML. They become JSON.</li><li><code>return value, 201</code> sets the code. With 204 the body is dropped.</li><li>Here <code>abort</code> comes from <b>flask_restful</b> and can carry a message as JSON.</li></ul>
+{{M:resc}}
+{{Q:fourfive}}
+{{Q:class}}
+<h3 id="call">Calling it with curl</h3>
+<pre><code>curl http://localhost:5000/api/cups
+curl -X POST -H "Content-Type: application/json" -d '{"name": "red"}' http://localhost:5000/api/cups
+curl -X DELETE http://localhost:5000/api/cups/1</code></pre>
+<div class="warn">Without the header, <code>-d</code> sends the type of a form. Then <code>request.get_json()</code> answers 415 Unsupported Media Type.</div>
+{{M:call}}
+{{Q:type}}
+{{Q:quote}}
+</section>
+<section id="shape">
+<h2>What goes in and out</h2>
+<h3 id="parse">Check the input, choose the output</h3>
+<pre data-py><code>from flask_restful import reqparse, fields, marshal
+p = reqparse.RequestParser()
+p.add_argument('name', required=True, help='name is needed')
+p.add_argument('ml', type=int, default=250)
+
+class Try(Resource):
+    def post(self): return p.parse_args()
+app2 = Flask('second')
+Api(app2).add_resource(Try, '/try')
+web = app2.test_client()
+show(web.post('/try', json={'name': 'x', 'ml': '80'}))
+show(web.post('/try', json={'ml': 80}))
+show(web.post('/try', json={'name': 'x', 'ml': 'big'}))
+
+user = {'id': 3, 'name': 'Asha', 'password_hash': 'a9f...'}
+print(dict(marshal(user, {'id': fields.Integer, 'name': fields.String})))</code></pre>
+<pre class="out"><code>200 {"name": "x", "ml": 80}
+400 {"message": {"name": "name is needed"}}
+400 {"message": {"ml": "invalid literal for int() with base 10: 'big'"}}
+{'id': 3, 'name': 'Asha'}</code></pre>
+<p>The parser converts, fills in defaults and answers 400 with a reason. <code>marshal</code> (or <code>@marshal_with</code> above a method) lets only the listed fields out. So a password never leaves the house by accident.</p>
+{{M:parse}}
+{{Q:req}}
+{{Q:marsh}}
+</section>
+<section id="doc">
+<h2>Describing an API</h2>
+<h3 id="yaml">YAML</h3>
+<p>YAML holds the same data as JSON, but is easier to read for people: indentation instead of brackets, a hyphen for each list item. Only spaces, never tabs.</p>
+<pre data-py><code>import yaml
+text = '''
+cup:
+  name: blue
+  ml: 200
+  tags: [new, big]
+  sold: no
+prices:
+  - 20
+  - 25&#46;5
+code: "007"
+'''
+print(yaml.safe_load(text))</code></pre>
+<pre class="out"><code>{'cup': {'name': 'blue', 'ml': 200, 'tags': ['new', 'big'], 'sold': False}, 'prices': [20, 25&#46;5], 'code': '007'}</code></pre>
+<p>Look at <code>sold: no</code>: this reader turns it into <code>False</code>. Put texts that look like something else into quotation marks. The country code of Norway has surprised many.</p>
+{{M:yaml}}
+{{Q:yaml}}
+<h3 id="open">OpenAPI</h3>
+<p><b>OpenAPI</b>, earlier called Swagger, describes a whole API in one YAML or JSON file: paths, methods, parameters, answers, data types.</p>
+<pre><code>openapi: 3&#46;0&#46;3
+info: {title: Cups, version: 1&#46;0&#46;0}
+servers:
+  - url: https://example.org/api
+paths:
+  /cups/{id}:
+    get:
+      summary: One cup
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: integer}}
+      responses:
+        '200':
+          description: The cup
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Cup'}
+        '404': {description: No such cup}
+components:
+  schemas:
+    Cup:
+      type: object
+      required: [name]
+      properties:
+        name: {type: string}
+        ml: {type: integer}</code></pre>
+<p>Programs read this file and make a page for trying out, clients in many languages, and tests. The parts are <code>info</code>, <code>servers</code>, <code>paths</code> and <code>components</code>. A parameter can stand <code>in: path</code>, <code>query</code>, <code>header</code> or <code>cookie</code>. A path parameter must be <code>required: true</code>.</p>
+<div class="demo" id="d-open"><h4>Description and request</h4><p class="hint">Change the description and see which request fits.</p><div class="body"></div></div>
+{{M:open}}
+{{Q:part}}
+{{Q:inpath}}
+<adv><h3 id="ver">Changing an API without breaking it</h3><p>Phone apps in the wild cannot be changed overnight. Adding a field is safe, removing or renaming one is not. For large changes offer a second version, <code>/v2/cups</code> or a header, and keep the old one running for a while. Announce its end, and look into the logs who still uses it.</p></adv>
+</section>
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it answer?</h3>
+<div class="demo" id="d-t9"><h4>Requests to an API</h4><p class="hint">Watch the code as well as the body.</p><div class="body"></div></div>
+<h3 id="p-put">Add a method</h3>
+<p>Write <code>put</code> for <code>Cup</code>: replace name and ml of an existing cup, otherwise 404.</p>
+<details class="more"><summary>Solution</summary><pre data-py><code>def put(self, id):
+    if id not in cups: abort(404, message=f'no cup {id}')
+    data = request.get_json()
+    cups[id] = {'name': data['name'], 'ml': data['ml']}
+    return cups[id]
+Cup.put = put; Cup.methods.add('PUT')
+
+fresh = Flask('fresh'); Api(fresh).add_resource(Cup, '/c/&lt;int:id&gt;')
+web = fresh.test_client()
+show(web.put('/c/2', json={'name': 'red', 'ml': 300}))
+show(web.put('/c/8', json={'name': 'red', 'ml': 300}))</code></pre>
+<pre class="out"><code>200 {"name": "red", "ml": 300}
+404 {"message": "no cup 8"}</code></pre><p>In your own class you simply write the function inside. The line with <code>methods</code> is only needed here, because the class was finished already.</p></details>
+{{Q:p_put}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>Why describe an API in OpenAPI if there is a wiki?</summary><p>"A program can read it. It makes documentation, clients and tests from it, and in the pipeline I can check that code and description still agree. A wiki is out of date after two weeks."</p></details>
+<details class="more"><summary>How do you protect an API?</summary><p>"With https, a token in the Authorization header, checks of every input, and a limit on requests per minute. And I return only the fields that are meant for the caller."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

@@ -1,0 +1,4 @@
+const mem={cf:'Build the app in a function, hang the parts in.',ver:'Steps in Git, the database knows where it is.',zero:'Expand first, contract later.'};
+module.exports={mem,sheet:[['Growing apps',[['Blueprint','with prefix','\\texttt{Blueprint("notes", ..., url\\_prefix="/notes")}','cf','cf'],['Address','with point','\\texttt{url\\_for("notes.index")}','cf','cf'],['Late join','extension','\\texttt{db.init\\_app(app)}','cf','cf'],['Write a step','read it!','\\texttt{flask db migrate -m "..."}','ver','ver'],['Carry out','every machine','\\texttt{flask db upgrade}','ver','ver']]]],
+mistakes:['Trusting a generated migration.','NOT NULL without a value for old rows.','Changing the database by hand.'],
+map:['Growing apps',[['l','Order','fac',[['create_app','cf']]],['r','Tables','mig',[['migrations','ver'],['no stop','zero']]],['l','Practice','practice',[['not empty','p-null']]]]]};

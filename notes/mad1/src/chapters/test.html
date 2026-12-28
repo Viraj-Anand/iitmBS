@@ -1,0 +1,86 @@
+<!-- Sources: lectures 10.1 to 10.4, slides week 10 (requirements, unit, integration, system, black and white box, regression, coverage, test generation, abstract and executable tests). Examples own. -->
+<section id="why">
+<h2>Does it do what it should?</h2>
+<h3 id="lev">From one function to the whole</h3>
+<div class="scroll"><table><thead><tr><th>Level</th><th>Tests</th><th>Example</th></tr></thead><tbody><tr><td><b>unit</b></td><td>one function or class alone</td><td><code>price(3, 'child')</code> gives 60</td></tr><tr><td><b>integration</b></td><td>parts together</td><td>saving a ticket really writes a row</td></tr><tr><td><b>system</b></td><td>the whole app as a user sees it</td><td>choose a seat, pay, get the ticket</td></tr><tr><td><b>acceptance</b></td><td>is it what the customer wanted?</td><td>the cinema tries it out</td></tr></tbody></table></div>
+<p>Many small, fast unit tests, fewer integration tests, few slow ones for the whole system: the test pyramid. If a unit test fails, you know at once where. If a system test fails, you only know that something is wrong.</p>
+<p>Tests begin with the <b>requirements</b>. "The page should be quick" cannot be tested. "95% of the answers within 300 ms" can. And a test can show that there is a fault, never that there is none.</p>
+{{M:lev}}
+{{Q:level}}
+{{Q:req}}
+<h3 id="reg">Regression</h3>
+<p>You repair one thing and break another. <b>Regression tests</b> are all the old tests, run again after each change. For every bug you find, first write a test that fails because of it, then repair it. So it never comes back unnoticed.</p>
+{{M:reg}}
+{{Q:reg}}
+</section>
+<section id="how">
+<h2>Which cases?</h2>
+<h3 id="box">Black box and white box</h3>
+<ul><li><b>Black box</b>: you know only what it should do. Cases come from the description.</li><li><b>White box</b>: you read the code and choose cases so that every branch is used.</li><li><b>Grey box</b>: a bit of both, for example with knowledge of the tables.</li></ul>
+<p>You cannot try all inputs. So divide them into <b>classes</b> that should be treated the same way, and take one of each. And test at the <b>borders</b>, because there the mistakes live: <code>&lt;</code> instead of <code>&lt;=</code>.</p>
+<p>Example: tickets for ages 0 to 120, up to 12 is a child. Classes: below 0, 0 to 12, 13 to 120, above 120. Borders: -1, 0, 12, 13, 120, 121.</p>
+<div class="demo" id="d-bug"><h4>Find the bug</h4><p class="hint">The function should be: child 60 (0 to 12), adult 100 (13 to 59), senior 80 (60 to 120), else "error". Choose ages to test.</p><div class="body"></div></div>
+{{M:box}}
+{{Q:borders}}
+{{Q:cls}}
+<h3 id="cov">Coverage</h3>
+<div class="key">$$\text{coverage}=\frac{\text{lines that were run}}{\text{all lines}}$$</div>
+<p>It shows what was <b>never</b> tested. High coverage does not show that the rest is right: a line can be run without anybody looking at the result. <b>Branch coverage</b> is stricter. For each <code>if</code> both ways must be used.</p>
+<pre data-py><code>def fee(n, member):
+    x = n * 10
+    if member:
+        x = x - 5
+    return x
+assert fee(2, True) == 15          # runs every line: 100 % of the lines
+print(fee(0, True))                # and still nobody noticed this</code></pre>
+<pre class="out"><code>-5</code></pre>
+{{M:cov}}
+{{Q:cov}}
+{{Q:hundred}}
+</section>
+<section id="auto">
+<h2>Let the machine do it</h2>
+<h3 id="ci">Automatic tests</h3>
+<p>By hand you test once, automatically at every change. A good test is <b>fast</b>, does not depend on others or on their order, gives the same result each time, and says clearly what is wrong. For web apps there are tools that open a real browser and click (Selenium, Playwright). They are the closest to the user, but slow and easily disturbed by small changes of the page.</p>
+<p><b>Test-driven development</b> turns the order round: first a test that fails, then just enough code, then tidy up.</p>
+{{M:ci}}
+{{Q:flaky}}
+<adv><h3 id="prop">Tests from rules</h3><p>Instead of single cases you can state a property: "decoding after encoding gives the original, for every text". Tools such as Hypothesis invent hundreds of inputs, among them empty texts and strange signs, and shrink a failing one to the smallest example. In <b>model-based</b> testing, a diagram of states ("cart", "paid", "sent") produces abstract cases, and an adapter turns them into real clicks and calls.</p></adv>
+</section>
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-pw">Cases for a password rule</h3>
+<p>A password must have 8 to 20 characters and at least one digit. Choose a small, good set of tests.</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Borders of the length, each with a digit: 7 (no), 8 (yes), 20 (yes), 21 (no).</li><li>Right length without a digit: no.</li><li>Empty: no.</li><li>Odd ones: with spaces, with ü or अ. If nothing is written about that, ask. A good test often finds a gap in the requirements.</li></ol></details>
+{{Q:p_pw}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>How would you test a lift?</summary><p>"First, what should it do, and who uses it? Then normal trips, borders such as lowest and highest floor, too much weight, two calls at once, power failure. And what must never happen: the door opens between floors."</p></details>
+<details class="more"><summary>Is 100% coverage a good goal?</summary><p>"As a goal in itself no, people then write tests without checks. I use it to find what has been forgotten, and look closely at the code where a fault would be expensive."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

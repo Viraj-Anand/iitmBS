@@ -1,0 +1,109 @@
+<!-- Sources: lectures 9.4, 9.5, slides week 9 (HTTPS, chain of trust, wildcard certificates, logging, log rotation); Python logging documentation. Examples own. -->
+<section id="tls">
+<h2>A closed envelope</h2>
+<h3 id="what">What https adds</h3>
+<p>Plain http is a postcard: every station on the way can read it and write on it. https is http inside an encrypted tunnel, called <b>TLS</b>. It gives three things:</p>
+<ul><li><b>Secret</b>: nobody on the way can read.</li><li><b>Unchanged</b>: a change is noticed.</li><li><b>Genuine</b>: you really talk to the owner of this name.</li></ul>
+<p>What it does <b>not</b> say: that the owner is honest, or that the app has no gaps. A fraud's site has a lock too.</p>
+<div class="demo" id="d-eaves"><h4>Listen on the way</h4><p class="hint">What does the operator of an open WLAN see?</p><div class="body"></div></div>
+{{M:what}}
+{{Q:sees}}
+{{Q:not}}
+<h3 id="keys">Two kinds of keys</h3>
+<p>With one common key, encryption is fast, but how do you agree on it in the open? With a <b>key pair</b>, one key is public, one stays private. What one locks, only the other opens. That is slow, so TLS uses both: the pair proves who the server is, both sides agree on a fresh common key, and with it the data are encrypted. This costs one extra round trip at the start, in TLS 1.3.</p>
+{{M:keys}}
+{{Q:both}}
+</section>
+<section id="trust">
+<h2>Whom do you believe?</h2>
+<h3 id="chain">The chain of trust</h3>
+<p>A <b>certificate</b> says: this public key belongs to example.org. It is signed by a <b>certificate authority</b> (CA). Its own certificate may be signed by another one, up to a <b>root</b>. Your system and browser bring a list of roots with them. If the chain ends at one of these, the lock appears.</p>
+<p>The browser warns if the name does not match, the date has passed, or nobody known has signed it. A <b>wildcard</b> <code>*.example.org</code> covers <code>shop.example.org</code>, but neither <code>a.b.example.org</code> nor <code>example.org</code> itself. Let's Encrypt gives certificates free of charge for a short time, and a program renews them.</p>
+{{M:chain}}
+{{Q:wild}}
+{{Q:self}}
+</section>
+<section id="log">
+<h2>Write it down</h2>
+<h3 id="lv">Logging</h3>
+<p>On a server nobody watches the screen. A <b>log</b> tells afterwards what happened: which requests came, what failed, who logged in.</p>
+<pre data-py><code>import logging, sys
+logging.disable(logging.NOTSET)
+log = logging.getLogger('shop'); log.setLevel(logging.INFO)
+h = logging.StreamHandler(sys.stdout)
+h.setFormatter(logging.Formatter('%(levelname)s %(name)s: %(message)s'))
+log.addHandler(h); log.propagate = False
+
+log.debug('cart has %d items', 3)
+log.info('order %s saved', 17)
+log.warning('stock of %s is low', 'tea')
+try: 1 / 0
+except ZeroDivisionError: log.error('sum failed', exc_info=False)
+log.removeHandler(h)</code></pre>
+<pre class="out"><code>INFO shop: order 17 saved
+WARNING shop: stock of tea is low
+ERROR shop: sum failed</code></pre>
+<p>The levels: <code>DEBUG &lt; INFO &lt; WARNING &lt; ERROR &lt; CRITICAL</code>. All from the set level upwards is written, so DEBUG is missing here. With <code>log.exception(...)</code> inside <code>except</code> you get the traceback too.</p>
+<ul><li>Never write passwords, tokens or card numbers into a log.</li><li><b>Rotation</b>: each day or from a certain size on a new file begins, and the oldest is deleted. Otherwise the log fills the disk.</li><li>With several servers, collect the logs at one place, and give each request a number.</li></ul>
+{{M:lv}}
+{{Q:level}}
+{{Q:rot}}
+{{Q:secret}}
+<h3 id="ana">Reading a log</h3>
+<pre data-py><code>import re
+from collections import Counter
+lines = '''10&#46;0&#46;0&#46;7 "POST /login" 401
+10&#46;0&#46;0&#46;7 "POST /login" 401
+10&#46;0&#46;0&#46;9 "GET /tea" 200
+10&#46;0&#46;0&#46;7 "POST /login" 401
+10&#46;0&#46;0&#46;5 "GET /cart" 500
+10&#46;0&#46;0&#46;9 "GET /old" 404'''.split('\n')
+rows = [re.match(r'(\S+) "(\w+) (\S+)" (\d+)', x).groups() for x in lines]
+print(Counter(r[3][0] + 'xx' for r in rows).most_common())
+print(Counter(r[0] for r in rows if r[3] == '401').most_common(1))</code></pre>
+<pre class="out"><code>[('4xx', 4), ('2xx', 1), ('5xx', 1)]
+[('10&#46;0&#46;0&#46;7', 3)]</code></pre>
+<p>Three failed logins from one address: somebody is guessing. One 500: a bug to look for. That is what logs are for.</p>
+{{M:ana}}
+{{Q:ana}}
+<adv><h3 id="hsts">Https from the start: HSTS</h3><p>You type <code>example.org</code>, and the browser may first try plain http. Somebody on the way could catch this first request. With the header <code>Strict-Transport-Security: max-age=31536000</code> a site says: for a year, only https. The browser then changes every address by itself, and refuses pages with a broken certificate without a button to go on. One gap is left: the very first visit, before the browser has seen the header. Sites can close it by asking for a place on the preload list, which is built into the browsers.</p></adv>
+</section>
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-t13"><h4>Levels</h4><p class="hint">What is written, what is dropped?</p><div class="body"></div></div>
+<h3 id="p-size">How large does the log get?</h3>
+<p>A server handles 200 requests per second and writes 150 bytes for each. Logs are kept for 30 days. How much disk is needed?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>$200\cdot150=30\,000$ bytes per second.</li><li>A day has 86 400 s: $2.592\cdot10^9$ bytes, about 2.6 GB.</li><li>30 days: about 78 GB.</li></ol></details>
+{{Q:p_size}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>How does the browser know that it talks to the right server?</summary><p>"The server shows a certificate for its name and proves that it has the private key. The browser follows the signatures up to a root that it already trusts."</p></details>
+<details class="more"><summary>Why not simply use print?</summary><p>"print knows no level, no time and no source, and I cannot switch it off in one place. With logging I decide per environment what is written, and where to."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

@@ -1,0 +1,4 @@
+const mem={req:'Address: args. Body: form.',prg:'Post, redirect, get.',crud:'Links never delete.',state:'Globals: shared by all, gone at restart.'};
+module.exports={mem,sheet:[['CRUD',[['Form data','POST','\\texttt{request.form.get("x")}','req','req'],['Query data','GET','\\texttt{request.args.get("x")}','req','req'],['After a POST','against F5','\\texttt{return redirect(url\\_for("f"))}','prg','prg'],['url_for','function name','\\text{rest goes behind ?}','prg','prg'],['CRUD','SQL','\\texttt{INSERT, SELECT, UPDATE, DELETE}','crud','crud']]]],
+mistakes:['Answering a POST with a page.','Giving url_for a path.','Deleting with a link.','Keeping data in a global variable.'],
+map:['CRUD',[['l','Forms','form',[['request.form','req'],['redirect','prg']]],['r','Four actions','four',[['CRUD','crud'],['where data live','state']]],['l','Practice','practice',[['what is printed?','prints'],['design routes','p-edit']]]]]};

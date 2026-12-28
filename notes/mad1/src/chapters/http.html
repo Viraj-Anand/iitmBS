@@ -1,0 +1,106 @@
+<!-- Sources: lectures 1.6 to 1.8, slides week 1 (simple server, HTTP, curl). Examples own. -->
+<section id="talk">
+<h2>A request is just text</h2>
+<h3 id="req">Question and answer</h3>
+<p>HTTP is a <b>protocol</b>: an agreement about who says what, and in which form. The client sends lines of text:</p>
+<pre><code>GET /tea?size=2 HTTP/1&#46;1
+Host: localhost:5000
+Accept: text/html</code></pre>
+<p>First the <b>method</b>, the path and the version. Then <b>headers</b>, one per line. Then an empty line, and perhaps a <b>body</b>. The answer has the same form:</p>
+<pre><code>HTTP/1&#46;1 200 OK
+Content-Type: text/html; charset=utf-8
+Content-Length: 22
+
+&lt;p&gt;Two cups of tea&lt;/p&gt;</code></pre>
+<p>A web server can be tiny. This one is complete:</p>
+<pre data-py><code>import socket, threading
+server = socket.socket()
+server.bind(('127&#46;0&#46;0&#46;1', 0))                     # port 0: take any free one
+server.listen()
+def serve_one():
+    conn, _ = server.accept()
+    first_line = conn.recv(1024).decode().split('\r\n')[0]
+    body = 'You asked: ' + first_line
+    conn.sendall(f'HTTP/1&#46;1 200 OK\r\nContent-Length: {len(body)}\r\n\r\n{body}'.encode())
+    conn.close()
+threading.Thread(target=serve_one).start()
+
+import urllib.request
+port = server.getsockname()[1]
+print(urllib.request.urlopen(f'http://127&#46;0&#46;0&#46;1:{port}/tea?size=2').read().decode())</code></pre>
+<pre class="out"><code>You asked: GET /tea?size=2 HTTP/1&#46;1</code></pre>
+{{M:req}}
+{{Q:line}}
+{{Q:blank}}
+<h3 id="meth">Methods</h3>
+<div class="scroll"><table><thead><tr><th>Method</th><th>Meaning</th><th>Changes something?</th></tr></thead><tbody>
+<tr><td><code>GET</code></td><td>give me this</td><td>no</td></tr><tr><td><code>HEAD</code></td><td>only the headers</td><td>no</td></tr><tr><td><code>POST</code></td><td>take this, for example a form</td><td>yes</td></tr><tr><td><code>PUT</code></td><td>put this at that place, replace what is there</td><td>yes</td></tr><tr><td><code>PATCH</code></td><td>change a part</td><td>yes</td></tr><tr><td><code>DELETE</code></td><td>remove this</td><td>yes</td></tr></tbody></table></div>
+<p>With GET the data stand in the address: visible, saved in the history, limited in length. With POST they travel in the body. That is not secret either. Only https encrypts.</p>
+{{M:meth}}
+{{Q:post}}
+</section>
+<section id="codes">
+<h2>Status codes</h2>
+<h3 id="stat">The first digit tells most</h3>
+<div class="scroll"><table><thead><tr><th>Class</th><th>Meaning</th><th>Often seen</th></tr></thead><tbody>
+<tr><td>2xx</td><td>it worked</td><td>200 OK, 201 Created, 204 No Content</td></tr>
+<tr><td>3xx</td><td>go somewhere else</td><td>301 moved for good, 302 look here for now, 304 your copy is still good</td></tr>
+<tr><td>4xx</td><td>the client's fault</td><td>400 bad request, 401 who are you?, 403 not allowed, 404 not found, 405 wrong method</td></tr>
+<tr><td>5xx</td><td>the server's fault</td><td>500 the program crashed, 502 and 503 a server behind it is not available</td></tr></tbody></table></div>
+<div class="demo" id="d-code"><h4>Which code?</h4><p class="hint">Read what happened and choose the answer of the server.</p><div class="body"></div></div>
+{{M:stat}}
+{{Q:c401}}
+{{Q:c405}}
+{{Q:c500}}
+</section>
+<section id="curl">
+<h2>Talk to a server without a browser</h2>
+<h3 id="cu">curl</h3>
+<p><code>curl</code> sends one request and prints the answer. That makes it perfect for testing.</p>
+<div class="scroll"><table><thead><tr><th>Command</th><th>Does</th></tr></thead><tbody>
+<tr><td><code>curl URL</code></td><td>GET, prints the body</td></tr><tr><td><code>curl -i URL</code></td><td>prints the headers of the answer too</td></tr><tr><td><code>curl -I URL</code></td><td>HEAD, headers only</td></tr><tr><td><code>curl -v URL</code></td><td>shows the whole talk</td></tr><tr><td><code>curl -X DELETE URL</code></td><td>another method</td></tr><tr><td><code>curl -d "a=1&amp;b=2" URL</code></td><td>POST with form data</td></tr><tr><td><code>curl -H "Content-Type: application/json" -d '{"a": 1}' URL</code></td><td>POST with JSON</td></tr><tr><td><code>curl -L URL</code></td><td>follows redirects</td></tr></tbody></table></div>
+<div class="warn">Put an address with <code>&amp;</code> into quotation marks. Otherwise the shell cuts it there and the second parameter is lost. And <code>-d</code> alone already turns the request into a POST.</div>
+{{M:cu}}
+{{Q:amp}}
+{{Q:dopt}}
+<adv><h3 id="keep">Keep the line open</h3><p>Opening a TCP connection costs a round trip, encryption another one or two. HTTP/1&#46;1 therefore keeps the connection open for further requests. HTTP/2 sends many requests at once over one connection. HTTP/3 uses UDP, so that one lost packet no longer holds up all the others.</p></adv>
+</section>
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-t1"><h4>Requests on paper</h4><p class="hint">Follow the request through the code.</p><div class="body"></div></div>
+<h3 id="p-head">Read an answer</h3>
+<p>You get <code>HTTP/1&#46;1 302 FOUND</code> and <code>Location: /login</code>. What does the browser do, and what does <code>curl</code> without options do?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>302 means: look at another place.</li><li>The browser sends a second request, GET <code>/login</code>, without asking you.</li><li><code>curl</code> prints the short body of the first answer and stops. With <code>-L</code> it follows too.</li></ol></details>
+{{Q:p_head}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>What is the difference between 401 and 403?</summary><p>"401: I do not know who you are, log in. 403: I know who you are, and you may not do this. A new login does not help with 403."</p></details>
+<details class="more"><summary>GET or POST for a search form?</summary><p>"GET. A search changes nothing, and with GET people can save and share the address. POST is for actions such as an order."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

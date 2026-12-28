@@ -1,0 +1,133 @@
+<!-- Sources: lecture 5.2 (ORM), slides week 5, screencast 5.x Flask-SQLAlchemy; SQLAlchemy 2 and Flask-SQLAlchemy 3 documentation. Examples own. -->
+<section id="model">
+<h2>Classes instead of tables</h2>
+<h3 id="cls">Object-relational mapping</h3>
+<p>A program thinks in objects, a database in rows. An <b>ORM</b> translates: class and table, object and row, attribute and column. You write Python, and it writes the SQL.</p>
+<pre data-py><code>from flask import Flask
+from flask_sqlalchemy import SQLAlchemy
+app = Flask(__name__)
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///:memory:'     # normally sqlite:///shop.db
+db = SQLAlchemy(app)
+
+class Tea(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(40), nullable=False, unique=True)
+    price = db.Column(db.Integer, default=20)
+    def __repr__(self): return f'&lt;{self.name} {self.price}&gt;'
+
+app.app_context().push()        # outside of a request Flask must know the app
+db.create_all()                 # makes tables that do not exist yet
+print(Tea.__tablename__, [c.name for c in Tea.__table__.columns])</code></pre>
+<pre class="out"><code>tea ['id', 'name', 'price']</code></pre>
+<ul><li><code>nullable=False</code>: must not be empty. <code>unique=True</code>: no value twice. <code>default</code>: used if you give nothing.</li><li>The table is called like the class in small letters, <code>TeaCup</code> becomes <code>tea_cup</code>. <code>__tablename__ = '...'</code> changes that.</li><li><code>create_all()</code> never <b>changes</b> an existing table. A new column does not appear by itself.</li></ul>
+{{M:cls}}
+{{Q:row}}
+{{Q:create}}
+</section>
+<section id="sess">
+<h2>The session</h2>
+<h3 id="add">Add, commit, roll back</h3>
+<p>The session collects changes. Only <code>commit()</code> makes them final. It is a shopping cart, and commit is the checkout.</p>
+<pre data-py><code>a = Tea(name='black')
+print(a.id, a.price)                 # still only an object
+db.session.add(a)
+db.session.add_all([Tea(name='green', price=30), Tea(name='white', price=60)])
+db.session.commit()
+print(a.id, a.price)                 # now the database has filled both
+
+a.price = 25                         # change: just assign
+db.session.commit()
+
+from sqlalchemy.exc import IntegrityError
+db.session.add(Tea(name='green'))
+try: db.session.commit()
+except IntegrityError as e:
+    db.session.rollback()
+    print(str(e.orig))
+print(Tea.query.count())</code></pre>
+<pre class="out"><code>None None
+1 20
+UNIQUE constraint failed: tea.name
+3</code></pre>
+<p>After a failed commit you <b>must</b> call <code>rollback()</code>, otherwise each further query fails. <code>flush()</code> sends the SQL and fills the ids, but does not yet make the changes final.</p>
+<div class="demo" id="d-sess"><h4>Cart and database</h4><p class="hint">Which changes survive a crash?</p><div class="body"></div></div>
+{{M:add}}
+{{Q:commit}}
+{{Q:roll}}
+{{Q:id}}
+</section>
+<section id="q">
+<h2>Asking</h2>
+<h3 id="query">Queries</h3>
+<pre data-py><code>print(Tea.query.all())
+print(Tea.query.filter_by(name='green').first(), Tea.query.filter_by(name='red').first())
+print(Tea.query.filter(Tea.price &gt; 25, Tea.name.like('%e')).all())
+print(Tea.query.order_by(Tea.price.desc()).limit(2).all())
+print(db.session.get(Tea, 3), db.session.get(Tea, 99))
+print(Tea.query.filter(Tea.price &gt; 25))</code></pre>
+<pre class="out"><code>[&lt;black 25&gt;, &lt;green 30&gt;, &lt;white 60&gt;]
+&lt;green 30&gt; None
+[&lt;white 60&gt;]
+[&lt;white 60&gt;, &lt;green 30&gt;]
+&lt;white 60&gt; None
+SELECT tea.id AS tea_id, tea.name AS tea_name, tea.price AS tea_price 
+FROM tea 
+WHERE tea.price &gt; ?</code></pre>
+<div class="scroll"><table><thead><tr><th>Call</th><th>Gives</th></tr></thead><tbody><tr><td><code>filter_by(name='x')</code></td><td>simple equality, one equals sign</td></tr><tr><td><code>filter(Tea.price &gt; 5)</code></td><td>any condition, with the class name and <code>==</code></td></tr><tr><td><code>.all()</code></td><td>a list, perhaps empty</td></tr><tr><td><code>.first()</code></td><td>one object or <code>None</code></td></tr><tr><td><code>.one()</code></td><td>exactly one, otherwise an error</td></tr><tr><td><code>get(Tea, 3)</code></td><td>by primary key, or <code>None</code></td></tr><tr><td><code>db.get_or_404(Tea, 3)</code></td><td>the object, or the answer 404</td></tr></tbody></table></div>
+<p>Without <code>.all()</code> or <code>.first()</code> you only hold the question, not the answer. Several conditions in <code>filter</code> mean <b>and</b>. For "or" write <code>db.or_(a, b)</code> or <code>a | b</code> with brackets, never Python's <code>or</code>.</p>
+<p>Many books write <code>Tea.query</code>. It works, but is called legacy. The new form is <code>db.session.execute(db.select(Tea).where(Tea.price &gt; 25)).scalars().all()</code>.</p>
+{{M:query}}
+{{Q:eq}}
+{{Q:none}}
+{{Q:lazy}}
+<h3 id="del">Delete and change many</h3>
+<pre data-py><code>db.session.delete(Tea.query.filter_by(name='white').first())
+n = Tea.query.filter(Tea.price &gt; 25).update({'price': Tea.price - 5})
+db.session.commit()
+print(n, Tea.query.all())</code></pre>
+<pre class="out"><code>1 [&lt;black 25&gt;, &lt;green 25&gt;]</code></pre>
+{{M:del}}
+{{Q:del}}
+<adv><h3 id="alch">What the ORM costs</h3><p>An object for each row takes time and memory. For a report on a million rows, ask only for columns: <code>db.session.query(Tea.name, db.func.sum(Tea.price))</code>, or write SQL with <code>db.text(...)</code> and named parameters. And look at the SQL while developing: <code>SQLALCHEMY_ECHO = True</code> prints every query. Then you notice when one page sends 200 of them.</p></adv>
+</section>
+<section id="practice">
+<h2>Read the code</h2>
+<h3 id="prints">What does it print?</h3>
+<div class="demo" id="d-t7"><h4>Follow the session</h4><p class="hint">What is final, what is only in the cart?</p><div class="body"></div></div>
+<h3 id="p-q">Write the query</h3>
+<p>Give the names of all teas that cost between 20 and 50, cheapest first, as a list of strings.</p>
+<details class="more"><summary>Solution</summary><pre data-py><code>found = Tea.query.filter(Tea.price.between(20, 50)).order_by(Tea.price, Tea.name).all()
+print([t.name for t in found])</code></pre>
+<pre class="out"><code>['black', 'green']</code></pre></details>
+{{Q:p_q}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>What are the good and bad sides of an ORM?</summary><p>"I write less, values are escaped, and changing the database is easier. But I do not see the queries, so slow ones hide well. For complicated reports I write SQL."</p></details>
+<details class="more"><summary>What is a transaction?</summary><p>"A group of changes that happen completely or not at all. Taking money from one account and adding it to another belong into one commit."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

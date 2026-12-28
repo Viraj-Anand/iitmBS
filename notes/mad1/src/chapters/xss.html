@@ -1,0 +1,105 @@
+<!-- Out of syllabus (lectures 9.x touch it). Sources: OWASP Cheat Sheets (XSS, CSRF), Flask documentation (security), MDN SameSite. Examples own, run. -->
+<section id="xs">
+<h2>Foreign scripts on your page</h2>
+<h3 id="xsw">XSS</h3>
+<p>Somebody writes a comment that contains a script. If your page shows it as HTML, the script runs in the browser of <b>every reader</b>, with their rights: it can read the page, send requests, change the login form. This is <b>cross-site scripting</b>.</p>
+<pre data-py><code>from flask import Flask, render_template_string
+from markupsafe import escape
+app = Flask(__name__)
+evil = '&lt;img src=x onerror="steal()"&gt;'
+with app.app_context():
+    print(render_template_string('&lt;p&gt;{{ c }}&lt;/p&gt;', c=evil))
+    print(render_template_string('&lt;p&gt;{{ c|safe }}&lt;/p&gt;', c=evil))
+    print(render_template_string('&lt;a href={{ c }}&gt;x&lt;/a&gt;', c='1 onclick=steal()'))
+    print(render_template_string('&lt;a href="{{ c }}"&gt;x&lt;/a&gt;', c='javascript:steal()'))
+print(f'&lt;p&gt;{escape(evil)}&lt;/p&gt;'[:20])</code></pre>
+<pre class="out"><code>&lt;p&gt;&amp;lt;img src=x onerror=&amp;#34;steal()&amp;#34;&amp;gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=x onerror="steal()"&gt;&lt;/p&gt;
+&lt;a href=1 onclick=steal()&gt;x&lt;/a&gt;
+&lt;a href="javascript:steal()"&gt;x&lt;/a&gt;
+&lt;p&gt;&amp;lt;img src=x one</code></pre>
+<p>Line 1 is safe: Jinja2 escapes. The other three are open:</p>
+<ul><li><code>|safe</code> switches the protection off.</li><li>An attribute <b>without quotation marks</b> ends at the first space.</li><li>An address may begin with <code>javascript:</code>. Allow only <code>http</code> and <code>https</code>.</li></ul>
+<div class="scroll"><table><thead><tr><th>Kind</th><th>Where the script comes from</th></tr></thead><tbody><tr><td>stored</td><td>from your database, hits all readers</td></tr><tr><td>reflected</td><td>from the address, shown at once: <code>/search?q=&lt;script&gt;...</code>. The victim must click a prepared link</td></tr><tr><td>in the DOM</td><td>your own JavaScript writes input with <code>innerHTML</code></td></tr></tbody></table></div>
+<p>Protection in layers: escape on output, <code>HttpOnly</code> cookies, and a header that tells the browser which scripts are allowed: <code>Content-Security-Policy: script-src 'self'</code>. If you must allow some HTML, use a library that lets only a few tags through.</p>
+<div class="demo" id="d-xss"><h4>What does the browser make of it?</h4><p class="hint">Choose where the input lands, and what is typed.</p><div class="body"></div></div>
+{{M:xsw}}
+{{Q:kind}}
+{{Q:when}}
+</section>
+<section id="cs">
+<h2>Requests in your name</h2>
+<h3 id="csw">CSRF</h3>
+<p>You are logged in at your bank. In another tab you open a page with funny cats. It holds a hidden form that sends <code>POST bank.example/pay</code>. Your browser adds the bank's cookie by itself, and the bank believes it is you. This is <b>cross-site request forgery</b>.</p>
+<p>The attacker cannot <b>read</b> anything, he only makes your browser act. The cure: ask for something that a foreign page cannot know.</p>
+<pre data-py><code>import secrets
+from flask import session, request, abort
+app = Flask('bank'); app.secret_key = 'k'
+
+@app.route('/pay', methods=['GET', 'POST'])
+def pay():
+    if request.method == 'GET':
+        session['token'] = secrets.token_hex(16)
+        return f'&lt;input type="hidden" name="token" value="{session["token"]}"&gt;'
+    if not secrets.compare_digest(request.form.get('token', ''), session.get('token', '-')):
+        abort(400)
+    return 'paid'
+
+web = app.test_client()
+page = web.get('/pay').text                              # the real form
+token = page.split('value="')[1][:32]
+print(web.post('/pay', data={'to': 'thief'}).status_code)  # foreign page: cookie yes, token no
+print(web.post('/pay', data={'to': 'Mina', 'token': token}).text)</code></pre>
+<pre class="out"><code>400
+paid</code></pre>
+<p>In practice Flask-WTF does this for all forms with <code>CSRFProtect(app)</code> and <code>{{ csrf_token() }}</code>. In addition, <code>SameSite=Lax</code> keeps the cookie at home when another site sends a POST. Many browsers now treat cookies like that by default, but do not rely on it alone. An API with a token in a header has no such problem, because the browser never adds this header by itself.</p>
+{{M:csw}}
+{{Q:cookie}}
+{{Q:get}}
+{{Q:diff}}
+<h3 id="up">Other open doors</h3>
+<ul><li><b>Uploads</b>: use <code>secure_filename</code>, check size and type, store them outside of the folder with code.</li><li><b>Open redirect</b>: <code>/login?next=https://evil.example</code>. Allow only paths of your own site.</li><li><b>Clickjacking</b>: your page lies invisible above another. <code>X-Frame-Options: DENY</code> forbids frames.</li><li><b>Old libraries</b>: <code>pip-audit</code> names known gaps.</li></ul>
+<pre data-py><code>from werkzeug.utils import secure_filename
+print(secure_filename('../../etc/passwd'), secure_filename('my tea.png'), repr(secure_filename('..')))</code></pre>
+<pre class="out"><code>etc_passwd my_tea.png ''</code></pre>
+{{M:up}}
+{{Q:next}}
+<adv><h3 id="cors">And what is CORS?</h3><p>By default a script may send requests to other sites, but not <b>read</b> the answers: the same-origin policy. With the header <code>Access-Control-Allow-Origin</code> a server permits it for certain sites. So CORS opens a door, it is no protection for the server. <code>curl</code> ignores it altogether.</p></adv>
+</section>
+<section id="practice">
+<h2>Work one out</h2>
+<h3 id="p-forum">Look for the holes</h3>
+<p>A forum shows <code>{{ post.html|safe }}</code>, deletes with <code>GET /delete/7</code>, and sets the cookie with <code>HttpOnly</code>, but without <code>SameSite</code>. What can happen, and what is the repair?</p>
+<details class="more"><summary>Solution, step by step</summary><ol class="steps"><li>Stored XSS: a post can hold scripts. Let only a few tags through, or drop <code>|safe</code>.</li><li>HttpOnly keeps the cookie from being read, but the script can still act in the reader's name.</li><li>CSRF with a mere picture: <code>&lt;img src="/delete/7"&gt;</code>. Use POST with a token.</li><li>Set <code>SameSite=Lax</code> in addition.</li></ol></details>
+{{Q:p_forum}}
+</section>
+<section id="interview">
+<h2>In an interview</h2>
+<h3 id="asked">Questions and strong answers</h3>
+<details class="more"><summary>XSS and CSRF, what is the difference?</summary><p>"In XSS foreign code runs on my page, so the user's trust in my site is abused. In CSRF a foreign page sends requests to my site, so my trust in the user's browser is abused. And XSS beats CSRF tokens, because the script can read the token."</p></details>
+<details class="more"><summary>Clean at input or at output?</summary><p>"Escape at output, because only there I know the place: HTML, attribute, address, JavaScript. At input I check whether the data make sense, but I store them unchanged."</p></details>
+{{Q:first}}
+</section>
+
+<section id="map">
+<h2>Mind map</h2>
+<p>Click any branch to go to that part. Hide the leaves to see how much you can recall.</p>
+{{MAP}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+<p>Hide the formulas and rebuild each line from its memory line. Then click a row to check it.</p>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p>Choose an answer and press Check. If it is wrong, the page tells you which mistake you made.</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>
+

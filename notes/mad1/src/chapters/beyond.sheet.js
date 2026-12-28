@@ -1,0 +1,4 @@
+const mem={ce:'A hyphen in the name, a class behind it.',state:'Describe the result, let the tool do the steps.',spa:'Heavy first, quick later.',xml:'XML refuses, HTML5 forgives.'};
+module.exports={mem,sheet:[['Beyond plain HTML',[['Own tag','with hyphen','\\texttt{customElements.define("x-y", C)}','ce','ce'],['On the page','callback','\\texttt{connectedCallback()}','ce','ce'],['Declarative','frameworks','\\text{page}=f(\\text{data})','state','state'],['XML','strict','\\text{one root, all closed, all quoted}','xml','xml']]]],
+mistakes:['A custom tag without a hyphen.','Reading data back from the page.','A framework for a page that is only read.'],
+map:['Beyond HTML',[['l','Own tags','own',[['custom elements','ce']]],['r','Frameworks','fw',[['data and page','state'],['one page','spa']]],['r','Roots','old',[['XML, XHTML','xml']]],['l','Practice','practice',[['what appears?','prints'],['one number','p-cart']]]]]};

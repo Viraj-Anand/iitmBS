@@ -9,7 +9,7 @@ import type { Course, FlatLecture } from "@/lib/types";
 import { decodeText } from "@/lib/utils";
 import type { CourseGrading } from "@/lib/grade-weights";
 import { AiExplain } from "./ai-explain";
-import { CourseGradingPanel } from "./course-grading";
+import { CourseGradingList } from "./course-grading";
 import { useCompanion } from "./companion-provider";
 import { noteUrl, useLastRead } from "./notes/use-last-read";
 import { useQuizProgress, weekQuizTotal } from "./notes/use-quiz-progress";
@@ -151,8 +151,6 @@ export function CourseOverview({ course, flat, notes, topics, questionWeeks, has
         )}
       </div>
 
-      {grading && <CourseGradingPanel grading={grading} code={course.code} />}
-
       <div className="mt-10 grid gap-10 xl:grid-cols-[minmax(0,1fr)_19rem] xl:items-start">
         {weeks.length > 0 && <section aria-labelledby="weeks-title" className="min-w-0">
           <h2 id="weeks-title" className="text-2xl">{weeks.some((row) => row.num) ? "Week by week" : "Lectures"}</h2>
@@ -208,7 +206,7 @@ export function CourseOverview({ course, flat, notes, topics, questionWeeks, has
           </ol>
         </section>}
 
-        <aside className={`grid gap-8 sm:grid-cols-2 ${weeks.length ? "xl:sticky xl:top-[4rem] xl:grid-cols-1" : "xl:col-span-2"}`}>
+        <aside className={`grid gap-8 sm:grid-cols-2 ${weeks.length ? "xl:grid-cols-1" : "xl:col-span-2"}`}>
           <section>
             <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
               <h2 className="text-lg">Exams</h2>
@@ -229,6 +227,7 @@ export function CourseOverview({ course, flat, notes, topics, questionWeeks, has
               </ol>
             ) : <p className="mt-2 text-sm text-muted">This course is not in the {termName} exam circular.</p>}
           </section>
+          {grading && <CourseGradingList grading={grading} />}
           <section>
             <h2 className="text-lg">About this course</h2>
             <dl className="mt-2 grid grid-cols-[6.5rem_1fr] gap-y-2 text-sm">

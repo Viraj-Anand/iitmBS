@@ -1,4 +1,4 @@
-// Usage: npm install, then node build.js. Writes index.html and one page per ready chapter (src/chapters.js), each self-contained (maths drawn here, fonts embedded).
+// Usage: npm install, then node build.js. Writes index.html and one page per ready chapter (src/chapters.js), each self-contained (maths drawn here, fonts embedded; with NOTES_FONTS set to an address, the pages load them from there).
 const fs=require('fs'),path=require('path'),{mathjax}=require('mathjax-full/js/mathjax.js'),{TeX}=require('mathjax-full/js/input/tex.js'),{SVG}=require('mathjax-full/js/output/svg.js'),{liteAdaptor}=require('mathjax-full/js/adaptors/liteAdaptor.js'),{RegisterHTMLHandler}=require('mathjax-full/js/handlers/html.js'),{AllPackages}=require('mathjax-full/js/input/tex/AllPackages.js'),{SerializedMmlVisitor}=require('mathjax-full/js/core/MmlTree/SerializedMmlVisitor.js'),{STATE}=require('mathjax-full/js/core/MathItem.js');
 const OUT=path.resolve(process.env.OUT||path.join(__dirname,'..'));fs.mkdirSync(OUT,{recursive:true});
 const site=require('./src/site.js');
@@ -34,7 +34,7 @@ const chapters=require('./src/chapters.js'),byWeek=SPLIT?[...new Set(site.weeks.
 const place=c=>!SPLIT?0:byWeek.includes(c.slug)?byWeek.indexOf(c.slug):BEYOND.includes(c.slug)?999:998;
 chapters.filter(c=>c.slug).map((c,i)=>[place(c),i,c]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).forEach((x,i)=>x[2].n=i+1);
 const ready=chapters.filter(c=>c.ready).sort((a,b)=>a.n-b.n);
-const face=(n,f,w,s)=>`@font-face{font-family:${n};font-weight:${w};font-style:${s};font-display:swap;src:url(data:font/woff2;base64,${b64(path.join(__dirname,'fonts',f))}) format("woff2")}`;
+const face=(n,f,w,s)=>`@font-face{font-family:${n};font-weight:${w};font-style:${s};font-display:swap;src:url(${process.env.NOTES_FONTS?process.env.NOTES_FONTS+f:'data:font/woff2;base64,'+b64(path.join(__dirname,'fonts',f))}) format("woff2")}`;
 const css=[['Spectral','spectral',400,'normal'],['Spectral','spectral',600,'normal'],['Plex Sans','ibm-plex-sans',400,'normal'],['Plex Sans','ibm-plex-sans',600,'normal'],['Plex Mono','ibm-plex-mono',400,'normal'],['Plex Mono','ibm-plex-mono',600,'normal']].map(([n,f,w,s])=>face(`"${n}"`,`${f}-latin-${w}-${s}.woff2`,w,s)).join('')+src('style.css')+(fs.existsSync(path.join(__dirname,'src','site.css'))?src('site.css'):'')+(site.cheat?`body{--cheat:${site.cheat}}`:'');
 // optional: src/site.css holds styles that only this site needs, on every page (above, after style.css)
 const mk=['ah:--mut','ahg:--g','aho:--o','ahb:--b','ahr:--r'].map(x=>{const[i,c]=x.split(':');return`<marker id="${i}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(${c})"/></marker>`}).join('');

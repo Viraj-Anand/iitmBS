@@ -12,6 +12,7 @@ const ROOT = process.cwd();
 const SRC = path.join(ROOT, "notes");
 const ENGINE = path.join(SRC, "_engine");
 const OUT = path.join(ROOT, "public", "notes");
+const BASE = process.env.BASE_PATH || process.env.NEXT_PUBLIC_BASE_PATH || "";
 const REPORT = "https://docs.google.com/forms/d/e/1FAIpQLSdX2H4IgPnHLTVCncz1sYagxH-wsTl_axfAa_Iz6HI0giW_1g/viewform";
 const require = createRequire(import.meta.url);
 
@@ -44,13 +45,22 @@ const files = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) 
   return e.name === "node_modules" ? [] : e.isDirectory() ? files(p) : [p];
 }).sort();
 
+// All notes pages share one copy of the fonts. The folder name changes with the fonts, so browsers can keep them.
+const FONT_DIR = path.join(ENGINE, "fonts");
+const fontHash = crypto.createHash("sha1");
+for (const file of files(FONT_DIR)) fontHash.update(path.basename(file)).update(fs.readFileSync(file));
+const FONTS = `_fonts/${fontHash.digest("hex").slice(0, 8)}/`;
+fs.rmSync(path.join(OUT, "_fonts"), { recursive: true, force: true });
+fs.cpSync(FONT_DIR, path.join(OUT, FONTS), { recursive: true });
+const fontTags = ["spectral-latin-400", "spectral-latin-600", "ibm-plex-sans-latin-400"].map((name) => `<link rel="preload" href="${BASE}/notes/${FONTS}${name}-normal.woff2" as="font" type="font/woff2" crossorigin>`).join("\n");
+
 const sets = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "notes.json"), "utf8"));
 for (const { slug, code } of sets) {
   const dir = path.join(SRC, slug);
   const bar = courseBar(JSON.parse(fs.readFileSync(path.join(ROOT, "data", "courses", `${code.toLowerCase()}.json`), "utf8")));
   const out = path.join(OUT, slug);
   const stamp = path.join(ROOT, ".cache", `notes-${slug}.txt`);
-  const hash = crypto.createHash("sha1").update(fs.readFileSync(new URL(import.meta.url))).update(bar);
+  const hash = crypto.createHash("sha1").update(fs.readFileSync(new URL(import.meta.url))).update(bar).update(BASE);
   for (const file of [...files(ENGINE), ...files(dir)]) hash.update(path.relative(SRC, file)).update(fs.readFileSync(file));
   const key = hash.digest("hex");
   if (fs.existsSync(path.join(out, "chapters.json")) && fs.existsSync(stamp) && fs.readFileSync(stamp, "utf8") === key) {
@@ -67,7 +77,7 @@ for (const { slug, code } of sets) {
   const run = spawnSync(process.execPath, ["build.js"], {
     cwd: work, encoding: "utf8",
     env: {
-      ...process.env, OUT: out, NOTES_HOME: `../../courses/${code.toLowerCase()}/`, NOTES_HOME_NAME: "IITMBS", NOTES_BAR: bar, NOTES_REPORT: REPORT, NOTES_THEME: "companion-theme", NOTES_CLEAN: "1",
+      ...process.env, OUT: out, NOTES_HOME: `../../courses/${code.toLowerCase()}/`, NOTES_HOME_NAME: "IITMBS", NOTES_BAR: bar, NOTES_REPORT: REPORT, NOTES_THEME: "companion-theme", NOTES_CLEAN: "1", NOTES_FONTS: `${BASE}/notes/${FONTS}`,
       NOTES_COURSE_CODE: code, NOTES_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL || "", NOTES_SUPABASE_ANON_KEY: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "",
     },
   });
@@ -107,7 +117,7 @@ for (const { slug, code } of sets) {
 }
 
 // Notes pages are static HTML, so they do not load the Next footer timer.
-const timeTag = `<script src="${process.env.BASE_PATH || process.env.NEXT_PUBLIC_BASE_PATH || ""}/site-time.js" defer></script>`;
+const timeTag = `<script src="${BASE}/site-time.js" defer></script>`;
 const SITE = (process.env.NEXT_PUBLIC_SITE_URL || "https://iitmbs.co.in/").replace(/\/$/, "");
 /** What a shared link shows, and the address that search engines keep. */
 const shareTags = (html, file) => {
@@ -116,7 +126,7 @@ const shareTags = (html, file) => {
   const url = `${SITE}/notes/${path.relative(OUT, path.dirname(file)).split(path.sep).join("/")}/`;
   const tags = `<link rel="canonical" href="${url}">\n<meta property="og:type" content="article">\n<meta property="og:site_name" content="IITMBS">\n<meta property="og:title" content="${title.replace(/"/g, "&quot;")}">\n`
     + `<meta property="og:description" content="${about}">\n<meta property="og:url" content="${url}">\n<meta property="og:image" content="${SITE}/og-light.png">\n<meta name="twitter:card" content="summary_large_image">\n`;
-  return html.replace("</title>", () => `</title>\n${tags}`);
+  return html.replace("</title>", () => `</title>\n${fontTags}\n${tags}`);
 };
 /** Screen readers get an outline without gaps: a heading is one level below the nearest larger one. The look stays the same. */
 const outline = (html) => {

@@ -67,7 +67,8 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin || !url.pathname.startsWith(SCOPE)) return;
 
-  if (url.pathname.includes("/_next/static/")) {
+  // Build files and the shared fonts of the notes never change under the same address.
+  if (url.pathname.includes("/_next/static/") || url.pathname.startsWith(`${SCOPE}notes/_fonts/`)) {
     event.respondWith((async () => {
       const cache = await caches.open(STATIC);
       const hit = await cache.match(req);

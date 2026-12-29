@@ -57,7 +57,7 @@ function CourseCrumbs() {
       </nav>
       <details ref={menu} className="relative shrink-0 sm:hidden">
         <summary aria-label="Back to" className="flex h-[38px] w-10 cursor-pointer list-none items-center justify-center rounded-full border border-line bg-surface text-ink hover:bg-hover [&::-webkit-details-marker]:hidden"><ArrowLeft aria-hidden="true" className="size-4" /></summary>
-        <div className="absolute left-0 top-11 z-50 min-w-[12rem] rounded-2xl border border-line bg-bar p-1.5 shadow-lg">
+        <div className="absolute left-0 top-11 z-50 min-w-[12rem] rounded-2xl border border-line bg-bar p-1.5 shadow-lg glass-menu">
           <a href="#overview" className={row}>Course dashboard</a>
           <Link href="/courses/" className={row}>All courses</Link>
           <Link href="/" className={row}>Home</Link>
@@ -90,7 +90,7 @@ function ThemeSwitch({ compact }: { compact: boolean }) {
         <ChevronDown className={`h-3 w-3 text-muted hidden sm:block`} />
       </button>
       {open && (
-        <div role="menu" className="absolute right-0 top-full z-50 mt-2 w-40 rounded-xl border border-line bg-surface p-1.5 shadow-lg">
+        <div role="menu" className="absolute right-0 top-full z-50 mt-2 w-40 rounded-xl border border-line bg-surface p-1.5 shadow-lg glass-menu">
           {THEMES.map((t) => (
             <button key={t.id} type="button" role="menuitemradio" aria-checked={theme === t.id} onClick={() => { setTheme(t.id); setOpen(false); }} className={`flex w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-left text-sm hover:bg-hover ${theme === t.id ? "text-accent" : ""}`}>
               {icon(t.id)}
@@ -178,7 +178,7 @@ function NavDisclosure({ href, label, title, items, active, samePage, mobile, op
         hidden={!open}
         className={mobile
           ? "mb-1 ml-2 border-l border-line pl-2"
-          : "absolute left-0 top-full z-30 max-h-[min(70vh,24rem)] w-64 overflow-y-auto rounded-xl border border-line bg-surface p-1.5 shadow-lg"}
+          : "absolute left-0 top-full z-30 max-h-[min(70vh,24rem)] w-64 overflow-y-auto rounded-xl border border-line bg-surface p-1.5 shadow-lg glass-menu"}
       >
         {items.map((item) => {
           const className = `block rounded-md px-2.5 text-sm text-ink hover:bg-hover hover:text-accent ${mobile ? "py-3" : "py-2"}`;
@@ -243,7 +243,7 @@ export function Navbar({ linkSections }: { linkSections: NavSection[] }) {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b-2 border-accent/40 bg-bar shadow-sm">
+    <header className="sticky top-0 z-40 glass-bar">
       <div className={`mx-auto flex items-center gap-1 sm:gap-3 ${compact ? "h-12 max-w-6xl px-3 sm:px-6 xl:max-w-[80rem]" : homeWide ? "h-[3.5rem] max-w-[1680px] px-2 sm:px-8 xl:px-12" : "h-[3.5rem] max-w-[84rem] px-2 sm:px-6"}`}>
         {compact ? (
           <CourseCrumbs />
@@ -282,7 +282,7 @@ export function Navbar({ linkSections }: { linkSections: NavSection[] }) {
             <div className="relative" ref={menuRef}>
               <button type="button" aria-haspopup="menu" aria-expanded={menu} title={name} onClick={() => setMenu((v) => !v)} className="mono flex h-8 w-8 items-center justify-center rounded-full border border-line bg-surface text-xs hover:bg-hover">{initials}</button>
               {menu && (
-                <div role="menu" className="absolute right-0 top-full z-50 mt-2 w-64 max-w-[calc(100vw-1.5rem)] rounded-xl border border-line bg-surface p-1.5 text-left shadow-lg">
+                <div role="menu" className="absolute right-0 top-full z-50 mt-2 w-64 max-w-[calc(100vw-1.5rem)] rounded-xl border border-line bg-surface p-1.5 text-left shadow-lg glass-menu">
                   <div className="border-b border-line px-2 pb-2 pt-1">
                     <div className="truncate text-sm font-medium text-heading">{name}</div>
                     {user.email && user.email !== name && <div className="truncate text-xs text-muted">{user.email}</div>}
@@ -302,7 +302,7 @@ export function Navbar({ linkSections }: { linkSections: NavSection[] }) {
         </div>
       </div>
       {mobile && !compact && (
-        <nav aria-label="Mobile navigation" className="max-h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain border-t-2 border-accent/40 bg-bar/95 px-3 pb-4 pt-3 shadow-[0_18px_40px_-12px_rgba(0,0,0,0.35)] backdrop-blur-md lg:hidden">
+        <nav aria-label="Mobile navigation" className="max-h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain glass-menu border-t border-line bg-bar/95 px-3 pb-4 pt-3 shadow-[0_18px_40px_-12px_rgba(0,0,0,0.35)] backdrop-blur-md lg:hidden">
           {user && <Link href="/dashboard" aria-current={current(path, "/dashboard") ? "page" : undefined} className={`block rounded-lg px-2 py-2.5 text-[15px] ${current(path, "/dashboard") ? "font-medium text-accent" : "text-ink hover:bg-hover"}`} onClick={() => setMobile(false)}>My dashboard</Link>}
           <Link href="/courses" aria-current={current(path, "/courses") ? "page" : undefined} className={`block rounded-lg px-2 py-2.5 text-[15px] ${current(path, "/courses") ? "font-medium text-accent" : "text-ink hover:bg-hover"}`} onClick={() => setMobile(false)}>Courses</Link>
           <Link href="/practice" aria-current={current(path, "/practice") ? "page" : undefined} className={`block rounded-lg px-2 py-2.5 text-[15px] ${current(path, "/practice") ? "font-medium text-accent" : "text-ink hover:bg-hover"}`} onClick={() => setMobile(false)}>PYQ practice</Link>
@@ -388,7 +388,7 @@ export function CommandPalette() {
     <dialog
       ref={dialog}
       aria-label="Site search"
-      className="fixed inset-x-4 bottom-auto top-[min(12dvh,5rem)] mx-auto w-[calc(100%-2rem)] max-w-xl rounded-2xl border border-line bg-surface p-0 text-ink shadow-xl backdrop:bg-black/50"
+      className="fixed inset-x-4 bottom-auto top-[min(12dvh,5rem)] mx-auto w-[calc(100%-2rem)] max-w-xl rounded-2xl border border-line bg-surface p-0 text-ink shadow-xl glass-menu backdrop:bg-black/50"
       onClick={(event) => { if (event.target === event.currentTarget) dialog.current?.close(); }}
       onClose={() => { setOpen(false); setQ(""); setActive(0); }}
     >

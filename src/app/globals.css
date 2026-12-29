@@ -17,6 +17,11 @@
   --review: #5b3a8c;
   --on-accent: #fffdf8;
   --shadow: rgba(48, 32, 18, 0.1);
+  --glass-bar: rgb(255 253 249 / .74);
+  --glass-menu: rgb(255 253 249 / .88);
+  --hi: rgb(255 255 255 / .9);
+  --glow-a: rgb(141 36 51 / .06);
+  --glow-b: rgb(42 36 28 / .05);
   color-scheme: light;
 }
 
@@ -35,6 +40,11 @@ html[data-theme="light"] {
   --review: #5b3a8c;
   --on-accent: #ffffff;
   --shadow: rgba(23, 36, 45, 0.16);
+  --glass-bar: rgb(255 255 255 / .74);
+  --glass-menu: rgb(255 255 255 / .9);
+  --hi: rgb(255 255 255 / .95);
+  --glow-a: rgb(153 24 47 / .05);
+  --glow-b: rgb(23 36 45 / .05);
   color-scheme: light;
 }
 
@@ -54,6 +64,11 @@ html[data-theme="pink"] {
   --review: #6d28d9;
   --on-accent: #3a0f18;
   --shadow: rgba(58, 24, 32, 0.12);
+  --glass-bar: rgb(255 250 251 / .74);
+  --glass-menu: rgb(255 250 251 / .9);
+  --hi: rgb(255 255 255 / .9);
+  --glow-a: rgb(255 141 161 / .16);
+  --glow-b: rgb(58 24 32 / .04);
   color-scheme: light;
 }
 html[data-theme="pink"] .text-accent,
@@ -61,24 +76,35 @@ html[data-theme="pink"] .hover\:text-accent:hover,
 html[data-theme="pink"] .\[\&_a\]\:text-accent a { color: var(--accent-ink); }
 
 .dark {
-  --bar: #0e0f13;
-  --canvas: #15161c;
-  --surface: #1f2129;
-  --hover: #2a2c36;
-  --line: #34363f;
-  --ink: #d8d2c6;
-  --heading: #f0c4c9;
-  --muted: #9e978c;
-  --accent: #e7a0a8;
-  --good: #8dcea8;
-  --amber: #e6b07a;
-  --review: #c4b5fd;
-  --on-accent: #2a1216;
-  --shadow: rgba(0, 0, 0, 0.5);
+  --bar: #0d1217;
+  --canvas: #11171d;
+  --surface: #19212a;
+  --hover: #232d38;
+  --line: #2d3945;
+  --ink: #dde4ea;
+  --heading: #f4f6f8;
+  --muted: #9aa8b6;
+  --accent: #f2939f;
+  --accent-fill: #b4324a;
+  --good: #7fd1a8;
+  --amber: #efb366;
+  --review: #c3b2fb;
+  --on-accent: #ffffff;
+  --shadow: rgba(0, 0, 0, 0.55);
+  --glass-bar: rgb(13 18 23 / .66);
+  --glass-menu: rgb(25 33 42 / .86);
+  --hi: rgb(255 255 255 / .08);
+  --glow-a: rgb(180 50 74 / .16);
+  --glow-b: rgb(120 150 180 / .07);
   color-scheme: dark;
 }
+/* Dark: rose is for links and marks, solid maroon is for what you press. */
+.dark .bg-accent { background-color: var(--accent-fill); }
+.dark .bar-fill { background: var(--accent); }
+.dark .panel { box-shadow: inset 0 1px 0 rgb(255 255 255 / .035), 0 18px 40px -28px var(--shadow); }
 
-html, body { background: var(--canvas); color: var(--ink); }
+html { background: var(--canvas); }
+html, body { color: var(--ink); }
 body { min-height: 100vh; }
 ::selection { background: color-mix(in srgb, var(--accent) 28%, transparent); }
 
@@ -210,6 +236,15 @@ html[data-theme="light"] .landing-search-field { border-color: var(--line); }
 html[data-theme="light"] .landing-search-field:focus { border-color: var(--accent); }
 html[data-theme="light"] .bg-accent\/10,
 html[data-theme="light"] .bg-accent\/15 { background-color: #e2e9ee; }
+/* Dark: one quiet maroon glow, no orbs, plain surfaces. */
+.dark .landing-hero { background-image: radial-gradient(900px 460px at 12% -10%, rgb(180 50 74 / .2), transparent 70%); }
+.dark .landing-orb,
+.dark .landing-glow::after { display: none; }
+.dark .landing-date { border-color: var(--line); background: var(--surface); }
+.dark .landing-date::before { background: var(--accent-fill); }
+.dark .landing-search-field { border-color: #3c4a58; background: var(--surface); }
+.dark .landing-search-field:focus { border-color: var(--accent); }
+.dark .feature-stage { background: var(--surface); }
 @media (orientation: landscape) and (max-height: 480px) and (max-width: 1023px) {
   .course-video-panel {
     display: flex;
@@ -333,4 +368,45 @@ html[data-theme="light"] .bg-accent\/15 { background-color: #e2e9ee; }
 @media (prefers-reduced-motion: no-preference) {
   .festive-bulb { animation: festive-glow 2.4s ease-in-out infinite; }
   .festive-flake { animation: festive-fall linear infinite; }
+}
+
+/* ===== Glass: translucent layers for things that float; reading surfaces stay solid. ===== */
+body { background: transparent; }
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(60rem 34rem at 8% -6%, var(--glow-a), transparent 70%),
+    radial-gradient(52rem 30rem at 100% 8%, var(--glow-b), transparent 70%);
+}
+.glass-bar, .glass-menu {
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  backdrop-filter: blur(20px) saturate(1.6);
+  box-shadow: inset 0 1px 0 var(--hi), 0 14px 34px -16px var(--shadow);
+}
+.glass-bar { background: var(--glass-bar); border-bottom: 1px solid color-mix(in srgb, var(--accent) 22%, var(--line)); }
+.glass-menu { background: var(--glass-menu); border-color: color-mix(in srgb, var(--line) 80%, transparent); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-bar { background: var(--bar); }
+  .glass-menu { background: var(--surface); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass-bar, .glass-menu { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .glass-bar { background: var(--bar); }
+  .glass-menu { background: var(--surface); }
+}
+.panel { box-shadow: inset 0 1px 0 var(--hi), 0 16px 40px -28px var(--shadow); }
+
+/* Pills and buttons: a soft top highlight, like a drop of water on the surface. */
+:is(a, button).rounded-full.border-line:not(.course-chip) {
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--hi) 45%, transparent), transparent 60%);
+  box-shadow: inset 0 1px 0 var(--hi);
+}
+:is(a, button).rounded-full.bg-accent {
+  background-image: radial-gradient(120% 95% at 22% 0%, rgb(255 255 255 / .34), transparent 58%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .38), 0 10px 20px -10px color-mix(in srgb, var(--accent-fill, var(--accent)) 70%, transparent);
+}
+:is(a, button).rounded-full.bg-accent:hover { filter: brightness(1.06); }
+@media (prefers-reduced-motion: no-preference) {
+  :is(a, button).rounded-full:not(.course-chip) { transition: transform .16s cubic-bezier(.2,.8,.2,1), background-color .16s, border-color .16s, filter .16s; }
+  :is(a, button).rounded-full:not(.course-chip):active { transform: scale(.97); }
 }

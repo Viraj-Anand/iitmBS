@@ -130,7 +130,7 @@ export function CourseHub({ course, calendar, termName, examDates, oppes = [], e
       if (hash === "resources") { setTab("resources"); return; }
       if (hash === "syllabus") { setTab("syllabus"); return; }
       if (hash === "reviews") { setTab("reviews"); return; }
-      if (hash === "pyq") { setTab("pyq"); return; }
+      if (hash === "pyq") { setTab(course.resources.some(isPyq) ? "pyq" : "overview"); return; }
       if (hash === "problems") { setTab("problems"); return; }
       if (hash.startsWith("tab-")) { setTab(hash.slice(4)); return; }
       const found = flat.findIndex((row) => row.slug === hash);
@@ -143,7 +143,7 @@ export function CourseHub({ course, calendar, termName, examDates, oppes = [], e
     apply();
     window.addEventListener("hashchange", apply);
     return () => window.removeEventListener("hashchange", apply);
-  }, [flat]);
+  }, [flat, course.resources]);
 
   useEffect(() => {
     const onStats = (event: Event) => {

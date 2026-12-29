@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import { isPyq } from "./badges";
 import { weekCounts } from "./lectures";
 import type { TermDates } from "./assessments";
 import type {
@@ -19,6 +20,9 @@ function readJson<T>(name: string): T {
   return JSON.parse(fs.readFileSync(path.join(DATA, name), "utf8")) as T;
 }
 
+/** A course that has never run has no past papers, whatever its links say. */
+export const isIntroduced = (course: Pick<Course, "term">) => !/not introduced/i.test(course.term || "");
+
 let courses: Course[] | null = null;
 
 export function loadCourses() {
@@ -28,6 +32,7 @@ export function loadCourses() {
       .readdirSync(dir)
       .filter((name) => name.endsWith(".json"))
       .map((name) => JSON.parse(fs.readFileSync(path.join(dir, name), "utf8")) as Course)
+      .map((course) => (isIntroduced(course) ? course : { ...course, resources: course.resources.filter((resource) => !isPyq(resource)) }))
       .sort((a, b) => a.code.localeCompare(b.code));
   }
   return courses;

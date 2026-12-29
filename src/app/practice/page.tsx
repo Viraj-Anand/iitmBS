@@ -3,7 +3,7 @@ import path from "path";
 import { paperTotal } from "@/lib/seo";
 import { PracticeLibrary, type PracticeCourse, type PracticeLevel } from "@/components/pyq/practice-library";
 import { isPyq } from "@/lib/badges";
-import { loadCatalog, loadCourses } from "@/lib/content";
+import { isIntroduced, loadCatalog, loadCourses } from "@/lib/content";
 import { notesByCode } from "@/lib/notes";
 import { decodeText } from "@/lib/utils";
 
@@ -26,7 +26,7 @@ export default function PracticePage() {
   const courses: Record<string, PracticeCourse> = {};
   const sorted = new Set(fs.readdirSync(path.join(process.cwd(), "data", "pyq", "weeks")).map((file) => file.replace(/\.json$/, "")));
   for (const course of loadCourses()) {
-    if (course.kind === "project") continue;
+    if (course.kind === "project" || !isIntroduced(course)) continue;
     const notes = notesByCode(course.code), noteWeeks = (notes?.chapters || []).flatMap((chapter) => /^week-(\d+)$/.exec(chapter.slug)?.[1] || []), cheatWeeks = (notes?.chapters || []).flatMap((chapter) => (chapter.cheat ? /^week-(\d+)$/.exec(chapter.slug)?.[1] || [] : []));
     courses[course.code] = {
       ...(notes && noteWeeks.length ? { notes: { slug: notes.slug, weeks: noteWeeks, cheats: cheatWeeks } } : {}),

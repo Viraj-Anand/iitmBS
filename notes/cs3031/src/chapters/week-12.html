@@ -1,0 +1,55 @@
+<!-- Own text and examples. -->
+<section id="micro">
+<h2>[[Control from a memory ~~ Memory se control]]</h2>
+<p>[[Instead of building a formula for each control bit, <b>store</b> the control words in a small read-only memory. The address is made of the opcode and the T state; the word that comes out <b>is</b> the control word. This is <b>software based</b> or <b>microprogrammed</b> control. ~~ Har control bit ka formula banane ke bajaye control words ko chhoti read-only memory mein <b>rakh do</b>. Address opcode aur T state se banta hai; jo word nikalta hai <b>wahi</b> control word hai. Ise <b>software based</b> ya <b>microprogrammed</b> control kehte hain.]]</p>
+<div class="key">$$\text{address}=\text{opcode}\,\|\,T\qquad\text{size}=2^{\,b_{op}+b_T}\times\text{control bits}$$</div>
+<div class="scroll"><table><thead><tr><th></th><th>Hardwired</th><th>Microprogrammed</th></tr></thead><tbody>
+<tr><td>[[Speed ~~ Raftaar]]</td><td>[[faster ~~ tez]]</td><td>[[one memory read more ~~ ek memory read zyada]]</td></tr>
+<tr><td>[[New instruction ~~ Nayi instruction]]</td><td>[[new circuit ~~ naya circuit]]</td><td>[[new words in the memory ~~ memory mein naye words]]</td></tr>
+<tr><td>[[Mistake found ~~ Galti mili]]</td><td>[[rebuild ~~ dobara banao]]</td><td>[[write the memory again ~~ memory dobara likho]]</td></tr>
+</tbody></table></div>
+<p>[[Nobody types hundreds of such words by hand. A short <b>program</b> makes them: give each control bit a position, and join the bits of one step with OR. ~~ Aise saikdon words haath se koi nahi likhta. Ek chhota <b>program</b> banata hai: har control bit ko ek jagah do, aur ek kadam ke bits ko OR se jodo.]]</p>
+<pre class="c">PC_OUT, MAR_IN, MEM_OUT, IR_IN = 1<<0, 1<<1, 1<<2, 1<<3
+T1 = PC_OUT | MAR_IN      # 0011
+T2 = MEM_OUT | IR_IN      # 1100</pre>
+{{Q:word}}
+{{M:micro}}
+</section>
+
+<section id="impl">
+<h2>[[Running instructions ~~ Instructions chalana]]</h2>
+<p>[[The fetched instruction lies in the <b>instruction register</b>. Its upper bits, the opcode, go to the <b>instruction decoder</b>, its lower bits name registers or hold a constant. <b>LDI</b> (load immediate) is the simplest one: the constant is already in the instruction, so after the fetch one transfer is enough. ~~ Laayi hui instruction <b>instruction register</b> mein hoti hai. Upar ke bits, yaani opcode, <b>instruction decoder</b> mein jaate hain, neeche ke bits registers batate hain ya constant rakhte hain. <b>LDI</b> (load immediate) sabse aasaan: constant instruction mein hi hai, to fetch ke baad ek transfer kaafi.]]</p>
+<div class="demo" id="d-run"><h4>[[Execute an instruction ~~ Instruction chalao]]</h4><p class="hint">[[A small teaching machine. Follow the registers from state to state. ~~ Chhoti seekhne wali machine. State dar state registers dekho.]]</p><div class="body"></div></div>
+<p>[[A <b>jump</b> loads a new address into the program counter. A <b>conditional</b> jump does so only if a flag is 1; otherwise the counter keeps the address of the next instruction. ~~ <b>Jump</b> program counter mein naya address daalta hai. <b>Conditional</b> jump sirf tab jab flag 1 ho; warna counter mein agli instruction ka address rehta hai.]]</p>
+{{Q:ldi}}
+{{M:impl}}
+</section>
+
+<section id="summary">
+<h2>[[The whole course in one picture ~~ Poora course ek tasveer mein]]</h2>
+<ol class="steps">
+<li>[[<b>Numbers as bits:</b> binary, two's complement. ~~ <b>Numbers as bits:</b> binary, two's complement.]]</li>
+<li>[[<b>Gates</b> compute with bits. Boolean algebra and K-maps make the circuit small. ~~ <b>Gates</b> bits se hisaab karte hain. Boolean algebra aur K-map circuit chhota karte hain.]]</li>
+<li>[[<b>Combinational blocks:</b> adder, multiplexer, decoder. No memory. ~~ <b>Combinational blocks:</b> adder, multiplexer, decoder. Memory nahi.]]</li>
+<li>[[<b>Latches and flip-flops</b> remember a bit. Several make a register or a counter. ~~ <b>Latches aur flip-flops</b> ek bit yaad rakhte hain. Kai milkar register ya counter.]]</li>
+<li>[[<b>State machines</b> decide what comes next. ~~ <b>State machines</b> tay karti hain aage kya.]]</li>
+<li>[[<b>Processor:</b> registers, ALU and memory on a bus, and control that says who speaks when. ~~ <b>Processor:</b> bus par registers, ALU aur memory, aur control jo batata hai kaun kab bole.]]</li></ol>
+<p>[[Read it backwards when a circuit confuses you: which part is only logic, which part remembers, and which signal loads it? ~~ Circuit samajh na aaye to ulta padho: kaunsa hissa sirf logic, kaunsa yaad rakhta hai, aur kaunsa signal use load karta hai?]]</p>
+{{Q:which}}
+{{M:summary}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[what a given control word does, how large the control memory is, and what each T state of an instruction transfers. ~~ diya hua control word kya karta hai, control memory kitni badi, aur instruction ka har T state kya transfer karta hai.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">[[Start again with new numbers ~~ Naye numbers se phir shuru]]</button></div>
+</div>
+</section>

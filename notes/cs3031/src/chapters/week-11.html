@@ -1,0 +1,56 @@
+<!-- Own text and examples. -->
+<section id="alu">
+<h2>[[The ALU ~~ ALU]]</h2>
+<p>[[The <b>arithmetic logic unit</b> takes two numbers A and B and a few select bits, and gives one result. Inside, all operations are worked out side by side; a <b>multiplexer</b> at the end lets one of them through. With 8 operations it needs 3 select bits. The ALU has no memory of its own: change the inputs, and the output changes. ~~ <b>Arithmetic logic unit</b> do numbers A aur B aur kuch select bits leta hai, ek result deta hai. Andar saare operations saath mein bante hain; aakhir ka <b>multiplexer</b> ek ko nikalne deta hai. 8 operations ho to 3 select bits. ALU ki apni memory nahi: input badla to output badla.]]</p>
+<div class="key">$$S=A+(B\oplus s)+s\qquad s=0:\ A+B,\quad s=1:\ A-B$$</div>
+<p>[[One adder does both jobs. For s = 1 the XOR gates flip every bit of B, and s also goes into the first carry. That is the two's complement of B. ~~ Ek hi adder dono kaam karta hai. s = 1 par XOR gates B ke har bit ko palat dete hain, aur s pehle carry mein bhi jaata hai. Yahi B ka two's complement hai.]]</p>
+<div class="demo" id="d-alu"><h4>4 bit ALU</h4><p class="hint">[[Flip the bits. s = 1 subtracts. ~~ Bits palto. s = 1 ghatata hai.]]</p><div class="body"></div></div>
+{{Q:sub}}
+{{M:alu}}
+</section>
+
+<section id="arithmetic">
+<h2>[[Flags and arithmetic ~~ Flags aur arithmetic]]</h2>
+<p>[[Besides the result the ALU gives <b>flags</b>, single bits that later instructions can test. ~~ Result ke saath ALU <b>flags</b> deta hai, ek ek bit, jinhe baad ki instructions jaanch sakti hain.]]</p>
+<div class="scroll"><table><thead><tr><th>Flag</th><th>[[1 when ~~ 1 jab]]</th><th>[[Meaning ~~ Matlab]]</th></tr></thead><tbody>
+<tr><td>Z (zero)</td><td>[[all result bits are 0 ~~ result ke saare bits 0]]</td><td>[[after A − B: A = B ~~ A − B ke baad: A = B]]</td></tr>
+<tr><td>N (negative)</td><td>[[the top bit is 1 ~~ sabse upar ka bit 1]]</td><td>[[result negative in two's complement ~~ two's complement mein negative]]</td></tr>
+<tr><td>C (carry)</td><td>[[a carry leaves the top bit ~~ upar ke bit se carry bahar]]</td><td>[[unsigned addition too large ~~ unsigned jod bahut bada]]</td></tr>
+<tr><td>V (overflow)</td><td>$c_n\oplus c_{n-1}=1$</td><td>[[signed result out of range ~~ signed result range ke bahar]]</td></tr>
+</tbody></table></div>
+<p>[[Overflow happens only if both numbers that are added have the same sign and the result has the other. In 4 bits: 5 + 6 = 11 does not fit into −8 to 7, and the pattern 1011 reads as −5. Adding a positive and a negative number never overflows. ~~ Overflow tabhi jab dono jode gaye numbers ka sign ek ho aur result ka ulta. 4 bits mein: 5 + 6 = 11, −8 se 7 mein nahi aata, aur 1011 ka matlab −5. Positive aur negative jodne par overflow kabhi nahi.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua sawaal]]</h4><p>[[3 − 5 in 4 bits: 0011 + 1010 + 1 = 1110. Z = 0, N = 1, carry out 0, V = 0. The pattern 1110 is −2. Correct. ~~ 4 bits mein 3 − 5: 0011 + 1010 + 1 = 1110. Z = 0, N = 1, carry out 0, V = 0. 1110 yaani −2. Sahi.]]</p></div>
+<p>[[A <b>ripple carry</b> adder waits for the carry to walk through all n bits, so its delay grows with n. A <b>carry lookahead</b> adder computes carries from generate $g=ab$ and propagate $p=a\oplus b$ in advance. ~~ <b>Ripple carry</b> adder carry ke saare n bits se guzarne ka intezaar karta hai, to delay n ke saath badhta hai. <b>Carry lookahead</b> adder generate $g=ab$ aur propagate $p=a\oplus b$ se carry pehle hi nikaal leta hai.]]</p>
+{{Q:flag}}
+{{M:flags}}
+</section>
+
+<section id="timing">
+<h2>[[Control logic and timing states ~~ Control logic aur timing states]]</h2>
+<p>[[One instruction needs several small steps, one per clock cycle. A <b>ring counter</b> or a counter with a decoder says which step it is: T1, T2, T3 and so on. The <b>control logic</b> looks at the opcode and the T state and raises the right control bits. ~~ Ek instruction ko kai chhote kadam chahiye, har clock cycle mein ek. <b>Ring counter</b>, ya decoder wala counter, batata hai kaunsa kadam hai: T1, T2, T3 aage. <b>Control logic</b> opcode aur T state dekhkar sahi control bits uthata hai.]]</p>
+<div class="scroll"><table><thead><tr><th>T</th><th>[[Transfer ~~ Transfer]]</th><th>[[Purpose ~~ Kaam]]</th></tr></thead><tbody>
+<tr><td>T1</td><td>$MAR\leftarrow PC$</td><td>[[where is the instruction? ~~ instruction kahan hai?]]</td></tr>
+<tr><td>T2</td><td>$IR\leftarrow M[MAR],\ PC\leftarrow PC+1$</td><td>[[fetch it, point to the next ~~ laao, agle par jaao]]</td></tr>
+<tr><td>T3 …</td><td>[[depends on the opcode ~~ opcode par nirbhar]]</td><td>[[execute ~~ execute]]</td></tr>
+</tbody></table></div>
+<p>[[T1 and T2 are the same for every instruction, because before the fetch nobody knows the opcode. In <b>hardwired</b> control each control bit is a logic formula, for example: ~~ T1 aur T2 har instruction mein same hain, kyunki fetch se pehle opcode kisi ko pata nahi. <b>Hardwired</b> control mein har control bit ek logic formula hai, jaise:]]</p>
+<div class="key">$$\text{ALU}_{out}=T_4\cdot(ADD+SUB)$$</div>
+<p>[[Fast, but every new instruction changes the circuit. If an instruction takes k T states and the clock period is t, it takes k · t. ~~ Tez hai, par har nayi instruction circuit badal deti hai. Instruction k T states le aur clock period t ho to samay k · t.]]</p>
+{{Q:tstate}}
+{{M:timing}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[what an adder with an XOR row computes, the flags after an operation, and the steps of the fetch. ~~ XOR wala adder kya nikaalta hai, operation ke baad flags, aur fetch ke kadam.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">[[Start again with new numbers ~~ Naye numbers se phir shuru]]</button></div>
+</div>
+</section>

@@ -72,6 +72,8 @@ html[data-theme="dark"] .chat-glass {
 .chat-bubble[data-tail] { border-bottom-left-radius: 6px; }
 .chat-bubble[data-mine][data-tail] { border-bottom-left-radius: 20px; border-bottom-right-radius: 6px; }
 .chat-bubble[data-wide] { width: 100%; }
+.chat-bubble[data-mentioned] { box-shadow: 0 0 0 1.5px var(--strong-accent); }
+.chat-mention { border-radius: 6px; padding: 0 .2em; font-weight: 600; color: var(--strong-accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
 
 /* ---------------------------------------------------------------- drops */
 .chat-drop {

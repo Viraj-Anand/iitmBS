@@ -22,12 +22,38 @@ function dayLabel(iso: string) {
   return new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
 }
 
-function Body({ text }: { text: string }) {
+function escapeRe(text: string) { return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+
+/** Splits a run of plain text (no links) around @mentions of a known chat name or "@everyone". */
+function splitMentions(text: string, names: string[]): { text: string; mention?: boolean }[] {
+  if (!names.length) return [{ text }];
+  const re = new RegExp(`@(${[...names].sort((a, b) => b.length - a.length).map(escapeRe).join("|")})(?![A-Za-z0-9])`, "gi");
+  const parts: { text: string; mention?: boolean }[] = [];
+  let at = 0;
+  for (const match of text.matchAll(re)) {
+    if (match.index > at) parts.push({ text: text.slice(at, match.index) });
+    parts.push({ text: match[0], mention: true });
+    at = match.index + match[0].length;
+  }
+  if (at < text.length || !parts.length) parts.push({ text: text.slice(at) });
+  return parts;
+}
+
+/** True when the message names this person, or @everyone, as a mention. */
+function isMentioned(text: string, names: string[], me?: string | null) {
+  if (!me) return false;
+  const target = me.toLowerCase();
+  return splitMentions(text, names).some((part) => part.mention && ["everyone", target].includes(part.text.slice(1).toLowerCase()));
+}
+
+function Body({ text, names }: { text: string; names: string[] }) {
   return (
     <p className="whitespace-pre-wrap text-sm leading-6 text-ink [overflow-wrap:anywhere]">
       {chatLinks(text).map((part, i) => part.href
         ? <a key={i} href={part.href} target="_blank" rel="nofollow ugc noopener noreferrer" className="text-accent underline underline-offset-2">{part.text}</a>
-        : part.text)}
+        : <span key={i}>{splitMentions(part.text, names).map((seg, j) => seg.mention
+            ? <strong key={j} className="chat-mention">{seg.text}</strong>
+            : seg.text)}</span>)}
     </p>
   );
 }
@@ -41,6 +67,15 @@ export function ChatRoomView({ room, me, recheck, userId, onRead }: {
   const { client } = useCompanion();
   const api = useMemo(() => (client ? chatApi(client) : null), [client]);
   const [state, setState] = useState<RoomState | null>(null);
+  /** Known chat names seen in this room's loaded history, most recent first, plus "everyone". */
+  const names = useMemo(() => {
+    const seen = new Set<string>(), found: string[] = [];
+    for (let i = (state?.messages.length ?? 0) - 1; i >= 0; i--) {
+      const sender = state?.messages[i].name;
+      if (sender && !seen.has(sender.toLowerCase())) { seen.add(sender.toLowerCase()); found.push(sender); }
+    }
+    return ["everyone", ...found];
+  }, [state?.messages]);
   const [error, setError] = useState("");
   const [older, setOlder] = useState(false);
   const [reply, setReply] = useState<ChatMessage | null>(null);
@@ -144,10 +179,11 @@ export function ChatRoomView({ room, me, recheck, userId, onRead }: {
             const joins = (a?: ChatMessage, b?: ChatMessage) => Boolean(a && b && a.name && a.name === b.name && day(a.at) === day(b.at) && Date.parse(b.at) - Date.parse(a.at) < 5 * 60_000);
             const first = !joins(before, message) || Boolean(message.status), last = !joins(message, messages[i + 1]);
             const editable = message.mine && !message.status && now - Date.parse(message.at) < EDIT_MINUTES * 60_000;
+            const mentioned = !message.mine && !message.status && isMentioned(message.body, names, me.name);
             return (
               <div key={message.id}>
                 {newDay && <p className="py-3 text-center text-xs text-muted">{dayLabel(message.at)}</p>}
-                <article id={`m${message.id}`} aria-label={`${message.name || "A student"}, ${time(message.at)}`} data-mine={message.mine || undefined} data-tail={last || undefined} data-wide={edit?.id === message.id || undefined}
+                <article id={`m${message.id}`} aria-label={`${message.name || "A student"}, ${time(message.at)}`} data-mine={message.mine || undefined} data-tail={last || undefined} data-wide={edit?.id === message.id || undefined} data-mentioned={mentioned || undefined}
                   className={`chat-bubble px-3.5 py-2 ${last ? "mb-3" : "mb-1"} ${message.id > (firstLoad.current ?? Infinity) ? "chat-rise" : ""} ${message.status ? "border-dashed" : ""}`}>
                   {(first || message.edited) && <p className="flex flex-wrap items-baseline gap-x-2 text-xs text-muted">
                     {first && <><span className="text-sm font-medium text-heading">{message.name || "A student"}</span>
@@ -171,7 +207,7 @@ export function ChatRoomView({ room, me, recheck, userId, onRead }: {
                       <textarea autoFocus aria-label="Edit your message" rows={3} maxLength={MAX_LENGTH} value={edit.body} onChange={(event) => setEdit({ ...edit, body: event.target.value })} className={field} />
                       <div className="mt-2 flex gap-2"><button className={main} disabled={!edit.body.trim()}>Save</button><button type="button" className={quiet} onClick={() => setEdit(null)}>Cancel</button></div>
                     </form>
-                  ) : <Body text={message.body} />}
+                  ) : <Body text={message.body} names={names} />}
                   {edit?.id !== message.id && (
                     <div className="mt-0.5 flex flex-wrap gap-x-2">
                       {!message.status && !locked && !me.muted && me.name && <button type="button" className={small} onClick={() => { setReply(message); box.current?.focus(); }}>Reply</button>}
@@ -205,8 +241,10 @@ export function ChatRoomView({ room, me, recheck, userId, onRead }: {
         <p role="status" className="empty:hidden mb-2 text-sm text-accent">{note || (state?.loaded && state.offline ? "You are offline. New messages will show when you are back." : "")}</p>
         {locked && !me.moderator ? <p className="flex items-center gap-2 text-sm text-muted"><Lock aria-hidden="true" className="size-4" />A moderator has locked this room. You can still read it.</p>
           : me.muted ? <p className="text-sm text-muted">A moderator has muted you{me.muted_until ? ` until ${new Date(me.muted_until).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })}` : ""}. You can still read.</p>
-          : !me.name ? <NameForm onSave={(name) => run(async () => { await api?.setName(name); await recheck(); })} />
-          : state?.loaded && <Composer room={room} userId={userId} boxRef={box} reply={reply} onReply={setReply} onSend={(body) => run(async () => {
+          : !me.name ? (me.moderator
+              ? <NameForm onSave={(name) => run(async () => { await api?.setName(name); await recheck(); })} />
+              : <p className="text-sm text-muted">Choose a chat name in the welcome dialog to start writing.</p>)
+          : state?.loaded && <Composer room={room} userId={userId} boxRef={box} reply={reply} names={names} onReply={setReply} onSend={(body) => run(async () => {
               const sent = await api?.send(room.id, body, reply?.id ?? null);
               if (sent) live.current?.put(sent);
               setReply(null);
@@ -216,7 +254,7 @@ export function ChatRoomView({ room, me, recheck, userId, onRead }: {
   );
 }
 
-function NameForm({ onSave }: { onSave: (name: string) => Promise<boolean> }) {
+export function NameForm({ onSave }: { onSave: (name: string) => Promise<boolean> }) {
   const [name, setName] = useState("");
   const [busy, setBusy] = useState(false);
   return (
@@ -231,22 +269,41 @@ function NameForm({ onSave }: { onSave: (name: string) => Promise<boolean> }) {
   );
 }
 
-function Composer({ room, userId, boxRef, reply, onReply, onSend }: {
-  room: ChatRoom; userId: string; boxRef: React.RefObject<HTMLTextAreaElement | null>; reply: ChatMessage | null; onReply: (message: ChatMessage | null) => void; onSend: (body: string) => Promise<boolean>;
+/** The @mention being typed around the caret, if any: where it starts and the text typed after the "@" so far. */
+function mentionQuery(body: string, caret: number): { start: number; text: string } | null {
+  const before = body.slice(0, caret);
+  const at = before.lastIndexOf("@");
+  if (at === -1) return null;
+  if (at > 0 && /[A-Za-z0-9]/.test(before[at - 1])) return null; // mid-word, like an email address
+  const text = before.slice(at + 1);
+  if (/\n/.test(text) || /  /.test(text)) return null; // a new line or a run-on ends the mention
+  return { start: at, text };
+}
+
+function Composer({ room, userId, boxRef, reply, names, onReply, onSend }: {
+  room: ChatRoom; userId: string; boxRef: React.RefObject<HTMLTextAreaElement | null>; reply: ChatMessage | null; names: string[]; onReply: (message: ChatMessage | null) => void; onSend: (body: string) => Promise<boolean>;
 }) {
   const key = `companion-chat-draft-${userId}-${room.id}`;
   const [body, setBody] = useState(() => { try { return localStorage.getItem(key) || ""; } catch { return ""; } });
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(0);
+  const [caret, setCaret] = useState(0);
+  const [pick, setPick] = useState(0);
+  const [closedAt, setClosedAt] = useState<number | null>(null);
+  const restoreCaret = useRef<number | null>(null);
   function change(next: string) {
     setBody(next);
     try { if (next) localStorage.setItem(key, next); else localStorage.removeItem(key); } catch { /* private window */ }
   }
+  const mention = useMemo(() => mentionQuery(body, caret), [body, caret]);
+  const matches = useMemo(() => (mention && mention.start !== closedAt ? names.filter((n) => n.toLowerCase().startsWith(mention.text.toLowerCase())).slice(0, 6) : []), [mention, names, closedAt]);
+  useEffect(() => { setPick(0); }, [mention?.start, mention?.text]);
   useLayoutEffect(() => {
     const box = boxRef.current;
     if (!box) return;
     box.style.height = "auto";
     box.style.height = `${Math.min(box.scrollHeight + 2, 160)}px`;
+    if (restoreCaret.current !== null) { box.setSelectionRange(restoreCaret.current, restoreCaret.current); restoreCaret.current = null; }
   }, [body, boxRef]);
   async function send() {
     if (busy || !body.trim()) return;
@@ -256,8 +313,31 @@ function Composer({ room, userId, boxRef, reply, onReply, onSend }: {
     setBusy(false);
     boxRef.current?.focus();
   }
+  /** Replaces the @query being typed with the chosen name. */
+  function pickMention(name: string) {
+    if (!mention) return;
+    const at = mention.start, upto = at + 1 + mention.text.length;
+    const next = `${body.slice(0, at)}@${name} ${body.slice(Math.max(upto, caret))}`;
+    restoreCaret.current = at + name.length + 2;
+    change(next);
+    setCaret(restoreCaret.current);
+  }
+  const menuOpen = matches.length > 0;
   return (
-    <form onSubmit={(event) => { event.preventDefault(); void send(); }}>
+    <form onSubmit={(event) => { event.preventDefault(); void send(); }} className="relative">
+      {menuOpen && (
+        <ul role="listbox" aria-label="Mention someone" className="chat-panel absolute inset-x-0 bottom-full z-20 mb-2 max-h-48 overflow-y-auto rounded-[16px] p-1">
+          {matches.map((name, i) => (
+            <li key={name}>
+              <button type="button" role="option" aria-selected={i === pick} onMouseDown={(event) => { event.preventDefault(); pickMention(name); }}
+                className={`block min-h-10 w-full rounded-[10px] px-3 py-1.5 text-left text-sm ${i === pick ? "bg-accent/15" : "hover:bg-hover"}`}>
+                <span className="font-medium">@{name}</span>
+                {name === "everyone" && <span className="ml-2 text-xs text-muted">Notifies everyone in this room</span>}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
       {reply && (
         <div className="mb-2 flex items-center gap-2 rounded-[14px] bg-surface/80 px-3 py-1 text-xs text-muted">
           <span className="min-w-0 flex-1 truncate">Reply to {reply.name || "a student"}: {reply.body}</span>
@@ -265,9 +345,17 @@ function Composer({ room, userId, boxRef, reply, onReply, onSend }: {
         </div>
       )}
       <div className="flex items-end gap-2">
-        <textarea ref={boxRef} rows={1} value={body} maxLength={MAX_LENGTH} readOnly={busy} aria-label={`Message to ${room.name}`} aria-describedby="chat-rules" placeholder="Write a message"
-          onChange={(event) => change(event.target.value)}
+        <textarea ref={boxRef} rows={1} value={body} maxLength={MAX_LENGTH} readOnly={busy} aria-label={`Message to ${room.name}`} aria-describedby="chat-rules" placeholder="Write a message, or @ to mention someone"
+          onChange={(event) => { change(event.target.value); setCaret(event.target.selectionStart); }}
+          onClick={(event) => setCaret(event.currentTarget.selectionStart)}
+          onKeyUp={(event) => { if (!["ArrowUp", "ArrowDown", "Enter", "Tab", "Escape"].includes(event.key)) setCaret(event.currentTarget.selectionStart); }}
           onKeyDown={(event) => {
+            if (menuOpen) {
+              if (event.key === "ArrowDown") { event.preventDefault(); setPick((i) => (i + 1) % matches.length); return; }
+              if (event.key === "ArrowUp") { event.preventDefault(); setPick((i) => (i - 1 + matches.length) % matches.length); return; }
+              if (event.key === "Enter" || event.key === "Tab") { event.preventDefault(); pickMention(matches[pick]); return; }
+              if (event.key === "Escape") { event.preventDefault(); setClosedAt(mention?.start ?? null); return; }
+            }
             // Enter sends with a real keyboard; on a phone it starts a new line.
             if (event.key !== "Enter" || event.shiftKey || event.nativeEvent.isComposing || window.matchMedia("(pointer: coarse)").matches) return;
             event.preventDefault();

@@ -7,7 +7,8 @@ import { ChevronDown, Search } from "lucide-react";
 import { chatApi, ChatError, type ChatGroup, type ChatMe } from "@/lib/chat";
 import { useCompanion } from "../companion-provider";
 import { PageHeading } from "../page-heading";
-import { ChatRoomView } from "./chat-room";
+import { PracticeDialog } from "../pyq/practice-dialogs";
+import { ChatRoomView, NameForm } from "./chat-room";
 import "./chat-glass.css";
 
 const readKey = (user: string) => `companion-chat-read-${user}`;
@@ -66,6 +67,37 @@ function Notice({ title, children, action }: { title: string; children?: React.R
         {action && <div className="mt-4">{action}</div>}
       </section></div>
     </div>
+  );
+}
+
+function WelcomeDialog({ client, recheck }: { client: ReturnType<typeof useCompanion>["client"]; recheck: () => Promise<void> }) {
+  const [error, setError] = useState("");
+  async function save(value: string) {
+    if (!client) return false;
+    setError("");
+    try {
+      await chatApi(client).setName(value);
+      await recheck();
+      return true;
+    } catch (problem) {
+      setError((problem as ChatError).message);
+      return false;
+    }
+  }
+  return (
+    <PracticeDialog open title="Welcome to student chat" onClose={() => undefined}>
+      <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-6 text-muted">
+        <li>Be kind. This is a shared space for every verified IITM BS student.</li>
+        <li>No answers to live exams or graded assignments, in any course or room.</li>
+        <li>No selling, advertising, or sharing personal details such as phone numbers.</li>
+        <li>Your chat name and messages are visible to everyone in that room.</li>
+        <li>A moderator can hide a message or mute a student who breaks these rules &mdash; use <span className="font-medium text-ink">Report</span> on anything that does.</li>
+      </ul>
+      <div className="mt-4">
+        <NameForm onSave={save} />
+        {error && <p role="alert" className="mt-2 text-sm text-accent">{error}</p>}
+      </div>
+    </PracticeDialog>
   );
 }
 
@@ -144,6 +176,8 @@ function Chat({ groups, me, recheck, userId }: { groups: ChatGroup[]; me: ChatMe
   return (
     <div className="-mx-4 -my-8 sm:mx-0 sm:-my-3">
       <h1 className="sr-only">Student chat</h1>
+      {/* Moderators can act without picking a chat name; everyone else sees this before composing anything. */}
+      {!me.name && !me.moderator && <WelcomeDialog client={client} recheck={recheck} />}
       <div style={height ? { height, minHeight: 0 } : undefined} className="chat-glass grid h-[calc(100dvh-var(--nav-h,3.5rem))] min-h-[24rem] grid-rows-[minmax(0,1fr)] gap-3 p-2 sm:h-[calc(100dvh-var(--nav-h,3.5rem)-3rem)] sm:rounded-[28px] sm:p-3 lg:grid-cols-[18rem_minmax(0,1fr)]">
         <Drops />
         <nav aria-label="Rooms" className={`chat-panel min-h-0 flex-col overflow-hidden lg:flex ${found ? "hidden" : "flex"}`}>

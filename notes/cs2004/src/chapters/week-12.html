@@ -1,0 +1,70 @@
+<!-- Own text and examples. -->
+<section id="mvn">
+<h2>[[The multivariate normal ~~ Multivariate normal]]</h2>
+<p>[[Several normal variables together are described by a mean vector $\mu$ and a covariance matrix $\Sigma$. The diagonal of $\Sigma$ holds the variances, the other entries tell how two variables move together. The contour lines of the density are ellipses: their axes point along the eigenvectors of $\Sigma$. ~~ Kai normal variables ko milakar ek mean vector $\mu$ aur ek covariance matrix $\Sigma$ batate hain. $\Sigma$ ke diagonal par variances hain, baaki entries batati hain ki do variables saath kaise chalte hain. Density ki contour lines ellipse hain: unke axes $\Sigma$ ke eigenvectors ki taraf hote hain.]]</p>
+<div class="key">$$f(x)=\frac{1}{(2\pi)^{d/2}\,|\Sigma|^{1/2}}\exp\!\Big(-\tfrac12(x-\mu)^T\Sigma^{-1}(x-\mu)\Big)$$</div>
+<p>[[Three facts carry most questions. Every marginal is normal. Every linear combination $a^TX$ is normal with mean $a^T\mu$ and variance $a^T\Sigma a$. And for <b>jointly</b> normal variables, covariance 0 means independent, which is not true in general. ~~ Teen baatein zyada sawaal hal karti hain. Har marginal normal hai. Har linear combination $a^TX$ normal hai, mean $a^T\mu$ aur variance $a^T\Sigma a$. Aur <b>jointly</b> normal variables mein covariance 0 ka matlab independent, jo aam taur par sach nahi.]]</p>
+<div class="key">$$E[X|Y=y]=\mu_X+\rho\frac{\sigma_X}{\sigma_Y}(y-\mu_Y),\qquad \operatorname{Var}(X|Y=y)=\sigma_X^2(1-\rho^2)$$</div>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[$\operatorname{Var}X=4$, $\operatorname{Var}Y=9$, $\operatorname{Cov}=2$. Then $\operatorname{Var}(X+Y)=4+9+2\cdot2=17$ and $\operatorname{Var}(X-Y)=4+9-2\cdot2=9$. ~~ $\operatorname{Var}X=4$, $\operatorname{Var}Y=9$, $\operatorname{Cov}=2$. To $\operatorname{Var}(X+Y)=4+9+2\cdot2=17$ aur $\operatorname{Var}(X-Y)=4+9-2\cdot2=9$.]]</p></div>
+{{Q:mvn}}
+{{M:mvn}}
+</section>
+
+<section id="mle">
+<h2>Maximum likelihood</h2>
+<p>[[We have data and a family of distributions with an unknown parameter $\theta$. The <b>likelihood</b> is the probability (or density) of the data, read as a function of $\theta$. Choose the $\theta$ that makes it largest. Products are awkward, so take the logarithm: the maximum stays at the same place. ~~ Hamare paas data hai aur distributions ka parivaar jiska parameter $\theta$ pata nahi. <b>Likelihood</b> data ki probability (ya density) hai, $\theta$ ke function ki tarah. Wo $\theta$ chuno jo ise sabse bada kare. Product mushkil hota hai, isliye log lo: maximum wahin rehta hai.]]</p>
+<div class="key">$$\ell(\theta)=\sum_{i=1}^n\log f(x_i;\theta),\qquad \ell'(\theta)=0$$</div>
+<div class="scroll"><table><thead><tr><th>[[Model ~~ Model]]</th><th>[[Estimate ~~ Estimate]]</th></tr></thead><tbody>
+<tr><td>Bernoulli(p)</td><td>$\hat p=\bar x$</td></tr>
+<tr><td>Poisson(λ)</td><td>$\hat\lambda=\bar x$</td></tr>
+<tr><td>Exponential(λ)</td><td>$\hat\lambda=1/\bar x$</td></tr>
+<tr><td>Normal(μ, σ²)</td><td>$\hat\mu=\bar x,\quad\hat\sigma^2=\frac1n\sum(x_i-\bar x)^2$</td></tr>
+<tr><td>Uniform(0, θ)</td><td>$\hat\theta=\max x_i$</td></tr>
+</tbody></table></div>
+<p>[[Two traps: the variance estimate divides by $n$, not by $n-1$. And for Uniform(0, θ) the derivative never becomes 0; the likelihood $1/\theta^n$ falls with θ, so take the smallest θ that still allows all data. ~~ Do jaal: variance ka estimate $n$ se bhaag deta hai, $n-1$ se nahi. Aur Uniform(0, θ) mein derivative 0 nahi hota; likelihood $1/\theta^n$ θ ke saath girta hai, to sabse chhota θ lo jo saara data allow kare.]]</p>
+<div class="demo" id="d-mle"><h4>[[Find the most likely p ~~ Sabse likely p dhoondo]]</h4><p class="hint">[[Set the coin results, then move p until the bar is highest. ~~ Coin ke nateeje set karo, phir p ko khiskao jab tak value sabse badi na ho.]]</p><div class="body"></div></div>
+{{Q:mle}}
+{{M:mle}}
+</section>
+
+<section id="em">
+<h2>[[Gaussian mixtures and EM ~~ Gaussian mixtures aur EM]]</h2>
+<p>[[Heights of adults have two humps, because two groups are mixed. A <b>Gaussian mixture</b> writes the density as a weighted sum of normals. The weights $\pi_k$ are at least 0 and add up to 1. ~~ Bado ki height mein do ubhaar hote hain, kyunki do group mile hue hain. <b>Gaussian mixture</b> density ko normals ke weighted sum ki tarah likhta hai. Weights $\pi_k$ kam se kam 0 aur jod 1.]]</p>
+<div class="key">$$f(x)=\sum_{k=1}^K\pi_k\,N(x;\mu_k,\sigma_k^2)$$</div>
+<p>[[If we knew the group of each point, estimating would be easy. If we knew the parameters, guessing the groups would be easy. <b>EM</b> does both in turn. ~~ Har point ka group pata hota to estimate aasaan. Parameters pata hote to group batana aasaan. <b>EM</b> dono baari baari karta hai.]]</p>
+<ol class="steps"><li>[[<b>E step:</b> how much does component $k$ own point $x_i$? ~~ <b>E step:</b> component $k$ ka point $x_i$ par kitna haq hai?]] $$\gamma_{ik}=\frac{\pi_kN(x_i;\mu_k,\sigma_k^2)}{\sum_j\pi_jN(x_i;\mu_j,\sigma_j^2)}$$</li>
+<li>[[<b>M step:</b> weighted averages with these shares, where $n_k=\sum_i\gamma_{ik}$. ~~ <b>M step:</b> in hisson se weighted average, jahan $n_k=\sum_i\gamma_{ik}$.]] $$\pi_k=\frac{n_k}{n},\quad\mu_k=\frac{1}{n_k}\sum_i\gamma_{ik}x_i,\quad\sigma_k^2=\frac{1}{n_k}\sum_i\gamma_{ik}(x_i-\mu_k)^2$$</li></ol>
+<p>[[The likelihood never falls from round to round. But EM can stop at a local maximum, so the start matters. K-means is the hard version: each point belongs fully to one group. ~~ Likelihood kisi round mein girta nahi. Par EM local maximum par ruk sakta hai, isliye shuruaat maayne rakhti hai. K-means iska sakht roop hai: har point poora ek hi group ka.]]</p>
+<div class="demo" id="d-em"><h4>[[One round of EM ~~ EM ka ek round]]</h4><p class="hint">[[Choose two starting means and add rounds. ~~ Do shuruaati means chuno aur rounds badhao.]]</p><div class="body"></div></div>
+{{Q:em}}
+{{M:em}}
+</section>
+
+<section id="limits">
+<h2>[[Bounds and limit theorems ~~ Bounds aur limit theorems]]</h2>
+<div class="scroll"><table><thead><tr><th>[[Name ~~ Naam]]</th><th>[[Needs ~~ Chahiye]]</th><th>[[Says ~~ Kehta hai]]</th></tr></thead><tbody>
+<tr><td>Markov</td><td>$X\ge0$</td><td>$P(X\ge a)\le E[X]/a$</td></tr>
+<tr><td>Chebyshev</td><td>[[finite variance ~~ finite variance]]</td><td>$P(|X-\mu|\ge a)\le\sigma^2/a^2$</td></tr>
+<tr><td>Hoeffding</td><td>[[independent, each in [0, 1] ~~ independent, har ek [0, 1] mein]]</td><td>$P(|\bar X-\mu|\ge\epsilon)\le2e^{-2n\epsilon^2}$</td></tr>
+</tbody></table></div>
+<p>[[<b>Law of large numbers:</b> the average $\bar X$ of n independent copies comes close to $\mu$. <b>Central limit theorem:</b> for large n the average is nearly normal, whatever the original distribution (with finite variance). ~~ <b>Law of large numbers:</b> n independent copies ka average $\bar X$, $\mu$ ke paas aata hai. <b>Central limit theorem:</b> bade n par average lagbhag normal hota hai, asli distribution jo bhi ho (variance finite ho).]]</p>
+<div class="key">$$E[\bar X]=\mu,\quad\operatorname{Var}(\bar X)=\frac{\sigma^2}{n},\qquad\frac{\bar X-\mu}{\sigma/\sqrt n}\approx N(0,1)$$</div>
+<div class="ex ana"><h4>[[Comparison: tasting soup ~~ Misaal: soup chakhna]]</h4><p>[[One spoon can mislead, twenty spoons from everywhere tell you the taste. Four times as many spoons only halve the error. ~~ Ek chammach dhoka de sakti hai, har jagah se bees chammach swaad bata deti hain. Chaar guna chammach se galti sirf aadhi hoti hai.]]</p></div>
+{{Q:lim}}
+{{M:lim}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[maximum likelihood estimates, one round of EM, variance of a sum and the Chebyshev bound. ~~ maximum likelihood estimates, EM ka ek round, sum ka variance aur Chebyshev bound.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">[[Start again with new numbers ~~ Naye numbers se phir shuru]]</button></div>
+</div>
+</section>

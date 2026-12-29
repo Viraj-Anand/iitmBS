@@ -1,0 +1,72 @@
+<section id="choose">
+<h2>[[Which method for which question? ~~ Kaunse sawaal ke liye kaunsa tareeka?]]</h2>
+<p>[[Read the question first and look for these words. They usually name the method. ~~ Pehle sawaal padho aur ye shabd dhoondo. Aksar yahi tareeka bata dete hain.]]</p>
+<div class="scroll"><table><thead><tr><th>[[The question says ~~ Sawaal kehta hai]]</th><th>[[Use ~~ Lagao]]</th></tr></thead><tbody>
+<tr><td>[[find a value in a sorted list ~~ sorted list mein value dhoondo]]</td><td>[[binary search ~~ binary search]]</td></tr>
+<tr><td>[[is this key present, count how often ~~ kya key hai, kitni baar]]</td><td>[[dictionary (hashing) ~~ dictionary (hashing)]]</td></tr>
+<tr><td>[[again and again the smallest or largest ~~ baar baar sabse chhota ya bada]]</td><td>heap</td></tr>
+<tr><td>[[insert, delete, search, and sorted order ~~ insert, delete, search aur sorted order]]</td><td>[[balanced search tree (AVL) ~~ balanced search tree (AVL)]]</td></tr>
+<tr><td>[[fewest edges ~~ sabse kam edges]]</td><td>BFS</td></tr>
+<tr><td>[[tasks that depend on each other ~~ ek doosre par nirbhar kaam]]</td><td>[[topological order ~~ topological order]]</td></tr>
+<tr><td>[[cheapest path, no negative weight ~~ sabse sasta raasta, negative weight nahi]]</td><td>Dijkstra</td></tr>
+<tr><td>[[cheapest path with negative weights ~~ negative weights ke saath sasta raasta]]</td><td>Bellman-Ford</td></tr>
+<tr><td>[[cheapest path between all pairs ~~ har jodi ke beech sasta raasta]]</td><td>Floyd-Warshall</td></tr>
+<tr><td>[[connect everything as cheaply as possible ~~ sab ko sabse saste mein jodo]]</td><td>Prim, Kruskal</td></tr>
+<tr><td>[[the same small problem appears many times ~~ wahi chhota sawaal baar baar]]</td><td>[[dynamic programming ~~ dynamic programming]]</td></tr>
+<tr><td>[[one safe choice at a time, with a proof ~~ ek ek pakka chunav, proof ke saath]]</td><td>greedy</td></tr>
+<tr><td>[[a pattern inside a long text ~~ lambe text mein pattern]]</td><td>KMP, Rabin-Karp, trie</td></tr>
+</tbody></table></div>
+<div class="demo" id="d-pick"><h4>[[Which method? ~~ Kaunsa tareeka?]]</h4><p class="hint">[[Small stories, four families of methods. ~~ Chhoti kahaniyan, chaar parivaar.]]</p><div class="body"></div></div>
+{{M:choose}}
+{{Q:pick}}
+</section>
+
+<section id="costs">
+<h2>[[The costs side by side ~~ Kharch ek saath]]</h2>
+<div class="scroll"><table><thead><tr><th>[[Method ~~ Tareeka]]</th><th>[[Worst case ~~ Worst case]]</th><th>[[Remember ~~ Yaad rakho]]</th></tr></thead><tbody>
+<tr><td>Binary search</td><td>$O(\log n)$</td><td>[[needs a sorted array ~~ sorted array chahiye]]</td></tr>
+<tr><td>Selection, insertion sort</td><td>$O(n^2)$</td><td>[[insertion is $O(n)$ on sorted input ~~ sorted input par insertion $O(n)$]]</td></tr>
+<tr><td>Merge sort</td><td>$O(n\log n)$</td><td>[[stable, needs extra space ~~ stable, extra jagah]]</td></tr>
+<tr><td>Quicksort</td><td>$O(n^2)$</td><td>[[$O(n\log n)$ on average ~~ average $O(n\log n)$]]</td></tr>
+<tr><td>Heap: insert, delete max</td><td>$O(\log n)$</td><td>[[building a heap is $O(n)$ ~~ heap banana $O(n)$]]</td></tr>
+<tr><td>AVL tree</td><td>$O(\log n)$</td><td>[[plain search tree: $O(n)$ ~~ saada search tree: $O(n)$]]</td></tr>
+<tr><td>BFS, DFS</td><td>$O(V+E)$</td><td>[[adjacency matrix: $O(V^2)$ ~~ adjacency matrix: $O(V^2)$]]</td></tr>
+<tr><td>Dijkstra, Prim</td><td>$O((V+E)\log V)$</td><td>[[with a heap; $O(V^2)$ without ~~ heap ke saath; bina heap $O(V^2)$]]</td></tr>
+<tr><td>Bellman-Ford</td><td>$O(VE)$</td><td>[[$V-1$ rounds ~~ $V-1$ rounds]]</td></tr>
+<tr><td>Floyd-Warshall</td><td>$O(V^3)$</td><td>[[three loops ~~ teen loops]]</td></tr>
+<tr><td>Kruskal</td><td>$O(E\log V)$</td><td>[[with union-find ~~ union-find ke saath]]</td></tr>
+<tr><td>LCS, edit distance</td><td>$O(mn)$</td><td>[[one table cell per pair ~~ har jodi ka ek cell]]</td></tr>
+<tr><td>KMP</td><td>$O(m+n)$</td><td>[[never goes back in the text ~~ text mein peeche nahi jaata]]</td></tr>
+</tbody></table></div>
+<div class="demo" id="d-cost"><h4>[[What does it cost? ~~ Kitna kharch?]]</h4><p class="hint">[[Python does about ten million simple steps in a second. ~~ Python ek second mein lagbhag ek crore saade kadam karta hai.]]</p><div class="body"></div></div>
+{{M:costs}}
+{{Q:cost}}
+</section>
+
+<section id="traps">
+<h2>[[The usual traps ~~ Aam jaal]]</h2>
+<ul><li>[[<b>Python lists are arrays.</b> <code>insert(0, x)</code> and <code>x in L</code> take $O(n)$. Inside a loop that becomes $O(n^2)$. ~~ <b>Python lists array hain.</b> <code>insert(0, x)</code> aur <code>x in L</code>, $O(n)$ lete hain. Loop ke andar $O(n^2)$.]]</li>
+<li>[[<b>Greedy without a proof</b> is a guess. Shortest job first fails for choosing the most jobs that do not overlap, earliest finish works. ~~ <b>Bina proof greedy</b> bas andaza hai. Sabse zyada na takraane wale jobs ke liye shortest first fail, earliest finish sahi.]]</li>
+<li>[[<b>Dijkstra with a negative edge</b> can be wrong, even without a negative cycle. ~~ <b>Negative edge par Dijkstra</b> galat ho sakta hai, negative cycle na ho tab bhi.]]</li>
+<li>[[<b>A shortest path tree is not a minimum spanning tree.</b> One measures from the start, the other the total. ~~ <b>Shortest path tree, minimum spanning tree nahi hai.</b> Ek shuruaat se naapta hai, doosra total.]]</li>
+<li>[[<b>Reductions have a direction.</b> To show that B is hard, turn a known hard problem A <b>into</b> B. ~~ <b>Reduction ki disha hoti hai.</b> B mushkil dikhana ho to jaane hue mushkil A ko B <b>mein</b> badlo.]]</li>
+<li>[[<b>NP does not mean "not polynomial".</b> It means an answer can be checked in polynomial time. ~~ <b>NP ka matlab "not polynomial" nahi.</b> Matlab: jawab polynomial time mein jaancha ja sakta hai.]]</li></ul>
+{{M:traps}}
+{{Q:trap}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[choosing a method, comparing running times, and spotting when an algorithm gives a wrong answer. ~~ tareeka chunna, running time ki tulna, aur kab algorithm galat jawab deta hai.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">[[Start again with new numbers ~~ Naye numbers se phir shuru]]</button></div>
+</div>
+<p class="pyq"><a href="../../../practice/?code=CS2002&amp;exam=weekwise">[[Practise the past questions of all weeks ~~ Sab weeks ke purane sawaal karo]]</a></p>
+</section>

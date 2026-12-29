@@ -13,7 +13,7 @@ function plot(o){const W=360,H=240,[a,b]=o.x,[c,d]=o.y,X=x=>(x-a)/(b-a)*W,Y=y=>H
   for(const[f,col]of o.curves||[]){let p="",pen="M";for(let i=0;i<=120;i++){const x=a+(b-a)*i/120,y=f(x);if(!Number.isFinite(y)||y<c-(d-c)||y>d+(d-c)){pen="M";continue}p+=pen+X(x).toFixed(1)+" "+Y(y).toFixed(1);pen="L"}s.append(S("path",{d:p,style:`fill:none;stroke:var(${col});stroke-width:2.2`}))}
   for(const l of o.lines||[])ln(l[0],l[1],l[2],l[3],l[4],2);
   for(const[x,y,col]of o.dots||[])s.append(S("circle",{cx:X(x),cy:Y(y),r:5,style:`fill:var(${col})`}));
-  return el("div",{class:"fig"},s)}
+  return el("div",{class:"fig slim"},s)}
 /* one statement after another, sorted into a few boxes, with the reason: [English, Hinglish, box, why, kyun] */
 function sorter(id,boxes,items){let i=0,right=0;const box=body(id);
   const draw=()=>{const it=items[i],m=say();

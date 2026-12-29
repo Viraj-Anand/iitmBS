@@ -1,0 +1,54 @@
+<section id="euler">
+<h2>[[Euler: every edge once ~~ Euler: har edge ek baar]]</h2>
+<p>[[An <b>Euler circuit</b> uses every <b>edge</b> exactly once and ends where it began. Whoever enters a vertex must leave it again, so the edges there come in pairs. For a connected graph this is all: ~~ <b>Euler circuit</b> har <b>edge</b> theek ek baar leta hai aur wahin khatam jahan shuru. Jo vertex mein aata hai use nikalna bhi hai, to edges jodi mein. Connected graph ke liye bas yahi:]]</p>
+<ul><li>[[Euler circuit: all degrees are even. ~~ Euler circuit: sab degrees even.]]</li><li>[[Euler path that is not a circuit: exactly two odd degrees. It starts at one of them and ends at the other. ~~ Euler path jo circuit nahi: theek do odd degrees. Ek par shuru, doosre par khatam.]]</li></ul>
+<p>[[Directed: a circuit needs in-degree = out-degree everywhere, and all vertices with edges strongly connected. ~~ Directed: circuit ke liye har jagah in-degree = out-degree, aur edges wale sab vertices strongly connected.]]</p>
+<div class="demo" id="d-euler"><h4>[[Euler test ~~ Euler ki jaanch]]</h4><p class="hint">[[Tick the edges you want and watch the degrees. ~~ Edges chuno aur degrees dekho.]]</p><div class="body"></div></div>
+{{M:euler}}
+{{Q:eul}}
+</section>
+
+<section id="hamilton">
+<h2>[[Hamilton: every vertex once ~~ Hamilton: har vertex ek baar]]</h2>
+<p>[[A <b>Hamilton circuit</b> visits every <b>vertex</b> exactly once and returns. No simple test is known. There are only conditions that are enough, or that rule it out. ~~ <b>Hamilton circuit</b> har <b>vertex</b> par theek ek baar jaakar laut ta hai. Koi aasaan jaanch pata nahi. Sirf shartein jo kaafi hain, ya jo khaarij karti hain.]]</p>
+<ul><li>[[<b>Dirac:</b> with $n\ge3$ vertices and every degree at least $n/2$ there is one. ~~ <b>Dirac:</b> $n\ge3$ aur har degree kam se kam $n/2$ ho to hota hai.]]</li>
+<li>[[<b>Ore:</b> it is enough that $\deg u+\deg v\ge n$ for every two vertices that are not neighbours. ~~ <b>Ore:</b> kaafi hai ki jo do vertices padosi nahi, unke liye $\deg u+\deg v\ge n$.]]</li>
+<li>[[<b>None</b> if some vertex has degree 1. ~~ Kisi vertex ki degree 1 ho to <b>nahi</b>.]]</li></ul>
+<p>[[These are enough, not necessary: the cycle $C_{10}$ has a Hamilton circuit, but only degrees of 2. $K_n$ has $(n-1)!/2$ different ones. ~~ Ye kaafi hain, zaroori nahi: $C_{10}$ mein Hamilton circuit hai, par degrees sirf 2. $K_n$ mein $(n-1)!/2$ alag.]]</p>
+{{M:hamilton}}
+{{Q:ham}}
+</section>
+
+<section id="shortest">
+<h2>[[Shortest paths ~~ Sabse chhote raaste]]</h2>
+<p>[[<b>Dijkstra</b> with weights that are not negative: give the start distance 0 and the others ∞. Again and again take the unfinished vertex with the smallest distance, finish it, and improve its neighbours. ~~ <b>Dijkstra</b>, weights negative nahi: start ko 0, baaki ko ∞. Baar baar sabse chhoti doori wala adhoora vertex lo, pakka karo, padosiyon ko behtar karo.]]</p>
+<div class="key">$$d(v)=\min\big(d(v),\ d(u)+w(u,v)\big)$$</div>
+<div class="demo" id="d-dijkstra"><h4>[[Dijkstra steps ~~ Dijkstra ke kadam]]</h4><div class="body"></div></div>
+<p>[[The <b>travelling salesperson</b> problem asks for the cheapest Hamilton circuit. It looks similar and is much harder: with 20 cities there are already about $6\cdot10^{16}$ tours. ~~ <b>Travelling salesperson</b>: sabse sasta Hamilton circuit. Dikhta milta julta, par bahut mushkil: 20 shehron par hi lagbhag $6\cdot10^{16}$ tours.]]</p>
+{{M:shortest}}
+{{Q:dij}}
+</section>
+
+<section id="colour">
+<h2>[[Planar graphs and colouring ~~ Planar graphs aur colouring]]</h2>
+<p>[[A graph is <b>planar</b> if it can be drawn without crossing edges. For a connected planar graph with v vertices, e edges and r regions (the outside counts): ~~ Graph <b>planar</b> agar bina edges kaate ban sake. Connected planar graph, v vertices, e edges, r regions (bahar bhi ek):]]</p>
+<div class="key">$$v-e+r=2,\qquad e\le3v-6\ (v\ge3)$$</div>
+<p>[[So $K_5$ is not planar: $10>9$. The <b>chromatic number</b> $\chi$ is the smallest number of colours such that neighbours differ. $\chi(K_n)=n$, even cycles 2, odd cycles 3, $\chi(K_{m,n})=2$. Planar graphs need at most 4. Use: exams with common students must be at different times; colours are the times. ~~ To $K_5$ planar nahi: $10>9$. <b>Chromatic number</b> $\chi$: sabse kam rang ki padosi alag hon. $\chi(K_n)=n$, even cycle 2, odd cycle 3, $\chi(K_{m,n})=2$. Planar graphs ko zyada se zyada 4. Upyog: common students wale exams alag samay par; rang yaani samay.]]</p>
+{{M:colour}}
+{{Q:col}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[Euler paths from the degrees, a table of Dijkstra, regions of a planar graph and chromatic numbers. ~~ degrees se Euler path, Dijkstra ki table, planar graph ke regions aur chromatic numbers.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">[[Start again with new numbers ~~ Naye numbers se phir shuru]]</button></div>
+</div>
+</section>

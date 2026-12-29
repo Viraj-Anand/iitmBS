@@ -1,0 +1,56 @@
+<section id="relations">
+<h2>[[Relations and their properties ~~ Relations aur unke gun]]</h2>
+<p>[[A <b>relation</b> on a set A is a set of pairs $R\subseteq A\times A$. Write $aRb$ if $(a,b)\in R$. With n elements there are $n^2$ pairs, so $2^{n^2}$ relations. ~~ Set A par <b>relation</b> jodiyon ka set hai, $R\subseteq A\times A$. $(a,b)\in R$ ho to $aRb$ likho. n elements par $n^2$ jodiyan, yaani $2^{n^2}$ relations.]]</p>
+<div class="scroll"><table><tr><th>[[Property ~~ Gun]]</th><th>[[Condition ~~ Shart]]</th><th>[[How many on n elements ~~ n elements par kitne]]</th></tr>
+<tr><td>reflexive</td><td>[[$aRa$ for every a ~~ har a ke liye $aRa$]]</td><td>$2^{n(n-1)}$</td></tr>
+<tr><td>symmetric</td><td>$aRb\Rightarrow bRa$</td><td>$2^{n(n+1)/2}$</td></tr>
+<tr><td>antisymmetric</td><td>$aRb,\ bRa\Rightarrow a=b$</td><td>$2^n\,3^{n(n-1)/2}$</td></tr>
+<tr><td>transitive</td><td>$aRb,\ bRc\Rightarrow aRc$</td><td>[[no simple formula ~~ koi saada formula nahi]]</td></tr></table></div>
+<p>[[Antisymmetric is not the opposite of symmetric: the relation "equal" is both. And transitive is broken only by an example: if there is no a, b, c with $aRb$ and $bRc$, the relation is transitive. ~~ Antisymmetric, symmetric ka ulta nahi: "barabar" dono hai. Aur transitive sirf example se tootta hai: $aRb$, $bRc$ wale a, b, c hain hi nahi to relation transitive hai.]]</p>
+<div class="demo" id="d-rel"><h4>[[Check the properties ~~ Gun jaancho]]</h4><p class="hint">[[Five relations on 1, 2, 3, 4. ~~ 1, 2, 3, 4 par paanch relations.]]</p><div class="body"></div></div>
+{{M:relations}}
+{{Q:prop}}
+</section>
+
+<section id="matrix">
+<h2>[[Matrices, graphs and composition ~~ Matrix, graph aur composition]]</h2>
+<p>[[Put a 1 in row a, column b if $aRb$. <b>Reflexive:</b> the diagonal is all 1. <b>Symmetric:</b> the matrix equals its mirror image. <b>Antisymmetric:</b> never two 1s in mirror places off the diagonal. As a directed graph: loops, arrows both ways, no arrows both ways. ~~ $aRb$ ho to row a, column b mein 1. <b>Reflexive:</b> diagonal par sab 1. <b>Symmetric:</b> matrix apne aaine jaisa. <b>Antisymmetric:</b> diagonal ke bahar aaine wali jagah do 1 kabhi nahi. Directed graph mein: loops, dono taraf arrows, dono taraf arrows nahi.]]</p>
+<div class="key">$$a\,(S\circ R)\,c\iff\exists b:\ aRb\ \land\ bSc,\qquad M_{S\circ R}=M_R\odot M_S$$</div>
+<p>[[Composition: first R, then S. The Boolean product $\odot$ is the usual matrix product with "and" for times and "or" for plus. $R^n$ holds the pairs joined by a walk of length n. R is transitive exactly if $R^2\subseteq R$. ~~ Composition: pehle R, phir S. Boolean product $\odot$ aam matrix product hai, guna ki jagah "and", jod ki jagah "or". $R^n$ mein length n ke walk se judi jodiyan. R transitive tab hi jab $R^2\subseteq R$.]]</p>
+{{M:matrix}}
+{{Q:mat}}
+</section>
+
+<section id="closure">
+<h2>[[Closures ~~ Closures]]</h2>
+<p>[[The closure of R for a property is the smallest relation that contains R and has the property. <b>Reflexive:</b> add all (a, a). <b>Symmetric:</b> add every reversed pair. <b>Transitive:</b> connect a to c whenever a walk leads from a to c. ~~ Kisi gun ka closure: sabse chhota relation jisme R ho aur wo gun ho. <b>Reflexive:</b> sab (a, a) jodo. <b>Symmetric:</b> har ulti jodi jodo. <b>Transitive:</b> a se c tak walk ho to a ko c se jodo.]]</p>
+<div class="key">$$r(R)=R\cup\{(a,a)\},\qquad s(R)=R\cup R^{-1},\qquad t(R)=R\cup R^2\cup\dots\cup R^n$$</div>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[$R=\{(1,2),(2,3),(3,4)\}$. One round adds (1, 3) and (2, 4). That is not enough: now (1, 3) and (3, 4) ask for (1, 4). Closure: six pairs. ~~ $R=\{(1,2),(2,3),(3,4)\}$. Ek round mein (1, 3) aur (2, 4). Kaafi nahi: ab (1, 3), (3, 4) se (1, 4) chahiye. Closure: chhah jodiyan.]]</p></div>
+{{M:closure}}
+{{Q:clo}}
+</section>
+
+<section id="warshall">
+<h2>[[Warshall's algorithm ~~ Warshall ka algorithm]]</h2>
+<p>[[Allow the vertices as stopovers one after the other. After step k the matrix shows who reaches whom with stopovers only from 1, …, k. ~~ Vertices ko ek ek karke beech ka stop banne do. Step k ke baad matrix batati hai kaun kis tak sirf 1, …, k ke stops se pahunchta hai.]]</p>
+<div class="key">$$w_{ij}^{[k]}=w_{ij}^{[k-1]}\lor\big(w_{ik}^{[k-1]}\land w_{kj}^{[k-1]}\big)$$</div>
+<p>[[By hand: in step k look at column k and row k. Every row with a 1 in column k takes over all the 1s of row k. The whole takes $O(n^3)$ steps. ~~ Haath se: step k mein column k aur row k dekho. Jis row ke column k mein 1 hai, wo row k ke saare 1 le leti hai. Kul $O(n^3)$ kadam.]]</p>
+<div class="demo" id="d-warshall"><h4>[[Warshall steps ~~ Warshall ke kadam]]</h4><div class="body"></div></div>
+{{M:warshall}}
+{{Q:war}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[which properties a relation has, how many relations have a property, and the matrix after a step of Warshall. ~~ relation mein kaunse gun, kisi gun wale kitne relations, aur Warshall ke ek step ke baad matrix.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">[[Start again with new numbers ~~ Naye numbers se phir shuru]]</button></div>
+</div>
+</section>

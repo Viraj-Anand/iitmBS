@@ -1,0 +1,54 @@
+<section id="pigeon">
+<h2>[[The pigeonhole principle ~~ Pigeonhole principle]]</h2>
+<p>[[If n + 1 objects go into n boxes, some box gets at least two. General form: with N objects in k boxes some box has at least ~~ n + 1 cheezein n dibbon mein jaayein to kisi dibbe mein kam se kam do. Aam roop: N cheezein k dibbon mein, to kisi mein kam se kam]] $\lceil N/k\rceil$.</p>
+<div class="key">$$\text{to be sure of }m\text{ in one box:}\quad N=k(m-1)+1$$</div>
+<p>[[Think of the <b>worst case</b>: fill each box with m − 1 first. The next object must do it. From a drawer with socks of 4 colours, 5 socks give a pair for sure. ~~ <b>Sabse bura case</b> socho: har dibbe mein pehle m − 1. Agli cheez kaam kar degi. 4 rang ke mozon ki draawer se 5 moze pakki jodi dete hain.]]</p>
+{{M:pigeon}}
+{{Q:socks}}
+</section>
+
+<section id="binomial">
+<h2>[[The binomial theorem ~~ Binomial theorem]]</h2>
+<div class="key">$$(x+y)^n=\sum_{k=0}^n\binom nk x^{n-k}y^k$$</div>
+<p>[[Multiplying out n brackets, the term $x^{n-k}y^k$ appears once for each choice of k brackets that give y. Set $x=y=1$: the row adds up to $2^n$. Set $x=1,y=-1$: with alternating signs it adds up to 0. <b>Pascal:</b> $\binom{n+1}k=\binom n{k-1}+\binom nk$, because a chosen group contains the new person or does not. ~~ n brackets kholne par $x^{n-k}y^k$ har us chunav par aata hai jahan k brackets y dein. $x=y=1$: row ka jod $2^n$. $x=1,y=-1$: badalte sign ke saath jod 0. <b>Pascal:</b> $\binom{n+1}k=\binom n{k-1}+\binom nk$, kyunki group mein naya vyakti hai ya nahi.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[The coefficient of $x^3$ in $(2x-1)^5$: $\binom52(2x)^3(-1)^2=10\cdot8=80$. ~~ $(2x-1)^5$ mein $x^3$ ka coefficient: $\binom52(2x)^3(-1)^2=10\cdot8=80$.]]</p></div>
+<div class="demo" id="d-binom"><h4>[[Binomial rows ~~ Binomial rows]]</h4><div class="body"></div></div>
+{{M:binomial}}
+{{Q:coeff}}
+</section>
+
+<section id="general">
+<h2>[[Repeated and identical objects ~~ Dohraane wali aur ek jaisi cheezein]]</h2>
+<div class="scroll"><table><tr><th>[[Choose r from n ~~ n mein se r]]</th><th>[[no repeats ~~ bina dohraaye]]</th><th>[[repeats allowed ~~ dohraana allowed]]</th></tr>
+<tr><td>[[order counts ~~ kram maayne]]</td><td>$\frac{n!}{(n-r)!}$</td><td>$n^r$</td></tr>
+<tr><td>[[order does not ~~ kram nahi]]</td><td>$\binom nr$</td><td>$\binom{n+r-1}{r}$</td></tr></table></div>
+<p>[[<b>Stars and bars:</b> r equal sweets for n children are r stars with n − 1 bars between them. So $x_1+\dots+x_n=r$ with $x_i\ge0$ has $\binom{n+r-1}{n-1}$ solutions. If each must get at least one, give one to each first: $\binom{r-1}{n-1}$. ~~ <b>Stars and bars:</b> n bachchon ko r ek jaisi mithai yaani r stars aur beech mein n − 1 bars. To $x_1+\dots+x_n=r$, $x_i\ge0$ ke $\binom{n+r-1}{n-1}$ hal. Har ek ko kam se kam ek ho to pehle ek ek de do: $\binom{r-1}{n-1}$.]]</p>
+<p>[[<b>Words with equal letters:</b> divide by the orders of the equal ones. LEVEL: $\frac{5!}{2!\,2!}=30$. ~~ <b>Ek jaise akshar wale words:</b> unke kram se bhaag do. LEVEL: $\frac{5!}{2!\,2!}=30$.]]</p>
+<div class="demo" id="d-stars"><h4>[[Stars and bars ~~ Stars aur bars]]</h4><div class="body"></div></div>
+{{M:general}}
+{{Q:sweets}}
+</section>
+
+<section id="stirling">
+<h2>[[Stirling numbers and onto functions ~~ Stirling numbers aur onto functions]]</h2>
+<p>[[$S(n,k)$ counts the ways to split n <b>different</b> objects into k <b>equal looking</b>, nonempty groups. The last object either forms a group alone or joins one of k groups: ~~ $S(n,k)$: n <b>alag</b> cheezon ko k <b>ek jaise</b>, khaali nahi, groups mein baantne ke tareeke. Aakhri cheez akeli group ya k mein se kisi mein:]]</p>
+<div class="key">$$S(n,k)=S(n-1,k-1)+k\,S(n-1,k)$$</div>
+<p>[[$S(4,2)=S(3,1)+2S(3,2)=1+6=7$. If the groups have names, multiply by k!. That is the number of <b>onto functions</b> from n elements to k: ~~ $S(4,2)=S(3,1)+2S(3,2)=1+6=7$. Groups ke naam ho to k! se guna. Yahi n se k elements ke <b>onto functions</b> ki ginti:]] $k!\,S(n,k)=\sum_{i=0}^k(-1)^i\binom ki(k-i)^n$.</p>
+{{M:stirling}}
+{{Q:onto}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[how many objects make a repetition certain, coefficients of a binomial, solutions of an equation in whole numbers, and onto functions. ~~ kitni cheezon par dohraav pakka, binomial ke coefficients, poore numbers mein equation ke hal, aur onto functions.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">[[Start again with new numbers ~~ Naye numbers se phir shuru]]</button></div>
+</div>
+</section>

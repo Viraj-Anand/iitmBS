@@ -1,0 +1,50 @@
+<section id="equivalence">
+<h2>[[Equivalence relations ~~ Equivalence relations]]</h2>
+<p>[[Reflexive, symmetric and transitive: such a relation says "the same in some way". The <b>class</b> $[a]$ is the set of everything equivalent to a. Classes never overlap partly: two are equal or have nothing in common. So they cut the set into pieces, a <b>partition</b>, and each partition gives an equivalence relation. ~~ Reflexive, symmetric, transitive: aisa relation kehta hai "kisi tarah se same". <b>Class</b> $[a]$ mein a ke equivalent sab. Classes thoda sa overlap nahi karti: ya barabar ya kuch common nahi. To set tukdon mein bant ta hai, <b>partition</b>, aur har partition ek equivalence relation deta hai.]]</p>
+<div class="key">$$a\equiv b\pmod m\iff m\mid a-b$$</div>
+<p>[[This gives m classes $[0],\dots,[m-1]$. If the classes have sizes $s_1,s_2,\dots$, the relation has $s_1^2+s_2^2+\dots$ pairs. The number of equivalence relations on n elements is the number of partitions, the <b>Bell number</b>: 1, 2, 5, 15, 52. ~~ Isse m classes $[0],\dots,[m-1]$. Classes ke size $s_1,s_2,\dots$ hon to relation mein $s_1^2+s_2^2+\dots$ jodiyan. n elements par equivalence relations ki ginti, partitions ki ginti, <b>Bell number</b>: 1, 2, 5, 15, 52.]]</p>
+<div class="demo" id="d-classes"><h4>[[Residue classes ~~ Residue classes]]</h4><div class="body"></div></div>
+{{M:equivalence}}
+{{Q:eq}}
+</section>
+
+<section id="poset">
+<h2>[[Partial orders and Hasse diagrams ~~ Partial orders aur Hasse diagrams]]</h2>
+<p>[[Reflexive, <b>antisymmetric</b> and transitive: a partial order, for example "divides" or "is a subset of". Two elements may be <b>incomparable</b>, as 4 and 6 under "divides". If none are, the order is total. ~~ Reflexive, <b>antisymmetric</b>, transitive: partial order, jaise "divides" ya "subset". Do elements <b>incomparable</b> ho sakte hain, jaise "divides" mein 4 aur 6. Aisa koi na ho to total order.]]</p>
+<p>[[A <b>Hasse diagram</b> leaves out what is clear: no loops, no edge that follows from two others, and smaller elements stand lower. <b>Maximal:</b> nothing above it. <b>Greatest:</b> above everything. There can be several maximal elements, but at most one greatest. ~~ <b>Hasse diagram</b> saaf baatein chhod deta hai: loops nahi, do edges se nikalne wala edge nahi, chhote neeche. <b>Maximal:</b> upar kuch nahi. <b>Greatest:</b> sab ke upar. Maximal kai ho sakte hain, greatest zyada se zyada ek.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[{2, 3, 4, 6, 12, 18} under "divides". Edges: 2–4, 2–6, 3–6, 4–12, 6–12, 6–18. Minimal: 2, 3. Maximal: 12, 18. No least, no greatest element. ~~ {2, 3, 4, 6, 12, 18}, "divides". Edges: 2–4, 2–6, 3–6, 4–12, 6–12, 6–18. Minimal: 2, 3. Maximal: 12, 18. Least, greatest nahi.]]</p></div>
+{{M:poset}}
+{{Q:max}}
+</section>
+
+<section id="lattice">
+<h2>[[Lattices ~~ Lattices]]</h2>
+<p>[[A <b>lattice</b> is a partial order in which every two elements have a least upper bound (join, $\lor$) and a greatest lower bound (meet, $\land$). For "divides" these are the lcm and the gcd, for subsets the union and the intersection. The set {2, 3, 4, 6, 12, 18} above is no lattice: 12 and 18 have no upper bound in it. ~~ <b>Lattice</b> aisa partial order jisme har do elements ka least upper bound (join, $\lor$) aur greatest lower bound (meet, $\land$) ho. "Divides" mein lcm aur gcd, subsets mein union aur intersection. Upar wala {2, 3, 4, 6, 12, 18} lattice nahi: 12 aur 18 ka usme upper bound nahi.]]</p>
+{{M:lattice}}
+{{Q:lat}}
+</section>
+
+<section id="boolean">
+<h2>[[Boolean algebra ~~ Boolean algebra]]</h2>
+<p>[[Values 0 and 1, with sum (or), product (and) and complement (not). Of n variables there are $2^n$ rows in the table and so $2^{2^n}$ different functions. ~~ Values 0 aur 1, sum (or), product (and), complement (not). n variables par table mein $2^n$ rows, yaani $2^{2^n}$ alag functions.]]</p>
+<div class="key">$$x+xy=x,\quad x+\bar xy=x+y,\quad\overline{xy}=\bar x+\bar y,\quad\overline{x+y}=\bar x\,\bar y$$</div>
+<p>[[<b>Sum of products:</b> for each row with value 1 write the product that is 1 only there, and add them up. For $F=1$ at 01 and 10: $F=\bar xy+x\bar y$. The dual swaps + with · and 0 with 1; if an identity holds, so does its dual. ~~ <b>Sum of products:</b> value 1 wali har row ke liye wo product jo sirf wahin 1 ho, phir jodo. $F=1$ jab 01 aur 10: $F=\bar xy+x\bar y$. Dual mein + aur ·, 0 aur 1 badlo; identity sahi to dual bhi.]]</p>
+<div class="demo" id="d-bool"><h4>[[Boolean table ~~ Boolean table]]</h4><div class="body"></div></div>
+{{M:boolean}}
+{{Q:boo}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[classes of an equivalence relation, reading a Hasse diagram, whether an order is a lattice, and simplifying a Boolean expression. ~~ equivalence relation ki classes, Hasse diagram padhna, order lattice hai ya nahi, aur Boolean expression chhota karna.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">[[Start again with new numbers ~~ Naye numbers se phir shuru]]</button></div>
+</div>
+</section>

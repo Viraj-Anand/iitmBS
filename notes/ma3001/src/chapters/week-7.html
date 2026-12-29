@@ -1,0 +1,56 @@
+<section id="genfn">
+<h2>[[Generating functions ~~ Generating functions]]</h2>
+<p>[[Hang a sequence on the powers of x: $G(x)=a_0+a_1x+a_2x^2+\dots$ Then counting becomes multiplying. ~~ Sequence ko x ki powers par taang do: $G(x)=a_0+a_1x+a_2x^2+\dots$ Phir ginna guna ban jaata hai.]]</p>
+<div class="key">$$\frac1{1-x}=\sum x^n,\qquad\frac1{1-ax}=\sum a^nx^n,\qquad\frac1{(1-x)^k}=\sum\binom{n+k-1}{k-1}x^n$$</div>
+<p>[[One factor per kind of object, its powers are the allowed numbers of it. Pay n rupees with coins of 1 and 2: $\frac1{1-x}\cdot\frac1{1-x^2}$. At most three apples: $1+x+x^2+x^3$. The answer is the coefficient of $x^n$. ~~ Har tarah ki cheez ka ek factor, uski powers allowed ginti. 1 aur 2 ke sikkon se n rupaye: $\frac1{1-x}\cdot\frac1{1-x^2}$. Zyada se zyada teen seb: $1+x+x^2+x^3$. Jawab $x^n$ ka coefficient.]]</p>
+<div class="demo" id="d-gf"><h4>[[Coefficients ~~ Coefficients]]</h4><p class="hint">[[Three baskets, each with a largest number. The table is the product. ~~ Teen tokriyan, har ek ki seema. Table guna ka nateeja.]]</p><div class="body"></div></div>
+{{M:genfn}}
+{{Q:gf}}
+</section>
+
+<section id="recurrence">
+<h2>[[Recurrence relations ~~ Recurrence relations]]</h2>
+<p>[[Describe the answer for n by the answers for smaller n. <b>Tower of Hanoi:</b> to move n discs, move n − 1 away, move the largest, move n − 1 back: ~~ n ka jawab chhote n ke jawab se batao. <b>Tower of Hanoi:</b> n discs ke liye n − 1 hatao, sabse badi rakho, n − 1 wapas:]]</p>
+<div class="key">$$H_n=2H_{n-1}+1,\ H_1=1\ \Rightarrow\ H_n=2^n-1$$</div>
+<p>[[<b>Bit strings without 00:</b> such a string of length n ends in 1 (then n − 1 free places) or in 10 (then n − 2). So $a_n=a_{n-1}+a_{n-2}$ with $a_1=2$, $a_2=3$. ~~ <b>Bina 00 ki bit strings:</b> length n ki string 1 par khatam (n − 1 jagah) ya 10 par (n − 2). To $a_n=a_{n-1}+a_{n-2}$, $a_1=2$, $a_2=3$.]]</p>
+<p>[[<b>Solving</b> $a_n=pa_{n-1}+qa_{n-2}$: find the roots of $r^2=pr+q$. Two different roots: $a_n=\alpha r_1^n+\beta r_2^n$. A double root: $a_n=(\alpha+\beta n)r^n$. The first terms give $\alpha$ and $\beta$. ~~ $a_n=pa_{n-1}+qa_{n-2}$ ka <b>hal</b>: $r^2=pr+q$ ke roots. Do alag: $a_n=\alpha r_1^n+\beta r_2^n$. Double root: $a_n=(\alpha+\beta n)r^n$. Pehle terms se $\alpha$, $\beta$.]]</p>
+<div class="demo" id="d-hanoi"><h4>Tower of Hanoi</h4><div class="body"></div></div>
+{{M:recurrence}}
+{{Q:rec}}
+</section>
+
+<section id="generate">
+<h2>[[Listing all arrangements ~~ Saare arrangements likhna]]</h2>
+<p>[[The <b>next permutation</b> in dictionary order: ~~ Dictionary order mein <b>agla permutation</b>:]]</p>
+<ol class="steps"><li>[[From the right, find the first place where a number is smaller than its right neighbour. ~~ Right se pehli jagah jahan number apne right wale se chhota.]]</li>
+<li>[[Swap it with the smallest larger number to its right. ~~ Right mein usse bade sabse chhote se badlo.]]</li>
+<li>[[Turn everything to the right of this place round. ~~ Us jagah ke right ka sab ulta karo.]]</li></ol>
+<p>[[3 6 2 5 4 1: from the right 2 &lt; 5, swap 2 with 4, turn 5 2 1 round: 3 6 4 1 2 5. <b>Next combination</b> of r from 1 to n: raise the last number that can grow by 1, then let the following ones count up from it. After {1, 2, 5, 6} from 1 to 6 comes {1, 3, 4, 5}. ~~ 3 6 2 5 4 1: right se 2 &lt; 5, 2 ko 4 se badlo, 5 2 1 ulta: 3 6 4 1 2 5. 1 se n mein r ka <b>agla combination</b>: aakhri number jo badh sakta use 1 badhao, baad wale usse aage gino. {1, 2, 5, 6} ke baad (1 se 6) {1, 3, 4, 5}.]]</p>
+{{M:generate}}
+{{Q:next}}
+</section>
+
+<section id="incexc">
+<h2>[[Inclusion and exclusion ~~ Inclusion aur exclusion]]</h2>
+<div class="key">$$|A\cup B\cup C|=|A|+|B|+|C|-|A\cap B|-|A\cap C|-|B\cap C|+|A\cap B\cap C|$$</div>
+<p>[[Add the single ones, subtract the pairs, add the triples, and so on. <b>Derangements</b>: arrangements in which nobody gets the own hat: ~~ Akele jodo, jodiyan ghatao, teen wale jodo, aage. <b>Derangements</b>: kisi ko apni topi na mile:]]</p>
+<div class="key">$$D_n=n!\Big(1-\frac1{1!}+\frac1{2!}-\dots+(-1)^n\frac1{n!}\Big),\qquad D_n=(n-1)(D_{n-1}+D_{n-2})$$</div>
+<p>[[0, 1, 2, 9, 44, 265, … for n = 1, 2, 3, … For large n about 37% of all arrangements are derangements. ~~ n = 1, 2, 3, … par 0, 1, 2, 9, 44, 265, … Bade n par lagbhag 37% arrangements.]]</p>
+{{M:incexc}}
+{{Q:hats}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[a coefficient of a product, setting up a recurrence, the next permutation, and counting with three overlapping sets. ~~ product ka coefficient, recurrence banana, agla permutation, aur teen overlapping sets ki ginti.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">[[Start again with new numbers ~~ Naye numbers se phir shuru]]</button></div>
+</div>
+</section>

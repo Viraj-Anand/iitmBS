@@ -1,0 +1,46 @@
+<section id="countable">
+<h2>[[Countable and uncountable ~~ Countable aur uncountable]]</h2>
+<p>[[Two sets have the same <b>cardinality</b> if there is a bijection between them. A set is <b>countable</b> if it is finite or if its elements can be written as one endless list: first, second, third … ~~ Do sets ki <b>cardinality</b> barabar agar unke beech bijection ho. Set <b>countable</b> agar finite ho ya uske elements ek anant list mein likhe ja sakein: pehla, doosra, teesra …]]</p>
+<div class="scroll"><table><tr><th>[[Countable ~~ Countable]]</th><th>[[Uncountable ~~ Uncountable]]</th></tr>
+<tr><td>$\mathbb N,\ \mathbb Z,\ \mathbb Q$</td><td>$\mathbb R$, [[the interval ~~ interval]] $(0,1)$</td></tr>
+<tr><td>[[pairs $\mathbb N\times\mathbb N$ ~~ jodiyan $\mathbb N\times\mathbb N$]]</td><td>[[irrational numbers ~~ irrational numbers]]</td></tr>
+<tr><td>[[all finite words, all programs ~~ saare finite words, saare programs]]</td><td>[[all subsets of $\mathbb N$, all functions $\mathbb N\to\{0,1\}$ ~~ $\mathbb N$ ke saare subsets, functions $\mathbb N\to\{0,1\}$]]</td></tr></table></div>
+<p>[[Subsets of countable sets are countable. A countable union of countable sets is countable. If you remove countably many elements from an uncountable set, it stays uncountable. ~~ Countable set ka subset countable. Countable sets ka countable union countable. Uncountable set se countable elements hatao to bhi uncountable.]]</p>
+<div class="demo" id="d-zigzag"><h4>[[Listing pairs ~~ Jodiyon ki list]]</h4><p class="hint">[[Go along the diagonals: every pair gets a place in the list. ~~ Diagonals par chalo: har jodi ko list mein jagah milti hai.]]</p><div class="body"></div></div>
+<div class="ex"><h4>[[Cantor's diagonal ~~ Cantor ka diagonal]]</h4><p>[[Suppose all numbers in (0, 1) were in one list. Build a new number: its first digit differs from the first digit of the first number, its second from the second of the second, and so on. It differs from every number in the list. So no list is complete. ~~ Maano (0, 1) ke saare numbers ek list mein hain. Naya number banao: pehla digit pehle number ke pehle digit se alag, doosra doosre ke doosre se alag, aage. Ye list ke har number se alag hai. To koi list poori nahi.]]</p></div>
+{{M:countable}}
+{{Q:count}}
+</section>
+
+<section id="recursive">
+<h2>[[Recursive definitions ~~ Recursive definitions]]</h2>
+<p>[[Say what the start is, and how to get the next from those before. The Fibonacci numbers: $f_0=0$, $f_1=1$, $f_n=f_{n-1}+f_{n-2}$. Sets work too: 3 is in S, and if x and y are in S then so is x + y. That gives 3, 6, 9, … ~~ Shuruaat batao, aur pehle walon se agla kaise. Fibonacci: $f_0=0$, $f_1=1$, $f_n=f_{n-1}+f_{n-2}$. Sets bhi: 3 S mein, aur x, y S mein ho to x + y bhi. Milta hai 3, 6, 9, …]]</p>
+<div class="demo" id="d-recur"><h4>[[Recursive sequences ~~ Recursive sequences]]</h4><div class="body"></div></div>
+{{M:recursive}}
+{{Q:recur}}
+</section>
+
+<section id="structural">
+<h2>[[Structural induction ~~ Structural induction]]</h2>
+<p>[[To prove something for all elements of a recursively defined set: show it for the starting elements, and show that each building rule keeps it. ~~ Recursively bane set ke sab elements ke liye: shuruaati elements par dikhao, aur dikhao ki har banane ka niyam ise bachata hai.]]</p>
+<p>[[<b>Full binary trees:</b> a single vertex is one; if $T_1,T_2$ are, then a new root with both as subtrees is one. Height: 0 at the start, then $1+\max(h_1,h_2)$. Claim: the number of vertices satisfies ~~ <b>Full binary trees:</b> akela vertex ek; $T_1,T_2$ ho to nayi root jiske dono subtree. Height: shuru mein 0, phir $1+\max(h_1,h_2)$. Daava:]]</p>
+<div class="key">$$n(T)\le2^{h(T)+1}-1$$</div>
+<p>[[Start: $1\le1$. Step: $n=1+n_1+n_2\le1+2\,(2^{\max(h_1,h_2)+1}-1)=2^{h+1}-1$. ~~ Shuru: $1\le1$. Step: $n=1+n_1+n_2\le1+2\,(2^{\max(h_1,h_2)+1}-1)=2^{h+1}-1$.]]</p>
+{{M:structural}}
+{{Q:tree}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[which of several sets is countable, terms of a recursive sequence, and which elements a recursive set contains. ~~ kaunsa set countable, recursive sequence ke terms, aur recursive set mein kaunse elements.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">[[Start again with new numbers ~~ Naye numbers se phir shuru]]</button></div>
+</div>
+</section>

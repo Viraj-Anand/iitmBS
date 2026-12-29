@@ -1,0 +1,66 @@
+<section id="trees">
+<h2>[[Trees ~~ Trees]]</h2>
+<p>[[A <b>tree</b> is a connected graph without cycles. The same thing in other words: between any two vertices there is exactly one path. A tree with n vertices has n − 1 edges. ~~ <b>Tree</b>: bina cycle ka connected graph. Doosre shabdon mein: har do vertices ke beech theek ek path. n vertices ke tree mein n − 1 edges.]]</p>
+<p>[[A <b>rooted</b> tree has a top. In a <b>full m-ary</b> tree every inner vertex has exactly m children. With i inner vertices, l leaves and n vertices in all: ~~ <b>Rooted</b> tree mein ek chhoti hoti hai. <b>Full m-ary</b> tree mein har inner vertex ke theek m bachche. i inner, l leaves, kul n:]]</p>
+<div class="key">$$n=mi+1,\qquad l=(m-1)i+1,\qquad l\le m^h$$</div>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[A knockout with 32 players is a full binary tree with 32 leaves: $32=i+1$, so 31 matches. ~~ 32 khiladiyon ka knockout, 32 leaves ka full binary tree: $32=i+1$, to 31 matches.]]</p></div>
+{{M:trees}}
+{{Q:mary}}
+</section>
+
+<section id="traversal">
+<h2>[[Tree traversal ~~ Tree traversal]]</h2>
+<div class="scroll"><table><tr><th>[[Order ~~ Kram]]</th><th>[[Rule ~~ Niyam]]</th><th>[[Expression ~~ Expression]]</th></tr>
+<tr><td>preorder</td><td>[[root, left, right ~~ root, left, right]]</td><td>[[prefix (Polish) ~~ prefix (Polish)]]</td></tr>
+<tr><td>inorder</td><td>[[left, root, right ~~ left, root, right]]</td><td>[[infix, needs brackets ~~ infix, brackets chahiye]]</td></tr>
+<tr><td>postorder</td><td>[[left, right, root ~~ left, right, root]]</td><td>[[postfix (reverse Polish) ~~ postfix (reverse Polish)]]</td></tr></table></div>
+<p>[[Inorder together with preorder (or postorder) fixes a binary tree: the first entry of the preorder is the root, and the inorder tells what lies left and right of it. ~~ Inorder ke saath preorder (ya postorder) binary tree tay kar deta hai: preorder ka pehla root hai, inorder batata hai left aur right mein kya.]]</p>
+<div class="demo" id="d-traverse"><h4>[[Tree traversal ~~ Tree traversal]]</h4><div class="body"></div></div>
+{{M:traversal}}
+{{Q:trav}}
+</section>
+
+<section id="spanning">
+<h2>[[Spanning trees ~~ Spanning trees]]</h2>
+<p>[[A <b>spanning tree</b> contains all vertices of a connected graph and just enough edges. With v vertices and e edges, $e-(v-1)$ edges must go. Depth-first and breadth-first search both build one. For the cheapest: <b>Kruskal</b> takes the cheapest edge that closes no cycle, <b>Prim</b> grows one tree by its cheapest outgoing edge. $K_n$ has $n^{n-2}$ spanning trees (Cayley). ~~ <b>Spanning tree</b> mein connected graph ke saare vertices aur bas zaroori edges. v vertices, e edges: $e-(v-1)$ edges hatane honge. Depth-first aur breadth-first dono ek banate hain. Sabse sasta: <b>Kruskal</b> sabse sasta edge jo cycle na banaye, <b>Prim</b> ek tree ko sabse saste bahar jaate edge se badhata hai. $K_n$ mein $n^{n-2}$ spanning trees (Cayley).]]</p>
+{{M:spanning}}
+{{Q:span}}
+</section>
+
+<section id="groups">
+<h2>[[Groups ~~ Groups]]</h2>
+<p>[[A set with an operation $*$. Add one demand after the other: ~~ Ek set aur operation $*$. Ek ek shart jodo:]]</p>
+<ol class="steps"><li>[[<b>Closed:</b> $a*b$ stays in the set. ~~ <b>Closed:</b> $a*b$ set mein rahe.]]</li>
+<li>[[<b>Associative:</b> $(a*b)*c=a*(b*c)$. Now it is a <b>semigroup</b>. ~~ <b>Associative:</b> $(a*b)*c=a*(b*c)$. Ab <b>semigroup</b>.]]</li>
+<li>[[<b>Identity</b> e with $e*a=a*e=a$. Now a <b>monoid</b>. ~~ <b>Identity</b> e, $e*a=a*e=a$. Ab <b>monoid</b>.]]</li>
+<li>[[<b>Inverse</b> $a^{-1}$ for every a. Now a <b>group</b>. ~~ Har a ka <b>inverse</b> $a^{-1}$. Ab <b>group</b>.]]</li>
+<li>[[<b>Commutative:</b> $a*b=b*a$. Then it is <b>abelian</b>. ~~ <b>Commutative:</b> $a*b=b*a$. To <b>abelian</b>.]]</li></ol>
+<p>[[$(\mathbb Z,+)$ is a group, $(\mathbb Z,\cdot)$ only a monoid. $\mathbb Z_n$ with addition is a group. The numbers coprime to n with multiplication modulo n form a group too. In the table of a finite group every element stands once in every row and every column. ~~ $(\mathbb Z,+)$ group hai, $(\mathbb Z,\cdot)$ sirf monoid. $\mathbb Z_n$ jod ke saath group. n ke coprime numbers, modulo n guna ke saath, bhi group. Finite group ki table mein har row aur column mein har element ek baar.]]</p>
+<div class="demo" id="d-group"><h4>[[Group table check ~~ Group table ki jaanch]]</h4><div class="body"></div></div>
+{{M:groups}}
+{{Q:grp}}
+</section>
+
+<section id="morphisms">
+<h2>[[Subgroups, order and homomorphisms ~~ Subgroups, order aur homomorphisms]]</h2>
+<p>[[A <b>subgroup</b> is a subset that is a group with the same operation. <b>Lagrange:</b> in a finite group its size divides the size of the group. The <b>order</b> of an element a is the smallest $k\ge1$ with $a^k=e$; it divides the size of the group as well. In $\mathbb Z_n$: order of a is $n/\gcd(a,n)$. A group made of the powers of one element is <b>cyclic</b>. ~~ <b>Subgroup</b>: subset jo usi operation se group ho. <b>Lagrange:</b> finite group mein uska size group ke size ko divide karta hai. Element a ka <b>order</b>: sabse chhota $k\ge1$ jisme $a^k=e$; ye bhi group ke size ko divide karta hai. $\mathbb Z_n$ mein: a ka order $n/\gcd(a,n)$. Ek element ki powers se bana group <b>cyclic</b>.]]</p>
+<div class="key">$$f(a*b)=f(a)\circ f(b)$$</div>
+<p>[[A map with this rule is a <b>homomorphism</b>. It sends e to e and inverses to inverses. What goes to e is the <b>kernel</b>. If the map is also a bijection, it is an <b>isomorphism</b>: the same group with other names. Example: $f(x)=2^x$ from $(\mathbb R,+)$ to the positive numbers with multiplication. ~~ Is niyam wala map <b>homomorphism</b>. e ko e, inverse ko inverse bhejta hai. Jo e par jaaye wo <b>kernel</b>. Bijection bhi ho to <b>isomorphism</b>: wahi group, naye naam. Example: $f(x)=2^x$, $(\mathbb R,+)$ se positive numbers, guna.]]</p>
+{{M:morphisms}}
+{{Q:lag}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[leaves and inner vertices, a tree from two traversals, which structure is a group, and the order of an element. ~~ leaves aur inner vertices, do traversals se tree, kaunsa structure group hai, aur element ka order.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">[[Start again with new numbers ~~ Naye numbers se phir shuru]]</button></div>
+</div>
+</section>

@@ -1,0 +1,49 @@
+<section id="rules">
+<h2>[[Product, sum and subtraction ~~ Product, sum aur subtraction]]</h2>
+<p>[[<b>Product rule:</b> choices one <b>after</b> the other multiply. <b>Sum rule:</b> choices from separate groups, one <b>or</b> the other, add. <b>Subtraction rule:</b> if the groups overlap, take the overlap away once. ~~ <b>Product rule:</b> ek ke <b>baad</b> ek chunav guna hote hain. <b>Sum rule:</b> alag groups se, ye <b>ya</b> wo, judte hain. <b>Subtraction rule:</b> groups overlap ho to overlap ek baar ghatao.]]</p>
+<div class="key">$$|A\cup B|=|A|+|B|-|A\cap B|$$</div>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[Bit strings of length 8 that start with 1 <b>or</b> end with 00: $2^7+2^6-2^5=160$. ~~ Length 8 ki bit strings jo 1 se shuru <b>ya</b> 00 par khatam: $2^7+2^6-2^5=160$.]]</p></div>
+<p>[["At least one" is often easier the other way round: all minus none. Words of 4 letters with at least one A: $26^4-25^4=66\,351$. ~~ "Kam se kam ek" aksar ulta aasaan: sab minus koi nahi. 4 akshar ke words jisme kam se kam ek A: $26^4-25^4=66\,351$.]]</p>
+<div class="demo" id="d-count"><h4>[[Password counting ~~ Password ginna]]</h4><p class="hint">[[How many passwords contain at least one digit? ~~ Kitne passwords mein kam se kam ek digit?]]</p><div class="body"></div></div>
+{{M:rules}}
+{{Q:union}}
+</section>
+
+<section id="division">
+<h2>[[The division rule ~~ Division rule]]</h2>
+<p>[[If every result was counted exactly d times, divide by d. Seat n people around a <b>round</b> table: n! orders, but turning the table changes nothing, so ~~ Har nateeja theek d baar gina ho to d se bhaag do. n log <b>gol</b> table par: n! kram, par table ghumane se kuch nahi badalta, to]] $\frac{n!}{n}=(n-1)!$. [[If a necklace may also be turned over, divide by 2 once more (for $n\ge3$). ~~ Necklace ulta bhi sakte ho to 2 se aur bhaag ($n\ge3$).]]</p>
+{{M:division}}
+{{Q:round}}
+</section>
+
+<section id="perm">
+<h2>[[Permutations: order counts ~~ Permutations: kram maayne]]</h2>
+<div class="key">$$P(n,r)=n(n-1)\cdots(n-r+1)=\frac{n!}{(n-r)!}$$</div>
+<p>[[Gold, silver and bronze among 10 runners: $10\cdot9\cdot8=720$. If some people must stand <b>next to each other</b>, glue them to one block first, then order inside the block. If they must <b>not</b>, place the others first and use the gaps. ~~ 10 daudne walon mein gold, silver, bronze: $10\cdot9\cdot8=720$. Kuch log <b>saath</b> khade hon to pehle ek block banao, phir block ke andar kram. <b>Saath nahi</b> to pehle baaki ko rakho aur beech ki jagah lo.]]</p>
+{{M:perm}}
+{{Q:block}}
+</section>
+
+<section id="comb">
+<h2>[[Combinations: order does not count ~~ Combinations: kram maayne nahi]]</h2>
+<div class="key">$$\binom nr=\frac{n!}{r!\,(n-r)!}=\binom n{n-r}$$</div>
+<p>[[Each choice of r things was counted r! times by P(n, r), so this is the division rule again. Three of 10 runners for a relay team: $\frac{720}{6}=120$. Ask: if I swap two of them, is it a new result? Yes: permutation. No: combination. ~~ r cheezon ka har chunav P(n, r) mein r! baar gina gaya, to ye wahi division rule. 10 mein se 3 ki relay team: $\frac{720}{6}=120$. Poochho: do ko badal doon to naya nateeja? Haan: permutation. Nahi: combination.]]</p>
+<div class="demo" id="d-perm"><h4>[[Ordered or not ~~ Kram ya nahi]]</h4><div class="body"></div></div>
+{{M:comb}}
+{{Q:team}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[strings with a condition, people who must sit together or apart, and committees with conditions. ~~ shart wali strings, saath ya alag baithne wale log, aur shart wali committees.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">[[Start again with new numbers ~~ Naye numbers se phir shuru]]</button></div>
+</div>
+</section>

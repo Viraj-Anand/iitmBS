@@ -1,0 +1,55 @@
+<section id="graphbasics">
+<h2>[[Vertices, edges, degrees ~~ Vertices, edges, degrees]]</h2>
+<p>[[A <b>simple graph</b> has vertices and edges between two different vertices, at most one per pair. The <b>degree</b> of a vertex is the number of its edges. Every edge has two ends, so ~~ <b>Simple graph</b> mein vertices aur do alag vertices ke beech edges, har jodi par zyada se zyada ek. Vertex ki <b>degree</b> uske edges ki ginti. Har edge ke do sire, to]]</p>
+<div class="key">$$\sum_v\deg(v)=2|E|$$</div>
+<p>[[This is the <b>handshaking theorem</b>. It follows that the number of vertices with odd degree is even. Can 5 people each shake hands with exactly 3 of the others? No: the sum would be 15. In a directed graph the in-degrees and the out-degrees each add up to |E|. ~~ Ye <b>handshaking theorem</b> hai. Isse odd degree wale vertices ki ginti even. Kya 5 log theek 3 auron se haath mila sakte hain? Nahi: jod 15 hota. Directed graph mein in-degrees ka jod |E|, out-degrees ka bhi.]]</p>
+{{M:graphbasics}}
+{{Q:shake}}
+</section>
+
+<section id="special">
+<h2>[[Special graphs ~~ Khaas graphs]]</h2>
+<div class="scroll"><table><tr><th>[[Graph ~~ Graph]]</th><th>[[Vertices ~~ Vertices]]</th><th>[[Edges ~~ Edges]]</th><th>[[Bipartite? ~~ Bipartite?]]</th></tr>
+<tr><td>$K_n$ [[complete ~~ complete]]</td><td>$n$</td><td>$n(n-1)/2$</td><td>[[only for $n\le2$ ~~ sirf $n\le2$]]</td></tr>
+<tr><td>$C_n$ [[cycle ~~ cycle]]</td><td>$n$</td><td>$n$</td><td>[[n even ~~ n even]]</td></tr>
+<tr><td>$W_n$ [[wheel ~~ wheel]]</td><td>$n+1$</td><td>$2n$</td><td>[[never ~~ kabhi nahi]]</td></tr>
+<tr><td>$Q_n$ [[cube ~~ cube]]</td><td>$2^n$</td><td>$n\,2^{n-1}$</td><td>[[always ~~ hamesha]]</td></tr>
+<tr><td>$K_{m,n}$</td><td>$m+n$</td><td>$mn$</td><td>[[always ~~ hamesha]]</td></tr></table></div>
+<p>[[<b>Bipartite:</b> the vertices split into two sides and every edge goes across. That works exactly if there is no cycle of odd length. Test: colour with two colours, neighbours differently. ~~ <b>Bipartite:</b> vertices do taraf bant te hain, har edge paar jaata hai. Ye tab hi jab odd length ka cycle na ho. Jaanch: do rang, padosi alag.]]</p>
+<p>[[A <b>matching</b> is a set of edges without a common end. <b>Hall:</b> all of the left side can be matched exactly if every group A on the left has together at least |A| neighbours. Three people who all want only the same two jobs cannot all get one. ~~ <b>Matching</b>: edges jinka koi sira common nahi. <b>Hall:</b> left ke sab match ho sakte tab hi jab left ke har group A ke milkar kam se kam |A| padosi hon. Teen log jo sirf wahi do jobs chahte hain, sabko nahi milegi.]]</p>
+<div class="demo" id="d-degree"><h4>[[Special graph numbers ~~ Khaas graphs ke numbers]]</h4><div class="body"></div></div>
+{{M:special}}
+{{Q:bip}}
+</section>
+
+<section id="iso">
+<h2>[[Isomorphic graphs ~~ Isomorphic graphs]]</h2>
+<p>[[Two graphs are <b>isomorphic</b> if they are the same up to the names of the vertices: there is a bijection that keeps neighbours neighbours. To show it, give the bijection. To refute it, find something that differs: vertices, edges, the list of degrees, the number of triangles, the lengths of cycles. Equal lists of degrees do <b>not</b> prove it: a hexagon and two triangles both have six vertices of degree 2. ~~ Do graphs <b>isomorphic</b> agar vertices ke naam chhodkar same: ek bijection jo padosi ko padosi rakhe. Dikhane ke liye bijection do. Khaarij karne ke liye fark dhoondo: vertices, edges, degrees ki list, triangles, cycles ki length. Degrees ki same list se prove <b>nahi</b> hota: hexagon aur do triangles, dono mein degree 2 ke chhah vertices.]]</p>
+{{M:iso}}
+{{Q:iso}}
+</section>
+
+<section id="paths">
+<h2>[[Paths and connectivity ~~ Paths aur connectivity]]</h2>
+<p>[[A graph is <b>connected</b> if a path joins every two vertices; otherwise it falls into <b>connected components</b>. A <b>cut vertex</b> or a <b>bridge</b> is a vertex or an edge whose removal gives more components. A directed graph is <b>strongly connected</b> if everybody reaches everybody along the arrows, <b>weakly</b> if this holds without the arrowheads. ~~ Graph <b>connected</b> agar har do vertices ke beech path; warna <b>connected components</b>. <b>Cut vertex</b> ya <b>bridge</b>: jise hatane se components badhein. Directed graph <b>strongly connected</b> agar arrows ke saath sab sab tak pahunche, <b>weakly</b> agar arrows bhoolkar.]]</p>
+<div class="key">$$(A^k)_{ij}=\text{number of walks of length }k\text{ from }i\text{ to }j$$</div>
+<p>[[A is the adjacency matrix, and the product is the ordinary one. The diagonal of $A^2$ holds the degrees. The trace of $A^3$ is 6 times the number of triangles. ~~ A adjacency matrix, product aam wala. $A^2$ ke diagonal par degrees. $A^3$ ka trace triangles ka 6 guna.]]</p>
+<div class="demo" id="d-paths"><h4>[[Walk counts ~~ Walks ki ginti]]</h4><p class="hint">[[A square 1, 2, 3, 4 with the diagonal from 1 to 3. ~~ Square 1, 2, 3, 4 aur 1 se 3 ka diagonal.]]</p><div class="body"></div></div>
+{{M:paths}}
+{{Q:walks}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[edges from the degrees, whether a graph is bipartite, why two graphs are not isomorphic, and walks from a matrix power. ~~ degrees se edges, graph bipartite hai ya nahi, do graphs isomorphic kyun nahi, aur matrix power se walks.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">[[Start again with new numbers ~~ Naye numbers se phir shuru]]</button></div>
+</div>
+</section>

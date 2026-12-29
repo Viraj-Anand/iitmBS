@@ -241,9 +241,9 @@ async (page) => {
   const workerReady = (p) => p.evaluate(() => navigator.serviceWorker.ready.then(() => undefined))
   const myCourses = "/tools/my-term/",
     planner = "/tools/planner/"
-  // My studies shows one tab at a time, so each check opens the tab it needs first.
+  // Grades and planner shows one tab at a time, so each check opens the tab it needs first.
   async function openTab(p, name) {
-    const link = p.getByRole("navigation", { name: "My studies" }).getByRole("link", { name, exact: true })
+    const link = p.getByRole("navigation", { name: "Grades and planner" }).getByRole("link", { name, exact: true })
     if ((await link.getAttribute("aria-current")) !== "page") await link.click()
   }
   const on = (name, find) => (p, ...args) => {
@@ -269,8 +269,11 @@ async (page) => {
     await openTab(p, "This term")
     const search = p.getByRole("textbox", { name: "Find a course" })
     const add = p.getByRole("button", { name: "Add a course", exact: true })
-    await search.or(add).first().waitFor()
-    if (await add.count()) await add.click()
+    // The list opens by itself when the account has no courses, which can happen while this step runs.
+    for (let i = 0; i < 20 && !(await search.isVisible()); i++) {
+      if (await add.isVisible()) await add.click({ timeout: 500 }).catch(() => undefined)
+      await p.waitForTimeout(250)
+    }
     await search.fill(code)
     await p
       .getByRole("button", { name: new RegExp(code + ".*Add", "i") })
@@ -285,7 +288,7 @@ async (page) => {
     const bundleVersion = async () => fresh.p.evaluate(async () =>
       (await caches.match(location.href))?.headers.get("x-companion-test-release"))
     await courseRelease("old")
-    await visit(fresh.p, myCourses, "My studies")
+    await visit(fresh.p, myCourses, "Grades and planner")
     await val(mark(fresh.p), "55")
     await openTab(fresh.p, "This term")
     await poll(async () => (await bundleVersion()) === "old", "The old My Courses page was not cached")
@@ -298,7 +301,7 @@ async (page) => {
     const [freshPage] = await Promise.all([
       fresh.p.waitForResponse((response) =>
         response.request().isNavigationRequest() && new URL(response.url()).pathname === myCourses),
-      fresh.p.getByRole("navigation", { name: "Site" }).getByRole("link", { name: "My studies", exact: true }).click(),
+      fresh.p.getByRole("navigation", { name: "Site" }).getByRole("link", { name: "Grades and planner", exact: true }).click(),
     ])
     if (freshPage.headers()["x-companion-test-release"] !== "new") fail("My Courses served stale HTML on the first online visit")
     await val(mark(fresh.p), "55")
@@ -311,12 +314,16 @@ async (page) => {
     await val(mark(fresh.p), "55")
     await status(picksStatus(fresh.p), "Offline")
     await fresh.offline(false)
+    await fresh.p.setViewportSize({ width: 1024, height: 600 })
+    const bar = await fresh.p.getByRole("navigation", { name: "Main" }).getByRole("link").allInnerTexts()
+    if (bar[0] !== "Dashboard") fail("The signed-in menu did not start with Dashboard")
+    if (await fresh.p.evaluate(() => document.documentElement.scrollWidth > innerWidth)) fail("The signed-in menu did not fit at 1024 px")
     results.freshMyCourses = "The first online My Courses visit used the latest page and cached it for an offline phone reload"
 
     const a = await device(uidA, { missMyCoursesPrecache: true }),
       p = a.p
     await p.setViewportSize({ width: 320, height: 568 })
-    await visit(p, myCourses, "My studies")
+    await visit(p, myCourses, "Grades and planner")
     await val(mark(p), "55")
     await pick(p, "MA1001")
     await poll(() => cloud.codes.includes("MA1001"), "Online enrollment did not save")
@@ -369,7 +376,7 @@ async (page) => {
     await poll(() => cloud.codes.length === 1 && cloud.codes[0] === "CS1002", "Test course cleanup did not sync")
     results.offlineCoursesAndMarks = "First-visit offline reload kept pending course additions, removals, changed marks and cleared marks; reconnect synced them"
 
-    await visit(p, planner, "My studies")
+    await visit(p, planner, "Grades and planner")
     await grade(p, "MA1001").waitFor()
     await p.getByRole("button", { name: "Next", exact: true }).click()
     await grade(p, "MA1001").selectOption("A")
@@ -387,7 +394,7 @@ async (page) => {
     await val(grade(p, "MA1001"), "S")
     await status(plannerStatus(p), "Offline")
     const b = await device(uidA)
-    await visit(b.p, planner, "My studies")
+    await visit(b.p, planner, "Grades and planner")
     await grade(b.p, "HS1001").waitFor()
     await b.p.getByRole("button", { name: "Next", exact: true }).click()
     await b.p.getByRole("button", { name: "Next", exact: true }).click()
@@ -439,10 +446,10 @@ async (page) => {
     await status(p.getByRole("status", { name: "Planner sync" }), "Synced")
     results.gradeConflicts = "Same-grade edits stayed pending through reload and both resolution choices synced"
 
-    await visit(b.p, myCourses, "My studies")
+    await visit(b.p, myCourses, "Grades and planner")
     await remove(b.p, "CS1002").click()
     await poll(() => cloud.codes.length === 0, "Second device did not clear the last pick")
-    await visit(p, myCourses, "My studies")
+    await visit(p, myCourses, "Grades and planner")
     await poll(async () => (await picks(p).count()) === 0, "Older device resurrected the last removed pick")
     if (cloud.codes.length !== 0) fail("Older browser restored a removed pick")
     results.emptyList = "Empty server list stayed empty"
@@ -488,14 +495,14 @@ async (page) => {
       authKey,
       session: makeSession(uidB),
     })
-    await visit(p, myCourses, "My studies")
+    await visit(p, myCourses, "Grades and planner")
     await val(mark(p), "")
     if ((await picks(p).count()) !== 1 || other.codes.length !== 1 || Object.keys(other.marks).length)
       fail("Account inherited old synchronized data")
     results.accountIsolation = "Account B kept its own course and did not see Account A's saved mark"
 
     const guest = await device(null, { legacyGuest: true })
-    await visit(guest.p, myCourses, "My studies")
+    await visit(guest.p, myCourses, "Grades and planner")
     await val(mark(guest.p), "47")
     await status(picksStatus(guest.p), "Saved on this device")
     await status(marksStatus(guest.p), "Saved on this device")

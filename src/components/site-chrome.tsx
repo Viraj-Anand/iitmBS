@@ -13,20 +13,26 @@ import { indexText, lectureMatches, matchesQuery, norm } from "@/lib/search";
 import { browserClient } from "@/lib/supabase";
 import { formatHm, startPyqTimer } from "@/lib/pyq-time";
 
-// My studies is one page with three tabs, each at its own address.
+// Grades and planner is one page with three tabs, each at its own address.
 const STUDIES = ["/tools/my-term", "/tools/calculator", "/tools/planner"];
+/** First in the menu, for signed-in students only. */
+const DASHBOARD = { href: "/dashboard", label: "Dashboard" };
 const MAIN = [
   { href: "/courses", label: "Courses" },
   { href: "/practice", label: "PYQs" },
-  { href: "/tools/my-term", label: "My studies" },
   { href: "/chat", label: "Chat" },
 ];
 const RESOURCES = [
-  { href: "/about/links", label: "Important links" },
-  { href: "/tools/nptel", label: "NPTEL courses" },
-  { href: "/scam-alert", label: "Scam alert" },
-  { href: "/about/updates", label: "Updates" },
+  { href: "/tools/my-term", label: "Grades and planner", note: "This term, marks you need, degree plan" },
+  { href: "/about/links", label: "Important links", note: "IITM pages, forms and portals" },
+  { href: "/tools/nptel", label: "NPTEL courses", note: "Courses you can take for credits" },
+  { href: "/scam-alert", label: "Scam alert", note: "Spot fake internship and course mails" },
+  { href: "/about/updates", label: "Updates", note: "What is new on this site" },
 ];
+// Text links with a thin line on the bar's lower edge: accent for the open page, grey on hover.
+const NAV_LINK = "relative flex h-full items-center gap-1 whitespace-nowrap px-3.5 text-[15px] transition-colors after:absolute after:inset-x-3.5 after:-bottom-px after:h-0.5 after:origin-center after:rounded-full after:transition-transform motion-reduce:after:transition-none";
+const navState = (active: boolean) => active ? "text-heading after:scale-x-100 after:bg-accent" : "text-muted hover:text-ink after:scale-x-0 after:bg-muted/40 hover:after:scale-x-100";
+const ROUND = "grid place-items-center rounded-full text-muted transition-colors hover:bg-hover hover:text-ink";
 
 const ICONS = { paper: BookOpen, light: Sun, dark: Moon, pink: Flower2 } as const;
 
@@ -92,9 +98,8 @@ function ThemeSwitch({ compact }: { compact: boolean }) {
   };
   return (
     <div className="relative" ref={ref}>
-      <button type="button" aria-label="Colour theme" aria-haspopup="menu" aria-expanded={open} title="Colour theme" onClick={() => setOpen((v) => !v)} className={`flex items-center justify-center gap-1 rounded-full border border-line bg-surface text-muted hover:bg-hover hover:text-ink ${compact ? "h-8 px-2.5" : "size-11 sm:w-auto sm:px-2.5"}`}>
+      <button type="button" aria-label="Colour theme" aria-haspopup="menu" aria-expanded={open} title="Colour theme" onClick={() => setOpen((v) => !v)} className={`${ROUND} ${compact ? "size-9" : "size-10"}`}>
         {icon(theme)}
-        <ChevronDown className={`h-3 w-3 text-muted hidden sm:block`} />
       </button>
       {open && (
         <div role="menu" className="absolute right-0 top-full z-50 mt-2 w-40 rounded-xl border border-line bg-surface p-1.5 shadow-lg glass-menu">
@@ -112,7 +117,7 @@ function ThemeSwitch({ compact }: { compact: boolean }) {
 
 function NavDisclosure({ label, items, path, open, onOpen, onSelect }: {
   label: string;
-  items: { href: string; label: string }[];
+  items: { href: string; label: string; note: string }[];
   path: string;
   open: boolean;
   onOpen: (open: boolean) => void;
@@ -148,7 +153,7 @@ function NavDisclosure({ label, items, path, open, onOpen, onSelect }: {
   return (
     <div
       ref={root}
-      className="relative"
+      className="relative h-full"
       onPointerEnter={(event) => { if (event.pointerType === "mouse") onOpen(true); }}
       onPointerLeave={(event) => {
         if (event.pointerType === "mouse" && !event.currentTarget.contains(document.activeElement)) onOpen(false);
@@ -160,7 +165,7 @@ function NavDisclosure({ label, items, path, open, onOpen, onSelect }: {
         type="button"
         aria-expanded={open}
         aria-controls={id}
-        className={`flex items-center gap-1 rounded-md px-2.5 py-1.5 text-sm hover:bg-hover hover:text-ink ${active ? "text-accent" : "text-muted"} ${open ? "bg-hover" : ""}`}
+        className={`${NAV_LINK} ${open && !active ? "text-ink after:scale-x-100 after:bg-muted/40" : navState(active)}`}
         onClick={(event) => {
           const mouse = event.nativeEvent instanceof PointerEvent && event.nativeEvent.pointerType === "mouse";
           const next = !open || (mouse && !clicked.current);
@@ -169,12 +174,15 @@ function NavDisclosure({ label, items, path, open, onOpen, onSelect }: {
         }}
       >
         {label}
-        <ChevronDown aria-hidden="true" className={`size-3.5 ${open ? "rotate-180" : ""}`} />
+        <ChevronDown aria-hidden="true" className={`size-3.5 transition-transform motion-reduce:transition-none ${open ? "rotate-180" : ""}`} />
       </button>
-      <ul id={id} hidden={!open} className="absolute left-0 top-full z-30 w-52 rounded-xl border border-line bg-surface p-1.5 shadow-lg glass-menu">
+      <ul id={id} hidden={!open} className="absolute left-1/2 top-full z-30 w-80 -translate-x-1/2 rounded-b-2xl border border-line bg-surface p-2 glass-menu">
         {items.map((item) => (
           <li key={item.href}>
-            <SiteLink href={item.href} aria-current={current(path, item.href) ? "page" : undefined} className={`block rounded-md px-2.5 py-2 text-sm hover:bg-hover hover:text-accent ${current(path, item.href) ? "text-accent" : "text-ink"}`} onClick={onSelect}>{item.label}</SiteLink>
+            <SiteLink href={item.href} aria-current={current(path, item.href) ? "page" : undefined} className="block rounded-xl px-3.5 py-2.5 hover:bg-hover" onClick={onSelect}>
+              <span className={`block text-[15px] ${current(path, item.href) ? "text-accent" : "text-ink"}`}>{item.label}</span>
+              <span className="mt-0.5 block text-xs text-muted">{item.note}</span>
+            </SiteLink>
           </li>
         ))}
       </ul>
@@ -208,9 +216,7 @@ export function Navbar() {
   const [mobile, setMobile] = useState(false);
   const name = profile?.display_name || user?.user_metadata?.full_name || user?.email || "";
   const initials = String(name).trim().split(/\s+/).map((w: string) => w[0]).slice(0, 2).join("").toUpperCase() || "Me";
-  const drawerLink = (item: { href: string; label: string }) => (
-    <SiteLink key={item.href} href={item.href} aria-current={current(path, item.href) ? "page" : undefined} className={`block rounded-lg px-2 py-2.5 text-[15px] ${current(path, item.href) ? "font-medium text-accent" : "text-ink hover:bg-hover"}`} onClick={() => setMobile(false)}>{item.label}</SiteLink>
-  );
+  const main = user ? [DASHBOARD, ...MAIN] : MAIN;
 
   return (
     <header className="sticky top-0 z-40 glass-bar">
@@ -220,27 +226,25 @@ export function Navbar() {
         ) : null}
         {compact && <div id="nav-course-slot" className="flex min-w-0 flex-1 items-center" />}
         {compact ? null : (
-          <Link href="/" aria-label="IITMBS, home" className="flex min-w-0 flex-1 items-center lg:flex-none">
+          <Link href="/" aria-label="IITMBS, home" className="flex min-w-0 flex-1 items-center">
             <img src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/logo.png`} alt="IITMBS" className="h-9 w-44 max-w-full object-contain object-left dark:hidden sm:h-10 lg:w-28 min-[1440px]:w-56" />
             <img src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/logo-dark.png`} alt="IITMBS" loading="lazy" className="hidden h-9 w-44 max-w-full object-contain object-left dark:block sm:h-10 lg:w-28 min-[1440px]:w-56" />
           </Link>
         )}
-        <nav className={`hidden shrink-0 items-center gap-0.5 ${compact ? "" : "lg:flex"}`}>
-          {MAIN.map((item) => (
-            <SiteLink key={item.href} href={item.href} aria-current={current(path, item.href) ? "page" : undefined} className={`whitespace-nowrap rounded-md px-2.5 py-1.5 text-sm ${current(path, item.href) ? "text-accent" : "text-muted hover:bg-hover hover:text-ink"}`}>{item.label}</SiteLink>
+        {!compact && <nav aria-label="Main" className="hidden h-full shrink-0 items-stretch lg:flex">
+          {main.map((item) => (
+            <SiteLink key={item.href} href={item.href} aria-current={current(path, item.href) ? "page" : undefined} className={`${NAV_LINK} ${navState(current(path, item.href))}`}>{item.label}</SiteLink>
           ))}
           <NavDisclosure label="Resources" items={RESOURCES} path={path} open={resources} onOpen={setResources} onSelect={() => setResources(false)} />
-        </nav>
-        <div className="ml-auto flex shrink-0 items-center gap-0.5 sm:gap-1">
-          {!compact && <button type="button" aria-label="Search" onClick={() => { setMobile(false); setResources(false); window.dispatchEvent(new Event("companion-palette")); }} className="flex size-11 items-center justify-center gap-2 rounded-full border border-line bg-surface text-sm text-muted shadow-sm hover:bg-hover sm:w-44 sm:px-3 md:w-60 lg:w-auto min-[1440px]:w-60">
-            <Search className="h-3.5 w-3.5 shrink-0" />
-            <span className="hidden sm:inline lg:hidden min-[1440px]:inline">Search site</span>
-            <span className="hidden lg:inline min-[1440px]:hidden">Search</span>
+        </nav>}
+        <div className={`flex shrink-0 items-center gap-0.5 sm:gap-1 ${compact ? "ml-auto" : "lg:flex-1 lg:justify-end"}`}>
+          {!compact && <button type="button" aria-label="Search" title="Search" onClick={() => { setMobile(false); setResources(false); window.dispatchEvent(new Event("companion-palette")); }} className={`${ROUND} size-10`}>
+            <Search aria-hidden="true" className="size-[18px]" />
           </button>}
           <ThemeSwitch compact={compact} />
           {enabled && (user ? (
             <div className="relative" ref={menuRef}>
-              <button type="button" aria-haspopup="menu" aria-expanded={menu} title={name} onClick={() => setMenu((v) => !v)} className="mono flex h-8 w-8 items-center justify-center rounded-full border border-line bg-surface text-xs hover:bg-hover">{initials}</button>
+              <button type="button" aria-haspopup="menu" aria-expanded={menu} title={name} onClick={() => setMenu((v) => !v)} className="ml-1 grid size-9 place-items-center rounded-full bg-accent/10 text-xs font-medium tracking-wide text-accent transition-colors hover:bg-accent/20">{initials}</button>
               {menu && (
                 <div role="menu" className="absolute right-0 top-full z-50 mt-2 w-64 max-w-[calc(100vw-1.5rem)] rounded-xl border border-line bg-surface p-1.5 text-left shadow-lg glass-menu">
                   <div className="border-b border-line px-2 pb-2 pt-1">
@@ -254,18 +258,26 @@ export function Navbar() {
               )}
             </div>
           ) : (
-            <button type="button" onClick={signIn} className={`rounded-full bg-accent py-1.5 text-sm shadow-sm ${compact ? "px-2 sm:px-4" : "min-h-11 whitespace-nowrap px-2.5 sm:px-4"}`} style={{ color: "var(--on-accent)" }}>Sign in</button>
+            <button type="button" onClick={signIn} className={`rounded-full bg-accent py-1.5 text-sm transition-opacity hover:opacity-90 ${compact ? "px-2 sm:px-4" : "ml-1 min-h-10 whitespace-nowrap px-4 sm:px-5"}`} style={{ color: "var(--on-accent)" }}>Sign in</button>
           ))}
-          <button type="button" className={`grid size-10 place-items-center rounded-full border border-line bg-surface text-ink shadow-sm transition-colors hover:bg-hover active:scale-95 lg:hidden ${compact ? "hidden" : ""}`} aria-label="Menu" aria-expanded={mobile} onClick={() => { setResources(false); setMobile((v) => !v); }}>
-            {mobile ? <X className="h-[18px] w-[18px]" /> : <Menu className="h-[18px] w-[18px]" />}
+          <button type="button" className={`${ROUND} size-10 lg:hidden ${compact ? "hidden" : ""}`} aria-label="Menu" aria-expanded={mobile} onClick={() => { setResources(false); setMobile((v) => !v); }}>
+            {mobile ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
         </div>
       </div>
       {mobile && !compact && (
-        <nav aria-label="Mobile navigation" className="max-h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain glass-menu border-t border-line bg-bar/95 px-3 pb-4 pt-3 shadow-[0_18px_40px_-12px_rgba(0,0,0,0.35)] backdrop-blur-md lg:hidden">
-          {MAIN.map(drawerLink)}
-          <p id="drawer-resources" className="mt-2 border-t border-line px-2 pb-1 pt-3 text-xs text-muted">Resources</p>
-          <div role="group" aria-labelledby="drawer-resources">{RESOURCES.map(drawerLink)}</div>
+        <nav aria-label="Mobile navigation" className="max-h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain border-t border-line px-5 pb-5 pt-2 glass-menu lg:hidden">
+          <ul className="divide-y divide-line">
+            {main.map((item) => (
+              <li key={item.href}><SiteLink href={item.href} aria-current={current(path, item.href) ? "page" : undefined} className={`block py-3 font-serif text-xl ${current(path, item.href) ? "text-accent" : "text-heading"}`} onClick={() => setMobile(false)}>{item.label}</SiteLink></li>
+            ))}
+          </ul>
+          <p id="drawer-resources" className="border-t border-line pb-1 pt-4 text-xs text-muted">Resources</p>
+          <ul aria-labelledby="drawer-resources">
+            {RESOURCES.map((item) => (
+              <li key={item.href}><SiteLink href={item.href} aria-current={current(path, item.href) ? "page" : undefined} className={`block py-2.5 text-[15px] ${current(path, item.href) ? "text-accent" : "text-ink"}`} onClick={() => setMobile(false)}>{item.label}</SiteLink></li>
+            ))}
+          </ul>
         </nav>
       )}
     </header>
@@ -312,14 +324,14 @@ export function CommandPalette() {
     // Extra words are for searching only: older names and what students call the page.
     const all: { href: string; label: string; words?: string }[] = [
       { href: "/", label: "Home" },
-      { href: "/dashboard", label: "Dashboard" },
+      DASHBOARD,
       { ...MAIN[0], words: "All courses" },
       { ...MAIN[1], words: "PYQ practice past papers question papers" },
-      { ...MAIN[2], words: "My courses this term tools" },
+      { ...RESOURCES[0], words: "My courses my studies this term tools" },
       { href: STUDIES[1], label: "Grades", words: "Grade calculator score marks" },
       { href: STUDIES[2], label: "Degree plan", words: "Degree planner CGPA credits" },
-      { ...MAIN[3], words: "Student chat" },
-      ...RESOURCES,
+      { ...MAIN[2], words: "Student chat" },
+      ...RESOURCES.slice(1),
       { href: "/account", label: "Account" },
     ];
     const pages = all.filter((item) => matchesQuery(query, indexText(`${item.label} ${item.words || ""}`))).slice(0, 6);

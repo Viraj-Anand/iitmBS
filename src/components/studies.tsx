@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useMemo, type MouseEvent } from "react";
+import { useEffect, useMemo, useState, type MouseEvent } from "react";
 import type { StudiesData } from "@/lib/studies";
 import { asset } from "@/lib/utils";
 import { Grades } from "./grades";
@@ -11,13 +11,21 @@ import { PlannerBoard } from "./planner-board";
 
 // Each tab keeps its own address, so old links, bookmarks and offline copies still open the right one.
 const TABS = [
-  { path: "/tools/my-term", label: "This term", title: "My studies" },
+  { path: "/tools/my-term", label: "This term", title: "Grades and planner" },
   { path: "/tools/calculator", label: "Grades", title: "IITM BS grade calculator" },
   { path: "/tools/planner", label: "Degree plan", title: "IITM BS degree planner" },
 ] as const;
 
 export function Studies({ data }: { data: StudiesData }) {
-  const path = usePathname().replace(/\/$/, "");
+  const pathname = usePathname();
+  // A tab tapped right after loading must switch even if the router has not started to follow the address yet.
+  const [opened, setOpened] = useState<{ from: string; path: string } | null>(null);
+  useEffect(() => {
+    const back = () => setOpened(null);
+    window.addEventListener("popstate", back);
+    return () => window.removeEventListener("popstate", back);
+  }, []);
+  const path = (opened?.from === pathname ? opened.path : pathname).replace(/\/$/, "");
   const tab = TABS.find((item) => item.path === path) || TABS[0];
   const planCourses = useMemo(() => data.summaries.map(({ code, stem, title, credits, program, prereq, kind }) => ({ code, stem, title, credits, program, prereq, kind })), [data.summaries]);
 
@@ -25,6 +33,7 @@ export function Studies({ data }: { data: StudiesData }) {
     const next = TABS.find((item) => item.path === target);
     if (!next) return;
     window.history.pushState(null, "", `${asset(`${target}/`)}${hash}`);
+    setOpened({ from: pathname, path: target });
     document.title = document.title.replace(/^.*?(?= [|·] |$)/, next.title);
     window.scrollTo({ top: 0 });
   }
@@ -36,8 +45,8 @@ export function Studies({ data }: { data: StudiesData }) {
 
   return (
     <div>
-      <PageHeading title="My studies" />
-      <nav aria-label="My studies" className="mb-5 mt-4 border-b border-line">
+      <PageHeading title="Grades and planner" />
+      <nav aria-label="Grades and planner" className="mb-5 mt-4 border-b border-line">
         <ul className="flex gap-1">
           {TABS.map((item) => (
             <li key={item.path}>

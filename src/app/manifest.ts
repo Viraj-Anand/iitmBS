@@ -21,7 +21,7 @@ export default function manifest(): MetadataRoute.Manifest {
       { src: `${base}/icons/icon-maskable-512.png`, sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
     shortcuts: [
-      { name: "My studies", url: `${base}/tools/my-term/` },
+      { name: "Grades and planner", url: `${base}/tools/my-term/` },
       { name: "Degree plan", url: `${base}/tools/planner/` },
       { name: "Grades", url: `${base}/tools/calculator/` },
     ],

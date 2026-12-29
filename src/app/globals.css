@@ -385,6 +385,8 @@ body::before {
 }
 .glass-bar { background: var(--glass-bar); border-bottom: 1px solid color-mix(in srgb, var(--accent) 22%, var(--line)); }
 .glass-menu { background: var(--glass-menu); border-color: color-mix(in srgb, var(--line) 80%, transparent); }
+/* A menu inside the glass bar cannot blur the page behind it, so text would show through. */
+.glass-bar .glass-menu { background: var(--surface); }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass-bar { background: var(--bar); }
   .glass-menu { background: var(--surface); }

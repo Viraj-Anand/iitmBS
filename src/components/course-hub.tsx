@@ -19,6 +19,7 @@ import { lectureRecords } from "@/lib/lectures";
 import { browserClient } from "@/lib/supabase";
 import { decodeText } from "@/lib/utils";
 import { useCompanion } from "./companion-provider";
+import type { CourseGrading } from "@/lib/grade-weights";
 import type { NoteSet } from "@/lib/notes";
 import type { Course, ExtraTab, Resource } from "@/lib/types";
 
@@ -78,15 +79,14 @@ function ResourceCard({ resource, signedIn, mine, avg, count, onRate }: {
   );
 }
 
-export function CourseHub({ course, calendar, termName, examDates, oppes = [], examSource, hasGrading, gradingDoc = "", seek = "", notes = null, questions }: {
+export function CourseHub({ course, calendar, termName, examDates, oppes = [], examSource, grading = null, seek = "", notes = null, questions }: {
   course: Course;
   calendar: { quiz1?: Cal; quiz2?: Cal; endterm?: Cal } | null;
   termName: string;
   examDates?: Record<string, string>;
   oppes?: { date: string; end?: string; label: string }[];
   examSource: string;
-  hasGrading: boolean;
-  gradingDoc?: string;
+  grading?: CourseGrading | null;
   seek?: string;
   notes?: NoteSet | null;
   questions: { topics: Record<string, string>; weeks: string[] };
@@ -461,7 +461,7 @@ export function CourseHub({ course, calendar, termName, examDates, oppes = [], e
           {!watching && tab === "overview" && (
             <CourseOverview
               course={course} flat={flat} notes={notes} topics={questions.topics} questionWeeks={questions.weeks} hasPapers={pyqs.length > 0 || questions.weeks.length > 0}
-              calendar={calendar} examDates={examDates} oppes={oppes} termName={termName} examSource={examSource} gradingDoc={gradingDoc} today={today}
+              calendar={calendar} examDates={examDates} oppes={oppes} termName={termName} examSource={examSource} grading={grading} today={today}
               next={next} started={done > 0 || lastOpened >= 0} onLecture={select} onSection={showSection}
               actions={<>
                 {isEnrolled ? (
@@ -470,7 +470,7 @@ export function CourseHub({ course, calendar, termName, examDates, oppes = [], e
                   <button type="button" disabled={!ready} onClick={() => setEnrollments([...enrollments, course.code])}
                     className="min-h-10 rounded-full border border-line px-4 text-sm hover:bg-hover">Add to My Courses</button>
                 )}
-                {hasGrading && <Link href={`/tools/calculator#${course.code.toLowerCase()}`} className="inline-flex min-h-10 items-center rounded-full border border-line px-4 text-sm hover:bg-hover">Calculate grade</Link>}
+                {grading && <Link href={`/tools/calculator#${course.code.toLowerCase()}`} className="inline-flex min-h-10 items-center rounded-full border border-line px-4 text-sm hover:bg-hover">Calculate grade</Link>}
                 {seek && <a href={seek} target="_blank" rel="noreferrer" title="Opens for students enrolled in this course this term" className="inline-flex min-h-10 items-center gap-2 rounded-full border border-line px-4 text-sm hover:bg-hover">Official Seek portal<ExternalLink aria-hidden="true" className="size-3.5 text-muted" /></a>}
               </>}
               rating={<div className="flex flex-wrap items-center gap-x-3 gap-y-1">

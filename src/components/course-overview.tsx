@@ -7,7 +7,9 @@ import { shortDate, shortRange } from "@/lib/assessments";
 import type { NoteSet } from "@/lib/notes";
 import type { Course, FlatLecture } from "@/lib/types";
 import { decodeText } from "@/lib/utils";
+import type { CourseGrading } from "@/lib/grade-weights";
 import { AiExplain } from "./ai-explain";
+import { CourseGradingPanel } from "./course-grading";
 import { useCompanion } from "./companion-provider";
 import { noteUrl, useLastRead } from "./notes/use-last-read";
 import { useQuizProgress, weekQuizTotal } from "./notes/use-quiz-progress";
@@ -37,7 +39,7 @@ function short(text = "") {
 }
 
 /** Course page, Dashboard tab: where to go on, every week with its lectures, notes and past questions, and the facts beside it. */
-export function CourseOverview({ course, flat, notes, topics, questionWeeks, hasPapers, calendar, examDates, oppes, termName, examSource, gradingDoc, today, next, started, actions, rating, onLecture, onSection }: {
+export function CourseOverview({ course, flat, notes, topics, questionWeeks, hasPapers, calendar, examDates, oppes, termName, examSource, grading, today, next, started, actions, rating, onLecture, onSection }: {
   course: Course;
   flat: FlatLecture[];
   notes: NoteSet | null;
@@ -49,7 +51,7 @@ export function CourseOverview({ course, flat, notes, topics, questionWeeks, has
   oppes: { date: string; end?: string; label: string }[];
   termName: string;
   examSource: string;
-  gradingDoc: string;
+  grading: CourseGrading | null;
   today: string;
   next?: FlatLecture;
   started: boolean;
@@ -149,6 +151,8 @@ export function CourseOverview({ course, flat, notes, topics, questionWeeks, has
         )}
       </div>
 
+      {grading && <CourseGradingPanel grading={grading} code={course.code} />}
+
       <div className="mt-10 grid gap-10 xl:grid-cols-[minmax(0,1fr)_19rem] xl:items-start">
         {weeks.length > 0 && <section aria-labelledby="weeks-title" className="min-w-0">
           <h2 id="weeks-title" className="text-2xl">{weeks.some((row) => row.num) ? "Week by week" : "Lectures"}</h2>
@@ -224,7 +228,6 @@ export function CourseOverview({ course, flat, notes, topics, questionWeeks, has
                 })}
               </ol>
             ) : <p className="mt-2 text-sm text-muted">This course is not in the {termName} exam circular.</p>}
-            {gradingDoc && calendar && <p className="mt-3 text-xs"><a href={gradingDoc} target="_blank" rel="noreferrer" className="text-accent underline underline-offset-2">Grading rules, {termName}</a></p>}
           </section>
           <section>
             <h2 className="text-lg">About this course</h2>

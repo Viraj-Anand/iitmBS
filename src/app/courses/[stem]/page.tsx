@@ -3,6 +3,7 @@ import { CourseHub } from "@/components/course-hub";
 import { ResourceStatusProvider } from "@/components/resource-status";
 import { termAssessments } from "@/lib/assessments";
 import { courseByStem, loadCourses, loadDates, loadGrading, loadTerm, seekUrl } from "@/lib/content";
+import { courseGrading } from "@/lib/grade-weights";
 import { notesByCode } from "@/lib/notes";
 import { questionWeeks } from "@/lib/pyq/course-weeks";
 import { StructuredData, courseData, courseSeo } from "@/lib/seo";
@@ -31,16 +32,15 @@ export default async function CoursePage({ params }: { params: Promise<{ stem: s
     if (item.title === "End term exam") exams.endterm = item.date;
   });
   const grading = loadGrading();
-  const hasGrading = grading.levels.some((level) => level.courses.some((item) => item.code === course.code));
+  const graded = grading.levels.flatMap((level) => level.courses).find((item) => item.code === course.code);
   const oppes = termAssessments(dates, term.term, term.courses, grading)
     .filter((item) => item.programmingQuiz && item.codes.includes(course.code))
     .map((item) => ({ date: item.date, end: item.end, label: item.title }));
-  const gradingDoc = grading.term === term.term ? grading.source.url : "";
   const resourceUrls = [...course.resources, ...(course.extra_tabs || []).flatMap((tab) => tab.links || [])].map((resource) => resource.url);
   return (
     <ResourceStatusProvider urls={resourceUrls}>
       <StructuredData data={courseData(course)} />
-      <CourseHub course={course} questions={questionWeeks(course.code)} notes={notesByCode(course.code)} calendar={term.courses[course.code] || null} termName={term.term} examDates={exams} oppes={oppes} examSource={dates.source} seek={seekUrl(course.code, term.term)} hasGrading={hasGrading} gradingDoc={gradingDoc} />
+      <CourseHub course={course} questions={questionWeeks(course.code)} notes={notesByCode(course.code)} calendar={term.courses[course.code] || null} termName={term.term} examDates={exams} oppes={oppes} examSource={dates.source} seek={seekUrl(course.code, term.term)} grading={graded ? courseGrading(graded, grading) : null} />
     </ResourceStatusProvider>
   );
 }

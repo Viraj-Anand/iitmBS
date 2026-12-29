@@ -122,6 +122,7 @@ export type GradeCourse = {
   bonusFormula?: string;
   elig?: { best: number; of: number; label: string };
   notes?: string[];
+  doc?: { term: string; url: string };
   gates?: { label: string; expr: string }[];
   failOnUnmetGate?: boolean;
   weekly?: { n: number; gaa: string; best?: number; labels?: string[] };

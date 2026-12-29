@@ -43,7 +43,7 @@ module.exports=[
  intro:'[[How are the big parts arranged, how do you judge a class, and which standard answer fits a repeating problem? ~~ Bade hisse kaise sajaye jaate hain, class ko kaise jaanchte hain, aur baar-baar aane wali mushkil ka kaunsa standard jawab hai?]]',
  groups:[['Architecture',['architecture']],['Principles',['solid']],['Patterns',['patterns']],review],
  demos:{'d-solid':'Which letter is broken?','d-pattern':'Name the pattern','d-factory':'A new way to pay'},lib:['sorter.js']}},
-{part:'End term: weeks 9 to 12'},
+{part:'End term: weeks 9 to 11'},
 {slug:'week-9',title:'Week 9: Software testing',line:'Levels, black box, white box and TDD.',tex:'\\text{test}',ready:{
  desc:'Software engineering week 9 in English and Hinglish: levels of testing, equivalence classes, boundary values, statement, branch and path coverage, stubs and drivers.',
  intro:'[[Which tests, written how, and how do you know they are enough? Papers ask for equivalence classes, coverage and the right integration approach. ~~ Kaunse tests, kaise likhe, aur kaise pata chale ki kaafi hain? Paper mein equivalence classes, coverage aur sahi integration approach poochte hain.]]',

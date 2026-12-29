@@ -10,11 +10,11 @@ import { describeAttempt } from "./pyq/pyq-progress-card";
 import { useSeen } from "./reveal";
 
 /** Counted from the site's own data when it is built. */
-export type PyqFacts = { papers: number; allPapers: number; courses: number; solutions: number; keyed: number; allQuestions: number; lectures: number; codes: string[]; sample: { code: string; name: string; weeks: WeekCount[] } };
+export type PyqFacts = { papers: number; courses: number; solutions: number; keyed: number; lectures: number; codes: string[]; sample: { code: string; name: string; weeks: WeekCount[] } };
 /** 1742 becomes "1,700+". */
 export const rounded = (count: number) => `${(Math.floor(count / 100) * 100).toLocaleString("en-IN")}+`;
 
-const STAY = 2000;
+const STAY = 8000;
 
 /** One feature at a time: the open one tells its story and shows a small live picture, then hands over to the next. */
 export function LandingFeatures({ pyq }: { pyq: PyqFacts }) {
@@ -31,8 +31,10 @@ export function LandingFeatures({ pyq }: { pyq: PyqFacts }) {
   const [box, seen] = useSeen<HTMLElement>("0px 0px -25% 0px");
   const [at, setAt] = useState(0);
   const [visible, setVisible] = useState(false);
-  /** Only while someone moves through it with the keyboard; a resting mouse or a tap does not stop it. */
+  /** Waits while the pointer or keyboard is on the list; the button stops it for good. */
   const [rest, setRest] = useState(false);
+  const [hover, setHover] = useState(false);
+  const [stopped, setStopped] = useState(false);
   const [auto, setAuto] = useState(false);
   useEffect(() => { setAuto(!window.matchMedia("(prefers-reduced-motion: reduce)").matches); }, []);
   useEffect(() => {
@@ -41,13 +43,14 @@ export function LandingFeatures({ pyq }: { pyq: PyqFacts }) {
     watch.observe(box.current);
     return () => watch.disconnect();
   }, [box]);
-  const moving = auto && visible && !rest;
+  const moving = auto && visible && !rest && !hover && !stopped;
   return (
     <section ref={box} aria-labelledby="home-features"
       onFocus={(event) => setRest(event.target.matches(":focus-visible"))} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setRest(false); }}>
       <h2 id="home-features" className="landing-section-title">What you can do here</h2>
+      {auto && <button type="button" aria-pressed={stopped} onClick={() => setStopped((value) => !value)} className="mt-2 min-h-8 rounded-full border border-line bg-surface px-3 text-xs text-muted hover:text-ink">{stopped ? "Resume slideshow" : "Pause slideshow"}</button>}
       <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-14">
-        <ul>
+        <ul onPointerEnter={(event) => { if (event.pointerType === "mouse") setHover(true); }} onPointerLeave={() => setHover(false)} onPointerDown={(event) => { if (event.pointerType !== "mouse") setStopped(true); }}>
           {items.map((item, i) => {
             const open = i === at, Icon = item.icon;
             return (
@@ -116,7 +119,7 @@ export function LandingStats({ pyq }: { pyq: PyqFacts }) {
         <p className="font-serif text-5xl leading-none tracking-tight text-accent sm:text-6xl"><Count to={visits} run={seen} /></p>
         <p className="mt-2 text-sm text-ink">visits and counting. Thank you!</p>
       </div>
-      {([[pyq.allPapers, "past papers"], [pyq.allQuestions, "solved questions"], [pyq.lectures, "lectures"]] as const).map(([value, label], i) => (
+      {([[pyq.papers, "past papers"], [pyq.keyed, "solved questions"], [pyq.lectures, "lectures"]] as const).map(([value, label], i) => (
         <div key={label} className={i === 2 ? "max-lg:col-span-2" : ""}>
           <p className="font-serif text-3xl leading-none text-heading sm:text-4xl"><Count to={floor(value)} run={seen} /></p>
           <p className="mt-2 text-sm text-muted">{label}</p>

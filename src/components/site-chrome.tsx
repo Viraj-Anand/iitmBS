@@ -19,6 +19,7 @@ const TOOLS = [
   { href: "/tools/my-term", label: "My courses" },
   { href: "/tools/nptel", label: "NPTEL courses" },
   { href: "/about/updates", label: "Updates" },
+  { href: "/#feedback", label: "Report an issue" },
 ];
 
 const ICONS = { paper: BookOpen, light: Sun, dark: Moon, pink: Flower2 } as const;
@@ -524,6 +525,7 @@ export function Footer({ inline = false }: { inline?: boolean }) {
         <div className="flex flex-wrap items-baseline gap-x-3">
           <p className="font-serif text-base leading-none text-ink">IITMBS</p>
           <p className="text-xs text-muted">Built and kept by Vikash & <a href="https://vivek-k1.github.io" target="_blank" rel="noreferrer" className="text-accent underline underline-offset-2 hover:no-underline">Vivek</a></p>
+          <p className="text-xs text-muted">Student-run, not affiliated with IIT Madras.</p>
         </div>
         <nav className="-ml-2 mt-1 flex flex-wrap gap-x-0.5" aria-label="Site">
           {FOOTER_LINKS.map((item) => {
@@ -544,6 +546,7 @@ export function Footer({ inline = false }: { inline?: boolean }) {
             <div>
               <p className="font-serif text-xl leading-none text-heading">IITMBS</p>
               <p className="mt-1 text-xs text-muted">Built and kept by Vikash & <a href="https://vivek-k1.github.io" target="_blank" rel="noreferrer" className="text-accent underline underline-offset-2 hover:no-underline">Vivek</a></p>
+              <p className="text-xs text-muted">Student-run, not affiliated with IIT Madras.</p>
             </div>
             {totals && (
               <div className="flex gap-2">

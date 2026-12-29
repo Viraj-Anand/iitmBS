@@ -136,13 +136,15 @@ function parseSections(lines, ticked = false) {
       continue;
     }
     // A comprehension block belongs to the sub-questions after it, not to the question before it.
-    const comprehension = line.text.match(/^Question Id\s*:\s*(\d+)\s+Question Type\s*:\s*COMPREHENSION/i)
+    // Some exports put the number first on the same line; like the ticked export they give no range.
+    const numbered = line.text.match(/^Question Number\s*:\s*\d+\s+Question Id\s*:\s*(\d+)\s+Question Type\s*:\s*COMPREHENSION/i);
+    const comprehension = numbered || line.text.match(/^Question Id\s*:\s*(\d+)\s+Question Type\s*:\s*COMPREHENSION/i)
       || (ticked && line.text.match(/^Question Number\s*:\s*\d+\s+Question Id\s*:\s*(\d+)$/i));
     if (comprehension) {
       if (question) question.end = line;
       flushQuestion();
       // The ticked export has no "Question Numbers : (x to y)"; its passage runs to the next one.
-      passage = { officialId: comprehension[1], lines: [line], last: ticked ? Infinity : 0, open: true };
+      passage = { officialId: comprehension[1], lines: [line], last: ticked || numbered ? Infinity : 0, open: true };
       continue;
     }
     if (passage?.open && !/Question Number\s*:\s*\d+\s+Question Id/i.test(line.text)) {
@@ -166,6 +168,9 @@ function parseSections(lines, ticked = false) {
         answerRaw: null,
         expectAnswer: false,
       };
+      // These exports never say where a passage ends. Its sub-questions are numbered after it,
+      // so an older question id means an unrelated question follows.
+      if (passage?.last === Infinity && BigInt(header[2]) < BigInt(passage.officialId)) passage = null;
       if (passage && Number(header[1]) <= passage.last) {
         if (passage.open) passage.end = line;
         question.passage = passage;

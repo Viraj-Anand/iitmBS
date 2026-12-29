@@ -15,7 +15,7 @@ import { Reveal } from "./reveal";
 import { ResourceStatus, ResourceStatusProvider } from "./resource-status";
 import { TermSource } from "./page-heading";
 import type { CourseSummary, SearchCourse } from "@/lib/types";
-import { assessmentToday, shortDate, type TermDates } from "@/lib/assessments";
+import { assessmentToday, shortDate, shortRange, type TermDates } from "@/lib/assessments";
 
 type NptelMatch = { id: string; name: string; section: string };
 type SearchMatch = { href: string; label: string; title: string };
@@ -246,6 +246,9 @@ function DateStage({ dates }: { dates: TermDates }) {
       style={{ animationDelay: "280ms" }}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+      onTouchStart={() => setPaused(true)}
     >
       <div className="flex items-center justify-between gap-3">
         <p className="mono text-[11px] uppercase tracking-[0.12em] text-muted">Coming up · {dates.term}</p>
@@ -269,7 +272,7 @@ function DateStage({ dates }: { dates: TermDates }) {
         </a>
         <span className="flex gap-1.5" aria-hidden>
           {list.map((item, n) => (
-            <button key={item.date + item.title} type="button" tabIndex={-1} aria-label={item.title} onClick={() => setI(n)} className={`h-1.5 rounded-full transition-all ${n === safe ? "w-6 bg-accent" : "w-1.5 bg-line"}`} />
+            <span key={item.date + item.title} onClick={() => setI(n)} className={`h-1.5 rounded-full transition-all ${n === safe ? "w-6 bg-accent" : "w-1.5 bg-line"}`} />
           ))}
         </span>
       </div>
@@ -390,9 +393,9 @@ export function LandingHome({
               <TermSource term={dates.term} href={dates.source} label="IITM academic calendar" />
             </div>
             <ul className="divide-y divide-line px-4 py-1 sm:px-5">
-              {dates.items.filter((item) => (item.end || item.date) >= today).slice(0, 8).map((item) => (
-                <li key={item.date + item.title} className="grid grid-cols-[4.25rem_minmax(0,1fr)] items-center gap-2.5 py-2 text-sm text-ink sm:gap-3">
-                  <time dateTime={item.date} className="mono w-fit whitespace-nowrap rounded-md bg-hover px-2 py-1 text-xs text-muted">{shortDate(item.date)}</time>
+              {dates.items.filter((item) => (item.end || item.date) >= today).map((item) => (
+                <li key={item.date + item.title} className="grid grid-cols-[8.75rem_minmax(0,1fr)] items-center gap-2.5 py-2 text-sm text-ink sm:gap-3">
+                  <time dateTime={item.date} className="mono w-fit whitespace-nowrap rounded-md bg-hover px-2 py-1 text-xs text-muted">{shortRange(item)} {(item.end || item.date).slice(0, 4)}</time>
                   <span className="min-w-0">{item.title}</span>
                 </li>
               ))}
@@ -416,7 +419,7 @@ export function LandingHome({
           </section>
         </Reveal>
 
-        <Reveal><FeedbackCloud /></Reveal>
+        <div id="feedback" className="scroll-mt-24"><Reveal><FeedbackCloud /></Reveal></div>
       </div>
     </div>
   );

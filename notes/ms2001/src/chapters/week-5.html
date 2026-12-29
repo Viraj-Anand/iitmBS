@@ -1,0 +1,54 @@
+<!-- Own text and examples. -->
+<section id="ecommerce">
+<h2>[[The e-commerce case ~~ E-commerce case]]</h2>
+<p>[[An online seller records each order: date, product, category, quantity, price, city and status. Before analysis, write the questions: which products sell, when, where, and which earn money. Then check the data: duplicates, cancelled orders, blank prices. ~~ Online seller har order likhta hai: date, product, category, matra, price, city, status. Analysis se pehle sawaal likho: kya bikta hai, kab, kahan, aur kamai kisse. Phir data jaancho: duplicate, cancel order, khaali price.]]</p>
+<div class="scroll"><table><thead><tr><th>[[Measure ~~ Maap]]</th><th>[[Formula ~~ Formula]]</th></tr></thead><tbody>
+<tr><td>[[Conversion rate ~~ Conversion rate]]</td><td>[[orders / visitors ~~ order / visitor]]</td></tr>
+<tr><td>[[Average order value ~~ Average order value]]</td><td>[[revenue / orders ~~ revenue / order]]</td></tr>
+<tr><td>[[Cart abandonment ~~ Cart chhodna]]</td><td>[[carts not bought / carts made ~~ bina khareede cart / kul cart]]</td></tr>
+<tr><td>[[Return rate ~~ Return rate]]</td><td>[[returned orders / delivered orders ~~ wapas order / delivered order]]</td></tr>
+</tbody></table></div>
+<p>[[A price promotion that gets no sales may mean buyers never saw it or do not trust the offer. Look at where visitors drop off before cutting price again. Personalised recommendations act as a nudge: they show a likely next item at the right moment. ~~ Price promotion se bikri na ho to shayad kharidaar ne dekha hi nahi ya bharosa nahi. Price aur ghatane se pehle dekho visitor kahan chhodte hain. Personal recommendation ek nudge hai: sahi waqt par agla sambhavit item dikhata hai.]]</p>
+{{Q:aov}}
+</section>
+
+<section id="pareto">
+<h2>[[Pareto analysis ~~ Pareto analysis]]</h2>
+<p>[[Pareto’s observation: a small part of the items often gives most of the result. Sort items from largest to smallest, take the running total, and divide by the grand total. Items up to about 80 percent are the vital few. ~~ Pareto ka observation: thode item aksar zyadatar natija dete hain. Item bade se chhote sort karo, running total lo, grand total se bhaag do. Lagbhag 80 percent tak wale "vital few" hain.]]</p>
+<div class="key">$$\text{cumulative share}_k=\frac{\sum_{i\le k}x_{(i)}}{\sum_i x_i}$$</div>
+<p>[[Do it twice: once by volume (units) and once by revenue. A cheap item can lead in units and barely count in money. The 80/20 split is a rule of thumb, not a law. ~~ Do baar karo: ek baar volume (unit) se, ek baar revenue se. Sasta item unit mein aage ho sakta hai aur paise mein na ke barabar. 80/20 andaazan niyam hai, kanoon nahi.]]</p>
+<div class="demo" id="d-pareto"><h4>[[Pareto cut ~~ Pareto cut]]</h4><p class="hint">[[Switch between units and money and see the leaders change. ~~ Unit aur paise ke beech badlo, leader badalte dekho.]]</p><div class="body"></div></div>
+{{Q:pareto}}
+{{M:pareto}}
+</section>
+
+<section id="scatter">
+<h2>[[Scatter plots ~~ Scatter plot]]</h2>
+<p>[[Each point is one item with two numbers, for example quantity on one axis and revenue on the other. Look for direction, spread and odd points. A point far from the rest may be an error or an important special case: check before removing it. ~~ Har point ek item hai jiske do number hain, jaise ek axis par matra aur doosre par revenue. Disha, phailaav aur ajeeb points dekho. Door wala point galti ho sakta hai ya khaas case: hatane se pehle jaancho.]]</p>
+<p>[[Correlation says two things move together. It does not say one causes the other. ~~ Correlation batata hai do cheezein saath chalti hain. Ye nahi ki ek doosri ki wajah hai.]]</p>
+{{Q:outlier}}
+</section>
+
+<section id="trend">
+<h2>[[Trend analysis ~~ Trend analysis]]</h2>
+<p>[[A trend is the long run direction; seasonality is a pattern that repeats, such as festival months; the rest is noise. A moving average of the last few periods smooths noise so the direction shows. Compare a festival month with the same month last year, not only with the month before. ~~ Trend lambi disha hai; seasonality dohraya jaane wala pattern, jaise tyohaar ke mahine; baaki shor. Pichhle kuch periods ka moving average shor kam karta hai. Tyohaar wale mahine ko pichhle saal ke usi mahine se compare karo, sirf pichhle mahine se nahi.]]</p>
+<div class="key">$$MA_t=\frac{y_t+y_{t-1}+y_{t-2}}{3}$$</div>
+<div class="demo" id="d-trend"><h4>[[Smooth the sales ~~ Sales ko smooth karo]]</h4><p class="hint">[[Change the window of the moving average. ~~ Moving average ki window badlo.]]</p><div class="body"></div></div>
+{{Q:yoy}}
+{{M:trend}}
+</section>
+
+<section id="cheat">
+<h2>[[Cheat sheet ~~ Cheat sheet]]</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>[[Self-check ~~ Khud ko parkho]]</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[the e-commerce case, Pareto cuts by volume and revenue, and reading trends and scatter plots ~~ e-commerce case, volume aur revenue se Pareto, aur trend va scatter plot padhna]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">[[Start again with new numbers ~~ Naye numbers se phir shuru]]</button></div>
+</div>
+</section>

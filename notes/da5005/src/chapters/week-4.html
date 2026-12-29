@@ -1,0 +1,51 @@
+<section id="cfg">
+<h2>Context free grammars</h2>
+<p>[[A grammar rewrites symbols: S to NP VP, NP to Det N, and so on. The tree shows how words group into phrases. In a rule such as NP to (Det) (Adj)* N (PP)*, brackets mean optional and the star means any number, so a determiner is not required. A CFG fixes the order inside each rule, but several rules can allow several orders. Treebanks are trees annotated by people, used to learn rule probabilities. ~~ Grammar symbols ko badalti hai: S se NP VP, NP se Det N. Tree dikhata hai shabd phrases mein kaise jude. NP to (Det) (Adj)* N (PP)* mein bracket matlab optional aur star matlab kitne bhi, to determiner zaroori nahi. Har rule ke andar kram tay, par kai rules se kai kram sambhav. Treebank insaanon ke annotate kiye trees hain, rule probabilities seekhne ko.]]</p>
+<div class="ex ana"><h4>[[Comparison: boxes inside boxes ~~ Misaal: dabbe ke andar dabbe]]</h4><p>[["the old man" is one box, which sits inside the sentence box. ~~ "the old man" ek dabba hai jo vaakya ke dabbe mein hai.]]</p></div>
+{{M:cfg}}
+{{Q:cfg}}
+</section>
+
+<section id="cky">
+<h2>CKY parsing</h2>
+<p>[[CKY needs Chomsky normal form: every rule gives two nonterminals or one word. It fills a triangular table, shortest spans first: a cell for words i to j tries every split point. Time grows as $n^3$ times the grammar size. ~~ CKY ko Chomsky normal form chahiye: har rule do nonterminals ya ek shabd. Triangle table bharta hai, chhote span pehle: i se j wali cell har split point aazmaati hai. Time $n^3$ guna grammar size.]]</p>
+{{M:cky}}
+</section>
+
+<section id="dep">
+<h2>Dependency parsing</h2>
+<p>[[Each word, except the root, has exactly one head, and each link has a label. In "He gave her a book", "book" is the direct object of "gave" and "her" the indirect object. In "The cat sat on the mat" the phrase "on the mat" tells where: it modifies the verb, it is not the object. A transition parser uses a stack and a buffer with SHIFT, LEFTARC and RIGHTARC; n words need 2n actions (with ROOT). A graph based parser scores all edges and picks the highest scoring tree. ~~ Root chhodkar har shabd ka theek ek head, aur har link par label. "He gave her a book" mein "book" "gave" ka direct object aur "her" indirect. "The cat sat on the mat" mein "on the mat" jagah batata hai: verb ko modify karta hai, object nahi. Transition parser stack aur buffer par SHIFT, LEFTARC, RIGHTARC; n shabdon ko 2n actions (ROOT ke saath). Graph based parser saare edges score karke sabse bada tree chunta hai.]]</p>
+<div class="demo" id="d-parse"><h4>[[Parse with shift and arcs ~~ Shift aur arc se parse]]</h4><div class="body"></div></div>
+{{M:dep}}
+{{Q:dep}}
+</section>
+
+<section id="evaluate">
+<h2>Scoring a parser</h2>
+<div class="key">$$UAS=\frac{\text{words with correct head}}{\text{words}},\qquad LAS=\frac{\text{correct head and label}}{\text{words}}$$</div>
+<p>[[LS (label accuracy) counts correct labels whatever the head. LAS can never exceed UAS or LS. ~~ LS (label accuracy) head jo bhi ho, sahi labels ginta hai. LAS kabhi UAS ya LS se zyada nahi.]]</p>
+<div class="demo" id="d-las"><h4>[[Score a parser ~~ Parser score karo]]</h4><div class="body"></div></div>
+{{M:evaluate}}
+{{Q:evaluate}}
+</section>
+
+<section id="srl">
+<h2>Semantic roles</h2>
+<p>[[Semantic role labelling asks who did what to whom: agent (the doer), theme (affected thing), beneficiary (for whom), instrument (with what), plus place and time. Roles stay the same even when the syntax changes, as in active and passive. ~~ Semantic role labelling poochta hai kisne kya kiska kiya: agent (karne wala), theme (jis par asar), beneficiary (kiske liye), instrument (kis se), aur jagah, samay. Syntax badle (active, passive) tab bhi roles wahi.]]</p>
+{{M:srl}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[parser accuracy, CKY needing normal form, dependency labels, edge scores of a tree and semantic role metrics ~~ parser accuracy, CKY ko normal form, dependency labels, tree ke edge scores aur semantic role metrics]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

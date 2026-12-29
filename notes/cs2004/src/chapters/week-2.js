@@ -1,0 +1,7 @@
+panel("d-lin",[["v","point v",-2,2,.1,1],["h","distance h",-1.5,1.5,.1,.5]],({v,h})=>{const f=x=>x*x*x/3-x+1,d=x=>x*x-1,x=v+h,lin=f(v)+d(v)*h,quad=lin+v*h*h;
+ return[[plot({x:[-3,3],y:[-3,5],curves:[[f,"--b"],[t=>f(v)+d(v)*(t-v),"--o"]],dots:[[v,f(v),"--a"],[x,f(x),"--b"]]}),kitTable(["",L("value","value")],[["f(v+h)",fx(f(x),4)],["linear",fx(lin,4)],["quadratic",fx(quad,4)]])],
+ `For f(x) = x³/3 − x + 1 the linear estimate is off by ${Math.abs(f(x)-lin).toFixed(4)}. Halve h and the error falls to about a quarter.`,`f(x) = x³/3 − x + 1 ke liye linear andaaza ${Math.abs(f(x)-lin).toFixed(4)} se chookta hai. h aadha karo to error lagbhag chauthai ho jaata hai.`]});
+panel("d-dir",[["t","angle θ (degrees)",0,360,5,0]],({t})=>{const a=t*Math.PI/180,u=[Math.cos(a),Math.sin(a)],d=3*u[0]+4*u[1];
+ return[[plot({x:[-6,6],y:[-4.5,4.5],lines:[[0,0,3,4,"--o"],[0,0,3*u[0],3*u[1],"--a"]],dots:[[3,4,"--o"],[3*u[0],3*u[1],"--a"]]}),kitTable(["u1","u2","∇f · u"],[[fx(u[0]),fx(u[1]),fx(d)]])],
+ d>4.9?"Almost the gradient direction: this is the fastest increase, about 5.":d<-4.9?"Opposite to the gradient: the fastest decrease.":Math.abs(d)<.3?"At a right angle to the gradient: hardly any change.":`Gradient (3, 4). Rate of change along u is ${fx(d)}.`,
+ d>4.9?"Lagbhag gradient ki disha: sabse tez badhav, qareeb 5.":d<-4.9?"Gradient ke ulti disha: sabse tez giraavat.":Math.abs(d)<.3?"Gradient se samkon: koi khaas badlaav nahi.":`Gradient (3, 4). u ke along badlaav ka rate ${fx(d)}.`]});

@@ -1,0 +1,57 @@
+<section id="basics">
+<h2>Graphs and degrees</h2>
+<div class="key">$$\sum_{v}\deg v=2|E|$$</div>
+<p>[[A graph is a set of vertices and edges between pairs. Each edge adds one to two degrees, so the number of odd degree vertices is even. The complete graph on n vertices has $n(n-1)/2$ edges. ~~ Graph vertices aur jodiyon ke beech edges. Har edge do degrees mein ek jodta hai, to odd degree wale vertices ki sankhya even. n vertices ke complete graph mein $n(n-1)/2$ edges.]]</p>
+<div class="demo" id="d-graph"><h4>[[Add edges and watch degrees ~~ Edges jodo, degrees dekho]]</h4><div class="body"></div></div>
+{{M:basics}}
+{{Q:basics}}
+</section>
+
+<section id="connect">
+<h2>Connectivity and distance</h2>
+<p>[[A graph is connected if every two vertices are joined by a path. The distance between them is the length of the shortest path; breadth first search finds it layer by layer. ~~ Graph connected hai agar har do vertex ke beech path ho. Doori sabse chhote path ki lambai; breadth first search use parat-parat dhoondta hai.]]</p>
+{{M:connect}}
+</section>
+
+<section id="trees">
+<h2>Trees</h2>
+<p>[[A tree is a connected graph with no cycle. On n vertices it has exactly $n-1$ edges, exactly one path between any two vertices, and at least two leaves when $n\ge2$. Any two of connected, acyclic, $n-1$ edges imply the third. ~~ Tree bina cycle wala connected graph. n vertices par theek $n-1$ edges, kisi bhi do ke beech theek ek path, aur $n\ge2$ par kam se kam do leaves. Connected, acyclic, $n-1$ edges mein se koi do teesra de dete hain.]]</p>
+<div class="ex ana"><h4>[[Comparison: a family tree ~~ Misaal: vansh vriksh]]</h4><p>[[There is one way from any relative to any other; a second way would make a loop. ~~ Kisi se kisi tak ek hi raasta; doosra raasta loop banata.]]</p></div>
+{{M:trees}}
+{{Q:trees}}
+</section>
+
+<section id="matrix">
+<h2>Adjacency matrix</h2>
+<p>[[$A_{ij}=1$ if i and j are joined. The entry $(A^k)_{ij}$ counts walks of length k from i to j. The diagonal of $A^2$ gives degrees. ~~ i, j jude hon to $A_{ij}=1$. $(A^k)_{ij}$, i se j tak k lambai ke walks ginta. $A^2$ ka diagonal degrees deta.]]</p>
+<div class="demo" id="d-walks"><h4>[[Count walks with powers ~~ Powers se walks gino]]</h4><p class="hint">[[Triangle 1-2-3 with a pendant 4 on vertex 3. ~~ Triangle 1-2-3 aur vertex 3 par 4.]]</p><div class="body"></div></div>
+{{M:matrix}}
+</section>
+
+<section id="colour">
+<h2>Colouring</h2>
+<p>[[A proper colouring gives joined vertices different colours; the least number needed is the chromatic number. It is 2 exactly for bipartite graphs with an edge, which are those with no odd cycle. An odd cycle needs 3, the complete graph $K_n$ needs n. ~~ Proper colouring mein jude vertices ke rang alag; kam se kam rang chromatic number. 2 theek un bipartite graphs ka (edge ke saath), jinmein odd cycle nahi. Odd cycle ko 3, $K_n$ ko n.]]</p>
+{{M:colour}}
+{{Q:colour}}
+</section>
+
+<section id="sperner">
+<h2>Sperner's lemma</h2>
+<p>[[Divide a triangle into small triangles. Give the corners colours 1, 2, 3, and colour each point on an outer side with one of that side's two corner colours. Then an odd number of small triangles, so at least one, gets all three colours. It leads to fixed point theorems. ~~ Triangle ko chhote triangles mein baanto. Konon ko rang 1, 2, 3 do, aur bahari side ke har point ko us side ke do kono mein se ek rang. Tab teeno rang wale chhote triangles ki sankhya odd, yaani kam se kam ek. Isse fixed point theorems nikalte hain.]]</p>
+{{M:sperner}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[degree sum arguments, tree properties, colouring numbers and the statement of Sperner ~~ degree sum ke tark, tree ke gun, colouring number aur Sperner ka kathan]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

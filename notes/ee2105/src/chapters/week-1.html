@@ -1,0 +1,42 @@
+<!-- Own text and examples. -->
+<section id="why">
+<h2>[[Why test ~~ Test kyun]]</h2>
+<p>[[Manufacturing makes defects. Testing separates good parts from bad before they reach a customer. Finding a fault later is costlier: at the board or system level the cost rises many times (the rule of ten). ~~ Manufacturing mein defect hote hain. Testing achhe aur kharab ko customer tak pahunchne se pehle alag karta. Galti jitni der se pakdo utni mehengi (rule of ten).]]</p>
+<p>[[Verification checks that the design is right; manufacturing test checks that each made unit matches the design. ~~ Verification design sahi hai ya nahi dekhta; manufacturing test har bane unit ko design se milata.]]</p>
+<div class="ex ana"><h4>[[Comparison: Proofreading a book ~~ Misaal: Kitaab ki proofreading]]</h4><p>[[Checking the manuscript is verification; checking each printed copy for smudges is test. ~~ Manuscript jaanchna verification; har chhapi copy mein dhabbe dekhna test.]]</p></div>
+{{Q:ten}}
+{{M:why}}
+</section>
+<section id="types">
+<h2>[[Types of testing ~~ Testing ke prakaar]]</h2>
+<p>[[Functional test checks behaviour. Structural test targets faults in the circuit structure. Parametric test measures voltages, currents and timing. Wafer test, package test and system test happen at different stages. ~~ Functional test kaam dekhta. Structural test circuit ke faults. Parametric voltage, current, timing naapta. Wafer, package aur system test alag stage par.]]</p>
+{{M:types}}
+</section>
+<section id="faults">
+<h2>[[Fault models and coverage ~~ Fault model aur coverage]]</h2>
+<p>[[A defect is physical; a fault model is its logical stand-in. Stuck-at, transition and bridging faults are common. Fault coverage is detected faults divided by all modelled faults. ~~ Defect physical hai; fault model uska logical roop. Stuck-at, transition, bridging aam. Fault coverage = pakde gaye / saare faults.]]</p>
+<div class="key">$$C=\frac{\text{detected}}{\text{total}},\qquad DL\approx 1-Y^{\,1-C}$$</div>
+<p>[[Yield Y is the fraction of good parts made. Defect level DL is the fraction of bad parts among those that pass. ~~ Yield Y: bane hue mein sahi ka hissa. Defect level DL: pass hue mein kharab ka hissa.]]</p>
+<div class="demo" id="d-dl"><h4>[[Escapes to the customer ~~ Customer tak kharab]]</h4><p class="hint">[[Change yield and coverage. ~~ Yield aur coverage badlo.]]</p><div class="body"></div></div>
+{{Q:cov}}
+{{M:faults}}
+</section>
+<section id="measure">
+<h2>[[Measurement basics ~~ Measurement ki buniyaad]]</h2>
+<p>[[Accuracy is closeness to the true value; precision is how close repeated readings are; resolution is the smallest change shown. Systematic error shifts all readings; random error scatters them and averaging reduces it. ~~ Accuracy asli value ke kitne paas; precision readings aapas mein kitni paas; resolution sabse chhota dikhne wala badlav. Systematic error sab ko khiskata; random error bikherta, average se ghatta.]]</p>
+<div class="demo" id="d-acc"><h4>[[Accurate or precise? ~~ Accurate ya precise?]]</h4><p class="hint">[[Set bias and spread of readings. ~~ Bias aur spread badlo.]]</p><div class="body"></div></div>
+{{M:measure}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[There are no past papers for this course, so questions follow the syllabus: coverage, defect level and measurement error. ~~ Is course ke purane paper nahi; sawaal syllabus se: coverage, defect level, measurement error.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

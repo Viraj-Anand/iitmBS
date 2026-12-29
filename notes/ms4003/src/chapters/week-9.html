@@ -1,0 +1,45 @@
+<!-- Own text and examples. -->
+<section id="types">
+<h2>[[Kinds of fraud and ways to find it ~~ Fraud ke prakar aur pakadne ke tareeke]]</h2>
+<p>[[Financial fraud includes card and payment fraud, identity theft, false loan applications, money laundering and cooked accounts. Frauds are rare compared with honest cases, and fraudsters change their methods. With labelled past cases we can train a supervised classifier. Without labels, or for new patterns, we look for anomalies, records unlike the rest. ~~ Financial fraud mein card aur payment fraud, identity chori, jhoothe loan application, money laundering aur phulaye hisaab aate hain. Sahi cases ke mukable fraud durlabh, aur tareeke badalte rehte hain. Label wale purane case hon to supervised classifier. Label na ho ya naya pattern ho to anomaly, baaki se alag record, dhoondho.]]</p>
+<p>[[In practice simple rules, supervised models and anomaly detection are used together, and flagged cases go to people for review. ~~ Asal mein saade rules, supervised model aur anomaly detection saath chalte hain, aur flag cases insaan jaanchte hain.]]</p>
+{{M:types}}
+</section>
+<section id="matrix">
+<h2>[[The confusion matrix ~~ Confusion matrix]]</h2>
+<p>[[With fraud as the positive class: a true positive is fraud flagged, a false positive is an honest case flagged, a false negative is fraud missed and a true negative is an honest case passed. Tables differ in whether the rows show actual or predicted classes, so read the labels first. ~~ Fraud ko positive maano: true positive pakda gaya fraud, false positive sahi case flag, false negative chhoota fraud, true negative sahi case pass. Table mein rows actual ya predicted kuch bhi ho sakti hain, pehle label padho.]]</p>
+<div class="ex ana"><h4>[[Comparison: a smoke alarm ~~ Misaal: smoke alarm]]</h4><p>[[An alarm that rings for toast is a false positive. One that sleeps through a fire is a false negative, and usually far costlier. ~~ Toast par bajne wala alarm false positive. Aag mein chup rehne wala false negative, aur aksar kahin mehnga.]]</p></div>
+<div class="demo" id="d-cm"><h4>[[Move the threshold ~~ Threshold hilao]]</h4><p class="hint">[[Lower it and see recall rise while precision falls. ~~ Neeche karo, recall badhta aur precision girta dekho.]]</p><div class="body"></div></div>
+{{M:matrix}}
+</section>
+<section id="metrics">
+<h2>[[Which score to trust ~~ Kaunsa score maanein]]</h2>
+<p>[[With 1% fraud, a model that flags nothing is 99% accurate and useless. Precision asks how many flagged cases are really fraud; recall asks how many frauds were caught. F1 is their harmonic mean. Prefer recall when a miss is costly, precision when a false alarm is costly. ~~ 1% fraud mein kuch flag na karne wala model 99% accurate aur bekaar. Precision: flag kiye mein kitne sach mein fraud; recall: kitne fraud pakde. F1 dono ka harmonic mean. Chhootna mehnga ho to recall, jhootha alarm mehnga ho to precision.]]</p>
+<div class="key">$$P=\frac{TP}{TP+FP},\quad R=\frac{TP}{TP+FN},\quad F_1=\frac{2PR}{P+R},\quad \text{accuracy}=\frac{TP+TN}{N}$$</div>
+{{Q:rare}}
+{{M:metrics}}
+</section>
+<section id="anomaly">
+<h2>[[Isolation forest ~~ Isolation forest]]</h2>
+<p>[[An isolation forest builds many random trees, each splitting on a random feature at a random value, until points stand alone. An unusual point gets separated after few splits; a typical point inside a crowd needs many. A short average path length therefore means a high anomaly score. It needs no labels and works with outliers present, since finding them is its purpose. ~~ Isolation forest kai random trees banata hai, har split random feature aur random value par, jab tak point akele na ho jayein. Anokha point kam splits mein alag, bheed wala aam point zyada splits mein. Chhota average path = bada anomaly score. Label nahi chahiye, aur outliers ka hona theek hai, unhe dhoondhna hi kaam hai.]]</p>
+<div class="demo" id="d-iso"><h4>[[How many cuts? ~~ Kitne cut?]]</h4><p class="hint">[[Compare a point far from the crowd with one inside it. ~~ Bheed se door aur bheed ke andar wale point compare karo.]]</p><div class="body"></div></div>
+{{M:anomaly}}
+</section>
+<section id="monitor">
+<h2>[[A model in production ~~ Production mein model]]</h2>
+<p>[[After release, track precision, recall, the share of cases flagged and how input data drift. Fraudsters adapt, so performance falls over time. A sudden jump in flagged cases may be a real attack or a broken data feed; investigate before changing anything. ~~ Release ke baad precision, recall, flag hone wala hissa aur input data ka drift dekho. Fraudster badalte hain, to performance girta hai. Achanak zyada flag asli hamla ho sakta hai ya kharab data feed; badalne se pehle jaancho.]]</p>
+{{M:monitor}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: true and false positives and negatives from a table, precision and recall, the metric that fits a business problem, how an isolation forest separates anomalies. ~~ Zyada poocha jata hai: table se TP, FP, FN, TN, precision aur recall, business problem ke liye sahi metric, isolation forest anomaly kaise alag karta hai.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

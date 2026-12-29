@@ -1,0 +1,43 @@
+<!-- Own text and examples. -->
+<section id="pv">
+<h2>[[Present and future value ~~ Present aur future value]]</h2>
+<p>[[Money can earn a return, so a rupee today beats a rupee next year. Multiply by $(1+r)$ for each year going forward; divide going back. For uneven cash flows, discount each one and add. ~~ Paisa return kamata hai, to aaj ka rupaya agle saal wale se behtar. Aage har saal $(1+r)$ se guna, peeche bhaag. Alag alag cash flow ho to har ek discount karke jodo.]]</p>
+<div class="key">$$FV=PV(1+r)^n,\qquad PV=\sum_t\frac{C_t}{(1+r)^t}$$</div>
+<div class="ex ana"><h4>[[Comparison: salary now or later ~~ Misaal: salary abhi ya baad]]</h4><p>[[The same salary paid a year late buys less, because you could have earned interest on it and prices may have risen. ~~ Saal bhar late mili salary kam khareedti hai, kyunki byaaj gaya aur daam shayad badh gaye.]]</p></div>
+{{M:pv}}
+</section>
+<section id="annuity">
+<h2>[[Annuities ~~ Annuity]]</h2>
+<p>[[An annuity is an equal payment for a fixed number of periods. In an ordinary annuity the first payment comes after one period; in an annuity due it comes today, which makes every payment one period earlier. ~~ Annuity = tay avadhi tak barabar payment. Ordinary mein pehla payment ek avadhi baad; annuity due mein aaj, to har payment ek avadhi pehle.]]</p>
+<div class="key">$$PV=\frac{C}{r}\left(1-(1+r)^{-n}\right),\qquad PV_{\text{due}}=PV\,(1+r),\qquad FV=\frac{C}{r}\left((1+r)^n-1\right)$$</div>
+<div class="demo" id="d-pv"><h4>[[Ordinary against due ~~ Ordinary banaam due]]</h4><p class="hint">[[See how much one period earlier is worth. ~~ Ek avadhi pehle milna kitne ka hai.]]</p><div class="body"></div></div>
+{{Q:due}}
+{{M:annuity}}
+</section>
+<section id="perpetuity">
+<h2>[[Perpetuities and growth ~~ Perpetuity aur growth]]</h2>
+<p>[[A perpetuity pays forever. With the first payment one period from now and growth $g$ smaller than $r$, its value is $C/(r-g)$. A growing stream that stops after $n$ years has its own formula. ~~ Perpetuity hamesha deti hai. Pehla payment ek avadhi baad aur growth $g$ jo $r$ se kam, value $C/(r-g)$. $n$ saal baad rukne wali badhti stream ka apna formula.]]</p>
+<div class="key">$$PV=\frac{C}{r},\qquad PV=\frac{C_1}{r-g},\qquad PV_{n}=\frac{C_1}{r-g}\left(1-\left(\tfrac{1+g}{1+r}\right)^{n}\right)$$</div>
+<p>[[Two identical perpetuities that start at different times differ only by discounting: the later one is worth less today. ~~ Alag samay se shuru do ek jaisi perpetuity mein farak sirf discounting ka: baad wali ki aaj value kam.]]</p>
+{{M:perpetuity}}
+</section>
+<section id="save">
+<h2>[[Saving for a target ~~ Target ke liye bachat]]</h2>
+<p>[[To find the equal amount to set aside, use the future value formula and solve for $C$. If saving starts today, divide also by $(1+r)$. ~~ Har saal kitna rakhein: future value formula se $C$ nikalo. Aaj se shuru ho to $(1+r)$ se bhi bhaag.]]</p>
+<div class="key">$$C=\frac{FV\cdot r}{(1+r)^n-1}\quad(\text{end of year}),\qquad C_{\text{start}}=\frac{C}{1+r}$$</div>
+<div class="demo" id="d-save"><h4>[[How much each year? ~~ Har saal kitna?]]</h4><p class="hint">[[Add years and watch the yearly amount shrink. ~~ Saal badhao aur saalana rakam ghat-te dekho.]]</p><div class="body"></div></div>
+{{M:save}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: present value of an annuity and annuity due, perpetuities and growing perpetuities, equal yearly saving, value of an uneven salary offer. ~~ Zyada poocha jata hai: annuity aur annuity due ki PV, perpetuity aur growing perpetuity, barabar saalana bachat, alag alag salary offer ki value.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

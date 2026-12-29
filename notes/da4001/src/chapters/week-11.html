@@ -1,0 +1,54 @@
+<section id="scale">
+<h2>MapReduce and Hadoop</h2>
+<p>[[When data is too large for one machine, split it across many. Hadoop stores files in blocks on many machines (HDFS), with copies for safety. MapReduce processes them: map emits key and value pairs, shuffle brings equal keys together, reduce combines them. ~~ Data ek machine mein na samaye to kai machines mein baanto. Hadoop files ko blocks mein kai machines par copies ke saath rakhta hai (HDFS). MapReduce: map key-value pairs nikalta hai, shuffle same keys ko saath laata hai, reduce jodta hai.]]</p>
+<div class="ex ana"><h4>[[Comparison: counting votes ~~ Misaal: vote ginna]]</h4><p>[[Each booth counts its own box (map). Slips for one candidate are collected together (shuffle). One officer adds them up (reduce). ~~ Har booth apna box ginta hai (map). Ek candidate ki sari ginti ek jagah aati hai (shuffle). Ek officer jodta hai (reduce).]]</p></div>
+<div class="demo" id="d-mapred"><h4>[[Count words the MapReduce way ~~ MapReduce tareeke se words gino]]</h4><div class="body"></div></div>
+{{M:mapred}}
+{{Q:mapred}}
+</section>
+
+<section id="spark">
+<h2>Spark</h2>
+<p>[[Spark keeps data in memory between steps, so repeated passes are much faster than writing to disk each time. Transformations such as filter and select are lazy: nothing runs until an action such as count or show. ~~ Spark steps ke beech data memory mein rakhta hai, isliye baar-baar ke pass har baar disk likhne se kaafi tez. filter aur select jaise transformations lazy hain: count ya show jaisi action tak kuch nahi chalta.]]</p>
+<pre>df = spark.read.csv("gs://bucket/sales.csv", header=True)
+big = df.filter(df.amount > 1000)     # lazy
+big.groupBy("city").count().show()    # runs now</pre>
+{{Q:lazy}}
+{{M:lazy}}
+</section>
+
+<section id="gcp">
+<h2>BigQuery and Vertex AI</h2>
+<p>[[BigQuery is a serverless warehouse queried with SQL. It stores columns separately, so selecting only the columns you need reads less data. Vertex AI trains, stores, deploys and monitors models. ~~ BigQuery serverless warehouse hai, SQL se query. Columns alag-alag rakhta hai, isliye sirf zaroori columns select karo to kam data padha jaata hai. Vertex AI models train, store, deploy aur monitor karta hai.]]</p>
+<pre>SELECT city, SUM(amount) AS total
+FROM shop.sales
+GROUP BY city</pre>
+</section>
+
+<section id="airflow">
+<h2>Airflow</h2>
+<p>[[Airflow runs a pipeline on a schedule. The pipeline is a DAG: tasks with arrows and no cycles. A task starts when the tasks before it succeed, and can be retried on failure. ~~ Airflow pipeline ko schedule par chalata hai. Pipeline ek DAG hai: arrows wale tasks, koi cycle nahi. Task pehle wale safal hone par shuru hota hai, fail hone par retry ho sakta hai.]]</p>
+<pre>extract &gt;&gt; clean &gt;&gt; [train, report] &gt;&gt; notify</pre>
+{{Q:dag}}
+</section>
+
+<section id="deploy">
+<h2>Deployment</h2>
+<p>[[To serve a model, wrap it in an API (for example FastAPI), pack code and libraries in a Docker image, and run it on a server or a managed endpoint. Load the model once at start, not on every request. Batch prediction suits nightly jobs, online prediction suits a waiting user. ~~ Model serve karne ke liye use API (jaise FastAPI) mein lapeto, code aur libraries Docker image mein pack karo, server ya managed endpoint par chalao. Model start par ek baar load karo, har request par nahi. Raat ke kaam ke liye batch prediction, intezaar karte user ke liye online.]]</p>
+<div class="demo" id="d-tool"><h4>[[Which tool does this job? ~~ Ye kaam kaunsa tool karega?]]</h4><div class="body"></div></div>
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[no past questions yet for this week; revise the MapReduce phases, lazy evaluation in Spark and what each cloud tool is for ~~ is week ke past sawaal abhi nahi; MapReduce phases, Spark ki lazy evaluation aur har cloud tool ka kaam dohrao]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

@@ -1,0 +1,39 @@
+<section id="dict">
+<h2>Dictionaries</h2>
+<p>[[A <b>dictionary</b> stores <b>key to value</b> pairs, such as <code>{"Asha": 82, "Ravi": 91}</code>. <code>D[k]</code> reads the value of key <code>k</code>, and <code>D[k] = v</code> adds the key or overwrites its value. Each key occurs once. Values may repeat. ~~ <b>Dictionary</b> <b>key se value</b> ke jode rakhti hai, jaise <code>{"Asha": 82, "Ravi": 91}</code>. <code>D[k]</code> key <code>k</code> ki value padhta hai, aur <code>D[k] = v</code> key jodta hai ya value badal deta hai. Har key ek hi baar. Values dohra sakti hain.]]</p>
+<div class="ex ana"><h4>[[Comparison: phone contacts ~~ Misaal: phone contacts]]</h4><p>[[You search by name and get the number. Saving the same name again replaces the number. ~~ Naam se khojte ho, number milta hai. Usi naam ko dobara save karo to number badal jaata hai.]]</p></div>
+{{Q:over}}
+{{M:dict}}
+</section>
+<section id="iskey">
+<h2>isKey and keys</h2>
+<p>[[Reading a key that does not exist is an error, so test with <code>isKey(D, k)</code> first. <code>keys(D)</code> gives the list of keys, and <code>length(keys(D))</code> is the number of distinct keys. ~~ Jo key nahi hai use padhna error hai, isliye pehle <code>isKey(D, k)</code> se jaancho. <code>keys(D)</code> keys ki list deta hai, aur <code>length(keys(D))</code> alag keys ki ginti.]]</p>
+<div class="demo" id="d-look"><h4>[[What does it return? ~~ Kya lautega?]]</h4><p class="hint">[[Type of lookup: pick a key and see each expression. ~~ Key chuno aur har expression ka natija dekho.]]</p><div class="body"></div></div>
+{{Q:missing}}
+{{M:iskey}}
+</section>
+<section id="patterns">
+<h2>Counting and summing by key</h2>
+<pre class="scroll" tabindex="0">D = {}
+foreach x in items {
+    if (isKey(D, x.city)) D[x.city] = D[x.city] + x.amount
+    else D[x.city] = x.amount
+}</pre>
+<p>[[One pass gives a total for every city at once. Use <code>1</code> instead of the amount to count. To find the best key, loop over <code>keys(D)</code> and keep the maximum. ~~ Ek hi pass mein har shehar ka total mil jaata hai. Ginne ke liye amount ki jagah <code>1</code> lo. Sabse badi key ke liye <code>keys(D)</code> par loop chala kar maximum rakho.]]</p>
+<div class="demo" id="d-dict"><h4>[[Watch a dictionary fill ~~ Dictionary bharte dekho]]</h4><p class="hint">[[Predict the dictionary after each step. ~~ Har step ke baad dictionary pehle khud socho.]]</p><div class="body"></div></div>
+{{Q:meaning}}
+{{M:patterns}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[the contents of a dictionary after pseudocode runs, and what that dictionary means. ~~ pseudocode ke baad dictionary mein kya hai, aur us dictionary ka matlab kya hai.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

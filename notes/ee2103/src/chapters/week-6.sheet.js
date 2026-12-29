@@ -1,0 +1,5 @@
+const mem={arch:"[[Blocks plus interconnect. ~~ Blocks aur interconnect.]]",
+ip:"[[Soft is code, firm is netlist, hard is layout. ~~ Soft code, firm netlist, hard layout.]]",
+system:"[[The unaccelerated part sets the limit. ~~ Bacha hissa seema.]]",
+integrate:"[[Address map and interrupts first. ~~ Pehle address map aur interrupts.]]"};
+module.exports={mem,sheet:[["SoC",[["SoC", "[[contents ~~ hisse]]", "=[[cores, memory, peripherals, interconnect ~~ cores, memory, peripherals, interconnect]]", "arch", "arch"], ["IP cores", "[[forms ~~ roop]]", "=[[soft, firm, hard ~~ soft, firm, hard]]", "ip", "ip"], ["Amdahl", "[[speedup]]", "1/((1-f)+f/s)", "system", "system"], ["Interrupt", "[[device to CPU ~~ device se CPU]]", "=[[no polling loop ~~ polling loop nahi]]", "integrate", "integrate"]]]],mistakes:["[[Expecting a 10 times accelerator to make the whole program 10 times faster. ~~ 10x accelerator se poora program 10x maanna.]]", "[[Two blocks given overlapping addresses. ~~ Do blocks ko overlap address dena.]]"]};

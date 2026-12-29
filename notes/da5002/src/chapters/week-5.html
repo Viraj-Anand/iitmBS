@@ -1,0 +1,51 @@
+<section id="latent">
+<h2>Latent variable models</h2>
+<p>[[We assume each observation x has a hidden cause z. First z is drawn from a prior p(z), then x from p(x given z). The likelihood sums or integrates over all z, which is usually impossible to compute for a deep decoder. ~~ Maante hain har observation x ka chhupa karan z hai. Pehle prior p(z) se z, phir p(x given z) se x. Likelihood saare z par jod ya integral hai, jo deep decoder ke liye aam taur par compute nahi hota.]]</p>
+<div class="key">$$p_\theta(x)=\int p(z)\,p_\theta(x|z)\,dz$$</div>
+<div class="ex ana"><h4>[[Comparison: guessing the kitchen ~~ Misaal: rasoi ka andaaza]]</h4><p>[[You see only the dish. The hidden cause is which recipe the cook chose. ~~ Tum sirf dish dekhte ho. Chhupa karan hai rasoiye ne kaunsi recipe chuni.]]</p></div>
+</section>
+
+<section id="elbo">
+<h2>The evidence lower bound</h2>
+<p>[[Bring in any distribution q(z) and use Jensen's inequality. ~~ Koi bhi distribution q(z) lao aur Jensen's inequality lagao.]]</p>
+<div class="key">$$\ln p_\theta(x)\ge \mathbb E_{q}\!\left[\ln\frac{p_\theta(x,z)}{q(z)}\right]=\text{ELBO}$$</div>
+<div class="key">$$\ln p_\theta(x)=\text{ELBO}+D_{KL}\big(q(z)\,\|\,p_\theta(z|x)\big)$$</div>
+<p>[[The ELBO depends on both $\theta$ and q. The gap to the true log likelihood is exactly that KL, so it closes when q is the true posterior. ~~ ELBO $\theta$ aur q dono par nirbhar hai. Sachche log likelihood se gap theek wahi KL hai, to q asli posterior ho to gap band.]]</p>
+{{M:elbo}}
+{{Q:elbo}}
+</section>
+
+<section id="gmm">
+<h2>Gaussian mixture models</h2>
+<div class="key">$$p(x)=\sum_{k=1}^{K}\pi_k\,\mathcal N(x;\mu_k,\sigma_k^2),\qquad \sum_k\pi_k=1$$</div>
+<p>[[Here z says which component produced x. The responsibility of component k is its share of the density at x. ~~ Yahan z batata hai x kis component se bana. Component k ki responsibility x par density mein uska hissa hai.]]</p>
+<div class="key">$$\gamma_k(x)=\frac{\pi_k\,\mathcal N(x;\mu_k,\sigma_k^2)}{\sum_j\pi_j\,\mathcal N(x;\mu_j,\sigma_j^2)}$$</div>
+<p>[[To count parameters in one dimension with K components: K means, K variances and K - 1 free weights. If the variances and weights are given and fixed, only the means remain. ~~ Ek dimension mein K components ke parameters: K means, K variances aur K - 1 free weights. Variances aur weights diye aur fixed hon to sirf means bache.]]</p>
+<div class="demo" id="d-resp"><h4>[[Who is responsible? ~~ Zimmedar kaun?]]</h4><p class="hint">[[Two components with standard deviation 1 at 0 and 4. ~~ Do components, std 1, 0 aur 4 par.]]</p><div class="body"></div></div>
+{{M:gmm}}
+{{Q:gmm}}
+</section>
+
+<section id="em">
+<h2>The EM algorithm</h2>
+<p>[[E step: fix the parameters and set q to the posterior, which for a mixture means computing responsibilities. M step: fix q and choose parameters that maximise the ELBO. ~~ E step: parameters fix karke q ko posterior rakho, mixture mein matlab responsibilities nikaalo. M step: q fix karke ELBO badhane wale parameters chuno.]]</p>
+<div class="key">$$N_k=\sum_i\gamma_{ik},\quad \pi_k=\frac{N_k}{n},\quad \mu_k=\frac{1}{N_k}\sum_i\gamma_{ik}x_i,\quad \sigma_k^2=\frac1{N_k}\sum_i\gamma_{ik}(x_i-\mu_k)^2$$</div>
+<p>[[The log likelihood never decreases from one iteration to the next. EM can still stop at a local maximum, so the start matters. ~~ Har iteration mein log likelihood kabhi ghatta nahi. Phir bhi EM local maximum par ruk sakta hai, isliye shuruaat maayne rakhti hai.]]</p>
+<div class="demo" id="d-em"><h4>[[One EM step at a time ~~ Ek-ek EM step]]</h4><p class="hint">[[Points 0, 1, 2, 7, 8, 9. Two means, equal weights, variance 1. ~~ Points 0, 1, 2, 7, 8, 9. Do means, barabar weights, variance 1.]]</p><div class="body"></div></div>
+{{M:em}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[E step responsibilities and M step updates by hand, the ELBO and its gap, and facts about EM ~~ haath se E step responsibilities aur M step updates, ELBO aur uska gap, aur EM ke facts]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

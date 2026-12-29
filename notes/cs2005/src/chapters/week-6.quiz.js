@@ -1,0 +1,32 @@
+const A=require('../algo.js');
+module.exports=({group,num,mcq,multiq,mc})=>{
+mc('iface','[[Why write List&lt;String&gt; a = new ArrayList&lt;&gt;(); and not ArrayList&lt;String&gt; a? ~~ ArrayList a ki jagah List a kyun likhein?]]',[
+ ['[[the rest of the code can switch to another List class easily ~~ baaki code aasaani se doosri List class par ja sake]]',1,'[[Right. ~~ Sahi.]]'],['[[ArrayList cannot be a variable type ~~ ArrayList variable type nahi ban sakta]]',0,'[[It can. ~~ Ban sakta hai.]]'],['[[List is faster ~~ List tez hai]]',0,'[[The object is the same. ~~ Object wahi hai.]]'],['[[it prevents all changes ~~ saare badlaav rokta hai]]',0,'[[The list stays modifiable. ~~ List badal sakti hai.]]']],
+ '[[What would you edit to change the class? ~~ Class badalne ko kya edit karoge?]]','[[Depend on the interface, choose the class once. ~~ Interface par nirbhar raho, class ek baar chuno.]]');
+mc('remove','[[List&lt;Integer&gt; a holds 10, 20, 30. After a.remove(1); it holds ~~ a mein 10, 20, 30. a.remove(1); ke baad?]]',[
+ ['10, 30',1,'[[remove(int) works on a position. ~~ remove(int) position par.]]'],['20, 30',0,'[[Positions start at 0. ~~ Position 0 se.]]'],['10, 20, 30',0,'[[It does not look for the value 1. ~~ Value 1 nahi dhoondta.]]'],['10, 20',0,'[[Position 1 is the middle one. ~~ Position 1 beech wala.]]']],
+ '[[An int argument means what? ~~ int argument ka matlab?]]','[[Position 1 holds 20. ~~ Position 1 par 20.]]');
+mc('tree','[[A TreeSet receives Meena, Asha, Ravi, Asha. It prints ~~ TreeSet mein Meena, Asha, Ravi, Asha. Kya print?]]',[
+ ['[Asha, Meena, Ravi]',1,'[[Sorted, no duplicates. ~~ Sorted, duplicate nahi.]]'],['[Meena, Asha, Ravi]',0,'[[That is LinkedHashSet. ~~ Ye LinkedHashSet hai.]]'],['[Asha, Asha, Meena, Ravi]',0,'[[A set drops repeats. ~~ Set dohraav hatata hai.]]'],['[Ravi, Meena, Asha]',0,'[[Natural order is ascending. ~~ Natural order chadhta hai.]]']],
+ '[[Tree means sorted. ~~ Tree matlab sorted.]]','[[TreeSet keeps elements in natural order. ~~ TreeSet natural order rakhta hai.]]');
+mc('deque','[[On an empty ArrayDeque: push(1), push(2), then pop(). The result is ~~ Khaali ArrayDeque: push(1), push(2), phir pop(). Kya milega?]]',[
+ ['2',1,'[[push and pop make a stack. ~~ push, pop stack banate hain.]]'],['1',0,'[[That would be a queue with offer and poll. ~~ Wo offer, poll wali queue hoti.]]'],['3',0,'[[pop returns one element. ~~ pop ek element deta hai.]]'],['null',0,'[[The deque is not empty. ~~ Deque khaali nahi.]]']],
+ '[[Stack or queue? ~~ Stack ya queue?]]','[[Last in, first out. ~~ Aakhri aaya, pehle gaya.]]');
+mc('put','[[m.put("a", 1); m.put("a", 5); What are m.size() and m.get("a")? ~~ m.put("a", 1); m.put("a", 5); size aur get("a")?]]',[
+ ['1, 5',1,'[[The key is replaced, not repeated. ~~ Key dohraati nahi, value badalti hai.]]'],['2, 5',0,'[[Keys are unique. ~~ Keys anokhi.]]'],['1, 1',0,'[[put overwrites. ~~ put overwrite karta hai.]]'],['1, 6',0,'[[put does not add values. ~~ put jodta nahi.]]']],
+ '[[Can a key appear twice? ~~ Key do baar aa sakti hai?]]','[[The second put overwrites the first. ~~ Doosra put pehle ko badal deta hai.]]');
+mc('merge','[[m holds x = 3. After m.merge("x", 4, Integer::sum); and m.merge("y", 4, Integer::sum); it holds ~~ m mein x = 3. Dono merge ke baad?]]',[
+ ['x = 7, y = 4',1,'[[Present keys are combined, absent keys take the value. ~~ Maujood key judti hai, gayab ko value milti hai.]]'],['x = 4, y = 4',0,'[[merge combines the old value. ~~ merge purani value jodta hai.]]'],['x = 7, y = 8',0,'[[y had nothing to add to. ~~ y mein jodne ko kuch nahi.]]'],['[[x = 7 and an exception for y ~~ x = 7, y par exception]]',0,'[[A missing key is fine. ~~ Gayab key theek hai.]]']],
+ '[[Is the key there already? ~~ Key pehle se hai?]]','[[x becomes 3 + 4, y becomes 4. ~~ x = 3 + 4, y = 4.]]');
+group('[[Trace the collections ~~ Collections trace karo]]');
+num('Set size','sets',[[[4,7,4,9,7]],[[1,1,1,2]],[[6,3,8,3,6,5]]],a=>({q:`<p>[[The values ${a.join(', ')} are added one by one to a HashSet. What is size()? ~~ ${a.join(', ')} ek-ek karke HashSet mein. size() kitna?]]</p>`,a:new Set(a).size,w:[[a.length,'[[Duplicates are dropped. ~~ Duplicate hat jaate hain.]]']],h:'[[Count the distinct values. ~~ Alag values gino.]]',s:`<p>${new Set(a).size}.</p>`}));
+num('Frequency map','maps',[['b a b c b a','b'],['x y x x z','x'],['m n o n m n','n']],(s,k)=>{const f=A.freq(s.split(' '));return{q:`<p>[[Each word of "${s}" is counted with merge(word, 1, Integer::sum). What is the value of ${k}? ~~ "${s}" ka har shabd merge se gina. ${k} ki value?]]</p>`,a:f[k],w:[[Object.keys(f).length,'[[That is the number of keys. ~~ Ye keys ki ginti hai.]]'],[1,'[[Repeats add up. ~~ Dohraav judte hain.]]']],h:'[[Count how often it appears. ~~ Kitni baar aaya gino.]]',s:`<p>${f[k]}.</p>`}});
+num('Priority queue','sets',[[[9,4,7,2]],[[15,30,11]],[[6,8,3,5]]],a=>{const s=[...a].sort((x,y)=>x-y);return{q:`<p>[[${a.join(', ')} are offered to a PriorityQueue of Integer. What does the second poll() return? ~~ ${a.join(', ')} PriorityQueue mein. Doosra poll() kya dega?]]</p>`,a:s[1],w:[[a[1],'[[It is not first in, first out. ~~ FIFO nahi hai.]]'],[s[0],'[[That was the first poll. ~~ Wo pehla poll tha.]]']],h:'[[Smallest first. ~~ Chhota pehle.]]',s:`<p>${s.join(', ')}: ${s[1]}.</p>`}});
+group('[[Understand ~~ Samjho]]');
+multiq('Which order is promised','sets','[[Which classes promise a predictable iteration order? ~~ Kaunsi classes pakka iteration kram deti hain?]]',[
+ ['ArrayList',1],['LinkedHashMap',1],['TreeSet',1],['HashSet',0]],
+ '[[Which one only hashes? ~~ Kaun sirf hash karta hai?]]','[[HashSet and HashMap promise no order. ~~ HashSet, HashMap koi kram nahi dete.]]');
+mcq('Changing while looping','lists','[[Calling list.remove(x) inside for (var x : list) on an ArrayList usually causes ~~ ArrayList par for-each ke andar list.remove(x) se aam taur par kya hota hai?]]',[
+ ['ConcurrentModificationException',1,'[[The hidden iterator notices the change. ~~ Chhupa iterator badlaav pakad leta hai.]]'],['[[a compile error ~~ compile error]]',0,'[[The compiler allows it. ~~ Compiler rokta nahi.]]'],['[[a clean removal every time ~~ har baar saaf removal]]',0,'[[Use iterator.remove for that. ~~ Uske liye iterator.remove.]]'],['NullPointerException',0,'[[No null is involved. ~~ Null ka koi lena dena nahi.]]']],
+ '[[for-each uses an iterator. ~~ for-each iterator use karta hai.]]','[[Modify through the iterator or use removeIf. ~~ Iterator se badlo ya removeIf.]]');
+};

@@ -1,0 +1,53 @@
+<section id="history">
+<h2>From n-grams to foundation models</h2>
+<p>[[NLP moved from counting n-grams, to neural models with word vectors, to recurrent networks, to transformers pretrained once and adapted to many tasks. The shift is from one model per task to one large model plus a small amount of adaptation. ~~ NLP n-gram ginne se, word vectors wale neural models, phir recurrent networks, phir ek baar pretrain hokar kai kaamon mein dhalne wale transformers tak aaya. Badlaav: har kaam ka alag model se ek bada model aur thodi si adaptation tak.]]</p>
+<div class="ex ana"><h4>[[Comparison: a trained graduate ~~ Misaal: padha-likha graduate]]</h4><p>[[Hiring someone educated and giving a short training is cheaper than raising a specialist from childhood. ~~ Padhe-likhe ko chhoti training dena bachpan se specialist banane se sasta hai.]]</p></div>
+</section>
+
+<section id="hf">
+<h2>The Hugging Face pieces</h2>
+<div class="scroll"><table><thead><tr><th>Library</th><th>[[Job ~~ Kaam]]</th></tr></thead><tbody>
+<tr><td>datasets</td><td>[[load and process data ~~ data load aur process]]</td></tr>
+<tr><td>tokenizers</td><td>[[build fast tokenizers from scratch ~~ shuru se tez tokenizer]]</td></tr>
+<tr><td>transformers</td><td>[[models, tokenizers, Trainer ~~ models, tokenizers, Trainer]]</td></tr>
+<tr><td>evaluate</td><td>[[metrics ~~ metrics]]</td></tr>
+<tr><td>peft</td><td>LoRA</td></tr></tbody></table></div>
+<p>[[The Auto classes pick the right architecture from a checkpoint name: AutoTokenizer, AutoModel for the bare encoder, and AutoModelFor... classes that add a task head. ~~ Auto classes checkpoint naam se sahi architecture chunti hain: AutoTokenizer, sirf encoder ke liye AutoModel, aur AutoModelFor... jo task head jodti hain.]]</p>
+{{M:hf}}
+{{Q:hf}}
+</section>
+
+<section id="datasets">
+<h2>Loading datasets</h2>
+<pre>from datasets import load_dataset
+ds = load_dataset("imdb", split="train")            # downloads, memory mapped
+big = load_dataset("name", split="train", streaming=True)
+for row in big.take(3): ...                          # nothing fully downloaded
+ds = ds.map(lambda b: tok(b["text"], truncation=True), batched=True)</pre>
+<p>[[A normal dataset is stored on disk in Arrow format and memory mapped, so it can be larger than RAM. With streaming=True you get an iterable that reads examples as needed: no full download, but no random indexing and no len. map with batched=True processes many rows at once, much faster. ~~ Saada dataset disk par Arrow format mein memory mapped hota hai, to RAM se bada ho sakta hai. streaming=True se iterable milta hai jo zaroorat par examples padhta hai: poora download nahi, par random index aur len nahi. map batched=True kai rows ek saath, kaafi tez.]]</p>
+<div class="demo" id="d-stream"><h4>[[Stream or load? ~~ Stream karein ya load?]]</h4><div class="body"></div></div>
+{{M:datasets}}
+</section>
+
+<section id="params">
+<h2>Counting model size</h2>
+<p>[[Token embeddings: vocabulary times d. Each layer's query, key and value matrices together: 3 times d squared without bias (all heads together), the output matrix another d squared, and the feed forward block d to 4d to d, about 8 d squared. ~~ Token embeddings: vocabulary guna d. Har layer ke query, key, value saath: bina bias 3 guna d ka square (saare heads), output matrix aur d ka square, feed forward d se 4d se d, lagbhag 8 d ka square.]]</p>
+<div class="demo" id="d-model"><h4>[[Count transformer parameters ~~ Transformer ke parameters gino]]</h4><div class="body"></div></div>
+{{M:params}}
+{{Q:params}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[parameter counts of embeddings and attention, dataset loading arguments and how NLP models evolved ~~ embeddings aur attention ke parameters, dataset loading ke arguments aur NLP models ka vikas]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

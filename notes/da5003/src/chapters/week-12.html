@@ -1,0 +1,46 @@
+<section id="approx">
+<h2>Approximate differential privacy</h2>
+<div class="key">$$P[M(D)\in S]\le e^{\epsilon}P[M(D')\in S]+\delta$$</div>
+<p>[[$(\epsilon,\delta)$ privacy allows the guarantee to fail with a small extra probability $\delta$, which should be much smaller than 1 over the number of people. With $\delta=0$ it is pure differential privacy. ~~ $(\epsilon,\delta)$ privacy guarantee ko chhoti extra probability $\delta$ se tootne deti hai, jo logon ki sankhya ke 1/n se kaafi chhoti honi chahiye. $\delta=0$ par pure differential privacy.]]</p>
+<div class="ex ana"><h4>[[Comparison: a rare leak ~~ Misaal: durlabh leak]]</h4><p>[[A lock that is good except once in a billion tries. Releasing one random person's record with probability delta also satisfies the definition, so delta must be tiny. ~~ Aisa taala jo arab mein ek baar hi fail ho. Delta probability se kisi ek ka record kholna bhi definition maanta hai, isliye delta bahut chhota.]]</p></div>
+{{M:approx}}
+{{Q:approx}}
+</section>
+
+<section id="gauss">
+<h2>The Gaussian mechanism</h2>
+<p>[[Adding Gaussian noise gives $(\epsilon,\delta)$ privacy. With $L_2$ sensitivity $\Delta_2$ and $\epsilon\lt1$, a standard deviation $\sigma\ge\Delta_2\sqrt{2\ln(1.25/\delta)}/\epsilon$ is enough. For many numbers at once this needs less noise than Laplace. ~~ Gaussian noise jodne se $(\epsilon,\delta)$ privacy. $L_2$ sensitivity $\Delta_2$ aur $\epsilon\lt1$ par standard deviation $\sigma\ge\Delta_2\sqrt{2\ln(1.25/\delta)}/\epsilon$ kaafi. Kai numbers ek saath hon to Laplace se kam noise.]]</p>
+{{M:gauss}}
+</section>
+
+<section id="exponential">
+<h2>The exponential mechanism</h2>
+<p>[[When the answer is a choice, such as the most popular item, adding noise to the answer makes no sense. Give every option r a utility $u(D,r)$ with sensitivity $\Delta u$, and pick r with probability: ~~ Jab jawab ek chunaav ho, jaise sabse popular item, to jawab mein noise ka matlab nahi. Har option r ko sensitivity $\Delta u$ wali utility $u(D,r)$ do aur r ko is probability se chuno:]]</p>
+<div class="key">$$P(r)\propto\exp\!\left(\frac{\epsilon\,u(D,r)}{2\Delta u}\right)$$</div>
+<p>[[Better options are exponentially more likely, and the choice is $\epsilon$ private. ~~ Behtar options exponentially zyada sambhav, aur chunaav $\epsilon$ private.]]</p>
+<div class="demo" id="d-exp"><h4>[[Vote privately ~~ Private vote]]</h4><p class="hint">[[Votes: A 30, B 27, C 10. Utility is the vote count, sensitivity 1. ~~ Votes: A 30, B 27, C 10. Utility vote count, sensitivity 1.]]</p><div class="body"></div></div>
+{{M:exponential}}
+{{Q:exponential}}
+</section>
+
+<section id="compose">
+<h2>Composition</h2>
+<p>[[Each release spends privacy. Running mechanisms with $(\epsilon_i,\delta_i)$ on the same data gives at most $(\sum\epsilon_i,\sum\delta_i)$. This running total is the privacy budget. Advanced composition gives roughly $\sqrt k$ growth for many small releases. ~~ Har release privacy kharch karta hai. Same data par $(\epsilon_i,\delta_i)$ wale mechanisms zyada se zyada $(\sum\epsilon_i,\sum\delta_i)$. Yahi privacy budget hai. Advanced composition kai chhote releases par lagbhag $\sqrt k$ se badhta hai.]]</p>
+<div class="demo" id="d-compose"><h4>[[Add up the budget ~~ Budget jodo]]</h4><div class="body"></div></div>
+{{M:compose}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[little has been asked from this week: one numerical on the material, so know the definition, the exponential mechanism probabilities and composition ~~ is week se kam poocha gaya hai: ek numerical, to definition, exponential mechanism ki probabilities aur composition pakke rakho]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

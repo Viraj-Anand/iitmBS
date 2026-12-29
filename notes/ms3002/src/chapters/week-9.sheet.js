@@ -1,0 +1,2 @@
+const mem={celeb:'[[Known, trusted, and fitting. ~~ Mashhoor, bharosemand, aur fit.]]'};
+module.exports={mem,sheet:[['Brand applications',[['Corporate brand','[[company name ~~ company ka naam]]','=[[trust, quality, responsibility ~~ bharosa, quality, zimmedari]]','[[Several audiences. ~~ Kai audiences.]]','corporate'],['Celebrity','[[endorser ~~ endorser]]','=[[familiarity, liking, fit ~~ familiarity, pasand, fit]]','celeb','celebrity']]]],mistakes:['[[Choosing a celebrity on fame alone. ~~ Sirf fame par celebrity chunna.]]']};

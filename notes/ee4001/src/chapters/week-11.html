@@ -1,0 +1,38 @@
+<!-- Own text and examples. -->
+<section id="selfatt">
+<h2>[[Self attention ~~ Self attention]]</h2>
+<p>[[Each position makes a query, a key and a value by multiplying with weight matrices that are shared across all positions. A query is compared with every key; the softmax of the scores weights the values. All positions are computed at once, so order must be added by a position encoding. ~~ Har position shared weight matrices se guna karke query, key aur value banati hai. Query har key se milai jaati hai; scores ka softmax values ko weight deta hai. Saari positions ek saath banti hain, isliye kram position encoding se jodna padta hai.]]</p>
+<div class="key">$$\mathrm{Attention}(Q,K,V)=\mathrm{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right)V$$</div>
+<p>[[Cross attention takes queries from the decoder and keys and values from the encoder: that is how source information reaches the output. Multi head attention runs several of these side by side. ~~ Cross attention mein queries decoder se, keys aur values encoder se: isi se source ki jaankari output tak pahunchti hai. Multi head attention aise kai saath chalata hai.]]</p>
+<div class="ex ana"><h4>[[Comparison: a library search ~~ Misaal: library search]]</h4><p>[[Your question is the query, book titles are keys, and the contents you take home are values, mostly from the best matching titles. ~~ Tumhara sawaal query, kitaab ke title keys, aur ghar le jaane wala saamaan values, zyada best match se.]]</p></div>
+<div class="demo" id="d-qkv"><h4>[[One query over two keys ~~ Do keys par ek query]]</h4><p class="hint">[[Keys are (1,0) and (0,1); values 10 and 20. Move the query. ~~ Keys (1,0) aur (0,1); values 10 aur 20. Query badlo.]]</p><div class="body"></div></div>
+{{M:qkv}}
+</section>
+<section id="ssl">
+<h2>[[Self supervised learning for speech ~~ Speech ke liye self supervised learning]]</h2>
+<p>[[Labelled audio is scarce, unlabelled audio is plentiful. Pretrain on unlabelled audio, then fine tune on the small labelled set. Predicting the very next 10 ms frame is too easy because neighbouring frames are highly correlated, so tasks mask or look further ahead. ~~ Label wala audio kam, bina label wala bahut. Pehle bina label par pretrain karo, phir chhote label set par fine tune. Bilkul agla 10 ms frame batana bahut aasaan hai kyunki paas ke frames milte julte hain, isliye task mask karte ya door dekhte hain.]]</p>
+<p>[[wav2vec 1.0 predicts future latents from past context (causal, contrastive). wav2vec 2.0 masks stretches of latents, uses a bidirectional Transformer and an online quantizer to make targets. HuBERT masks too, but its targets come from offline k-means cluster ids, refined in rounds. For recognition a linear layer is added and trained with CTC loss. The SUPERB benchmark tests one such model across many speech tasks. ~~ wav2vec 1.0 ateet context se aage ke latents batata hai (causal, contrastive). wav2vec 2.0 latents ke tukde mask karta, bidirectional Transformer aur online quantizer se target banata hai. HuBERT bhi mask karta hai par target offline k-means cluster id se, kai round mein behtar. Recognition ke liye linear layer jodkar CTC loss se train karte hain. SUPERB benchmark aise ek model ko kai speech tasks par jaanchta hai.]]</p>
+{{Q:hubert}}
+{{M:ssl}}
+</section>
+<section id="tokens">
+<h2>[[Speech tokens, codecs and SpeechLLMs ~~ Speech token, codec aur SpeechLLM]]</h2>
+<p>[[To use speech in a language model, frames become tokens. k-means on features gives phonetic tokens; a sound held for 70 to 100 ms repeats the same id, so repeats are removed (deduplication). A small codebook gives short, coarse sequences; a large one keeps more detail, including speaker traits, at more bits. ~~ Speech ko language model mein lane ko frames token bante hain. Features par k-means phonetic token deta hai; 70 se 100 ms chalne wali awaaz wahi id dohrati hai, to dohraav hataate hain (deduplication). Chhota codebook chhota aur mota sequence; bada zyada baarikiyan, speaker ke gun bhi, zyada bits par.]]</p>
+<p>[[Neural codecs encode audio and quantize it with residual VQ: one codeword per RVQ layer per frame, chosen as the nearest entry. Predicting all layers one after another gives layers times frame rate times seconds tokens. Older CELP coders send filter parameters plus the index of a stored excitation that best matches the residual. ~~ Neural codec audio encode karke residual VQ se quantize karta hai: har frame par har RVQ layer ka ek codeword, sabse paas wala. Saari layers ek ke baad ek batane par tokens = layers guna frame rate guna seconds. Purane CELP coder filter parameters aur residual se sabse mel khaane wale stored excitation ka index bhejte hain.]]</p>
+<p>[[SpeechGPT turns speech into discrete units (HuBERT ids) and lets one language model read and write them with text. SLAM-ASR keeps continuous features from a frozen speech encoder and passes them through a small trained adapter into a frozen LLM. Plain transcription loses speaker identity and emotion. ~~ SpeechGPT speech ko discrete units (HuBERT id) banata hai aur ek language model unhe text ke saath padhta likhta hai. SLAM-ASR frozen speech encoder ke continuous features ko chhote trained adapter se frozen LLM mein bhejta hai. Sirf transcript mein speaker ki pehchaan aur bhavna kho jaati hai.]]</p>
+<div class="demo" id="d-rate"><h4>[[Token and bit budget ~~ Token aur bit budget]]</h4><p class="hint">[[Change codebooks, size and duration. ~~ Codebook, size aur samay badlo.]]</p><div class="body"></div></div>
+{{M:tok}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: query key value computation, what is shared across positions, HuBERT against wav2vec 2.0, why next frame prediction is trivial, fine tuning loss, RVQ codeword counts and token sequence length. ~~ Zyada poocha jata hai: query key value hisaab, positions mein kya shared, HuBERT banaam wav2vec 2.0, agla frame batana aasaan kyun, fine tuning loss, RVQ codeword aur token length.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

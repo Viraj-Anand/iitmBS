@@ -1,0 +1,57 @@
+<section id="poly">
+<h2>Reading and building polynomials</h2>
+<p>[[A polynomial is a sum of terms $a_kx^k$ with whole-number powers $k$. The degree is the highest power with a non-zero coefficient, and that coefficient is the leading coefficient. $\sqrt x$ and $1/x$ are not allowed. ~~ Polynomial, $a_kx^k$ terms ka jod hai jahan power $k$ poorn sankhya ho. Degree sabse badi power hai jiska coefficient zero nahi, aur wahi leading coefficient hai. $\sqrt x$ aur $1/x$ allowed nahi.]]</p>
+<p>[[Adding keeps the degree at most the larger one. Multiplying adds the degrees. $p(0)$ is the constant term and $p(1)$ is the sum of all coefficients. ~~ Jodne par degree badi wali se zyada nahi hoti. Guna karne par degrees judti hain. $p(0)$ constant term hai aur $p(1)$ saare coefficients ka jod.]]</p>
+<p>[[To build a polynomial from known zeros $r_1,\dots,r_n$, write one factor for each and fix the constant $a$ with one more point. ~~ Pata zeros $r_1,\dots,r_n$ se polynomial banane ke liye har zero ka ek factor likho aur ek aur point se constant $a$ nikaalo.]]</p>
+<div class="key">$$p(x)=a\,(x-r_1)(x-r_2)\cdots(x-r_n)$$</div>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[Zeros 1 and 3, and $p(0)=6$. So $p(x)=a(x-1)(x-3)$ and $p(0)=3a=6$ gives $a=2$. ~~ Zeros 1 aur 3, aur $p(0)=6$. To $p(x)=a(x-1)(x-3)$, $p(0)=3a=6$ se $a=2$.]]</p></div>
+{{Q:build}}
+{{M:poly}}
+</section>
+<section id="divide">
+<h2>Division and the remainder</h2>
+<p>[[Divide like long division of numbers: match the leading terms, multiply, subtract, repeat until what is left has a smaller degree than the divisor. ~~ Numbers ke long division ki tarah: leading terms milao, guna karo, ghatao, aur tab tak dohrao jab tak bache hue ki degree divisor se chhoti na ho.]]</p>
+<div class="key">$$p(x)=d(x)\,q(x)+r(x),\qquad \deg r\lt\deg d$$</div>
+<p>[[Remainder theorem: dividing by $x-c$ leaves $p(c)$. So $x-c$ is a factor exactly when $p(c)=0$. ~~ Remainder theorem: $x-c$ se bhaag par $p(c)$ bachta hai. To $x-c$ factor tabhi hai jab $p(c)=0$.]]</p>
+<div class="demo" id="d-div"><h4>[[Long division, step by step ~~ Long division, kadam kadam]]</h4><p class="hint">[[Pick a problem and take one step at a time. ~~ Sawaal chuno aur ek-ek step lo.]]</p><div class="body"></div></div>
+{{Q:rem}}
+{{M:divide}}
+</section>
+<section id="zeros">
+<h2>Zeros, multiplicity and turning points</h2>
+<p>[[If $(x-r)^m$ is the highest power of that factor, $r$ is a zero of multiplicity $m$. It decides what the graph does at $x=r$: ~~ Agar factor ki sabse badi power $(x-r)^m$ hai, to $r$ multiplicity $m$ wala zero hai. Wahi tay karta hai ki graph $x=r$ par kya karega:]]</p>
+<div class="scroll"><table><thead><tr><th>[[Multiplicity ~~ Multiplicity]]</th><th>[[At the zero ~~ Zero par]]</th></tr></thead><tbody>
+<tr><td>1</td><td>[[crosses the axis almost straight ~~ axis ko lagbhag seedha paar karta hai]]</td></tr>
+<tr><td>[[even ~~ even]]</td><td>[[touches and turns back ~~ chhookar wapas mud jaata hai]]</td></tr>
+<tr><td>[[odd, 3 or more ~~ odd, 3 ya zyada]]</td><td>[[crosses but flattens first ~~ pehle chapta hokar paar karta hai]]</td></tr></tbody></table></div>
+<p>[[A polynomial of degree $n$ has at most $n$ real zeros and at most $n-1$ turning points. Complex zeros and repeated zeros are why the count can be smaller. ~~ Degree $n$ polynomial ke zyada se zyada $n$ real zeros aur $n-1$ turning points hote hain. Ginti kam ho sakti hai.]]</p>
+<div class="demo" id="d-roots"><h4>[[Zeros and multiplicity ~~ Zeros aur multiplicity]]</h4><p class="hint">[[Change the three zeros' multiplicities and watch the graph at each one. ~~ Teeno zeros ki multiplicity badlo aur har zero par graph dekho.]]</p><div class="body"></div></div>
+{{Q:mult}}
+{{M:zeros}}
+</section>
+<section id="ends">
+<h2>End behaviour and reading a graph</h2>
+<p>[[Far from the origin only the leading term matters. ~~ Origin se door sirf leading term maayne rakhta hai.]]</p>
+<div class="scroll"><table><thead><tr><th>[[Degree ~~ Degree]]</th><th>[[Leading coefficient ~~ Leading coefficient]]</th><th>[[Left end, right end ~~ Baayan sira, daayan sira]]</th></tr></thead><tbody>
+<tr><td>even</td><td>[[positive ~~ positive]]</td><td>[[up, up ~~ upar, upar]]</td></tr>
+<tr><td>even</td><td>[[negative ~~ negative]]</td><td>[[down, down ~~ neeche, neeche]]</td></tr>
+<tr><td>odd</td><td>[[positive ~~ positive]]</td><td>[[down, up ~~ neeche, upar]]</td></tr>
+<tr><td>odd</td><td>[[negative ~~ negative]]</td><td>[[up, down ~~ upar, neeche]]</td></tr></tbody></table></div>
+<div class="ex ana"><h4>[[Comparison: the two ends of a road ~~ Misaal: sadak ke do sire]]</h4><p>[[The bends in the middle may be many, but from very far you only see where the road goes off at each end. ~~ Beech mein mod kitne bhi hon, bahut door se sirf ye dikhta hai ki sadak har sire par kidhar jaati hai.]]</p></div>
+<p>[[To recognise a graph: read the ends (parity and sign), count the zeros and how each behaves, then check the y-intercept. ~~ Graph pehchanne ke liye: sire padho (parity aur sign), zeros aur unka bartaav gino, phir y-intercept check karo.]]</p>
+{{Q:ends}}
+{{M:ends}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[reading and building polynomials from a graph, table or story, most of all; then zeros, multiplicity, turning points and end behaviour. ~~ sabse zyada graph, table ya kahani se polynomial padhna aur banana; phir zeros, multiplicity, turning points aur end behaviour.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

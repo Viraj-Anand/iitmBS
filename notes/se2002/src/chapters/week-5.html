@@ -1,0 +1,56 @@
+<!-- Own text and examples. -->
+<section id="regression">
+<h2>[[Correlation and regression ~~ Correlation aur regression]]</h2>
+<p>[[Correlation, from −1 to 1, measures how closely two numbers follow a straight line. Regression fits that line: the slope is the change in y for one unit of x. R squared is the share of the variation in y that the model explains. Excel has CORREL, SLOPE and a Data Analysis regression tool. ~~ Correlation, −1 se 1, batata hai do number seedhi line par kitna chalte hain. Regression wo line fit karta hai: slope matlab x ek unit badhe to y kitna badle. R squared y ke badlav ka wo hissa hai jo model samjhata hai. Excel mein CORREL, SLOPE aur Data Analysis ka regression tool hai.]]</p>
+<div class="key">$$\hat y=a+bx,\qquad R^2=1-\frac{\sum(y-\hat y)^2}{\sum(y-\bar y)^2}$$</div>
+<p>[[Correlation is not causation, and one odd point can move both the slope and the correlation a lot. ~~ Correlation wajah nahi batata, aur ek ajeeb point slope aur correlation dono ko bahut khiska sakta hai.]]</p>
+<div class="demo" id="d-reg"><h4>[[Fit a line ~~ Line fit karo]]</h4><p class="hint">[[Move slope and intercept and lower the squared error. ~~ Slope aur intercept badlo, squared error ghatao.]]</p><div class="body"></div></div>
+{{Q:r2}}
+{{M:reg}}
+</section>
+
+<section id="cluster">
+<h2>[[Clustering and classification ~~ Clustering aur classification]]</h2>
+<p>[[Clustering groups unlabelled rows; K-means needs the number of clusters and depends on its starting centres, so several starts help. Classification learns from labelled rows; a decision tree asks one question at a time. Scale features before distance based methods. ~~ Clustering bina label wali rows ko group karta hai; K-means ko cluster ki ginti chahiye aur shuruati centre par nirbhar hai, isliye kai start madad karte hain. Classification label wali rows se seekhta hai; decision tree ek baar mein ek sawaal poochhta hai. Distance wale method se pehle features scale karo.]]</p>
+{{Q:kmeans}}
+</section>
+
+<section id="time">
+<h2>[[Time series ~~ Time series]]</h2>
+<p>[[Data ordered in time has trend, season and noise. A moving average smooths. ARIMA combines past values (AR), differencing to remove trend (I) and past errors (MA). Evaluate on a later period, never on randomly shuffled rows. ~~ Samay ke kram wale data mein trend, season aur shor hota hai. Moving average smooth karta hai. ARIMA pichhli values (AR), trend hatane ko differencing (I) aur pichhli galtiyan (MA) jodta hai. Baad ke period par parkho, shuffle ki hui rows par kabhi nahi.]]</p>
+{{Q:future}}
+{{M:time}}
+</section>
+
+<section id="network">
+<h2>[[Networks and geography ~~ Network aur geography]]</h2>
+<p>[[A network has nodes and edges. Degree centrality counts a node’s direct links; betweenness counts how often it lies on shortest paths between others; closeness is how near it is to everyone. ~~ Network mein node aur edge hote hain. Degree centrality node ke seedhe link ginta hai; betweenness ye ki wo doosron ke beech ke sabse chhote raaste par kitni baar aata hai; closeness ki wo sabke kitna paas hai.]]</p>
+<p>[[Geographic data carries latitude and longitude. A GIS stores, analyses and maps it. For distance on the globe use the haversine or a geodesic formula, not plain subtraction of degrees. Libraries such as geopandas and folium help. ~~ Geographic data mein latitude aur longitude hote hain. GIS unhe rakhta, analyse aur map karta hai. Globe par doori ke liye haversine ya geodesic formula lo, degree ko seedha ghatao mat. geopandas aur folium madad karte hain.]]</p>
+{{Q:central}}
+{{M:network}}
+</section>
+
+<section id="llm">
+<h2>[[Language models in analysis ~~ Analysis mein language model]]</h2>
+<p>[[A good prompt states the task, the context, the constraints and the output format, and gives examples when useful. Vague requests get vague answers. Ask for structured output such as JSON and validate it. ~~ Achha prompt kaam, sandarbh, shartein aur output format batata hai, aur zaroorat ho to udaharan deta hai. Dhundhla sawaal, dhundhla jawab. JSON jaisa structured output maango aur jaancho.]]</p>
+<p>[[An embedding is a list of numbers for a text; similar meanings lie close, measured by cosine similarity. Retrieval augmented generation (RAG) splits documents into chunks, embeds them, finds the closest chunks for a question and gives them to the model as context. An agent lets the model choose tools and act in steps; limit what its tools can do and check its actions. ~~ Embedding text ke liye numbers ki list hai; milte julte arth paas hote hain, jise cosine similarity se naapte hain. RAG documents ko chunk karta, embed karta, sawaal ke sabse paas wale chunk dhoondta aur model ko context dete hain. Agent model ko tool chunkar step mein kaam karne deta hai; tools ki seema rakho aur kaam jaancho.]]</p>
+<div class="key">$$\cos\theta=\frac{a\cdot b}{\|a\|\,\|b\|}$$</div>
+<div class="demo" id="d-sim"><h4>[[Cosine similarity ~~ Cosine similarity]]</h4><p class="hint">[[Turn one vector and watch the score. ~~ Ek vector ghumao aur score dekho.]]</p><div class="body"></div></div>
+{{Q:rag}}
+{{M:llm}}
+</section>
+
+<section id="cheat">
+<h2>[[Cheat sheet ~~ Cheat sheet]]</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>[[Self-check ~~ Khud ko parkho]]</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[network and geographic analysis, language model prompts and retrieval, then regression and clustering ~~ network aur geographic analysis, language model prompt aur retrieval, phir regression aur clustering]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">[[Start again with new numbers ~~ Naye numbers se phir shuru]]</button></div>
+</div>
+</section>

@@ -1,0 +1,57 @@
+<section id="mean">
+<h2>Mean, median and mode</h2>
+<p>[[The <b>mean</b> is the total divided by the number of values. The <b>median</b> is the middle of the sorted values (the average of the two middle ones when $n$ is even). The <b>mode</b> is the most frequent value. ~~ <b>Mean</b> total bata values ki ginti. <b>Median</b> sorted values ka beech (n even ho to do beech walon ka average). <b>Mode</b> sabse zyada aane wali value.]]</p>
+<div class="key">$$\bar x=\frac1n\sum x_i,\qquad \bar x_{\text{grouped}}=\frac{\sum f_ix_i}{\sum f_i}$$</div>
+<p>[[The mean uses every value, so one extreme value can move it a lot. The median is resistant. With a long right tail, the mean usually lies above the median. ~~ Mean har value use karta hai, isliye ek ajeeb badi value use kaafi khiskati hai. Median tika rehta hai. Lambi daayin poonch mein mean aam taur par median se upar.]]</p>
+<div class="ex ana"><h4>[[Comparison: a rich visitor ~~ Misaal: ameer mehmaan]]</h4><p>[[A crorepati walks into a tea stall. The average wealth there jumps, the middle person's wealth hardly changes. ~~ Chai ki dukaan mein ek crorepati aaya. Wahan ki average daulat uchhal gayi, beech wale insaan ki daulat lagbhag wahi.]]</p></div>
+<div class="demo" id="d-stats"><h4>[[Move the data ~~ Data hilao]]</h4><p class="hint">[[Change the last value and add copies. Watch every summary. ~~ Aakhri value badlo aur har summary dekho.]]</p><div class="body"></div></div>
+{{Q:outlier}}
+{{M:mean}}
+</section>
+<section id="median">
+<h2>Combining and correcting means</h2>
+<p>[[Past questions often change a data set after the mean is known. Work with totals: total $=n\bar x$. For two groups, add totals and add counts. ~~ Purane sawaal aksar mean pata hone ke baad data badal dete hain. Total se kaam lo: total $=n\bar x$. Do groups ke liye totals jodo aur ginti jodo.]]</p>
+<div class="key">$$\bar x=\frac{n_1\bar x_1+n_2\bar x_2}{n_1+n_2}$$</div>
+<div class="ex"><h4>[[Worked example: a wrong entry ~~ Example: galat entry]]</h4><p>[[The mean of 20 values is 50. One value 30 was typed as 80. Correct total $=1000-80+30=950$, correct mean 47.5. ~~ 20 values ka mean 50. Ek value 30 ko 80 likh diya. Sahi total $=1000-80+30=950$, sahi mean 47.5.]]</p></div>
+{{Q:combine}}
+{{M:median}}
+</section>
+<section id="variance">
+<h2>Range, variance and standard deviation</h2>
+<p>[[The range is largest minus smallest. Variance is the average squared distance from the mean. For a sample divide by $n-1$, for a whole population by $n$. The standard deviation is its square root, in the units of the data. ~~ Range sabse bada minus sabse chhota. Variance mean se doori ke squares ka average hai. Sample ke liye $n-1$ se bhaag, poori population ke liye $n$ se. Standard deviation uska square root hai, data ki units mein.]]</p>
+<div class="key">$$s^2=\frac{\sum (x_i-\bar x)^2}{n-1},\qquad \sigma^2=\frac{\sum(x_i-\mu)^2}{n}$$</div>
+<p>[[Variance is never negative and is 0 only when all values are equal. ~~ Variance kabhi negative nahi, aur 0 tabhi jab saari values barabar hon.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[Data 2, 4, 9: mean 5. Squared distances 9, 1, 16, total 26. Sample variance $26/2=13$. ~~ Data 2, 4, 9: mean 5. Doori ke square 9, 1, 16, total 26. Sample variance $26/2=13$.]]</p></div>
+{{Q:spread}}
+{{M:variance}}
+</section>
+<section id="quartiles">
+<h2>Percentiles, quartiles, IQR and outliers</h2>
+<p>[[The $p$th percentile has at least $p$% of values at or below it. In this course: sort, compute $np/100$. If it is not a whole number, round up and take that value. If it is whole, average that value and the next. ~~ $p$vein percentile ke neeche ya barabar kam se kam $p$% values hoti hain. Is course mein: sort karo, $np/100$ nikaalo. Poorn na ho to upar round karke wo value lo. Poorn ho to wo aur agli value ka average.]]</p>
+<p>[[$Q_1$, median and $Q_3$ are the 25th, 50th and 75th percentiles. The <b>five-number summary</b> is min, $Q_1$, median, $Q_3$, max. $IQR=Q_3-Q_1$. A value is called an outlier if it lies below $Q_1-1.5\,IQR$ or above $Q_3+1.5\,IQR$. ~~ $Q_1$, median, $Q_3$, 25vi, 50vi, 75vi percentile hain. <b>Five-number summary</b>: min, $Q_1$, median, $Q_3$, max. $IQR=Q_3-Q_1$. $Q_1-1.5\,IQR$ se neeche ya $Q_3+1.5\,IQR$ se upar wali value outlier.]]</p>
+{{Q:iqr}}
+{{M:quartiles}}
+</section>
+<section id="change">
+<h2>Adding and multiplying every value</h2>
+<div class="scroll"><table><thead><tr><th>[[Measure ~~ Measure]]</th><th>$x+c$</th><th>$ax$</th></tr></thead><tbody>
+<tr><td>[[mean, median, mode, percentiles ~~ mean, median, mode, percentile]]</td><td>[[add c ~~ c jodo]]</td><td>[[times a ~~ a guna]]</td></tr>
+<tr><td>[[range, IQR, standard deviation ~~ range, IQR, standard deviation]]</td><td>[[unchanged ~~ wahi]]</td><td>[[times size of a ~~ a ke size se guna]]</td></tr>
+<tr><td>[[variance ~~ variance]]</td><td>[[unchanged ~~ wahi]]</td><td>[[times a squared ~~ a square guna]]</td></tr></tbody></table></div>
+<p>[[Shifting slides the whole picture without changing its width. Stretching changes the width too. ~~ Shift poori tasveer ko khiskata hai, chaudai wahi. Stretch chaudai bhi badalta hai.]]</p>
+<div class="demo" id="d-shift"><h4>[[Shift and scale ~~ Khiskao aur kheencho]]</h4><p class="hint">[[Set y = a x + c and compare the summaries. ~~ y = a x + c set karo aur summaries milao.]]</p><div class="body"></div></div>
+{{M:change}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[mean, median and mode after a change in the data; quartiles, IQR and outliers; variance and standard deviation; what adding or multiplying does. This is the most asked week. ~~ data badalne ke baad mean, median, mode; quartiles, IQR, outliers; variance aur standard deviation; jodne ya guna karne ka asar. Ye sabse zyada poocha jaane wala week hai.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

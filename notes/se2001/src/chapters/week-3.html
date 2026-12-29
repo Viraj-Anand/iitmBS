@@ -1,0 +1,68 @@
+<section id="combine">
+<h2>[[Running commands together ~~ Commands ko saath chalana]]</h2>
+<ul>
+<li><code>a; b</code> [[b runs after a, whatever happens ~~ a ke baad b, chahe kuch ho]]</li>
+<li><code>a &amp;&amp; b</code> [[b runs only if a succeeded ~~ b tabhi jab a safal]]</li>
+<li><code>a || b</code> [[b runs only if a failed ~~ b tabhi jab a fail]]</li>
+<li><code>a | b</code> [[output of a becomes input of b ~~ a ka output b ka input]]</li>
+</ul>
+<p>[[<b>Worked example.</b> <code>false &amp;&amp; echo A || echo B</code> prints B: false fails, so echo A is skipped and the failure passes to ||. <code>cat</code> joins files (<code>cat a b &gt; c</code>), <code>paste</code> puts them side by side. ~~ <b>Hal kiya udaharan.</b> <code>false &amp;&amp; echo A || echo B</code> B chhapta hai: false fail, echo A chhoot gaya, aur fail || tak pahuncha. <code>cat</code> files jodta hai (<code>cat a b &gt; c</code>), <code>paste</code> unhe saath-saath rakhta hai.]]</p>
+{{M:comb}}
+{{Q:comb}}
+</section>
+<section id="redirect">
+<h2>[[Input and output redirection ~~ Input aur output redirection]]</h2>
+<p>[[Every process has three streams: 0 stdin, 1 stdout, 2 stderr. ~~ Har process ke teen stream: 0 stdin, 1 stdout, 2 stderr.]]</p>
+<pre><code>cmd &gt; f        # [[stdout to f, overwrite ~~ stdout f mein, mita kar]]
+cmd &gt;&gt; f       # [[append ~~ jodo]]
+cmd 2&gt; err     # [[errors only ~~ sirf errors]]
+cmd &gt; f 2&gt;&amp;1   # [[both into f ~~ dono f mein]]
+cmd 2&gt;&amp;1 &gt; f   # [[errors stay on screen ~~ errors screen par hi]]
+cmd &lt; f        # [[stdin from f ~~ stdin f se]]
+cmd &gt; /dev/null  # [[throw away ~~ phenk do]]
+cmd | tee f    # [[screen and file ~~ screen aur file dono]]</code></pre>
+<p>[[A here document <code>&lt;&lt;END ... END</code> feeds several lines as input, and <code>&lt;&lt;&lt; "text"</code> feeds one string. Order matters: redirections are read left to right. ~~ Here document <code>&lt;&lt;END ... END</code> kai lines input deta hai, <code>&lt;&lt;&lt; "text"</code> ek string. Kram mayne rakhta hai: redirection baayein se daayein padhe jaate hain.]]</p>
+<div class="ex ana"><h4>[[Comparison: water pipes ~~ Misaal: paani ke pipe]]</h4><p>[[2&gt;&amp;1 means: connect tap 2 to wherever tap 1 points <b>right now</b>. Moving tap 1 later does not move tap 2. ~~ 2&gt;&amp;1 matlab: nal 2 ko wahin jodo jahan nal 1 <b>abhi</b> hai. Baad mein nal 1 hilane se 2 nahi hilta.]]</p></div>
+<div class="demo" id="d-redir"><h4>[[Where does it go? ~~ Kahan jaata hai?]]</h4><div class="body"></div></div>
+{{M:redir}}
+{{Q:redir}}
+</section>
+<section id="pipes">
+<h2>[[Pipes ~~ Pipes]]</h2>
+<p>[[A pipe passes only stdout. Commands in a pipeline run at the same time, each in its own subshell, and the pipeline's status is that of the last command (unless <code>set -o pipefail</code>). <code>xargs</code> turns input lines into arguments, for commands such as rm that do not read stdin. ~~ Pipe sirf stdout bhejta hai. Pipeline ki commands saath chalti hain, har ek apne subshell mein, aur status aakhri command ka hota hai (jab tak <code>set -o pipefail</code> na ho). <code>xargs</code> input lines ko arguments banata hai, rm jaisi commands ke liye jo stdin nahi padhtin.]]</p>
+{{M:pipe}}
+{{Q:pipe}}
+</section>
+<section id="filters">
+<h2>[[Filters: small tools for text ~~ Filters: text ke chhote tools]]</h2>
+<ul>
+<li><code>sort</code> (-n [[numbers ~~ number]], -r [[reverse ~~ ulta]], -k2 [[by field 2 ~~ field 2 se]], -t, [[separator ~~ separator]])</li>
+<li><code>uniq -c</code> [[counts repeats that are <b>next to each other</b>, so sort first ~~ <b>saath-saath</b> wale repeats ginta hai, pehle sort karo]]</li>
+<li><code>cut -d: -f1</code>, <code>cut -c1-4</code> [[pick fields or characters ~~ fields ya characters chuno]]</li>
+<li><code>tr a-z A-Z</code>, <code>tr -d</code>, <code>tr -s ' '</code> [[translate, delete, squeeze (reads only stdin) ~~ badlo, hatao, sikodo (sirf stdin)]]</li>
+<li><code>wc -lwc</code>, <code>head</code>, <code>tail -n +2</code> [[(from line 2) ~~ (line 2 se)]], <code>paste</code>, <code>join</code>, <code>split</code></li>
+</ul>
+<div class="demo" id="d-pipe"><h4>[[Grow a pipeline ~~ Pipeline badhao]]</h4><div class="body"></div></div>
+{{M:filter}}
+{{Q:filter}}
+</section>
+<section id="packages">
+<h2>[[Software management ~~ Software management]]</h2>
+<p>[[A <b>package</b> bundles a program with its files and a list of dependencies. On Debian and Ubuntu, <code>apt</code> downloads from repositories listed in <code>/etc/apt/sources.list</code> and solves dependencies. <code>dpkg</code> installs one local .deb file and does not fetch dependencies. <code>sudo apt update</code> refreshes the list, <code>sudo apt upgrade</code> installs newer versions, <code>apt install x</code>, <code>apt remove x</code> (keeps configuration), <code>apt purge x</code> (removes it too), <code>apt search</code>, <code>dpkg -l</code> (what is installed), <code>dpkg -S /bin/ls</code> (which package owns a file). Red Hat systems use rpm and dnf. ~~ <b>Package</b> program, uski files aur dependency list ka bundle hai. Debian aur Ubuntu par <code>apt</code> <code>/etc/apt/sources.list</code> ke repositories se download karta aur dependencies suljhata hai. <code>dpkg</code> ek local .deb install karta hai, dependencies nahi laata. <code>sudo apt update</code> list taaza, <code>sudo apt upgrade</code> naye version, <code>apt install x</code>, <code>apt remove x</code> (configuration rakhta hai), <code>apt purge x</code> (woh bhi hataata hai), <code>apt search</code>, <code>dpkg -l</code> (kya installed), <code>dpkg -S /bin/ls</code> (file kis package ki). Red Hat par rpm aur dnf.]]</p>
+{{M:pkg}}
+{{Q:pkg}}
+<p class="pyq"><a href="../../../practice/session/?paper=week-se2001-3">[[Practise past questions on redirection and software ~~ Redirection aur software ke past questions]]</a></p>
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: the output of a pipeline with sort, uniq, cut or tr, and where stdout and stderr end up. ~~ Aksar poocha jaata hai: sort, uniq, cut, tr wali pipeline ka output, aur stdout-stderr kahan jaate hain.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

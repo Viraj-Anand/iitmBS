@@ -1,0 +1,48 @@
+<section id="rlhf">
+<h2>Alignment with human feedback</h2>
+<p>[[A pretrained model continues text; it is not yet helpful or safe. RLHF has three stages: instruction tuning, training a reward model on human comparisons, and improving the policy with PPO against that reward. A KL penalty keeps the model near the reference one. ~~ Pretrained model sirf text aage badhata hai; abhi madadgaar ya surakshit nahi. RLHF ke teen stages: instruction tuning, insaani tulnaon par reward model, aur us reward ke khilaaf PPO se policy sudhaar. KL penalty model ko reference ke paas rakhti hai.]]</p>
+<div class="key">$$r'(x,y)=r_\phi(x,y)-\beta\,\ln\frac{\pi_\theta(y|x)}{\pi_{ref}(y|x)}$$</div>
+{{M:rlhf}}
+{{Q:rlhf}}
+</section>
+
+<section id="reward">
+<h2>The reward model</h2>
+<p>[[Under the Bradley-Terry model the probability that the winner is preferred depends only on the difference of the two scores. Training minimises the negative log of that probability. ~~ Bradley-Terry model mein winner pasand hone ki probability sirf dono scores ke farak par nirbhar. Training us probability ka negative log ghatati hai.]]</p>
+<div class="key">$$P(y_w\succ y_l)=\sigma\big(r(y_w)-r(y_l)\big),\qquad L=-\ln\sigma(r_w-r_l)$$</div>
+<div class="ex ana"><h4>[[Comparison: ranking by matches ~~ Misaal: match se ranking]]</h4><p>[[A chess rating is learned only from who beat whom, and the gap in ratings gives the chance of winning. ~~ Chess rating sirf kisne kise haraya se seekhi jaati hai, aur rating ka farak jeetne ka chance deta hai.]]</p></div>
+<div class="demo" id="d-bt"><h4>[[Which answer is preferred? ~~ Kaunsa jawab pasand?]]</h4><div class="body"></div></div>
+{{M:reward}}
+</section>
+
+<section id="dpo">
+<h2>Direct Preference Optimization</h2>
+<p>[[DPO skips the separate reward model and PPO. The best policy of the KL-penalised problem implies a reward $r=\beta\ln\frac{\pi_\theta(y|x)}{\pi_{ref}(y|x)}$ up to a term in x, which cancels in a comparison. So the policy is trained directly on preference pairs like a classifier. ~~ DPO alag reward model aur PPO chhod deta hai. KL-penalty wali problem ki best policy reward $r=\beta\ln\frac{\pi_\theta(y|x)}{\pi_{ref}(y|x)}$ batati hai, x wale term tak, jo tulna mein kat jaata hai. Policy seedha preference jodiyon par classifier ki tarah train hoti hai.]]</p>
+<div class="key">$$L_{DPO}=-\ln\sigma\Big(\beta\ln\tfrac{\pi_\theta(y_w|x)}{\pi_{ref}(y_w|x)}-\beta\ln\tfrac{\pi_\theta(y_l|x)}{\pi_{ref}(y_l|x)}\Big)$$</div>
+{{M:dpo}}
+{{Q:dpo}}
+</section>
+
+<section id="ssm">
+<h2>State-space models</h2>
+<p>[[A state-space model carries a fixed size memory along the sequence, so cost grows linearly with length, not with its square as in attention. ~~ State-space model sequence ke saath tay size ki memory le chalta hai, to kharcha lambai ke saath seedha badhta hai, attention ki tarah square mein nahi.]]</p>
+<div class="key">$$h'(t)=A\,h(t)+B\,x(t),\qquad y=C\,h$$</div>
+<p>[[To run it on tokens, discretise with a step $\Delta$. With zero order hold $\bar A=e^{A\Delta}$; the simpler Euler rule gives $\bar A=1+A\Delta$. A negative A makes old information fade. Read which rule a question names. ~~ Tokens par chalane ke liye $\Delta$ step se discretise karo. Zero order hold mein $\bar A=e^{A\Delta}$; saada Euler rule $\bar A=1+A\Delta$ deta hai. Negative A purani jaankari fade karta hai. Sawaal kaunsa rule kehta hai dekho.]]</p>
+<div class="demo" id="d-ssm"><h4>[[A state that fades ~~ Fade hoti state]]</h4><div class="body"></div></div>
+{{M:ssm}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[the Bradley-Terry loss of a reward model, the penalised reward and DPO, and discretising a state-space model ~~ reward model ka Bradley-Terry loss, penalty wala reward aur DPO, aur state-space model ko discretise karna]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

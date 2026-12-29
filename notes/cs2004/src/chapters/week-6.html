@@ -1,0 +1,51 @@
+<!-- Own text and examples. -->
+<section id="definite">
+<h2>[[Positive definite matrices ~~ Positive definite matrices]]</h2>
+<p>[[A symmetric matrix $A$ defines a quadratic form $x^TAx$. It is positive definite if the form is positive for every nonzero $x$, and positive semidefinite if it is never negative. ~~ Symmetric matrix $A$ se quadratic form $x^TAx$ banta hai. Har nonzero $x$ ke liye positive ho to positive definite, kabhi negative na ho to positive semidefinite.]]</p>
+<div class="key">$$x^TAx=ax_1^2+2bx_1x_2+cx_2^2\quad\text{for}\quad A=\begin{bmatrix}a&b\\b&c\end{bmatrix}$$</div>
+<div class="scroll"><table><thead><tr><th>Type</th><th>Eigenvalues</th><th>[[Surface ~~ Surface]]</th></tr></thead><tbody>
+<tr><td>positive definite</td><td>[[all positive ~~ sab positive]]</td><td>[[bowl ~~ katora]]</td></tr>
+<tr><td>negative definite</td><td>[[all negative ~~ sab negative]]</td><td>[[dome ~~ gumbad]]</td></tr>
+<tr><td>semidefinite</td><td>[[some zero, same sign ~~ kuch zero, sign ek]]</td><td>[[trough ~~ naali]]</td></tr>
+<tr><td>indefinite</td><td>[[both signs ~~ dono sign]]</td><td>[[saddle ~~ kaathi]]</td></tr>
+</tbody></table></div>
+<p>[[For a 2 by 2 matrix there is a quick test: positive definite exactly when $a\gt 0$ and $ac-b^2\gt 0$. In general all leading principal minors must be positive, or all pivots positive. ~~ 2 by 2 ke liye jaldi test: positive definite tabhi jab $a\gt 0$ aur $ac-b^2\gt 0$. Aam taur par saare leading principal minors, ya saare pivots, positive hone chahiye.]]</p>
+<p>[[For any $B$, the matrix $B^TB$ is positive semidefinite, since $x^TB^TBx=\|Bx\|^2$. It is definite when the columns of $B$ are independent. ~~ Kisi bhi $B$ ke liye $B^TB$ positive semidefinite hai, kyunki $x^TB^TBx=\|Bx\|^2$. $B$ ke columns independent hon to definite.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[$x^2+4xy+y^2$ has $a=1,b=2,c=1$. Here $ac-b^2=-3\lt 0$, so it is indefinite: at $(1,-1)$ the value is $-2$. ~~ $x^2+4xy+y^2$ mein $a=1,b=2,c=1$. $ac-b^2=-3\lt 0$, to indefinite: $(1,-1)$ par value $-2$.]]</p></div>
+<div class="demo" id="d-form"><h4>[[Bowl, dome or saddle ~~ Katora, gumbad ya kaathi]]</h4><p class="hint">[[Change the matrix and read the verdict. ~~ Matrix badlo aur faisla padho.]]</p><div class="body"></div></div>
+{{Q:def}}
+{{M:def}}
+</section>
+
+<section id="critical">
+<h2>[[Critical points and the Hessian ~~ Critical points aur Hessian]]</h2>
+<p>[[The same test classifies flat points of a function. At a point with zero gradient, look at the Hessian of second derivatives: positive definite means a local minimum, negative definite a maximum, indefinite a saddle. ~~ Yahi test function ke flat points ko bhi pehchanta hai. Zero gradient wale point par second derivatives ka Hessian dekho: positive definite to local minimum, negative definite to maximum, indefinite to saddle.]]</p>
+{{M:hess}}
+</section>
+
+<section id="svd">
+<h2>[[Singular value decomposition ~~ Singular value decomposition]]</h2>
+<p>[[Every $m\times n$ matrix, square or not, can be written as a rotation, then a stretch, then a rotation. ~~ Har $m\times n$ matrix, square ho ya na ho, ghumao, kheencho, ghumao ke roop mein likhi ja sakti hai.]]</p>
+<div class="key">$$A=U\Sigma V^T,\qquad U^TU=I,\; V^TV=I$$</div>
+<p>[[The singular values $\sigma_i$ on the diagonal of $\Sigma$ are the square roots of the eigenvalues of $A^TA$. The columns of $V$ are eigenvectors of $A^TA$, and the columns of $U$ are eigenvectors of $AA^T$. ~~ $\Sigma$ ke diagonal wale singular values $\sigma_i$, $A^TA$ ke eigenvalues ke square root hain. $V$ ke columns $A^TA$ ke eigenvectors aur $U$ ke columns $AA^T$ ke eigenvectors hain.]]</p>
+<p>[[The number of nonzero singular values is the rank. Keeping only the largest ones gives the best low rank approximation, which is how a picture can be compressed. ~~ Nonzero singular values ki ginti rank hai. Sirf bade wale rakhne se sabse achha low rank approximation milta hai, isi se photo compress hoti hai.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[$A$ with rows $(3,0)$ and $(0,-2)$ has $A^TA$ equal to the diagonal $(9,4)$, so the singular values are 3 and 2. Singular values are never negative. ~~ Rows $(3,0)$, $(0,-2)$ wali $A$ ka $A^TA$ diagonal $(9,4)$ hai, to singular values 3 aur 2. Singular value kabhi negative nahi hoti.]]</p></div>
+<div class="demo" id="d-svd"><h4>[[Singular values of a 2 by 2 matrix ~~ 2 by 2 matrix ke singular values]]</h4><p class="hint">[[The circle of unit vectors turns into an ellipse whose half axes are the singular values. ~~ Unit vectors ka circle ellipse ban jaata hai jiske aadhe axes singular values hain.]]</p><div class="body"></div></div>
+{{Q:svd}}
+{{M:svd}}
+</section>
+
+<section id="cheat">
+<h2>[[Cheat sheet ~~ Cheat sheet]]</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>[[Self-check ~~ Khud ko parkho]]</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[positive definiteness and quadratic forms, then the singular value decomposition. ~~ positive definiteness aur quadratic forms, phir singular value decomposition.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">[[Start again with new numbers ~~ Naye numbers se phir shuru]]</button></div>
+</div>
+</section>

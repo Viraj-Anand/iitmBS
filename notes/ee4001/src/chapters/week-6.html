@@ -1,0 +1,37 @@
+<!-- Own text and examples. -->
+<section id="system">
+<h2>[[From words to a full recogniser ~~ Shabd se poore recogniser tak]]</h2>
+<p>[[For a small vocabulary we can train one HMM per word and pick the word whose model gives the observations the highest probability. This fails for large vocabularies: every new word would need recordings. So words are built from phones. ~~ Chhoti vocabulary mein har shabd ka ek HMM train karke sabse zyada probability wala shabd chun lete hain. Badi vocabulary mein ye nahi chalta: har naye shabd ki recording chahiye. Isliye shabd phones se bante hain.]]</p>
+<div class="key">$$\hat W=\arg\max_W\; \underbrace{p(O\mid W)}_{\text{acoustic model}}\;\underbrace{P(W)}_{\text{language model}}$$</div>
+<p>[[In an HMM-GMM system the HMM handles time order and duration, the GMM gives the density of a feature vector in a given state, the lexicon (pronunciation dictionary) maps each word to its phone sequence, and the language model scores word order. ~~ HMM-GMM system mein HMM samay kram aur duration, GMM kisi state mein feature vector ki density, lexicon har shabd ko uske phones, aur language model shabd kram ko sambhalta hai.]]</p>
+<div class="ex ana"><h4>[[Comparison: building with bricks ~~ Misaal: eent se ghar]]</h4><p>[[You do not mould a new block for every house. A few dozen phones, listed in a dictionary, build every word. ~~ Har ghar ke liye nayi eent nahi dhaalte. Kuch dozen phones aur ek dictionary se har shabd banta hai.]]</p></div>
+<div class="demo" id="d-part"><h4>[[Who does the job? ~~ Kaam kiska?]]</h4><p class="hint">[[Give each task to a component. ~~ Har kaam sahi component ko do.]]</p><div class="body"></div></div>
+{{M:parts}}
+</section>
+<section id="triphone">
+<h2>[[Phones, triphones and states ~~ Phone, triphone aur state]]</h2>
+<p>[[A phone sounds different next to different neighbours (coarticulation). A triphone is a phone in a particular left and right context, written left−phone+right. With P phones there are up to P cubed triphones: P centres, each with P squared contexts. Silence and whether a context may equal the centre change the exact count. ~~ Paas ke phones ke hisaab se phone alag sunai deta hai (coarticulation). Triphone ek khaas baayein aur daayein context wala phone hai, left−phone+right. P phones par P cubed tak triphones: P centre, har ek ke P squared context. Silence aur context centre jaisa ho sakta hai ya nahi, isse sahi ginti badalti hai.]]</p>
+<p>[[Each phone or triphone is usually a left to right HMM with 3 emitting states (beginning, middle, end). Tri-state is about states inside one unit; triphone is about context. Many triphones never appear in training, so similar states are tied to share data. ~~ Har phone ya triphone aam taur par 3 emitting states (shuru, beech, ant) wala left to right HMM hai. Tri-state ek unit ke andar ki states, triphone context. Kai triphones training mein aate hi nahi, isliye milti julti states data baant-ne ke liye tie ki jaati hain.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya udaharan]]</h4><p>[[The word cat is /k ae t/. With silence on both sides the triphones are sil−k+ae, k−ae+t, ae−t+sil: 3 units and 3 × 3 = 9 emitting states. ~~ cat yani /k ae t/. Dono taraf silence ke saath triphones sil−k+ae, k−ae+t, ae−t+sil: 3 units, 3 × 3 = 9 emitting states.]]</p></div>
+<div class="demo" id="d-tri"><h4>[[Count the units ~~ Units gino]]</h4><p class="hint">[[Change the phone set and states. ~~ Phone set aur states badlo.]]</p><div class="body"></div></div>
+{{Q:tri}}
+{{M:tri}}
+</section>
+<section id="train">
+<h2>[[Training and decoding ~~ Training aur decoding]]</h2>
+<p>[[Training needs only audio with its text: Baum-Welch (or repeated Viterbi alignment) finds which frames belong to which state and updates the Gaussians. Decoding searches the big network formed by the language model, lexicon and HMMs with Viterbi, pruning weak paths (beam search). Output is measured by word error rate. ~~ Training ko bas audio aur uska text chahiye: Baum-Welch (ya baar baar Viterbi alignment) dhoondhta hai kaunse frame kis state ke hain aur Gaussians update karta hai. Decoding language model, lexicon aur HMM se bane bade network mein Viterbi se khojta hai aur kamzor path kaat-ta hai (beam search). Output word error rate se naapte hain.]]</p>
+{{M:align}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: which part models the feature given a state, what the lexicon does, tri-state against triphone, how many states or models a setup needs. ~~ Zyada poocha jata hai: state diye feature ko kaun model karta, lexicon ka kaam, tri-state banaam triphone, kitni states ya models chahiye.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

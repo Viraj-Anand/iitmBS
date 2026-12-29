@@ -1,0 +1,41 @@
+<!-- Own text and examples. -->
+<section id="extend">
+<h2>[[Extending the instruction set ~~ Instruction set badhana]]</h2>
+<p>[[To add an instruction, pick an encoding, check which datapath pieces exist, add missing multiplexer inputs or ALU operations, then set the control signals. RISC-V reserves opcode space for custom instructions. ~~ Naya instruction: encoding chuno, dekho kaunse datapath hisse hain, mux input ya ALU operation jodo, control signal set karo. RISC-V custom instructions ke liye opcode jagah rakhta.]]</p>
+{{M:extend}}
+</section>
+<section id="fault">
+<h2>[[Stuck-at faults in a processor ~~ Processor mein stuck-at fault]]</h2>
+<p>[[A control wire stuck at 0 or 1 breaks only the instructions that need the other value. To find a test, choose an instruction that needs that other value and whose wrong result is visible. ~~ Control taar 0/1 par atka to sirf wahi instruction bigadte jinhe doosri value chahiye. Test: aisa instruction chuno jise doosri value chahiye aur galat result dikhe.]]</p>
+<div class="demo" id="d-stuck"><h4>[[Which instructions break? ~~ Kaunse instruction tootenge?]]</h4><p class="hint">[[Stick a control signal. ~~ Control signal atkao.]]</p><div class="body"></div></div>
+{{Q:stuck}}
+{{M:fault}}
+</section>
+<section id="cache">
+<h2>[[Caches ~~ Cache]]</h2>
+<p>[[A cache keeps recently used blocks near the processor, using temporal and spatial locality. In a direct mapped cache the address splits into tag, index and offset, and each block has one place. Set associative caches allow several places. ~~ Cache haal mein use hue block processor ke paas rakhta (temporal aur spatial locality). Direct mapped mein address = tag, index, offset aur har block ki ek jagah. Set associative mein kai jagah.]]</p>
+<div class="key">$$\text{offset bits}=\log_2 B,\quad \text{index bits}=\log_2\frac{C}{B\cdot ways}$$</div>
+<div class="ex ana"><h4>[[Comparison: Books on the desk ~~ Misaal: Mez par kitaabein]]</h4><p>[[Keep the few you use often on the desk and fetch others from the library. ~~ Jo aksar chahiye mez par, baaki library se.]]</p></div>
+<div class="demo" id="d-cache"><h4>[[Hit or miss ~~ Hit ya miss]]</h4><p class="hint">[[A 4 block direct mapped cache. ~~ 4 block wala direct mapped cache.]]</p><div class="body"></div></div>
+{{Q:cache}}
+{{M:cache}}
+</section>
+<section id="amat">
+<h2>[[Average access time ~~ Average access time]]</h2>
+<p>[[AMAT is hit time plus miss rate times miss penalty. Write through updates memory at once; write back updates it when the block is evicted. ~~ AMAT = hit time + miss rate x miss penalty. Write through memory turant update; write back block hatne par.]]</p>
+<p>[[SRAM is fast and costly and used for caches; DRAM is dense and needs refresh, used for main memory; flash and other non-volatile memory keep data without power. Virtual memory maps virtual pages to physical frames, with a TLB caching translations. ~~ SRAM tez aur mehenga (cache); DRAM ghana, refresh chahiye (main memory); flash bina power data rakhta. Virtual memory virtual page ko physical frame se jodta; TLB translation cache karta.]]</p>
+{{M:amat}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[No past papers; the questions follow the syllabus: address bits, AMAT and fault effects. ~~ Purane paper nahi; address bits, AMAT, fault ka asar par sawaal.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

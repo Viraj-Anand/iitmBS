@@ -1,0 +1,2 @@
+tracer('d-vc',[['path a-b-c-d-e',['M = empty','for each edge (u,v):','  if u and v unmatched: add to M','cover = both ends of M','OPT is at least |M|'],
+[[0,{M:'-',cover:'-'},'Edges ab, bc, cd, de.','Edges ab, bc, cd, de.'],[2,{M:'ab',cover:'-'},'ab is free.','ab free.'],[1,{M:'ab',cover:'-'},'bc touches b.','bc b ko chhuta.'],[2,{M:'ab, cd',cover:'-'},'cd is free.','cd free.'],[3,{M:'ab, cd',cover:'a b c d'},'Both ends.','Dono sire.'],[4,{M:'ab, cd',cover:'a b c d'},'Here OPT = {b, d}: size 2, we used 4.','OPT {b, d} = 2, hamne 4 liye.']]]]);

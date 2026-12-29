@@ -1,0 +1,41 @@
+<!-- Own text and examples. -->
+<section id="kmap">
+<h2>[[Karnaugh maps ~~ Karnaugh maps]]</h2>
+<p>[[This is the most asked topic of the week. A <b>K-map</b> is a truth table drawn so that neighbouring cells differ in one variable, using Gray order 00, 01, 11, 10. Group adjacent 1s in blocks of 1, 2, 4, 8, as large and as few as possible; the edges wrap around. A block of $2^{k}$ cells removes $k$ variables. ~~ Ye is week ka sabse zyada poochha jaane wala topic hai. <b>K-map</b> aisa truth table hai jisme padosi cells ek hi variable se alag hain, Gray order 00, 01, 11, 10. Padosi 1s ko 1, 2, 4, 8 ke block mein jodo, jitne bade aur kam ho sake; kinare ghoom kar milte hain. $2^{k}$ cells ka block $k$ variables hata deta hai.]]</p>
+<p>[[<b>Don't cares</b> (inputs that never happen) may be used as 1 to enlarge a block, but need not be covered. ~~ <b>Don't cares</b> (jo input kabhi aate hi nahi) ko block bada karne ke liye 1 maan sakte ho, par cover karna zaroori nahi.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua sawaal]]</h4><p>[[$F = \Sigma m(0,2,8,10)$ over ABCD: the four corners are neighbours. B and D are 0 in all of them, so $F = \overline{B}\,\overline{D}$. ~~ ABCD par $F = \Sigma m(0,2,8,10)$: chaaron kone padosi hain. Sab mein B aur D 0, to $F = \overline{B}\,\overline{D}$.]]</p></div>
+<div class="demo" id="d-kmap"><h4>[[Play with a K-map ~~ K-map se khelo]]</h4><p class="hint">[[Tap cells and read a small sum of products. ~~ Cells dabao aur chhota SOP padho.]]</p><div class="body"></div></div>
+{{Q:corners}}
+{{M:kmap}}
+</section>
+
+<section id="adders">
+<h2>[[Adders ~~ Adders]]</h2>
+<p>[[A <b>half adder</b> adds two bits: sum $= A \oplus B$, carry $= AB$. A <b>full adder</b> adds a carry-in as well: sum $= A \oplus B \oplus C_{in}$ and $C_{out} = AB + C_{in}(A \oplus B)$. It is two half adders and an OR gate. Chaining $n$ full adders gives a <b>ripple carry adder</b>; its delay grows with $n$ because each stage waits for the carry. ~~ <b>Half adder</b> do bits jodta hai: sum $= A \oplus B$, carry $= AB$. <b>Full adder</b> carry-in bhi jodta hai: sum $= A \oplus B \oplus C_{in}$ aur $C_{out} = AB + C_{in}(A \oplus B)$. Ye do half adder aur ek OR gate hai. $n$ full adder ki chain <b>ripple carry adder</b> hai; delay $n$ ke saath badhti hai kyunki har stage carry ka intezaar karta hai.]]</p>
+<div class="demo" id="d-add"><h4>[[Add bit by bit ~~ Bit-bit jodo]]</h4><p class="hint">[[Change the numbers and watch the carries. ~~ Numbers badlo aur carry dekho.]]</p><div class="body"></div></div>
+{{Q:full}}
+{{M:adder}}
+</section>
+
+<section id="pla">
+<h2>[[Programmable logic and system design ~~ Programmable logic aur system design]]</h2>
+<p>[[A <b>PLA</b> has a programmable AND array feeding a programmable OR array, so product terms can be shared between outputs. A <b>PAL</b> has a programmable AND array and a fixed OR array. A <b>ROM</b> has a fixed AND array (a full decoder) and a programmable OR array: it stores the whole truth table. ~~ <b>PLA</b> mein programmable AND array programmable OR array ko feed karta hai, to product terms outputs mein share ho sakte hain. <b>PAL</b> mein AND programmable, OR fixed. <b>ROM</b> mein AND fixed (poora decoder), OR programmable: poora truth table store hota hai.]]</p>
+<p>[[<b>System design</b> goes in steps: state the problem, name inputs and outputs, write the truth table, minimise, draw the circuit, test every case. ~~ <b>System design</b> steps mein: problem likho, inputs-outputs naam do, truth table banao, minimise karo, circuit banao, har case test karo.]]</p>
+<div class="ex ana"><h4>[[A vending machine ~~ Vending machine]]</h4><p>[[First list what it senses and what it must do. Only then decide which gates. ~~ Pehle likho wo kya mehsoos karti hai aur kya karna hai. Gates baad mein.]]</p></div>
+{{M:pla}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[reading and simplifying K-maps, how many multiplexers implement a four variable function, and how half and full adders are built. ~~ K-map padhna aur simplify karna, chaar variable function ko kitne multiplexer, aur half aur full adder kaise bante hain.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

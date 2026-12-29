@@ -1,0 +1,46 @@
+<section id="backup">
+<h2>[[Backups ~~ Backups]]</h2>
+<p>[[A <b>full</b> backup copies everything. An <b>incremental</b> one copies what changed since the last backup of any kind. A <b>differential</b> one copies what changed since the last full backup. To restore with incrementals you need the full one and every incremental after it; with differentials, the full one and only the latest differential. ~~ <b>Full</b> backup sab copy karta hai. <b>Incremental</b> pichle kisi bhi backup ke baad ke badlav. <b>Differential</b> pichle full ke baad ke badlav. Incremental se restore mein full aur uske baad ke saare incremental; differential mein full aur sirf aakhri differential.]]</p>
+<p>[[A <b>hot</b> backup is taken while the database runs, a <b>cold</b> one while it is shut down. ~~ <b>Hot</b> backup database chalte hue, <b>cold</b> band karke.]]</p>
+<div class="demo" id="d-backup"><h4>[[What do you need to restore? ~~ Restore ko kya chahiye?]]</h4><div class="body"></div></div>
+{{M:backup}}
+{{Q:restore}}
+</section>
+
+<section id="log">
+<h2>[[Log based recovery ~~ Log se recovery]]</h2>
+<p>[[Before a change reaches the disk, a log record &lt;Ti, X, old, new&gt; is written (write ahead logging). After a crash: <b>redo</b> the transactions that have a commit (or abort) record, <b>undo</b> those that have a start but neither. Redo goes forward, undo goes backward using the old values. ~~ Badlav disk par jaane se pehle log record &lt;Ti, X, old, new&gt; likha jaata hai (write ahead logging). Crash ke baad: commit (ya abort) record wale transactions <b>redo</b>, sirf start wale <b>undo</b>. Redo aage, undo peeche, purani values se.]]</p>
+<p>[[A <b>checkpoint</b> writes the changed blocks and the list of active transactions. Recovery need not look at transactions that ended before the last checkpoint. With <b>deferred</b> modification nothing reaches the database before commit, so only redo is needed. ~~ <b>Checkpoint</b> badle blocks aur active transactions ki list likh deta hai. Usse pehle khatam transactions ko dekhne ki zaroorat nahi. <b>Deferred</b> modification mein commit se pehle database mein kuch nahi jaata, to sirf redo.]]</p>
+<div class="demo" id="d-log"><h4>[[Crash and recover ~~ Crash aur recovery]]</h4><div class="body"></div></div>
+{{M:log}}
+{{Q:undo}}
+</section>
+
+<section id="raid">
+<h2>RAID</h2>
+<div class="scroll"><table><thead><tr><th>Level</th><th>[[Idea ~~ Idea]]</th><th>[[Usable of n disks ~~ n mein se usable]]</th><th>[[Survives ~~ Jhelta hai]]</th></tr></thead><tbody>
+<tr><td>0</td><td>[[striping ~~ striping]]</td><td>n</td><td>0</td></tr>
+<tr><td>1 (1+0)</td><td>[[mirroring ~~ mirroring]]</td><td>n/2</td><td>[[1 per mirror pair ~~ har pair mein 1]]</td></tr>
+<tr><td>5</td><td>[[block striping with distributed parity ~~ parity sab disks par baanti]]</td><td>n − 1</td><td>1</td></tr>
+<tr><td>6</td><td>[[two sets of parity ~~ do parity]]</td><td>n − 2</td><td>2</td></tr>
+</tbody></table></div>
+<p>[[Parity is the XOR of the data blocks of a stripe, so a lost block is the XOR of all the others. RAID 4 keeps all parity on one disk, which becomes a bottleneck. RAID is not a backup: a deleted file is deleted on every disk. ~~ Parity stripe ke data blocks ka XOR hai, isliye khoya block baaki sab ka XOR. RAID 4 saari parity ek disk par rakhta hai, jo bottleneck banti hai. RAID backup nahi hai: delete hui file har disk se delete.]]</p>
+<div class="demo" id="d-raid"><h4>[[Rebuild with XOR ~~ XOR se wapas lao]]</h4><div class="body"></div></div>
+{{M:raid}}
+{{Q:raid}}
+<p class="pyq"><a href="../../../practice/session/?paper=week-cs2001-11">[[Practise the past questions of week 11 ~~ Week 11 ke past questions karo]]</a></p>
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: recovering values from a log after a crash, backup strategies and RAID levels. ~~ Aksar poocha jaata hai: crash ke baad log se values, backup strategies aur RAID levels.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

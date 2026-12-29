@@ -1,0 +1,44 @@
+<section id="why">
+<h2>Why retrieval</h2>
+<p>[[A language model knows only what was in its training data and may invent facts. Retrieval augmented generation first fetches relevant documents and lets the model answer from them. The knowledge can be updated by changing the documents, without retraining. ~~ Language model sirf training data jaanta hai aur facts gadh sakta hai. RAG pehle kaam ke documents laata hai aur model unse jawab deta hai. Gyaan documents badalkar naya, retraining ke bina.]]</p>
+<div class="ex ana"><h4>[[Comparison: open book exam ~~ Misaal: open book exam]]</h4><p>[[First find the right page, then write the answer in your own words. ~~ Pehle sahi page dhoondo, phir apne shabdon mein likho.]]</p></div>
+<p>[[Choose by need: fresh or private facts point to RAG, a change of style or a narrow skill to fine tuning, a simple format change to prompting. ~~ Zaroorat se chuno: naye ya niji facts ke liye RAG, style ya khaas hunar ke liye fine tuning, saade format ke liye prompting.]]</p>
+{{M:why}}
+{{Q:why}}
+</section>
+
+<section id="retrieve">
+<h2>Retrievers</h2>
+<p>[[Sparse retrieval such as TF-IDF or BM25 matches words. Dense passage retrieval (DPR) uses two encoders: the query encoder takes the question and outputs a vector, the passage encoder takes a passage and outputs a vector. The score is their dot product. Passage vectors are computed once and stored in an index. Training pulls matching pairs together and pushes others apart. ~~ TF-IDF ya BM25 jaisa sparse retrieval shabd milata hai. Dense passage retrieval (DPR) do encoders: query encoder sawaal lekar vector, passage encoder passage lekar vector. Score unka dot product. Passage vectors ek baar bankar index mein. Training sahi jodiyon ko paas aur baaki ko door karti hai.]]</p>
+<div class="demo" id="d-rag"><h4>[[Retrieve the best passage ~~ Best passage lao]]</h4><div class="body"></div></div>
+{{M:retrieve}}
+{{Q:retrieve}}
+</section>
+
+<section id="pipeline">
+<h2>The pipeline</h2>
+<p>[[Split documents into chunks, embed and index them. At question time embed the question, fetch the top k chunks, put them in the prompt with the question, and generate. The two essential parts are a retriever and a generator, often a sequence to sequence model such as BART or a large language model. ~~ Documents ko chunks mein todo, embed karke index. Sawaal aane par use embed karo, top k chunks lao, sawaal ke saath prompt mein daalo aur generate. Do zaroori hisse retriever aur generator, aksar BART jaisa sequence to sequence model ya bada language model.]]</p>
+<div class="demo" id="d-chunk"><h4>[[Cut a document into chunks ~~ Document ko chunks mein kaato]]</h4><div class="body"></div></div>
+{{M:pipeline}}
+</section>
+
+<section id="apps">
+<h2>Applications</h2>
+<p>[[Question answering, summarising, help with code and support chat. Judge both halves: did the retriever fetch the right passage (recall at k), and is the answer supported by it. ~~ Sawaal-jawab, summary, code madad aur support chat. Dono hisse jaancho: retriever sahi passage laaya (recall at k), aur jawab usse support hota hai.]]</p>
+{{M:apps}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[when to use RAG rather than fine tuning or prompting, the parts of a pipeline and the inputs and outputs of the two encoders ~~ RAG kab, pipeline ke hisse aur do encoders ke input-output]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

@@ -1,0 +1,39 @@
+<!-- Own text and examples. -->
+<section id="multi">
+<h2>[[Multicycle design ~~ Multicycle design]]</h2>
+<p>[[Each instruction takes several short cycles and only as many as it needs. One memory and one ALU can be reused. Values between cycles are held in internal registers, and control is a finite state machine. ~~ Har instruction kai chhote cycle leta, utne hi jitne chahiye. Ek memory aur ek ALU dobara use. Beech ki value internal registers mein, control FSM.]]</p>
+{{Q:multi}}
+{{M:multi}}
+</section>
+<section id="pipe">
+<h2>[[The five stage pipeline ~~ Paanch stage pipeline]]</h2>
+<p>[[IF fetch, ID decode and register read, EX execute, MEM data memory, WB write back. Pipeline registers separate them. A new instruction enters every cycle. ~~ IF fetch, ID decode aur register read, EX execute, MEM data memory, WB write back. Beech mein pipeline registers. Har cycle naya instruction.]]</p>
+<div class="ex ana"><h4>[[Comparison: Laundry ~~ Misaal: Kapde dhona]]</h4><p>[[While one load dries, the next one washes. ~~ Ek load sookh raha ho tab agla dhul raha.]]</p></div>
+<div class="demo" id="d-pipe"><h4>[[Watch the pipeline ~~ Pipeline dekho]]</h4><p class="hint">[[Number of instructions against cycles. ~~ Instructions aur cycles.]]</p><div class="body"></div></div>
+{{Q:pipe}}
+{{M:pipe}}
+</section>
+<section id="path">
+<h2>[[Pipelined datapath and control ~~ Pipelined datapath aur control]]</h2>
+<p>[[Control signals are made in ID and travel with the instruction through the pipeline registers. The destination register number travels too, or write back would hit the wrong register. ~~ Control signal ID mein bante aur instruction ke saath aage chalte. Destination register number bhi saath, warna galat register likha jaata.]]</p>
+{{M:path}}
+</section>
+<section id="trade">
+<h2>[[Trade-offs ~~ Fayda nuksaan]]</h2>
+<p>[[Latency of one instruction does not fall; throughput rises. The clock is the slowest stage plus register overhead, so unequal stages waste time. Ideal speedup with k stages approaches k. ~~ Ek instruction ki latency nahi ghatti; throughput badhta. Clock sabse dheema stage + register overhead, to asamaan stages time barbaad. k stage ka ideal speedup k ke paas.]]</p>
+<div class="demo" id="d-speed"><h4>[[Three designs ~~ Teen design]]</h4><p class="hint">[[Compare run times. ~~ Run time compare karo.]]</p><div class="body"></div></div>
+{{M:trade}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[No past papers; the questions follow the syllabus: cycle counts, speedup and stage delays. ~~ Purane paper nahi; cycle count, speedup, stage delay par sawaal.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

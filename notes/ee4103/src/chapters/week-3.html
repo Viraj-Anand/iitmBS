@@ -1,0 +1,36 @@
+<!-- Own text and examples. -->
+<section id="sampling">
+<h2>[[The sampling theorem ~~ Sampling theorem]]</h2>
+<p>[[A signal with no content above W can be rebuilt from samples taken faster than 2W per second. Sampling repeats the spectrum at every multiple of the sampling rate. If the copies overlap, frequencies fold onto wrong values: aliasing. A complex baseband signal of two sided width B needs B complex samples per second, that is separate samplers for I and Q. ~~ W se upar kuch na ho to 2W se tez samples se signal poora wapas banta hai. Sampling spectrum ko sampling rate ke har gune par dohraati hai. Copies ek doosre par chadhein to frequency galat jagah dikhti hai: aliasing. B chaudai wale complex baseband signal ko B complex samples per second chahiye, yani I aur Q ke alag sampler.]]</p>
+<div class="key">$$f_s>2W,\qquad f_{alias}=\big|f-f_s\,\mathrm{round}(f/f_s)\big|$$</div>
+<div class="demo" id="d-ali"><h4>[[Find the alias ~~ Alias dhoondho]]</h4><p class="hint">[[Raise the input past half the sampling rate. ~~ Input ko aadhi sampling rate se aage le jao.]]</p><div class="body"></div></div>
+{{M:nyq}}
+</section>
+<section id="practical">
+<h2>[[Practical ADC and DAC ~~ Asli ADC aur DAC]]</h2>
+<p>[[Real filters cannot cut off sharply, so an anti aliasing filter goes before the sampler and some guard band is left. Oversampling widens the gap between wanted band and first image, so a gentler analog filter works, and the rest of the filtering is digital. A DAC usually holds each value, which droops the high frequencies; a reconstruction filter removes images and corrects the droop. ~~ Asli filter ekdum tez nahi kaat-te, to sampler se pehle anti aliasing filter aur thodi guard band. Oversampling chaahiye band aur pehli copy ke beech doori badhata hai, to naram analog filter chal jaata hai aur baaki filtering digital. DAC aam taur par har maan pakde rakhta hai, jisse high frequencies dheemi; reconstruction filter copies hata kar ise sudharta hai.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Udaharan]]</h4><p>[[Telephone speech is kept to 3.4 kHz and sampled at 8 kHz, leaving a transition band from 3.4 to 4.6 kHz. With 8 bits per sample the rate is 64 kbit/s. ~~ Telephone speech 3.4 kHz tak, 8 kHz par sample, to 3.4 se 4.6 kHz transition band. 8 bit per sample par 64 kbit/s.]]</p></div>
+{{Q:over}}
+{{M:aa}}
+</section>
+<section id="quant">
+<h2>[[Quantization noise ~~ Quantization noise]]</h2>
+<p>[[A b bit quantizer has 2 to the b levels. With step Δ the error is roughly uniform between −Δ/2 and Δ/2, with power Δ²/12. For a full scale sine the signal to quantization noise ratio grows about 6 dB per bit. A weak signal that uses little of the range does worse, which is why telephony uses companding. ~~ b bit quantizer mein 2 ki power b levels. Step Δ ho to galti −Δ/2 se Δ/2 ke beech lagbhag uniform, power Δ²/12. Full scale sine ke liye SQNR har bit par lagbhag 6 dB badhta hai. Kam range wala kamzor signal bura rehta hai, isliye telephony companding karti hai.]]</p>
+<div class="key">$$\Delta=\frac{V_{pp}}{2^b},\qquad\sigma_q^2=\frac{\Delta^2}{12},\qquad R=f_s\,b$$</div>
+<div class="ex ana"><h4>[[Comparison: a ruler ~~ Misaal: scale]]</h4><p>[[A ruler marked only in centimetres rounds every length. Millimetre marks cut the rounding error tenfold. ~~ Sirf centimetre wala scale har lambai round karta hai. Millimetre nishaan se galti das guna kam.]]</p></div>
+<div class="demo" id="d-bits"><h4>[[Bits, noise and rate ~~ Bits, noise aur rate]]</h4><p class="hint">[[Add bits and watch both numbers. ~~ Bits badhao aur dono numbers dekho.]]</p><div class="body"></div></div>
+{{M:sqnr}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[This course has no past papers on file, so these questions follow the syllabus. ~~ Is course ke purane paper uplabdh nahi, isliye sawaal syllabus par hain.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

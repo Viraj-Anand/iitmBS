@@ -1,0 +1,50 @@
+<section id="tfidf">
+<h2>TF-IDF</h2>
+<div class="key">$$\text{tfidf}(t,d)=tf(t,d)\times\log\frac{N}{df(t)}$$</div>
+<p>[[tf is how often the term occurs in the document, N the number of documents, df the number of documents that contain the term. A word in every document gets 0; a word frequent here but rare elsewhere scores high. Uses: search ranking, keywords, document similarity and plagiarism checks. It ignores word order and meaning. Libraries differ in the log base and smoothing, so follow the formula in the question. ~~ tf: term document mein kitni baar, N: kul documents, df: kitne documents mein term. Har document wale shabd ko 0; yahan zyada aur bahar kam wale ko bada score. Upyog: search ranking, keywords, document similarity, plagiarism. Shabd ka kram aur matlab nahi dekhta. Log base aur smoothing alag ho sakte hain, sawaal wala formula lo.]]</p>
+<div class="demo" id="d-tfidf"><h4>[[Score words by TF-IDF ~~ TF-IDF se shabd score]]</h4><div class="body"></div></div>
+{{M:tfidf}}
+{{Q:tfidf}}
+</section>
+
+<section id="ngram">
+<h2>N-gram models</h2>
+<div class="key">$$P(w_i|w_{i-1})=\frac{\text{count}(w_{i-1}w_i)}{\text{count}(w_{i-1})}$$</div>
+<p>[[An n-gram model predicts a word from the previous n-1 words. Larger n sees more context but most sequences never occur, so smoothing or back off is needed. ~~ N-gram model pichhle n-1 shabdon se agla shabd predict karta hai. Bada n zyada context dekhta hai par zyadatar sequences kabhi aate hi nahi, to smoothing ya back off chahiye.]]</p>
+{{M:ngram}}
+</section>
+
+<section id="embed">
+<h2>Word embeddings</h2>
+<p>[[Words that appear in similar contexts get similar vectors. Word2Vec learns by predicting: CBOW predicts a word from its neighbours, skip-gram predicts neighbours from the word. GloVe fits vectors to global co-occurrence counts. FastText represents a word as the sum of its character n-grams, so it can build a vector for an unseen word. Similarity is measured by cosine. All three give one fixed vector per word, whatever the sentence. ~~ Ek jaise context wale shabdon ko milte vectors. Word2Vec predict karke seekhta hai: CBOW padosiyon se shabd, skip-gram shabd se padosi. GloVe global co-occurrence counts par vectors fit karta hai. FastText shabd ko uske character n-grams ka jod maanta hai, to unseen shabd ka vector bana sakta hai. Similarity cosine se. Teeno har shabd ko vaakya se bina farak ek hi vector dete hain.]]</p>
+<div class="ex ana"><h4>[[Comparison: known by company ~~ Misaal: sangat se pehchaan]]</h4><p>[[If "chai" and "coffee" keep the same neighbours, they are probably similar things. ~~ "chai" aur "coffee" ke padosi ek se hon to ye milti cheezein hongi.]]</p></div>
+<div class="demo" id="d-cos"><h4>[[Compare word vectors ~~ Word vectors ki tulna]]</h4><div class="body"></div></div>
+{{M:embed}}
+{{Q:embed}}
+</section>
+
+<section id="coref">
+<h2>Coreference and discourse</h2>
+<p>[[Coreference resolution groups all mentions of the same thing: "Priya", "she", "the manager". It uses gender and number agreement, distance, grammar and meaning, and it matters for summaries and question answering. ~~ Coreference resolution ek hi cheez ke saare zikr ek group mein laata hai: "Priya", "she", "the manager". Gender-number mel, doori, grammar aur matlab dekhta hai, summary aur QA ke liye zaroori.]]</p>
+</section>
+
+<section id="mt">
+<h2>Machine translation</h2>
+<p>[[Rule based MT needs dictionaries and grammar written by linguists. Statistical MT learns probabilities from parallel text, combining a translation model with a language model. Neural MT trains one network from source to target and usually reads more fluently. ~~ Rule based MT ko bhashavidon ke likhe shabdkosh aur grammar chahiye. Statistical MT parallel text se probabilities seekhta hai, translation model aur language model jodkar. Neural MT source se target ek hi network seekhta hai aur aam taur par zyada bolchaal jaisa.]]</p>
+{{M:mt}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[TF-IDF and similarity calculations, FastText against Word2Vec and the kinds of machine translation ~~ TF-IDF aur similarity calculations, FastText banaam Word2Vec aur machine translation ke prakaar]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

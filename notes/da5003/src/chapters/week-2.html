@@ -1,0 +1,46 @@
+<section id="statement">
+<h2>The lemma</h2>
+<div class="key">$$(1-\epsilon)\|u-v\|^2\le\|f(u)-f(v)\|^2\le(1+\epsilon)\|u-v\|^2$$</div>
+<p>[[For any n points in d dimensions and any $0\lt\epsilon\lt1$ there is a linear map f into k dimensions, with k of order $\log n/\epsilon^2$, that satisfies this for every pair. The needed k does not depend on d. ~~ d dimension ke kisi bhi n points aur kisi bhi $0\lt\epsilon\lt1$ ke liye k dimensions mein linear map f hai, k order $\log n/\epsilon^2$, jo har jodi ke liye ye nibhaata hai. Zaroori k, d par nirbhar nahi.]]</p>
+<div class="ex ana"><h4>[[Comparison: a good shadow ~~ Misaal: acchi parchhai]]</h4><p>[[A wire shape casts a shadow. From most random angles the relative distances look nearly right, if the wall has enough room. ~~ Taar ki shakl ki parchhai. Deewar mein jagah kaafi ho to zyadatar random angles se dooriyan lagbhag sahi dikhti hain.]]</p></div>
+{{M:statement}}
+{{Q:statement}}
+</section>
+
+<section id="projection">
+<h2>The random projection</h2>
+<div class="key">$$f(x)=\frac{1}{\sqrt k}Ax,\qquad A_{ij}\sim\mathcal N(0,1)$$</div>
+<p>[[The scaling makes the expected squared length equal to the original: $E\|f(x)\|^2=\|x\|^2$. Computing f for n points costs on the order of n d k operations. The map is drawn without looking at the data. ~~ Scaling se expected squared lambai asli ke barabar: $E\|f(x)\|^2=\|x\|^2$. n points par f nikalne mein n d k operations. Map data dekhe bina banta hai.]]</p>
+<div class="demo" id="d-proj"><h4>[[Project and measure ~~ Project karke naapo]]</h4><p class="hint">[[One unit vector is projected many times with fresh random matrices. ~~ Ek unit vector ko baar-baar naye random matrix se project karte hain.]]</p><div class="body"></div></div>
+{{M:projection}}
+</section>
+
+<section id="proof">
+<h2>Why it works</h2>
+<p>[[Each coordinate of $Ax/\|x\|$ is standard normal, so $k\|f(x)\|^2/\|x\|^2$ is chi squared with k degrees of freedom. It concentrates: ~~ $Ax/\|x\|$ ka har coordinate standard normal, to $k\|f(x)\|^2/\|x\|^2$ k degrees of freedom wala chi squared. Ye concentrate karta hai:]]</p>
+<div class="key">$$P\Big(\big|\|f(x)\|^2-\|x\|^2\big|\gt\epsilon\|x\|^2\Big)\le 2e^{-k(\epsilon^2-\epsilon^3)/4}$$</div>
+<p>[[Apply it to all pairs with a union bound: fewer than $n^2/2$ pairs, so failure is at most $n^2e^{-k(\epsilon^2-\epsilon^3)/4}$. Choose k large enough to push this below the target. ~~ Union bound se saari jodiyon par lagao: jodiyan $n^2/2$ se kam, to fail hone ka chance zyada se zyada $n^2e^{-k(\epsilon^2-\epsilon^3)/4}$. k itna bada lo ki ye target se neeche.]]</p>
+</section>
+
+<section id="use">
+<h2>Using the lemma</h2>
+<p>[[To find the dimension: decide $\epsilon$ and the failure chance $\delta$, then $k\ge 4\ln(n^2/\delta)/(\epsilon^2-\epsilon^3)$ from the bound above (textbooks differ in constants, so use the constant a question states). Distances, nearest neighbours and clustering can then be run in k dimensions. Doubling n adds only a constant to k; halving $\epsilon$ roughly multiplies k by four. ~~ Dimension ke liye $\epsilon$ aur $\delta$ tay karo, phir upar ke bound se $k\ge 4\ln(n^2/\delta)/(\epsilon^2-\epsilon^3)$ (kitaabon mein constant alag, sawaal wala lo). Phir dooriyan, nearest neighbour aur clustering k dimensions mein. n dugna karne se k mein sirf constant judta hai; $\epsilon$ aadha karne se k lagbhag chaar guna.]]</p>
+<div class="demo" id="d-jl"><h4>[[How many dimensions are enough? ~~ Kitne dimensions kaafi?]]</h4><div class="body"></div></div>
+{{M:use}}
+{{Q:use}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[the smallest target dimension, distance guarantees after projection and the time to project ~~ sabse chhota target dimension, projection ke baad doori ki guarantee aur project karne ka time]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

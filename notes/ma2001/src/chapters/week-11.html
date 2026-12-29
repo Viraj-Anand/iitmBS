@@ -1,0 +1,45 @@
+<section id="riemann">
+<h2>The Riemann integral</h2>
+<p>[[Cut [a, b] into pieces. The lower sum uses the smallest value on each piece, the upper sum the largest. If the two can be made as close as we like, f is integrable and the common value is $\int_a^bf$. ~~ [a, b] ko tukdon mein kaato. Lower sum har tukde ki sabse chhoti value, upper sum sabse badi. Dono ko jitna chaaho paas laa sako to f integrable aur saanjhi value $\int_a^bf$.]]</p>
+<div class="ex ana"><h4>[[Comparison: counting tiles ~~ Misaal: tiles ginna]]</h4><p>[[Count tiles fully inside a shape and tiles touching it; smaller tiles bring the two counts together. ~~ Shape ke poore andar aur chhoote tiles gino; chhote tiles se dono ginti paas aati.]]</p></div>
+<div class="demo" id="d-riemann"><h4>[[Add up rectangles ~~ Rectangles jodo]]</h4><p class="hint">$f(x)=x^2$ [[on 0 to 1 ~~ 0 se 1 par]]</p><div class="body"></div></div>
+{{M:riemann}}
+{{Q:riemann}}
+</section>
+
+<section id="integrable">
+<h2>Which functions are integrable</h2>
+<p>[[Continuous functions and monotone functions on a closed interval are integrable, and so is a bounded function with finitely many jumps. The function that is 1 on rationals and 0 on irrationals is not: every lower sum is 0 and every upper sum is b - a. ~~ Band interval par continuous aur monotone functions integrable, aur finite jumps wala bounded function bhi. Rationals par 1 aur irrationals par 0 wala function nahi: har lower sum 0, har upper sum b - a.]]</p>
+{{M:integrable}}
+</section>
+
+<section id="props">
+<h2>Properties</h2>
+<p>[[The integral is linear, adds over adjacent intervals, and respects order: $f\le g$ gives $\int f\le\int g$. So $m(b-a)\le\int_a^bf\le M(b-a)$ and $|\int f|\le\int|f|$. ~~ Integral linear hai, jude intervals par judta, aur order maanta: $f\le g$ se $\int f\le\int g$. To $m(b-a)\le\int_a^bf\le M(b-a)$ aur $|\int f|\le\int|f|$.]]</p>
+{{M:props}}
+{{Q:props}}
+</section>
+
+<section id="mvt">
+<h2>Mean value theorems</h2>
+<div class="key">$$f'(c)=\frac{f(b)-f(a)}{b-a},\qquad f(c)=\frac{1}{b-a}\int_a^bf$$</div>
+<p>[[First (derivative form): f continuous on [a, b] and differentiable inside; some c has tangent parallel to the chord. Rolle is the case f(a) = f(b). It implies that a zero derivative means constant. Second (integral form): a continuous f takes its average value somewhere. ~~ Pehla (derivative roop): f [a, b] par continuous aur andar differentiable; kisi c par tangent chord ke samaantar. Rolle f(a) = f(b) wala case. Isse zero derivative matlab constant. Doosra (integral roop): continuous f apna average value kahin leta hai.]]</p>
+<div class="demo" id="d-mvt"><h4>[[Find the mean value point ~~ Mean value point dhoondo]]</h4><p class="hint">$f(x)=x^2$</p><div class="body"></div></div>
+{{M:mvt}}
+{{Q:mvt}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[upper and lower sums, showing integrability or not, and applying a mean value theorem ~~ upper-lower sums, integrability dikhana ya nakaarna aur mean value theorem lagana]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

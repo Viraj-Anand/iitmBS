@@ -1,0 +1,60 @@
+<section id="graphs">
+<h2>[[Graphs and how to store them ~~ Graph aur unhe rakhna]]</h2>
+<p>[[A graph $G=(V,E)$ is a set of vertices and a set of edges between them, like cities and roads. Edges may be <b>directed</b> (one way) and may carry <b>weights</b>. We write $n$ for the number of vertices and $m$ for edges. A <b>path</b> repeats no vertex. ~~ Graph $G=(V,E)$ vertices aur unke beech edges hain, jaise shehar aur sadak. Edges <b>directed</b> (ek taraf) ho sakte hain aur <b>weight</b> le sakte hain. $n$ vertices, $m$ edges. <b>Path</b> mein koi vertex dobara nahi aata.]]</p>
+<div class="scroll"><table><thead><tr><th></th><th>Adjacency matrix</th><th>Adjacency list</th></tr></thead><tbody>
+<tr><td>[[Space ~~ Jagah]]</td><td>O(n²)</td><td>O(n + m)</td></tr>
+<tr><td>[[Is (u, v) an edge? ~~ Kya (u, v) edge hai?]]</td><td>O(1)</td><td>O(degree of u)</td></tr>
+<tr><td>[[All neighbours of u ~~ u ke saare padosi]]</td><td>O(n)</td><td>O(degree of u)</td></tr>
+</tbody></table></div>
+<p>[[The <b>degree</b> of a vertex counts its edges. In an undirected graph the degrees add up to $2m$. A directed graph has <b>indegree</b> and <b>outdegree</b>. A simple undirected graph has at most $n(n-1)/2$ edges; a tree on n vertices has $n-1$. ~~ Vertex ki <b>degree</b> uske edges ki ginti hai. Undirected graph mein degrees ka jod $2m$. Directed graph mein <b>indegree</b> aur <b>outdegree</b>. Simple undirected graph mein zyada se zyada $n(n-1)/2$ edges; n vertices ke tree mein $n-1$.]]</p>
+{{M:repr}}
+{{Q:degree}}
+</section>
+
+<section id="bfs">
+<h2>Breadth first search</h2>
+<p>[[BFS explores in rings, like ripples in a pond: the start, then all its neighbours, then their new neighbours. It uses a <b>queue</b>. It finds the path with the <b>fewest edges</b> from the start. ~~ BFS ghero mein dhoondta hai, talab ki lehron jaisa: start, phir uske saare padosi, phir unke naye padosi. <b>Queue</b> use hoti hai. Ye start se <b>sabse kam edges</b> wala path deta hai.]]</p>
+<div class="demo" id="d-search"><h4>[[BFS against DFS ~~ BFS banaam DFS]]</h4><div class="body"></div></div>
+<p>[[Cost with adjacency lists is $O(n+m)$; with a matrix it is $O(n^2)$. ~~ Adjacency list ke saath cost $O(n+m)$; matrix ke saath $O(n^2)$.]]</p>
+{{M:bfs}}
+{{Q:bfsq}}
+</section>
+
+<section id="dfs">
+<h2>Depth first search</h2>
+<p>[[DFS goes as far as it can, then backs up, like exploring a maze with one hand on the wall. It uses a <b>stack</b>, usually the recursion stack. ~~ DFS jitna door ho sake jaata hai, phir lautta hai, bhool bhulaiya jaisa. <b>Stack</b> use hota hai, aam taur par recursion ka.]]</p>
+<p>[[Keep one counter. Give a vertex a <b>pre</b> number when you enter it and a <b>post</b> number when you leave. For an edge (u, v) the intervals [pre, post] tell its type: <b>tree or forward</b> when v's interval is inside u's, <b>back</b> when u's is inside v's (this means a cycle), <b>cross</b> when they do not overlap. ~~ Ek counter rakho. Vertex mein ghuste waqt <b>pre</b> aur nikalte waqt <b>post</b> number do. Edge (u, v) ke liye intervals [pre, post] type batate hain: v ka interval u ke andar ho to <b>tree ya forward</b>, u ka v ke andar ho to <b>back</b> (yaani cycle), alag alag hon to <b>cross</b>.]]</p>
+{{M:dfs}}
+{{Q:back}}
+</section>
+
+<section id="apps">
+<h2>[[What BFS and DFS are used for ~~ BFS aur DFS ke kaam]]</h2>
+<p>[[<b>Connected components</b>: start a new search from every vertex not yet visited. <b>Cycle</b> in an undirected graph: a search meets a visited vertex that is not its parent. Cycle in a directed graph: DFS finds a back edge. A directed graph splits into <b>strongly connected components</b>, where every pair can reach each other. A cut vertex or a bridge is one whose removal disconnects the graph. ~~ <b>Connected components</b>: har na-dekhe vertex se nayi search. Undirected graph mein <b>cycle</b>: search ko dekha hua vertex mile jo parent nahi. Directed mein: DFS ko back edge mile. Directed graph <b>strongly connected components</b> mein bat-ta hai, jahan har jodi ek doosre tak pahunchti hai. Cut vertex ya bridge wo hai jiske hatne se graph toot jaaye.]]</p>
+{{M:apps}}
+{{Q:comp}}
+</section>
+
+<section id="dag">
+<h2>[[DAGs, topological order and longest path ~~ DAG, topological order aur longest path]]</h2>
+<p>[[A <b>DAG</b> is a directed graph with no cycle: course prerequisites, or build steps. A <b>topological order</b> lists every vertex after all vertices that point to it. Repeatedly remove a vertex of indegree 0. Every DAG has one, often several. ~~ <b>DAG</b> bina cycle wala directed graph hai: course prerequisites ya build steps. <b>Topological order</b> mein har vertex apne par aane walon ke baad aata hai. Baar baar indegree 0 wala vertex hatao. Har DAG ka kam se kam ek hota hai, aksar kai.]]</p>
+<p>[[The <b>longest path</b> to a vertex is 1 plus the largest longest path among its in-neighbours, 0 if it has none. Fill it in topological order: $O(n+m)$. With day long tasks, the number of days needed is longest path in edges plus 1. ~~ Vertex tak ka <b>longest path</b> = 1 + uske in-neighbours mein sabse bada longest path, koi na ho to 0. Topological order mein bharo: $O(n+m)$. Har task ek din ka ho to din = edges wala longest path + 1.]]</p>
+<div class="demo" id="d-topo"><h4>[[Order the tasks ~~ Tasks ka kram]]</h4><div class="body"></div></div>
+{{M:dag}}
+{{Q:dagq}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: graph representation and degrees, BFS, DFS numbering and edge types, longest path and topological order. ~~ Aksar: graph representation aur degree, BFS, DFS numbering aur edge types, longest path aur topological order.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+<p class="pyq"><a href="../../../practice/session/?paper=week-cs2002-4">[[Practise the past questions of week 4 ~~ Week 4 ke past questions karo]]</a></p>
+</section>

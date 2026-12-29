@@ -1,0 +1,48 @@
+<section id="prompt">
+<h2>Prompting or training</h2>
+<p>[[The cheapest way to adapt a model is to write a better prompt: state the task (instruction prompting) or give a few worked examples (few shot). Try that before changing any weights. ~~ Model ko dhaalne ka sabse sasta tareeka behtar prompt hai: kaam batao (instruction prompting) ya kuch hal kiye example do (few shot). Weights badalne se pehle ye aazmao.]]</p>
+</section>
+
+<section id="instruct">
+<h2>Instruction fine tuning</h2>
+<p>[[Supervised instruction tuning trains on pairs of instruction and good response with the usual next token loss. It is supervised learning, not reinforcement learning. ~~ Supervised instruction tuning instruction aur acche jawab ki jodiyon par aam next token loss se train karti hai. Ye supervised learning hai, reinforcement learning nahi.]]</p>
+{{M:instruct}}
+{{Q:instruct}}
+</section>
+
+<section id="lora">
+<h2>LoRA</h2>
+<p>[[Keep the big weight matrix W (m by n) frozen and train two small matrices B (m by r) and A (r by n). The model uses $W+BA$. Trainable numbers drop from mn to $r(m+n)$. ~~ Bade weight matrix W (m x n) ko frozen rakho aur do chhoti matrices B (m x r) aur A (r x n) train karo. Model $W+BA$ use karta hai. Trainable numbers mn se $r(m+n)$.]]</p>
+<div class="ex ana"><h4>[[Comparison: sticky notes ~~ Misaal: sticky notes]]</h4><p>[[You do not rewrite the textbook; you stick a few notes on it. ~~ Textbook dobara nahi likhte; kuch notes chipka dete ho.]]</p></div>
+<div class="demo" id="d-lora"><h4>[[Count LoRA parameters ~~ LoRA parameters gino]]</h4><div class="body"></div></div>
+{{M:lora}}
+{{Q:lora}}
+</section>
+
+<section id="qlora">
+<h2>QLoRA and memory</h2>
+<p>[[QLoRA stores the frozen base weights in 4 bits and trains the LoRA matrices in higher precision. Memory in bytes is the number of parameters times bits divided by 8. ~~ QLoRA frozen base weights 4 bit mein rakhta hai aur LoRA matrices upar precision mein train karta hai. Bytes mein memory = parameters guna bits bataa 8.]]</p>
+<div class="demo" id="d-mem"><h4>[[Memory for weights ~~ Weights ki memory]]</h4><div class="body"></div></div>
+{{M:qlora}}
+</section>
+
+<section id="align">
+<h2>RLHF and DPO</h2>
+<p>[[RLHF trains a reward model from human comparisons and then improves the policy with PPO, keeping it near the start with a KL penalty. It lets the model aim at qualities that are hard to write as example answers. DPO learns directly from preference pairs, with no separate reward model. In Hugging Face, datasets, tokenizer, model and Trainer are the usual pieces; TRL and PEFT add the alignment and adapter methods. ~~ RLHF insaani tulnaon se reward model banata hai, phir PPO se policy sudhaarta hai aur KL penalty se shuruaati model ke paas rakhta hai. Isse model un gunon ki taraf jaata hai jo example jawab mein likhna mushkil. DPO seedha preference jodiyon se seekhta hai, alag reward model nahi. Hugging Face mein datasets, tokenizer, model, Trainer; alignment aur adapter ke liye TRL aur PEFT.]]</p>
+{{M:align}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[memory of weights at different precisions, LoRA parameter counts, instruction tuning against RLHF and when prompting is enough ~~ alag precision par weights ki memory, LoRA parameters, instruction tuning banaam RLHF aur kab prompt kaafi]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

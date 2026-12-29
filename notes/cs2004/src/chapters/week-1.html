@@ -1,0 +1,72 @@
+<!-- Own text and examples. -->
+<section id="types">
+<h2>[[Data, models and tasks ~~ Data, model aur task]]</h2>
+<p>[[Machine learning finds a rule from examples. Three words come back in every week: data (the examples), model (a family of possible rules) and task (what the rule must do). ~~ Machine learning examples se rule dhoondti hai. Teen shabd har week aate hain: data (examples), model (sambhav rules ka parivaar) aur task (rule ko kya karna hai).]]</p>
+<p>[[In supervised learning every example carries the right answer, called the label. In unsupervised learning there are no labels, and we look for structure. ~~ Supervised learning mein har example ke saath sahi jawab hota hai, jise label kehte hain. Unsupervised learning mein label nahi hote, hum dhaancha dhoondte hain.]]</p>
+<div class="scroll"><table><thead><tr><th>Task</th><th>Labels?</th><th>[[What comes out ~~ Bahar kya aata hai]]</th><th>[[Example ~~ Misaal]]</th></tr></thead><tbody>
+<tr><td>Regression</td><td>[[yes ~~ haan]]</td><td>[[a real number ~~ ek real number]]</td><td>[[price of a flat ~~ flat ki keemat]]</td></tr>
+<tr><td>Classification</td><td>[[yes ~~ haan]]</td><td>[[one of a few classes ~~ kuch classes mein se ek]]</td><td>[[spam or not ~~ spam hai ya nahi]]</td></tr>
+<tr><td>Dimensionality reduction</td><td>[[no ~~ nahi]]</td><td>[[a shorter description of each point ~~ har point ka chhota roop]]</td><td>[[100 columns into 2 ~~ 100 columns ko 2 banana]]</td></tr>
+<tr><td>Density estimation</td><td>[[no ~~ nahi]]</td><td>[[a probability model ~~ probability model]]</td><td>[[how usual is this transaction ~~ ye transaction kitna aam hai]]</td></tr>
+</tbody></table></div>
+<div class="ex ana"><h4>[[Comparison: the two kinds of students ~~ Misaal: do tarah ke students]]</h4><p>[[One student practises from a book with an answer key: that is supervised. Another gets a box of mixed old coins and sorts them into heaps with no one telling the names: that is unsupervised. ~~ Ek student answer key wali kitaab se practice karta hai: ye supervised hai. Doosra purane sikkon ka dabba lekar bina naam jaane dher banata hai: ye unsupervised hai.]]</p></div>
+<p>[[To decide the task, ask two questions in order. Is there a target column to predict? If yes, is that target a quantity or a category? ~~ Task pehchanne ke liye do sawaal kram se poochho. Kya koi target column predict karna hai? Agar haan, to target maatra hai ya category?]]</p>
+<div class="demo" id="d-task"><h4>[[Which task is it? ~~ Kaunsa task hai?]]</h4><p class="hint">[[Put each situation in the right box. ~~ Har situation ko sahi dabbe mein daalo.]]</p><div class="body"></div></div>
+{{Q:type}}
+{{M:types}}
+</section>
+
+<section id="regression">
+<h2>[[Loss for regression ~~ Regression ka loss]]</h2>
+<p>[[A loss is a number that says how bad a model is on the data. For regression the usual one is the mean squared error: take each error, square it, and average. ~~ Loss ek number hai jo batata hai ki model data par kitna kharab hai. Regression mein aam taur par mean squared error: har error lo, square karo, average nikaalo.]]</p>
+<div class="key">$$\text{Loss}(f)=\frac1n\sum_{i=1}^{n}\big(f(x^i)-y^i\big)^2$$</div>
+<p>[[Squaring makes every error positive and punishes a large miss much more than a small one. An error of 4 costs sixteen times as much as an error of 1. ~~ Square karne se har error positive ho jaata hai aur badi chook ko chhoti se bahut zyada saza milti hai. 4 ka error, 1 ke error se solah guna mehnga hai.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[Model $f(x)=2x+1$ and data $(1,4),(2,5),(3,5)$. Predictions are 3, 5, 7. Errors are $-1,0,2$. Squares are 1, 0, 4, so the loss is $5/3\approx 1.67$. ~~ Model $f(x)=2x+1$ aur data $(1,4),(2,5),(3,5)$. Predictions 3, 5, 7. Errors $-1,0,2$. Squares 1, 0, 4, isliye loss $5/3\approx 1.67$.]]</p></div>
+<p>[[To compare two models, compute the loss of each on the same points and keep the smaller one. A loss of zero means every point is predicted exactly, which on noisy data is usually a warning sign. ~~ Do models compare karne ke liye dono ka loss inhi points par nikaalo aur chhota wala rakho. Loss zero matlab har point bilkul sahi, jo noisy data par aksar chetavni hoti hai.]]</p>
+<div class="demo" id="d-fit"><h4>[[Fit a line, watch the loss ~~ Line fit karo, loss dekho]]</h4><p class="hint">[[Change slope and intercept. The table shows each squared error. ~~ Slope aur intercept badlo. Table har squared error dikhata hai.]]</p><div class="body"></div></div>
+{{Q:mse}}
+{{M:mse}}
+</section>
+
+<section id="classification">
+<h2>[[Loss for classification ~~ Classification ka loss]]</h2>
+<p>[[In binary classification the labels are usually $+1$ and $-1$. A linear classifier computes a score and takes its sign. ~~ Binary classification mein labels aam taur par $+1$ aur $-1$ hote hain. Linear classifier ek score nikaalta hai aur uska sign leta hai.]]</p>
+<div class="key">$$f(x)=\operatorname{sign}(w^Tx+b),\qquad \text{Loss}(f)=\frac1n\sum_{i=1}^{n}\mathbf 1\big(f(x^i)\ne y^i\big)$$</div>
+<p>[[The loss is simply the fraction of points that are labelled wrongly. The symbol $\mathbf 1(\cdot)$ is 1 when the statement inside is true and 0 otherwise. ~~ Loss bas galat label mile points ka hissa hai. $\mathbf 1(\cdot)$ andar ki baat sach ho to 1, nahi to 0.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[Take $f(x)=\operatorname{sign}(x-2)$ and points $(1,-1),(3,+1),(1.5,+1),(4,-1)$. It predicts $-1,+1,-1,+1$. The last two are wrong, so the loss is $2/4=0.5$. ~~ $f(x)=\operatorname{sign}(x-2)$ aur points $(1,-1),(3,+1),(1.5,+1),(4,-1)$. Prediction $-1,+1,-1,+1$. Aakhri do galat, isliye loss $2/4=0.5$.]]</p></div>
+<p>[[Moving the threshold changes which points are wrong, so the loss jumps in steps and never slides smoothly. That is why later methods use smoother stand-ins. ~~ Threshold hilane se galat points badalte hain, isliye loss seedhiyon mein koodta hai, dheere nahi badalta. Isiliye baad ke methods smooth vikalp lete hain.]]</p>
+{{Q:mis}}
+{{M:mis}}
+</section>
+
+<section id="encoder">
+<h2>[[Dimensionality reduction: encoder and decoder ~~ Dimensionality reduction: encoder aur decoder]]</h2>
+<p>[[An encoder $f$ squeezes a point with $d$ numbers into $d'$ numbers, with $d' \lt d$. A decoder $g$ tries to rebuild the original. The reconstruction loss measures what was lost. ~~ Encoder $f$, $d$ numbers wale point ko $d'$ numbers mein daba deta hai, jahan $d' \lt d$. Decoder $g$ asli point wapas banane ki koshish karta hai. Reconstruction loss batata hai ki kya kho gaya.]]</p>
+<div class="key">$$\text{Loss}=\frac1n\sum_{i=1}^{n}\big\|g(f(x^i))-x^i\big\|^2$$</div>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[Encoder $f(x)=x_1$, decoder $g(u)=(u,u)$, point $(3,5)$. The code is 3, the rebuilt point is $(3,3)$, and the loss for this point is $0^2+2^2=4$. ~~ Encoder $f(x)=x_1$, decoder $g(u)=(u,u)$, point $(3,5)$. Code 3, bana point $(3,3)$, aur is point ka loss $0^2+2^2=4$.]]</p></div>
+<p>[[Points that already obey the pattern the decoder assumes, here the line $x_2=x_1$, are rebuilt exactly. A good pair is one whose assumed pattern matches the data. ~~ Jo points decoder wale pattern, yahan line $x_2=x_1$, par pehle se hain, wo bilkul sahi bante hain. Achhi jodi wahi hai jiska maana hua pattern data se mile.]]</p>
+{{Q:enc}}
+{{M:enc}}
+</section>
+
+<section id="density">
+<h2>[[Density estimation ~~ Density estimation]]</h2>
+<p>[[Here the model is a probability distribution, and a good one gives high probability to the data we actually saw. The usual loss is the average negative log likelihood: smaller is better. Week 12 returns to it. ~~ Yahan model ek probability distribution hai, aur achha model dekhe hue data ko zyada probability deta hai. Aam loss average negative log likelihood hai: jitna kam utna behtar. Week 12 mein phir aayega.]]</p>
+<div class="key">$$\text{Loss}(P)=\frac1n\sum_{i=1}^{n}-\log P(x^i)$$</div>
+<div class="ex"><h4>[[Applications ~~ Kahan lagta hai]]</h4><p>[[Fraud alerts, medical scans that look unlike healthy ones, and generating new samples all rest on knowing which points are likely. ~~ Fraud alert, healthy se alag dikhne wale scan, aur naye samples banana, sab is par tike hain ki kaunse points sambhav hain.]]</p></div>
+</section>
+
+<section id="cheat">
+<h2>[[Cheat sheet ~~ Cheat sheet]]</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>[[Self-check ~~ Khud ko parkho]]</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[types of task (supervised or not, regression or classification), then mean squared error and misclassification loss. ~~ task ke prakar (supervised ya nahi, regression ya classification), phir mean squared error aur misclassification loss.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">[[Start again with new numbers ~~ Naye numbers se phir shuru]]</button></div>
+</div>
+</section>

@@ -1,0 +1,41 @@
+<!-- Own text and examples. -->
+<section id="summary">
+<h2>[[Describing data ~~ Data ko describe karna]]</h2>
+<p>[[The mean is the sum divided by the count. The median is the middle value after sorting. The mode is the value that appears most often. One very large value pulls the mean but hardly moves the median. ~~ Mean matlab jod bata ginti. Median sort karne ke baad beech ki value. Mode sabse zyada baar aane wali value. Ek bahut bada number mean ko kheenchta hai par median ko mushkil se.]]</p>
+<div class="ex ana"><h4>[[Comparison: a millionaire in the tea shop ~~ Misaal: chai ki dukaan mein crorepati]]</h4><p>[[Five workers drink tea. A millionaire walks in. The average wealth in the shop jumps, but the middle person is as before. ~~ Paanch mazdoor chai pee rahe hain. Ek crorepati andar aata hai. Dukaan ki average daulat uchhal jaati hai, par beech wala aadmi waisa hi hai.]]</p></div>
+<p>[[Spread is measured by range (largest minus smallest), variance and standard deviation. Data can be nominal (names), ordinal (ranks), interval (scores with equal gaps) or ratio (true zero, such as money). ~~ Phailav range (sabse bada minus sabse chhota), variance aur standard deviation se naapte hain. Data nominal (naam), ordinal (rank), interval (barabar gap wale score) ya ratio (asli zero, jaise paisa) hota hai.]]</p>
+<div class="demo" id="d-center"><h4>[[Mean, median and mode ~~ Mean, median aur mode]]</h4><p class="hint">[[Move the last value far away and watch which measure moves. ~~ Aakhri value door le jao aur dekho kaunsa measure hilta hai.]]</p><div class="body"></div></div>
+{{M:summary}}
+</section>
+<section id="tests">
+<h2>[[Which test? ~~ Kaunsa test?]]</h2>
+<p>[[This is the most asked skill of week 2. A sample gives a difference; the test asks whether it is larger than chance alone would give. Choose with two questions: is the measure a mean or a percentage, and how many groups are there? ~~ Week 2 mein sabse zyada yahi poocha jata hai. Sample mein farak dikhta hai; test poochta hai ki wo chance se bada hai ya nahi. Do sawaal se chuno: measure mean hai ya percentage, aur groups kitne?]]</p>
+<div class="scroll"><table><thead><tr><th>[[Situation ~~ Situation]]</th><th>Test</th><th>[[Example ~~ Misaal]]</th></tr></thead><tbody>
+<tr><td>[[same people measured before and after, mean ~~ wahi log pehle aur baad, mean]]</td><td>[[t test, dependent (paired) samples ~~ t test, dependent (paired) samples]]</td><td>[[weight before and after a supplement ~~ supplement se pehle aur baad wazan]]</td></tr>
+<tr><td>[[two separate groups, mean ~~ do alag groups, mean]]</td><td>[[t test, independent samples ~~ t test, independent samples]]</td><td>[[income of analysts and designers ~~ analysts aur designers ki income]]</td></tr>
+<tr><td>[[three or more groups, mean ~~ teen ya zyada groups, mean]]</td><td>ANOVA</td><td>[[sales across five outlets with different offers ~~ alag offers wale paanch outlets ki sales]]</td></tr>
+<tr><td>[[a percentage, two readings or two brands ~~ percentage, do readings ya do brands]]</td><td>[[z test for proportions ~~ proportions ka z test]]</td><td>[[awareness % before and after a campaign ~~ campaign se pehle aur baad awareness %]]</td></tr>
+<tr><td>[[does the sample split match the population split ~~ sample ka batwara population jaisa hai kya]]</td><td>Chi square</td><td>[[male and female ratio in sample against census ~~ sample ka male female ratio census se]]</td></tr></tbody></table></div>
+<p>[[A top two box score and an NPS are percentages, so they go to the z test even though they come from a scale. ~~ Top two box score aur NPS percentage hain, isliye scale se aane par bhi z test lagta hai.]]</p>
+{{Q:pair}}
+<div class="demo" id="d-test"><h4>[[Choose the test ~~ Test chuno]]</h4><p class="hint">[[Ask: mean or percentage, how many groups, same people or not. ~~ Poocho: mean ya percentage, kitne groups, wahi log ya alag.]]</p><div class="body"></div></div>
+{{M:tests}}
+</section>
+<section id="significance">
+<h2>[[What significance means ~~ Significance ka matlab]]</h2>
+<p>[[The null hypothesis says there is no real difference. The p value is the chance of seeing a difference this large if the null were true. At 95% confidence we call a result significant when p is below 0.05. Significant does not mean large or useful: with a huge sample a tiny gap can pass. ~~ Null hypothesis kehta hai asli farak nahi hai. p value matlab null sach ho to itna bada farak dikhne ka chance. 95% confidence par p 0.05 se kam ho to result significant. Significant ka matlab bada ya kaam ka nahi: bahut bade sample mein chhota gap bhi paas ho jata hai.]]</p>
+<p>[[A type I error finds a difference that is not there. A type II error misses one that is. ~~ Type I error wo farak dhoondta hai jo hai nahi. Type II error asli farak chhod deta hai.]]</p>
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: paired t against independent t, ANOVA for several groups, z test for percentages, chi square for sample against population. ~~ Zyada poocha jata hai: paired t banaam independent t, kai groups ke liye ANOVA, percentage ke liye z test, sample banaam population ke liye chi square.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

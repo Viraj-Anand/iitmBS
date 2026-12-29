@@ -1,0 +1,7 @@
+(()=>{const box=body('d-km'),X=[2,4,5,8,9,14];let c=[2,4],k=0;const out=el('div'),msg=say();
+const reset=()=>{c=[2,4];k=0;draw()};
+const near=x=>Math.abs(x-c[0])<=Math.abs(x-c[1])?0:1;
+const draw=()=>{const g=[0,1].map(j=>X.filter(x=>near(x)===j));out.replaceChildren(table([L('Cluster','Cluster'),'Centroid',L('Points','Points')],g.map((p,j)=>[j+1,f2(c[j]),p.join(', ')])));msg.textContent=L(`Updates done: ${k}.`,`Updates: ${k}.`)};
+const step=()=>{const g=[0,1].map(j=>X.filter(x=>near(x)===j));c=c.map((v,j)=>g[j].length?g[j].reduce((a,b)=>a+b,0)/g[j].length:v);k++;draw()};
+onLang(()=>{box.replaceChildren(row(btn(L('Update centroids','Centroid update'),step),btn(L('Reset','Reset'),reset,'btn quiet')),out,msg);draw()})})();
+calc('d-vit',[['a','P(N next | N)','P(N next | N)',0.05,0.95,0.05,0.4],['c','P(N next | V)','P(N next | V)',0.05,0.95,0.05,0.8],['n','P(word 3 | N)','P(word 3 | N)',0.05,0.95,0.05,0.2]],v=>{const A=[[v.a,1-v.a],[v.c,1-v.c]],B2=[0.5,0.5],B3=[v.n,0.6],T=['N','V'],P=[];for(const i of[0,1])for(const j of[0,1])P.push([T[i]+T[j],A[0][i]*B2[i]*A[i][j]*B3[j]]);const g2=A[0][0]*B2[0]>=A[0][1]*B2[1]?0:1,g3=A[g2][0]*B3[0]>=A[g2][1]*B3[1]?0:1,gs=T[g2]+T[g3],best=P.reduce((a,b)=>b[1]>a[1]?b:a);return{rows:P.map(p=>[p[0],f2(p[1],4)]),say:best[0]===gs?[`Both pick ${gs}.`,`Dono ${gs} chunte hain.`]:[`Greedy picks ${gs}, Viterbi finds ${best[0]}.`,`Greedy ${gs}, Viterbi ${best[0]} dhoondhta hai.`]}});

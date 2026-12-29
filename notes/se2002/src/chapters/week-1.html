@@ -1,0 +1,67 @@
+<!-- Own text and examples. -->
+<section id="git">
+<h2>[[Git and GitHub ~~ Git aur GitHub]]</h2>
+<p>[[Git records snapshots of a project. A change moves from the working folder to the staging area with add, into local history with commit, and to the server with push. GitHub hosts the shared copy. ~~ Git project ke snapshot rakhta hai. Badlav working folder se add karke staging area, commit karke local history, aur push karke server par jaata hai. GitHub saanjhi copy rakhta hai.]]</p>
+<div class="scroll"><table><thead><tr><th>Command</th><th>[[Does ~~ Kya karta hai]]</th></tr></thead><tbody>
+<tr><td>git status</td><td>[[shows what changed and what is staged ~~ kya badla aur kya staged hai]]</td></tr>
+<tr><td>git add file</td><td>[[stages the change ~~ badlav stage karta hai]]</td></tr>
+<tr><td>git commit -m "msg"</td><td>[[saves a snapshot locally ~~ local snapshot save]]</td></tr>
+<tr><td>[[git push ~~ git pull]]</td><td>[[send to or fetch and merge from the server ~~ server par bhejo ya laakar merge karo]]</td></tr>
+<tr><td>git switch -c name</td><td>[[creates a branch and moves to it ~~ nayi branch banakar us par jaata hai]]</td></tr>
+<tr><td>git merge name</td><td>[[brings a branch into the current one ~~ branch ko maujooda mein laata hai]]</td></tr>
+<tr><td>git revert hash</td><td>[[adds a new commit that undoes an old one ~~ purane commit ko ulat-ta naya commit]]</td></tr>
+<tr><td>git reset</td><td>[[moves the branch pointer, rewriting history ~~ branch pointer khiskata hai, history badalta hai]]</td></tr>
+</tbody></table></div>
+<p>[[On a shared branch that others have pulled, use revert. It keeps history honest. Reset and force push rewrite what others already have. ~~ Saanjhi branch jise doosre pull kar chuke, wahan revert use karo. History saaf rehti hai. Reset aur force push doosron ke paas wali history badal dete hain.]]</p>
+<div class="demo" id="d-git"><h4>[[Where is my change? ~~ Mera badlav kahan hai?]]</h4><p class="hint">[[Press the commands and watch the file move. ~~ Command dabao aur file ko aage badhte dekho.]]</p><div class="body"></div></div>
+{{Q:revert}}
+{{M:git}}
+</section>
+
+<section id="shell">
+<h2>[[The shell ~~ Shell]]</h2>
+<p>[[A shell runs commands as text. Paths, pipes and redirection let small tools combine. A pipe sends the output of one command into the next. ~~ Shell text command chalata hai. Path, pipe aur redirection se chhote tool judte hain. Pipe ek command ka output agle mein bhejta hai.]]</p>
+<div class="scroll"><table><thead><tr><th>Command</th><th>[[Does ~~ Kya karta hai]]</th></tr></thead><tbody>
+<tr><td>ls, cd, pwd</td><td>[[list, move, show where you are ~~ list, jagah badlo, kahan ho]]</td></tr>
+<tr><td>cat, head, tail</td><td>[[show file contents ~~ file dikhao]]</td></tr>
+<tr><td>grep word file</td><td>[[lines that contain the word ~~ word wali lines]]</td></tr>
+<tr><td>sort, uniq -c</td><td>[[sort lines, count repeats next to each other ~~ sort, saath wali dohraayi ginti]]</td></tr>
+<tr><td>wc -l</td><td>[[count lines ~~ lines ginna]]</td></tr>
+<tr><td>cmd > file, cmd >> file</td><td>[[overwrite, append ~~ naya likho, peechhe jodo]]</td></tr>
+</tbody></table></div>
+<p>[[uniq only merges neighbouring lines, so sort first. ~~ uniq sirf aas paas wali lines milata hai, isliye pehle sort karo.]]</p>
+<div class="demo" id="d-cmd"><h4>[[Which command? ~~ Kaunsa command?]]</h4><p class="hint">[[Match the job to the tool. ~~ Kaam ko tool se milao.]]</p><div class="body"></div></div>
+{{Q:pipe}}
+{{M:shell}}
+</section>
+
+<section id="devtools">
+<h2>[[Browser developer tools ~~ Browser developer tools]]</h2>
+<p>[[Open them with F12 or right click and Inspect. Elements shows the page’s HTML and CSS, Console shows messages and runs JavaScript, Network lists every request with its status, headers and response, and Memory helps find leaks. ~~ F12 ya right click karke Inspect se kholo. Elements page ka HTML aur CSS dikhata hai, Console message aur JavaScript, Network har request uske status, header aur response ke saath, aur Memory leak dhoondne mein madad karta hai.]]</p>
+<p>[[To find the API a page calls, open Network, filter by Fetch or XHR, then reload. ~~ Page kaunsa API call karta hai ye dhoondne ko Network kholo, Fetch ya XHR filter karo, phir reload.]]</p>
+{{Q:network}}
+{{M:devtools}}
+</section>
+
+<section id="env">
+<h2>[[Environments and dependencies ~~ Environment aur dependencies]]</h2>
+<p>[[Each project needs its own set of packages, or one upgrade breaks another project. A virtual environment isolates them. A requirements or project file records what to install, and a lock file pins exact versions so others get the same result. Tools such as uv and pip manage this. ~~ Har project ko apne package chahiye, warna ek upgrade doosre project ko tod dega. Virtual environment inhe alag rakhta hai. Requirements ya project file batati hai kya install karna hai, aur lock file exact version pin karti hai taaki doosron ko wahi natija mile. uv aur pip ye sambhalte hain.]]</p>
+<p>[[Keys and passwords go in environment variables or a .env file that is listed in .gitignore, never in the code. ~~ Key aur password environment variable ya .gitignore mein likhi .env file mein rakho, code mein kabhi nahi.]]</p>
+{{Q:lock}}
+{{M:env}}
+</section>
+
+<section id="cheat">
+<h2>[[Cheat sheet ~~ Cheat sheet]]</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>[[Self-check ~~ Khud ko parkho]]</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[git commands for saving, sharing and undoing work, and what each browser developer tools panel shows ~~ kaam save, share aur undo karne ke git command, aur browser developer tools ka har panel kya dikhata hai]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">[[Start again with new numbers ~~ Naye numbers se phir shuru]]</button></div>
+</div>
+</section>

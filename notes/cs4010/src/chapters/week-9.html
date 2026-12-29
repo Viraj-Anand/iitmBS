@@ -1,0 +1,34 @@
+<!-- Own text and examples. -->
+<section id="jsx">
+<h2>[[Components and JSX ~~ Components aur JSX]]</h2>
+<p>[[<b>React</b> builds a UI from <b>components</b>: functions that return <b>JSX</b>, an HTML like syntax. Component names start with a capital letter. In JSX use <code>className</code>, close every tag, put JavaScript in braces and return one root (or a fragment). ~~ <b>React</b> UI ko <b>components</b> se banata: functions jo <b>JSX</b> lautate. Naam bade akshar se. JSX mein <code>className</code>, har tag band, JavaScript braces mein, ek root (ya fragment).]]</p>
+<pre class="c"><code>function Greet({ name }) {
+  return &lt;h2 className="hi">Hello {name}&lt;/h2>;
+}
+&lt;Greet name="Asha" /></code></pre>
+<p>[[<b>Props</b> are inputs from the parent and are read only. <b>children</b> is what sits between the tags. ~~ <b>Props</b> parent se aane wale input, sirf padhne ke. <b>children</b> tags ke beech ka content.]]</p>
+{{Q:props}}
+{{M:jsx}}
+</section>
+
+<section id="vdom">
+<h2>[[Virtual DOM and rendering ~~ Virtual DOM]]</h2>
+<p>[[On a change React builds a new tree of element objects (the <b>virtual DOM</b>), compares it with the previous one (<b>reconciliation</b>) and applies only the differences to the real DOM. Rendering a component does not mean the screen changed. Give list items a stable <b>key</b> so React can match them. ~~ Badlav par React naya element tree (<b>virtual DOM</b>) banata, purane se milata (<b>reconciliation</b>) aur sirf fark asli DOM par lagata. Render ka matlab screen badalna nahi. List items ko sthir <b>key</b> do.]]</p>
+<div class="demo" id="d-diff"><h4>[[What gets patched? ~~ Kya patch hoga?]]</h4><p class="hint">[[Change one item and see which DOM nodes would update. ~~ Ek item badlo aur dekho kaun sa DOM node badlega.]]</p><div class="body"></div></div>
+{{M:vdom}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[no past questions yet; this week follows the syllabus: JSX rules, props and the virtual DOM. ~~ abhi past sawaal nahi; syllabus ke hisaab se JSX rules, props, virtual DOM.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

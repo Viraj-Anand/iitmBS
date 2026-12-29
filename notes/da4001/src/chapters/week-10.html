@@ -1,0 +1,55 @@
+<section id="parts">
+<h2>Trend, season and noise</h2>
+<p>[[A time series is a value recorded over time. It can be split into a trend (slow rise or fall), a season (a pattern that repeats with a fixed period) and what is left over. ~~ Time series waqt ke saath likhi value hai. Ise trend (dheema chadhaav ya utaar), season (tay avadhi par dohraane wala pattern) aur bachi hui cheez mein baanta ja sakta hai.]]</p>
+<div class="key">$$y_t=T_t+S_t+R_t\quad\text{or}\quad y_t=T_t\times S_t\times R_t$$</div>
+<p>[[Use the multiplicative form when the size of the seasonal swing grows with the level. ~~ Jab season ka jhatka level ke saath badhta ho to guna wala roop lo.]]</p>
+<div class="ex ana"><h4>[[Comparison: ice cream sales ~~ Misaal: ice cream ki sales]]</h4><p>[[The town grows, so sales creep up (trend). Every summer they jump (season). A sudden rainy week is the noise. ~~ Shehar badh raha hai to sales dheere badhti hai (trend). Har garmi mein uchaal (season). Achanak baarish wala hafta noise.]]</p></div>
+<div class="demo" id="d-series"><h4>[[Trend plus season ~~ Trend aur season]]</h4><div class="body"></div></div>
+{{M:parts}}
+{{Q:parts}}
+</section>
+
+<section id="smooth">
+<h2>Moving averages</h2>
+<p>[[A moving average replaces each value with the mean of the last w values. A wider window is smoother but reacts later. A window equal to the season length removes the season. ~~ Moving average har value ko pichhli w values ke mean se badalta hai. Chaudi window zyada smooth par dheere react karti hai. Season ki lambai jitni window season hata deti hai.]]</p>
+<pre>df["ma7"] = df["sales"].rolling(7).mean()   # first 6 rows are NaN</pre>
+{{Q:ma}}
+</section>
+
+<section id="models">
+<h2>Prophet and DeepAR</h2>
+<p>[[Prophet adds a trend, seasonal curves and holiday effects, and needs a table with the columns ds (date) and y (value). DeepAR is a recurrent neural network trained across many related series; it gives a probability distribution for each future step. ~~ Prophet trend, season curves aur holiday effects jodta hai, aur ds (date), y (value) columns wali table leta hai. DeepAR ek recurrent neural network hai jo kai milte-julte series par train hota hai aur har aane wale step ka probability distribution deta hai.]]</p>
+<pre>m = Prophet()
+m.fit(df)                                  # columns ds, y
+future = m.make_future_dataframe(periods=30)
+fc = m.predict(future)    # yhat, yhat_lower, yhat_upper</pre>
+</section>
+
+<section id="split">
+<h2>Testing a forecast</h2>
+<p>[[Never shuffle a time series. Train on the past and test on the future, and repeat by moving the cut forward. Compare against a naive forecast: tomorrow equals today. ~~ Time series ko shuffle mat karo. Past par train, future par test, aur cut aage khiska kar dohrao. Naive forecast se tulna karo: kal aaj jaisa.]]</p>
+<div class="key">$$\text{MAE}=\frac1n\sum|y_t-\hat y_t|,\qquad \text{MAPE}=\frac{100}{n}\sum\Big|\frac{y_t-\hat y_t}{y_t}\Big|$$</div>
+{{M:split}}
+{{Q:split}}
+</section>
+
+<section id="anomaly">
+<h2>Anomaly detection</h2>
+<p>[[An anomaly is a point far from what was expected. A simple rule: flag it when it is more than k standard deviations from the mean of recent values, or outside the forecast interval. ~~ Anomaly umeed se bahut door wala point hai. Saada rule: haal ki values ke mean se k standard deviation se zyada door ho, ya forecast interval ke bahar, to flag karo.]]</p>
+<div class="demo" id="d-anom"><h4>[[Catch the odd point ~~ Ajeeb point pakdo]]</h4><div class="body"></div></div>
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[no past questions yet for this week; revise trend and season, time ordered splits and moving averages ~~ is week ke past sawaal abhi nahi; trend aur season, waqt ke kram wale split aur moving average dohrao]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

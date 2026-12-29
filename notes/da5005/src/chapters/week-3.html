@@ -1,0 +1,53 @@
+<section id="pos">
+<h2>POS tagging and NER</h2>
+<p>[[POS tagging gives every word a class such as noun or verb. It is hard because a word can take several classes: in "Time flies like an arrow" several words are ambiguous, so more than one structure fits. Named entity recognition marks spans such as person, place or organisation, and spans can nest or overlap ("Amazon" inside "Amazon River"). Both can be treated as classification of each token. Clustering helps by grouping words or entities without labels. ~~ POS tagging har shabd ko class deti hai jaise noun ya verb. Mushkil isliye ki ek shabd kai class le sakta hai: "Time flies like an arrow" mein kai shabd ambiguous, to ek se zyada banawat. NER insaan, jagah, sanstha jaise spans pehchaanta hai, aur spans andar-andar ya overlap ho sakte hain. Dono ko har token ka classification maan sakte hain. Clustering bina label ke milte shabd ya entities groups karta hai.]]</p>
+<p>[[Rule based tagging uses hand written rules and is not always right. ~~ Rule based tagging haath ke niyam lagati hai aur hamesha sahi nahi hoti.]]</p>
+</section>
+
+<section id="nb">
+<h2>Naive Bayes</h2>
+<div class="key">$$\hat c=\arg\max_c P(c)\prod_i P(w_i|c)$$</div>
+<p>[[It assumes the features are independent given the class, gives probabilities, and needs smoothing so that an unseen word does not make the product zero. Add one smoothing: $P(w|c)=\dfrac{count+1}{total+V}$. ~~ Maanta hai class di ho to features independent, probabilities deta hai, aur unseen shabd se product zero na ho isliye smoothing chahiye. Add one: $P(w|c)=\dfrac{count+1}{total+V}$.]]</p>
+<div class="ex ana"><h4>[[Comparison: clues counted separately ~~ Misaal: alag-alag suraag]]</h4><p>[[A detective multiplies how likely each clue is for each suspect, as if the clues had nothing to do with each other. ~~ Jasoos har suraag ki sambhavna har sandigdh ke liye guna karta hai, jaise suraag aapas mein jude hi na hon.]]</p></div>
+{{M:nb}}
+{{Q:nb}}
+</section>
+
+<section id="hmm">
+<h2>Hidden Markov models</h2>
+<p>[[Tags are hidden states and words are what we see. Transition probabilities link tags, emission probabilities link a tag to a word. A tag sequence scores: ~~ Tags chhupi states hain aur shabd dikhte hain. Transition probability tags ko, emission probability tag ko shabd se jodti hai. Tag sequence ka score:]]</p>
+<div class="key">$$P(t,w)=\prod_{i}P(t_i|t_{i-1})\,P(w_i|t_i)$$</div>
+<p>[[Both parts are needed: the best tag for a word alone may not fit the sequence. The forward algorithm sums over all sequences: initialise $\alpha_1$, recurse $\alpha_t$, add up the final states. Viterbi does the same with max and keeps back pointers to get the best sequence. ~~ Dono hisse zaroori: akele shabd ka best tag sequence mein fit na ho. Forward algorithm saare sequences par jodta hai: $\alpha_1$ shuru karo, $\alpha_t$ aage badhao, aakhri states jodo. Viterbi wahi max se karta hai aur back pointers se best sequence.]]</p>
+<div class="demo" id="d-hmm"><h4>[[Tag with an HMM ~~ HMM se tag karo]]</h4><p class="hint">[["fish swim": tags Noun and Verb. ~~ "fish swim": tags Noun aur Verb.]]</p><div class="body"></div></div>
+{{M:hmm}}
+{{Q:hmm}}
+</section>
+
+<section id="crf">
+<h2>MEMM and CRF</h2>
+<p>[[An HMM models how words are generated and uses only the current tag for the word. MEMM and CRF are discriminative: they model tags given the whole sentence and can use overlapping features such as suffixes, capitals and neighbouring words. MEMM normalises at every step (label bias); a CRF normalises once over the whole sequence. Feature weights count as parameters. ~~ HMM shabd kaise bante hain model karta hai aur shabd ke liye sirf current tag. MEMM aur CRF discriminative hain: poora vaakya diye tags, overlapping features jaise suffix, capital, padosi shabd. MEMM har step par normalise karta hai (label bias); CRF poore sequence par ek baar. Feature weights parameters ginte hain.]]</p>
+{{M:crf}}
+</section>
+
+<section id="metrics">
+<h2>Scores</h2>
+<div class="key">$$P=\frac{TP}{TP+FP},\quad R=\frac{TP}{TP+FN},\quad F_1=\frac{2PR}{P+R},\quad Acc=\frac{correct}{total}$$</div>
+<div class="demo" id="d-prf"><h4>[[Precision and recall ~~ Precision aur recall]]</h4><div class="body"></div></div>
+{{M:metrics}}
+{{Q:metrics}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[HMM and CRF calculations, the forward algorithm order, accuracy, precision, recall and F1, and Naive Bayes facts ~~ HMM aur CRF ke calculations, forward algorithm ka kram, accuracy, precision, recall, F1 aur Naive Bayes ke facts]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

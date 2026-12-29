@@ -1,0 +1,6 @@
+(()=>{const box=body('d-alu'),out=el('div'),m=say(),ctl=el('div');let a=12,b=5,op='ADD';const F={ADD:()=>a+b,SUB:()=>a-b,AND:()=>a&b,OR:()=>a|b,SLT:()=>a<b?1:0};const bin=x=>(x&255).toString(2).padStart(8,'0');
+const draw=()=>{const y=F[op]()&255;out.replaceChildren(table(['','dec','bin'],[['a',a,bin(a)],['b',b,bin(b)],['y',y,bin(y)]]));m.textContent=(op==='ADD'&&a+b>255)?L('Carry out: the 8 bit result wrapped.','Carry out: 8 bit result ghoom gaya.'):(op==='SUB'&&a<b)?L('Borrow: the result is the two\'s complement.','Borrow: result two\'s complement hai.'):L('Zero flag: ','Zero flag: ')+(y===0?1:0)};
+onLang(()=>{ctl.replaceChildren(slider('a',0,255,1,a,x=>String(x),x=>{a=x;draw()}),slider('b',0,255,1,b,x=>String(x),x=>{b=x;draw()}),row(...Object.keys(F).map(k=>btn(k,()=>{op=k;draw()},'btn quiet'))));draw()});box.append(ctl,out,m)})();
+(()=>{const box=body('d-ctrl'),C={'add':[1,0,0,0,0],'addi':[1,0,0,1,0],'lw':[1,1,0,1,0],'sw':[0,0,1,1,0],'beq':[0,0,0,0,1]},N=['RegWrite','MemRead','MemWrite','ALUSrc imm','Branch'],out=el('div'),m=say(),ctl=el('div');let k='add';
+const draw=()=>{out.replaceChildren(table(N,[C[k]]));m.textContent=L('Instruction: ','Instruction: ')+k};
+onLang(()=>{ctl.replaceChildren(row(...Object.keys(C).map(n=>btn(n,()=>{k=n;draw()},'btn quiet'))));draw()});box.append(ctl,out,m)})();

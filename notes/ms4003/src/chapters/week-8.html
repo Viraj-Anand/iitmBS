@@ -1,0 +1,52 @@
+<!-- Own text and examples. -->
+<section id="life">
+<h2>[[Credit and its life cycle ~~ Credit aur uska life cycle]]</h2>
+<p>[[A loan goes through application, approval, disbursal, repayment and, sometimes, collection. A term loan is repaid on a schedule. Revolving credit, such as a credit card, can be drawn, repaid and drawn again up to a limit. ~~ Loan application, manzoori, paisa dena, chukana aur kabhi vasooli se guzarta hai. Term loan tay schedule par chukta hai. Revolving credit, jaise credit card, limit tak baar baar lo aur chukao.]]</p>
+<p>[[Days past due, DPD, counts how late a borrower is. Buckets such as 30 to 59 DPD correspond to about two missed monthly instalments. Loss on a book is often split as below: probability of default, share lost if they default, and amount owed then. ~~ Days past due (DPD) batata hai kitni der hui. 30 se 59 DPD bucket lagbhag do chhooti monthly kist. Nuksaan teen hisson mein: default ki probability, default par gaya hissa, aur us waqt ka bakaya.]]</p>
+<div class="key">$$EL=PD\times LGD\times EAD$$</div>
+<p>[[To build a probability of default model, choose an observation window for the inputs and a later performance window to see who defaulted. Vintage analysis, which follows accounts opened in the same month as they age, helps to pick the length. ~~ PD model ke liye inputs ki observation window aur baad ki performance window chuno jisme dekho kaun default hua. Vintage analysis, ek mahine mein khule khaaton ko umar ke saath dekhna, lambai chunne mein madad karta hai.]]</p>
+<div class="ex ana"><h4>[[Comparison: following one batch ~~ Misaal: ek batch ko dekhna]]</h4><p>[[A college follows the batch that joined in one year to see how many drop out by each semester. Vintage analysis does this with loans. ~~ College ek saal aaye batch ko dekhta hai ki har semester tak kitne chhod gaye. Vintage analysis yahi loan ke saath karta hai.]]</p></div>
+{{M:life}}
+</section>
+<section id="roll">
+<h2>[[Roll rates ~~ Roll rate]]</h2>
+<p>[[A roll rate table compares the bucket a customer was in with the bucket they are in later. Moving to a worse bucket is rolling forward; to a better one is rolling back; staying is stable. Each rate is that count divided by all who started in the bucket. ~~ Roll rate table pehle ke bucket ko baad ke bucket se milata hai. Bure bucket mein jaana roll forward, behtar mein roll back, wahi rehna stable. Har rate = wo ginti bata us bucket mein shuru karne wale sab.]]</p>
+<div class="key">$$\text{roll forward}=\frac{\text{moved worse}}{\text{started in bucket}},\qquad \text{roll back}=\frac{\text{moved better}}{\text{started in bucket}}$$</div>
+<p>[[The bucket where very few ever roll back is often taken as the definition of default. ~~ Jis bucket se bahut kam log wapas aate hain, aksar wahi default ki paribhasha banta hai.]]</p>
+<div class="demo" id="d-roll"><h4>[[One row of the table ~~ Table ki ek row]]</h4><p class="hint">[[Split 1000 customers who were 30 to 59 days late. ~~ 30 se 59 din late 1000 customers ko baanto.]]</p><div class="body"></div></div>
+{{Q:back}}
+{{M:roll}}
+</section>
+<section id="ks">
+<h2>[[Gains table, KS and capture rate ~~ Gains table, KS aur capture rate]]</h2>
+<p>[[Sort applicants by predicted risk, riskiest first, and cut them into ten equal groups called deciles. The capture rate at the top k deciles is the share of all defaulters found there. KS is the largest gap between the cumulative share of bad customers and the cumulative share of good ones. A larger KS means the model separates them better. ~~ Applicants ko predicted risk se lagao, sabse risky pehle, aur das barabar hisson (decile) mein kaato. Top k decile ka capture rate = saare defaulters mein se wahan mile hisse. KS = bad aur good customers ke cumulative hisson ka sabse bada gap. Bada KS matlab model behtar alag karta hai.]]</p>
+<div class="key">$$KS=\max_k\left|\frac{\text{bad up to }k}{\text{all bad}}-\frac{\text{good up to }k}{\text{all good}}\right|$$</div>
+<div class="demo" id="d-ks"><h4>[[Read a gains table ~~ Gains table padho]]</h4><p class="hint">[[Change how sharp the model is. ~~ Model ki tezi badlo.]]</p><div class="body"></div></div>
+{{M:ks}}
+</section>
+<section id="iv">
+<h2>[[WoE, information value and stability ~~ WoE, information value aur stability]]</h2>
+<p>[[Weight of evidence replaces each category or bin of a variable by the log of the share of goods over the share of bads in it. Information value adds up the differences, and scores how useful the variable is. Below 0.02 is useless, 0.02 to 0.1 weak, 0.1 to 0.3 medium, 0.3 to 0.5 strong, and above 0.5 suspiciously good. ~~ Weight of evidence har category ya bin ko good hisse bata bad hisse ke log se badalta hai. Information value farak jodkar batata hai variable kitna kaam ka hai. 0.02 se kam bekaar, 0.02 se 0.1 kamzor, 0.1 se 0.3 theek, 0.3 se 0.5 strong, 0.5 se upar shaq layak.]]</p>
+<div class="key">$$WoE_i=\ln\frac{g_i}{b_i},\qquad IV=\sum_i (g_i-b_i)\,WoE_i$$</div>
+<p>[[The population stability index, PSI, compares today's mix of applicants with the mix the model was trained on. Under 0.1 is stable, 0.1 to 0.25 shows a shift worth watching, above 0.25 calls for retraining. ~~ PSI aaj ke applicants ke mix ko training wale mix se compare karta hai. 0.1 se kam sthir, 0.1 se 0.25 badlav par nazar, 0.25 se upar dobara train karo.]]</p>
+{{M:iv}}
+</section>
+<section id="reject">
+<h2>[[Reject inference and choosing a cut off ~~ Reject inference aur cut off]]</h2>
+<p>[[Only approved applicants ever show whether they repay, so a model trained on them alone is biased. Reject inference estimates how the declined ones would have behaved and includes them. ~~ Sirf manzoor applicants hi batate hain ki chukaya ya nahi, to unpar hi trained model biased hota hai. Reject inference andaza lagata hai ki thukraye gaye kaise hote aur unhe shaamil karta hai.]]</p>
+<p>[[To choose a cut off, give each cell of the confusion matrix a money value: profit on a good loan given, loss on a bad loan given, and possibly the profit missed on a good applicant rejected. Total the value and pick the cut off that maximises it. Check whether the table puts actual classes on rows or columns before reading it. ~~ Cut off ke liye confusion matrix ke har khaane ko paisa do: achhe loan ka munafa, bure loan ka nuksaan, aur thukraye achhe applicant ka chhoota munafa. Total karo aur sabse zyada wala cut off lo. Padhne se pehle dekho actual class rows par hai ya columns par.]]</p>
+{{M:reject}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: KS and capture rate from a gains table, roll forward and roll back rates, strength by information value, PSI, reject inference, profit from a confusion matrix. ~~ Zyada poocha jata hai: gains table se KS aur capture rate, roll forward aur roll back, information value ki taakat, PSI, reject inference, confusion matrix se munafa.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

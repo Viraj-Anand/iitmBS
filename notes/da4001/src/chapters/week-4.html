@@ -1,0 +1,73 @@
+<section id="image">
+<h2>Images as arrays</h2>
+<p>[[A grayscale 8-bit image is a 2D array: 0 is black and 255 is white. A colour image has a third axis of 3 channels. NumPy shows it as (Height, Width, 3). PyTorch tensors use (3, Height, Width). ~~ Grayscale 8-bit image 2D array hai: 0 kaala, 255 safed. Colour image mein 3 channels ka teesra axis hota hai. NumPy mein (Height, Width, 3). PyTorch tensor mein (3, Height, Width).]]</p>
+<p>[[PIL opens colour images in RGB order. OpenCV reads them in BGR order, so red and blue look swapped if you mix the two. ~~ PIL colour image ko RGB kram mein kholta hai. OpenCV BGR mein padhta hai, isliye dono mila do to red aur blue ulat dikhte hain.]]</p>
+<pre>img = Image.open("cat.jpg")            # PIL, RGB, size is (width, height)
+bgr = cv2.imread("cat.jpg")            # NumPy, BGR, shape is (height, width, 3)
+rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
+small = cv2.resize(bgr, (320, 240))    # (width, height)</pre>
+<p>[[Watch the order: resize takes (width, height) while the array shape is (height, width). A forced new size can change the aspect ratio and stretch the picture. ~~ Kram dhyan se: resize (width, height) leta hai, array shape (height, width) hoti hai. Zabardasti naya size dene se aspect ratio badal sakta hai aur picture khinch jaati hai.]]</p>
+<div class="ex ana"><h4>[[Comparison: three transparent sheets ~~ Misaal: teen paardarshi sheets]]</h4><p>[[A colour picture is three sheets of numbers, one for red, one for green, one for blue, laid on top of each other. ~~ Colour picture numbers ki teen sheets hai, red, green, blue, ek ke upar ek.]]</p></div>
+{{Q:shape}}
+{{M:image}}
+</section>
+
+<section id="augment">
+<h2>Data augmentation</h2>
+<p>[[Augmentation makes changed copies of training images: flips, small rotations, crops, colour shifts. The model sees more variety and overfits less. Apply it to training data only. ~~ Augmentation training images ki badli hui copies banata hai: flip, thoda rotate, crop, colour shift. Model zyada variety dekhta hai aur kam overfit karta hai. Sirf training data par lagao.]]</p>
+<pre>train_tf = transforms.Compose([
+    transforms.Resize((224, 224)),
+    transforms.RandomHorizontalFlip(),
+    transforms.ToTensor(),                 # 0..255 to 0..1, channels first
+    transforms.Normalize(mean, std)])</pre>
+{{Q:augment}}
+</section>
+
+<section id="tasks">
+<h2>Four vision tasks</h2>
+<div class="scroll"><table><thead><tr><th>Task</th><th>Output</th></tr></thead><tbody>
+<tr><td>Classification</td><td>[[one label for the whole image ~~ poori image ka ek label]]</td></tr>
+<tr><td>Detection</td><td>[[a box and label for each object ~~ har object ka box aur label]]</td></tr>
+<tr><td>Semantic segmentation</td><td>[[a class for every pixel ~~ har pixel ki class]]</td></tr>
+<tr><td>Instance segmentation</td><td>[[a separate mask for each object ~~ har object ka alag mask]]</td></tr></tbody></table></div>
+<div class="demo" id="d-task"><h4>[[Which vision task is this? ~~ Ye kaunsa vision task hai?]]</h4><div class="body"></div></div>
+{{M:tasks}}
+</section>
+
+<section id="yolo">
+<h2>Detection and non-maximum suppression</h2>
+<p>[[A detector such as YOLO predicts many overlapping boxes. Non-maximum suppression keeps the box with the highest confidence, removes boxes that overlap it too much (by IoU, intersection over union), and repeats with what is left. ~~ YOLO jaisa detector kai overlapping boxes deta hai. Non-maximum suppression sabse zyada confidence wala box rakhta hai, usse zyada overlap (IoU, intersection over union) wale boxes hataata hai, aur baaki par dohraata hai.]]</p>
+{{Q:nms}}
+</section>
+
+<section id="transfer">
+<h2>Transfer learning with CNNs</h2>
+<p>[[A network trained on ImageNet already knows edges and textures. Load ResNet or MobileNet, freeze the body, replace the last layer with one for your classes and train only that. Unfreeze later with a small learning rate if you have enough data. MobileNet is the light choice for phones. ~~ ImageNet par trained network edges aur textures pehle se jaanta hai. ResNet ya MobileNet load karo, body freeze karo, aakhri layer apni classes wali lagao aur sirf use train karo. Data kaafi ho to baad mein chhoti learning rate se unfreeze karo. Phone ke liye MobileNet halka hai.]]</p>
+<pre>net = torchvision.models.resnet18(weights="DEFAULT")
+for p in net.parameters(): p.requires_grad = False
+net.fc = nn.Linear(net.fc.in_features, 5)   # new head trains</pre>
+</section>
+
+<section id="vit">
+<h2>Vision Transformer</h2>
+<p>[[A Vision Transformer cuts the image into square patches, turns each patch into a vector, adds position information and runs a transformer. A learnable class token is put in front, and its final state is used for classification. ~~ Vision Transformer image ko chaukor patches mein kaatta hai, har patch ko vector banata hai, position jodta hai aur transformer chalata hai. Aage ek learnable class token lagta hai, jiske final state se classification hota hai.]]</p>
+<div class="key">$$\text{patches}=\frac{H}{P}\times\frac{W}{P},\qquad \text{sequence length}=\text{patches}+1,\qquad \text{patch values}=P\times P\times C$$</div>
+<div class="demo" id="d-patch"><h4>[[Count the patches of a ViT ~~ ViT ke patches gino]]</h4><div class="body"></div></div>
+{{M:patch}}
+{{Q:cls}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[how PIL and OpenCV store an image, resizing and augmentation, naming the vision task, NMS, and counting ViT patches ~~ PIL aur OpenCV image kaise rakhte hain, resize aur augmentation, vision task pehchanna, NMS, aur ViT patches ginna]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

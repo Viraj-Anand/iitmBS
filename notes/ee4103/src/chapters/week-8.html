@@ -1,0 +1,36 @@
+<!-- Own text and examples. -->
+<section id="isi">
+<h2>[[Inter symbol interference ~~ Inter symbol interference]]</h2>
+<p>[[A rectangular pulse needs infinite bandwidth. A band limited channel stretches pulses, so each sample contains parts of earlier and later symbols: inter symbol interference (ISI). ~~ Aayataakaar pulse ko anant bandwidth chahiye. Seemit channel pulse ko kheench deta hai, to har sample mein pichhle aur agle symbols ka hissa: ISI.]]</p>
+<p>[[Nyquist criterion: the overall pulse must be 1 at its own sampling instant and 0 at every other multiple of the symbol time T. The sinc pulse does this in the smallest bandwidth, Rs/2, but its tails decay slowly and it is very sensitive to timing error. ~~ Nyquist kasauti: kul pulse apne sampling pal par 1 aur baaki har T ke gune par 0. Sinc pulse sabse kam bandwidth Rs/2 mein ye karta hai, par poonchh dheere ghat-ti aur timing galti par nazuk.]]</p>
+<div class="ex ana"><h4>[[Comparison: echo in a hall ~~ Misaal: hall ki goonj]]</h4><p>[[Speak too fast in an echoing hall and each word rides on the last one. ~~ Goonjte hall mein tez bolo to har shabd pichhle par chadh jaata hai.]]</p></div>
+{{M:isi}}
+</section>
+<section id="rc">
+<h2>[[Raised cosine and root raised cosine ~~ Raised cosine aur root raised cosine]]</h2>
+<p>[[The raised cosine pulse meets the Nyquist criterion with a smooth spectral roll off. The roll off factor β from 0 to 1 trades extra bandwidth for faster decaying tails. In practice it is split: a root raised cosine filter at the transmitter and another at the receiver, whose product is the raised cosine. ~~ Raised cosine pulse naram spectral dhalaan ke saath Nyquist kasauti poori karta hai. Roll off β (0 se 1) extra bandwidth dekar tez ghat-ti poonchh leta hai. Amal mein ise baant-te hain: transmitter aur receiver dono par root raised cosine, jinka guna raised cosine.]]</p>
+<div class="key">$$B_{baseband}=\frac{(1+\beta)R_s}{2},\qquad B_{passband}=(1+\beta)R_s$$</div>
+<div class="demo" id="d-rc"><h4>[[Pulse and bandwidth ~~ Pulse aur bandwidth]]</h4><p class="hint">[[Move the roll off. ~~ Roll off badlo.]]</p><div class="body"></div></div>
+{{Q:split}}
+{{M:rc}}
+</section>
+<section id="eye">
+<h2>[[Matched filter and eye diagram ~~ Matched filter aur eye diagram]]</h2>
+<p>[[A matched filter, shaped like the time reversed transmitted pulse, gives the highest possible SNR at the sampling instant in white noise. Its peak SNR depends on pulse energy, not shape: 2E/N0. ~~ Matched filter, bheje pulse ka samay ulta aakaar, white noise mein sampling pal par sabse bada SNR deta hai. Ye pulse ki energy par nirbhar, aakaar par nahi: 2E/N0.]]</p>
+<p>[[An eye diagram overlays many symbol periods on one screen. A wide open eye means good margin: its height shows noise margin, its width the tolerance to timing error, and a closing eye signals ISI or noise. ~~ Eye diagram kai symbol periods ek screen par chadhata hai. Khuli aankh yani achhi gunjaish: oonchai noise margin, chaudai timing galti sehan, aur band hoti aankh ISI ya noise.]]</p>
+<div class="demo" id="d-eye"><h4>[[Eye opening ~~ Aankh ka khulapan]]</h4><p class="hint">[[Each symbol leaks a fraction into the next. ~~ Har symbol ka thoda hissa agle mein jaata hai.]]</p><div class="body"></div></div>
+{{M:mf}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[This course has no past papers on file, so these questions follow the syllabus. ~~ Is course ke purane paper uplabdh nahi, isliye sawaal syllabus par hain.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

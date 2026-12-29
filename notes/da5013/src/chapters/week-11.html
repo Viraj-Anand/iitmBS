@@ -1,0 +1,51 @@
+<section id="cues">
+<h2>Depth cues</h2>
+<p>[[Depth estimation gives a distance for every pixel. From one image (monocular) we use cues: known object size, occlusion, perspective lines, texture becoming denser with distance, shading, haze. With two views (binocular) we get disparity. ~~ Depth estimation har pixel ki doori deta hai. Ek image (monocular) se cues: jaani cheez ka size, occlusion, perspective lines, door hone par ghana texture, shading, dhundh. Do views (binocular) se disparity.]]</p>
+{{M:cues}}
+{{Q:cues}}
+</section>
+
+<section id="stereo">
+<h2>Stereo and disparity</h2>
+<div class="key">$$Z=\frac{f\,B}{d}$$</div>
+<p>[[f is the focal length in pixels, B the distance between the two cameras, d the disparity: the horizontal shift of a point between left and right images. Near objects shift a lot, far ones little. Left right consistency checks that the disparity from left to right agrees with right to left. ~~ f focal length (pixels), B dono cameras ki doori, d disparity: point ka left-right image mein aada khiskaav. Paas ki cheez zyada khiskti, door ki kam. Left right consistency dekhta hai ki left se right wali disparity right se left wali se mile.]]</p>
+<div class="ex ana"><h4>[[Comparison: your two eyes ~~ Misaal: do aankhein]]</h4><p>[[Hold a finger near your face and close one eye, then the other: it jumps. A far wall hardly moves. ~~ Ungli chehre ke paas rakhkar ek-ek aankh band karo: kood jaati hai. Door deewar mushkil se hilti.]]</p></div>
+<div class="demo" id="d-depth"><h4>[[Disparity to depth ~~ Disparity se depth]]</h4><div class="body"></div></div>
+{{M:stereo}}
+{{Q:stereo}}
+</section>
+
+<section id="upsample">
+<h2>Encoder and decoder sizes</h2>
+<p>[[The encoder shrinks the image to capture context; the decoder grows it back. A transposed convolution gives $(n-1)s-2p+k$; bilinear or nearest upsampling multiplies the side by the scale; pooling divides it. A coarse to fine design first predicts the global layout with a large receptive field, then a second network sharpens local detail. ~~ Encoder context ke liye image chhoti karta; decoder wapas badi. Transposed convolution $(n-1)s-2p+k$ deta; bilinear ya nearest upsampling side ko scale se guna; pooling bhaag. Coarse to fine design pehle bade receptive field se global layout, phir doosra network local detail tez karta.]]</p>
+<div class="demo" id="d-up"><h4>[[Grow back the size ~~ Size wapas badhao]]</h4><div class="body"></div></div>
+{{M:upsample}}
+{{Q:upsample}}
+</section>
+
+<section id="unet">
+<h2>U-Net and Pix2Pix</h2>
+<p>[[U-Net copies each encoder feature map across to the decoder stage of the same size and concatenates, so sharp edges survive. Channels typically double going down (64, 128, 256, 512) and halve going up. Pix2Pix is a conditional GAN for image to image tasks: a U-Net generator with a patch discriminator, adversarial plus L1 loss. ~~ U-Net har encoder feature map ko same size wale decoder stage tak copy karke concatenate karta, to teekhe kinare bachte hain. Channels neeche jaate dugne (64, 128, 256, 512), upar aadhe. Pix2Pix image se image ka conditional GAN: U-Net generator, patch discriminator, adversarial aur L1 loss.]]</p>
+{{M:unet}}
+</section>
+
+<section id="selfsup">
+<h2>Learning without depth labels</h2>
+<p>[[True depth is expensive to collect. Unsupervised monocular depth trains on stereo pairs: from the left image the network predicts disparity, the other view is warped to rebuild the image, and the photometric reconstruction error is the loss, together with smoothness and left right consistency. At test time only one image is needed. In low light, noise hides texture, so augment or enhance. ~~ Asli depth jama karna mehnga. Unsupervised monocular depth stereo jodiyon par train: left image se disparity, doosre view ko warp karke image dobara banao, aur photometric reconstruction error loss, saath smoothness aur left right consistency. Test par ek hi image. Kam roshni mein noise texture chhupata hai, to augment ya enhance.]]</p>
+{{M:selfsup}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[feature map sizes through a network, stereo depth, monocular cues, U-Net channels and the unsupervised training signal ~~ network mein feature map size, stereo depth, monocular cues, U-Net channels aur unsupervised training ka signal]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

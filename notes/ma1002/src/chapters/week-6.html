@@ -1,0 +1,46 @@
+<section id="perm">
+<h2>Permutations: order matters</h2>
+<p>[[A <b>permutation</b> is an arrangement. Picking $r$ of $n$ different objects and placing them in order can be done in ${}^nP_r$ ways. ~~ <b>Permutation</b> matlab kram mein lagana. $n$ alag cheezon mein se $r$ chun kar kram mein rakhne ke ${}^nP_r$ tareeke hain.]]</p>
+<div class="key">$${}^nP_r=\frac{n!}{(n-r)!}$$</div>
+<div class="demo" id="d-pc"><h4>[[Arrange or choose? ~~ Lagana ya chunna?]]</h4><p class="hint">[[Sort each situation. Ask: does swapping two picks give a new result? ~~ Har situation ko sahi dabbe mein daalo. Poochho: do picks badalne se natija naya hota hai?]]</p><div class="body"></div></div>
+{{Q:podium}}
+{{M:perm}}
+</section>
+<section id="repeat">
+<h2>Words with repeated letters</h2>
+<p>[[Swapping identical letters changes nothing, so divide by the factorial of each repeat count. ~~ Ek jaise akshar badalne se kuch nahi badalta, isliye har repeat ginti ke factorial se bhaag do.]]</p>
+<div class="key">$$\frac{n!}{p!\,q!\,\cdots}$$</div>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[LEVEL has 5 letters with L twice and E twice: $\frac{5!}{2!\,2!}=30$ arrangements. ~~ LEVEL mein 5 akshar, L do baar, E do baar: $\frac{5!}{2!\,2!}=30$ tareeke.]]</p></div>
+{{Q:word}}
+{{M:repeat}}
+</section>
+<section id="circle">
+<h2>Circles and restrictions</h2>
+<p>[[Round a table only relative positions count, so $n$ people give $(n-1)!$ seatings. If flipping it over gives the same object, as with a necklace, divide by 2 again. ~~ Gol mez par sirf aapas ki jagah maayne rakhti hai, isliye $n$ log $(n-1)!$ tareeke se baithte hain. Agar palatne par wahi cheez ho, jaise maala, to 2 se aur bhaag do.]]</p>
+<p>[[<b>Together:</b> glue them into one block, arrange, then multiply by the orders inside the block. <b>Never together:</b> total minus together, or place the others first and drop the restricted ones into the gaps. ~~ <b>Saath:</b> unhe ek block bana do, lagao, phir block ke andar ke kram se guna. <b>Kabhi saath nahi:</b> total minus saath, ya pehle baaki log lagao aur shart walon ko gaps mein daalo.]]</p>
+<div class="demo" id="d-seat"><h4>[[Block the friends together ~~ Doston ko saath bitha do]]</h4><p class="hint">[[Choose how many people and how many must sit together in a row. ~~ Kitne log aur kitne saath baithne wale, row mein chuno.]]</p><div class="body"></div></div>
+{{Q:round}}
+{{M:circle}}
+</section>
+<section id="comb">
+<h2>Combinations: order does not matter</h2>
+<p>[[A <b>combination</b> is a selection. Every group of $r$ is counted $r!$ times among the permutations, so divide. ~~ <b>Combination</b> matlab chunna. Permutations mein $r$ ka har group $r!$ baar gina jaata hai, isliye bhaag do.]]</p>
+<div class="key">$${}^nC_r=\frac{n!}{r!\,(n-r)!},\qquad {}^nC_r={}^nC_{n-r},\qquad {}^nC_r={}^{n-1}C_{r-1}+{}^{n-1}C_r$$</div>
+<div class="ex ana"><h4>[[Comparison: team and captains ~~ Misaal: team aur captain]]</h4><p>[[Picking 2 players to go is a combination. Naming a captain and a vice captain from them is a permutation. ~~ 2 khiladi bhejne ke liye chunna combination hai. Unmein captain aur vice captain banana permutation.]]</p></div>
+<p>[[For "choose some from each group", choose inside each group and multiply. Count handshakes, lines or matches as ${}^nC_2$. ~~ "Har group se kuch chuno" mein har group ke andar chuno aur guna karo. Handshake, rekha ya match ${}^nC_2$ se gino.]]</p>
+{{Q:hands}}
+{{M:comb}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[selecting committees or teams with combinations; seating and arrangements with "together", "not together" or circular conditions; arrangements of the letters of a word. ~~ combination se committee ya team chunna; "saath", "saath nahi" ya gol mez wali shart ke saath seating; kisi shabd ke akshar lagana.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

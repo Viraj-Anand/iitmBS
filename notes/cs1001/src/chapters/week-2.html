@@ -1,0 +1,46 @@
+<section id="pseudocode">
+<h2>Pseudocode</h2>
+<p>[[Pseudocode writes the steps in plain, strict form. <code>=</code> stores a value, <code>==</code> asks whether two values are equal and <code>!=</code> whether they differ. <code>if</code> runs a block only when its condition is True, <code>else</code> takes the other case, and braces show what belongs inside. ~~ Pseudocode steps ko saaf, pakke roop mein likhta hai. <code>=</code> value rakhta hai, <code>==</code> barabari poochhta hai, <code>!=</code> alag hone ko. <code>if</code> block tabhi chalata hai jab condition True ho, <code>else</code> doosra case, aur braces batate hain andar kya hai.]]</p>
+<p>[[Two separate ifs are both checked. In an if and else if chain, only the first true branch runs. ~~ Do alag if dono jaanche jaate hain. if / else if ki chain mein sirf pehli sahi branch chalti hai.]]</p>
+{{Q:assign}}
+{{M:pseudocode}}
+</section>
+<section id="conditions">
+<h2>Compound conditions</h2>
+<div class="key">$$\text{A and B: both},\qquad\text{A or B: at least one},\qquad\text{not A: the opposite}$$</div>
+<p>[[To negate a compound condition, flip each part and swap and with or. The opposite of "marks &gt; 80 and city is Pune" is "marks &le; 80 or city is not Pune". ~~ Compound condition ka ulta karne ke liye har hissa palto aur and ko or se badlo. "marks &gt; 80 and city Pune" ka ulta "marks &le; 80 or city Pune nahi".]]</p>
+<div class="ex ana"><h4>[[Comparison: entry at a gate ~~ Misaal: gate par entry]]</h4><p>[["Ticket <b>and</b> ID" keeps out anyone missing either. "Ticket <b>or</b> pass" lets in anyone with one. ~~ "Ticket <b>aur</b> ID": ek bhi na ho to entry nahi. "Ticket <b>ya</b> pass": koi ek ho to entry.]]</p></div>
+<div class="demo" id="d-filter"><h4>[[And, or, not ~~ And, or, not]]</h4><p class="hint">[[Change how two conditions are joined and see which students pass. ~~ Do conditions jodne ka tareeka badlo aur dekho kaunse students chune jaate hain.]]</p><div class="body"></div></div>
+{{Q:negate}}
+{{M:conditions}}
+</section>
+<section id="aggregate">
+<h2>Count, sum and average</h2>
+<p>[[Put the condition inside the loop to count or add only some rows. Compute an average after the loop, and only if the count is not zero. ~~ Kuch hi rows ginne ya jodne ke liye condition loop ke andar rakho. Average loop ke baad nikaalo, aur tabhi jab count zero na ho.]]</p>
+<pre class="scroll" tabindex="0">if (X.Gender == "F" and X.Maths &gt; 70) {
+    count = count + 1
+    sum = sum + X.Maths
+}</pre>
+{{Q:avg}}
+{{M:aggregate}}
+</section>
+<section id="maxmin">
+<h2>Maximum, minimum and the top two</h2>
+<p>[[Keep the best seen so far. Start the maximum at 0 when values cannot be negative, or at the first value. For the second highest, when a new maximum arrives the old maximum becomes second. ~~ Ab tak ka sabse bada yaad rakho. Values negative na hon to maximum 0 se shuru karo, warna pehli value se. Doosra sabse bada rakhne ke liye: naya maximum aaye to purana maximum second ban jaata hai.]]</p>
+<div class="demo" id="d-max"><h4>[[Track the two largest ~~ Do sabse bade pakdo]]</h4><p class="hint">[[Step through and watch first and second. ~~ Step by step first aur second dekho.]]</p><div class="body"></div></div>
+{{Q:second}}
+{{M:maxmin}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[what a variable counts when a loop has a compound condition, far the most; then maximum and second maximum, and counts or sums. ~~ sabse zyada compound condition wale loop mein variable kya ginta hai; phir maximum, second maximum, count aur sum.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

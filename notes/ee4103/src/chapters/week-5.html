@@ -1,0 +1,37 @@
+<!-- Own text and examples. -->
+<section id="fm">
+<h2>[[FM and PM ~~ FM aur PM]]</h2>
+<p>[[In PM the phase follows the message; in FM the instantaneous frequency does, so the phase follows its integral. The envelope is constant: transmit power does not depend on the message and efficient nonlinear amplifiers can be used. ~~ PM mein phase sandesh ke saath; FM mein instantaneous frequency, yani phase uske integral ke saath. Envelope sthir: power sandesh par nirbhar nahi aur efficient nonlinear amplifier chal sakte hain.]]</p>
+<div class="key">$$f_i(t)=f_c+k_f\,m(t),\qquad\Delta f=k_f\max|m|,\qquad\beta=\Delta f/W$$</div>
+<div class="ex ana"><h4>[[Comparison: a siren ~~ Misaal: siren]]</h4><p>[[A siren tells its story through pitch, not loudness. Standing farther away makes it quieter, yet the pattern survives. ~~ Siren apni baat sur se kehta hai, awaaz ki tezi se nahi. Door jaane par dheema, par pattern wahi.]]</p></div>
+<div class="demo" id="d-fmw"><h4>[[Frequency follows message ~~ Frequency sandesh ke saath]]</h4><p class="hint">[[Raise the deviation. ~~ Deviation badhao.]]</p><div class="body"></div></div>
+{{M:fm}}
+</section>
+<section id="carson">
+<h2>[[Bandwidth: Carson rule ~~ Bandwidth: Carson rule]]</h2>
+<p>[[An FM signal has in theory infinitely many sidebands, but nearly all its power lies inside Carson bandwidth. For small β (narrowband FM) it is about 2W, like AM; for large β it is about 2Δf. Broadcast FM uses Δf = 75 kHz and W = 15 kHz, so about 180 kHz. ~~ FM mein sidhaant mein anant sidebands, par lagbhag saari power Carson bandwidth mein. Chhote β (narrowband FM) par lagbhag 2W, AM jaisa; bade β par lagbhag 2Δf. Broadcast FM mein Δf = 75 kHz, W = 15 kHz, yani lagbhag 180 kHz.]]</p>
+<div class="key">$$B_T\approx 2(\Delta f+W)=2W(\beta+1)$$</div>
+<p>[[Wideband FM trades bandwidth for noise performance: above a threshold signal level, the output SNR rises roughly with β squared. Below the threshold it collapses quickly. ~~ Wideband FM bandwidth dekar noise performance kharidta hai: threshold se upar output SNR lagbhag β squared se badhta hai. Neeche tezi se girta hai.]]</p>
+<div class="demo" id="d-car"><h4>[[Carson calculator ~~ Carson calculator]]</h4><p class="hint">[[Move deviation and message bandwidth. ~~ Deviation aur message bandwidth badlo.]]</p><div class="body"></div></div>
+{{Q:nb}}
+{{M:carson}}
+</section>
+<section id="circuits">
+<h2>[[Modulators and demodulators ~~ Modulator aur demodulator]]</h2>
+<p>[[A direct FM modulator drives a voltage controlled oscillator with the message. The indirect (Armstrong) method makes narrowband FM and then multiplies the frequency, which multiplies the deviation too. ~~ Direct FM modulator sandesh se voltage controlled oscillator chalata hai. Indirect (Armstrong) method narrowband FM banakar frequency multiply karta hai, jisse deviation bhi utna guna.]]</p>
+<p>[[Demodulators: a limiter removes amplitude noise, then a slope detector or a phase locked loop recovers frequency. A PLL has a phase detector, a loop filter and a VCO; when locked the VCO follows the input, so the VCO control voltage is the message. Broadcast transmitters boost high audio frequencies (pre emphasis) and receivers cut them back, reducing hiss. ~~ Demodulator: limiter amplitude noise hatata hai, phir slope detector ya phase locked loop frequency nikalta hai. PLL mein phase detector, loop filter aur VCO; lock hone par VCO input ke peeche chalta hai, to VCO control voltage hi sandesh. Broadcast transmitter high frequencies badhata (pre emphasis) aur receiver ghatata hai, jisse hiss kam.]]</p>
+{{M:pll}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[This course has no past papers on file, so these questions follow the syllabus. ~~ Is course ke purane paper uplabdh nahi, isliye sawaal syllabus par hain.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

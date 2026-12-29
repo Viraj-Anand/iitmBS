@@ -1,0 +1,4 @@
+(()=>{
+  calc('d-model',[['vocabulary',1000,100000,1000,50000],['width d',128,2048,128,768],['layers',1,48,1,12]],([V,d,L_])=>({head:['part','millions'],rows:[['embeddings V d',fx(V*d/1e6,2)],['Q, K, V all layers',fx(3*d*d*L_/1e6,2)],['output projection',fx(d*d*L_/1e6,2)],['feed forward',fx(8*d*d*L_/1e6,2)]],note:L('Biases and layer norms are left out; they are small.','Bias aur layer norm chhode hain; chhote hain.')}));
+  calc('d-stream',[['dataset size in GB',1,2000,1,500],['free disk in GB',10,1000,10,100],['fraction you need in percent',1,100,1,1]],([s,d,f])=>({head:['choice','data downloaded (GB)'],rows:[['full load',s],['streaming',fx(s*f/100,1)]],note:s>d?L('It does not fit on disk: stream it.','Disk mein nahi aata: stream karo.'):L('It fits: a normal load allows indexing and shuffling.','Aa jaata hai: saada load indexing aur shuffle deta hai.')}));
+})();

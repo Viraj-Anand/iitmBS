@@ -1,0 +1,53 @@
+<section id="task">
+<h2>Super resolution</h2>
+<p>[[Make a high resolution image from a low resolution one. Many sharp images shrink to the same small one, so the model must choose a plausible answer. Training pairs are made by degrading good images: downsample, blur, add noise. Uses include medical scans, satellite images and old photos. ~~ Kam resolution se zyada resolution image banao. Kai saaf images chhoti hokar ek jaisi, to model ko sambhav jawab chunna padta hai. Training jodiyan acchi images bigaad kar: downsample, blur, noise. Upyog: medical scan, satellite image, purani photo.]]</p>
+<pre>noisy = (img + sigma * torch.randn_like(img)).clamp(0, 1)
+small = F.interpolate(noisy, scale_factor=0.25, mode="bicubic")</pre>
+{{M:task}}
+{{Q:task}}
+</section>
+
+<section id="psnr">
+<h2>PSNR</h2>
+<div class="key">$$PSNR=10\log_{10}\frac{MAX^2}{MSE}$$</div>
+<p>[[MAX is the largest pixel value (255 or 1). Higher is better; ten times less error adds 10 dB. It rewards smooth averages, so a high PSNR image can still look blurry. SSIM compares structure; human judgement is also used. ~~ MAX sabse badi pixel value (255 ya 1). Zyada behtar; error das guna kam to 10 dB zyada. Ye smooth average ko inaam deta hai, to zyada PSNR wali image bhi dhundhli lag sakti. SSIM banawat compare karta; insaani raay bhi.]]</p>
+<div class="demo" id="d-psnr"><h4>[[PSNR from error ~~ Error se PSNR]]</h4><div class="body"></div></div>
+{{M:psnr}}
+{{Q:psnr}}
+</section>
+
+<section id="shuffle">
+<h2>Pixel shuffle</h2>
+<p>[[Sub pixel convolution first produces $C r^2$ channels at low resolution, then rearranges them into C channels at r times the height and width. Most computation stays in the small size, and it avoids some artefacts of transposed convolution. ~~ Sub pixel convolution pehle low resolution par $C r^2$ channels banata, phir unhe r guna height-width par C channels mein sajaata. Zyadatar computation chhote size par, aur transposed convolution ke kuch artefacts se bachaav.]]</p>
+<div class="ex ana"><h4>[[Comparison: dealing cards into a grid ~~ Misaal: patte jodna]]</h4><p>[[Four thin stacks of tiles are interleaved to make one floor twice as long and twice as wide. ~~ Tiles ki chaar gaddiyan milakar dugna lamba aur chauda farsh.]]</p></div>
+<div class="demo" id="d-shuffle"><h4>[[Pixel shuffle shapes ~~ Pixel shuffle ke shapes]]</h4><div class="body"></div></div>
+{{M:shuffle}}
+</section>
+
+<section id="srgan">
+<h2>SRGAN</h2>
+<p>[[The generator, built from residual blocks and pixel shuffle, upsamples. The discriminator, a stack of 8 convolution layers in the paper, tells real high resolution from generated. The generator loss mixes content loss (MSE or distance between VGG features, the perceptual loss) with an adversarial loss, which produces sharper texture, often with a lower PSNR. ~~ Residual blocks aur pixel shuffle wala generator upsample karta. Paper mein 8 convolution layers ka discriminator asli high resolution aur banayi mein farak karta. Generator loss content loss (MSE ya VGG features ki doori, perceptual loss) aur adversarial loss milata, jo teekha texture deta, aksar kam PSNR ke saath.]]</p>
+{{M:srgan}}
+{{Q:srgan}}
+</section>
+
+<section id="restore">
+<h2>Restoration networks</h2>
+<p>[[MPRNet restores in several stages, each refining the last, with a U-Net style part, channel attention blocks and a supervised attention module passing useful features on. Efficient designs replace heavy attention with large kernel depthwise convolutions, which keep a wide view with few weights. ~~ MPRNet kai stages mein restore karta, har ek pichhle ko sudhaarta: U-Net jaisa hissa, channel attention blocks aur supervised attention module jo kaam ke features aage deta. Efficient designs bhaari attention ki jagah bade kernel wale depthwise convolutions, kam weights mein chauda nazaara.]]</p>
+{{M:restore}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[computing PSNR, the SRGAN loss parts and discriminator, pixel shuffle shapes and the parts of MPRNet ~~ PSNR nikaalna, SRGAN ke loss hisse aur discriminator, pixel shuffle shapes aur MPRNet ke hisse]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

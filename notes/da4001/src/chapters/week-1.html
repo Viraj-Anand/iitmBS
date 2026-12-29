@@ -1,0 +1,89 @@
+<section id="numpy">
+<h2>NumPy arrays</h2>
+<p>[[A NumPy array is a grid of values of one type. Its shape says how many rows and columns it has. ~~ NumPy array ek hi type ke values ka grid hai. Shape batati hai kitni rows aur columns hain.]]</p>
+<div class="ex ana"><h4>[[Comparison: a register of marks ~~ Misaal: marks ka register]]</h4><p>[[Rows are students, columns are subjects. Adding along a row gives one total per student. Adding down a column gives one total per subject. ~~ Rows students hain, columns subjects. Row ke saath jodo to har student ka total, column ke neeche jodo to har subject ka total.]]</p></div>
+<pre>A = np.array([[2, 4, 6],
+              [1, 3, 5]])
+A.shape        # (2, 3)
+A.sum(axis=0)  # [3, 7, 11]   down the columns
+A.sum(axis=1)  # [12, 9]      along the rows</pre>
+<p>[[The axis you name is the one that disappears. With axis 1 the three columns are squashed and one number per row remains. ~~ Jo axis likhte ho wahi gayab hota hai. Axis 1 likha to teen columns sikud gaye aur har row ka ek number bacha.]]</p>
+<h3 id="dot">[[Dot product and element-wise product ~~ Dot product aur element-wise product]]</h3>
+<p>[[For two 1D arrays of the same length, x @ y is the dot product, one number. x * y multiplies entry by entry and gives an array. ~~ Do barabar lambai ke 1D arrays mein x @ y dot product hai, yaani ek number. x * y entry-by-entry guna karke array deta hai.]]</p>
+<pre>x = np.array([1, 2, 3])
+y = np.array([4, 0, 2])
+x @ y   # 10
+x * y   # [4, 0, 6]</pre>
+<div class="demo" id="d-axis"><h4>[[Sum along an axis ~~ Axis ke saath jod]]</h4><p class="hint">[[Choose an axis and see which cells are added together. ~~ Axis chuno aur dekho kaunse cells judte hain.]]</p><div class="body"></div></div>
+{{M:axis}}
+{{Q:axis}}
+</section>
+
+<section id="merge">
+<h2>Merging tables</h2>
+<p>[[pd.merge joins two DataFrames on a common column. The how argument decides which keys survive. ~~ pd.merge do DataFrames ko common column par jodta hai. how argument tay karta hai ki kaunsi keys bachengi.]]</p>
+<div class="scroll"><table><thead><tr><th>how</th><th>[[Rows kept ~~ Kaunsi rows bachti hain]]</th></tr></thead><tbody>
+<tr><td>inner</td><td>[[only keys found in both tables ~~ sirf wo keys jo dono tables mein hain]]</td></tr>
+<tr><td>left</td><td>[[every row of the left table, blanks where the right has nothing ~~ left table ki har row, right mein kuch na ho to khaali]]</td></tr>
+<tr><td>right</td><td>[[every row of the right table ~~ right table ki har row]]</td></tr>
+<tr><td>outer</td><td>[[every key from either table ~~ dono mein se kisi bhi table ki har key]]</td></tr>
+<tr><td>cross</td><td>[[every left row with every right row, no key needed ~~ har left row ke saath har right row, key ki zaroorat nahi]]</td></tr></tbody></table></div>
+<pre>emp = DataFrame(name, dept_id)
+dept = DataFrame(dept_id, dept_name)
+emp.merge(dept, on="dept_id", how="inner")  # only staff whose department exists</pre>
+<div class="ex ana"><h4>[[Comparison: the guest list ~~ Misaal: mehmaanon ki list]]</h4><p>[[You have a list of invitations and a list of people who came. Inner is those invited who came. Left is all invited, with a blank for the absent. Outer also includes people who came without an invitation. ~~ Ek list invitation ki, ek aane walon ki. Inner: jinhe bulaya aur aaye. Left: saare bulaye gaye, na aane walon ke aage khaali. Outer mein bina bulaye aaye log bhi.]]</p></div>
+<p>[[A missing value shows up as NaN. An integer column that receives NaN turns into a float column. ~~ Gayab value NaN dikhti hai. Jis integer column mein NaN aa jaye wo float ban jaata hai.]]</p>
+<div class="demo" id="d-merge"><h4>[[Four kinds of merge ~~ Chaar tarah ke merge]]</h4><p class="hint">[[Staff table: Asha in department 1, Ravi in 2, Meena in 4. Departments: 1 Sales, 2 HR, 3 Tech. ~~ Staff: Asha department 1 mein, Ravi 2, Meena 4. Departments: 1 Sales, 2 HR, 3 Tech.]]</p><div class="body"></div></div>
+{{M:merge}}
+{{Q:merge}}
+</section>
+
+<section id="reshape">
+<h2>Long and wide tables</h2>
+<p>[[A long table has one row per observation. A wide table has one column per category. pivot turns long into wide, melt turns wide into long. ~~ Long table mein har observation ki ek row hoti hai. Wide table mein har category ka ek column. pivot long ko wide banata hai, melt wide ko long.]]</p>
+<pre># long: Date, City, Temp
+wide = df.pivot(index="Date", columns="City", values="Temp")
+back = wide.reset_index().melt(id_vars="Date", var_name="City", value_name="Temp")</pre>
+<p>[[pivot fails if one Date and City pair appears twice. Then use pivot_table, which combines the repeats with a function such as the mean. ~~ Ek hi Date aur City do baar ho to pivot fail hota hai. Tab pivot_table use karo, jo repeats ko mean jaise function se jod deta hai.]]</p>
+<p>[[groupby splits the rows by a key, applies a calculation to each group and combines the answers. ~~ groupby rows ko key se baantta hai, har group par hisaab lagata hai aur jawab jod deta hai.]]</p>
+<pre>df.groupby("City")["Temp"].mean()</pre>
+{{Q:pivot}}
+</section>
+
+<section id="apply">
+<h2>apply, map and conditions</h2>
+<p>[[Series.map changes each value of one column. DataFrame.apply runs a function on each column, or on each row when axis=1. ~~ Series.map ek column ki har value badalta hai. DataFrame.apply har column par function chalata hai, aur axis=1 dene par har row par.]]</p>
+<pre>df["grade"] = df["marks"].map(lambda m: "P" if m >= 40 else "F")
+df["total"] = df.apply(lambda row: row["math"] + row["sci"], axis=1)
+df["band"] = np.where(df["total"] > 100, "high", "low")</pre>
+<p>[[To predict the output, work on one row at a time and write the new column next to the old ones. Then count the distinct values if asked. ~~ Output nikaalne ke liye ek-ek row lo aur naya column purano ke bagal mein likho. Phir pooche to alag values gino.]]</p>
+<p>[[Comparisons with NaN are always False, so a missing value falls into the else branch. Fill or drop missing values first if that is not what you want. ~~ NaN ke saath har comparison False hota hai, isliye missing value else mein chali jaati hai. Ye nahi chahiye to pehle fill ya drop karo.]]</p>
+<p>[[Use and, or on whole columns as the symbols for element-wise logic, with each condition in brackets: ~~ Poore column par and, or ke liye element-wise symbols lagao, har condition bracket mein:]]</p>
+<pre>df[(df["age"] > 20) | (df["city"] == "Patna")]</pre>
+{{Q:apply}}
+</section>
+
+<section id="git">
+<h2>Jupyter and Git</h2>
+<p>[[A notebook keeps variables in memory in the order you ran the cells, not the order on screen. Restart and run all before you trust a result. ~~ Notebook variables usi kram mein yaad rakhta hai jis kram mein cells chalaye, screen ke kram mein nahi. Result par bharosa karne se pehle restart and run all karo.]]</p>
+<p>[[Git records snapshots. git add stages changes, git commit saves them, git push sends them to the server. A branch lets you try something without touching main. ~~ Git snapshots rakhta hai. git add changes stage karta hai, git commit save karta hai, git push server par bhejta hai. Branch se main ko chhede bina kuch naya try kar sakte ho.]]</p>
+<pre>git switch -c experiment
+git add train.py
+git commit -m "Add baseline model"
+git push -u origin experiment</pre>
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[predicting the output of Pandas code (merge, pivot, new columns), then NumPy operations such as sum along an axis and the dot product ~~ Pandas code ka output (merge, pivot, naye column), phir axis ke saath sum aur dot product jaise NumPy operations]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

@@ -1,0 +1,61 @@
+<!-- Own text and examples. -->
+<section id="pdf">
+<h2>[[Densities and distribution functions ~~ Densities aur distribution functions]]</h2>
+<p>[[A continuous random variable is described by a density $f(x)\ge0$ with total area 1. Probability is area, so the chance of any single exact value is 0. The distribution function $F$ collects the area up to $x$. ~~ Continuous random variable ko density $f(x)\ge0$ se batate hain jiska total area 1 hai. Probability area hai, isliye kisi ek exact value ka chance 0. Distribution function $F$, $x$ tak ka area jodta hai.]]</p>
+<div class="key">$$P(a\le X\le b)=\int_a^bf(x)\,dx,\qquad F(x)=\int_{-\infty}^xf(t)\,dt,\qquad f=F'$$</div>
+{{M:pdf}}
+</section>
+
+<section id="common">
+<h2>[[Common distributions ~~ Aam distributions]]</h2>
+<div class="scroll"><table><thead><tr><th>Distribution</th><th>[[Density ~~ Density]]</th><th>Mean</th><th>Variance</th></tr></thead><tbody>
+<tr><td>Uniform(a, b)</td><td>$1/(b-a)$</td><td>$(a+b)/2$</td><td>$(b-a)^2/12$</td></tr>
+<tr><td>Exponential(λ)</td><td>$\lambda e^{-\lambda x},\;x\ge0$</td><td>$1/\lambda$</td><td>$1/\lambda^2$</td></tr>
+<tr><td>Normal(μ, σ²)</td><td>$\frac{1}{\sigma\sqrt{2\pi}}e^{-(x-\mu)^2/2\sigma^2}$</td><td>$\mu$</td><td>$\sigma^2$</td></tr>
+</tbody></table></div>
+<p>[[A density can be larger than 1, for example Uniform(0, 0.5) has height 2. Only its area is limited to 1. ~~ Density 1 se badi ho sakti hai, jaise Uniform(0, 0.5) ki height 2. Sirf area 1 tak seemit hai.]]</p>
+<div class="demo" id="d-area"><h4>[[Probability as area ~~ Probability yaani area]]</h4><p class="hint">[[Pick a distribution and an interval. ~~ Distribution aur interval chuno.]]</p><div class="body"></div></div>
+{{M:dist}}
+</section>
+
+<section id="expectation">
+<h2>[[Expectation and variance ~~ Expectation aur variance]]</h2>
+<p>[[The expectation is the balance point of the density. Variance measures spread around it. ~~ Expectation density ka santulan bindu hai. Variance uske aas paas phailav naapta hai.]]</p>
+<div class="key">$$E[g(X)]=\int g(x)f(x)\,dx,\qquad \operatorname{Var}(X)=E[X^2]-(E[X])^2$$</div>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[$f(x)=2x$ on $[0,1]$: the area is 1, $E[X]=\int_0^12x^2=2/3$, $E[X^2]=1/2$, so the variance is $1/2-4/9=1/18$. ~~ $[0,1]$ par $f(x)=2x$: area 1, $E[X]=\int_0^12x^2=2/3$, $E[X^2]=1/2$, to variance $1/2-4/9=1/18$.]]</p></div>
+{{Q:exp}}
+{{M:exp}}
+</section>
+
+<section id="joint">
+<h2>[[Joint, marginal and conditional densities ~~ Joint, marginal aur conditional densities]]</h2>
+<p>[[Two variables together have a joint density $f(x,y)$ whose total volume is 1. Integrate out one variable to get the marginal of the other. Divide the joint by a marginal to get a conditional. ~~ Do variables ki joint density $f(x,y)$ hoti hai jiska total volume 1 hai. Ek variable integrate karke doosre ka marginal milta hai. Joint ko marginal se bhaag do to conditional.]]</p>
+<div class="key">$$f_X(x)=\int f(x,y)\,dy,\qquad f_{Y|X}(y|x)=\frac{f(x,y)}{f_X(x)},\qquad E[Y|X=x]=\int y\,f_{Y|X}(y|x)\,dy$$</div>
+<p>[[$X$ and $Y$ are independent when $f(x,y)=f_X(x)f_Y(y)$ everywhere. The allowed region must also be a rectangle: a triangle region already ties them together. ~~ $X$ aur $Y$ independent hain jab har jagah $f(x,y)=f_X(x)f_Y(y)$. Region bhi rectangle hona chahiye: triangle region hi dono ko baandh deta hai.]]</p>
+<div class="ex ana"><h4>[[Comparison: slicing a cake ~~ Misaal: cake kaatna]]</h4><p>[[The joint density is the whole cake. A conditional is one slice, scaled up so that its own area is 1. A marginal is what you get by squashing the cake flat onto one edge. ~~ Joint density poora cake hai. Conditional ek slice hai, bada karke uska area 1. Marginal cake ko ek kinare par daba dena hai.]]</p></div>
+{{Q:joint}}
+{{M:joint}}
+</section>
+
+<section id="transform">
+<h2>[[Transformations ~~ Transformations]]</h2>
+<p>[[If $Y=g(X)$ with $g$ one to one, the density must be adjusted for stretching. For a straight line $Y=aX+b$ the mean moves as $aE[X]+b$ and the variance is multiplied by $a^2$. ~~ $Y=g(X)$ aur $g$ one to one ho to kheenchne ka hisaab density mein karna padta hai. Seedhi line $Y=aX+b$ mein mean $aE[X]+b$ aur variance $a^2$ guna.]]</p>
+<div class="key">$$f_Y(y)=f_X\big(g^{-1}(y)\big)\left|\frac{d}{dy}g^{-1}(y)\right|$$</div>
+<div class="demo" id="d-shift"><h4>[[Stretch and shift a variable ~~ Variable ko kheencho aur sarkao]]</h4><p class="hint">[[X is uniform on 0 to 1. ~~ X, 0 se 1 par uniform hai.]]</p><div class="body"></div></div>
+{{M:trans}}
+</section>
+
+<section id="cheat">
+<h2>[[Cheat sheet ~~ Cheat sheet]]</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>[[Self-check ~~ Khud ko parkho]]</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[joint, marginal and conditional densities, and expectation and variance. ~~ joint, marginal aur conditional densities, aur expectation aur variance.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">[[Start again with new numbers ~~ Naye numbers se phir shuru]]</button></div>
+</div>
+</section>

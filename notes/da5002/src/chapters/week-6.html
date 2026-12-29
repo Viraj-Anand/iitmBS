@@ -1,0 +1,55 @@
+<section id="loss">
+<h2>The VAE and its loss</h2>
+<p>[[A VAE has two networks. The encoder outputs a mean and variance for q(z given x), an approximate posterior. The decoder outputs p(x given z). Both are trained together by maximising the ELBO. ~~ VAE mein do networks. Encoder q(z given x), yaani anumaanit posterior, ka mean aur variance deta hai. Decoder p(x given z). Dono ELBO badhakar saath train hote hain.]]</p>
+<div class="key">$$\text{ELBO}=\underbrace{\mathbb E_{q}[\ln p_\theta(x|z)]}_{\text{reconstruction}}-\underbrace{D_{KL}(q_\phi(z|x)\,\|\,p(z))}_{\text{regularisation}}$$</div>
+<p>[[Training usually minimises reconstruction loss plus KL loss, which is the same thing. For a diagonal Gaussian encoder and a standard normal prior the KL has a formula: ~~ Training aam taur par reconstruction loss plus KL loss ghatati hai, jo wahi baat hai. Diagonal Gaussian encoder aur standard normal prior ke liye KL ka formula:]]</p>
+<div class="key">$$D_{KL}=\tfrac12\sum_j\big(\mu_j^2+\sigma_j^2-\ln\sigma_j^2-1\big)$$</div>
+<div class="demo" id="d-kl"><h4>[[KL of one latent unit ~~ Ek latent unit ka KL]]</h4><div class="body"></div></div>
+{{M:loss}}
+{{Q:loss}}
+</section>
+
+<section id="reparam">
+<h2>The reparameterisation trick</h2>
+<p>[[Sampling z directly blocks the gradient. Write it instead as a fixed random number pushed through the parameters. ~~ Seedha z sample karne se gradient ruk jaata hai. Iske bajaye ek random number ko parameters se guzaro.]]</p>
+<div class="key">$$z=\mu+\sigma\odot\epsilon,\qquad \epsilon\sim\mathcal N(0,I)$$</div>
+<p>[[Now the randomness is in $\epsilon$ and gradients flow to $\mu$ and $\sigma$. If the encoder gives $\ln\sigma^2$, then $\sigma=e^{\ln\sigma^2/2}$. ~~ Ab randomness $\epsilon$ mein hai aur gradient $\mu$ aur $\sigma$ tak jaata hai. Encoder $\ln\sigma^2$ de to $\sigma=e^{\ln\sigma^2/2}$.]]</p>
+<div class="ex ana"><h4>[[Comparison: a shooting range ~~ Misaal: nishaanebaazi]]</h4><p>[[The wobble of the hand is fixed noise. Aim (mean) and steadiness (spread) are what you can train. ~~ Haath ka kampan tay noise hai. Nishaana (mean) aur sthirta (spread) hi seekhte ho.]]</p></div>
+{{M:reparam}}
+{{Q:reparam}}
+</section>
+
+<section id="sample">
+<h2>Sampling and anomaly scores</h2>
+<p>[[To generate, draw z from the prior and decode it. The encoder is not used. For a test input, a large reconstruction error plus KL means the input is unlike the training data, so it can be flagged above a threshold. ~~ Generate karne ko prior se z lo aur decode karo. Encoder use nahi hota. Test input par bada reconstruction error aur KL matlab training jaisa nahi, threshold se upar ho to flag karo.]]</p>
+</section>
+
+<section id="beta">
+<h2>Beta-VAE and posterior collapse</h2>
+<div class="key">$$\text{ELBO}_\beta=\mathbb E_q[\ln p(x|z)]-\beta\,D_{KL}(q(z|x)\|p(z))$$</div>
+<p>[[A larger $\beta$ pulls q towards the prior, encourages separate (disentangled) latent dimensions and keeps less information about x, so reconstructions get blurrier. If the KL goes to about 0 for every x, the encoder ignores x and the decoder ignores z: posterior collapse. ~~ Bada $\beta$ q ko prior ki taraf kheenchta hai, latent dimensions ko alag (disentangled) karne ko protsahit karta hai aur x ki kam jaankari rakhta hai, to reconstruction dhundhli. Har x ke liye KL lagbhag 0 ho jaye to encoder x ko aur decoder z ko ignore karta hai: posterior collapse.]]</p>
+{{M:beta}}
+{{Q:beta}}
+</section>
+
+<section id="vq">
+<h2>VQ-VAE</h2>
+<p>[[The encoder output is replaced by the nearest vector of a learned codebook, so the latent is discrete. There is no reparameterisation trick and no KL term to a Gaussian prior. The gradient is copied straight through the snapping step, and a commitment loss keeps the encoder near the codes. An index needs $\log_2 K$ bits for K codes. ~~ Encoder output ko seekhi codebook ke sabse paas wale vector se badal dete hain, to latent discrete. Na reparameterisation trick, na Gaussian prior wala KL. Gradient snap step se seedha copy hota hai, aur commitment loss encoder ko codes ke paas rakhta hai. K codes ke index ko $\log_2 K$ bits chahiye.]]</p>
+<div class="demo" id="d-vq"><h4>[[Snap to the codebook ~~ Codebook par snap]]</h4><p class="hint">[[Codes: 1 = (0,0), 2 = (3,0), 3 = (0,3), 4 = (3,3). ~~ Codes: 1 = (0,0), 2 = (3,0), 3 = (0,3), 4 = (3,3).]]</p><div class="body"></div></div>
+{{M:vq}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[what increasing beta does, posterior collapse, the reparameterisation trick, sampling from the prior and VQ-VAE facts and sizes ~~ beta badhane ka asar, posterior collapse, reparameterisation trick, prior se sampling aur VQ-VAE ke facts aur sizes]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

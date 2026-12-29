@@ -1,0 +1,37 @@
+<!-- Own text and examples. -->
+<section id="anon">
+<h2>[[Pseudonymisation and k-anonymity ~~ Pseudonymisation aur k-anonymity]]</h2>
+<p>[[<b>Pseudonymisation</b> replaces identifiers with codes; with the key the person can be found again, so it is still personal data. <b>Anonymisation</b> aims to make that impossible. Removing names is not enough: <b>quasi-identifiers</b> (age, PIN code, gender) can be joined with another list, a <b>linking attack</b>. ~~ <b>Pseudonymisation</b> pehchaan ki jagah code; key se wapas pata chal sakta, isliye ab bhi personal data. <b>Anonymisation</b> ise namumkin banata. Naam hatana kaafi nahi: <b>quasi-identifiers</b> (umar, PIN, gender) doosri list se jodkar pehchaan, yaani <b>linking attack</b>.]]</p>
+<p>[[A table is <b>k-anonymous</b> if every record matches at least k-1 others on the quasi-identifiers, achieved by <b>generalisation</b> (age 23 to 20-29) or <b>suppression</b>. Its limits: if a whole group shares one disease, it still leaks (<b>homogeneity attack</b>) and background knowledge helps. <b>l-diversity</b> demands at least l different sensitive values per group; <b>t-closeness</b> demands the sensitive value distribution in each group be within t of the whole table. ~~ Table <b>k-anonymous</b> hai agar har record quasi-identifiers par kam se kam k-1 doosron jaisa ho, <b>generalisation</b> (23 ko 20-29) ya <b>suppression</b> se. Kami: poore group ki ek hi bimari ho to leak (<b>homogeneity attack</b>). <b>l-diversity</b>: har group mein kam se kam l alag sensitive values; <b>t-closeness</b>: group ka distribution poori table se t ke andar.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Solved example]]</h4><p>[[Groups (age 20-29, PIN 6000xx): {Flu, Cold, Flu} and (age 30-39): {Cancer, Cancer}. Smallest group has 2, so k = 2. The second group has one disease, so l = 1: anyone known to be in it has cancer. ~~ Sabse chhota group 2, to k = 2. Doosre group mein ek hi bimari, l = 1: us group wale ko cancer pata chal gaya.]]</p></div>
+<div class="demo" id="d-kanon"><h4>[[Generalise the ages ~~ Umar ko chauda karo]]</h4><p class="hint">[[Widen the age band and see k grow. ~~ Age band chauda karo aur k badhta dekho.]]</p><div class="body"></div></div>
+{{M:anon}}
+</section>
+
+<section id="law">
+<h2>[[Privacy laws ~~ Privacy kanoon]]</h2>
+<ul>
+<li>[[<b>GDPR</b> (EU): consent, purpose limitation, access, and the <b>right to erasure</b> (right to be forgotten, Article 17). Opt-in means nothing happens until you agree; opt-out means it happens until you object. ~~ <b>GDPR</b> (EU): consent, purpose limitation, access, <b>right to erasure</b> (bhula diye jaane ka hak, Article 17). Opt-in: haan ke bina kuch nahi; opt-out: mana karne tak chalta.]]</li>
+<li>[[<b>HIPAA</b> (US): Health Insurance Portability and Accountability Act, health data. <b>FERPA</b> (US): student education records, for example publishing marks with names without consent is a violation. ~~ <b>HIPAA</b>: health data. <b>FERPA</b>: students ke records; bina ijazat naam ke saath marks chhaapna ullanghan.]]</li>
+<li>[[<b>COPPA</b> (US): parental consent before collecting data of children under 13. ~~ <b>COPPA</b>: 13 se chhote bachchon ka data lene se pehle parents ki ijazat.]]</li>
+<li>[[<b>India</b>: the IT Act 2000 (with its SPDI rules), the Aadhaar Act 2016 and the <b>Digital Personal Data Protection Act 2023</b>, among sectoral rules. ~~ <b>India</b>: IT Act 2000 (SPDI rules), Aadhaar Act 2016, <b>DPDP Act 2023</b>.]]</li>
+<li>[[<b>OECD guidelines</b> (1980): collection limitation, data quality, purpose specification, use limitation, security safeguards, openness, individual participation, accountability. ~~ <b>OECD</b> (1980): collection limitation, data quality, purpose specification, use limitation, security, openness, individual participation, accountability.]]</li>
+</ul>
+<div class="demo" id="d-law"><h4>[[Which law? ~~ Kaunsa kanoon?]]</h4><p class="hint">[[Sort each case. ~~ Har case chhaanto.]]</p><div class="body"></div></div>
+{{M:law}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[pseudonymisation, k-anonymity and t-closeness, quasi-identifiers and linking attacks, GDPR article, HIPAA, FERPA, COPPA, Indian acts. ~~ pseudonymisation, k-anonymity aur t-closeness, quasi-identifiers aur linking attack, GDPR article, HIPAA, FERPA, COPPA, Indian acts.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

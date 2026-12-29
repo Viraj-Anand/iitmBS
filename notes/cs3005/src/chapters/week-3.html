@@ -1,0 +1,61 @@
+<!-- Own text and examples. -->
+<section id="precedence">
+<h2>[[Precedence and associativity ~~ Precedence aur associativity]]</h2>
+<p>[[<b>Precedence</b> says which operator takes its operands first. <b>Associativity</b> says the order when two operators have the same precedence. This is the most asked topic of the week. ~~ <b>Precedence</b> batata hai ki kaunsa operator apne operands pehle leta hai. <b>Associativity</b> barabar precedence wale operators ka kram batata hai. Ye is week ka sabse zyada poochha gaya topic hai.]]</p>
+<p>[[From highest to lowest: postfix <code>x++</code>, then unary <code>++x ! ~ - * &amp;</code>, then <code>* / %</code>, then <code>+ -</code>, then <code>&lt; &lt;= > >=</code>, then <code>== !=</code>, then <code>&amp;&amp;</code>, then the OR operator, then <code>?:</code>, and last the assignments. Unary operators, <code>?:</code> and assignments group from <b>right to left</b>; the others here group from left to right. ~~ Upar se neeche: postfix <code>x++</code>, phir unary <code>++x ! ~ - * &amp;</code>, phir <code>* / %</code>, phir <code>+ -</code>, phir <code>&lt; &lt;= > >=</code>, phir <code>== !=</code>, phir <code>&amp;&amp;</code>, phir OR operator, phir <code>?:</code>, aur aakhir mein assignments. Unary, <code>?:</code> aur assignment <b>daayein se baayein</b> group hote hain; baaki baayein se daayein.]]</p>
+<p>[[When both operands of <code>/</code> are integers the result is an integer: <code>7 / 2</code> is 3, and <code>%</code> gives the remainder 1. ~~ <code>/</code> ke dono operands integer hon to result integer: <code>7 / 2</code> = 3, aur <code>%</code> remainder 1 deta hai.]]</p>
+<div class="demo" id="d-prec"><h4>[[Evaluate step by step ~~ Kadam kadam evaluate karo]]</h4><p class="hint">[[Predict which operator goes first before each step. ~~ Har step se pehle andaaza lagao ki kaunsa operator pehle chalega.]]</p><div class="body"></div></div>
+{{Q:prec}}
+{{M:prec}}
+</section>
+
+<section id="incr">
+<h2>[[Increment and compound assignment ~~ Increment aur compound assignment]]</h2>
+<p>[[<code>x++</code> hands over the <b>old</b> value and then adds 1. <code>++x</code> adds 1 and then hands over the <b>new</b> value. <code>a += b</code> means <code>a = a + b</code>, and a chain such as <code>a *= b += c</code> is read from the right: <code>a *= (b += c)</code>. ~~ <code>x++</code> <b>purani</b> value deta hai, phir 1 jodta hai. <code>++x</code> pehle 1 jodta hai, phir <b>nayi</b> value deta hai. <code>a += b</code> yaani <code>a = a + b</code>, aur <code>a *= b += c</code> daayein se padhte hain: <code>a *= (b += c)</code>.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua sawaal]]</h4><p>[[With a = 5 and b = 9, <code>c = a++ + ++b;</code> uses 5 and 10, so c = 15. Afterwards a = 6 and b = 10. ~~ a = 5, b = 9 ho to <code>c = a++ + ++b;</code> 5 aur 10 use karta hai, c = 15. Uske baad a = 6, b = 10.]]</p></div>
+<p>[[Changing the same variable twice in one expression, as in <code>i = i++ + ++i</code>, is <b>undefined behaviour</b> in C: no answer is correct. ~~ Ek expression mein ek variable ko do baar badalna, jaise <code>i = i++ + ++i</code>, C mein <b>undefined behaviour</b> hai: koi jawab sahi nahi.]]</p>
+{{Q:post}}
+{{M:incr}}
+</section>
+
+<section id="logic">
+<h2>[[Short circuit and the ternary operator ~~ Short circuit aur ternary operator]]</h2>
+<p>[[In C, 0 is false and every other value is true. <code>&amp;&amp;</code> stops at the first false, and the OR operator stops at the first true. Whatever stands on the right is then <b>not executed</b>, including any <code>++</code> in it. ~~ C mein 0 false hai aur baaki har value true. <code>&amp;&amp;</code> pehle false par ruk jaata hai aur OR pehle true par. Daayein wala hissa phir <b>chalta hi nahi</b>, uske <code>++</code> bhi nahi.]]</p>
+<p>[[<code>c ? x : y</code> gives x when c is true and y otherwise. Nested ternaries group from the right. ~~ <code>c ? x : y</code> c true ho to x, warna y. Nested ternary daayein se group hoti hai.]]</p>
+<div class="demo" id="d-short"><h4>[[What actually runs ~~ Asal mein kya chalta hai]]</h4><p class="hint">[[Step through and watch which variables stay untouched. ~~ Step chalao aur dekho kaunse variables chhuye hi nahi jaate.]]</p><div class="body"></div></div>
+{{Q:short}}
+{{M:short}}
+</section>
+
+<section id="names">
+<h2>[[Names, types and constants ~~ Naam, types aur constants]]</h2>
+<p>[[A variable name may use letters, digits and <code>_</code>. It may not start with a digit, may not contain spaces, <code>-</code> or other signs, and may not be a keyword such as <code>int</code>. Names are case sensitive. <code>const</code> marks a variable that cannot be assigned again. ~~ Variable ke naam mein letters, digits aur <code>_</code> chalte hain. Digit se shuru nahi ho sakta, space, <code>-</code> ya doosre chinh nahi, aur <code>int</code> jaisa keyword nahi. Capital aur small alag maane jaate hain. <code>const</code> wale variable ko dobara assign nahi kar sakte.]]</p>
+<p>[[The sizes of types depend on the machine. On a common 64-bit PC: <code>char</code> 1 byte, <code>int</code> 4, <code>float</code> 4, <code>double</code> 8. The standard only promises that <code>char</code> is 1 and that larger types are not smaller than smaller ones. ~~ Types ke size machine par nirbhar hain. Aam 64-bit PC par: <code>char</code> 1 byte, <code>int</code> 4, <code>float</code> 4, <code>double</code> 8. Standard sirf itna kehta hai ki <code>char</code> 1 hai aur bade types chhote se chhote nahi honge.]]</p>
+<div class="demo" id="d-name"><h4>[[Is it a legal name? ~~ Kya ye sahi naam hai?]]</h4><p class="hint">[[Sort each name. ~~ Har naam ko sahi dabbe mein daalo.]]</p><div class="body"></div></div>
+</section>
+
+<section id="structure">
+<h2>[[The first program ~~ Pehla program]]</h2>
+<p>[[A program has <code>#include</code> lines, then functions, one of which is <code>main</code>, where execution starts. <code>printf</code> from <code>stdio.h</code> prints formatted text: <code>%d</code> for an int, <code>%f</code> for a float, <code>%c</code> for a char. ~~ Program mein <code>#include</code> lines, phir functions, jinme ek <code>main</code> hai jahan se chalna shuru hota hai. <code>stdio.h</code> ka <code>printf</code> formatted text chhaapta hai: int ke liye <code>%d</code>, float ke liye <code>%f</code>, char ke liye <code>%c</code>.]]</p>
+<pre class="c"><code>#include &lt;stdio.h>
+int main(void) {
+    int marks = 90;
+    printf("Marks: %d\n", marks);
+    return 0;
+}</code></pre>
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[operator precedence and associativity, x++ against ++x with compound assignments, short circuit and nested ternaries, then valid identifiers and data types. ~~ operator precedence aur associativity, x++ banaam ++x aur compound assignment, short circuit aur nested ternary, phir sahi identifiers aur data types.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

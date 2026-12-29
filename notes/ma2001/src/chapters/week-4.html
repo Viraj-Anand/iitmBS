@@ -1,0 +1,52 @@
+<section id="primes">
+<h2>Primes</h2>
+<p>[[A prime is an integer above 1 with only the divisors 1 and itself. There are infinitely many: given any finite list, the product of the list plus 1 has a prime divisor not on the list. To test n, try divisors up to $\sqrt n$. ~~ Prime 1 se bada integer jiske sirf divisor 1 aur khud. Anant hain: kisi finite list ke guna mein 1 jodo, uska koi prime divisor list mein nahi. n jaanchne ko $\sqrt n$ tak divisors.]]</p>
+{{M:primes}}
+</section>
+
+<section id="fta">
+<h2>Unique factorisation</h2>
+<p>[[Every integer above 1 is a product of primes in exactly one way, apart from order. The key step: if a prime divides ab it divides a or b. If $n=p_1^{a_1}\cdots p_k^{a_k}$, then n has $(a_1+1)\cdots(a_k+1)$ positive divisors. ~~ 1 se bada har integer primes ke guna mein theek ek tarah, kram chhodkar. Mukhya baat: prime ab ko kaate to a ya b ko. $n=p_1^{a_1}\cdots p_k^{a_k}$ ke $(a_1+1)\cdots(a_k+1)$ positive divisors.]]</p>
+{{M:fta}}
+{{Q:fta}}
+</section>
+
+<section id="mod">
+<h2>Modular arithmetic</h2>
+<p>[[$a\equiv b\pmod m$ means m divides $a-b$. Congruences can be added and multiplied. Division is allowed only by numbers coprime to m, which have an inverse. ~~ $a\equiv b\pmod m$ matlab m, $a-b$ ko kaatta. Congruences jodo aur guna karo. Bhaag sirf m se coprime number se, jinka inverse hota hai.]]</p>
+<div class="ex ana"><h4>[[Comparison: a clock ~~ Misaal: ghadi]]</h4><p>[[10 o'clock plus 5 hours is 3 o'clock: only the remainder matters. ~~ 10 baje mein 5 ghante jodo to 3 baje: sirf remainder maayne.]]</p></div>
+{{M:mod}}
+</section>
+
+<section id="fermat">
+<h2>Fermat's little theorem</h2>
+<div class="key">$$p\ \text{prime},\ p\nmid a\ \Rightarrow\ a^{p-1}\equiv1\pmod p$$</div>
+<p>[[So reduce a large exponent modulo p - 1. It also gives $a^p\equiv a$ for every a. ~~ To bade exponent ko p - 1 se mod karo. Har a ke liye $a^p\equiv a$ bhi.]]</p>
+<div class="demo" id="d-mod"><h4>[[Powers on a clock ~~ Ghadi par powers]]</h4><div class="body"></div></div>
+{{M:fermat}}
+{{Q:fermat}}
+</section>
+
+<section id="incexc">
+<h2>Inclusion and exclusion</h2>
+<div class="key">$$|A\cup B\cup C|=\sum|A|-\sum|A\cap B|+|A\cap B\cap C|$$</div>
+<p>[[Add the sizes, subtract the pairwise overlaps that were counted twice, add back the triple overlap. ~~ Sizes jodo, do baar gine pairwise overlap ghatao, teeno wala overlap wapas jodo.]]</p>
+<div class="demo" id="d-ie"><h4>[[Count with overlaps ~~ Overlap ke saath ginti]]</h4><div class="body"></div></div>
+{{M:incexc}}
+{{Q:incexc}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[using Fermat on a large power, counting with inclusion and exclusion and arguments about primes ~~ bade power par Fermat, inclusion-exclusion se ginti aur primes ke tark]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

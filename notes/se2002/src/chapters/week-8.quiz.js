@@ -1,0 +1,15 @@
+module.exports=({group,num,mcq,multiq,mc,r})=>{
+mc("pyproject","[[In a modern Python project, the name, version and dependencies are declared in ~~ Naye Python project mein naam, version aur dependencies kahan likhte hain]]",[
+ ["pyproject.toml",1,"[[Right. ~~ Sahi.]]"],["README.md",0,"[[It is for people, not installers. ~~ Ye logon ke liye hai, installer ke liye nahi.]]"],[".gitignore",0,"[[It lists files git skips. ~~ Ye git ki chhodne wali files ki list hai.]]"]],"[[The toml file. ~~ toml file.]]","pyproject.toml.");
+mc("pickle","[[Why be careful loading a pickle file from a stranger? ~~ Anjaan ki pickle file load karne mein savdhaani kyun?]]",[
+ ["[[loading can execute code ~~ load karte hi code chal sakta hai]]",1,"[[Right. ~~ Sahi.]]"],["[[it is always too large ~~ hamesha bahut badi hoti hai]]",0,"[[Size is not the danger. ~~ Khatra size ka nahi.]]"],["[[it can only hold text ~~ sirf text rakhti hai]]",0,"[[It holds objects. ~~ Ye object rakhti hai.]]"]],"[[Security. ~~ Suraksha.]]","[[Arbitrary code. ~~ Koi bhi code.]]");
+mc("semver","[[Version 2.4.1 removes a public function. The next release is ~~ Version 2.4.1 se ek public function hataya. Agla release]]",[
+ ["3.0.0",1,"[[Right, it breaks users. ~~ Sahi, users ka code tootega.]]"],["2.5.0",0,"[[MINOR keeps old use working. ~~ MINOR purana chalu rakhta hai.]]"],["2.4.2",0,"[[PATCH is for fixes. ~~ PATCH fix ke liye.]]"]],"[[Does old code still work? ~~ Purana code chalega?]]","3.0.0.");
+group("[[Releases ~~ Release]]");
+num("Next patch and minor","version",[[1,4,7],[2,0,9],[0,8,3]],(a,b,c)=>({q:`<p>[[Version ${a}.${b}.${c} gets one new compatible feature. In the new version, what is the sum of the three numbers? ~~ Version ${a}.${b}.${c} mein ek naya compatible feature. Naye version ke teenon numbers ka jod?]]</p>`,a:a+b+1,
+ w:[[a+b+1+c,"[[PATCH goes back to 0 when MINOR rises. ~~ MINOR badhe to PATCH 0 hota hai.]]"]],h:"[[Raise MINOR, reset PATCH. ~~ MINOR badhao, PATCH zero.]]",s:`<p>${a}.${b+1}.0, ${a+b+1}.</p>`}));
+multiq("A good README","version","[[What should a README give a new user? ~~ README naye user ko kya de?]]",[
+ ["[[what it does ~~ kya karta hai]]",1],["[[how to install and a working example ~~ install kaise aur chalta udaharan]]",1],["[[your private access token ~~ aapka private access token]]",0],["[[every line of the source again ~~ source ki har line dobara]]",0]],"[[Think of a first time user. ~~ Pehli baar wale user ko socho.]]","[[The first two. ~~ Pehle do.]]");
+mcq("Model card","models","[[A model card mainly tells ~~ Model card mukhya roop se batata hai]]",[
+ ["[[intended use, training data, scores and limits ~~ istemaal, training data, score aur seema]]",1,"[[Right. ~~ Sahi.]]"],["[[the price of the GPU ~~ GPU ka daam]]",0,"[[Not its purpose. ~~ Ye uska maqsad nahi.]]"],["[[the passwords of the server ~~ server ke password]]",0,"[[Never publish those. ~~ Ye kabhi publish nahi.]]"]],"[[What must a user know? ~~ User ko kya jaanna chahiye?]]","[[Use, data, scores, limits. ~~ Istemaal, data, score, seema.]]");
+};

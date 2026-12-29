@@ -1,0 +1,5 @@
+const mem={hazards:"[[Structural, data, control. ~~ Structural, data, control.]]",
+data:"[[Forwarding fixes most; load-use still costs one. ~~ Forwarding zyada theek; load-use mein ek.]]",
+branch:"[[Wrong guesses get flushed. ~~ Galat andaaza flush.]]",
+timing:"[[Extra muxes add to stage delay. ~~ Extra mux delay badhata.]]"};
+module.exports={mem,sheet:[["Hazards",[["Load-use", "[[with forwarding ~~ forwarding ke saath]]", "=[[1 stall ~~ 1 stall]]", "data", "data"], ["No forwarding", "[[back to back ~~ back to back]]", "=[[2 stalls ~~ 2 stall]]", "data", "data"], ["Branch CPI", "[[predict not taken]]", "1+f_b\\,p_{taken}\\,penalty", "branch", "branch"], ["Total cycles", "[[5 stage]]", "n+4+stalls", "hazards", "hazards"], ["Clock", "[[stage path]]", "\\max(\\text{stage}+\\text{forwarding mux})", "timing", "timing"]]]],mistakes:["[[Assuming forwarding removes the load-use stall. ~~ Forwarding se load-use stall hatna maanna.]]", "[[Charging the branch penalty on untaken branches. ~~ Na liye branch par penalty.]]"]};

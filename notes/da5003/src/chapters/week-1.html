@@ -1,0 +1,52 @@
+<section id="why">
+<h2>Why tail bounds</h2>
+<p>[[Algorithms on large data use randomness: sampling, random projections, hashing. To trust them we must bound the chance that a random quantity lands far from where it should. A tail bound does that with little information about the distribution. ~~ Bade data ke algorithms randomness use karte hain: sampling, random projection, hashing. Unpar bharosa karne ko random cheez ke door jaane ki probability baandhni padti hai. Tail bound ye distribution ki thodi si jaankari se karta hai.]]</p>
+<p>[[The more you know, the tighter the bound: mean only (Markov), mean and variance (Chebyshev), independent bounded terms (Hoeffding). ~~ Jitna zyada pata, bound utna kasa: sirf mean (Markov), mean aur variance (Chebyshev), independent bounded terms (Hoeffding).]]</p>
+</section>
+
+<section id="markov">
+<h2>Markov</h2>
+<div class="key">$$P(X\ge a)\le\frac{E[X]}{a}\qquad(X\ge0,\ a\gt0)$$</div>
+<p>[[It needs two things: X is never negative, and its mean is known. Applied to a transformed variable such as $e^{sX}$ it gives the Chernoff method: $P(X\ge a)\le E[e^{sX}]/e^{sa}$, then choose the best s. ~~ Do cheezein chahiye: X kabhi negative nahi, aur mean pata. $e^{sX}$ jaise badle variable par lagane se Chernoff method: $P(X\ge a)\le E[e^{sX}]/e^{sa}$, phir sabse accha s chuno.]]</p>
+<div class="ex ana"><h4>[[Comparison: average salary ~~ Misaal: average salary]]</h4><p>[[If the average is 10, at most one person in five can earn 50 or more, or the average would be higher. ~~ Average 10 ho to paanch mein zyada se zyada ek hi 50 ya zyada kama sakta hai, warna average badh jaata.]]</p></div>
+{{M:markov}}
+{{Q:markov}}
+</section>
+
+<section id="chebyshev">
+<h2>Chebyshev</h2>
+<div class="key">$$P(|X-\mu|\ge t)\le\frac{\text{Var}(X)}{t^2}$$</div>
+<p>[[It is Markov applied to $(X-\mu)^2$. For the average of n independent copies the variance is $\sigma^2/n$, so the bound shrinks like 1 over n. ~~ Ye $(X-\mu)^2$ par Markov hai. n independent copies ke average ka variance $\sigma^2/n$, to bound 1/n ki tarah ghatta hai.]]</p>
+<div class="demo" id="d-tail"><h4>[[How fast does a tail shrink? ~~ Tail kitni tez ghatti hai?]]</h4><p class="hint">[[Fair coin, n tosses. Probability that the fraction of heads is off by at least t. ~~ Fair coin, n toss. Heads ka fraction kam se kam t door hone ki probability.]]</p><div class="body"></div></div>
+{{M:chebyshev}}
+{{Q:chebyshev}}
+</section>
+
+<section id="hoeffding">
+<h2>Hoeffding</h2>
+<div class="key">$$P\big(|\bar X-E\bar X|\ge t\big)\le 2\exp\!\left(-\frac{2nt^2}{(b-a)^2}\right)$$</div>
+<p>[[Here the terms are independent and each lies in [a, b]. The bound falls exponentially in n. Setting the right side equal to $\delta$ gives the number of samples: $n\ge (b-a)^2\ln(2/\delta)/(2t^2)$. Halving t needs four times the data; shrinking $\delta$ costs only a logarithm. ~~ Terms independent aur har ek [a, b] mein. Bound n ke saath exponentially girta hai. Daayein paksh ko $\delta$ rakho to samples: $n\ge (b-a)^2\ln(2/\delta)/(2t^2)$. t aadha karne ko chaar guna data; $\delta$ chhota karna sirf logarithm mehnga.]]</p>
+<div class="demo" id="d-hoeff"><h4>[[Samples needed ~~ Kitne samples]]</h4><div class="body"></div></div>
+{{M:hoeffding}}
+{{Q:hoeffding}}
+</section>
+
+<section id="jlstart">
+<h2>Why this matters next</h2>
+<p>[[A random projection preserves a length because the squared length of the projection is an average of many independent squared Gaussians, and such averages concentrate. That is the Johnson-Lindenstrauss lemma of the next week. ~~ Random projection lambai bachata hai kyunki projection ki squared lambai kai independent squared Gaussians ka average hai, aur aise average concentrate karte hain. Yahi agle week ka Johnson-Lindenstrauss lemma hai.]]</p>
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[which information Markov needs, tightest bounds with what is given, and the number of samples from a concentration bound ~~ Markov ko kya chahiye, di hui jaankari se sabse tight bound, aur concentration bound se samples]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

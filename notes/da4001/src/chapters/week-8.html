@@ -1,0 +1,81 @@
+<section id="agent">
+<h2>What an agent is</h2>
+<p>[[A chain follows a fixed path. An agent lets the model decide the next step: answer now, or call a tool such as search or a calculator, then look at the result. ~~ Chain tay raaste par chalti hai. Agent mein model agla kadam tay karta hai: abhi jawab do, ya search ya calculator jaisa tool chalao, phir result dekho.]]</p>
+<p>[[A tool is a normal function with a name, a description and typed arguments. The model only asks for the call. Your program runs it. ~~ Tool ek aam function hai jiska naam, description aur typed arguments hote hain. Model sirf call maangta hai. Chalata tumhara program hai.]]</p>
+<pre>@tool
+def add(a: int, b: int) -> int:
+    """Add two numbers."""
+    return a + b
+llm_t = llm.bind_tools([add])</pre>
+</section>
+
+<section id="react">
+<h2>The ReAct loop</h2>
+<p>[[ReAct repeats: reason, act (call a tool), observe (read the result), until no tool is needed. ~~ ReAct dohraata hai: reason, act (tool call), observe (result padho), jab tak tool ki zaroorat khatam na ho.]]</p>
+<div class="ex ana"><h4>[[Comparison: fixing a fan ~~ Misaal: pankha theek karna]]</h4><p>[[You think it may be the fuse, check the fuse, see it is fine, then think again about the capacitor. Each observation shapes the next thought. ~~ Socha fuse hoga, fuse dekha, theek nikla, ab capacitor socha. Har observation agli soch banati hai.]]</p></div>
+<p>[[Always give the loop a limit on steps, or a confused agent can go on and spend money. ~~ Loop par steps ki seema zaroor rakho, warna confused agent chalta rahega aur paisa kharch karega.]]</p>
+</section>
+
+<section id="state">
+<h2>State in LangGraph</h2>
+<p>[[The state is the shared memory of the graph, described by a TypedDict. Each node reads it and returns only the keys it changes. A key normally gets overwritten. With a reducer such as add_messages, new values are added to the list. ~~ State graph ki saanjhi memory hai, TypedDict se batate hain. Har node use padhta hai aur sirf badli keys lautata hai. Key aam taur par overwrite hoti hai. add_messages jaisa reducer ho to nayi values list mein judti hain.]]</p>
+<pre>class State(TypedDict):
+    messages: Annotated[list, add_messages]
+    topic: str
+
+def greet(state: State):
+    return {"messages": [AIMessage("hi " + state["topic"])]}</pre>
+<p>[[If a node reads a key that was never put in the state, Python raises an error at run time. A graph result holds the input keys together with what the nodes added. ~~ Node aisi key padhe jo state mein daali hi nahi gayi to run par error. Graph ke result mein input keys ke saath nodes ki jodi hui cheezein hoti hain.]]</p>
+{{Q:state}}
+{{M:state}}
+</section>
+
+<section id="graph">
+<h2>Nodes, edges, compile, invoke</h2>
+<pre>g = StateGraph(State)
+g.add_node("greet", greet)
+g.add_edge(START, "greet")
+g.add_edge("greet", END)
+app = g.compile()
+app.invoke({"messages": [], "topic": "Asha"})</pre>
+<p>[[add_edge takes from and to. There must be an entry from START (or set_entry_point), or compile fails. invoke runs the compiled app and returns the final state. ~~ add_edge mein from aur to. START se entry (ya set_entry_point) zaroori hai, warna compile fail. invoke compiled app chalakar final state lautata hai.]]</p>
+{{Q:compile}}
+{{M:graph}}
+</section>
+
+<section id="router">
+<h2>Conditional edges</h2>
+<p>[[A router is a function of the state that returns a label. add_conditional_edges maps each label to a node or END. Every label the router can return needs an entry in the mapping. ~~ Router state ka function hai jo label lautata hai. add_conditional_edges har label ko node ya END se jodta hai. Router jo bhi label de sakta hai uski mapping mein entry honi chahiye.]]</p>
+<pre>def route(state):
+    last = state["messages"][-1]
+    return "tools" if last.tool_calls else "done"
+
+g.add_conditional_edges("agent", route,
+                        {"tools": "tools", "done": END})
+g.add_edge("tools", "agent")     # loop back</pre>
+<div class="demo" id="d-graph"><h4>[[Route a message through the graph ~~ Message ko graph se bhejo]]</h4><div class="body"></div></div>
+{{M:router}}
+{{Q:router}}
+</section>
+
+<section id="cost">
+<h2>What a loop costs</h2>
+<p>[[Each reasoning step is a model call. With n tool calls in a row there are n + 1 reasoning steps. Each call usually reads the whole history, so the input grows with every step. ~~ Har reasoning step ek model call hai. Lagataar n tool calls ho to n + 1 reasoning steps. Har call aam taur par poori history padhta hai, isliye input har step badhta hai.]]</p>
+<div class="demo" id="d-cost"><h4>[[Tokens of an agent loop ~~ Agent loop ke tokens]]</h4><div class="body"></div></div>
+{{M:cost}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[building a graph (entry, edges, compile, invoke), what State does with and without a reducer, and conditional routing ~~ graph banana (entry, edges, compile, invoke), reducer ke saath aur bina State ka behaviour, aur conditional routing]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

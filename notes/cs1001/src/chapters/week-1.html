@@ -1,0 +1,53 @@
+<section id="dataset">
+<h2>Datasets and variables</h2>
+<p>[[A <b>dataset</b> is a collection of records with the same fields, such as marks cards or shopping bills. Think of each record as one card. A <b>variable</b> is a named box that remembers a value while you go through the cards. ~~ <b>Dataset</b> ek jaise fields wale records ka collection hai, jaise marks card ya shopping bill. Har record ko ek card samjho. <b>Variable</b> ek naam wala dabba hai jo cards dekhte waqt value yaad rakhta hai.]]</p>
+<div class="ex ana"><h4>[[Comparison: a cashier ~~ Misaal: cashier]]</h4><p>[[A cashier scans one item at a time and keeps a running total on the screen. The screen is the variable. ~~ Cashier ek ek saamaan scan karta hai aur screen par chalta hua total rakhta hai. Screen hi variable hai.]]</p></div>
+<p>[[Before computing anything, check <b>data integrity</b>: is each value possible? Marks of 140 out of 100, or a date of 31 February, show a faulty record. ~~ Kuch bhi nikaalne se pehle <b>data integrity</b> jaancho: kya har value mumkin hai? 100 mein se 140 marks, ya 31 February, galat record batata hai.]]</p>
+{{Q:sane}}
+{{M:dataset}}
+</section>
+<section id="types">
+<h2>Data types</h2>
+<p>[[A type says which values are allowed and what you may do with them. <b>Boolean:</b> True or False, combined with and, or, not. <b>Integer:</b> whole numbers, can be added, subtracted and compared. <b>Character:</b> a single letter or symbol, compared for equality. <b>String:</b> a sequence of characters, such as a name. A <b>record</b> groups several fields. ~~ Type batata hai kaunsi values allowed hain aur unke saath kya kar sakte ho. <b>Boolean:</b> True ya False, and, or, not se jodte hain. <b>Integer:</b> poore number, jod, ghata, tulna. <b>Character:</b> ek akshar, barabari ki tulna. <b>String:</b> characters ki kadi, jaise naam. <b>Record</b> kai fields ko saath rakhta hai.]]</p>
+<p>[[Not every number should be added. The sum of roll numbers or phone numbers means nothing. ~~ Har number jodne layak nahi. Roll number ya phone number ka jod bematlab hai.]]</p>
+<div class="demo" id="d-type"><h4>[[What can you do with it? ~~ Iske saath kya kar sakte ho?]]</h4><p class="hint">[[Decide whether the operation makes sense. ~~ Batao operation ka matlab banta hai ya nahi.]]</p><div class="body"></div></div>
+{{Q:op}}
+{{M:types}}
+</section>
+<section id="iteration">
+<h2>Iteration</h2>
+<p>[[<b>Iteration</b> repeats the same steps for every card. Keep two piles: unseen and seen. Pick a card, use it, move it to the seen pile, and stop when the unseen pile is empty. Every loop has three parts: <b>initialise</b> variables before it, <b>update</b> them inside it, <b>stop</b> when nothing is left. ~~ <b>Iteration</b> har card ke liye wahi steps dohrata hai. Do dher rakho: nahi dekhe aur dekh liye. Card uthao, use karo, dekhe hue dher mein daalo, aur nahi dekha hua dher khaali hote hi ruko. Har loop ke teen hisse: pehle <b>initialise</b>, andar <b>update</b>, kuch na bache to <b>stop</b>.]]</p>
+<pre class="scroll" tabindex="0">count = 0
+sum = 0
+while (Table 1 has more rows) {
+    Read the first row X in Table 1
+    count = count + 1
+    sum = sum + X.Total
+    Move X to Table 2
+}</pre>
+<p>[[<code>count = count + 1</code> is not an equation. It means: take the old value, add one, store it back. ~~ <code>count = count + 1</code> equation nahi hai. Matlab: purani value lo, ek jodo, wapas rakho.]]</p>
+<p>[[<b>Common trap:</b> if the row is never moved to Table 2, the loop never ends. If a variable is initialised inside the loop, it forgets everything each time. ~~ <b>Aam galti:</b> row ko Table 2 mein na bhejo to loop kabhi khatam nahi. Variable ko loop ke andar initialise karo to wo har baar sab bhool jaata hai.]]</p>
+<div class="demo" id="d-count"><h4>[[Trace a counting loop ~~ Ginne wala loop trace karo]]</h4><p class="hint">[[Press Next step and predict each value before you see it. ~~ Agla step dabao aur har value pehle khud socho.]]</p><div class="body"></div></div>
+{{Q:reset}}
+{{M:iteration}}
+</section>
+<section id="flowchart">
+<h2>Flowcharts</h2>
+<p>[[A flowchart draws the steps. An <b>oval</b> marks start or end, a <b>rectangle</b> an action such as updating a variable, a <b>diamond</b> a yes or no question with two exits, and arrows give the order. A loop is an arrow that goes back to an earlier diamond. ~~ Flowchart steps ka chitra hai. <b>Oval</b> shuru ya ant, <b>rectangle</b> koi kaam jaise variable update, <b>diamond</b> haan ya nahi ka sawaal jiske do raaste hain, aur teer kram batate hain. Loop wo teer hai jo pichhle diamond par laut jaata hai.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[Start, set count to 0, ask "more cards?". If yes: pick a card, add 1, go back to the question. If no: end. ~~ Start, count 0 karo, poochho "aur card hain?". Haan: card uthao, 1 jodo, sawaal par lauto. Nahi: khatam.]]</p></div>
+{{Q:shape}}
+{{M:flowchart}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[tracing a loop to find the final value of a variable, far the most; then data types, valid operations and faulty records. ~~ sabse zyada loop trace karke variable ki aakhri value; phir data types, sahi operations aur galat records.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

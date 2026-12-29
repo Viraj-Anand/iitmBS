@@ -1,0 +1,36 @@
+<!-- Own text and examples. -->
+<section id="types">
+<h2>[[Las Vegas and Monte Carlo ~~ Las Vegas aur Monte Carlo]]</h2>
+<p>[[A <b>Las Vegas</b> algorithm is always correct; only its running time is random (randomized quicksort, expected O(n log n)). A <b>Monte Carlo</b> algorithm has bounded time but may err with a small probability (min cut by contraction). Randomness comes from the algorithm, so no fixed input is bad in expectation; but the worst case and expected times need not be close. ~~ <b>Las Vegas</b> hamesha sahi, sirf time random (randomized quicksort, expected O(n log n)). <b>Monte Carlo</b> time seemit, par chhoti probability se galat (contraction min cut). Random algorithm ka apna hai, to koi input expectation mein kharab nahi; par worst aur expected time kareeb hona zaroori nahi.]]</p>
+<p>[[In randomized quicksort, the elements of rank i and j are compared with probability 2/(j-i+1). Shuffling uniformly at random: for i from n down to 2 swap position i with a random position from 1 to i (<b>Fisher Yates</b>). ~~ Randomized quicksort mein rank i aur j wale elements 2/(j-i+1) probability se compare. Uniform shuffle: i = n se 2 tak, position i ko 1..i ki random se swap (<b>Fisher Yates</b>).]]</p>
+{{Q:qs}}
+<div class="demo" id="d-rep"><h4>[[Repeat to be sure ~~ Dohrao aur pakka]]</h4><p class="hint">[[See the failure chance fall with repeats. ~~ Dohraane par fail ka chance girte dekho.]]</p><div class="body"></div></div>
+{{M:types}}
+</section>
+
+<section id="karger">
+<h2>[[Karger's min cut ~~ Karger min cut]]</h2>
+<p>[[Repeatedly pick a random edge and <b>contract</b> it (merge its ends, keep parallel edges, drop self loops) until two vertices remain. A particular minimum cut survives with probability at least 2/(n(n-1)). Repeating about n^2 ln n times makes failure at most 1/n. ~~ Random edge <b>contract</b> karte raho (sire jodo, parallel rakho, self loop hatao) jab tak do vertex. Ek khaas min cut bachne ki probability kam se kam 2/(n(n-1)). n^2 ln n baar dohrao to fail 1/n se kam.]]</p>
+{{M:karger}}
+</section>
+
+<section id="tools">
+<h2>[[2SAT, primality, probabilistic method ~~ 2SAT, primality, probabilistic method]]</h2>
+<p>[[<b>Random walk 2SAT</b>: flip a random variable of an unsatisfied clause; a satisfiable formula is solved in expected O(n^2) flips. <b>Miller Rabin</b> primality: a composite passes one random round with probability at most 1/4. <b>Probabilistic method</b>: if a random object has a property with positive probability, such an object exists. A random assignment satisfies 7/8 of 3-clauses (three distinct variables) in expectation. ~~ <b>Random walk 2SAT</b>: unsatisfied clause ka random variable palto; satisfiable ho to expected O(n^2) flips. <b>Miller Rabin</b>: composite ek round mein 1/4 se kam chance se paas. <b>Probabilistic method</b>: property ki probability positive ho to aisi cheez maujood. Random assignment 3-clauses ka 7/8 (teen alag variables) expectation mein satisfy karta.]]</p>
+{{M:tools}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[whether worst case and expected times match, comparison probability in randomized quicksort, adversarial inputs, and generating uniform random permutations. This is a heavily asked week. ~~ worst aur expected time barabar hote ya nahi, quicksort mein comparison probability, adversarial input, aur uniform random permutation. Ye bahut poochha jaane wala week hai.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

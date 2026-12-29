@@ -1,0 +1,45 @@
+<!-- Own text and examples. -->
+<section id="hash">
+<h2>[[Passwords and bcrypt ~~ Password aur bcrypt]]</h2>
+<p>[[Never store plain passwords, and do not merely encrypt them. Store a <b>slow, salted hash</b>. <b>bcrypt</b> makes a random <b>salt</b> each time, so the same password gives different hashes; the salt is kept inside the hash string. Verify with <code>await bcrypt.compare(plain, stored)</code>, not by hashing again and comparing strings. The <b>cost factor</b> (rounds) doubles the work for each step up. ~~ Plain password kabhi mat rakho, sirf encrypt bhi nahi. <b>Dheema, salted hash</b> rakho. <b>bcrypt</b> har baar naya <b>salt</b> banata, isliye same password ke alag hash; salt hash string ke andar. Jaanch <code>bcrypt.compare(plain, stored)</code> se, dobara hash karke string milana galat. <b>Cost factor</b> har kadam par kaam dugna.]]</p>
+{{Q:salt}}
+{{M:hash}}
+</section>
+
+<section id="jwt">
+<h2>[[JSON Web Tokens ~~ JSON Web Token]]</h2>
+<p>[[A <b>JWT</b> has three Base64URL parts: header.payload.signature. Anyone can decode header and payload; they are <b>not secret</b>. The signature (made with the server's secret) detects change: altering one character of the payload makes verification fail. <code>jwt.sign({ id }, secret, { expiresIn: '1h' })</code> creates, <code>jwt.verify(token, secret)</code> checks signature and expiry. <code>decode</code> does not check anything. ~~ <b>JWT</b> ke teen Base64URL hisse: header.payload.signature. Header, payload koi bhi padh sakta, <b>gupt nahi</b>. Signature (server ke secret se) badlav pakadta: payload ka ek akshar badla to verify fail. <code>jwt.sign</code> banata, <code>jwt.verify</code> signature aur expiry jaanchta; <code>decode</code> kuch nahi jaanchta.]]</p>
+<div class="demo" id="d-jwt"><h4>[[Tamper with a token ~~ Token se chhedchhad]]</h4><p class="hint">[[Change the role and see what verify says (the signature here is a toy stand in). ~~ Role badlo aur dekho verify kya kehta (signature yahan khilona hai).]]</p><div class="body"></div></div>
+{{M:jwt}}
+</section>
+
+<section id="guard">
+<h2>[[Protecting routes ~~ Routes bachana]]</h2>
+<p>[[The client sends <code>Authorization: Bearer &lt;token></code>. An auth middleware reads it, verifies, sets <code>req.user</code> and calls <code>next()</code>. Missing token: 401. Invalid or expired token: 401 (many course examples use 403). Logged in but not allowed: 403. Return after responding. Keep the secret in an environment variable. A JWT cannot be revoked before expiry without extra state, so use short lives and refresh tokens. In cookies use HttpOnly, Secure and SameSite. ~~ Client <code>Authorization: Bearer &lt;token></code> bhejta. Auth middleware padhta, verify, <code>req.user</code>, <code>next()</code>. Token nahi: 401. Galat ya expired: 401 (kai examples 403). Login par ijazat nahi: 403. Jawab ke baad return. Secret env variable mein. JWT expiry se pehle wapas lena mushkil, isliye chhoti umar aur refresh token. Cookie mein HttpOnly, Secure, SameSite.]]</p>
+<pre class="c"><code>function auth(req, res, next) {
+  const token = req.headers.authorization?.split(' ')[1];
+  if (!token) return res.sendStatus(401);
+  try {
+    req.user = jwt.verify(token, process.env.JWT_SECRET);
+    next();
+  } catch {
+    res.sendStatus(403);
+  }
+}</code></pre>
+{{M:guard}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[what an auth middleware returns, which JWT parts are readable, what tampering does, and bcrypt with salts. This is one of the most asked weeks. ~~ auth middleware kya lautata, JWT ke kaun se hisse padhe ja sakte, tampering ka asar, aur bcrypt salt. Ye sabse zyada poochhe jaane wale weeks mein.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

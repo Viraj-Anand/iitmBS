@@ -1,0 +1,61 @@
+<!-- Own text and examples. -->
+<section id="oee">
+<h2>[[Overall equipment effectiveness ~~ Overall equipment effectiveness]]</h2>
+<p>[[OEE says what share of planned time produced good parts at full speed. It multiplies three factors. ~~ OEE batata hai planned samay ke kitne hisse mein poori speed par achhe piece bane. Ye teen factor ka gunanfal hai.]]</p>
+<div class="key">$$OEE=A\times P\times Q$$</div>
+<div class="scroll"><table><thead><tr><th>[[Factor ~~ Factor]]</th><th>[[Formula ~~ Formula]]</th><th>[[Loses to ~~ Kisse ghatta hai]]</th></tr></thead><tbody>
+<tr><td>[[Availability ~~ Availability]]</td><td>[[run time / planned time ~~ chala samay / planned samay]]</td><td>[[breakdowns, setup ~~ kharabi, setup]]</td></tr>
+<tr><td>[[Performance ~~ Performance]]</td><td>[[actual output / output at design speed in run time ~~ asli output / design speed wala output]]</td><td>[[slow running, small stops ~~ dheemi speed, chhote rukav]]</td></tr>
+<tr><td>[[Quality ~~ Quality]]</td><td>[[good units / total units ~~ achhe unit / kul unit]]</td><td>[[scrap, rework ~~ scrap, rework]]</td></tr>
+</tbody></table></div>
+<div class="ex"><h4>[[One shift ~~ Ek shift]]</h4><p>[[Planned 480 minutes, down 48, design speed 2 per minute, made 691, good 670. A = 432/480 = 0.90. P = 691/864 = 0.80. Q = 670/691 = 0.97. OEE is about 0.70. ~~ Planned 480 minute, 48 band, design speed 2 per minute, 691 bane, 670 achhe. A = 432/480 = 0.90. P = 691/864 = 0.80. Q = 670/691 = 0.97. OEE lagbhag 0.70.]]</p></div>
+<div class="demo" id="d-oee"><h4>[[Break down OEE ~~ OEE ko todo]]</h4><p class="hint">[[Change downtime, speed and rejects. ~~ Downtime, speed aur reject badlo.]]</p><div class="body"></div></div>
+{{Q:oee}}
+{{M:oee}}
+</section>
+
+<section id="scrap">
+<h2>[[Scrap and yield ~~ Scrap aur yield]]</h2>
+<p>[[Scrap is material or pieces that cannot be used. When a part goes through several operations, yields multiply, so to get a given good output you must start with more. Scrap late in the line costs more, because more work went into the piece. ~~ Scrap wo material ya piece jo kaam na aaye. Part kai operation se guzre to yield guna hote hain, isliye chahiye utne achhe piece ke liye zyada se shuru karna padta hai. Line ke aakhir ka scrap mehnga hai, kyunki us par zyada kaam ho chuka.]]</p>
+<div class="key">$$\text{start}=\frac{\text{good units needed}}{y_1\,y_2\cdots y_n}$$</div>
+{{Q:scrap}}
+</section>
+
+<section id="schedule">
+<h2>[[Production scheduling ~~ Production scheduling]]</h2>
+<p>[[A schedule says what each machine makes and when. The slowest step, the bottleneck, limits the output of the whole line. An assembly can only be built as fast as its scarcest component arrives. Planning runs from long term capacity plans to weekly and daily schedules; a quick set-up, simple technology allows a shorter plan. ~~ Schedule batata hai har machine kya aur kab banayegi. Sabse dheema step, bottleneck, poori line ka output tay karta hai. Assembly utni hi tez banegi jitni tez uska sabse kam component aaye. Planning lambi capacity plan se hafte aur din ke schedule tak jaati hai; jaldi setup aur saral technology mein plan chhota ho sakta hai.]]</p>
+{{Q:bottleneck}}
+</section>
+
+<section id="costs">
+<h2>[[Costs, break-even and margins ~~ Cost, break-even aur margin]]</h2>
+<p>[[Fixed cost does not change with output in the short run; variable cost does. Average variable cost is variable cost per unit. Contribution is price minus variable cost per unit, and it first pays the fixed cost, then becomes profit. ~~ Fixed cost thode samay mein output ke saath nahi badalti; variable cost badalti hai. Average variable cost = har unit ki variable cost. Contribution = price minus unit variable cost, jo pehle fixed cost bharta hai, phir munafa banta hai.]]</p>
+<div class="key">$$Q_{BE}=\frac{F}{p-v},\qquad \text{margin}=\frac{\text{profit}}{\text{revenue}}$$</div>
+<p>[[Opportunity cost is what you give up by choosing one use of money or time: idle cash loses the interest it could have earned. Margin is profit as a share of price; markup is profit as a share of cost. ~~ Opportunity cost wo jo aap ek chunaav mein chhodte ho: bekaar pada cash byaaj kho-ta hai. Margin = munafa bata price; markup = munafa bata cost.]]</p>
+{{Q:margin}}
+{{M:margin}}
+</section>
+
+<section id="reorder">
+<h2>[[Safety stock and reorder point ~~ Safety stock aur reorder point]]</h2>
+<p>[[Order again when stock falls to the amount that will be used while waiting, plus a cushion. The cushion, safety stock, protects against late delivery and demand spikes. ~~ Jab stock utna reh jaaye jitna intezaar mein lagega plus ek gaddi, tab phir order karo. Ye gaddi, safety stock, delivery late hone aur demand achanak badhne se bachati hai.]]</p>
+<div class="key">$$ROP=d\times L+SS$$</div>
+<div class="demo" id="d-reorder"><h4>[[When to reorder ~~ Kab reorder karein]]</h4><p class="hint">[[Change usage, lead time and cushion. ~~ Istemaal, lead time aur gaddi badlo.]]</p><div class="body"></div></div>
+{{Q:rop}}
+{{M:rop}}
+</section>
+
+<section id="cheat">
+<h2>[[Cheat sheet ~~ Cheat sheet]]</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>[[Self-check ~~ Khud ko parkho]]</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[OEE and its three factors, fixed and variable costs, then scrap, scheduling and reorder levels ~~ OEE aur uske teen factor, fixed aur variable cost, phir scrap, scheduling aur reorder level]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">[[Start again with new numbers ~~ Naye numbers se phir shuru]]</button></div>
+</div>
+</section>

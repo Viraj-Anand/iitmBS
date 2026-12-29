@@ -1,0 +1,50 @@
+<!-- Own text and examples. -->
+<section id="hdl">
+<h2>[[Describing hardware ~~ Hardware ka description]]</h2>
+<p>[[Verilog describes circuits, not a list of steps. Everything written at the same level exists at the same time. A module has ports, internal signals and logic. ~~ Verilog circuit batata hai, steps ki list nahi. Ek level par likhi har cheez ek saath maujood. Module mein ports, andar ke signals aur logic.]]</p>
+<pre class="code"><code>module half_adder(input a, input b, output s, output c);
+  assign s = a ^ b;
+  assign c = a &amp; b;
+endmodule</code></pre>
+<div class="ex ana"><h4>[[Comparison: Wiring diagram in words ~~ Misaal: Shabdon mein wiring diagram]]</h4><p>[[A recipe is followed step by step; a wiring diagram is all there at once. Verilog is the second kind. ~~ Recipe step by step hoti hai; wiring diagram ek saath. Verilog doosri tarah ka hai.]]</p></div>
+{{Q:conc}}
+{{M:hdl}}
+</section>
+<section id="proc">
+<h2>[[Combinational and sequential blocks ~~ Combinational aur sequential block]]</h2>
+<p>[[Use assign or always @(*) with blocking = for combinational logic. Use always @(posedge clk) with non-blocking &lt;= for flip-flops. With &lt;= all right-hand sides are read first and then all registers update together. ~~ Combinational ke liye assign ya always @(*) aur blocking =. Flip-flop ke liye always @(posedge clk) aur non-blocking &lt;=. &lt;= mein pehle saari values padhi jaati, phir saath update.]]</p>
+<pre class="code"><code>always @(posedge clk) begin
+  q1 &lt;= d;
+  q2 &lt;= q1;   // two stage shift register
+end</code></pre>
+<p>[[If a combinational block does not assign a signal on every path, the tool infers a latch. Give a default or a full else. ~~ Combinational block mein har raaste par value na do to latch ban jaata. Default ya poora else do.]]</p>
+<div class="demo" id="d-shift"><h4>[[Blocking or non-blocking ~~ Blocking ya non-blocking]]</h4><p class="hint">[[Clock the two versions and compare. ~~ Dono ko clock do aur compare karo.]]</p><div class="body"></div></div>
+{{Q:nb}}
+{{M:proc}}
+</section>
+<section id="fpga">
+<h2>[[Inside an FPGA ~~ FPGA ke andar]]</h2>
+<p>[[An FPGA is an array of configurable logic blocks, programmable wires and I/O. A k input lookup table (LUT) stores 2 to the power k bits, so it can be any Boolean function of k inputs. Flip-flops sit beside the LUTs; block RAMs and DSP slices are built in. ~~ FPGA mein logic blocks, programmable taar aur I/O ka jaal. k input LUT 2^k bits rakhta, isliye k inputs ka koi bhi function ban sakta. Saath mein flip-flop, block RAM aur DSP.]]</p>
+<p>[[The flow is: simulate, synthesise to LUTs and flip-flops, place and route, check timing, load the bitstream. ~~ Flow: simulate, synthesis, place and route, timing check, bitstream load.]]</p>
+<div class="demo" id="d-lut"><h4>[[Program a LUT ~~ LUT program karo]]</h4><p class="hint">[[Choose a function of three inputs and read the stored bits. ~~ Teen inputs ka function chuno aur stored bits padho.]]</p><div class="body"></div></div>
+{{Q:lut}}
+{{M:fpga}}
+</section>
+<section id="design">
+<h2>[[Basic design habits ~~ Design ki aadatein]]</h2>
+<p>[[Keep one clock where you can, register outputs of large blocks, reset only what needs it and always simulate before loading. A testbench drives inputs and checks outputs; it is not synthesised. ~~ Jahan ho sake ek clock, bade blocks ke output register karo, zaroorat wala hi reset, load se pehle simulate. Testbench inputs deta aur output jaanchta; synthesise nahi hota.]]</p>
+{{M:design}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[There are no past papers for this course, so the check follows the syllabus. ~~ Is course ke purane paper nahi hain, to sawaal syllabus ke hisaab se hain.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

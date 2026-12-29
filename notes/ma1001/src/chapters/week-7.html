@@ -1,0 +1,46 @@
+<section id="sequences">
+<h2>Sequences and their limits</h2>
+<p>[[A sequence $\{a_n\}$ is a list $a_1,a_2,a_3,\dots$. It converges to $L$ if its terms get and stay as close to $L$ as we like once $n$ is large. Otherwise it diverges: it may run off to infinity or keep jumping, like $(-1)^n$. ~~ Sequence $\{a_n\}$ ek list $a_1,a_2,a_3,\dots$ hai. Wo $L$ par converge karti hai agar bade $n$ ke baad terms $L$ ke jitne chaaho utne paas aayein aur paas hi rahein. Warna diverge: anant ki taraf bhaage ya $(-1)^n$ ki tarah uchhalti rahe.]]</p>
+<div class="ex ana"><h4>[[Comparison: walking to a wall ~~ Misaal: deewar ki taraf]]</h4><p>[[Each step covers half of what is left. You never touch the wall, yet no gap you name stays unbeaten. The wall is the limit. ~~ Har kadam bachi doori ka aadha. Deewar kabhi nahi chhoote, par jo bhi gap bolo wo paar ho jaata hai. Deewar limit hai.]]</p></div>
+<div class="demo" id="d-seq"><h4>[[Watch a sequence ~~ Sequence ko dekho]]</h4><p class="hint">[[Choose a sequence and pull n far out. ~~ Sequence chuno aur n ko door tak le jao.]]</p><div class="body"></div></div>
+{{M:sequences}}
+</section>
+<section id="rules">
+<h2>Rules for limits</h2>
+<p>[[If $a_n\to a$ and $b_n\to b$, then sums, products and constant multiples behave as you expect, and $a_n/b_n\to a/b$ when $b\ne0$. So a new sequence built from a known one needs only substitution: if $a_n\to2$ then $3a_n^2+2a_n-5\to11$. ~~ $a_n\to a$ aur $b_n\to b$ ho to jod, guna aur constant multiple waise hi chalte hain, aur $b\ne0$ par $a_n/b_n\to a/b$. To kisi gyaat sequence se bani nayi sequence mein bas value rakho: $a_n\to2$ to $3a_n^2+2a_n-5\to11$.]]</p>
+<p>[[For a ratio of polynomials in $n$, divide by the highest power. Equal degrees give the ratio of leading coefficients, a smaller top gives 0, a bigger top diverges. ~~ $n$ ke polynomials ke ratio mein sabse badi power se bhaag do. Degree barabar to leading coefficients ka ratio, upar chhoti to 0, upar badi to diverge.]]</p>
+<div class="key">$$\frac1n\to0,\quad r^n\to0\ (|r|\lt1),\quad \Big(1+\frac{a}{n}\Big)^n\to e^{a},\quad \frac{\sin n}{n}\to0$$</div>
+<p>[[The last one is the squeeze idea: $\sin n$ stays between $-1$ and $1$, so the fraction is trapped between $-1/n$ and $1/n$. ~~ Aakhri wala squeeze idea hai: $\sin n$, $-1$ aur $1$ ke beech rehta hai, to fraction $-1/n$ aur $1/n$ ke beech fas jaata hai.]]</p>
+<p>[[For differences of square roots, multiply by the conjugate: $\sqrt{n^2+n}-n=n/(\sqrt{n^2+n}+n)\to1/2$. ~~ Square roots ke antar mein conjugate se guna karo: $\sqrt{n^2+n}-n=n/(\sqrt{n^2+n}+n)\to1/2$.]]</p>
+{{Q:seqlim}}
+{{M:rules}}
+</section>
+<section id="limits">
+<h2>Limits of functions</h2>
+<p>[[$\lim_{x\to a}f(x)=L$ describes values near $a$, not at $a$. The left limit comes from smaller $x$, the right limit from larger. The limit exists only when both exist and are equal. ~~ $\lim_{x\to a}f(x)=L$, $a$ ke aas-paas ki values batata hai, $a$ par ki nahi. Left limit chhote $x$ se, right limit bade $x$ se. Limit tabhi hai jab dono hon aur barabar.]]</p>
+<div class="key">$$\lim_{x\to0}\frac{\sin x}{x}=1,\quad \lim_{x\to0}\frac{1-\cos x}{x^2}=\frac12,\quad \lim_{x\to0}\frac{e^x-1}{x}=1,\quad \lim_{x\to0}\frac{\ln(1+x)}{x}=1$$</div>
+<p>[[For $0/0$ with polynomials, factorise and cancel: $(x^2-9)/(x-3)=x+3\to6$. To read a graph, follow the curve from each side; a filled dot shows $f(a)$, a hollow dot shows a missing point. ~~ Polynomials mein $0/0$ ho to factorise karke kaato: $(x^2-9)/(x-3)=x+3\to6$. Graph mein dono taraf se curve ke saath chalo; bhara dot $f(a)$ hai, khaali dot chhoota hua point.]]</p>
+{{Q:onesided}}
+{{M:limits}}
+</section>
+<section id="continuity">
+<h2>Continuity</h2>
+<p>[[$f$ is continuous at $a$ when three things agree: the left limit, the right limit and the value $f(a)$. You can draw it there without lifting the pen. Polynomials, exponentials, sine and cosine are continuous everywhere. ~~ $f$, $a$ par continuous hai jab teen cheezein barabar hon: left limit, right limit aur $f(a)$. Wahan bina pen uthaye bana sakte ho. Polynomial, exponential, sine aur cosine har jagah continuous hain.]]</p>
+<p>[[With a piecewise function and unknown constants, write "left = value = right" at each joint and solve. ~~ Piecewise function mein unknown constants hon to har jod par "left = value = right" likho aur solve karo.]]</p>
+<div class="demo" id="d-cont"><h4>[[Glue two pieces ~~ Do tukde jodo]]</h4><p class="hint">[[Set k and the value at 1 so that the graph has no break. ~~ k aur 1 par value aise set karo ki graph mein tooth na ho.]]</p><div class="body"></div></div>
+{{Q:cont}}
+{{M:continuity}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[limits of sequences (the most asked topic in the whole course) and continuity or one-sided limits of piecewise functions. ~~ sequences ki limit (poore course mein sabse zyada poocha gaya topic) aur piecewise functions ki continuity ya one-sided limits.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

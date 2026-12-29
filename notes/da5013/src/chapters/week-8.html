@@ -1,0 +1,50 @@
+<section id="tts">
+<h2>Two stages</h2>
+<p>[[Text to speech usually has an acoustic model that turns text into a mel spectrogram, and a vocoder that turns the spectrogram into a waveform. The same sentence can be spoken in many ways, so there is no single correct output, and quality is often judged by listeners. ~~ Text to speech mein aam taur par acoustic model text ko mel spectrogram banata hai, aur vocoder spectrogram ko waveform. Ek vaakya kai tarah bola ja sakta hai, to ek sahi output nahi, quality aksar sunne wale parakhte hain.]]</p>
+<div class="demo" id="d-tts"><h4>[[Stages of speech synthesis ~~ Speech synthesis ke stages]]</h4><div class="body"></div></div>
+</section>
+
+<section id="speecht5">
+<h2>SpeechT5</h2>
+<p>[[SpeechT5 is an encoder decoder transformer. For TTS it needs the text and a speaker embedding, a vector (often an x vector) that sets the voice. The decoder predicts two spectrogram frames at a time (a reduction factor). Its tokenizer works on characters. To fine tune, give text, the target spectrogram and a speaker embedding computed from the audio. ~~ SpeechT5 encoder decoder transformer hai. TTS ko text aur speaker embedding chahiye: vector (aksar x vector) jo aawaaz tay karta. Decoder ek baar mein do spectrogram frames (reduction factor) banata. Tokenizer characters par. Fine tune ko text, target spectrogram aur audio se nikla speaker embedding.]]</p>
+<pre>inputs = processor(text="hello", return_tensors="pt")
+speech = model.generate_speech(inputs["input_ids"], speaker_embeddings, vocoder=vocoder)</pre>
+{{M:speecht5}}
+{{Q:speecht5}}
+</section>
+
+<section id="fastspeech">
+<h2>Tacotron2 and FastSpeech</h2>
+<p>[[Tacotron2 generates the spectrogram frame by frame and can skip or repeat words. FastSpeech is not autoregressive: a duration predictor says how many frames each sound gets, the sequence is expanded and produced in parallel. That is much faster and lets speed be changed. ~~ Tacotron2 frame-frame spectrogram banata hai aur shabd chhod ya dohra sakta hai. FastSpeech autoregressive nahi: duration predictor batata har aawaaz ko kitne frames, sequence phaila kar samaantar banti hai. Kaafi tez aur speed badal sakte hain.]]</p>
+<div class="ex ana"><h4>[[Comparison: reading music ~~ Misaal: sangeet padhna]]</h4><p>[[One singer finds each next note from the last; another has the length of every note written down and can plan the whole line. ~~ Ek gaayak har sur pichhle se dhoondta; doosre ko har sur ki lambai likhi mili, poori line ek saath soch sakta hai.]]</p></div>
+{{M:fastspeech}}
+{{Q:fastspeech}}
+</section>
+
+<section id="vocoder">
+<h2>Vocoders</h2>
+<p>[[A vocoder such as HiFi-GAN converts a mel spectrogram into audio samples. It is needed because the spectrogram has no phase information. HiFi-GAN is GAN based and fast. ~~ HiFi-GAN jaisa vocoder mel spectrogram ko audio samples banata hai. Zaroorat isliye ki spectrogram mein phase jaankari nahi. HiFi-GAN GAN par aur tez.]]</p>
+{{M:vocoder}}
+</section>
+
+<section id="prep">
+<h2>Preparing the data</h2>
+<p>[[Resample all audio to the rate the model was trained on (16 kHz for SpeechT5), clean the text (numbers to words, unsupported characters replaced), and drop very long examples. For another language or script, map characters or use a phoneme based tokenizer. ~~ Saara audio model ke training rate (SpeechT5 ko 16 kHz) par resample, text saaf (numbers ko shabd, unsupported characters badlo), bahut lambe examples hatao. Doosri bhasha ya lipi ke liye characters map karo ya phoneme tokenizer.]]</p>
+<div class="demo" id="d-rate"><h4>[[Resample a clip ~~ Clip resample karo]]</h4><div class="body"></div></div>
+{{M:prep}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[what a vocoder does, the inputs of SpeechT5, speaker embeddings, the idea of FastSpeech and why audio is resampled ~~ vocoder ka kaam, SpeechT5 ke inputs, speaker embeddings, FastSpeech ka vichaar aur resample kyun]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

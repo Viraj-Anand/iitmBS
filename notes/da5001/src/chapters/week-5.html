@@ -1,0 +1,43 @@
+<section id="etl">
+<h2>ETL and ELT</h2>
+<p>[[ETL extracts, transforms outside the store and then loads clean data. ELT loads raw data first and transforms it inside the warehouse. ELT keeps the raw copy, so a new transformation can be run later. ~~ ETL data nikaalta hai, store ke bahar badalta hai, phir saaf data load karta hai. ELT pehle kaccha data load karta hai aur warehouse ke andar badalta hai. ELT mein kacchi copy rehti hai, to baad mein naya transformation chala sakte ho.]]</p>
+</section>
+
+<section id="pattern">
+<h2>Choosing a processing pattern</h2>
+<p>[[Batch runs on a whole set on a schedule. Micro-batch and streaming process records as they arrive. Ask how fresh the result must be and how the load is spread. ~~ Batch poore set par schedule se chalta hai. Micro-batch aur streaming records aate hi process karte hain. Poochho result kitna taaza chahiye aur load din bhar mein kaise bikhra hai.]]</p>
+<p>[[A large job run once a day on a big cluster, when the data arrives all day, can be redesigned: process it continuously with a streaming window (for example one hour or five minutes) on a serverless service that autoscales. Results are fresher, the peak cluster is smaller, and a failure loses only a small window of work. ~~ Din bhar aane wale data par din mein ek baar bade cluster wala job dobara design ho sakta hai: autoscale hone wali serverless service par streaming window (jaise ek ghanta ya paanch minute) se lagataar process karo. Result taaza, peak cluster chhota, aur fail hone par sirf chhoti window ka kaam doobta hai.]]</p>
+<div class="ex ana"><h4>[[Comparison: washing dishes ~~ Misaal: bartan dhona]]</h4><p>[[Washing everything at midnight needs a big sink and a long hour. Washing after each meal needs little space and the plates are ready sooner. ~~ Raat ko ek saath sab dhona: bada sink aur lamba kaam. Har khaane ke baad dhona: kam jagah aur plates jaldi taiyar.]]</p></div>
+<div class="demo" id="d-mode"><h4>[[Batch or streaming? ~~ Batch ya streaming?]]</h4><div class="body"></div></div>
+{{M:pattern}}
+{{Q:pattern}}
+</section>
+
+<section id="schedule">
+<h2>Scheduling across time zones</h2>
+<p>[[Keep two ideas apart: the business time written in the data and the schedule that triggers the job. A report is due after the week ends where the business is. If the business changes its weekend but the computation still runs at 1 AM local time, the time stored with each sale does not change, only the day on which the weekly job is scheduled. ~~ Do baatein alag rakho: data mein likha business time aur job chalane wala schedule. Report business ke hafte ke khatm hone par chahiye. Business apna weekend badle par computation local 1 baje hi chale, to har sale ka time nahi badalta, sirf weekly job ka din badalta hai.]]</p>
+<p>[[Store timestamps in UTC, convert to local time for reports, and define the schedule in a time zone on purpose. A Sunday to Thursday week ends on Thursday night, so the end of week job runs early on Friday. ~~ Timestamps UTC mein rakho, report ke liye local mein badlo, aur schedule ka time zone soch kar tay karo. Sunday-Thursday wala hafta Thursday raat khatm hota hai, to week end job Friday tadke chalta hai.]]</p>
+<div class="demo" id="d-tz"><h4>[[Schedule across time zones ~~ Time zones ke paar schedule]]</h4><p class="hint">[[The job must run at 1 AM local time. ~~ Job local 1 AM par chalna hai.]]</p><div class="body"></div></div>
+{{M:schedule}}
+{{Q:schedule}}
+</section>
+
+<section id="meta">
+<h2>Metadata and data lifecycle</h2>
+<p>[[Record where data came from, its schema, owner and freshness. Move old data to cheaper storage and delete it when the rules say so. ~~ Data kahan se aaya, schema, owner aur taazgi likho. Purana data sasti storage mein daalo aur niyam ke hisaab se delete karo.]]</p>
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[moving a weekly job across time zones and weekends, and redesigning a long daily batch job as windowed streaming ~~ time zones aur weekend badalne par weekly job, aur lambe daily batch job ko window wali streaming mein badalna]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

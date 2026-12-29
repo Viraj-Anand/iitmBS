@@ -1,0 +1,2 @@
+tracer('d-unit',[['(a) (not a or b) (not b or c)',['clause 1: a','clause 2: not a or b','clause 3: not b or c','all satisfied'],
+[[0,{a:'T',b:'?',c:'?'},'A single literal forces a.','Ek literal a ko majboor karta.'],[1,{a:'T',b:'T',c:'?'},'not a is false, so b is forced.','not a jhooth, b majboor.'],[2,{a:'T',b:'T',c:'T'},'not b is false, so c is forced.','not b jhooth, c majboor.'],[3,{a:'T',b:'T',c:'T'},'Solved with no guessing.','Bina andaaze hal.']]]]);

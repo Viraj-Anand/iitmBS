@@ -1,0 +1,43 @@
+<section id="lists">
+<h2>Lists</h2>
+<p>[[A <b>list</b> holds values in order, written like <code>[3, 1, 4]</code>. <code>[]</code> is the empty list. Instead of one counter per category, you can now keep the matching records themselves. ~~ <b>List</b> values ko kram mein rakhti hai, jaise <code>[3, 1, 4]</code>. <code>[]</code> khaali list hai. Har category ke liye counter ki jagah ab matching records hi rakh sakte ho.]]</p>
+<div class="ex ana"><h4>[[Comparison: a shopping list ~~ Misaal: kharidari ki list]]</h4><p>[[You add items at the bottom and read from the top, one by one. ~~ Saamaan neeche jodte ho aur upar se ek ek padhte ho.]]</p></div>
+{{Q:len}}
+{{M:lists}}
+</section>
+<section id="operations">
+<h2>List operations</h2>
+<div class="key"><code>L = L ++ [x]</code></div>
+<p>[[<code>++</code> joins two lists and makes a new one. To add one value, put it in brackets. <code>first(L)</code> and <code>last(L)</code> give the end elements, <code>rest(L)</code> is everything except the first, <code>init(L)</code> everything except the last, and <code>length(L)</code> counts. <code>foreach x in L</code> visits the values in order. ~~ <code>++</code> do lists jodkar nayi banata hai. Ek value jodni ho to use brackets mein rakho. <code>first(L)</code> aur <code>last(L)</code> siron ke element, <code>rest(L)</code> pehle ke alawa sab, <code>init(L)</code> aakhri ke alawa sab, aur <code>length(L)</code> ginti. <code>foreach x in L</code> values ko kram se dekhta hai.]]</p>
+<p>[[Note: <code>first</code> and <code>last</code> return a value, while <code>rest</code> and <code>init</code> return a list. ~~ Dhyaan do: <code>first</code> aur <code>last</code> value lautate hain, <code>rest</code> aur <code>init</code> list.]]</p>
+<div class="demo" id="d-list"><h4>[[List operations ~~ List operations]]</h4><p class="hint">[[Apply operations and watch the list change. ~~ Operations lagao aur list badalte dekho.]]</p><div class="body"></div></div>
+{{Q:order}}
+{{M:operations}}
+</section>
+<section id="membership">
+<h2>Searching and collecting</h2>
+<p>[[To ask whether a value is in a list, walk through it and set a flag. With this you can collect each city once, find common elements of two lists, or remove duplicates. ~~ Value list mein hai ya nahi, ye jaanne ke liye list par chalo aur flag lagao. Isse har shehar ek baar jama kar sakte ho, do lists ke common element dhoondh sakte ho, ya duplicate hata sakte ho.]]</p>
+<pre class="scroll" tabindex="0">Procedure member(L, v)
+    foreach x in L {
+        if (x == v) return(True)
+    }
+    return(False)
+End member</pre>
+<p>[[<code>return(False)</code> must be after the loop. Inside it, only the first element would ever be checked. ~~ <code>return(False)</code> loop ke baad hona chahiye. Andar ho to sirf pehla element jaancha jaayega.]]</p>
+<div class="demo" id="d-unique"><h4>[[Collect without repeats ~~ Bina dohraav jama karo]]</h4><p class="hint">[[Step through and see when a value is skipped. ~~ Step chalao aur dekho value kab chhodi jaati hai.]]</p><div class="body"></div></div>
+{{Q:flag}}
+{{M:membership}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[what list a piece of pseudocode builds, using append, rest, init and membership tests. ~~ append, rest, init aur membership wale pseudocode se kaunsi list banti hai.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

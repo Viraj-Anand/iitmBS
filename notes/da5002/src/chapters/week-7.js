@@ -1,0 +1,4 @@
+(()=>{
+  calc('d-noise',[['step t of 1000',0,1000,50,200]],([t])=>{let a=1;for(let s=1;s<=t;s++)a*=1-(1e-4+(.02-1e-4)*(s-1)/999);const sig=Math.sqrt(a),noi=Math.sqrt(1-a);return{head:['quantity','value'],rows:[['alpha bar',fx(a,4)],['signal coefficient',fx(sig,3)],['noise coefficient',fx(noi,3)],['x_t',fx(sig*2-noi,3)]],note:noi>sig?L('Noise now dominates.','Ab noise haavi.'):L('Signal still dominates.','Abhi signal haavi.')}});
+  calc('d-slow',[['diffusion steps T',10,1000,10,1000],['images wanted',1,64,1,16],['milliseconds per call',5,100,5,20]],([T,n,ms])=>({head:['model','network passes','seconds'],rows:[['diffusion',T*n,fx(T*n*ms/1000,1)],['GAN or VAE',n,fx(n*ms/1000,2)]],note:L('One image at a time is assumed here, without batching.','Yahan batching ke bina ek-ek image maani hai.')}));
+})();

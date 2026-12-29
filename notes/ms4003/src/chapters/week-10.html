@@ -1,0 +1,47 @@
+<!-- Own text and examples. -->
+<section id="parts">
+<h2>[[Parts of a time series ~~ Time series ke hisse]]</h2>
+<p>[[A time series is data recorded in order of time. It can be read as a trend, the long run direction; seasonality, a pattern that repeats with a fixed period such as every December; cycles, swings with no fixed period; and noise. ~~ Time series samay ke kram mein data hai. Isme trend (lambi disha), seasonality (tay avadhi par dohrane wala pattern, jaise har December), cycle (bina tay avadhi ke utaar chadhav) aur noise padh sakte hain.]]</p>
+<div class="ex ana"><h4>[[Comparison: an electricity bill ~~ Misaal: bijli bill]]</h4><p>[[Bills creep up over years (trend), jump every summer (season) and wobble a little from month to month (noise). ~~ Bill saalon mein badhta (trend), har garmi mein uchhalta (season) aur mahine mahine thoda hilta (noise).]]</p></div>
+<div class="demo" id="d-series"><h4>[[Build a series ~~ Series banao]]</h4><p class="hint">[[Turn trend and season up one at a time. ~~ Trend aur season ek ek karke badhao.]]</p><div class="body"></div></div>
+{{M:parts}}
+</section>
+<section id="stationary">
+<h2>[[Stationarity, differencing and the Dickey Fuller test ~~ Stationarity, differencing aur Dickey Fuller]]</h2>
+<p>[[A series is stationary when its mean, variance and the way it relates to its own past do not change over time. Many models need this. Differencing, subtracting the previous value, removes a trend; subtracting the value one season ago removes seasonality. It does not cure a changing variance, which needs something like a log transform. The Dickey Fuller test checks for a unit root: a small p value suggests the series is stationary. ~~ Series stationary tab jab mean, variance aur apne ateet se rishta samay ke saath na badle. Kai model yahi maangte hain. Differencing (pichhli value ghatana) trend hatata hai; ek season pehle ki value ghatana seasonality. Badalta variance isse theek nahi hota, uske liye log jaisa transform. Dickey Fuller test unit root jaanchta hai: chhota p value matlab series stationary lagti hai.]]</p>
+<div class="key">$$\nabla y_t=y_t-y_{t-1},\qquad \nabla_s y_t=y_t-y_{t-s}$$</div>
+{{M:stationary}}
+</section>
+<section id="ar">
+<h2>[[Autoregressive models ~~ Autoregressive model]]</h2>
+<p>[[An AR model of order $p$ predicts the value from its own last $p$ values. To forecast further ahead, feed each forecast back in as if it were data. ~~ Order $p$ ka AR model value ko uski pichhli $p$ values se batata hai. Aage ke forecast ke liye har forecast ko data maankar wapas daalo.]]</p>
+<div class="key">$$y_t=c+\phi_1y_{t-1}+\phi_2y_{t-2}+\dots+\phi_py_{t-p}+\varepsilon_t$$</div>
+<p>[[With $c=0$, $\phi=(0.6,0.2,-0.1)$ and last values 10, 12, 14 (oldest first): $\hat y=0.6\times14+0.2\times12-0.1\times10=9.8$. ~~ $c=0$, $\phi=(0.6,0.2,-0.1)$, aakhri values 10, 12, 14 (purani pehle): $\hat y=9.8$.]]</p>
+<div class="demo" id="d-ar"><h4>[[Forecast step by step ~~ Ek ek step forecast]]</h4><p class="hint">[[Push the first coefficient towards 1. ~~ Pehla coefficient 1 ki taraf le jao.]]</p><div class="body"></div></div>
+{{Q:diff}}
+{{M:ar}}
+</section>
+<section id="acf">
+<h2>[[ACF and PACF ~~ ACF aur PACF]]</h2>
+<p>[[The autocorrelation function, ACF, measures the correlation between the series and itself shifted by each lag. The partial autocorrelation, PACF, does the same after removing the effect of the shorter lags in between. For an AR($p$) series the PACF cuts off after lag $p$ while the ACF dies away slowly. For a moving average MA($q$) it is the reverse. ~~ ACF series aur usi ke lag se khiske roop ke beech correlation naapta hai. PACF beech ke chhote lags ka asar hata kar. AR($p$) mein PACF lag $p$ ke baad kat jaata hai aur ACF dheere ghat-ta hai. MA($q$) mein ulta.]]</p>
+{{M:acf}}
+</section>
+<section id="score">
+<h2>[[Judging a forecast ~~ Forecast ko parakhna]]</h2>
+<p>[[Forecast errors are numbers, so use MAE, the mean absolute error; RMSE, which punishes big misses more; or MAPE, the error as a percentage. Classification scores such as F1 do not apply. Split the data by time: train on the past and test on what came later. ~~ Forecast error sankhya hai, to MAE, RMSE (badi galti par zyada saza) ya MAPE (percent error). F1 jaise classification score yahan nahi. Data samay se baanto: ateet par train, baad par test.]]</p>
+<div class="key">$$MAE=\tfrac1n\sum|y-\hat y|,\qquad RMSE=\sqrt{\tfrac1n\sum(y-\hat y)^2},\qquad MAPE=\tfrac{100}{n}\sum\left|\frac{y-\hat y}{y}\right|$$</div>
+{{M:score}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: the AR equation and a forecast from given coefficients, what ACF and PACF show, the purpose of differencing and the Dickey Fuller test, forecast error metrics. ~~ Zyada poocha jata hai: AR equation aur diye coefficients se forecast, ACF aur PACF, differencing aur Dickey Fuller ka maqsad, forecast error metrics.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

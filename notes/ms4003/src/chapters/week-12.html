@@ -1,0 +1,46 @@
+<!-- Own text and examples. -->
+<section id="xai">
+<h2>[[Why explain a model ~~ Model ko samjhana kyun]]</h2>
+<p>[[A bank that refuses a loan or freezes an account must be able to say why. Explanations also help investigators check a flag and find models that rely on the wrong things. A local explanation is about one prediction; a global one describes the model's behaviour over all data. ~~ Loan mana karne ya khaata rokne wale bank ko wajah batani padti hai. Explanation se jaanch karne wale flag parakhte hain aur galat cheez par tike model pakde jaate hain. Local explanation ek prediction ki; global poore data par model ka vyavhaar.]]</p>
+<div class="ex ana"><h4>[[Comparison: a marks sheet ~~ Misaal: marksheet]]</h4><p>[[A total of 62 says little. Seeing which subjects pulled it up or down explains it. ~~ Total 62 kuch nahi batata. Kis subject ne upar ya neeche kheencha, wahi samjhata hai.]]</p></div>
+{{M:xai}}
+</section>
+<section id="shapley">
+<h2>[[Shapley values ~~ Shapley value]]</h2>
+<p>[[SHAP borrows from game theory. The features are players and the prediction is the payout. A feature's value is its average marginal contribution over all the coalitions of other features, weighted as below, where $M$ is the number of features and $S$ a coalition without feature $i$. ~~ SHAP game theory se aaya hai. Features khiladi, prediction inaam. Feature ki value = doosre features ke har group (coalition) mein uske jodne se hue badlav ka weighted average. $M$ features, $S$ bina feature $i$ wala group.]]</p>
+<div class="key">$$\phi_i=\sum_{S}\frac{|S|!\,(M-|S|-1)!}{M!}\,\big[f(S\cup\{i\})-f(S)\big]$$</div>
+<p>[[With 3 features the weights are 1/3 for the empty coalition, 1/6 for each coalition of one, and 1/3 for the coalition of two. With 4 features they are 1/4, 1/12, 1/12 and 1/4 by coalition size 0 to 3. ~~ 3 features: khaali group ka weight 1/3, ek wale har group ka 1/6, do wale ka 1/3. 4 features: size 0 se 3 ke liye 1/4, 1/12, 1/12, 1/4.]]</p>
+<div class="demo" id="d-shap"><h4>[[Coalition by coalition ~~ Har group dekho]]</h4><p class="hint">[[Three features of a fraud score. Change what each adds. ~~ Fraud score ke teen features. Har ek ka yogdaan badlo.]]</p><div class="body"></div></div>
+{{Q:weight}}
+{{M:shapley}}
+</section>
+<section id="plots">
+<h2>[[Reading SHAP plots ~~ SHAP plot padhna]]</h2>
+<p>[[The values add up: the prediction equals the base value, the average model output, plus the SHAP values of all features. A waterfall or force plot shows this for one case, each feature pushing the output up or down. A summary or beeswarm plot shows all cases at once, and ranking by mean absolute SHAP gives global importance. A dependence plot shows a feature's value against its SHAP value. ~~ Values judti hain: prediction = base value (model ka average output) + saare features ke SHAP. Waterfall ya force plot ek case dikhata hai, har feature upar ya neeche dhakelta. Summary ya beeswarm plot saare case ek saath; mean absolute SHAP se rank karo to global importance. Dependence plot feature value banaam uski SHAP value.]]</p>
+<div class="key">$$f(x)=\phi_0+\sum_{i=1}^{M}\phi_i$$</div>
+<div class="demo" id="d-water"><h4>[[A waterfall ~~ Waterfall]]</h4><p class="hint">[[Move the three values and read the prediction. ~~ Teeno values hilao aur prediction padho.]]</p><div class="body"></div></div>
+{{M:plots}}
+</section>
+<section id="inter">
+<h2>[[Interactions and computation ~~ Interaction aur computation]]</h2>
+<p>[[Two features interact when the effect of one depends on the other. A SHAP interaction value near zero says they act almost independently for that case. In a dependence plot, interaction_index chooses the second feature used to colour the points. Exact Shapley values need every coalition, so TreeSHAP computes them efficiently for tree models; without background data it uses the tree_path_dependent option, which relies on how many training samples went down each branch. ~~ Do features interact karte hain jab ek ka asar doosre par tike. SHAP interaction value zero ke paas ho to us case mein dono lagbhag azaad. Dependence plot mein interaction_index wo doosra feature chunta hai jisse rang dete hain. Exact Shapley ko har group chahiye, to tree models ke liye TreeSHAP tez nikalta hai; background data na ho to tree_path_dependent, jo har branch mein gaye training samples par tika hai.]]</p>
+{{M:inter}}
+</section>
+<section id="use">
+<h2>[[Using it in investigations ~~ Jaanch mein istemaal]]</h2>
+<p>[[For a flagged transaction, list the features that pushed its score up most and check them against records. SHAP explains what the model did, not what caused the fraud, and correlated features can share or swap credit. ~~ Flag hue transaction ke sabse zyada score badhane wale features nikaalo aur record se milao. SHAP batata hai model ne kya kiya, fraud ki wajah nahi, aur jude hue features credit baant ya badal sakte hain.]]</p>
+{{M:use}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: coalition weights from a feature power set, the base value and prediction in a waterfall plot, local against global, marginal contribution, interaction values. ~~ Zyada poocha jata hai: feature power set se coalition weight, waterfall plot mein base value aur prediction, local banaam global, marginal contribution, interaction value.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

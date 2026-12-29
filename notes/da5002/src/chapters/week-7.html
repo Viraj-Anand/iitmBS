@@ -1,0 +1,46 @@
+<section id="idea">
+<h2>The idea of diffusion</h2>
+<p>[[A diffusion model slowly turns data into noise by a fixed rule, then learns to walk back. It is like a VAE with many latent layers of the same size as the data, where the encoder is fixed and only the reverse (decoder) steps are learned. ~~ Diffusion model tay niyam se data ko dheere-dheere noise banata hai, phir wapas chalna seekhta hai. Ye kai latent layers wale VAE jaisa hai, har layer data ke size ki, jahan encoder fixed hai aur sirf ulte (decoder) steps seekhe jaate hain.]]</p>
+<div class="ex ana"><h4>[[Comparison: ink in water ~~ Misaal: paani mein syaahi]]</h4><p>[[Watching ink spread is easy. Learning to run the film backwards, a little at a time, gives back the drop. ~~ Syaahi phailte dekhna aasaan. Film ko thoda-thoda ulta chalana seekh lo to boond wapas.]]</p></div>
+</section>
+
+<section id="forward">
+<h2>The forward process</h2>
+<div class="key">$$q(x_t|x_{t-1})=\mathcal N\big(\sqrt{1-\beta_t}\,x_{t-1},\ \beta_t I\big)$$</div>
+<p>[[With $\alpha_t=1-\beta_t$ and $\bar\alpha_t=\prod_{s\le t}\alpha_s$, any step can be reached in one jump, without simulating the steps between. ~~ $\alpha_t=1-\beta_t$ aur $\bar\alpha_t=\prod_{s\le t}\alpha_s$ se kisi bhi step par ek chhalaang mein pahunch sakte hain, beech ke steps chalaye bina.]]</p>
+<div class="key">$$x_t=\sqrt{\bar\alpha_t}\,x_0+\sqrt{1-\bar\alpha_t}\,\epsilon,\qquad\epsilon\sim\mathcal N(0,I)$$</div>
+<p>[[$\bar\alpha_t$ falls as t grows. Near t = 0 it is close to 1 and $x_t$ is almost the data; at the end it is close to 0 and $x_t$ is almost pure noise. The noise dominates when $\sqrt{1-\bar\alpha_t}$ is larger than $\sqrt{\bar\alpha_t}$, that is when $\bar\alpha_t$ is below one half. ~~ t badhne par $\bar\alpha_t$ girta hai. t = 0 ke paas 1 ke karib aur $x_t$ lagbhag data; aakhir mein 0 ke karib aur $x_t$ lagbhag khaalis noise. $\sqrt{1-\bar\alpha_t}$, $\sqrt{\bar\alpha_t}$ se bada ho, yaani $\bar\alpha_t$ aadhe se kam ho, to noise haavi.]]</p>
+<div class="demo" id="d-noise"><h4>[[Add noise over time ~~ Waqt ke saath noise milao]]</h4><p class="hint">[[The clean value is 2 and the noise draw is -1. Beta grows linearly. ~~ Saaf value 2, noise -1. Beta linearly badhta hai.]]</p><div class="body"></div></div>
+{{M:forward}}
+{{Q:forward}}
+</section>
+
+<section id="reverse">
+<h2>The reverse process</h2>
+<p>[[Sampling starts at pure Gaussian noise $x_T$ and applies learned steps $p_\theta(x_{t-1}|x_t)$ down to $x_0$. Each step is a Gaussian whose mean comes from a network that predicts the noise. Unlike a GAN or VAE, which need one pass, this needs T passes, so sampling is much slower. ~~ Sampling khaalis Gaussian noise $x_T$ se shuru hokar seekhe steps $p_\theta(x_{t-1}|x_t)$ se $x_0$ tak aati hai. Har step Gaussian hai jiska mean noise predict karne wale network se. GAN ya VAE ko ek pass, ise T passes, isliye sampling kaafi dheemi.]]</p>
+<p>[[In training a random t is chosen for each sample, so the whole chain is never unrolled. ~~ Training mein har sample ke liye random t chunte hain, poori chain kabhi nahi kholte.]]</p>
+<div class="demo" id="d-slow"><h4>[[Count the network calls ~~ Network calls gino]]</h4><div class="body"></div></div>
+{{M:reverse}}
+{{Q:reverse}}
+</section>
+
+<section id="unet">
+<h2>The U-Net</h2>
+<p>[[The noise predictor is usually a U-Net: it shrinks the image, processes it, grows it back and copies features across, so output has the same size as input. The step t is turned into an embedding and added to feature maps; for a map of shape [B, C, H, W] the embedding is reshaped to [B, C, 1, 1]. ~~ Noise predictor aam taur par U-Net: image chhoti karta, process karta, wapas badi karta aur features paar copy karta, to output input ke size ka. Step t ka embedding banakar feature maps mein jodte hain; [B, C, H, W] map ke liye embedding [B, C, 1, 1] mein reshape.]]</p>
+{{M:unet}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[properties of the forward and reverse processes, computing a noisy value, when noise dominates and why sampling is slow ~~ forward aur reverse process ki khoobiyan, noisy value nikalna, noise kab haavi aur sampling dheemi kyun]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

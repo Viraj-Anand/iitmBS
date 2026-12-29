@@ -1,0 +1,39 @@
+<!-- Own text and examples. -->
+<section id="datapath">
+<h2>[[The datapath ~~ Datapath]]</h2>
+<p>[[Parts: program counter, instruction memory, register file, immediate generator, ALU, data memory and the multiplexers that join them. Separate instruction and data memories allow both accesses in one cycle. ~~ Hisse: PC, instruction memory, register file, immediate generator, ALU, data memory aur jodne wale mux. Alag instruction aur data memory se ek cycle mein dono access.]]</p>
+{{M:datapath}}
+</section>
+<section id="control">
+<h2>[[The control path ~~ Control path]]</h2>
+<p>[[The controller is combinational: opcode and funct bits give RegWrite, ALUSrc, MemRead, MemWrite, MemToReg, Branch and the ALU operation. ~~ Controller combinational: opcode, funct se RegWrite, ALUSrc, MemRead, MemWrite, MemToReg, Branch aur ALU operation.]]</p>
+{{Q:ctrl}}
+{{M:control}}
+</section>
+<section id="exec">
+<h2>[[Executing instructions ~~ Instruction chalana]]</h2>
+<p>[[An R type reads two registers and writes the ALU result. A load adds base and immediate, reads memory and writes the register. A store writes memory. A taken branch replaces PC+4 with PC plus offset. ~~ R type do register padh kar ALU result likhta. Load base + immediate, memory padh kar register. Store memory likhta. Branch lene par PC+4 ki jagah PC+offset.]]</p>
+<div class="ex ana"><h4>[[Comparison: One counter, one customer ~~ Misaal: Ek counter, ek grahak]]</h4><p>[[The clerk finishes every step for one person before calling the next. ~~ Clerk ek ka poora kaam karke agla bulata.]]</p></div>
+<div class="demo" id="d-path"><h4>[[Which parts are used? ~~ Kaunse hisse lagte?]]</h4><p class="hint">[[Pick an instruction. ~~ Instruction chuno.]]</p><div class="body"></div></div>
+{{Q:load}}
+{{M:exec}}
+</section>
+<section id="perf">
+<h2>[[Performance ~~ Performance]]</h2>
+<p>[[CPI is 1, but the clock must fit the longest instruction, usually the load. Run time = instructions x CPI x clock period. ~~ CPI 1, par clock sabse lambe instruction (aksar load) jitna. Run time = instructions x CPI x period.]]</p>
+<div class="key">$$T_{cpu}=N\times CPI\times T_{clk}$$</div>
+{{M:perf}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[No past papers; the questions follow the syllabus: control signals, the critical instruction and run time. ~~ Purane paper nahi; control signals, critical instruction aur run time par sawaal.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

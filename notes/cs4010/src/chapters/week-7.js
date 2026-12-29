@@ -1,0 +1,2 @@
+tracer('d-repo',[['create and save',["const u = repo.create({ email: 'a@x.in' })","// u.id is still undefined","await repo.save(u)","const all = await repo.find()"],
+[[0,{id:'undefined',rowsInTable:0},'create only builds an object.','create sirf object banata.'],[1,{id:'undefined',rowsInTable:0},'No SQL has run.','Koi SQL nahi chala.'],[2,{id:1,rowsInTable:1},'save runs INSERT and fills the id.','save INSERT chalata aur id bharta.'],[3,{id:1,rowsInTable:1},'find returns one user.','find ek user lautata.']]]]);

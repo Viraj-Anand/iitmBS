@@ -1,0 +1,51 @@
+<!-- Own text and examples. -->
+<section id="trace">
+<h2>[[Tracing computations ~~ Computation trace karna]]</h2>
+<p>[[The most repeated exam job in this week is to follow a list of steps and say what ends up in a register or a memory cell. The model has two kinds of storage. <code>M[0], M[1], ...</code> is <b>memory</b>: large and farther from the processor. <code>R[0], R[1], ...</code> are <b>registers</b>: very few, inside the processor. ~~ Is week mein sabse zyada baar yahi poochha gaya hai: steps ki list follow karo aur batao ki register ya memory cell mein aakhir mein kya hai. Model mein do storage hain. <code>M[0], M[1], ...</code> <b>memory</b> hai: badi aur processor se door. <code>R[0], R[1], ...</code> <b>registers</b> hain: bahut kam, processor ke andar.]]</p>
+<p>[[The rule of this split memory model is <b>load, compute, store</b>. Values are first copied from memory into registers, arithmetic happens on registers, and the result is copied back. ~~ Is split memory model ka niyam hai <b>load, compute, store</b>. Value pehle memory se register mein copy hoti hai, hisaab registers par hota hai, aur result wapas copy hota hai.]]</p>
+<div class="ex ana"><h4>[[A cook's counter ~~ Rasoi ka counter]]</h4><p>[[The store room is memory and the small counter is the registers. You cannot chop vegetables inside the store room. You bring them out, work on the counter, and put the dish away. ~~ Store room memory hai aur chhota counter registers. Store room ke andar sabzi nahi kaatte. Bahar laate ho, counter par kaam karte ho, phir dish rakh dete ho.]]</p></div>
+<p>[[Three habits prevent almost every mistake: write a small table of the registers, change one cell per line, and always use the <b>newest</b> value. A step such as <code>R[0] = R[0] - R[1]</code> reads the old <code>R[0]</code> and then replaces it. ~~ Teen aadatein lagbhag har galti bacha leti hain: registers ki chhoti table banao, har line par ek cell badlo, aur hamesha <b>sabse nayi</b> value lo. <code>R[0] = R[0] - R[1]</code> purana <code>R[0]</code> padhta hai aur phir use badal deta hai.]]</p>
+<h3 id="branch">[[Skips and jumps ~~ Skip aur jump]]</h3>
+<p>[[A step like "if R[0] &lt; R[1], skip step 5" changes only <b>whether</b> a line runs. The lines after it still run. An assembly jump such as <code>JNZ loop</code> (jump if not zero) goes back while the last result is not 0, which makes a loop. ~~ "If R[0] &lt; R[1], skip step 5" jaisa step sirf ye badalta hai ki line <b>chalegi ya nahi</b>. Uske baad ki lines phir bhi chalti hain. <code>JNZ loop</code> (zero na ho to jump) tab tak peeche jaata hai jab tak pichhla result 0 nahi, aur loop ban jaata hai.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua sawaal]]</h4><p>[[R1 starts at 0 and R2 at 3. The loop does <code>ADD R1, R2</code> (R1 = R1 + R2), then <code>DEC R2</code>, then <code>JNZ</code> back. R1 becomes 3, then 5, then 6. R2 becomes 2, 1, 0, and at 0 the jump is not taken. Final R1 = 6. ~~ R1 = 0 aur R2 = 3 se shuru. Loop <code>ADD R1, R2</code> (R1 = R1 + R2), phir <code>DEC R2</code>, phir <code>JNZ</code> wapas. R1 pehle 3, phir 5, phir 6. R2 pehle 2, 1, 0, aur 0 par jump nahi hota. Aakhir mein R1 = 6.]]</p></div>
+<div class="demo" id="d-trace"><h4>[[Step through the machine ~~ Machine ko step by step chalao]]</h4><p class="hint">[[Guess the next value before you press Next step. ~~ Next step dabaane se pehle agli value ka andaaza lagao.]]</p><div class="body"></div></div>
+{{Q:swap}}
+{{M:trace}}
+</section>
+
+<section id="hierarchy">
+<h2>[[The memory hierarchy ~~ Memory ki seedhi]]</h2>
+<p>[[Fast storage is expensive, so a computer has a little of the fastest kind and a lot of the slow kind. ~~ Tez storage mehngi hoti hai, isliye computer mein sabse tez wali thodi aur dheemi wali bahut hoti hai.]]</p>
+<div class="scroll"><table><thead><tr><th>[[Level ~~ Level]]</th><th>[[Size ~~ Size]]</th><th>[[Speed ~~ Speed]]</th><th>[[Keeps data without power? ~~ Bijli bina data?]]</th></tr></thead><tbody><tr><td>registers</td><td>[[smallest ~~ sabse chhota]]</td><td>[[fastest ~~ sabse tez]]</td><td>[[no ~~ nahi]]</td></tr><tr><td>cache</td><td>[[small ~~ chhota]]</td><td>[[very fast ~~ bahut tez]]</td><td>[[no ~~ nahi]]</td></tr><tr><td>main memory (RAM)</td><td>[[large ~~ bada]]</td><td>[[slower ~~ dheemi]]</td><td>[[no ~~ nahi]]</td></tr><tr><td>disk or SSD</td><td>[[largest ~~ sabse bada]]</td><td>[[slowest ~~ sabse dheemi]]</td><td>[[yes ~~ haan]]</td></tr></tbody></table></div>
+<p>[[The <b>cache</b> sits between the CPU and main memory and keeps data and instructions that are asked for often. <b>ROM</b> (or flash) holds the firmware such as the BIOS, because it must survive switching off. ~~ <b>Cache</b> CPU aur main memory ke beech hoti hai aur baar-baar maange jaane wale data aur instructions rakhti hai. <b>ROM</b> (ya flash) BIOS jaisa firmware rakhta hai, kyunki use band hone par bhi bachna hai.]]</p>
+{{Q:cache}}
+</section>
+
+<section id="cpu">
+<h2>[[Inside the processor ~~ Processor ke andar]]</h2>
+<p>[[The <b>ALU</b> does arithmetic (add, subtract) and logic (AND, OR, compare). The <b>control unit</b> reads instructions and tells the other parts what to do. The <b>program counter (PC)</b> holds the address of the next instruction, so a jump is simply a new value written into the PC. ~~ <b>ALU</b> arithmetic (jod, ghatana) aur logic (AND, OR, tulna) karta hai. <b>Control unit</b> instruction padhta hai aur baaki hisson ko kaam batata hai. <b>Program counter (PC)</b> agle instruction ka address rakhta hai, isliye jump ka matlab bas PC mein nayi value likhna hai.]]</p>
+<p>[[Each instruction goes through a cycle: <b>fetch</b> it from memory using the PC, <b>decode</b> it, <b>execute</b> it, and write the result back. ~~ Har instruction ek cycle se guzarta hai: PC ke address se <b>fetch</b>, phir <b>decode</b>, phir <b>execute</b>, aur result wapas likhna.]]</p>
+<div class="demo" id="d-parts"><h4>[[Who does the job? ~~ Ye kaam kiska?]]</h4><p class="hint">[[Send each job to the part that does it. ~~ Har kaam ko sahi hisse tak pahunchao.]]</p><div class="body"></div></div>
+{{M:parts}}
+</section>
+
+<section id="io">
+<h2>[[Peripherals and the C language ~~ Peripherals aur C language]]</h2>
+<p>[[Keyboards, screens and disks are <b>peripherals</b>. In the view of this course they are reached through memory-mapped addresses: the program reads and writes special addresses, and the device answers. ~~ Keyboard, screen aur disk <b>peripherals</b> hain. Is course ke hisaab se inhe memory-mapped address se chalaate hain: program khaas address padhta-likhta hai aur device jawab deta hai.]]</p>
+<p>[[<b>C</b> is a compiled, structured language that stays close to the hardware. It is higher than assembly, because one line can stand for many instructions, but it still lets you work with addresses directly. ~~ <b>C</b> ek compiled, structured language hai jo hardware ke kareeb rehti hai. Ye assembly se upar hai, kyunki ek line kai instructions ke barabar ho sakti hai, par address se seedha kaam karne deti hai.]]</p>
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[tracing register and memory steps (including skips and loops), then the memory hierarchy, then the job of the PC and ALU. ~~ register aur memory steps trace karna (skip aur loop ke saath), phir memory ki seedhi, phir PC aur ALU ka kaam.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

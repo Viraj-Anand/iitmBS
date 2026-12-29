@@ -1,0 +1,62 @@
+<section id="objective">
+<h2>Two pretraining objectives</h2>
+<p>[[Causal language modelling predicts the next token from the earlier ones (GPT). Masked language modelling hides some tokens and predicts them from both sides (BERT). Both need only raw text. ~~ Causal language modelling pehle tokens se agla predict karta hai (GPT). Masked language modelling kuch tokens chhupa kar dono taraf se predict karta hai (BERT). Dono ko sirf kachcha text.]]</p>
+</section>
+
+<section id="collator">
+<h2>Data collators</h2>
+<pre>from transformers import DataCollatorForLanguageModeling
+collator = DataCollatorForLanguageModeling(tokenizer, mlm=False)   # causal
+collator = DataCollatorForLanguageModeling(tokenizer, mlm=True,
+                                           mlm_probability=0.15)   # masked</pre>
+<p>[[A collator builds a batch: it pads and prepares the labels. With mlm=False the labels copy the inputs (the model shifts them inside) and pad positions are ignored in the loss. ~~ Collator batch banata hai: pad karta aur labels tayyar karta hai. mlm=False par labels input ki copy (shift model andar karta hai) aur pad positions loss mein ignore.]]</p>
+{{M:collator}}
+{{Q:collator}}
+</section>
+
+<section id="steps">
+<h2>Context, steps and tokens</h2>
+<p>[[Long text is cut into blocks of the context length. Steps per epoch are samples divided by batch size; with gradient accumulation over a steps, optimiser updates are divided by a again. Tokens processed are steps times batch size times context length. ~~ Lamba text context length ke blocks mein kat-ta hai. Epoch ke steps = samples bataa batch size; a steps gradient accumulation par optimiser updates aur a se bhaag. Processed tokens = steps guna batch size guna context length.]]</p>
+<div class="demo" id="d-steps"><h4>[[How long is one epoch? ~~ Ek epoch kitna lamba?]]</h4><div class="body"></div></div>
+{{M:steps}}
+{{Q:steps}}
+</section>
+
+<section id="efficient">
+<h2>When memory runs out</h2>
+<p>[[For CUDA out of memory: lower the batch size, use gradient accumulation to keep the effective batch, use mixed precision (most numbers in 16 bits), turn on gradient checkpointing (recompute activations instead of storing them, slower but lighter), or shorten the sequences. ~~ CUDA out of memory par: batch size ghatao, effective batch ko gradient accumulation se rakho, mixed precision (zyadatar numbers 16 bit), gradient checkpointing (activations store ke bajaye dobara nikaalo, dheema par halka), ya sequences chhoti.]]</p>
+<div class="ex ana"><h4>[[Comparison: a small kitchen ~~ Misaal: chhoti rasoi]]</h4><p>[[Cook in smaller lots, or wash and reuse a pan instead of keeping every dirty one. ~~ Thode-thode mein pakao, ya har ganda bartan rakhne ke bajaye dho kar dobara lo.]]</p></div>
+{{M:efficient}}
+</section>
+
+<section id="peft">
+<h2>LoRA and QLoRA</h2>
+<p>[[PEFT trains a few parameters. LoRA adds rank r matrices beside chosen layers, named in target_modules; if nothing matches, LoRA is applied nowhere (some library versions raise an error instead). QLoRA also loads the base model in 4 bits. ~~ PEFT thode parameters train karta hai. LoRA target_modules mein naam wali layers ke saath rank r matrices jodta hai; kuch match na ho to LoRA kahin nahi lagta (kuch library version error dete hain). QLoRA base model ko 4 bit mein bhi load karta hai.]]</p>
+<pre>cfg = LoraConfig(r=8, lora_alpha=16, target_modules=["q_proj","v_proj"])
+model = get_peft_model(model, cfg)
+model.print_trainable_parameters()</pre>
+<div class="demo" id="d-peft"><h4>[[LoRA on which layers? ~~ LoRA kin layers par?]]</h4><div class="body"></div></div>
+{{M:peft}}
+{{Q:peft}}
+</section>
+
+<section id="instruct">
+<h2>Instruction tuning</h2>
+<p>[[A pretrained model continues text. To make it follow requests, tune it on prompt and completion pairs. Gradient based tuning (instruction, PEFT) changes weights; prompting does not. ~~ Pretrained model text aage badhata hai. Request maanne ke liye prompt-completion jodiyon par tune karo. Gradient wali tuning (instruction, PEFT) weights badalti hai; prompting nahi.]]</p>
+{{M:instruct}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[parameters, tokens and steps from a configuration, the right data collator, optimiser memory, out of memory fixes and LoRA settings. A heavily asked week ~~ configuration se parameters, tokens, steps, sahi data collator, optimiser memory, out of memory ke ilaaj aur LoRA settings. Bahut poocha jaane wala week]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

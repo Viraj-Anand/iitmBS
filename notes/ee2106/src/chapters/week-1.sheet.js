@@ -1,0 +1,4 @@
+const mem={isa:"[[Eight general registers; al inside ax inside eax. ~~ Aath register; al, ax, eax ek ke andar ek.]]",
+memory:"[[Little end first. ~~ Chhota byte pehle.]]",
+access:"[[Brackets mean memory; lea means address. ~~ Bracket memory; lea address.]]"};
+module.exports={mem,sheet:[["Basics",[["Sub-registers", "[[widths ~~ chaudai]]", "=[[al 8, ax 16, eax 32 ~~ al 8, ax 16, eax 32]]", "isa", "isa"], ["Byte order", "[[x86]]", "=[[least significant byte first ~~ LSB pehle]]", "memory", "memory"], ["Effective address", "[[formula]]", "base+index\\cdot scale+disp", "access", "access"], ["lea", "[[no load ~~ load nahi]]", "=[[computes the address only ~~ sirf address]]", "access", "access"]]]],mistakes:["[[Thinking mov empties the source. ~~ mov se source khaali hona samajhna.]]", "[[Forgetting the element size in an array index. ~~ Array index mein element size bhoolna.]]"]};

@@ -1,0 +1,56 @@
+<section id="nf">
+<h2>[[Normal forms ~~ Normal forms]]</h2>
+<p>[[Normalisation removes redundancy. Each form forbids one more kind of dependency. Test every non trivial X → A. ~~ Normalisation redundancy hataata hai. Har form ek aur tarah ki dependency mana karta hai. Har non trivial X → A ko parkho.]]</p>
+<div class="scroll"><table><thead><tr><th>Form</th><th>[[Rule ~~ Niyam]]</th></tr></thead><tbody>
+<tr><td>1NF</td><td>[[every value is atomic ~~ har value atomic]]</td></tr>
+<tr><td>2NF</td><td>[[1NF, and no non prime attribute depends on a part of a candidate key ~~ 1NF, aur koi non prime attribute candidate key ke hisse par nirbhar nahi]]</td></tr>
+<tr><td>3NF</td><td>[[for X → A: X is a superkey, or A is prime ~~ X → A mein: X superkey ho, ya A prime ho]]</td></tr>
+<tr><td>BCNF</td><td>[[for X → A: X is a superkey. No excuse. ~~ X → A mein: X superkey hi ho. Koi chhoot nahi.]]</td></tr>
+</tbody></table></div>
+<div class="ex ana"><h4>[[Comparison: the oath of a dependency ~~ Misaal: dependency ki kasam]]</h4><p>[[Every fact should depend on the key, the whole key (2NF) and nothing but the key (3NF, BCNF). ~~ Har baat key par nirbhar ho, poori key par (2NF) aur key ke siwa kisi par nahi (3NF, BCNF).]]</p></div>
+<p>[[A relation in which every candidate key has one attribute is always in 2NF. A relation with only two attributes is always in BCNF. ~~ Saari candidate keys ek attribute ki hon to relation 2NF mein hai hi. Do attribute wali relation hamesha BCNF mein hai.]]</p>
+<div class="demo" id="d-nf"><h4>[[Which normal form? ~~ Kaunsa normal form?]]</h4><div class="body"></div></div>
+{{M:nf}}
+{{Q:nf}}
+</section>
+
+<section id="decompose">
+<h2>[[Decomposing into BCNF and 3NF ~~ BCNF aur 3NF mein todna]]</h2>
+<p>[[<b>BCNF algorithm</b>: find a rule X → Y that breaks BCNF. Replace R by (X ∪ Y) and (R − (Y − X)). Repeat. The result is always lossless, but may lose a dependency. ~~ <b>BCNF algorithm</b>: BCNF todne wala X → Y dhoondo. R ko (X ∪ Y) aur (R − (Y − X)) se badlo. Dohrao. Result hamesha lossless, par dependency kho sakti hai.]]</p>
+<p>[[<b>3NF synthesis</b>: take the canonical cover, make one relation per rule, add a relation holding a candidate key if none has one, and drop relations inside others. The result is lossless <i>and</i> dependency preserving. ~~ <b>3NF synthesis</b>: canonical cover lo, har rule ki ek relation, kisi mein candidate key na ho to ek key wali relation jodo, aur doosri ke andar wali hatao. Result lossless <i>aur</i> dependency preserving.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Example]]</h4><p>[[R(A,B,C) with AB → C and C → B. Keys are AB and AC, so all attributes are prime and R is in 3NF. C → B breaks BCNF, so split into CB and AC. Now AB → C cannot be checked without a join. ~~ R(A,B,C), AB → C aur C → B. Keys AB aur AC, saare attributes prime, R 3NF mein. C → B BCNF todta hai, to CB aur AC. Ab AB → C bina join check nahi hota.]]</p></div>
+{{M:algo}}
+{{Q:bcnf}}
+</section>
+
+<section id="mvd">
+<h2>[[Multivalued dependencies and 4NF ~~ Multivalued dependencies aur 4NF]]</h2>
+<p>[[X ↠ Y means: for one X, the set of Y values is independent of the rest. A teacher has a set of phones and a set of courses that have nothing to do with each other, so every phone must appear with every course. ~~ X ↠ Y yaani: ek X ke liye Y values ka set baaki se azaad hai. Teacher ke phones aur courses ka aapas mein lena-dena nahi, isliye har phone har course ke saath aana chahiye.]]</p>
+<p>[[If X ↠ Y then also X ↠ (R − X − Y). Every functional dependency is also a multivalued one. A relation is in <b>4NF</b> when for every non trivial X ↠ Y, X is a superkey. To fix, split into (X, Y) and (X, rest). ~~ X ↠ Y ho to X ↠ (R − X − Y) bhi. Har FD ek MVD bhi hai. <b>4NF</b> tab jab har non trivial X ↠ Y mein X superkey ho. Theek karne ke liye (X, Y) aur (X, baaki) mein todo.]]</p>
+<div class="demo" id="d-mvd"><h4>[[Which rows are forced? ~~ Kaunsi rows zaroori hain?]]</h4><div class="body"></div></div>
+{{M:mvd}}
+{{Q:mvd}}
+</section>
+
+<section id="design">
+<h2>[[Anomalies, design and time ~~ Anomalies, design aur time]]</h2>
+<p>[[A badly designed table causes anomalies: <b>insert</b> (cannot record a course with no student), <b>delete</b> (removing the last student loses the course) and <b>update</b> (one change needed in many rows). In a case study, list the facts, write their dependencies, find keys, then normalise. ~~ Kharab design se anomalies: <b>insert</b> (bina student ke course nahi likh sakte), <b>delete</b> (aakhri student hata to course gaya), <b>update</b> (ek badlav kai rows mein). Case study mein facts likho, dependencies nikaalo, keys dhoondo, phir normalise.]]</p>
+<p>[[<b>Temporal data</b> carries time. <b>Valid time</b> is when the fact is true in the world, <b>transaction time</b> is when the database held it. A temporal dependency holds only within one moment. ~~ <b>Temporal data</b> mein waqt hota hai. <b>Valid time</b>: duniya mein baat kab sach thi. <b>Transaction time</b>: database mein kab thi. Temporal dependency ek pal ke andar hi lagti hai.]]</p>
+{{M:anomaly}}
+{{Q:anomaly}}
+<p class="pyq"><a href="../../../practice/session/?paper=week-cs2001-6">[[Practise the past questions of week 6 ~~ Week 6 ke past questions karo]]</a></p>
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: the highest normal form of a relation, and multivalued dependencies with 4NF. ~~ Aksar poocha jaata hai: relation ka highest normal form, aur multivalued dependencies aur 4NF.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

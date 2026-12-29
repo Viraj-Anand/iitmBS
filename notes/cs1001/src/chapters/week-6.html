@@ -1,0 +1,35 @@
+<section id="insert">
+<h2>Inserting into a sorted list</h2>
+<p>[[Given a list already in ascending order, a new value goes after all smaller values and before all larger ones. Build a new list: copy values one by one, and add the new value just before the first one that is bigger. If none is bigger, add it at the end. ~~ Badhte kram wali list mein nayi value sab chhoti values ke baad aur badi values se pehle aati hai. Nayi list banao: values ek ek copy karo, aur pehli badi value se theek pehle nayi value jodo. Koi badi na ho to aakhir mein.]]</p>
+<div class="demo" id="d-insert"><h4>[[Insert in order ~~ Kram mein daalo]]</h4><p class="hint">[[Step through the insertion of 6. ~~ 6 daalne ke step chalao.]]</p><div class="body"></div></div>
+{{Q:place}}
+{{M:insert}}
+</section>
+<section id="sort">
+<h2>Sorting</h2>
+<p>[[<b>Insertion sort</b> starts with an empty list and inserts the values one at a time. Another way is to repeatedly find the smallest remaining value and move it to the end of the answer. Both need about $n^2/2$ comparisons in the worst case. ~~ <b>Insertion sort</b> khaali list se shuru karke values ek ek daalta hai. Doosra tareeka: bachi hui sabse chhoti value baar baar nikaal kar jawab ke aakhir mein jodo. Worst case mein dono ko lagbhag $n^2/2$ comparison lagte hain.]]</p>
+<div class="ex ana"><h4>[[Comparison: cards in hand ~~ Misaal: haath mein taash]]</h4><p>[[You pick up one playing card at a time and slide it into its place among the ones you already hold. ~~ Ek ek patta uthate ho aur haath ke patton mein uski jagah khiska dete ho.]]</p></div>
+{{Q:sorted}}
+{{M:sort}}
+</section>
+<section id="ordered">
+<h2>Using ordered data</h2>
+<p>[[In a sorted list the first value is the minimum, the last is the maximum and the middle is the <b>median</b>. Equal values stand together, so duplicates are found by comparing neighbours. A rank or grade cut off becomes a position in the list. ~~ Sorted list mein pehli value minimum, aakhri maximum aur beech wali <b>median</b> hai. Barabar values saath khadi hoti hain, isliye duplicate padosi milakar mil jaate hain. Rank ya grade ki seema list mein ek jagah ban jaati hai.]]</p>
+<p>[[For an even number of values the median is the average of the two middle ones. ~~ Values ki ginti even ho to median beech ki do ka average hai.]]</p>
+<div class="demo" id="d-median"><h4>[[What order gives you ~~ Kram se kya milta hai]]</h4><p class="hint">[[Add values and read min, median and max. ~~ Values jodo aur min, median, max padho.]]</p><div class="body"></div></div>
+{{Q:median}}
+{{M:ordered}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[this week has few questions of its own: completing or tracing a sorting procedure. Sorted lists reappear inside later questions. ~~ is week ke apne sawaal kam hain: sorting procedure ko poora karna ya trace karna. Sorted list aage ke sawaalon mein baar baar aati hai.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

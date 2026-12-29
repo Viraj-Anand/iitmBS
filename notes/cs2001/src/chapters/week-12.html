@@ -1,0 +1,52 @@
+<section id="steps">
+<h2>[[How a query is processed ~~ Query kaise process hoti hai]]</h2>
+<p>[[SQL goes to the <b>parser and translator</b>, which checks it and writes it as relational algebra. The <b>optimiser</b> compares equivalent plans using statistics about the tables. The <b>evaluation engine</b> runs the chosen plan and returns the output. ~~ SQL pehle <b>parser aur translator</b> ke paas jaati hai jo check karke relational algebra banata hai. <b>Optimiser</b> tables ke statistics se barabar plans ki tulna karta hai. <b>Evaluation engine</b> chuna plan chala kar output deta hai.]]</p>
+<p>[[Cost is mostly disk work: the number of block transfers times t_T plus the number of seeks times t_S. ~~ Cost mukhya roop se disk ka kaam hai: block transfers × t_T plus seeks × t_S.]]</p>
+{{M:steps}}
+{{Q:order}}
+</section>
+
+<section id="cost">
+<h2>[[The cost of selection and joins ~~ Selection aur join ki cost]]</h2>
+<p>[[A linear search reads all b blocks with one seek. A search for a key value stops on average halfway. A B+ tree index costs one access per level plus one for the record. ~~ Linear search saare b blocks ek seek se padhta hai. Key value dhoondte hue average aadhe par mil jaata hai. B+ tree index mein har level ka ek access plus record ka ek.]]</p>
+<div class="scroll"><table><thead><tr><th>Join</th><th>Block transfers</th><th>Seeks</th></tr></thead><tbody>
+<tr><td>Nested loop</td><td>n_r × b_s + b_r</td><td>n_r + b_r</td></tr>
+<tr><td>Block nested loop</td><td>b_r × b_s + b_r</td><td>2 × b_r</td></tr>
+<tr><td>[[both fit in memory ~~ dono memory mein]]</td><td>b_r + b_s</td><td>2</td></tr>
+</tbody></table></div>
+<p>[[r is the outer relation, s the inner one, n rows and b blocks. These are the worst case, with one block of memory for each. Put the relation with <b>fewer blocks</b> outside in a block nested loop. Merge join needs sorted inputs, hash join builds a hash table on the smaller one. ~~ r bahar wali, s andar wali; n rows, b blocks. Ye worst case hai, har ek ke liye ek block memory. Block nested loop mein <b>kam blocks</b> wali bahar rakho. Merge join ko sorted input chahiye, hash join chhoti par hash table banata hai.]]</p>
+<div class="demo" id="d-join"><h4>[[Which side goes outside? ~~ Kaunsi taraf bahar?]]</h4><div class="body"></div></div>
+{{M:join}}
+{{Q:outer}}
+</section>
+
+<section id="optimize">
+<h2>[[Optimisation ~~ Optimisation]]</h2>
+<p>[[Two algebra expressions are <b>equivalent</b> when they give the same result on every database. The main rule of thumb: do selections and projections as early as possible, so that later operators see fewer rows and columns. Choose the join order that keeps intermediate results small. ~~ Do algebra expressions <b>equivalent</b> hain jab har database par same result dein. Sabse bada niyam: selection aur projection jitni jaldi ho sake, taaki aage kam rows aur columns. Join ka kram aisa jisme beech ke result chhote rahein.]]</p>
+<div class="demo" id="d-push"><h4>[[Push the selection down ~~ Selection neeche dhakelo]]</h4><div class="body"></div></div>
+{{M:push}}
+{{Q:push}}
+</section>
+
+<section id="nosql">
+<h2>[[NoSQL and the course in one view ~~ NoSQL aur poora course]]</h2>
+<p>[[NoSQL stores give up some of the relational model for flexible schemas and easy scaling over many machines: key value, document, column family and graph stores. The CAP idea says a distributed store cannot keep consistency and availability both while the network is partitioned. Many NoSQL stores accept eventual consistency. ~~ NoSQL stores flexible schema aur kai machines par aasaan scaling ke liye relational model ka kuch hissa chhodte hain: key value, document, column family, graph. CAP: network partition ke waqt consistency aur availability dono nahi mil sakti. Kai NoSQL eventual consistency maante hain.]]</p>
+<p>[[The course in one line: model the data, normalise it, query it, store and index it, keep transactions safe, recover from failures, and run queries cheaply. ~~ Poora course ek line mein: data ka model banao, normalise karo, query karo, store aur index karo, transactions safe rakho, failure se ubro, aur query sasti chalao.]]</p>
+{{M:nosql}}
+{{Q:nosql}}
+<p class="pyq"><a href="../../../practice/session/?paper=week-cs2001-12">[[Practise the past questions of week 12 ~~ Week 12 ke past questions karo]]</a></p>
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: the cost of a block nested loop join, and the steps of query processing. ~~ Aksar poocha jaata hai: block nested loop join ki cost, aur query processing ke steps.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

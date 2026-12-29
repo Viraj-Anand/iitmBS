@@ -1,0 +1,37 @@
+<!-- Own text and examples. -->
+<section id="sinusoid">
+<h2>[[Sinusoids and phasors ~~ Sinusoid aur phasor]]</h2>
+<p>[[A sinusoid has amplitude A, frequency f and phase θ. It is the real part of a rotating complex number; the fixed part A with angle θ is its phasor. Adding sinusoids of one frequency is just adding phasors. ~~ Sinusoid ka amplitude A, frequency f aur phase θ hota hai. Ye ghoomte complex number ka real part hai; fixed hissa A, kon θ, uska phasor. Ek frequency wale sinusoids jodna bas phasor jodna hai.]]</p>
+<div class="key">$$A\cos(2\pi ft+\theta)=\mathrm{Re}\{Ae^{j\theta}e^{j2\pi ft}\},\qquad\cos x=\tfrac12(e^{jx}+e^{-jx})$$</div>
+<p>[[So a real cosine has two spectral lines, at +f and −f, each of half the amplitude. ~~ Isliye real cosine ki do spectral lines hain, +f aur −f par, aadhe amplitude ki.]]</p>
+<div class="demo" id="d-pha"><h4>[[Add two phasors ~~ Do phasor jodo]]</h4><p class="hint">[[Change the second amplitude and phase. ~~ Doosre ka amplitude aur phase badlo.]]</p><div class="body"></div></div>
+{{M:phasor}}
+</section>
+<section id="series">
+<h2>[[Fourier series and spectra ~~ Fourier series aur spectrum]]</h2>
+<p>[[A periodic signal of period T is a sum of harmonics at multiples of 1/T. A square wave has only odd harmonics, falling as 1/k. A signal of finite duration has a continuous spectrum, given by the Fourier transform. A real signal has a symmetric magnitude spectrum, so the negative half carries nothing new. ~~ Period T wala signal 1/T ke guno wali harmonics ka jod hai. Square wave mein sirf odd harmonics, 1/k se ghat-ti. Seemit samay ke signal ka spectrum lagataar hota hai, Fourier transform se. Real signal ka magnitude spectrum symmetric, to negative hissa kuch naya nahi deta.]]</p>
+<div class="demo" id="d-sq"><h4>[[Build a square wave ~~ Square wave banao]]</h4><p class="hint">[[Add odd harmonics one by one. ~~ Odd harmonics ek ek jodo.]]</p><div class="body"></div></div>
+{{M:series}}
+</section>
+<section id="baseband">
+<h2>[[Modulation and complex baseband ~~ Modulation aur complex baseband]]</h2>
+<p>[[Multiplying a message by a carrier cosine shifts half of its spectrum to +fc and half to −fc. A message of bandwidth W then occupies 2W around the carrier. ~~ Sandesh ko carrier cosine se guna karne par uska aadha spectrum +fc aur aadha −fc par chala jaata hai. W bandwidth wala sandesh carrier ke aas paas 2W jagah leta hai.]]</p>
+<div class="key">$$m(t)\cos 2\pi f_ct\;\leftrightarrow\;\tfrac12\big[M(f-f_c)+M(f+f_c)\big],\qquad s(t)=I(t)\cos 2\pi f_ct-Q(t)\sin 2\pi f_ct$$</div>
+<p>[[Any bandpass signal can be written with a complex baseband signal I + jQ. All processing can then be done at low frequency, and the carrier is only a shift. ~~ Har bandpass signal complex baseband I + jQ se likha ja sakta hai. Saara processing neeche frequency par, carrier bas khiskaav hai.]]</p>
+<div class="ex ana"><h4>[[Comparison: a parcel on a truck ~~ Misaal: truck par parcel]]</h4><p>[[The carrier is the truck; the baseband signal is the parcel. You design the parcel without caring which road the truck takes. ~~ Carrier truck hai, baseband signal parcel. Parcel banate waqt raaste ki chinta nahi.]]</p></div>
+{{Q:shift}}
+{{M:base}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[This course has no past papers on file, so these questions follow the syllabus. ~~ Is course ke purane paper uplabdh nahi, isliye sawaal syllabus par hain.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

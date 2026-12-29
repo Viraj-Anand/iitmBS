@@ -1,0 +1,48 @@
+<section id="shap">
+<h2>SHAP</h2>
+<p>[[SHAP explains one prediction by sharing the difference from the average prediction among the features. It uses Shapley values from game theory: a feature gets its average extra contribution over all orders in which features can be added. ~~ SHAP ek prediction ko samjhata hai: average prediction se jo farak hai use features mein baantta hai. Game theory ki Shapley values: features jodne ke har kram mein us feature ke extra yogdaan ka average.]]</p>
+<div class="key">$$f(x)=\text{base value}+\sum_i\phi_i$$</div>
+<div class="ex ana"><h4>[[Comparison: splitting an auto fare ~~ Misaal: auto ka kiraya baantna]]</h4><p>[[Friends share a ride. A fair share for each is how much the fare rises when they join, averaged over every boarding order. ~~ Dost ek auto mein jaate hain. Har ek ka sahi hissa: uske chadhne par kiraya kitna badha, har chadhne ke kram ka average.]]</p></div>
+<div class="demo" id="d-shap"><h4>[[Share the credit fairly ~~ Credit sahi baanto]]</h4><p class="hint">[[Two features, income and age. Set the model output with none, one or both. ~~ Do features, income aur age. Koi nahi, ek ya dono ke saath model output set karo.]]</p><div class="body"></div></div>
+{{M:shap}}
+{{Q:shap}}
+</section>
+
+<section id="lime">
+<h2>LIME</h2>
+<p>[[LIME also explains one prediction. It makes slightly changed copies of the input, asks the model about each, and fits a simple model that is accurate near that point. The explanation is local and can change between runs because of the random samples. ~~ LIME bhi ek prediction samjhata hai. Input ki thodi badli copies banata hai, model se poochta hai, aur us point ke aas-paas sahi ek saada model fit karta hai. Explanation local hai aur random samples ki wajah se run-run badal sakti hai.]]</p>
+{{Q:lime}}
+</section>
+
+<section id="fair">
+<h2>Fairness</h2>
+<p>[[A model can treat groups differently because the data carries old decisions. Demographic parity compares the share that gets a yes. Equal opportunity compares recall among those who deserve a yes. These cannot usually all hold at once. ~~ Data mein purane faisle hote hain, isliye model groups ke saath alag bartaav kar sakta hai. Demographic parity yes paane walon ka share dekhti hai. Equal opportunity haqdaaron mein recall. Ye sab aam taur par ek saath poore nahi ho sakte.]]</p>
+<p>[[Removing the sensitive column is not enough: pin code or school can carry the same information. ~~ Sensitive column hata dena kaafi nahi: pin code ya school wahi jaankari de sakte hain.]]</p>
+<div class="demo" id="d-fair"><h4>[[Compare two groups ~~ Do groups ki tulna]]</h4><div class="body"></div></div>
+{{M:fair}}
+</section>
+
+<section id="privacy">
+<h2>Privacy</h2>
+<p>[[Collect only what you need, get consent, remove names and ids before analysis and control who can see the data. Removing names alone may not stop someone from being identified by a mix of other fields. ~~ Sirf zaroori data lo, consent lo, analysis se pehle naam aur id hatao, aur access control karo. Sirf naam hataane se shayad kaafi na ho, baaki fields milaakar pehchaan ho sakti hai.]]</p>
+</section>
+
+<section id="project">
+<h2>Planning the mini project</h2>
+<p>[[Write the question and who will use the answer. Fix the metric before modelling. Build the simplest baseline first, then improve. Keep code in Git, note the data source and report where the model fails. ~~ Sawaal aur jawab kaun use karega, likho. Modelling se pehle metric tay karo. Sabse saada baseline pehle, phir sudhaar. Code Git mein, data source likho, aur batao model kahan fail hota hai.]]</p>
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[no past questions yet for this week; revise what SHAP and LIME explain and the two fairness checks ~~ is week ke past sawaal abhi nahi; SHAP aur LIME kya samjhate hain aur do fairness checks dohrao]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

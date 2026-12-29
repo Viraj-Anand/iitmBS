@@ -1,0 +1,4 @@
+(()=>{
+  calc('d-shap',[['no feature (base)',0,100,5,30],['income only',0,100,5,60],['age only',0,100,5,40],['both',0,100,5,80]],([b,i,a,f])=>{const pi=((i-b)+(f-a))/2,pa=((a-b)+(f-i))/2;return{head:['feature','SHAP value'],rows:[['income',fx(pi,1)],['age',fx(pa,1)]],note:L(`base ${b} + ${fx(pi,1)} + (${fx(pa,1)}) = ${fx(b+pi+pa,1)}, the full prediction.`,`base ${b} + ${fx(pi,1)} + (${fx(pa,1)}) = ${fx(b+pi+pa,1)}, yaani poora prediction.`)}});
+  calc('d-fair',[['group A approved of 100',0,100,5,60],['group B approved of 100',0,100,5,40]],([a,b])=>({head:['group','approval rate'],rows:[['A',fx(a/100)],['B',fx(b/100)]],note:L(`Difference ${fx(Math.abs(a-b)/100)}. Ratio of the lower to the higher ${fx(Math.max(a,b)?Math.min(a,b)/Math.max(a,b):1)}.`,`Farak ${fx(Math.abs(a-b)/100)}. Kam aur zyada ka ratio ${fx(Math.max(a,b)?Math.min(a,b)/Math.max(a,b):1)}.`)}));
+})();

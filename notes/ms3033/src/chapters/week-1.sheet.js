@@ -1,0 +1,2 @@
+const mem={models:'[[Is can be tested; ought cannot. ~~ Hai wala test hota hai; chahiye wala nahi.]]'};
+module.exports={mem,sheet:[['Ideas',[['Positive and normative','[[statements ~~ statements]]','=[[is against ought ~~ hai banaam chahiye]]','models','models'],['Surplus','[[gain from trade ~~ trade ka fayda]]','\\text{value}-\\text{cost}','[[Split by the price. ~~ Price se bantta hai.]]','market']]]],mistakes:['[[Taking the price as the gain from trade. ~~ Price ko trade ka fayda maanna.]]']};

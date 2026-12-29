@@ -1,0 +1,56 @@
+<section id="framework">
+<h2>[[Indirection and the collections framework ~~ Indirection aur collections framework]]</h2>
+<p>[[Write code against an <b>interface</b> (Queue, List) and pick the <b>concrete class</b> only where the object is made. You can then swap the implementation in one line. A private helper object behind your own methods does the same job: the outside sees behaviour, not storage. ~~ Code <b>interface</b> (Queue, List) ke hisaab se likho aur <b>concrete class</b> sirf object banate waqt chuno. Phir ek line mein implementation badal sakte ho. Apne methods ke peeche private helper object bhi yahi karta hai: bahar behaviour dikhta hai, storage nahi.]]</p>
+<p>[[<code>Collection</code> is the root for List, Set and Queue: add, remove, contains, size, iterator. <code>Map</code> stands apart. A stack made by <b>extending</b> a deque leaks every deque method; <b>holding</b> a private deque exposes only push and pop. ~~ <code>Collection</code> se List, Set, Queue: add, remove, contains, size, iterator. <code>Map</code> alag hai. Deque ko <b>extend</b> karke stack banao to saare deque methods bahar aa jaate hain; private deque <b>rakho</b> to sirf push, pop.]]</p>
+{{M:framework}}
+{{Q:iface}}
+</section>
+
+<section id="lists">
+<h2>Lists</h2>
+<p>[[A <b>List</b> keeps order and allows duplicates, with positions from 0. <b>ArrayList</b> is an array that grows: get(i) is fast, inserting at the front shifts everything. <b>LinkedList</b> is a chain of nodes: adding at either end is fast, get(i) walks the chain. <code>List.of(…)</code> makes a list that cannot be changed. ~~ <b>List</b> kram rakhti hai, duplicates allowed, position 0 se. <b>ArrayList</b> badhne wala array: get(i) tez, aage daalne par sab khisakta hai. <b>LinkedList</b> nodes ki zanjeer: dono siron par tez, get(i) chalkar dhoondta hai. <code>List.of(…)</code> ki list badalti nahi.]]</p>
+<p>[[On a List of Integer, <code>remove(1)</code> removes the element at position 1, while <code>remove(Integer.valueOf(1))</code> removes the value 1. Changing a list directly inside a for-each loop throws ConcurrentModificationException; use the iterator's remove. ~~ Integer list par <code>remove(1)</code> position 1 hatata hai, <code>remove(Integer.valueOf(1))</code> value 1. for-each ke andar list seedha badlo to ConcurrentModificationException; iterator ka remove use karo.]]</p>
+{{M:lists}}
+{{Q:remove}}
+</section>
+
+<section id="sets">
+<h2>[[Sets, queues and stacks ~~ Sets, queues aur stacks]]</h2>
+<div class="scroll"><table><thead><tr><th>Class</th><th>[[Order it gives ~~ Kaunsa kram]]</th></tr></thead><tbody>
+<tr><td>HashSet</td><td>[[no promised order, fastest lookup ~~ koi vaada nahi, sabse tez]]</td></tr>
+<tr><td>LinkedHashSet</td><td>[[insertion order ~~ daalne ka kram]]</td></tr>
+<tr><td>TreeSet</td><td>[[sorted order ~~ sorted]]</td></tr>
+<tr><td>ArrayDeque</td><td>[[both ends: queue or stack ~~ dono sire: queue ya stack]]</td></tr>
+<tr><td>PriorityQueue</td><td>[[smallest comes out first ~~ sabse chhota pehle]]</td></tr>
+</tbody></table></div>
+<p>[[A <b>Set</b> holds no duplicates; add returns false for one already there. Hash sets rely on equals and hashCode. TreeSet needs Comparable elements or a Comparator. In a deque, offer and poll work as a queue (first in, first out), push and pop as a stack (last in, first out). ~~ <b>Set</b> mein duplicate nahi; pehle se ho to add false deta hai. Hash sets equals aur hashCode par tike hain. TreeSet ko Comparable ya Comparator chahiye. Deque mein offer, poll queue (pehle aaya pehle gaya), push, pop stack (aakhri aaya pehle gaya).]]</p>
+<div class="demo" id="d-coll"><h4>[[Same input, four collections ~~ Wahi input, chaar collections]]</h4><div class="body"></div></div>
+{{M:sets}}
+{{Q:tree}}
+{{Q:deque}}
+</section>
+
+<section id="maps">
+<h2>Maps</h2>
+<p>[[A <b>Map</b> stores key and value pairs with unique keys, like a phone book. <code>put</code> replaces the old value and returns it. <code>get</code> returns null for a missing key. <code>getOrDefault</code>, <code>putIfAbsent</code> and <code>merge</code> handle the missing case in one call. Loop over <code>keySet()</code>, <code>values()</code> or <code>entrySet()</code>. HashMap has no promised order, LinkedHashMap keeps insertion order, TreeMap sorts by key. ~~ <b>Map</b> key-value jode rakhta hai, key anokhi, phone book jaise. <code>put</code> purani value badal kar lautata hai. Key na ho to <code>get</code> null. <code>getOrDefault</code>, <code>putIfAbsent</code>, <code>merge</code> gayab wala case ek call mein. <code>keySet()</code>, <code>values()</code>, <code>entrySet()</code> par loop. HashMap ka kram pakka nahi, LinkedHashMap daalne ka kram, TreeMap key se sorted.]]</p>
+<div class="ex"><h4>[[Worked example: merge ~~ Example: merge]]</h4><pre><code>map.merge(word, 1, Integer::sum);
+// absent: word -&gt; 1     present: word -&gt; old + 1</code></pre></div>
+<div class="demo" id="d-map"><h4>[[Count with a map ~~ Map se ginti]]</h4><div class="body"></div></div>
+{{M:maps}}
+{{Q:put}}
+{{Q:merge}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often, about equally: the order printed by list, set and queue classes, and what a map holds after put, merge or a loop. ~~ Barabar poocha jaata hai: list, set, queue ka print kram, aur put, merge ya loop ke baad map mein kya hai.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

@@ -1,0 +1,39 @@
+<!-- Own text and examples. -->
+<section id="package">
+<h2>[[Packaging and publishing ~~ Packaging aur publishing]]</h2>
+<p>[[A package bundles code with its name, version and dependencies so others can install it. In Python, pyproject.toml holds that description, a build produces a wheel and a source archive, and they can be published to PyPI. JavaScript uses package.json and npm. A command line entry point lets users run it by name, and tools such as uvx run a published tool without a permanent install. ~~ Package code ko naam, version aur dependencies ke saath bandhta hai taaki doosre install kar sakein. Python mein pyproject.toml ye bayaan rakhta hai, build se wheel aur source archive bante hain, jo PyPI par publish ho sakte hain. JavaScript mein package.json aur npm. Command line entry point se user naam se chala sakta hai, aur uvx jaise tool publish kiye tool ko bina pakka install chalate hain.]]</p>
+<p>[[Ship code and what it needs to run. Keep secrets, test data dumps and local caches out. ~~ Code aur chalane ki zaroori cheezein bhejo. Raaz, test data dump aur local cache bahar rakho.]]</p>
+<div class="demo" id="d-ship"><h4>[[Does it belong in the package? ~~ Package mein jaana chahiye?]]</h4><p class="hint">[[Sort each item. ~~ Har cheez chhaanto.]]</p><div class="body"></div></div>
+{{Q:pyproject}}
+{{M:package}}
+</section>
+
+<section id="models">
+<h2>[[Saving and publishing models ~~ Model save aur publish karna]]</h2>
+<p>[[A trained model is saved with its preprocessing, so that prediction repeats the same steps. joblib or pickle store Python objects, but loading an untrusted pickle can run code, so load only files you trust. Formats such as ONNX or safetensors are more portable or safer. A model card states what the model is for, the data it learnt from, its scores and limits. ~~ Trained model ko uske preprocessing ke saath save karo, taaki prediction wahi step dohraye. joblib ya pickle Python object rakhte hain, par anjaan pickle load karne par code chal sakta hai, isliye sirf bharosemand file load karo. ONNX ya safetensors zyada portable ya surakshit hain. Model card batata hai model kis liye hai, kis data se seekha, score aur seema.]]</p>
+{{Q:pickle}}
+{{M:models}}
+</section>
+
+<section id="version">
+<h2>[[Versioning and documentation ~~ Versioning aur documentation]]</h2>
+<p>[[Semantic versioning writes MAJOR.MINOR.PATCH. Raise MAJOR when you break existing use, MINOR when you add a feature that keeps old use working, PATCH for a fix. A README shows what it does, how to install and one working example; a licence says what others may do; a changelog says what changed. ~~ Semantic versioning MAJOR.MINOR.PATCH likhti hai. Purana istemaal tootे to MAJOR, purana chalte hue naya feature to MINOR, sirf fix to PATCH badhao. README batata hai kya karta hai, install kaise, aur ek chalta udaharan; licence ki doosre kya kar sakte hain; changelog ki kya badla.]]</p>
+<div class="demo" id="d-semver"><h4>[[Which number goes up? ~~ Kaunsa number badhega?]]</h4><p class="hint">[[Judge each change. ~~ Har badlav parkho.]]</p><div class="body"></div></div>
+{{Q:semver}}
+{{M:semver}}
+</section>
+
+<section id="cheat">
+<h2>[[Cheat sheet ~~ Cheat sheet]]</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>[[Self-check ~~ Khud ko parkho]]</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[versioning and documenting what you release ~~ release ki versioning aur documentation]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">[[Start again with new numbers ~~ Naye numbers se phir shuru]]</button></div>
+</div>
+</section>

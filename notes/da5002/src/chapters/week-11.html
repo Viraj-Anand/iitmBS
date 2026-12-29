@@ -1,0 +1,56 @@
+<section id="mdp">
+<h2>Language generation as a decision process</h2>
+<p>[[State: the prompt and the tokens written so far. Action: the next token. Policy: the language model $\pi_\theta$. Trajectory: the whole sequence of states and actions. The output layer has one entry per vocabulary word, and with vocabulary V and length T there are $V^T$ possible token sequences. ~~ State: prompt aur ab tak likhe tokens. Action: agla token. Policy: language model $\pi_\theta$. Trajectory: states aur actions ka poora kram. Output layer mein vocabulary ke har word ki ek entry, aur vocabulary V, lambai T par $V^T$ sambhav token sequences.]]</p>
+{{M:mdp}}
+{{Q:mdp}}
+</section>
+
+<section id="returns">
+<h2>Returns and advantages</h2>
+<div class="key">$$G_t=r_t+\gamma r_{t+1}+\gamma^2r_{t+2}+\dots=r_t+\gamma G_{t+1}$$</div>
+<p>[[Compute rewards to go from the last step backwards. $V(s)$ is the expected return from a state, $Q(s,a)$ from taking action a there, and the advantage $A=Q-V$ says how much better than usual the action is. Averaged over the policy, the advantage is zero. ~~ Reward-to-go aakhri step se peeche ki taraf nikaalo. $V(s)$ state se expected return, $Q(s,a)$ wahan action a lene se, aur advantage $A=Q-V$ batata hai action aam se kitna behtar. Policy par average advantage zero.]]</p>
+<div class="demo" id="d-return"><h4>[[Rewards to go ~~ Reward-to-go]]</h4><div class="body"></div></div>
+{{M:returns}}
+{{Q:returns}}
+</section>
+
+<section id="pg">
+<h2>Policy gradient</h2>
+<div class="key">$$\nabla_\theta J=\mathbb E\Big[\sum_t\nabla_\theta\ln\pi_\theta(a_t|s_t)\,A_t\Big]$$</div>
+<p>[[Actions with positive advantage become more likely, negative ones less. Subtracting a baseline that depends only on the state does not bias the gradient, because $\mathbb E_{a\sim\pi}[\nabla\ln\pi(a|s)\,b(s)]=0$. It lowers the variance. ~~ Positive advantage wale actions zyada sambhav, negative wale kam. Sirf state par nirbhar baseline ghatane se gradient biased nahi hota, kyunki $\mathbb E_{a\sim\pi}[\nabla\ln\pi(a|s)\,b(s)]=0$. Variance ghatta hai.]]</p>
+<p>[[For an estimate from samples, average the product of the log gradient and the advantage over the samples. ~~ Samples se andaaze ke liye log gradient aur advantage ke guna ka average lo.]]</p>
+<div class="ex ana"><h4>[[Comparison: marks against class average ~~ Misaal: class average se tulna]]</h4><p>[[70 marks is good or bad only compared with the class average. The baseline is that average. ~~ 70 marks accha ya bura class average ke hisaab se hi. Baseline wahi average hai.]]</p></div>
+{{M:pg}}
+{{Q:pg}}
+</section>
+
+<section id="trpo">
+<h2>TRPO</h2>
+<p>[[A big step can destroy the policy. Trust region methods improve a surrogate objective while keeping the new policy close to the old one. ~~ Bada kadam policy bigaad sakta hai. Trust region methods surrogate objective sudhaarte hain aur nayi policy ko purani ke paas rakhte hain.]]</p>
+<div class="key">$$\max_\theta\ \mathbb E\Big[\frac{\pi_\theta(a|s)}{\pi_{old}(a|s)}A\Big]\quad\text{subject to}\quad \mathbb E\big[D_{KL}(\pi_{old}\|\pi_\theta)\big]\le\delta$$</div>
+<p>[[The ratio is importance sampling: data were collected with the old policy. ~~ Ratio importance sampling hai: data purani policy se liya gaya.]]</p>
+</section>
+
+<section id="ppo">
+<h2>PPO</h2>
+<div class="key">$$L=\mathbb E\Big[\min\big(rA,\ \text{clip}(r,1-\epsilon,1+\epsilon)\,A\big)\Big],\qquad r=\frac{\pi_\theta(a|s)}{\pi_{old}(a|s)}$$</div>
+<p>[[PPO replaces the KL constraint with clipping. Inside $[1-\epsilon,1+\epsilon]$ the loss equals the unclipped surrogate. If $A\gt0$ and $r\gt1+\epsilon$, or $A\lt0$ and $r\lt1-\epsilon$, the clipped term is chosen and its gradient is zero, so there is no more push in that direction. ~~ PPO KL constraint ki jagah clipping lagata hai. $[1-\epsilon,1+\epsilon]$ ke andar loss unclipped surrogate ke barabar. $A\gt0$ aur $r\gt1+\epsilon$, ya $A\lt0$ aur $r\lt1-\epsilon$ ho to clipped term chunta hai aur gradient zero, us dishaa mein aur dhakka nahi.]]</p>
+<div class="demo" id="d-ppo"><h4>[[Clip the PPO ratio ~~ PPO ratio clip karo]]</h4><div class="body"></div></div>
+{{M:ppo}}
+{{Q:ppo}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[discounted returns, probability ratios and clipped PPO contributions, baselines, advantages and the MDP view of a language model ~~ discounted returns, probability ratios aur clipped PPO contributions, baseline, advantage aur language model ka MDP nazariya]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

@@ -1,0 +1,55 @@
+<!-- Own text and examples. -->
+<section id="ab">
+<h2>[[A/B testing ~~ A/B testing]]</h2>
+<p>[[An A/B test shows version A to one random group and version B to another at the same time, then compares one measure chosen in advance. Its aim is to learn whether the change itself causes the difference. ~~ A/B test ek random group ko version A aur doosre ko B ek hi samay dikhata hai, phir pehle se chuna ek maap compare karta hai. Maqsad: pata karna ki farak badlav ki wajah se hai.]]</p>
+<div class="key">$$\text{lift}=\frac{p_B-p_A}{p_A}\times100$$</div>
+<p>[[Conversion alone can mislead. Revenue per visitor = conversion rate × average order value, so a version with more buyers but smaller orders may earn less. ~~ Sirf conversion bhatka sakta hai. Revenue per visitor = conversion rate × average order value, isliye zyada kharidaar par chhote order wala version kam kama sakta hai.]]</p>
+<p>[[With small samples a gap can be luck. A significance test asks how often such a gap would appear if there were no real difference. ~~ Chhote sample mein farak kismat ho sakta hai. Significance test poochta hai ki asli farak na ho to bhi itna gap kitni baar dikhega.]]</p>
+<div class="demo" id="d-ab"><h4>[[Is the lift real? ~~ Kya lift asli hai?]]</h4><p class="hint">[[Change visitors and buyers. ~~ Visitor aur kharidaar badlo.]]</p><div class="body"></div></div>
+{{Q:purpose}}
+{{M:ab}}
+</section>
+
+<section id="traps">
+<h2>[[Traps in comparisons ~~ Comparison ke jaal]]</h2>
+<p>[[Without random assignment the groups may differ before the change. A loyalty programme run only in big city stores will look good because those stores were already strong. Compare the change over time in both groups, not only the level after. ~~ Random bantwara na ho to group pehle se alag ho sakte hain. Loyalty program sirf bade shehar ke store mein chale to wo achha dikhega kyunki wo store pehle se mazboot the. Sirf baad ka level nahi, dono group mein samay ke saath badlav compare karo.]]</p>
+<div class="key">$$\text{effect}=(T_{after}-T_{before})-(C_{after}-C_{before})$$</div>
+<ul>
+<li>[[Do not stop the test the moment it looks good. ~~ Achha dikhte hi test mat roko.]]</li>
+<li>[[Run over full weeks so weekdays and weekends are both in. ~~ Poore hafte chalao taaki weekday aur weekend dono aayein.]]</li>
+</ul>
+{{Q:did}}
+{{M:traps}}
+</section>
+
+<section id="clean">
+<h2>[[Exploring and checking a dataset ~~ Dataset jaanchna]]</h2>
+<p>[[Before trusting a number, check the rows: duplicates, missing values, impossible values, wrong categories, mixed units and date formats. Metadata, the description of each column, tells you what a value means and where it came from. ~~ Number par bharosa karne se pehle rows jaancho: duplicate, khaali value, asambhav value, galat category, mili juli unit aur date format. Metadata, yaani har column ka bayaan, batata hai value ka matlab aur srot.]]</p>
+<p>[[A join can add rows: if a key appears twice in the other table, each match repeats and totals are double counted. ~~ Join rows badha sakta hai: doosri table mein key do baar ho to match dohraata hai aur total do baar gin jaata hai.]]</p>
+<p>[[In credit risk analysis, explore who defaults by segment and month, and watch for a variable that is a result of trouble rather than its cause, such as support calls rising after a problem began. ~~ Credit risk analysis mein dekho kaunse segment aur mahine mein default hota hai, aur aise variable se savdhaan raho jo dikkat ka natija hai, wajah nahi, jaise problem shuru hone ke baad support call badhna.]]</p>
+<div class="demo" id="d-clean"><h4>[[What is wrong with this row? ~~ Is row mein kya galat hai?]]</h4><p class="hint">[[Name the fault. ~~ Galti ka naam batao.]]</p><div class="body"></div></div>
+{{Q:join}}
+{{M:clean}}
+</section>
+
+<section id="monthly">
+<h2>[[Monthly trend analysis ~~ Mahine ka trend]]</h2>
+<p>[[Group by month and compute the measure in each. Read month on month growth with care: months differ in days and holidays. ~~ Mahine ke hisaab se group karke har mahine ka maap nikalo. Month on month growth dhyaan se padho: mahino mein din aur chhutti alag hote hain.]]</p>
+<div class="key">$$g=\frac{y_t-y_{t-1}}{y_{t-1}}\times100$$</div>
+{{Q:growth}}
+</section>
+
+<section id="cheat">
+<h2>[[Cheat sheet ~~ Cheat sheet]]</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>[[Self-check ~~ Khud ko parkho]]</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[what an A/B test is for, how to read its result, and spotting data problems ~~ A/B test kis liye hai, uska natija kaise padhein, aur data ki dikkat pehchaanna]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">[[Start again with new numbers ~~ Naye numbers se phir shuru]]</button></div>
+</div>
+</section>

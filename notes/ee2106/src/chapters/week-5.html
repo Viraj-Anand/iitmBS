@@ -1,0 +1,40 @@
+<!-- Own text and examples. -->
+<section id="align">
+<h2>[[Alignment and padding ~~ Alignment aur padding]]</h2>
+<p>[[A value of size s is usually placed at an address that is a multiple of s. The compiler adds padding inside a struct, and at the end so that arrays stay aligned. Ordering members from large to small saves space. ~~ Size s wali value aam taur par s ke multiple address par. Compiler struct mein padding daalta, ant mein bhi taaki array aligned rahe. Bade se chhote order se jagah bachti.]]</p>
+<div class="demo" id="d-pad"><h4>[[Order the members ~~ Members ka order]]</h4><p class="hint">[[See size for char, int, short in different orders. ~~ char, int, short alag order mein size dekho.]]</p><div class="body"></div></div>
+{{Q:pad}}
+{{M:align}}
+</section>
+<section id="recur">
+<h2>[[Recursion on the stack ~~ Recursion stack par]]</h2>
+<p>[[Each recursive call has its own frame with its own n and return address. A base case stops it. ~~ Har recursive call ka apna frame, apna n aur return address. Base case rokta.]]</p>
+<pre class="code"><code>int fact(int n) { return n &lt;= 1 ? 1 : n * fact(n - 1); }</code></pre>
+<div class="ex ana"><h4>[[Comparison: Queue of pending promises ~~ Misaal: Adhoore kaam ki line]]</h4><p>[[Each call waits for the answer below it before it can finish. ~~ Har call neeche ke jawab ka intezaar karta.]]</p></div>
+<div class="demo" id="d-rec"><h4>[[Unwind factorial ~~ Factorial kholo]]</h4><p class="hint">[[Set n and see the frames. ~~ n set karo aur frames dekho.]]</p><div class="body"></div></div>
+{{M:recur}}
+</section>
+<section id="pointers">
+<h2>[[Pointers ~~ Pointer]]</h2>
+<p>[[A pointer holds an address. p+1 moves by sizeof(*p) bytes. An array name used in an expression becomes a pointer to its first element, but sizeof of an array gives the whole size. ~~ Pointer address rakhta. p+1, sizeof(*p) byte aage. Array naam expression mein pehle element ka pointer banta, par sizeof poora size deta.]]</p>
+{{Q:ptr}}
+{{M:pointers}}
+</section>
+<section id="cpp">
+<h2>[[C++ objects in memory ~~ C++ object memory mein]]</h2>
+<p>[[An object is its data members laid out like a struct. A member function gets a hidden this pointer. A class with virtual functions has a vtable pointer in each object, and a virtual call looks up the function address there. ~~ Object struct jaisa data. Member function ko chhupa this pointer milta. Virtual function wali class ke har object mein vtable pointer, virtual call wahan se address leta.]]</p>
+{{M:cpp}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[No past papers; the questions follow the syllabus: struct sizes, pointer arithmetic and recursion frames. ~~ Purane paper nahi; struct size, pointer arithmetic, recursion frames par sawaal.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

@@ -1,0 +1,6 @@
+panel("d-pareto",[["by","rank by",[["units",0],["revenue",1]],0]],({by})=>{const P=[["Cable",900,100],["Cover",600,150],["Charger",300,400],["Earbuds",150,1200],["Watch",60,2500],["Stand",40,200]];
+ const L2=P.map(p=>[p[0],by?p[1]*p[2]:p[1]]).sort((a,b)=>b[1]-a[1]),T=L2.reduce((t,x)=>t+x[1],0);let c=0,n=0;const rows=L2.map(x=>{const before=c/T;c+=x[1];if(before<.8)n++;return[x[0],x[1],fx(c/T*100,1)+"%",before<.8?L("vital","zaroori"):L("rest","baaki")]});
+ return[[kitTable([L("product","product"),by?"Rs":L("units","unit"),L("cumulative","cumulative"),L("class","class")],rows)],`${n} of 6 products are needed to reach 80 percent.`,`80 percent tak pahunchne ke liye 6 mein se ${n} product chahiye.`]});
+panel("d-trend",[["w","window (months)",1,6,1,3]],({w})=>{const y=[40,55,38,60,52,70,58,75,66,95,120,80],ma=y.map((_,i)=>i<w-1?null:y.slice(i-w+1,i+1).reduce((t,v)=>t+v,0)/w);
+ const lines=[];for(let i=1;i<12;i++){lines.push([i,y[i-1],i+1,y[i],"--mut"]);if(ma[i-1]!==null)lines.push([i,ma[i-1],i+1,ma[i],"--a"])}
+ return[[plot({x:[0,13],y:[0,130],lines})],w===1?"Window 1 is just the raw data.":"Grey is raw, coloured is the average. A wider window is smoother but reacts later.",w===1?"Window 1 matlab raw data hi.":"Grey raw hai, rangeen average. Chaudi window zyada smooth par der se react karti hai."]});

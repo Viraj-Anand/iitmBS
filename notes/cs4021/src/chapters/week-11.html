@@ -1,0 +1,36 @@
+<!-- Own text and examples. -->
+<section id="kernel">
+<h2>[[Kernels ~~ Kernels]]</h2>
+<p>[[A <b>kernelization</b> shrinks (instance, k) in polynomial time to an equivalent instance whose size is bounded by a function of k alone. A problem has a kernel iff it is FPT. A <b>reduction rule</b> is <b>safe</b> if the old and new instances have the same answer. ~~ <b>Kernelization</b> (instance, k) ko polynomial time mein barabar chhote instance mein badalta jiska size sirf k par nirbhar. Kernel hona aur FPT hona ek hi. <b>Reduction rule</b> <b>safe</b> agar purana aur naya jawab same.]]</p>
+{{M:kernel}}
+</section>
+
+<section id="vck">
+<h2>[[Vertex cover kernel ~~ Vertex cover kernel]]</h2>
+<p>[[Rules (Buss): delete isolated vertices; if a vertex has degree more than k it must be in the cover, so take it and set k to k-1. When neither applies, a yes instance has at most k^2 edges (k vertices each covering at most k); otherwise answer no. An LP based kernel gives at most 2k vertices. ~~ Buss ke rules: akele vertex hatao; degree k se zyada ho to cover mein lena hi padega, k = k-1. Jab koi rule na lage, yes instance mein zyada se zyada k^2 edges (k vertex, har ek k tak); warna no. LP wala kernel 2k vertices.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Solved example]]</h4><p>[[A star with 100 leaves and k = 1: the centre has degree above 1, take it, k = 0, the leaves become isolated. Yes. ~~ 100 leaves wala star, k = 1: centre lo, k = 0, leaves akele. Yes.]]</p></div>
+<div class="demo" id="d-buss"><h4>[[Apply the rules ~~ Rules lagao]]</h4><p class="hint">[[Step through a small instance with k = 2. ~~ k = 2 wale chhote instance par chalo.]]</p><div class="body"></div></div>
+{{Q:high}}
+{{M:vck}}
+</section>
+
+<section id="cluster">
+<h2>[[Cluster deletion reductions ~~ Cluster deletion reductions]]</h2>
+<p>[[A <b>cluster graph</b> (disjoint cliques) is exactly a graph with no induced path on three vertices. In <b>disjoint cluster vertex deletion</b> we are given a solution S, and must delete at most k vertices outside S. If S itself is not a cluster graph the answer is no. A vertex outside S adjacent to some but not all of a clique in S, or adjacent to two cliques of S, lies on an induced 3-path with two S vertices, so it must be deleted. What remains can be solved with a matching. ~~ <b>Cluster graph</b> (alag cliques) wahi jisme teen vertex ka induced path nahi. <b>Disjoint cluster vertex deletion</b> mein solution S diya, S ke bahar zyada se zyada k hatane. S khud cluster na ho to no. S ke bahar ka vertex jo kisi clique ke kuch par sab nahi se, ya do cliques se juda ho, do S vertices ke saath induced 3-path banata, to hatana padega. Baaki matching se hal.]]</p>
+{{M:cluster}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[these cluster deletion rules appear among the parameterized questions: induced paths, forced deletions and the final matching step. ~~ cluster deletion ke ye rules parameterized sawaalon mein aate: induced path, majboori mein delete aur aakhri matching.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

@@ -1,0 +1,30 @@
+<!-- Own text and examples. -->
+<section id="class">
+<h2>[[P, NP and completeness ~~ P, NP aur completeness]]</h2>
+<p>[[<b>P</b>: decision problems solvable in polynomial time. <b>NP</b>: yes answers have a certificate checkable in polynomial time. <b>co-NP</b>: the same for no answers. A problem is <b>NP-hard</b> if every NP problem reduces to it in polynomial time, and <b>NP-complete</b> if it is also in NP. If one NP-complete problem is in P then P = NP. ~~ <b>P</b>: polynomial time mein hal. <b>NP</b>: yes ka certificate polynomial mein jaancha ja sake. <b>co-NP</b>: no ke liye. <b>NP-hard</b>: NP ki har problem polynomial reduction se ispe aaye; NP mein bhi ho to <b>NP-complete</b>. Ek NP-complete P mein ho to P = NP.]]</p>
+{{Q:pnp}}
+{{M:class}}
+</section>
+
+<section id="red">
+<h2>[[Reductions ~~ Reductions]]</h2>
+<p>[[A <b>reduction</b> from A to B turns any instance of A into an instance of B with the same yes or no answer, in polynomial time. It shows B is <b>at least as hard</b> as A. To prove B NP-complete: show B is in NP, then reduce a <b>known</b> NP-complete problem <b>to</b> B. ~~ A se B <b>reduction</b>: A ke instance ko polynomial time mein B ke instance mein, jawab wahi. Matlab B kam se kam A jitni mushkil. B NP-complete saabit: B NP mein, phir <b>jaani hui</b> NP-complete problem ko B <b>par</b> reduce karo.]]</p>
+<p>[[Classic chain: <b>SAT</b> (Cook Levin) to 3SAT to Independent Set to Vertex Cover and Clique. In a graph on n vertices, S is independent iff the rest is a vertex cover, and S is a clique iff it is independent in the complement. 2SAT is in P. ~~ Chain: <b>SAT</b> (Cook Levin), 3SAT, Independent Set, Vertex Cover, Clique. S independent tabhi jab baaki vertex cover; S clique tabhi jab complement mein independent. 2SAT P mein.]]</p>
+<div class="demo" id="d-comp"><h4>[[Complement the cover ~~ Cover ka complement]]</h4><p class="hint">[[Choose vertices of a 5 cycle. ~~ 5 cycle ke vertices chuno.]]</p><div class="body"></div></div>
+{{M:red}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[reduction direction, what follows from P or NP membership, and true or false statements on NP-completeness. ~~ reduction ki disha, P/NP membership se kya niklega, aur NP-completeness ke true/false statements.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

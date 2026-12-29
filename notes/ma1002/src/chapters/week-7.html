@@ -1,0 +1,46 @@
+<section id="space">
+<h2>Experiments, sample spaces and events</h2>
+<p>[[A <b>random experiment</b> has several possible results and we cannot say in advance which will occur. The <b>sample space</b> $S$ lists all of them; an <b>event</b> is a subset of $S$. ~~ <b>Random experiment</b> ke kai mumkin natije hote hain aur pehle se nahi bata sakte kaunsa aayega. <b>Sample space</b> $S$ sabki list hai; <b>event</b> $S$ ka subset hai.]]</p>
+<p>[[Probability obeys three rules: $P(A)\ge0$, $P(S)=1$, and probabilities of events that cannot happen together add. ~~ Probability ke teen niyam: $P(A)\ge0$, $P(S)=1$, aur saath na ho sakne wale events ki probability judti hai.]]</p>
+{{Q:space}}
+{{M:space}}
+</section>
+<section id="classical">
+<h2>Equally likely outcomes</h2>
+<div class="key">$$P(A)=\frac{\text{number of outcomes in }A}{\text{number of outcomes in }S}$$</div>
+<p>[[This works only when all outcomes are equally likely. A deck has 52 cards: 4 suits of 13, with 12 face cards. Two dice give 36 ordered pairs, not 11 equally likely sums. ~~ Ye tabhi chalta hai jab saare natije barabar mumkin hon. Taash mein 52 patte: 13-13 ke 4 suit, 12 face cards. Do paason ke 36 ordered pairs hain, 11 sums barabar mumkin nahi.]]</p>
+<div class="demo" id="d-dice"><h4>[[Two dice ~~ Do paase]]</h4><p class="hint">[[Pick an event and see which of the 36 pairs belong to it. ~~ Event chuno aur dekho 36 mein se kaunse pairs usme hain.]]</p><div class="body"></div></div>
+<div class="ex"><h4>[[Worked example: balls from a bag ~~ Example: bag se gend]]</h4><p>[[A bag has 5 red and 3 blue balls, two are drawn together. Both red: ${}^5C_2/{}^8C_2=10/28=5/14$. ~~ Bag mein 5 laal, 3 neeli, do saath nikaali. Dono laal: ${}^5C_2/{}^8C_2=10/28=5/14$.]]</p></div>
+{{Q:cards}}
+{{M:classical}}
+</section>
+<section id="union">
+<h2>Union of events</h2>
+<p>[[For any two events: ~~ Kisi bhi do events ke liye:]]</p>
+<div class="key">$$P(A\cup B)=P(A)+P(B)-P(A\cap B)$$</div>
+<p>[[<b>Mutually exclusive</b> (disjoint) events cannot happen together, so $P(A\cap B)=0$. Events are <b>exhaustive</b> when one of them must happen. ~~ <b>Mutually exclusive</b> (disjoint) events saath nahi ho sakte, to $P(A\cap B)=0$. <b>Exhaustive</b> tab jab unme se koi ek zarur ho.]]</p>
+<div class="demo" id="d-venn"><h4>[[Union of two events ~~ Do events ka union]]</h4><p class="hint">[[Move the three probabilities. The overlap cannot be larger than either event. ~~ Teeno probability hilao. Overlap kisi event se bada nahi ho sakta.]]</p><div class="body"></div></div>
+{{Q:excl}}
+{{M:union}}
+</section>
+<section id="complement">
+<h2>Complement and "at least one"</h2>
+<div class="key">$$P(A^c)=1-P(A),\qquad P(A^c\cap B^c)=1-P(A\cup B),\qquad P(A\cap B^c)=P(A)-P(A\cap B)$$</div>
+<p>[["At least one" is usually easiest as 1 minus "none". In three tosses of a fair coin, $P(\text{at least one head})=1-1/8=7/8$. ~~ "Kam se kam ek" aam taur par 1 minus "koi nahi" se aasaan. Sikke ke teen uchhaal mein kam se kam ek head: $1-1/8=7/8$.]]</p>
+<div class="ex ana"><h4>[[Comparison: the empty plate ~~ Misaal: khaali plate]]</h4><p>[[To count guests who ate something, count who left the plate untouched and subtract. ~~ Kitne mehmaanon ne kuch khaya, ye ginne ke liye khaali plate wale gino aur ghata do.]]</p></div>
+{{Q:none}}
+{{M:complement}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[probabilities with cards, dice, coins and balls; then union, intersection and complement from given values. ~~ cards, paase, sikke aur gend wali probability; phir diye values se union, intersection aur complement.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

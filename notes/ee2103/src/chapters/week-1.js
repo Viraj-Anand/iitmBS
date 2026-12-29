@@ -1,0 +1,6 @@
+(()=>{const box=body('d-shift'),out=el('div'),m=say(),ctl=el('div');let d=1,a=[0,0],b=[0,0],t=0;
+const draw=()=>{out.replaceChildren(table(['','q1','q2'],[[L('non-blocking <=','non-blocking <='),a[0],a[1]],[L('blocking =','blocking ='),b[0],b[1]]]));m.textContent=L(`Clock edges: ${t}, d = ${d}. Blocking lets q2 see the new q1 at once.`,`Clock: ${t}, d = ${d}. Blocking mein q2 turant naya q1 dekhta.`)};
+onLang(()=>{ctl.replaceChildren(row(btn(L('Toggle d','d badlo'),()=>{d=1-d;draw()}),btn(L('Clock edge','Clock edge'),()=>{a=[d,a[0]];b=[d,d];t++;draw()}),btn(L('Reset','Reset'),()=>{a=[0,0];b=[0,0];t=0;draw()},'btn quiet')));draw()});box.append(ctl,out,m)})();
+(()=>{const box=body('d-lut'),F={AND:(a,b,c)=>a&b&c,OR:(a,b,c)=>a|b|c,XOR:(a,b,c)=>a^b^c,MAJ:(a,b,c)=>(a&b)|(b&c)|(a&c),MUX:(a,b,c)=>a?b:c},out=el('div'),m=say(),ctl=el('div');let k='XOR';
+const draw=()=>{const rows=[...Array(8).keys()].map(i=>[i>>2&1,i>>1&1,i&1,F[k](i>>2&1,i>>1&1,i&1)]);out.replaceChildren(table(['a','b','c',k],rows));m.textContent=L('Stored bits, address 7 down to 0: ','Stored bits, address 7 se 0: ')+rows.map(r=>r[3]).reverse().join('')};
+onLang(()=>{ctl.replaceChildren(row(...Object.keys(F).map(n=>btn(n,()=>{k=n;draw()},'btn quiet'))));draw()});box.append(ctl,out,m)})();

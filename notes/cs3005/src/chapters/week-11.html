@@ -1,0 +1,48 @@
+<!-- Own text and examples. -->
+<section id="macros">
+<h2>[[Macros and text replacement ~~ Macros aur text replacement]]</h2>
+<p>[[This is the most asked topic of the week. The <b>preprocessor</b> runs before the compiler and replaces text. <code>#define SQ(x) x * x</code> does not compute anything: <code>SQ(2 + 3)</code> becomes <code>2 + 3 * 2 + 3</code>, which is 11 and not 25. ~~ Ye is week ka sabse zyada poochha jaane wala topic hai. <b>Preprocessor</b> compiler se pehle chalta hai aur text badalta hai. <code>#define SQ(x) x * x</code> kuch compute nahi karta: <code>SQ(2 + 3)</code> ban jaata hai <code>2 + 3 * 2 + 3</code>, jo 11 hai, 25 nahi.]]</p>
+<p>[[The cure is brackets around each parameter and around the whole body: <code>#define SQ(x) ((x) * (x))</code>. Even then <code>SQ(i++)</code> increases i twice, so never pass an expression with a side effect. ~~ Ilaaj hai har parameter aur poori body par brackets: <code>#define SQ(x) ((x) * (x))</code>. Phir bhi <code>SQ(i++)</code> i ko do baar badhata hai, isliye side effect wala expression mat bhejo.]]</p>
+<div class="demo" id="d-macro"><h4>[[Expand the macro ~~ Macro kholo]]</h4><p class="hint">[[Switch brackets on and off and compare the two results. ~~ Brackets on-off karo aur dono result dekho.]]</p><div class="body"></div></div>
+{{Q:expand}}
+{{M:macro}}
+</section>
+
+<section id="ops">
+<h2>[[Stringify, paste and conditional compilation ~~ Stringify, paste aur conditional compilation]]</h2>
+<p>[[In a macro, <code>#x</code> turns the argument into a string, and <code>a ## b</code> glues two tokens into one: with <code>#define CAT(a, b) a ## b</code>, <code>CAT(var, 1)</code> is the name <code>var1</code>. ~~ Macro mein <code>#x</code> argument ko string bana deta hai, aur <code>a ## b</code> do tokens jodkar ek banata hai: <code>#define CAT(a, b) a ## b</code> ke saath <code>CAT(var, 1)</code> naam <code>var1</code> hai.]]</p>
+<p>[[<code>#ifdef</code>, <code>#ifndef</code>, <code>#if</code>, <code>#else</code> and <code>#endif</code> keep or drop lines before compilation. <code>#undef</code> removes a definition. Read such programs from top to bottom and note what is defined at each line. ~~ <code>#ifdef</code>, <code>#ifndef</code>, <code>#if</code>, <code>#else</code>, <code>#endif</code> compile se pehle lines rakhte ya hataate hain. <code>#undef</code> definition mitata hai. Aise program upar se neeche padho aur har line par note karo kya defined hai.]]</p>
+<pre class="c"><code>#ifndef SIZE
+#define SIZE 3
+#endif
+#undef SIZE
+#define SIZE 5     // from here SIZE is 5</code></pre>
+<div class="demo" id="d-pre"><h4>[[Which lines survive? ~~ Kaunsi lines bachti hain?]]</h4><p class="hint">[[Sort each case. ~~ Har case ko chhaanto.]]</p><div class="body"></div></div>
+{{Q:paste}}
+{{M:ops}}
+</section>
+
+<section id="build">
+<h2>[[Headers and the build stages ~~ Headers aur build ke stages]]</h2>
+<p>[[<code>#include</code> copies a file into the source. <code>&lt;...></code> searches the system folders, <code>"..."</code> searches your own folder first. A header usually holds declarations and macros, protected by an <b>include guard</b> so that it is read once. The stages are: preprocess, compile, assemble, link. ~~ <code>#include</code> file ko source mein copy karta hai. <code>&lt;...></code> system folders mein dhoondta hai, <code>"..."</code> pehle tumhare folder mein. Header mein aam taur par declarations aur macros hote hain, <b>include guard</b> ke saath taaki ek hi baar padha jaaye. Stages: preprocess, compile, assemble, link.]]</p>
+</section>
+
+<section id="multi">
+<h2>[[Programs in several files ~~ Kai files wale program]]</h2>
+<p>[[In a larger project each <code>.c</code> file is compiled to an object file and the <b>linker</b> joins them. Declare a shared function in a header and define it in one <code>.c</code> file. <code>extern int n;</code> declares a global defined elsewhere, and <code>static</code> at file level keeps a name private to its file. ~~ Bade project mein har <code>.c</code> file alag object file banti hai aur <b>linker</b> unhe jodta hai. Saajha function header mein declare karo aur ek <code>.c</code> file mein define karo. <code>extern int n;</code> kahin aur defined global ko declare karta hai, aur file level par <code>static</code> naam ko usi file tak rakhta hai.]]</p>
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[expanding macros that lack brackets, the # and ## operators with conditional compilation, and which stage handles preprocessor lines. ~~ bina brackets wale macros ko expand karna, # aur ## operators aur conditional compilation, aur preprocessor lines kis stage mein handle hoti hain.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

@@ -1,0 +1,63 @@
+<!-- Own text and examples. -->
+<section id="sets">
+<h2>[[Sets, functions, lines and planes ~~ Sets, functions, lines aur planes]]</h2>
+<p>[[A function $f:\mathbb R^d\to\mathbb R$ takes a point with $d$ numbers and returns one number. The set of points where it takes a fixed value is a level set, like a contour line on a map. ~~ Function $f:\mathbb R^d\to\mathbb R$, $d$ numbers wala point leta hai aur ek number deta hai. Jahan uski value fix hai wo points level set hain, jaise map par contour line.]]</p>
+<p>[[A line through $u$ along $v$ is the set $u+\alpha v$. A hyperplane is the set $w^Tx=b$, and the vector $w$ stands at a right angle to it. ~~ $u$ se $v$ ki disha mein line, $u+\alpha v$ points hain. Hyperplane $w^Tx=b$ hai, aur vector $w$ us par seedha khada hota hai.]]</p>
+<div class="key">$$\text{line: }x=u+\alpha v,\qquad \text{hyperplane: }w^Tx=b$$</div>
+{{M:plane}}
+</section>
+
+<section id="continuity">
+<h2>[[Continuity and differentiability ~~ Continuity aur differentiability]]</h2>
+<p>[[A function is continuous at $a$ when the left limit, the right limit and the value $f(a)$ are all equal. It is differentiable at $a$ when the left and right slopes also agree. ~~ Function $a$ par continuous hai jab left limit, right limit aur $f(a)$ teeno barabar hon. Differentiable tab jab left aur right dhalaan bhi barabar hon.]]</p>
+<p>[[Differentiable always implies continuous, but not the reverse. The graph of $|x|$ has no gap, yet at 0 the slope jumps from $-1$ to $1$. ~~ Differentiable ho to continuous zaroor, ulta zaroori nahi. $|x|$ mein koi gap nahi, par 0 par dhalaan $-1$ se $1$ koodti hai.]]</p>
+<div class="ex ana"><h4>[[Comparison: a road ~~ Misaal: sadak]]</h4><p>[[Continuous means you can drive it without a break in the road. Differentiable means there is also no sharp corner where the steering must jerk. ~~ Continuous matlab sadak kahin tooti nahi. Differentiable matlab koi nukila mod bhi nahi jahan steering jhatke se ghumani pade.]]</p></div>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[$f(x)=x^2$ for $x\le 1$ and $ax+b$ for $x\gt 1$. Continuity gives $a+b=1$. Equal slopes give $a=2$, so $b=-1$. ~~ $x\le 1$ par $f(x)=x^2$ aur $x\gt 1$ par $ax+b$. Continuity se $a+b=1$. Barabar dhalaan se $a=2$, to $b=-1$.]]</p></div>
+{{Q:cont}}
+{{M:cont}}
+</section>
+
+<section id="approx">
+<h2>[[Linear and quadratic approximation ~~ Linear aur quadratic approximation]]</h2>
+<p>[[Near a point $v$, replace a curve by its tangent. This is the linear approximation, and it is the most asked idea of this week. ~~ Point $v$ ke paas curve ko uski tangent se badal do. Yahi linear approximation hai, is week ka sabse zyada poocha gaya idea.]]</p>
+<div class="key">$$f(x)\approx f(v)+f'(v)(x-v),\qquad f(x)\approx f(v)+\nabla f(v)^T(x-v)$$</div>
+<p>[[Adding the second derivative gives the quadratic approximation, which also follows the bend. ~~ Doosra derivative jodne se quadratic approximation milta hai, jo mod ko bhi follow karta hai.]]</p>
+<div class="key">$$f(x)\approx f(v)+f'(v)(x-v)+\tfrac12 f''(v)(x-v)^2$$</div>
+<div class="ex"><h4>[[Worked example, two variables ~~ Do variables ka example]]</h4><p>[[$f(x,y)=x^2+3y^2$ at $(1,1)$: value 4, gradient $(2,6)$. So $L(x,y)=4+2(x-1)+6(y-1)$. At $(1.1,0.9)$ it gives 3.6, while the true value is 3.64. ~~ $f(x,y)=x^2+3y^2$ aur point $(1,1)$: value 4, gradient $(2,6)$. To $L(x,y)=4+2(x-1)+6(y-1)$. $(1.1,0.9)$ par 3.6 aata hai, asli value 3.64 hai.]]</p></div>
+<div class="demo" id="d-lin"><h4>[[How good is the tangent line? ~~ Tangent line kitni achhi hai?]]</h4><p class="hint">[[Move the touching point and the distance from it. ~~ Chhoone wala point aur usse doori badlo.]]</p><div class="body"></div></div>
+{{Q:lin}}
+{{M:lin}}
+</section>
+
+<section id="gradient">
+<h2>[[Gradient and directional derivative ~~ Gradient aur directional derivative]]</h2>
+<p>[[The gradient is the vector of partial derivatives. The directional derivative along a unit vector $u$ is the rate of change if you walk in that direction. ~~ Gradient partial derivatives ka vector hai. Unit vector $u$ ke along directional derivative wo rate hai jis se value badalti hai agar us taraf chalo.]]</p>
+<div class="key">$$D_uf(v)=\nabla f(v)^Tu=\|\nabla f(v)\|\cos\theta$$</div>
+<p>[[So the gradient points in the direction of fastest increase, the negative gradient in the direction of fastest decrease, and a direction at a right angle gives no change. ~~ Isliye gradient sabse tez badhne ki disha hai, minus gradient sabse tez ghatne ki, aur samkon wali disha mein koi badlaav nahi.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[For gradient $(3,4)$ and direction $(1,0)$ the rate is 3. The largest possible rate is 5, along $(0.6,0.8)$. Always make the direction length 1 first. ~~ Gradient $(3,4)$ aur disha $(1,0)$ par rate 3. Sabse bada rate 5 hai, $(0.6,0.8)$ ki taraf. Disha ki length pehle 1 banao.]]</p></div>
+<div class="demo" id="d-dir"><h4>[[Turn the direction ~~ Disha ghumao]]</h4><p class="hint">[[The gradient is fixed. Turn your walking direction. ~~ Gradient fix hai. Chalne ki disha ghumao.]]</p><div class="body"></div></div>
+{{Q:dir}}
+{{M:dir}}
+</section>
+
+<section id="optima">
+<h2>[[Maxima and minima ~~ Maxima aur minima]]</h2>
+<p>[[A smooth function has zero derivative at an interior maximum or minimum. To find the largest or smallest value on an interval, check those points and both ends. ~~ Smooth function ke andar ke maximum ya minimum par derivative zero hota hai. Interval par sabse bada ya chhota dhoondne ke liye un points aur dono siron ko check karo.]]</p>
+<p>[[The point on a curve closest to a given point is found by minimising the squared distance, which avoids the square root. ~~ Curve ka sabse paas point, squared distance minimise karke milta hai, jisse square root se bachte hain.]]</p>
+{{M:optima}}
+</section>
+
+<section id="cheat">
+<h2>[[Cheat sheet ~~ Cheat sheet]]</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>[[Self-check ~~ Khud ko parkho]]</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[linear approximation, then continuity and differentiability, then directional derivative and gradient. ~~ linear approximation, phir continuity aur differentiability, phir directional derivative aur gradient.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">[[Start again with new numbers ~~ Naye numbers se phir shuru]]</button></div>
+</div>
+</section>

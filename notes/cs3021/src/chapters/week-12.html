@@ -1,0 +1,44 @@
+<!-- Own text and examples. -->
+<section id="sat">
+<h2>[[NP-completeness of SAT ~~ SAT ki NP-completeness]]</h2>
+<p>[[SAT asks whether some assignment of true and false makes a Boolean formula true. It is in NP: the assignment is the certificate. The <b>Cook-Levin</b> proof writes the accepting computation of a polynomial time nondeterministic TM as a table, and builds a formula saying that the table starts correctly, every small window follows the rules, and an accepting state appears. The formula has polynomial size. ~~ SAT poochhta hai ki kya true-false ka koi assignment formula ko true karta hai. Ye NP mein hai: assignment hi certificate hai. <b>Cook-Levin</b> proof polynomial time nondeterministic TM ka accepting computation ek table mein likhta hai, aur formula banata hai jo kahe ki table sahi shuru hota hai, har chhoti window niyam maanti hai, aur accepting state aati hai. Formula ka size polynomial hai.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua sawaal]]</h4><p>[[(x or y) and (not x) and (not y or z): not x forces x = 0, the first clause then forces y = 1, and the last forces z = 1. ~~ (x or y) and (not x) and (not y or z): not x se x = 0, phir pehle clause se y = 1, aur aakhri se z = 1.]]</p></div>
+<div class="demo" id="d-sat"><h4>[[Search for an assignment ~~ Assignment khojo]]</h4><p class="hint">[[Flip the variables until every clause is true. ~~ Variables palto jab tak har clause true na ho.]]</p><div class="body"></div></div>
+{{Q:rows}}
+{{M:sat}}
+</section>
+
+<section id="survive">
+<h2>[[Living with hard problems ~~ Mushkil problems ke saath jeena]]</h2>
+<p>[[NP-complete does not mean that every instance is hopeless. One can use exact search with pruning, <b>approximation</b> algorithms with a guaranteed factor (a vertex cover at most twice the best, by taking both ends of uncovered edges), special cases that are in P, or heuristics such as SAT solvers. ~~ NP-complete ka matlab ye nahi ki har instance namumkin. Pruning wali exact khoj, guaranteed factor wale <b>approximation</b> algorithms (bache edges ke dono sire lo to vertex cover best ke do guna se zyada nahi), P wale special cases, ya SAT solvers jaise heuristics kaam aate hain.]]</p>
+{{M:survive}}
+</section>
+
+<section id="unify">
+<h2>[[The whole course on one page ~~ Poora course ek nazar mein]]</h2>
+<p>[[The course asks one question at rising strength: what can a machine decide, and at what cost? ~~ Course ek hi sawaal badhti taakat par poochhta hai: machine kya decide kar sakti hai, aur kis keemat par?]]</p>
+<ul>
+<li>[[Finite automaton: regular languages; cannot count without bound. ~~ Finite automaton: regular languages; bina seema ginti nahi.]]</li>
+<li>[[Pushdown automaton: context-free languages; one stack matches one pair of counts. ~~ Pushdown automaton: context-free languages; ek stack ek jodi milata hai.]]</li>
+<li>[[Turing machine: recursively enumerable languages; the halting problem is beyond deciding. ~~ Turing machine: recursively enumerable languages; halting problem decide nahi hota.]]</li>
+<li>[[Polynomial time: the class P; NP-complete problems have no known fast algorithm. ~~ Polynomial time: class P; NP-complete problems ka koi tez algorithm pata nahi.]]</li>
+</ul>
+<p>[[The same tool returns again and again: a <b>reduction</b> carries an answer or a hardness from one problem to another. ~~ Ek hi auzaar baar-baar aata hai: <b>reduction</b> jawab ya mushkil ko ek problem se doosri mein le jaata hai.]]</p>
+<div class="demo" id="d-map"><h4>[[Which tool proves it? ~~ Kis auzaar se sabit hoga?]]</h4><p class="hint">[[Match each claim with its method. ~~ Har daave ko uske tareeke se milao.]]</p><div class="body"></div></div>
+{{M:unify}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[no past questions are available for this week, so it follows the syllabus: why SAT is NP-complete and how the whole course fits together. ~~ is week ke past questions nahi hain, isliye syllabus ke hisaab se: SAT NP-complete kyun hai aur poora course kaise judta hai.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

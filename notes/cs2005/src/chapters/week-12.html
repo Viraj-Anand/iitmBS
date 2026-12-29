@@ -1,0 +1,57 @@
+<section id="events">
+<h2>[[Event driven programming ~~ Event driven programming]]</h2>
+<p>[[A GUI program does not run top to bottom asking questions. It builds the window, then waits. A click or key press creates an <b>event</b> object, and the toolkit calls the <b>listener</b> registered on that <b>source</b>. A doorbell works this way: you do not keep checking the door. Listeners run on one special thread, the event dispatch thread, so long work in a listener freezes the window. ~~ GUI program upar se neeche sawaal nahi poochta. Window banata hai aur intezaar karta hai. Click ya key se <b>event</b> object banta hai, aur toolkit us <b>source</b> par register <b>listener</b> ko bulata hai. Doorbell jaisa: baar-baar darwaza nahi dekhte. Listeners ek khaas thread (event dispatch thread) par chalte hain, to listener mein lamba kaam window jaam kar deta hai.]]</p>
+{{M:events}}
+{{Q:flow}}
+</section>
+
+<section id="listeners">
+<h2>[[Listeners and event objects ~~ Listeners aur event objects]]</h2>
+<div class="scroll"><table><thead><tr><th>Source</th><th>Listener</th><th>Method</th></tr></thead><tbody>
+<tr><td>JButton, JCheckBox, JRadioButton, JTextField (Enter)</td><td>ActionListener</td><td>actionPerformed(ActionEvent e)</td></tr>
+<tr><td>JCheckBox</td><td>ItemListener</td><td>itemStateChanged</td></tr>
+<tr><td>JFrame</td><td>WindowListener</td><td>[[seven methods, such as windowClosing ~~ saat methods, jaise windowClosing]]</td></tr>
+<tr><td>Component</td><td>MouseListener</td><td>[[five methods, such as mouseClicked ~~ paanch methods, jaise mouseClicked]]</td></tr>
+</tbody></table></div>
+<p>[[Register with <code>source.addActionListener(listener)</code>. One listener can serve many sources: <code>e.getSource()</code> tells which one. One source can have many listeners, and all are called. An <b>adapter</b> class such as WindowAdapter supplies empty methods so you override only what you need. ~~ <code>source.addActionListener(listener)</code> se register. Ek listener kai sources sambhal sakta hai: <code>e.getSource()</code> batata hai kaunsa. Ek source ke kai listeners ho sakte hain, sab bulaye jaate hain. <b>Adapter</b> class (WindowAdapter) khaali methods deti hai, to sirf zaroori override karo.]]</p>
+<div class="demo" id="d-match"><h4>[[Which listener? ~~ Kaunsa listener?]]</h4><div class="body"></div></div>
+{{M:listeners}}
+{{Q:source}}
+{{Q:two}}
+</section>
+
+<section id="swing">
+<h2>[[The Swing toolkit ~~ Swing toolkit]]</h2>
+<p>[[Swing classes are in <code>javax.swing</code> and event classes in <code>java.awt.event</code>. A <b>JFrame</b> is the window, a <b>JPanel</b> a container you draw on or put components in, then <b>JButton</b>, <b>JLabel</b>, <b>JTextField</b>, <b>JCheckBox</b>. Add components to a panel and the panel to the frame, set a size and call <code>setVisible(true)</code>. ~~ Swing classes <code>javax.swing</code> mein, event classes <code>java.awt.event</code> mein. <b>JFrame</b> window, <b>JPanel</b> dabba, phir <b>JButton</b>, <b>JLabel</b>, <b>JTextField</b>, <b>JCheckBox</b>. Components panel mein, panel frame mein, size do, <code>setVisible(true)</code>.]]</p>
+<div class="ex"><h4>[[Worked example: a button that changes a panel ~~ Example: panel badalne wala button]]</h4><pre><code>class ColourPanel extends JPanel implements ActionListener {
+  JButton red = new JButton("Red");
+  ColourPanel() { add(red); red.addActionListener(this); }
+  public void actionPerformed(ActionEvent e) {
+    if (e.getSource() == red) setBackground(Color.red);
+  }
+}</code></pre></div>
+<div class="demo" id="d-panel"><h4>[[Wire the buttons ~~ Buttons jodo]]</h4><div class="body"></div></div>
+{{M:swing}}
+{{Q:noadd}}
+</section>
+
+<section id="layout">
+<h2>[[Painting and layout ~~ Painting aur layout]]</h2>
+<p>[[A layout manager places components. A JPanel uses <b>FlowLayout</b> (left to right), a JFrame's content area uses <b>BorderLayout</b> (north, south, east, west, centre; one component per region, so a second add to the same region replaces what was there). To draw, override <code>paintComponent(Graphics g)</code>, call <code>super.paintComponent(g)</code> first, and ask for a redraw with <code>repaint()</code>. ~~ Layout manager components rakhta hai. JPanel <b>FlowLayout</b> (baayein se daayein), JFrame ka content <b>BorderLayout</b> (north, south, east, west, centre; har region mein ek, dobara add pehle ki jagah le leta hai). Drawing ke liye <code>paintComponent(Graphics g)</code> override, pehle <code>super.paintComponent(g)</code>, dobara banane ko <code>repaint()</code>.]]</p>
+{{M:layout}}
+{{Q:border}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: what a Swing program does when a given button or checkbox is used, with one listener for several sources. ~~ Aksar poocha jaata hai: kisi button ya checkbox par Swing program kya karta hai, kai sources ke ek listener ke saath.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

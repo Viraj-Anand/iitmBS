@@ -1,0 +1,46 @@
+<!-- Own text and examples. -->
+<section id="universal">
+<h2>[[Universal gates and gate counts ~~ Universal gates aur gate ginna]]</h2>
+<p>[[The most asked question here is the <b>minimum number of gates</b>. A set of gates is <b>logically complete</b> if it can build any function. AND, OR, NOT is complete, but AND and OR alone are not: they can never invert. <b>NAND</b> alone and <b>NOR</b> alone are complete, so they are called universal. ~~ Yahan sabse zyada poochha jaata hai <b>minimum gates</b>. Gate set <b>logically complete</b> hai agar koi bhi function bana sake. AND, OR, NOT complete hai, par sirf AND aur OR nahi: wo palat nahi sakte. Akela <b>NAND</b> aur akela <b>NOR</b> complete hain, isliye universal.]]</p>
+<ul>
+<li>[[With 2-input NAND: NOT 1, AND 2, OR 3, XOR 4. ~~ 2-input NAND se: NOT 1, AND 2, OR 3, XOR 4.]]</li>
+<li>[[With 2-input NOR: NOT 1, OR 2, AND 3, XNOR 4, XOR 5. ~~ 2-input NOR se: NOT 1, OR 2, AND 3, XNOR 4, XOR 5.]]</li>
+<li>[[A two-level SOP becomes NAND-NAND with the same shape; a two-level POS becomes NOR-NOR. ~~ Do level SOP usi shakal mein NAND-NAND; do level POS NOR-NOR.]]</li>
+</ul>
+<p>[[First minimise, then look for a factor that one gate can produce. Sharing a gate between two terms saves gates. ~~ Pehle minimise karo, phir dekho koi factor ek gate se banta hai. Do terms ke beech gate share karne se gates bachte hain.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua sawaal]]</h4><p>[[$F = AB + CD$ with NAND only: NAND(A,B), NAND(C,D), then NAND of those two. Three gates, since the two bubbles cancel. ~~ $F = AB + CD$ sirf NAND se: NAND(A,B), NAND(C,D), phir un dono ka NAND. Teen gates, kyunki do bubble kat jaate hain.]]</p></div>
+<div class="demo" id="d-nand"><h4>[[Build from NAND ~~ NAND se banao]]</h4><p class="hint">[[Choose a target and follow each gate. ~~ Target chuno aur har gate dekho.]]</p><div class="body"></div></div>
+{{Q:nandcount}}
+{{M:universal}}
+</section>
+
+<section id="pos">
+<h2>[[Product of sums ~~ Product of sums]]</h2>
+<p>[[A <b>POS</b> form is an AND of OR terms. Get it by grouping the <b>zeros</b> of the function, or by complementing the SOP of $\overline{F}$ with De Morgan. To turn a maxterm list into a minimal SOP, first list the rows where $F = 1$. ~~ <b>POS</b> OR terms ka AND hai. Function ke <b>zeros</b> group karke, ya $\overline{F}$ ke SOP par De Morgan se milta hai. Maxterm list se minimal SOP ke liye pehle $F = 1$ wali rows likho.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua sawaal]]</h4><p>[[Zeros of F(A,B,C) at 0, 1, 2, 3 are exactly the rows with A = 0, so F = A, in both POS and SOP. ~~ F(A,B,C) ke zeros 0, 1, 2, 3 theek A = 0 wali rows hain, to F = A, POS aur SOP dono mein.]]</p></div>
+{{Q:possop}}
+{{M:pos}}
+</section>
+
+<section id="timing">
+<h2>[[Timing diagrams and multilevel logic ~~ Timing diagrams aur multilevel logic]]</h2>
+<p>[[A <b>timing diagram</b> draws each signal against time. Read one time slot at a time: the inputs and output in a slot form one row of the truth table. Then design the circuit for that table. ~~ <b>Timing diagram</b> har signal ko time ke saath dikhata hai. Ek-ek slot padho: slot ke inputs aur output truth table ki ek row hain. Phir us table ka circuit banao.]]</p>
+<p>[[<b>Multilevel</b> logic factors an expression, $AB + AC = A(B+C)$, using fewer gates at the price of more <b>delay</b>. The delay of a circuit is the sum of gate delays along its longest path. ~~ <b>Multilevel</b> logic expression factor karta hai, $AB + AC = A(B+C)$, kam gates par zyada <b>delay</b> ke saath. Circuit ki delay sabse lambe raaste ke gate delays ka jod hai.]]</p>
+<div class="demo" id="d-wave"><h4>[[Read a timing diagram ~~ Timing diagram padho]]</h4><p class="hint">[[Step through the slots. ~~ Slots ko step se dekho.]]</p><div class="body"></div></div>
+{{M:timing}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[the smallest number of NAND, NOR or XOR gates for a function, often given as a timing diagram, turning a POS form into SOP, and which gate sets are complete. ~~ kam se kam NAND, NOR ya XOR gates (aksar timing diagram ke roop mein), POS se SOP, aur kaunsa gate set complete hai.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

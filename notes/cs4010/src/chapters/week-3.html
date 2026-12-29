@@ -1,0 +1,36 @@
+<!-- Own text and examples. -->
+<section id="http">
+<h2>[[HTTP and APIs ~~ HTTP aur API]]</h2>
+<p>[[The browser sends a <b>request</b> (method, URL, headers, body) and gets a <b>response</b> (status, headers, body). Methods: GET reads, POST creates, PUT replaces, PATCH changes part, DELETE removes. GET, PUT and DELETE are <b>idempotent</b>: repeating them has the same effect as once. Status groups: 2xx success (200, 201 created, 204 no content), 3xx redirect, 4xx client error (400, 401 not authenticated, 403 forbidden, 404), 5xx server error. ~~ Browser <b>request</b> (method, URL, headers, body) bhejta, <b>response</b> (status, headers, body) aata. GET padhta, POST banata, PUT badalta poora, PATCH hissa, DELETE mitata. GET, PUT, DELETE <b>idempotent</b>: dobara karne par asar wahi. Status: 2xx safal (200, 201, 204), 3xx redirect, 4xx client galti (400, 401, 403, 404), 5xx server galti.]]</p>
+{{Q:idem}}
+{{M:http}}
+</section>
+
+<section id="git">
+<h2>[[Git ~~ Git]]</h2>
+<p>[[Git keeps snapshots. <b>Working tree</b> to <b>staging area</b> (<code>git add</code>) to <b>commit</b> (<code>git commit</code>), then <code>git push</code> to the remote. A <b>branch</b> is a movable pointer to a commit; <b>HEAD</b> points to the current branch. <code>git switch -c feature</code> creates and moves. <b>Merge</b> joins histories (a merge commit unless it can fast forward); <b>rebase</b> replays your commits on top of another branch, rewriting them. ~~ Git snapshots rakhta hai. <b>Working tree</b> se <b>staging</b> (<code>git add</code>), phir <b>commit</b>, phir <code>git push</code>. <b>Branch</b> commit par khiskne wala pointer; <b>HEAD</b> maujooda branch. <code>git switch -c feature</code> banata aur le jaata. <b>Merge</b> histories jodta (fast forward na ho to merge commit); <b>rebase</b> aapke commits doosri branch ke upar dobara lagata (naye commits).]]</p>
+<p>[[<code>.gitignore</code> lists files Git should not start tracking: <code>*.log</code>, <code>node_modules/</code>, <code>!keep.log</code> to re-include. It does not affect files already tracked; use <code>git rm --cached</code> for those. ~~ <code>.gitignore</code> un files ki list jinhe track shuru na karein: <code>*.log</code>, <code>node_modules/</code>, <code>!keep.log</code> wapas shamil. Pehle se tracked files par asar nahi; unke liye <code>git rm --cached</code>.]]</p>
+<div class="demo" id="d-ign"><h4>[[Ignored or tracked? ~~ Ignore ya track?]]</h4><p class="hint">[[With rules *.log, !keep.log and dist/ sort these files. ~~ Rules *.log, !keep.log, dist/ ke saath files chhaanto.]]</p><div class="body"></div></div>
+{{M:git}}
+</section>
+
+<section id="npm">
+<h2>[[npm project setup ~~ npm project]]</h2>
+<p>[[<code>npm init -y</code> creates <b>package.json</b> (name, scripts, dependencies). <code>npm install express</code> adds a runtime dependency, <code>npm install -D typescript</code> a dev dependency. <b>package-lock.json</b> pins exact versions; commit it, ignore node_modules. A range <code>^1.2.3</code> allows new minor and patch versions, <code>~1.2.3</code> only patches. ~~ <code>npm init -y</code> <b>package.json</b> banata (naam, scripts, dependencies). <code>npm install express</code> runtime, <code>-D typescript</code> dev dependency. <b>package-lock.json</b> exact versions rakhta; commit karo, node_modules ignore. <code>^1.2.3</code> naye minor aur patch, <code>~1.2.3</code> sirf patch.]]</p>
+{{M:npm}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[.gitignore rules, branch history after a series of commands, and what the last git command prints. ~~ .gitignore rules, commands ke baad branch history, aur aakhri git command ka output.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

@@ -1,0 +1,49 @@
+<section id="teacher">
+<h2>Training a generator</h2>
+<p>[[During training, teacher forcing feeds the decoder the correct previous word, not its own guess. It learns quickly, but at test time it must use its own words. ~~ Training mein teacher forcing decoder ko asli pichhla shabd deta hai, uska andaaza nahi. Jaldi seekhta hai, par test par apne hi shabd use karne padte hain.]]</p>
+{{M:teacher}}
+</section>
+
+<section id="greedy">
+<h2>Greedy decoding</h2>
+<p>[[Always take the most probable next word. It is fast and repeats the same output every time, but an early choice can lead to a poor sentence. ~~ Hamesha sabse sambhav agla shabd lo. Tez aur har baar same output, par shuru ka chunaav kharaab vaakya tak le ja sakta hai.]]</p>
+</section>
+
+<section id="beam">
+<h2>Beam search</h2>
+<p>[[Keep the k best partial sentences. Extend each with every word, add log probabilities, keep the best k overall. With width 4 and vocabulary 8 there are 32 candidates and 4 survive. It searches more than greedy but does not guarantee the most probable sentence. ~~ k sabse acche adhoore vaakya rakho. Har ek ko har shabd se badhao, log probabilities jodo, kul best k rakho. Width 4 aur vocabulary 8 par 32 candidates, 4 bachte. Greedy se zyada dhoondta hai par sabse sambhav vaakya ki guarantee nahi.]]</p>
+<div class="demo" id="d-beam"><h4>[[Beam search step ~~ Beam search ka step]]</h4><div class="body"></div></div>
+{{M:beam}}
+{{Q:beam}}
+</section>
+
+<section id="sample">
+<h2>Sampling</h2>
+<div class="key">$$p_i=\frac{e^{z_i/T}}{\sum_j e^{z_j/T}}$$</div>
+<p>[[Low temperature T sharpens the distribution, so the top word becomes even more likely; high T flattens it. Top k samples only from the k best words; top p from the smallest set whose probabilities reach p. ~~ Kam temperature T distribution teekhi karta hai, top shabd aur sambhav; zyada T chapta. Top k sirf k best shabdon se sample; top p us sabse chhote set se jiska jod p tak pahunche.]]</p>
+<div class="ex ana"><h4>[[Comparison: choosing a dish ~~ Misaal: dish chunna]]</h4><p>[[Greedy always orders the favourite. Sampling sometimes tries another, more often when adventurous. ~~ Greedy hamesha pasandida mangwata hai. Sampling kabhi doosri aazmaata hai, jitna himmati utna zyada.]]</p></div>
+<div class="demo" id="d-temp"><h4>[[Change the temperature ~~ Temperature badlo]]</h4><p class="hint">[[Words apple, mango, stone with scores 3, 2, 0. ~~ Shabd apple, mango, stone, scores 3, 2, 0.]]</p><div class="body"></div></div>
+{{M:sample}}
+{{Q:sample}}
+</section>
+
+<section id="speed">
+<h2>Speculative decoding</h2>
+<p>[[A small draft model proposes several words; the large model checks them in one pass and accepts the leading ones that agree. After the first rejection the rest are thrown away and the large model supplies the word. The output quality is that of the large model, only faster. ~~ Chhota draft model kai shabd sujhaata hai; bada model ek pass mein jaanchta hai aur shuru ke milne wale rakhta hai. Pehle reject ke baad baaki phenk kar bada model shabd deta hai. Quality bade model ki, sirf tez.]]</p>
+{{M:speed}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[beam search counts, the effect of temperature, teacher forcing, greedy against sampling and speculative decoding ~~ beam search ki ginti, temperature ka asar, teacher forcing, greedy banaam sampling aur speculative decoding]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

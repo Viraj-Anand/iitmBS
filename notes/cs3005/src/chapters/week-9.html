@@ -1,0 +1,45 @@
+<!-- Own text and examples. -->
+<section id="grid">
+<h2>[[Two-dimensional arrays ~~ 2D arrays]]</h2>
+<p>[[This is the most asked topic of the week. <code>int m[3][4]</code> has 3 rows of 4 columns. C stores it in <b>row-major</b> order: row 0 completely, then row 1, and so on. So element <code>m[i][j]</code> is at position i × 4 + j. <b>Column-major</b> order (used by some other languages) stores whole columns together: position j × 3 + i. ~~ Ye is week ka sabse zyada poochha jaane wala topic hai. <code>int m[3][4]</code> mein 4 columns ki 3 rows hain. C ise <b>row-major</b> kram mein rakhta hai: pehle poori row 0, phir row 1. Isliye <code>m[i][j]</code> position i × 4 + j par hai. <b>Column-major</b> (kuch doosri languages) poore columns saath rakhta hai: position j × 3 + i.]]</p>
+<p>[[In an initialiser, values fill row 0 first. Missing values become 0. ~~ Initialiser mein values pehle row 0 bharti hain. Bachi hui 0 ban jaati hain.]]</p>
+<div class="demo" id="d-grid"><h4>[[Where does m[i][j] live? ~~ m[i][j] kahan rehta hai?]]</h4><p class="hint">[[Pick a row and a column and switch the storage order. ~~ Row aur column chuno, storage order badlo.]]</p><div class="body"></div></div>
+{{Q:pos}}
+{{M:grid}}
+</section>
+
+<section id="alloc">
+<h2>[[malloc, calloc, realloc and free ~~ malloc, calloc, realloc aur free]]</h2>
+<p>[[These are in <code>&lt;stdlib.h></code>. <code>malloc(bytes)</code> gives a block with unknown contents. <code>calloc(n, size)</code> gives room for n items, all set to 0. <code>realloc(p, bytes)</code> changes the size, possibly moving the block. Each returns <code>NULL</code> on failure. <code>free(p)</code> returns the block; do not use it afterwards. ~~ Ye <code>&lt;stdlib.h></code> mein hain. <code>malloc(bytes)</code> anjaan contents wala block deta hai. <code>calloc(n, size)</code> n items ki jagah, sab 0. <code>realloc(p, bytes)</code> size badalta hai, block khisak bhi sakta hai. Fail hone par <code>NULL</code>. <code>free(p)</code> block lautata hai; uske baad use mat karo.]]</p>
+<pre class="c"><code>int *a = malloc(10 * sizeof(int));   // 10 ints
+int **g = malloc(3 * sizeof(int *)); // 3 row pointers
+for (int i = 0; i &lt; 3; i++)
+    g[i] = calloc(4, sizeof(int));   // each row, zeroed
+// free each row first, then g</code></pre>
+<p>[[For <code>g[i][j]</code> to work with <code>int **g</code>, g must point to an array of <b>row pointers</b>, each pointing to its own row. ~~ <code>int **g</code> ke saath <code>g[i][j]</code> chalne ke liye g ko <b>row pointers</b> ke array par point karna hoga, aur har pointer apni row par.]]</p>
+{{Q:bytes}}
+{{M:alloc}}
+</section>
+
+<section id="segments">
+<h2>[[Stack, heap and other memory ~~ Stack, heap aur baaki memory]]</h2>
+<p>[[A running program has: the <b>text</b> segment (instructions), <b>data</b> (globals and statics), the <b>heap</b> (memory you ask for), and the <b>stack</b> (one frame per active function, holding parameters and locals). Stack memory is released automatically when the function returns. Heap memory stays until <code>free</code>. ~~ Chalte program mein: <b>text</b> segment (instructions), <b>data</b> (global aur static), <b>heap</b> (jo tum maangte ho), aur <b>stack</b> (har chalte function ka ek frame, parameters aur locals). Stack memory function lautte hi apne aap chhoot jaati hai. Heap <code>free</code> tak rehti hai.]]</p>
+<p>[[Losing the last pointer to a heap block is a <b>memory leak</b>. Returning the address of a local variable gives a <b>dangling pointer</b>. ~~ Heap block ka aakhri pointer kho dena <b>memory leak</b> hai. Local variable ka address return karna <b>dangling pointer</b> deta hai.]]</p>
+<div class="demo" id="d-mem"><h4>[[Where does it live? ~~ Ye kahan rehta hai?]]</h4><p class="hint">[[Send each item to its region. ~~ Har cheez ko uske hisse mein bhejo.]]</p><div class="body"></div></div>
+{{M:seg}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[indexing and row-major layout of 2D arrays, the correct way to allocate with malloc or calloc including int double pointers, and what lives on the stack or the heap. ~~ 2D arrays ki indexing aur row-major layout, malloc ya calloc se sahi allocation (int double pointer samet), aur stack ya heap par kya rehta hai.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

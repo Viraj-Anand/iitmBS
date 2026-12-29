@@ -1,0 +1,35 @@
+<!-- Own text and examples. -->
+<section id="cells">
+<h2>[[Cells, reuse and handover ~~ Cell, reuse aur handover]]</h2>
+<p>[[Each base station covers a cell. Because signals weaken with distance, the same frequencies can be used again in cells far enough apart. Smaller cells reuse spectrum more often and so raise capacity. As a phone moves, the connection is handed over to the stronger base station; a margin (hysteresis) stops it bouncing back and forth. ~~ Har base station ek cell dhakta hai. Door jaakar signal kamzor hota hai, isliye kaafi door cells wahi frequencies phir lagate hain. Chhote cell zyada reuse aur zyada capacity. Phone chalne par connection tez base station ko sonpa jaata hai (handover); margin (hysteresis) baar baar idhar udhar rokta hai.]]</p>
+<div class="key">$$\frac{D}{R}=\sqrt{3N}$$</div>
+<p>[[N is the cluster size, R the cell radius and D the distance between cells using the same frequencies. ~~ N cluster size, R cell radius, D same frequency wale cells ki doori.]]</p>
+<div class="demo" id="d-hand"><h4>[[Handover margin ~~ Handover margin]]</h4><p class="hint">[[Walk from tower A to tower B. ~~ Tower A se B ki taraf chalo.]]</p><div class="body"></div></div>
+{{M:cell}}
+</section>
+<section id="channel">
+<h2>[[The wireless channel and link budget ~~ Wireless channel aur link budget]]</h2>
+<p>[[Three effects: path loss with distance, shadowing by buildings, and fast fading as reflected copies add or cancel. Copies arriving at different delays cause ISI; movement causes Doppler shifts. A cellular link budget keeps margins for shadowing and fading beyond the free space figure, and uses diversity, such as several antennas, to fight deep fades. ~~ Teen asar: doori ka path loss, imaarat ki shadowing, aur reflections ke judne katne se tez fading. Alag deri wali copies ISI; chalne se Doppler shift. Cellular link budget free space se upar shadowing aur fading margin rakhta hai, aur kai antenna jaisi diversity gehre fade se ladti hai.]]</p>
+<div class="ex ana"><h4>[[Comparison: ripples in a tub ~~ Misaal: tub ki lehren]]</h4><p>[[Ripples bouncing off the walls make spots that heave and spots that stay still. ~~ Deewaar se takrati lehren kahin oonchi, kahin shaant jagah banati hain.]]</p></div>
+{{Q:fade}}
+{{M:fade}}
+</section>
+<section id="ofdm">
+<h2>[[OFDM ~~ OFDM]]</h2>
+<p>[[OFDM splits a wide band into many narrow subcarriers spaced by 1 over the useful symbol time, so they are orthogonal. Each carries slow symbols, so the channel looks flat to it. A cyclic prefix, a copy of the symbol end placed in front and longer than the delay spread, removes ISI. It is computed with the FFT. Drawbacks: a high peak to average power ratio and sensitivity to frequency offset. ~~ OFDM chaude band ko kai patle subcarriers mein baant-ta hai, 1 bata useful symbol time door, to orthogonal. Har ek dheeme symbols le jaata, to channel use sapaat lagta hai. Cyclic prefix, symbol ke ant ki copy aage, delay spread se lambi, ISI hatati hai. FFT se banta hai. Kami: uchch peak to average power aur frequency offset se nazuki.]]</p>
+<div class="demo" id="d-ofdm"><h4>[[OFDM numbers ~~ OFDM ke number]]</h4><p class="hint">[[Change spacing and prefix. ~~ Spacing aur prefix badlo.]]</p><div class="body"></div></div>
+{{M:ofdm}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[This course has no past papers on file, so these questions follow the syllabus. ~~ Is course ke purane paper uplabdh nahi, isliye sawaal syllabus par hain.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

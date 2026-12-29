@@ -1,0 +1,2 @@
+(()=>{let f=0;const o=el('div'),m=say();const draw=()=>{const a=50,b=55;o.replaceChildren(bars(['last year','this year'],[a,b],f));const shown=((b-f)/(a-f)).toFixed(2),real=(b/a).toFixed(2);m.textContent=L(`Axis from ${f}: the second bar looks ${shown} times the first. The real ratio is ${real}.`,`Axis ${f} se: doosri bar pehli ki ${shown} guna dikhti hai. Asli ratio ${real}.`)};
+  body('d-axis').append(slider('axis starts at',0,49,1,f,v=>String(v),v=>{f=v;draw()}),o,m);onLang(draw)})();

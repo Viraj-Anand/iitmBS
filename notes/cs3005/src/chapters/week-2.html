@@ -1,0 +1,52 @@
+<!-- Own text and examples. -->
+<section id="bases">
+<h2>[[Binary, hexadecimal and octal ~~ Binary, hexadecimal aur octal]]</h2>
+<p>[[Base conversion is the most asked topic of this week. A number in any base is a sum of digits times powers of the base. Binary <code>1101</code> is 8 + 4 + 0 + 1 = 13. ~~ Base conversion is week ka sabse zyada poochha jaane wala topic hai. Kisi bhi base ka number digits aur base ki powers ka jod hai. Binary <code>1101</code> = 8 + 4 + 0 + 1 = 13.]]</p>
+<p>[[To go from decimal to another base, divide by the base again and again and read the remainders <b>from bottom to top</b>. ~~ Decimal se doosre base mein jaane ke liye baar-baar base se bhaag do aur remainders <b>neeche se upar</b> padho.]]</p>
+<p>[[Hexadecimal uses 0 to 9 and then A to F for 10 to 15. One hex digit is exactly <b>4 bits</b>, and one octal digit is exactly 3 bits, so these conversions need no arithmetic. ~~ Hexadecimal mein 0 se 9, phir 10 se 15 ke liye A se F. Ek hex digit theek <b>4 bits</b> hai aur ek octal digit 3 bits, isliye ye conversion bina hisaab ke ho jaata hai.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua sawaal]]</h4><p>[[<code>0x2F</code> is 0010 1111 in binary. In decimal it is 2 × 16 + 15 = 47. In groups of three bits, 101 111, it is octal 57. ~~ <code>0x2F</code> binary mein 0010 1111 hai. Decimal mein 2 × 16 + 15 = 47. Teen-teen bits, 101 111, se octal 57.]]</p></div>
+<div class="demo" id="d-bits"><h4>[[Flip the bits ~~ Bits badlo]]</h4><p class="hint">[[Press bits on and off and read the same pattern in several ways. ~~ Bits on-off karo aur ek hi pattern ko kai tareeke se padho.]]</p><div class="body"></div></div>
+{{Q:hex}}
+{{M:base}}
+</section>
+
+<section id="signed">
+<h2>[[Negative numbers ~~ Negative numbers]]</h2>
+<p>[[With N bits there are 2^N patterns. <b>Unsigned</b> uses them for 0 to 2^N − 1. <b>Signed magnitude</b> uses the first bit as the sign, so it has two zeros and the range −(2^(N−1) − 1) to 2^(N−1) − 1. <b>Two's complement</b>, which computers use, gives the first bit the weight −2^(N−1) and has the range −2^(N−1) to 2^(N−1) − 1. ~~ N bits se 2^N patterns bante hain. <b>Unsigned</b> inhe 0 se 2^N − 1 ke liye leta hai. <b>Signed magnitude</b> pehle bit ko sign maanta hai, isliye do zero hote hain aur range −(2^(N−1) − 1) se 2^(N−1) − 1. <b>Two's complement</b>, jo computers use karte hain, pehle bit ko −2^(N−1) weight deta hai aur range −2^(N−1) se 2^(N−1) − 1.]]</p>
+<p>[[To write −x in two's complement: write x in binary, flip every bit, add 1. ~~ Two's complement mein −x likhne ke liye: x binary mein likho, har bit palto, 1 jodo.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua sawaal]]</h4><p>[[For −20 in 8 bits: 20 is 00010100, flipped 11101011, plus 1 gives 11101100. Check: −128 + 64 + 32 + 8 + 4 = −20. ~~ 8 bits mein −20: 20 = 00010100, palta 11101011, plus 1 = 11101100. Jaanch: −128 + 64 + 32 + 8 + 4 = −20.]]</p></div>
+{{Q:twos}}
+{{M:signed}}
+</section>
+
+<section id="minbits">
+<h2>[[How many bits are needed ~~ Kitne bits chahiye]]</h2>
+<p>[[To give each of K different things its own pattern you need the smallest n with 2^n ≥ K. The things may be instructions, letters or numbers. For a range, first <b>count</b> the values: −6 to 7 has 14 values, so 4 bits. ~~ K alag cheezon ko alag pattern dene ke liye sabse chhota n chahiye jisme 2^n ≥ K ho. Cheezein instructions, letters ya numbers ho sakti hain. Range mein pehle values <b>gino</b>: −6 se 7 tak 14 values, yaani 4 bits.]]</p>
+<div class="demo" id="d-need"><h4>[[Bits for a set of things ~~ Cheezon ke liye bits]]</h4><p class="hint">[[Move the slider and watch when one more bit becomes necessary. ~~ Slider hilao aur dekho kab ek aur bit zaroori hota hai.]]</p><div class="body"></div></div>
+{{M:count}}
+</section>
+
+<section id="chars">
+<h2>[[Characters as numbers ~~ Characters yaani numbers]]</h2>
+<p>[[A computer stores only numbers, so each character has a code. <b>ASCII</b> is a 7-bit code with 128 characters, where <code>'A'</code> is 65, <code>'a'</code> is 97 and <code>'0'</code> is 48. <b>Unicode</b> covers the writing systems of the world, and UTF-8 is its common encoding, which uses 1 to 4 bytes and keeps ASCII text unchanged. ~~ Computer sirf numbers rakhta hai, isliye har character ka ek code hai. <b>ASCII</b> 7-bit code hai jisme 128 characters hain: <code>'A'</code> = 65, <code>'a'</code> = 97, <code>'0'</code> = 48. <b>Unicode</b> duniya ki lipiyon ko cover karta hai, aur UTF-8 uska aam encoding hai jo 1 se 4 bytes leta hai aur ASCII text ko waisa hi rakhta hai.]]</p>
+</section>
+
+<section id="compile">
+<h2>[[From source to machine ~~ Source se machine tak]]</h2>
+<p>[[An instruction is also stored as bits: one part says what to do (the opcode) and the rest says on what. A <b>compiler</b> translates C into these machine instructions: preprocessing, compiling to assembly, assembling to object code, and linking. The <b>operating system</b> then loads the program and shares the processor, memory and devices between programs. ~~ Instruction bhi bits mein hi store hota hai: ek hissa batata hai kya karna hai (opcode), baaki batata hai kis par. <b>Compiler</b> C ko machine instructions mein badalta hai: preprocessing, assembly mein compile, object code mein assemble, aur linking. <b>Operating system</b> phir program load karta hai aur processor, memory aur devices programs mein baantta hai.]]</p>
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[converting between binary, hex, octal and decimal, two's complement and its range, the minimum number of bits, and ASCII codes. ~~ binary, hex, octal, decimal conversion, two's complement aur uski range, minimum bits, aur ASCII codes.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

@@ -1,0 +1,45 @@
+<section id="tables">
+<h2>Data as tables</h2>
+<p>[[Cards of the same kind can be written as a table: one row per card, one column per field. A column with a different value in every row, such as SeqNo, identifies the record. Multiple items on one bill can be kept as a second table that refers back by that number. ~~ Ek jaise cards ko table mein likh sakte hain: har card ek row, har field ek column. Jis column mein har row ki value alag ho, jaise SeqNo, wo record ki pehchaan hai. Ek bill ke kai items doosri table mein usi number se jode ja sakte hain.]]</p>
+<p>[[<b>Hypothesis testing</b> means stating a claim about the data, such as "girls score higher in Maths than boys", then computing the numbers that would show it true or false. ~~ <b>Hypothesis testing</b> matlab data ke baare mein daawa karna, jaise "Maths mein ladkiyon ke marks ladkon se zyada", phir wo numbers nikaalna jo use sahi ya galat dikhayein.]]</p>
+{{Q:hypo}}
+{{M:tables}}
+</section>
+<section id="passes">
+<h2>Two pass problems</h2>
+<p>[["How many students scored above the class average?" cannot be done in one pass, because the average is unknown until all cards are read. Pass 1 finds the average. Pass 2 counts. Remember that the cards are now in the seen pile, so read from Table 2 or move them back first. ~~ "Class average se upar kitne students?" ek pass mein nahi hota, kyunki saare card padhne tak average pata nahi. Pass 1 average nikaalta hai, pass 2 ginta hai. Yaad rakho, cards ab dekhe hue dher mein hain, to Table 2 se padho ya pehle wapas le jao.]]</p>
+<div class="ex ana"><h4>[[Comparison: grading on a curve ~~ Misaal: relative grading]]</h4><p>[[A teacher first finds the class average, then goes through the sheets again to mark who is above it. ~~ Teacher pehle class average nikaalta hai, phir copies dobara dekh kar likhta hai ki kaun usse upar hai.]]</p></div>
+<div class="demo" id="d-two"><h4>[[Above the average ~~ Average se upar]]</h4><p class="hint">[[Step through both passes. ~~ Dono pass step by step chalao.]]</p><div class="body"></div></div>
+{{Q:passes}}
+{{M:passes}}
+</section>
+<section id="procedure">
+<h2>Procedures</h2>
+<p>[[A <b>procedure</b> is a named block of steps. <b>Parameters</b> receive the values you send in, and <code>return</code> sends one result back to the line that called it. Variables inside belong to that call only. Write once, call many times. ~~ <b>Procedure</b> steps ka naam wala block hai. <b>Parameters</b> bheji hui values lete hain, aur <code>return</code> ek natija bulane wali line ko lauta deta hai. Andar ke variables sirf usi call ke hain. Ek baar likho, baar baar bulao.]]</p>
+<pre class="scroll" tabindex="0">Procedure Total(subject)
+    s = 0
+    while (Table 1 has more rows) {
+        Read the first row X in Table 1
+        s = s + X.subject
+        Move X to Table 2
+    }
+    return(s)
+End Total</pre>
+<p>[[<code>return</code> ends the procedure at once, so a return inside a loop can stop it early. If a procedure moves rows, the next call finds Table 1 empty unless the rows are restored. ~~ <code>return</code> procedure ko usi waqt khatam kar deta hai, isliye loop ke andar return use jaldi rok sakta hai. Procedure rows hataaye to agli call ko Table 1 khaali milegi jab tak rows wapas na hon.]]</p>
+<div class="demo" id="d-proc"><h4>[[Call a procedure ~~ Procedure bulao]]</h4><p class="hint">[[Watch the parameter and the returned value. ~~ Parameter aur lautne wali value dekho.]]</p><div class="body"></div></div>
+{{Q:ret}}
+{{M:procedure}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[what a procedure returns or computes, far the most; then conclusions from a multi step table analysis. ~~ sabse zyada procedure kya return ya compute karti hai; phir kai step wale table analysis ka natija.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

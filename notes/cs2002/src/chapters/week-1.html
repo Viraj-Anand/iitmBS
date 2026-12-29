@@ -1,0 +1,69 @@
+<section id="python">
+<h2>[[Python recap: names, lists and functions ~~ Python dobara: names, lists aur functions]]</h2>
+<p>[[A Python name is a label stuck on a value, not a box holding it. <b>int, float, bool, str and tuple</b> are immutable: they never change, a new value is made instead. <b>list, dict and set</b> are mutable: they can change in place. ~~ Python ka naam value par chipka label hai, dabba nahi. <b>int, float, bool, str, tuple</b> immutable hain: badalte nahi, nayi value banti hai. <b>list, dict, set</b> mutable hain: apni jagah badal sakte hain.]]</p>
+<div class="ex"><h4>[[Slices and comprehensions ~~ Slice aur comprehension]]</h4><pre><code>L = [10, 20, 30, 40, 50]
+L[1:4]        # 20, 30, 40  (stops before 4)
+L[::-1]       # reversed copy
+S = [x*x for x in range(6) if x % 2 == 0]   # 0, 4, 16</code></pre></div>
+<p>[[A function gets the same object the caller holds. Changing that object (append, L[0] = 9) is seen outside. Assigning the name again (L = L + x) only moves the local label. ~~ Function ko wahi object milta hai jo caller ke paas hai. Object badlo (append, L[0] = 9) to bahar dikhega. Naam dobara assign karo (L = L + x) to sirf local label hilta hai.]]</p>
+{{M:names}}
+{{Q:fn}}
+</section>
+
+<section id="copy">
+<h2>[[Aliases and copies ~~ Alias aur copy]]</h2>
+<p>[[Think of a shared online document against a photocopy. <code>B = A</code> shares the document. <code>B = A[:]</code> or <code>A.copy()</code> makes a photocopy, but only of the top page: inner lists are still shared (a shallow copy). <code>copy.deepcopy</code> copies everything. ~~ Shared online document banaam photocopy. <code>B = A</code> mein document wahi hai. <code>B = A[:]</code> ya <code>A.copy()</code> photocopy hai, par sirf upar wale page ki: andar ki lists abhi bhi shared (shallow copy). <code>copy.deepcopy</code> sab kuch copy karta hai.]]</p>
+<div class="demo" id="d-alias"><h4>[[Who else changes? ~~ Aur kaun badalta hai?]]</h4><div class="body"></div></div>
+<p>[[The classic trap: <code>M = [ [0]*3 ]*3</code> makes three references to one row. Write <code>[ [0]*3 for i in range(3) ]</code> instead. A default argument such as <code>def f(x, L=[])</code> is created once and kept between calls. ~~ Mashhoor phanda: <code>[ [0]*3 ]*3</code> ek hi row ke teen reference banata hai. <code>[ [0]*3 for i in range(3) ]</code> likho. <code>def f(x, L=[])</code> ki default list ek hi baar banti hai aur calls ke beech bachi rehti hai.]]</p>
+{{Q:shallow}}
+</section>
+
+<section id="errors">
+<h2>Exception handling</h2>
+<p>[[Run the risky line inside <code>try</code>. A matching <code>except</code> catches the error, <code>else</code> runs when nothing went wrong, and <code>finally</code> runs either way. ~~ Risky line <code>try</code> mein. Match karne wala <code>except</code> error pakadta hai, <code>else</code> tab chalta hai jab koi error nahi, <code>finally</code> har haal mein.]]</p>
+<pre><code>try:
+    share = total / people
+except ZeroDivisionError:
+    share = 0
+else:
+    print("ok")
+finally:
+    print("done")</code></pre>
+<p>[[Common names: IndexError (bad position), KeyError (missing key), ValueError (bad value), TypeError (wrong kind), NameError (unknown name). An error not caught inside a function travels up to the caller. ~~ Aam naam: IndexError (galat position), KeyError (key nahi), ValueError (galat value), TypeError (galat type), NameError (anjaan naam). Function mein na pakda error caller tak jaata hai.]]</p>
+{{Q:exc}}
+</section>
+
+<section id="oop">
+<h2>[[Classes and objects ~~ Classes aur objects]]</h2>
+<p>[[A class is a blueprint, an object is one house built from it. <code>__init__</code> sets up the object, <code>self</code> is that object, and <code>__str__</code> says how to print it. A data structure is a class that hides its storage and offers operations. ~~ Class naksha hai, object us se bana ghar. <code>__init__</code> object taiyaar karta hai, <code>self</code> wahi object hai, <code>__str__</code> batata hai print kaise ho. Data structure aisi class hai jo storage chhupati hai aur operations deti hai.]]</p>
+<pre><code>class Point:
+    def __init__(self, x=0, y=0):
+        self.x, self.y = x, y
+    def odistance(self):
+        return (self.x**2 + self.y**2) ** 0.5</code></pre>
+{{Q:cls}}
+</section>
+
+<section id="efficiency">
+<h2>[[Same answer, different effort ~~ Jawab wahi, mehnat alag]]</h2>
+<p>[[To test whether n is prime you can try every number below n, or stop at $\sqrt{n}$, because divisors come in pairs and one of each pair is at most $\sqrt{n}$. For gcd(a, b), checking every number up to min(a, b) is slow. <b>Euclid</b> replaces (a, b) with (b, a mod b) until b is 0. ~~ n prime hai ya nahi, n se chhoti har sankhya try karo, ya $\sqrt{n}$ par ruk jao, kyunki divisor jodi mein aate hain aur har jodi mein ek $\sqrt{n}$ tak hota hai. gcd(a, b) ke liye min(a, b) tak sab check karna dheema hai. <b>Euclid</b> (a, b) ko (b, a mod b) se badalta hai jab tak b 0 na ho.]]</p>
+<div class="ex"><h4>[[Worked example: gcd(48, 18) ~~ Example: gcd(48, 18)]]</h4><p>(48, 18) → (18, 12) → (12, 6) → (6, 0). [[The answer is 6 after three remainders. ~~ Teen remainder ke baad jawab 6.]]</p></div>
+<div class="demo" id="d-gcd"><h4>[[Count the steps ~~ Kadam gino]]</h4><div class="body"></div></div>
+{{M:eff}}
+{{Q:prime}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: the output of code with lists and references, and how much work an implementation does. ~~ Aksar poocha jaata hai: lists aur references wale code ka output, aur kisi implementation ka kaam.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+<p class="pyq"><a href="../../../practice/session/?paper=week-cs2002-1">[[Practise the past questions of week 1 ~~ Week 1 ke past questions karo]]</a></p>
+</section>

@@ -1,0 +1,52 @@
+<section id="stream">
+<h2>Streaming against batch</h2>
+<p>[[Batch works on data that is complete and fixed. Streaming works on data that keeps arriving, so it can never assume it has seen everything. Batch usually has high latency, streaming aims at seconds or less. Both can handle very large data, and both can work on groups of records. ~~ Batch poore, ruke hue data par chalta hai. Streaming lagataar aate data par, isliye ye nahi maan sakta ki sab dekh liya. Batch ki latency aam taur par zyada, streaming seconds ya usse kam ka lakshya rakhta hai. Dono bahut bada data sambhal sakte hain aur dono records ke group par kaam kar sakte hain.]]</p>
+<div class="ex ana"><h4>[[Comparison: a tank and a river ~~ Misaal: tank aur nadi]]</h4><p>[[Batch measures the water in a tank that has stopped filling. Streaming measures a river while it flows, so it speaks about the last minute or the last hour. ~~ Batch bhar chuke tank ka paani naapta hai. Streaming behti nadi naapta hai, isliye pichhle minute ya ghante ki baat karta hai.]]</p></div>
+<p>[[A streaming application needs: a persistent store that can replay messages, processing that splits across machines, and cloud-native behaviour (resilient, manageable, observable). ~~ Streaming application ko chahiye: messages replay karne wala persistent store, machines mein bat sakne wali processing, aur cloud-native bartaav (resilient, manageable, observable).]]</p>
+{{M:stream}}
+{{Q:stream}}
+</section>
+
+<section id="pubsub">
+<h2>Publish and subscribe</h2>
+<p>[[Publishers send messages to a topic. Each subscription to the topic gets its own copy of every message. Subscribers that share one subscription split the messages among themselves. Publishers need not know who reads. ~~ Publishers messages topic par bhejte hain. Topic ki har subscription ko har message ki apni copy milti hai. Ek hi subscription share karne wale subscribers messages aapas mein baant lete hain. Publisher ko jaanna zaroori nahi kaun padhta hai.]]</p>
+<div class="ex ana"><h4>[[Comparison: newspapers ~~ Misaal: akhbaar]]</h4><p>[[Every household with its own subscription gets the full paper. Three flatmates sharing one copy each read different pages. ~~ Apni subscription wale har ghar ko poora akhbaar. Ek copy baantne wale teen flatmates alag-alag panne padhte hain.]]</p></div>
+<div class="demo" id="d-pubsub"><h4>[[Who gets the message? ~~ Message kise milega?]]</h4><div class="body"></div></div>
+{{M:pubsub}}
+{{Q:pubsub}}
+</section>
+
+<section id="delivery">
+<h2>Push and pull</h2>
+<p>[[In pull delivery the subscriber asks the server for messages, and it can fetch many at once, which gives high throughput and control of the rate. In push delivery the server calls the subscriber's address. A message is delivered again until it is acknowledged, so handlers should cope with repeats. ~~ Pull mein subscriber server se messages maangta hai aur ek saath kai le sakta hai, isse throughput aur raftaar par control milta hai. Push mein server subscriber ke address par call karta hai. Acknowledge hone tak message dobara aata hai, isliye handler ko dohraav sehna chahiye.]]</p>
+{{M:delivery}}
+{{Q:delivery}}
+</section>
+
+<section id="practice">
+<h2>Best practices</h2>
+<p>[[Use a message store that supports replay, so nothing is lost. Use checkpoints where accuracy matters. Make steps idempotent. Scale dynamically: add partitions or workers when the volume rises and release them when it falls, which keeps utilisation high. ~~ Replay wala message store lo taaki kuch na khoye. Accuracy zaroori ho to checkpoint lo. Steps idempotent rakho. Dynamic scaling karo: volume badhe to partitions ya workers jodo, ghate to chhodo, utilisation accha rehta hai.]]</p>
+<p>[[The hot potato rule: in the first stage of a stream do as little as possible and pass the record on quickly; heavy work happens later, where it cannot block intake. ~~ Hot potato rule: stream ke pehle stage mein kam se kam kaam karo aur record jaldi aage do; bhaari kaam baad mein, jahan intake na ruke.]]</p>
+<div class="demo" id="d-window"><h4>[[Put events in windows ~~ Events ko windows mein daalo]]</h4><div class="body"></div></div>
+{{M:practice}}
+</section>
+
+<section id="beam">
+<h2>Dataflow and Beam</h2>
+<p>[[Apache Beam is a programming model that writes one pipeline for batch and streaming, with windows and triggers. Dataflow is the managed Google service that runs it and autoscales. ~~ Apache Beam ek programming model hai jisme batch aur streaming ke liye ek hi pipeline, windows aur triggers ke saath. Dataflow Google ki managed service hai jo use chalati aur autoscale karti hai.]]</p>
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[which subscriptions receive a message, push against pull, streaming against batch and best practices for streaming ~~ message kis subscription ko milta hai, push banaam pull, streaming banaam batch aur streaming ki best practices]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

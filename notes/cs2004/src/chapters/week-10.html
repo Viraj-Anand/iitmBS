@@ -1,0 +1,56 @@
+<!-- Own text and examples. -->
+<section id="convexopt">
+<h2>[[Convex optimisation problems ~~ Convex optimisation problems]]</h2>
+<p>[[A problem is convex when we minimise a convex function over a convex set. Then every local minimum is global, and the set of all minimisers is itself convex. ~~ Convex set par convex function minimise karna convex problem hai. Tab har local minimum global hota hai, aur saare minimisers ka set bhi convex hota hai.]]</p>
+<div class="key">$$\min f(x)\quad\text{subject to}\quad g_i(x)\le0,\; h_j(x)=0$$</div>
+<p>[[It is convex when $f$ and every $g_i$ are convex and every $h_j$ is linear. A strictly convex objective has at most one minimiser. ~~ $f$ aur har $g_i$ convex hon aur har $h_j$ linear ho to problem convex hai. Strictly convex objective ka zyada se zyada ek minimiser hota hai.]]</p>
+{{M:prop}}
+</section>
+
+<section id="duality">
+<h2>[[Primal and dual problems ~~ Primal aur dual problems]]</h2>
+<p>[[The Lagrangian adds each constraint to the objective with a price $u_i\ge0$. Minimising over $x$ gives the dual function, and the dual problem chooses the best prices. ~~ Lagrangian har constraint ko keemat $u_i\ge0$ ke saath objective mein jodta hai. $x$ par minimise karne se dual function milta hai, aur dual problem sabse achhi keemat chunti hai.]]</p>
+<div class="key">$$L(x,u,v)=f(x)+\sum u_ig_i(x)+\sum v_jh_j(x),\qquad d(u,v)=\min_xL$$</div>
+<p>[[Weak duality: the dual value never exceeds the primal value, always. Strong duality, where they are equal, holds for convex problems under a mild condition such as having a point strictly inside all constraints. The dual function is concave even if the primal is not convex. ~~ Weak duality: dual value kabhi primal value se badi nahi hoti. Strong duality, yaani dono barabar, convex problems mein halki shart par milti hai, jaise ek point jo saare constraints ke strictly andar ho. Primal convex na ho tab bhi dual function concave hota hai.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[Minimise $x^2$ with $x\ge1$, written $1-x\le0$. $L=x^2+u(1-x)$ is smallest at $x=u/2$, so $d(u)=u-u^2/4$. This is largest at $u=2$ with value 1, matching the primal. ~~ $x\ge1$, yaani $1-x\le0$, ke saath $x^2$ minimise karo. $L=x^2+u(1-x)$, $x=u/2$ par sabse chhota, to $d(u)=u-u^2/4$. $u=2$ par sabse bada value 1, primal ke barabar.]]</p></div>
+{{Q:dual}}
+{{M:dual}}
+</section>
+
+<section id="kkt">
+<h2>[[KKT conditions ~~ KKT conditions]]</h2>
+<p>[[The Karush Kuhn Tucker conditions are the checklist an optimum must pass. For convex problems, passing it is also enough. ~~ Karush Kuhn Tucker conditions wo checklist hain jo optimum ko paas karni padti hai. Convex problems mein paas karna kaafi bhi hai.]]</p>
+<div class="scroll"><table><thead><tr><th>Condition</th><th>[[Meaning ~~ Matlab]]</th></tr></thead><tbody>
+<tr><td>$\nabla f+\sum u_i\nabla g_i+\sum v_j\nabla h_j=0$</td><td>[[stationarity: forces balance ~~ zor santulit]]</td></tr>
+<tr><td>$g_i(x)\le0,\;h_j(x)=0$</td><td>[[primal feasibility: rules obeyed ~~ niyam maane gaye]]</td></tr>
+<tr><td>$u_i\ge0$</td><td>[[dual feasibility: prices not negative ~~ keemat negative nahi]]</td></tr>
+<tr><td>$u_ig_i(x)=0$</td><td>[[complementary slackness: slack rule, zero price ~~ dheela niyam, keemat zero]]</td></tr>
+</tbody></table></div>
+<div class="ex ana"><h4>[[Comparison: a fence in a field ~~ Misaal: khet mein baad]]</h4><p>[[A ball rolls to the lowest spot. If that spot is inside the field, the fence pushes with zero force. If the ball rests against the fence, the fence pushes back, and never pulls. ~~ Gend sabse neeche ludhakti hai. Wo jagah khet ke andar ho to baad ka zor zero. Gend baad se tiki ho to baad dhakka deti hai, kheenchti kabhi nahi.]]</p></div>
+<div class="demo" id="d-kkt"><h4>[[When is the constraint active? ~~ Constraint kab active hai?]]</h4><p class="hint">[[Minimise a parabola to the right of a wall. Move both. ~~ Deewar ke daayen parabola minimise karo. Dono hilao.]]</p><div class="body"></div></div>
+{{Q:kkt}}
+{{M:kkt}}
+</section>
+
+<section id="lp">
+<h2>[[Linear programming ~~ Linear programming]]</h2>
+<p>[[A linear program has a linear objective and linear constraints. The allowed region is a polygon or its higher version, and if an optimum exists, one is at a corner. ~~ Linear program mein objective aur constraints dono linear hote hain. Allowed region polygon hota hai, aur optimum ho to ek corner par milta hai.]]</p>
+<div class="key">$$\max c^Tx\;\;\text{s.t.}\;Ax\le b,\,x\ge0\quad\longleftrightarrow\quad\min b^Ty\;\;\text{s.t.}\;A^Ty\ge c,\,y\ge0$$</div>
+<div class="demo" id="d-lp"><h4>[[Corners of a linear program ~~ Linear program ke corners]]</h4><p class="hint">[[Tilt the objective and watch the best corner change. ~~ Objective ko jhukao aur best corner badalte dekho.]]</p><div class="body"></div></div>
+{{M:lp}}
+</section>
+
+<section id="cheat">
+<h2>[[Cheat sheet ~~ Cheat sheet]]</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>[[Self-check ~~ Khud ko parkho]]</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[properties of convex optimisation and the KKT conditions, then primal and dual problems and linear programs. ~~ convex optimisation ke gun aur KKT conditions, phir primal dual aur linear programs.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">[[Start again with new numbers ~~ Naye numbers se phir shuru]]</button></div>
+</div>
+</section>

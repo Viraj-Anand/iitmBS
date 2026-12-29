@@ -1,0 +1,89 @@
+<section id="args">
+<h2>[[Script arguments ~~ Script ke arguments]]</h2>
+<p>[[<code>./add.sh 4 "two words"</code>: <code>&#36;0</code> is the script, <code>&#36;1</code>, <code>&#36;2</code> the arguments (<code>&#36;{10}</code> needs braces), <code>&#36;#</code> their count. <code>"&#36;@"</code> keeps each argument separate, <code>"&#36;*"</code> joins them into one word. <code>shift</code> drops &#36;1 and moves the rest down. <code>getopts</code> reads options such as -v, and <code>read name</code> takes input from stdin. ~~ <code>./add.sh 4 "two words"</code>: <code>&#36;0</code> script, <code>&#36;1</code>, <code>&#36;2</code> arguments (<code>&#36;{10}</code> mein braces), <code>&#36;#</code> ginti. <code>"&#36;@"</code> har argument alag rakhta hai, <code>"&#36;*"</code> sabko ek shabd banata hai. <code>shift</code> &#36;1 hata kar baaki upar karta hai. <code>getopts</code> -v jaise options padhta hai, <code>read name</code> stdin se input.]]</p>
+{{M:args}}
+{{Q:args}}
+</section>
+<section id="tests">
+<h2>[[Conditions ~~ Conditions]]</h2>
+<p>[[<code>if</code> looks at the <b>exit status</b> of a command: 0 is true. <code>[ ... ]</code> is the test command, so it needs spaces inside. <code>&#91;&#91; ... &#93;&#93;</code> is the safer bash form and allows patterns and =~ regex. <code>(( ... ))</code> is for arithmetic. ~~ <code>if</code> command ka <b>exit status</b> dekhta hai: 0 matlab sach. <code>[ ... ]</code> test command hai, andar space zaroori. <code>&#91;&#91; ... &#93;&#93;</code> bash ka surakshit roop, pattern aur =~ regex bhi. <code>(( ... ))</code> arithmetic ke liye.]]</p>
+<pre><code>if [ "&#36;1" -gt 10 ]; then echo big
+elif [ "&#36;1" -eq 10 ]; then echo ten
+else echo small
+fi
+
+case "&#36;f" in
+  *.txt|*.md) echo text ;;
+  *)          echo other ;;
+esac</code></pre>
+<ul>
+<li>[[Numbers: -eq -ne -lt -le -gt -ge ~~ Numbers: -eq -ne -lt -le -gt -ge]]</li>
+<li>[[Strings: = != -z (empty) -n (not empty) ~~ Strings: = != -z (khaali) -n (bhara)]]</li>
+<li>[[Files: -e exists, -f file, -d directory, -r -w -x, -s not empty ~~ Files: -e hai, -f file, -d directory, -r -w -x, -s khaali nahi]]</li>
+</ul>
+<p>[[<b>Worked example.</b> <code>[ 10 -gt 9 ]</code> is true as numbers. <code>&#91;&#91; 10 &gt; 9 &#93;&#93;</code> is false, because &gt; there compares text and "1" sorts before "9". ~~ <b>Hal kiya udaharan.</b> <code>[ 10 -gt 9 ]</code> numbers mein sach. <code>&#91;&#91; 10 &gt; 9 &#93;&#93;</code> jhooth, kyunki wahan &gt; text compare karta hai aur "1" "9" se pehle aata hai.]]</p>
+{{M:test}}
+{{Q:test}}
+</section>
+<section id="loops">
+<h2>[[Loops ~~ Loops]]</h2>
+<pre><code>for x in a b c; do echo "&#36;x"; done
+for i in {1..5}; do ...; done
+for ((i=0; i&lt;3; i++)); do ...; done
+while read -r line; do echo "&#36;line"; done &lt; file
+until ping -c1 host; do sleep 5; done</code></pre>
+<p>[[<code>while</code> runs while the test succeeds, <code>until</code> runs while it fails. <code>break</code> leaves the loop, <code>continue</code> jumps to the next round, <code>break 2</code> leaves two loops. A loop fed by a pipe runs in a subshell, so variables changed inside are lost. ~~ <code>while</code> test safal rehne tak, <code>until</code> fail rehne tak. <code>break</code> loop se bahar, <code>continue</code> agle round par, <code>break 2</code> do loop se bahar. Pipe se chalne wala loop subshell mein hota hai, andar ke badlaav kho jaate hain.]]</p>
+<div class="ex ana"><h4>[[Comparison: a queue at a counter ~~ Misaal: counter ki line]]</h4><p>[[for serves each person in a list. while keeps serving as long as someone is waiting. ~~ for list ke har vyakti ko. while jab tak koi intezaar mein hai.]]</p></div>
+<div class="demo" id="d-loop"><h4>[[Step through a loop ~~ Loop kadam-kadam]]</h4><div class="body"></div></div>
+{{M:loop}}
+{{Q:loop}}
+</section>
+<section id="funcs">
+<h2>[[Functions ~~ Functions]]</h2>
+<pre><code>square() {
+  local n=&#36;1
+  echo &#36;((n * n))
+}
+r=&#36;(square 7)   # r is 49</code></pre>
+<p>[[A function gets its own &#36;1, &#36;2 and &#36;#. It gives back data with <b>echo</b> (captured by &#36;( )). <code>return</code> sets only a status from 0 to 255. Variables are global unless declared <code>local</code>. ~~ Function ke apne &#36;1, &#36;2, &#36;# hote hain. Data <b>echo</b> se wapas (&#36;( ) pakadta hai). <code>return</code> sirf 0 se 255 status deta hai. <code>local</code> na ho to variable global.]]</p>
+{{M:func}}
+{{Q:func}}
+</section>
+<section id="strings">
+<h2>[[Strings and arrays ~~ Strings aur arrays]]</h2>
+<pre><code>s=report.tar.gz
+&#36;{#s}        # 13
+&#36;{s:0:6}     # report
+&#36;{s#*.}      # tar.gz    [[shortest front match removed ~~ aage se chhota match hataya]]
+&#36;{s##*.}     # gz        [[longest ~~ sabse lamba]]
+&#36;{s%.*}      # report.tar
+&#36;{s%%.*}     # report
+&#36;{s/a/A}     # [[first a replaced, // replaces all ~~ pehla a, // se saare]]
+&#36;{v:-none}   # [[none if v is unset or empty ~~ v khaali ho to none]]
+a=(red green blue); &#36;{a[1]} is green; &#36;{#a[@]} is 3
+declare -A m; m[apple]=3   # [[associative array ~~ associative array]]</code></pre>
+<p>[[Memory trick: # is left of &#36; on the keyboard and trims the left; % is right and trims the right. ~~ Yaad karne ka tareeka: keyboard par # &#36; ke baayein hai, baayein se kaatta hai; % daayein hai, daayein se.]]</p>
+{{M:str}}
+{{Q:str}}
+</section>
+<section id="cron">
+<h2>[[Scheduled tasks: cron and at ~~ Tay waqt par kaam: cron aur at]]</h2>
+<p>[[<code>crontab -e</code> edits your jobs, <code>-l</code> lists, <code>-r</code> removes all. A line has five time fields then the command: <b>minute, hour, day of month, month, day of week</b> (0 is Sunday). <code>*</code> every, <code>*/15</code> every 15, <code>1-5</code> a range, <code>1,15</code> a list. Cron has a small PATH, so use full paths. <code>at</code> runs a job once. System jobs live in <code>/etc/crontab</code> (with an extra user field) and /etc/cron.daily. ~~ <code>crontab -e</code> se jobs badlo, <code>-l</code> list, <code>-r</code> sab hatao. Line mein paanch time field phir command: <b>minute, ghanta, mahine ka din, mahina, hafte ka din</b> (0 Sunday). <code>*</code> har, <code>*/15</code> har 15, <code>1-5</code> range, <code>1,15</code> list. Cron ka PATH chhota hota hai, poore path do. <code>at</code> ek baar chalata hai. System jobs <code>/etc/crontab</code> (user field ke saath) aur /etc/cron.daily mein.]]</p>
+<div class="demo" id="d-cron"><h4>[[When does it run? ~~ Kab chalega?]]</h4><div class="body"></div></div>
+{{M:cron}}
+{{Q:cron}}
+<p class="pyq"><a href="../../../practice/session/?paper=week-se2001-7">[[Practise past questions on conditions, loops and functions ~~ Conditions, loops, functions ke past questions]]</a> · <a href="../../../practice/session/?paper=week-se2001-8">[[on cron ~~ cron par]]</a></p>
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: trace a loop and give its output (the most asked topic of the course), if and case tests, then arguments, functions and cron lines. ~~ Aksar poocha jaata hai: loop trace karke output (course ka sabse zyada poocha topic), if aur case tests, phir arguments, functions aur cron lines.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

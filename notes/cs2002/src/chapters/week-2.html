@@ -1,0 +1,68 @@
+<section id="analysis">
+<h2>[[Big O, Ω and Θ ~~ Big O, Ω aur Θ]]</h2>
+<p>[[We count basic steps as a function of the input size n, usually in the <b>worst case</b>. $f(n) = O(g(n))$ means that from some point on, f is at most a constant times g: an <b>upper</b> bound. $\Omega$ is the matching <b>lower</b> bound, and $\Theta$ means both. ~~ Hum input size n ke hisaab se basic steps ginte hain, aam taur par <b>worst case</b> mein. $f(n) = O(g(n))$ matlab kisi point ke baad f, g ke constant guna se bada nahi: <b>upper</b> bound. $\Omega$ <b>lower</b> bound hai, aur $\Theta$ dono.]]</p>
+<p>[[Think of travel time: walking, cycling and flying differ so much that the exact shoe or cycle does not matter. So we drop constants and smaller terms: $3n^2 + 50n$ is $\Theta(n^2)$. ~~ Safar ka waqt socho: paidal, cycle aur plane itne alag hain ki joote ka brand matter nahi karta. Isliye constant aur chhote term chhod dete hain: $3n^2 + 50n$, $\Theta(n^2)$ hai.]]</p>
+<div class="scroll"><table><thead><tr><th>[[Slow growth first ~~ Dheemi growth pehle]]</th></tr></thead><tbody><tr><td>$1 \ll \log n \ll \sqrt{n} \ll n \ll n\log n \ll n^2 \ll n^3 \ll 2^n \ll n!$</td></tr></tbody></table></div>
+<p>[[Rules: for parts run one after another, the larger one wins, $O(\max(g_1, g_2))$. For nested loops, multiply. $\log_2 n$ and $\log_{10} n$ differ only by a constant, and $\log(n!)$ is $\Theta(n\log n)$. ~~ Niyam: ek ke baad ek chalne wale hisso mein bada jeetta hai, $O(\max(g_1, g_2))$. Nested loops mein guna. $\log_2 n$ aur $\log_{10} n$ mein sirf constant ka fark, aur $\log(n!)$, $\Theta(n\log n)$ hai.]]</p>
+<div class="demo" id="d-growth"><h4>[[Which grows faster? ~~ Kaun tez badhta hai?]]</h4><div class="body"></div></div>
+{{M:bigo}}
+{{Q:order}}
+</section>
+
+<section id="search">
+<h2>[[Linear and binary search ~~ Linear aur binary search]]</h2>
+<p>[[Linear search looks at every item: $O(n)$. If the list is <b>sorted</b>, binary search looks at the middle and throws away half each time, like finding a word in a dictionary: $O(\log n)$. ~~ Linear search har item dekhta hai: $O(n)$. List <b>sorted</b> ho to binary search beech dekh kar har baar aadha phenk deta hai, dictionary mein shabd dhoondne jaisa: $O(\log n)$.]]</p>
+<div class="demo" id="d-bin"><h4>[[Step through binary search ~~ Binary search kadam kadam]]</h4><div class="body"></div></div>
+{{Q:binary}}
+</section>
+
+<section id="selection">
+<h2>Selection sort</h2>
+<p>[[Find the smallest item and swap it to the front, then repeat on the rest. After k rounds the first k items are final. It always does $n(n-1)/2$ comparisons, even on sorted input. ~~ Sabse chhota item dhoondo, aage swap karo, baaki par dohrao. k rounds ke baad pehle k items pakke. Sorted input par bhi hamesha $n(n-1)/2$ comparisons.]]</p>
+</section>
+
+<section id="insertion">
+<h2>Insertion sort</h2>
+<p>[[Like arranging cards in your hand: take the next card and slide it left to its place. Sorted input needs only $n-1$ comparisons, reverse sorted input needs $n(n-1)/2$. So it is $O(n^2)$ in the worst case and very good on nearly sorted data. ~~ Haath ke taash jamane jaisa: agla patta lo aur baayein khiska kar jagah par rakho. Sorted input par sirf $n-1$ comparisons, ulte sorted par $n(n-1)/2$. Worst case $O(n^2)$, par lagbhag sorted data par bahut achha.]]</p>
+<div class="demo" id="d-sort"><h4>[[Watch a sort ~~ Sort dekho]]</h4><div class="body"></div></div>
+{{M:quad}}
+{{Q:insert}}
+</section>
+
+<section id="merge">
+<h2>Merge sort</h2>
+<p>[[Split the list in half, sort each half the same way, then <b>merge</b>: compare the two front items and take the smaller. Merging lists of sizes m and n takes at most $m+n-1$ comparisons. ~~ List aadhi karo, har aadhe ko isi tarah sort karo, phir <b>merge</b>: dono ke aage wale item compare karo aur chhota lo. m aur n size ki lists merge karne mein zyada se zyada $m+n-1$ comparisons.]]</p>
+<p>[[There are about $\log_2 n$ levels and each level costs $O(n)$, so merge sort is $O(n\log n)$ in every case. The price: it needs extra space $O(n)$. ~~ Lagbhag $\log_2 n$ levels hain aur har level $O(n)$, to merge sort har haal mein $O(n\log n)$. Keemat: $O(n)$ extra jagah.]]</p>
+{{M:merge}}
+{{Q:mergeq}}
+</section>
+
+<section id="recurrence">
+<h2>[[Reading the cost of code ~~ Code ki cost padhna]]</h2>
+<p>[[A recursive method gives a <b>recurrence</b>. Unroll it until the base case. ~~ Recursive method se <b>recurrence</b> banta hai. Base case tak kholo.]]</p>
+<div class="scroll"><table><thead><tr><th>Recurrence</th><th>[[Solution ~~ Hal]]</th><th>[[Example ~~ Misaal]]</th></tr></thead><tbody>
+<tr><td>T(n) = T(n−1) + 1</td><td>Θ(n)</td><td>[[linear recursion ~~ linear recursion]]</td></tr>
+<tr><td>T(n) = T(n−1) + n</td><td>Θ(n²)</td><td>[[insertion, selection ~~ insertion, selection]]</td></tr>
+<tr><td>T(n) = T(n/2) + 1</td><td>Θ(log n)</td><td>binary search</td></tr>
+<tr><td>T(n) = 2T(n/2) + n</td><td>Θ(n log n)</td><td>merge sort</td></tr>
+<tr><td>T(n) = 2T(n/2) + 1</td><td>Θ(n)</td><td>[[visit every node ~~ har node dekho]]</td></tr>
+</tbody></table></div>
+<p>[[For loops, ask how often the inner line runs. A loop whose counter doubles runs about $\log_2 n$ times. ~~ Loops mein poochho andar wali line kitni baar chalti hai. Counter double karne wala loop lagbhag $\log_2 n$ baar chalta hai.]]</p>
+{{M:rec}}
+{{Q:loop}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: comparing growth of functions, insertion sort, searching, the cost of code, selection sort and merging. ~~ Aksar: functions ki growth ki tulna, insertion sort, searching, code ki cost, selection sort aur merging.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+<p class="pyq"><a href="../../../practice/session/?paper=week-cs2002-2">[[Practise the past questions of week 2 ~~ Week 2 ke past questions karo]]</a></p>
+</section>

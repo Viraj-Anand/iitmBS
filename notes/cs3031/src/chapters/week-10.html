@@ -1,0 +1,40 @@
+<!-- Own text and examples. -->
+<section id="control">
+<h2>[[Control words ~~ Control words]]</h2>
+<p>[[This is the most asked topic of the week. The datapath has registers, an ALU and buses. A <b>control word</b> is a row of bits that tells every part what to do in one clock cycle: which register drives the bus, which one loads, what the ALU does, whether memory is read or written. A field of $k$ bits can name $2^{k}$ things. ~~ Ye is week ka sabse zyada poochha jaane wala topic hai. Datapath mein registers, ALU aur buses hote hain. <b>Control word</b> bits ki line hai jo har hisse ko ek clock cycle mein kya karna hai batati hai: bus par kaun likhe, kaun load kare, ALU kya kare, memory read ho ya write. $k$ bits ka field $2^{k}$ cheezon ka naam le sakta hai.]]</p>
+<p>[[To read a control word, mark the fields from the format given in the question, then read each field. The number of registers depends on the width of the register field, not on the opcode. ~~ Control word padhne ke liye sawaal ke format se fields mark karo, phir har field padho. Registers ki ginti register field ki chaudai par nirbhar hai, opcode par nahi.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua sawaal]]</h4><p>[[64 registers and 8 ALU operations: each register field needs 6 bits and the operation field 3. With two sources and one destination the word needs 3 + 6 + 6 + 6 = 21 bits. ~~ 64 registers aur 8 ALU operations: har register field ko 6 bits, operation ko 3. Do source aur ek destination ho to 3 + 6 + 6 + 6 = 21 bits.]]</p></div>
+<div class="demo" id="d-word"><h4>[[Size an instruction ~~ Instruction ka size]]</h4><p class="hint">[[Change registers and operations. ~~ Registers aur operations badlo.]]</p><div class="body"></div></div>
+{{Q:fields}}
+{{M:control}}
+</section>
+
+<section id="bus">
+<h2>[[Register transfer and the bus ~~ Register transfer aur bus]]</h2>
+<p>[[A <b>bus</b> is a shared set of wires. In one transfer exactly <b>one</b> source puts its data on the bus (its Out bit is 1) and the destination loads it (its In bit is 1). Two sources at once would collide. $R_d \leftarrow R_s$ copies the source; the source keeps its value. ~~ <b>Bus</b> sabka saajha taar hai. Ek transfer mein theek <b>ek</b> source apna data bus par daalta hai (Out bit 1) aur destination load karta hai (In bit 1). Do source ek saath takrayenge. $R_d \leftarrow R_s$ copy karta hai; source ki value bani rehti hai.]]</p>
+<div class="ex ana"><h4>[[A shared mic ~~ Ek mic]]</h4><p>[[Only one person speaks into the mic at a time; anyone who needs to note it down may listen. ~~ Mic par ek hi bolta hai; jise likhna ho wo sun sakta hai.]]</p></div>
+<div class="demo" id="d-bus"><h4>[[Set the bus signals ~~ Bus signals set karo]]</h4><p class="hint">[[Turn on outputs and inputs. ~~ Out aur In on karo.]]</p><div class="body"></div></div>
+{{M:bus}}
+</section>
+
+<section id="isa">
+<h2>[[Instruction execution and the ISA ~~ Instruction execution aur ISA]]</h2>
+<p>[[The <b>instruction set architecture (ISA)</b> is what the programmer sees: instructions, registers, data types and addressing. An instruction runs in steps: <b>fetch</b> it from the address in the program counter, <b>decode</b> it, <b>execute</b> it and write the result back. <b>RISC</b> processors use simple instructions of fixed size that work on registers, with separate load and store. ~~ <b>ISA</b> wo hai jo programmer ko dikhta hai: instructions, registers, data types aur addressing. Instruction steps mein chalti hai: program counter wale address se <b>fetch</b>, <b>decode</b>, <b>execute</b> aur result wapas likhna. <b>RISC</b> processor saade, tay size wale instructions registers par chalata hai, load aur store alag.]]</p>
+{{Q:memory}}
+{{M:isa}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[reading a control word, how many registers or bits the fields allow, which signals a data transfer needs, and memory size. ~~ control word padhna, fields se kitne registers ya bits, data transfer ko kaunse signals, aur memory size.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

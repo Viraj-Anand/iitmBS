@@ -1,0 +1,37 @@
+<!-- Own text and examples. -->
+<section id="am">
+<h2>[[Conventional AM ~~ Aam AM]]</h2>
+<p>[[AM adds a constant to the message before multiplying, so the envelope follows the message and a diode detector can recover it. The modulation index μ must not exceed 1, or the envelope crosses zero and distorts. The price is power spent on the carrier, which carries no information. ~~ AM guna se pehle sandesh mein constant jodta hai, to envelope sandesh jaisa rehta hai aur diode detector se mil jaata hai. Modulation index μ 1 se bada nahi ho, warna envelope zero paar karke bigadta hai. Keemat: carrier par kharch power jisme jaankari nahi.]]</p>
+<div class="key">$$\mu=\frac{A_{max}-A_{min}}{A_{max}+A_{min}},\qquad \eta=\frac{\mu^2}{2+\mu^2}\ \ (\text{single tone})$$</div>
+<p>[[Even at full modulation only one third of the power is in the sidebands. ~~ Poore modulation par bhi sirf ek tihai power sidebands mein.]]</p>
+<div class="demo" id="d-am"><h4>[[See the envelope ~~ Envelope dekho]]</h4><p class="hint">[[Push μ beyond 1. ~~ μ ko 1 se aage le jao.]]</p><div class="body"></div></div>
+{{M:am}}
+</section>
+<section id="dsb">
+<h2>[[DSB-SC and coherent detection ~~ DSB-SC aur coherent detection]]</h2>
+<p>[[Double sideband suppressed carrier sends only m(t) cos 2πfct. No power is wasted, but the envelope is now the magnitude of m, so the receiver must multiply by a carrier of the same frequency and phase and low pass filter. A phase error φ scales the output by cos φ; at 90 degrees it vanishes. ~~ Double sideband suppressed carrier sirf m(t) cos 2πfct bhejta hai. Power barbaad nahi, par envelope ab m ka magnitude hai, to receiver ko usi frequency aur phase ke carrier se guna karke low pass filter karna padta hai. Phase galti φ output ko cos φ se ghatati hai; 90 degree par gayab.]]</p>
+<div class="key">$$\mathrm{LPF}\{m\cos\omega_ct\cdot 2\cos(\omega_ct+\varphi)\}=m(t)\cos\varphi$$</div>
+<div class="demo" id="d-coh"><h4>[[Phase error ~~ Phase ki galti]]</h4><p class="hint">[[Turn the receiver carrier. ~~ Receiver carrier ghumao.]]</p><div class="body"></div></div>
+{{M:coh}}
+</section>
+<section id="ssb">
+<h2>[[Single sideband and optical on off keying ~~ SSB aur optical on off keying]]</h2>
+<p>[[The two sidebands of a real message mirror each other, so one is enough. SSB uses bandwidth W instead of 2W, built with a sharp filter or with a Hilbert transformer (the phasing method). It needs a message with little content near zero, such as voice. ~~ Real sandesh ke dono sideband aaine jaise, to ek kaafi. SSB 2W ki jagah W bandwidth leta hai, tez filter ya Hilbert transformer (phasing method) se. Sandesh mein zero ke paas kam content ho, jaise aawaaz.]]</p>
+<p>[[On off keying switches a light source: light for 1, dark for 0. The photodiode responds to intensity, so detection is like an envelope detector and needs no carrier phase. It is the common choice for short optical links. ~~ On off keying light on off karta hai: 1 par roshni, 0 par andhera. Photodiode intensity dekhta hai, to envelope detector jaisa, carrier phase nahi chahiye. Chhote optical link mein yahi aam hai.]]</p>
+<div class="ex ana"><h4>[[Comparison: a torch signal ~~ Misaal: torch ka ishaara]]</h4><p>[[Flashing a torch across a field is on off keying: the watcher only asks whether light is there. ~~ Maidan ke paar torch chamkana yahi hai: dekhne wala bas poochta hai roshni hai ya nahi.]]</p></div>
+{{Q:bw}}
+{{M:ssb}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[This course has no past papers on file, so these questions follow the syllabus. ~~ Is course ke purane paper uplabdh nahi, isliye sawaal syllabus par hain.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

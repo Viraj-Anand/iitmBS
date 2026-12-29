@@ -1,0 +1,39 @@
+<section id="expectation">
+<h2>Expectation</h2>
+<p>[[The expected value is the average of the values, weighted by their probabilities. It is the long-run average, and need not be a value $X$ can take. ~~ Expected value, values ka probability se weighted average hai. Ye lambe samay ka average hai, aur zaruri nahi ki $X$ ye value le sake.]]</p>
+<div class="key">$$E[X]=\sum_x x\,p(x),\qquad E[g(X)]=\sum_x g(x)\,p(x)$$</div>
+<div class="ex ana"><h4>[[Comparison: the balance point ~~ Misaal: santulan bindu]]</h4><p>[[Put weights equal to the probabilities on a ruler at the values. The finger that balances it sits at the expectation. ~~ Scale par values ki jagah probability ke barabar wazan rakho. Jahan ungli par scale tik jaaye wahi expectation.]]</p></div>
+<div class="demo" id="d-game"><h4>[[Is the game fair? ~~ Game fair hai?]]</h4><p class="hint">[[Set the fee and the prizes. A fair game has expected gain 0. ~~ Fee aur inaam set karo. Fair game mein expected fayda 0.]]</p><div class="body"></div></div>
+{{Q:die}}
+{{M:expectation}}
+</section>
+<section id="linear">
+<h2>Rules of expectation</h2>
+<div class="key">$$E[aX+b]=aE[X]+b,\qquad E[X+Y]=E[X]+E[Y]$$</div>
+<p>[[The sum rule holds even when $X$ and $Y$ depend on each other. For independent variables only, $E[XY]=E[X]E[Y]$. In general $E[X^2]\ne(E[X])^2$. ~~ Sum rule tab bhi chalta hai jab $X$, $Y$ ek doosre par nirbhar hon. Sirf independent variables ke liye $E[XY]=E[X]E[Y]$. Aam taur par $E[X^2]\ne(E[X])^2$.]]</p>
+{{Q:linear}}
+{{M:linear}}
+</section>
+<section id="variance">
+<h2>Variance and standard deviation</h2>
+<p>[[Variance is the expected squared distance from the mean; the standard deviation is its square root. ~~ Variance mean se doori ke square ka expected value hai; standard deviation uska square root.]]</p>
+<div class="key">$$\operatorname{Var}(X)=E[(X-\mu)^2]=E[X^2]-\mu^2,\qquad \operatorname{Var}(aX+b)=a^2\operatorname{Var}(X)$$</div>
+<p>[[For <b>independent</b> $X$ and $Y$, $\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)$, and also $\operatorname{Var}(X-Y)$ is that same sum. ~~ <b>Independent</b> $X$, $Y$ ke liye $\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)$, aur $\operatorname{Var}(X-Y)$ bhi wahi jod.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[$X$ is 0 or 10 with probability one half each. $E[X]=5$, $E[X^2]=50$, variance $50-25=25$, standard deviation 5. ~~ $X$, 0 ya 10, aadhi-aadhi probability. $E[X]=5$, $E[X^2]=50$, variance $50-25=25$, SD 5.]]</p></div>
+<div class="demo" id="d-var"><h4>[[Same mean, different spread ~~ Same mean, alag failav]]</h4><p class="hint">[[Move the two values apart, keeping the middle fixed. ~~ Do values ko beech se door karo.]]</p><div class="body"></div></div>
+{{Q:varq}}
+{{M:variance}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[variance and standard deviation of a variable or of aX + b, far the most; then expected value. ~~ sabse zyada X ya aX + b ka variance aur standard deviation; phir expected value.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

@@ -1,0 +1,18 @@
+module.exports=({group,mcq,multiq,mc})=>{
+mc('indep','[[Changing how data is stored on disk without changing the tables that programs use is called ~~ Disk par storage badalna bina un tables ko badle jinhe programs use karte hain, kehlata hai]]',[
+ ['[[physical data independence ~~ physical data independence]]',1,'[[Right. ~~ Sahi.]]'],['[[logical data independence ~~ logical data independence]]',0,'[[That is about changing the logical schema. ~~ Wo logical schema badalne ki baat hai.]]'],['[[view abstraction ~~ view abstraction]]',0,'[[Views are the top level. ~~ Views sabse upar ka level hai.]]'],['[[atomicity ~~ atomicity]]',0,'[[Atomicity is about transactions. ~~ Atomicity transactions ki baat hai.]]']],
+ '[[Which level was changed? ~~ Kaunsa level badla?]]','[[The physical level changes and the logical level above it stays. ~~ Physical level badla aur upar ka logical level waisa hi raha.]]');
+mc('ddl','[[Which statement belongs to DDL? ~~ Kaunsa statement DDL hai?]]',[
+ ['CREATE TABLE',1,'[[Right, it defines structure. ~~ Sahi, ye structure banata hai.]]'],['SELECT',0,'[[SELECT reads rows: DML. ~~ SELECT rows padhta hai: DML.]]'],['INSERT',0,'[[INSERT adds rows: DML. ~~ INSERT rows jodta hai: DML.]]'],['UPDATE',0,'[[UPDATE changes rows: DML. ~~ UPDATE rows badalta hai: DML.]]']],
+ '[[Structure or rows? ~~ Structure ya rows?]]','[[CREATE, ALTER and DROP define structure. SELECT, INSERT, UPDATE and DELETE work on rows. ~~ CREATE, ALTER, DROP structure ke liye. SELECT, INSERT, UPDATE, DELETE rows ke liye.]]');
+group('[[Understand ~~ Samjho]]');
+mcq('Schema and instance','levels','[[A table gets 200 new rows today. What changed? ~~ Aaj table mein 200 nayi rows aayi. Kya badla?]]',[
+ ['[[the instance ~~ instance]]',1,'[[Right. ~~ Sahi.]]'],['[[the schema ~~ schema]]',0,'[[The columns are the same. ~~ Columns wahi hain.]]'],['[[both ~~ dono]]',0,'[[Adding rows does not touch the design. ~~ Rows jodne se design nahi badalta.]]'],['[[the data model ~~ data model]]',0,'[[It is still relational. ~~ Ab bhi relational hi hai.]]']],
+ '[[Design or content? ~~ Design ya content?]]','[[The instance is the content at one moment. ~~ Instance kisi pal ka content hai.]]');
+multiq('File systems','why','[[Which problems of keeping data in plain files does a DBMS address? ~~ Files mein data rakhne ki kaunsi dikkatein DBMS door karta hai?]]',[
+ ['[[inconsistent copies ~~ alag-alag copies]]',1],['[[half finished updates ~~ aadhe updates]]',1],['[[uncontrolled concurrent writes ~~ bina control ke concurrent writes]]',1],['[[wrong facts typed by a user that break no rule ~~ user ka galat fact jo koi niyam nahi todta]]',0]],
+ '[[Software can only check rules it has been told. ~~ Software sirf bataye gaye niyam check kar sakta hai.]]','[[A DBMS handles redundancy, atomicity and concurrency, but cannot know that a believable value is untrue. ~~ DBMS redundancy, atomicity aur concurrency sambhalta hai, par sahi dikhne wali galat value nahi pakad sakta.]]');
+mcq('Levels','levels','[[Which level describes what data is stored and the relations between data? ~~ Kaunsa level batata hai ki kaunsa data hai aur unke beech rishte kya hain?]]',[
+ ['Logical',1,'[[Right. ~~ Sahi.]]'],['Physical',0,'[[Physical is about bytes. ~~ Physical bytes ki baat hai.]]'],['View',0,'[[A view shows only a part. ~~ View sirf hissa dikhata hai.]]'],['Buffer',0,'[[That is not a level of abstraction. ~~ Ye abstraction level nahi.]]']],
+ '[[Think of the tables. ~~ Tables socho.]]','[[The logical level describes the whole database as tables and relationships. ~~ Logical level poore database ko tables aur rishton mein batata hai.]]');
+};

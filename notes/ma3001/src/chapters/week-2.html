@@ -1,0 +1,61 @@
+<section id="prop">
+<h2>Propositions and truth tables</h2>
+<p>[[A proposition is true or false, not both. Connectives: not, and, or, exclusive or, implies, iff. $p\to q$ is false only for p true and q false. A compound statement with n variables has $2^n$ rows. ~~ Proposition sach ya jhooth, dono nahi. Connectives: not, and, or, xor, implies, iff. $p\to q$ sirf p sach, q jhooth par jhooth. n variables par $2^n$ rows.]]</p>
+<p>[[A tautology is always true, a contradiction always false, and a statement is satisfiable if at least one row is true. ~~ Tautology hamesha sach, contradiction hamesha jhooth, satisfiable agar kam se kam ek row sach.]]</p>
+<div class="ex ana"><h4>[[Comparison: a promise ~~ Misaal: ek vaada]]</h4><p>[["If it rains I will bring an umbrella" is broken only when it rains and I do not. ~~ "Baarish hui to chhata laaunga" tabhi toota jab baarish ho aur chhata na laaun.]]</p></div>
+<div class="demo" id="d-truth"><h4>[[Build a truth table ~~ Truth table banao]]</h4><div class="body"></div></div>
+{{M:prop}}
+{{Q:prop}}
+</section>
+
+<section id="equiv">
+<h2>Logical equivalences</h2>
+<div class="key">$$p\to q\equiv\neg p\lor q,\qquad\neg(p\to q)\equiv p\land\neg q,\qquad p\leftrightarrow q\equiv(p\to q)\land(q\to p)$$</div>
+<p>[[De Morgan: $\neg(p\land q)\equiv\neg p\lor\neg q$. The contrapositive $\neg q\to\neg p$ is equivalent; the converse and inverse are not. To test equivalence, rewrite arrows with or, or find one assignment where the two differ. ~~ De Morgan: $\neg(p\land q)\equiv\neg p\lor\neg q$. Contrapositive $\neg q\to\neg p$ barabar; converse, inverse nahi. Equivalence jaanchne ko arrows ko or se likho, ya ek assignment dhoondo jahan dono alag.]]</p>
+<div class="demo" id="d-sat"><h4>[[Find satisfying assignments ~~ Satisfy karne wali assignments]]</h4><div class="body"></div></div>
+{{M:equiv}}
+{{Q:equiv}}
+</section>
+
+<section id="inference">
+<h2>Rules of inference</h2>
+<div class="scroll"><table><tr><th>[[Rule ~~ Niyam]]</th><th>[[From ~~ Se]]</th><th>[[Conclude ~~ Nateeja]]</th></tr>
+<tr><td>Modus ponens</td><td>$p,\ p\to q$</td><td>$q$</td></tr>
+<tr><td>Modus tollens</td><td>$\neg q,\ p\to q$</td><td>$\neg p$</td></tr>
+<tr><td>Hypothetical syllogism</td><td>$p\to q,\ q\to r$</td><td>$p\to r$</td></tr>
+<tr><td>Disjunctive syllogism</td><td>$p\lor q,\ \neg p$</td><td>$q$</td></tr>
+<tr><td>Resolution</td><td>$p\lor q,\ \neg p\lor r$</td><td>$q\lor r$</td></tr></table></div>
+<p>[[An argument is valid if the conclusion is true whenever all premises are. Concluding p from q and $p\to q$ is the fallacy of affirming the converse. ~~ Argument valid agar saare premises sach hone par nateeja sach. q aur $p\to q$ se p nikaalna converse maanne ki galti.]]</p>
+{{M:inference}}
+{{Q:inference}}
+</section>
+
+<section id="predicate">
+<h2>Predicates and quantifiers</h2>
+<p>[[$\forall x\,P(x)$: true for every x in the domain. $\exists x\,P(x)$: true for some x. Negation swaps them: $\neg\forall xP\equiv\exists x\neg P$. Order matters: $\forall x\exists y$ lets y depend on x, $\exists y\forall x$ needs one y for all. Universal instantiation passes from all to a chosen one; existential instantiation names a new witness; generalisation goes back. ~~ $\forall x\,P(x)$: domain ke har x par sach. $\exists x\,P(x)$: kisi x par. Negation inhe badalta: $\neg\forall xP\equiv\exists x\neg P$. Kram maayne: $\forall x\exists y$ mein y, x par nirbhar; $\exists y\forall x$ mein ek y sabke liye. Universal instantiation "sab" se ek chune par; existential instantiation naya witness naam deta; generalisation wapas.]]</p>
+{{M:predicate}}
+{{Q:predicate}}
+</section>
+
+<section id="normal">
+<h2>Normal forms</h2>
+<p>[[A literal is a variable or its negation. DNF is an OR of ANDs: take each true row of the truth table and write its AND. CNF is an AND of ORs: take each false row and write the OR that excludes it. ~~ Literal yaani variable ya uska negation. DNF, ANDs ka OR: truth table ki har sach row ka AND likho. CNF, ORs ka AND: har jhooth row ko bahar karne wala OR likho.]]</p>
+<div class="key">$$p\leftrightarrow q:\quad\text{DNF }(p\land q)\lor(\neg p\land\neg q),\quad\text{CNF }(\neg p\lor q)\land(p\lor\neg q)$$</div>
+{{M:normal}}
+{{Q:normal}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[which proposition is equivalent, counting satisfying assignments, whether a conclusion follows from premises and picking the CNF or DNF ~~ kaunsa proposition barabar, satisfy karne wali assignments ginna, premises se nateeja valid hai ya nahi aur CNF ya DNF chunna]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

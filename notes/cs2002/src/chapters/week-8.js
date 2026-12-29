@@ -1,0 +1,7 @@
+(()=>{let a=[2,4,6,1,3,5];const box=body('d-inv'),top=el('div'),hold=el('div');let restart;box.append(top,hold);
+  restart=stepper(hold,()=>{const r=A.msort(a);let sum=0;return r.s.map(([l,rt,c,inv])=>{sum+=inv;return[`Merge [${l.join(', ')}] and [${rt.join(', ')}] into [${c.join(', ')}]. This merge finds ${inv} inversions. Total so far: ${sum}.`,`[${l.join(', ')}] aur [${rt.join(', ')}] merge, [${c.join(', ')}]. Is merge mein ${inv} inversions. Ab tak: ${sum}.`]})});
+  onLang(()=>top.replaceChildren(listbox(L('Your numbers','Tumhare numbers'),a.join(' '),v=>{a=v;restart()})))})();
+(()=>{let a=2,b=2,d=1,k=4;const out=el('div'),m=say();
+  function draw(){const rows=[];let tot=0;const n=b**k;for(let i=0;i<=k;i++){const nodes=a**i,size=n/b**i,w=nodes*size**d;tot+=w;rows.push([i,nodes,size,w])}
+    out.replaceChildren(tbl(['level','nodes','size','work'],rows));const t=b**d;m.textContent=L(`n = ${n}, total work ${tot}. `+(a<t?'The root level dominates.':a===t?'Every level does the same work.':'The leaf level dominates.'),`n = ${n}, kul kaam ${tot}. `+(a<t?'Root level bhaari.':a===t?'Har level barabar.':'Leaf level bhaari.'))}
+  body('d-tree').append(slider(L('a: calls','a: calls'),1,8,1,a,v=>String(v),v=>{a=v;draw()}),slider(L('b: size divided by','b: size bhaag'),2,4,1,b,v=>String(v),v=>{b=v;draw()}),slider(L('d in f(n) = n^d','f(n) = n^d mein d'),0,3,1,d,v=>String(v),v=>{d=v;draw()}),slider(L('levels','levels'),2,6,1,k,v=>String(v),v=>{k=v;draw()}),out,m);onLang(draw)})();

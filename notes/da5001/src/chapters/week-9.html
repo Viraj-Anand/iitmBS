@@ -1,0 +1,42 @@
+<section id="distributed">
+<h2>Distributed training</h2>
+<p>[[In data parallel training every worker holds a copy of the model and a different slice of the data. Each computes gradients, the gradients are averaged, and all copies take the same step. Model parallel training splits the model itself when it does not fit on one device. ~~ Data parallel training mein har worker ke paas model ki copy aur data ka alag hissa. Har ek gradient nikalta hai, gradients ka average hota hai aur saari copies same kadam leti hain. Model parallel training model ko hi baantti hai jab wo ek device mein na aaye.]]</p>
+<div class="ex ana"><h4>[[Comparison: checking answer sheets ~~ Misaal: copies check karna]]</h4><p>[[Four teachers check different bundles, then agree on one correction to the marking key before checking the next bundles. ~~ Chaar teacher alag bundle check karte hain, phir marking key mein ek saanjha sudhaar tay karke agle bundle uthaate hain.]]</p></div>
+<p>[[More workers do not give a proportional speed up, because communication and the serial part do not shrink. ~~ Zyada workers se speed usi anupaat mein nahi badhti, kyunki communication aur serial hissa chhota nahi hota.]]</p>
+<div class="key">$$\text{speed up}=\frac{1}{s+\frac{1-s}{N}}$$</div>
+<div class="demo" id="d-speed"><h4>[[How much faster with more workers? ~~ Zyada workers se kitna tez?]]</h4><p class="hint">[[s is the share of the work that cannot be parallelised. ~~ s kaam ka wo hissa hai jo parallel nahi hota.]]</p><div class="body"></div></div>
+<div class="demo" id="d-grad"><h4>[[Average the gradients ~~ Gradients ka average]]</h4><div class="body"></div></div>
+{{M:distributed}}
+{{Q:distributed}}
+</section>
+
+<section id="mllib">
+<h2>Spark MLlib</h2>
+<p>[[MLlib works on DataFrames. A transformer changes a DataFrame (transform). An estimator learns from data (fit) and returns a transformer. A Pipeline chains them. Features are usually packed into one vector column with VectorAssembler. ~~ MLlib DataFrames par chalta hai. Transformer DataFrame badalta hai (transform). Estimator data se seekhta hai (fit) aur transformer lautata hai. Pipeline inhe jodta hai. Features aam taur par VectorAssembler se ek vector column mein bhare jaate hain.]]</p>
+<pre>va = VectorAssembler(inputCols=["a", "b"], outputCol="features")
+lr = LogisticRegression(labelCol="y")
+model = Pipeline(stages=[va, lr]).fit(train)
+model.transform(test).show()</pre>
+{{M:mllib}}
+{{Q:mllib}}
+</section>
+
+<section id="mlops">
+<h2>MLOps and good habits</h2>
+<p>[[Version the data, code and model. Use the same feature code for training and serving, or the two will drift apart. Monitor input data and accuracy after release and retrain when they change. ~~ Data, code aur model ka version rakho. Training aur serving mein same feature code lagao, warna dono alag ho jaayenge. Release ke baad input data aur accuracy par nazar rakho aur badalne par retrain karo.]]</p>
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[no past questions are tagged to this week; revise data parallel training and the fit and transform pattern of MLlib ~~ is week ke tagged past sawaal nahi; data parallel training aur MLlib ka fit, transform pattern dohrao]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

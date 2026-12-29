@@ -1,0 +1,9 @@
+/* draw a binary tree from {v,l,r} */
+const drawTree=(t,note)=>{const g=svg(360,230,'binary tree');const go=(n,x,y,dx)=>{[[n.l,-dx],[n.r,dx]].forEach(([c,d])=>{if(c){g.append(S('line',{x1:x,y1:y,x2:x+d,y2:y+44,style:'stroke:var(--mut)'}));go(c,x+d,y+44,dx/2)}});g.append(S('circle',{cx:x,cy:y,r:13,style:'fill:var(--bg);stroke:var(--ink)'}),S('text',{x,y:y+4,'text-anchor':'middle',style:'fill:var(--ink);font-size:12px'},String(n.v)))};if(t)go(t,180,20,88);return g};
+(()=>{const toTree=(h,i=0)=>i<h.length?{v:h[i],l:toTree(h,2*i+1),r:toTree(h,2*i+2)}:null;
+  let h=A.heapify([4,9,2,11,5,8],true).h,v=10,msg=['A max heap.','Max heap.'];const box=body('d-heap'),out=el('div'),m=say();
+  function draw(){out.replaceChildren(drawTree(toTree(h)),h.length?tbl(h.map((_,i)=>i),[h]):line('[]'),row(btn(L('Insert ','Insert ')+v,()=>{if(h.length<15){const r=A.hpush(h,v,true);h=r.h;msg=[`Inserted ${v} with ${r.swaps} swaps upward.`,`${v} daala, ${r.swaps} swaps upar.`]}draw()}),btn(L('Delete max','Max hatao'),()=>{if(h.length){const r=A.hpop(h,true);h=r.h;msg=[`Removed ${r.top} with ${r.swaps} swaps downward.`,`${r.top} hataya, ${r.swaps} swaps neeche.`]}draw()},'btn quiet')));m.textContent=L(...msg)}
+  box.append(slider(L('Value to insert','Insert ki value'),1,20,1,v,x=>String(x),x=>{v=x;draw()}),out,m);onLang(draw)})();
+(()=>{let a=[50,30,70,20,40,60];const box=body('d-bst'),top=el('div'),out=el('div'),m=say();
+  function draw(){const t=A.tree(a,false);out.replaceChildren(drawTree(t));const h=A.ht(t);m.textContent=L(`Height ${h} (counted in nodes) for ${a.length} inserts. Inorder: ${A.walk(t,'in').join(' ')}.`,`${a.length} inserts, height ${h} (nodes mein). Inorder: ${A.walk(t,'in').join(' ')}.`)}
+  box.append(top,out,m);onLang(()=>{top.replaceChildren(listbox(L('Insert in this order','Is kram mein insert'),a.join(' '),v=>{a=v.slice(0,8);draw()}));draw()})})();

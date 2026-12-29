@@ -1,0 +1,4 @@
+const mem={faults:"[[Cell, pair of cells, or address. ~~ Cell, cell ki jodi, ya address.]]",
+march:"[[Up and down, read then write. ~~ Upar neeche, read phir write.]]",
+mbist:"[[Spares plus remap raises yield. ~~ Spare aur remap se yield.]]"};
+module.exports={mem,sheet:[["Memory test",[["MATS+", "[[ops]]", "5n", "march", "march"], ["March C-", "[[ops]]", "10n", "march", "march"], ["Test time", "[[size]]", "k\\,n\\,t_{op}", "march", "march"], ["Fault types", "[[memory]]", "=[[stuck, transition, coupling, decoder ~~ stuck, transition, coupling, decoder]]", "faults", "faults"], ["Repair", "[[BISR]]", "=[[remap to spare rows and columns ~~ spare par remap]]", "mbist", "mbist"]]]],mistakes:["[[Testing memory with random logic patterns only. ~~ Memory ko sirf random pattern se test.]]", "[[Writing all zeros then ones without reading in order. ~~ Order mein read kiye bina likhna.]]"]};

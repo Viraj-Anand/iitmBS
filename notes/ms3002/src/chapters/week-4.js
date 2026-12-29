@@ -1,0 +1,9 @@
+sorter('d-qq',[['Qualitative'],['Quantitative']],[
+ ['What feelings does a pet owner attach to pet grooming?','Pet grooming se maalik ki kaisi feelings judi hain?',0,'Emotional bonds need probing.','Emotional judaav ke liye probing chahiye.'],
+ ['What percentage of city homes own an air fryer?','Shehar ke kitne percent ghar mein air fryer hai?',1,'A percentage needs a large sample.','Percentage ke liye bada sample chahiye.'],
+ ['Which words do people use to talk about oily skin?','Oily skin ke liye log kaun se shabd bolte hain?',0,'Language is discovered by listening.','Bhasha sunkar milti hai.'],
+ ['How often do buyers purchase rice each month?','Khareedar mahine mein kitni baar chawal lete hain?',1,'Frequency is measured.','Frequency naapi jaati hai.'],
+ ['Why do some people abandon a cart?','Kuch log cart kyun chhod dete hain?',0,'This asks for motives.','Ye motive poochta hai.']]);
+(()=>{const steps=[['Feature: the bottle has a pump','Feature: bottle mein pump hai'],['Why does that matter? I can use it with one hand','Kyun zaroori? Ek haath se use kar sakti hoon'],['Why does that matter? I can hold my baby while bathing her','Kyun zaroori? Nehlate waqt bachche ko pakad sakti hoon'],['Why does that matter? My baby stays safe','Kyun zaroori? Bachcha safe rehta hai'],['Value: I feel like a good mother','Value: mujhe lagta hai main achhi maa hoon']];
+  let k=1;const box=body('d-ladder');const draw=()=>{const list=el('ol',{},...steps.slice(0,k).map(s=>el('li',{text:L(...s)})));
+    box.replaceChildren(list,row(btn(k<steps.length?L('Why?','Kyun?'):L('Start again','Phir se'),()=>{k=k<steps.length?k+1:1;draw()})),el('p',{class:'say',text:k<steps.length?L('Keep asking.','Poochte raho.'):L('The top of the ladder is a value. Advertising built on it is stronger than a list of features.','Ladder ka top ek value hai. Us par bana ad features ki list se mazboot hota hai.')}))};onLang(draw)})();

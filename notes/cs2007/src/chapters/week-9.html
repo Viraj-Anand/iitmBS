@@ -1,0 +1,53 @@
+<!-- Own text and examples. -->
+<section id="perceptron">
+<h2>[[The perceptron ~~ Perceptron]]</h2>
+<p>[[The perceptron predicts $\operatorname{sign}(w^Tx)$. It starts at $w=0$ and changes $w$ only when it makes a mistake. Labels are $+1$ or $-1$. ~~ Perceptron $\operatorname{sign}(w^Tx)$ predict karta hai. $w=0$ se shuru, aur sirf galti par $w$ badalta hai. Labels $+1$ ya $-1$.]]</p>
+<div class="key">$$\text{if } \operatorname{sign}(w^Tx_i)\ne y_i:\quad w\leftarrow w+x_iy_i$$</div>
+<p>[[So $w$ is always a sum of training points, each weighted by its label times the number of mistakes made on it. ~~ Isliye $w$ hamesha training points ka jod hai, har ek uske label guna us par hui galtiyon se tola hua.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[$w=0$, point $(1,2)$ with $y=-1$. The convention here predicts $+1$ at zero, so it is a mistake and $w=(-1,-2)$. Now $(2,0)$ with $y=+1$ gives $w^Tx=-2$, another mistake, so $w=(1,-2)$. ~~ $w=0$, point $(1,2)$, $y=-1$. Yahan zero par $+1$ predict karte hain, to galti aur $w=(-1,-2)$. Ab $(2,0)$, $y=+1$: $w^Tx=-2$, phir galti, to $w=(1,-2)$.]]</p></div>
+<div class="demo" id="d-perc"><h4>[[Watch a perceptron learn ~~ Perceptron ko seekhte dekho]]</h4><p class="hint">[[Take one mistake at a time. ~~ Ek baar mein ek galti lo.]]</p><div class="body"></div></div>
+{{Q:perc}}
+{{M:perc}}
+</section>
+
+<section id="bound">
+<h2>[[Convergence and margin ~~ Convergence aur margin]]</h2>
+<p>[[If the data is linearly separable with margin $\gamma$ by some unit vector, and every point has length at most $R$, the number of mistakes is at most: ~~ Data kisi unit vector se margin $\gamma$ ke saath linearly separable ho aur har point ki length zyada se zyada $R$, to galtiyan zyada se zyada:]]</p>
+<div class="key">$$\text{mistakes}\le\frac{R^2}{\gamma^2}$$</div>
+<p>[[A wide margin means fast learning. If the data is not separable, the perceptron never settles. ~~ Chauda margin matlab tez seekhna. Data separable na ho to perceptron kabhi nahi rukta.]]</p>
+{{Q:bound}}
+{{M:bound}}
+</section>
+
+<section id="logistic">
+<h2>[[Logistic regression ~~ Logistic regression]]</h2>
+<p>[[Instead of a hard sign, give a probability using the sigmoid. ~~ Kade sign ki jagah sigmoid se probability do.]]</p>
+<div class="key">$$P(y=1\mid x)=\sigma(w^Tx)=\frac1{1+e^{-w^Tx}}$$</div>
+<p>[[There is no closed form answer. We maximise the log likelihood by gradient ascent. Labels here are 1 or 0. ~~ Closed form jawab nahi. Log likelihood ko gradient ascent se maximise karte hain. Yahan labels 1 ya 0.]]</p>
+<div class="key">$$w\leftarrow w+\eta\sum_i\big(y_i-\sigma(w^Tx_i)\big)x_i$$</div>
+<p>[[For separable data the weights can grow without limit, so a penalty $\lambda\|w\|^2$ is added. ~~ Separable data par weights bina seema badh sakte hain, isliye penalty $\lambda\|w\|^2$ jodte hain.]]</p>
+<div class="demo" id="d-sig"><h4>[[Sigmoid and threshold ~~ Sigmoid aur threshold]]</h4><p class="hint">[[Change the size of w and the cut off. ~~ w ka size aur cut off badlo.]]</p><div class="body"></div></div>
+{{Q:logi}}
+{{M:logi}}
+</section>
+
+<section id="separate">
+<h2>[[The boundary ~~ Seema]]</h2>
+<p>[[With threshold 0.5, predict 1 when $w^Tx\ge0$, so the boundary is the hyperplane $w^Tx=0$: logistic regression is a linear classifier. Another threshold $T$ shifts it to $w^Tx=\log\frac{T}{1-T}$. ~~ Threshold 0.5 par $w^Tx\ge0$ ho to 1, to seema hyperplane $w^Tx=0$: logistic regression linear classifier hai. Doosra threshold $T$ ise $w^Tx=\log\frac{T}{1-T}$ par sarkata hai.]]</p>
+{{M:separate}}
+</section>
+
+<section id="cheat">
+<h2>[[Cheat sheet ~~ Cheat sheet]]</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>[[Self-check ~~ Khud ko parkho]]</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[perceptron updates and convergence, then logistic regression and the sigmoid. ~~ perceptron updates aur convergence, phir logistic regression aur sigmoid.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">[[Start again with new numbers ~~ Naye numbers se phir shuru]]</button></div>
+</div>
+</section>

@@ -1,0 +1,42 @@
+<!-- Own text and examples. -->
+<section id="hmm">
+<h2>[[What an HMM is ~~ HMM kya hai]]</h2>
+<p>[[An HMM has hidden states, initial probabilities π, transition probabilities A and emission probabilities B. Its three problems: how likely is an observation sequence (forward), which state path is best (Viterbi), and how to learn A and B (Baum-Welch, a form of EM). ~~ HMM mein hidden states, initial π, transition A aur emission B hain. Teen sawaal: observation sequence kitni sambhavit (forward), best state path kaunsa (Viterbi), aur A, B kaise seekhein (Baum-Welch, EM ka roop).]]</p>
+<div class="ex ana"><h4>[[Comparison: the weather and the grass ~~ Misaal: mausam aur ghaas]]</h4><p>[[From a windowless room you cannot see the rain, but you see whether a visitor's shoes are wet. The weather is the hidden state, the shoes the observation. ~~ Bina khidki ke kamre se baarish nahi dikhti, par mehmaan ke geele joote dikhte hain. Mausam hidden state, joote observation.]]</p></div>
+{{M:hmm}}
+</section>
+<section id="forward">
+<h2>[[The forward algorithm ~~ Forward algorithm]]</h2>
+<p>[[To get the probability of the observations we add over every state path. The forward variable α shares that work: it is the probability of the observations so far and of being in state j now. ~~ Observations ki probability ke liye har state path jodna padta hai. Forward variable α ye kaam baant-ta hai: ab tak ke observations aur abhi state j mein hone ki probability.]]</p>
+<div class="key">$$\alpha_1(j)=\pi_jb_j(o_1),\quad\alpha_t(j)=\Big[\sum_i\alpha_{t-1}(i)a_{ij}\Big]b_j(o_t),\quad P(O)=\sum_j\alpha_T(j)$$</div>
+<p>[[It is Viterbi with the max replaced by a sum. ~~ Ye Viterbi hai jisme max ki jagah jod hai.]]</p>
+<div class="demo" id="d-fwd"><h4>[[Forward table ~~ Forward table]]</h4><p class="hint">[[Two weather states; observations walk then clean. ~~ Do mausam; observation pehle walk phir clean.]]</p><div class="body"></div></div>
+{{Q:sum}}
+{{M:fwd}}
+</section>
+<section id="posterior">
+<h2>[[Backward pass and state posteriors ~~ Backward aur state posterior]]</h2>
+<p>[[The backward variable β is the probability of the future observations given state i now. Multiplying α and β and dividing by P(O) gives γ, the probability of being in state i at time t given the whole sequence. Baum-Welch uses γ and the pairwise version to re estimate A and B. ~~ Backward variable β abhi state i hone par aage ke observations ki probability hai. α guna β bata P(O) se γ milta hai: poora sequence dekh kar time t par state i ki probability. Baum-Welch γ aur uske jodi wale roop se A, B dobara nikalta hai.]]</p>
+<div class="key">$$\beta_T(i)=1,\quad\beta_t(i)=\sum_ja_{ij}b_j(o_{t+1})\beta_{t+1}(j),\quad\gamma_t(i)=\frac{\alpha_t(i)\beta_t(i)}{P(O)}$$</div>
+{{M:post}}
+</section>
+<section id="kinds">
+<h2>[[Kinds of HMM ~~ HMM ke prakaar]]</h2>
+<p>[[A discrete HMM emits symbols, so features must first be vector quantized. A continuous HMM models the real valued features directly with a density, usually a GMM. An ergodic model allows any move; a left to right (Bakis) model only stays or moves forward, which suits speech. ~~ Discrete HMM symbols nikalta hai, to pehle features ko vector quantize karna padta hai. Continuous HMM real valued features ko seedhe density, aam taur par GMM, se model karta hai. Ergodic model koi bhi move allow karta hai; left to right (Bakis) sirf ruk sakta ya aage, jo speech ko jamta hai.]]</p>
+<p>[[A self loop lets a state last for several frames, so it models variable duration. With self loop probability a, the expected stay is 1 over (1 − a) frames. ~~ Self loop state ko kai frames tak chalne deta hai, yani badalti duration. Self loop a ho to ausat thahraav 1 bata (1 − a) frames.]]</p>
+<div class="demo" id="d-stay"><h4>[[How long does a state last? ~~ State kitni der?]]</h4><p class="hint">[[Move the self loop probability. ~~ Self loop probability badlo.]]</p><div class="body"></div></div>
+{{M:loop}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: what the forward algorithm computes, the meaning of γ, the role of self loops, continuous against discrete HMM. ~~ Zyada poocha jata hai: forward algorithm kya nikalta, γ ka matlab, self loop ka kaam, continuous banaam discrete HMM.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

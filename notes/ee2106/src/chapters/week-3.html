@@ -1,0 +1,47 @@
+<!-- Own text and examples. -->
+<section id="inline">
+<h2>[[Inline assembly ~~ Inline assembly]]</h2>
+<p>[[GCC extended asm has a template, outputs, inputs and clobbers. %0, %1 name operands; a constraint "r" means any register and "=" marks an output. Clobbers tell the compiler what you changed. ~~ GCC extended asm: template, outputs, inputs, clobbers. %0, %1 operands; "r" koi register, "=" output. Clobber compiler ko batata kya badla.]]</p>
+<pre class="code"><code>int a = 5, b = 7, s;
+__asm__("mov %1, %0\n\t"
+        "add %2, %0"
+        : "=&amp;r"(s)
+        : "r"(a), "r"(b)
+        : "cc");</code></pre>
+<p>[[GCC uses AT and T order by default: source first, destination last. The "&" keeps the output in a register of its own, since it is written before all inputs are read. ~~ GCC default AT and T order: source pehle, destination baad. "&" output ko alag register deta, kyunki saare input padhne se pehle likha jaata.]]</p>
+{{Q:constraint}}
+{{M:inline}}
+</section>
+<section id="arith">
+<h2>[[Arithmetic ~~ Arithmetic]]</h2>
+<p>[[add and sub set carry and overflow flags. imul multiplies signed values. div divides edx:eax by the operand: quotient in eax, remainder in edx, so clear edx first for 32 bit values. Shifts multiply or divide by powers of two. ~~ add, sub carry aur overflow flag. imul signed multiply. div edx:eax ko operand se: quotient eax, remainder edx, isliye pehle edx zero. Shift 2 ki power se guna/bhaag.]]</p>
+<div class="demo" id="d-div"><h4>[[div in action ~~ div chalte hue]]</h4><p class="hint">[[Choose dividend and divisor. ~~ Dividend aur divisor chuno.]]</p><div class="body"></div></div>
+{{Q:div}}
+{{M:arith}}
+</section>
+<section id="strings">
+<h2>[[Strings from C ~~ C ki string]]</h2>
+<p>[[A C string is bytes ending in 0. A length routine scans for the zero byte, and a copy routine must copy the zero too. ~~ C string bytes jo 0 par khatam. Length wala routine 0 dhoondhta, copy wale ko 0 bhi copy karna.]]</p>
+<div class="ex ana"><h4>[[Comparison: Full stop ~~ Misaal: Full stop]]</h4><p>[[The zero byte is the full stop that says the sentence ended. ~~ Zero byte full stop jaisa.]]</p></div>
+{{M:strings}}
+</section>
+<section id="build">
+<h2>[[Preprocess, compile, assemble, link ~~ Banane ke steps]]</h2>
+<p>[[The preprocessor expands #include and #define. The compiler makes assembly, the assembler makes an object file with a symbol table, and the linker joins objects and libraries and fixes addresses. ~~ Preprocessor #include, #define kholta. Compiler assembly, assembler symbol table wali object file, linker objects aur libraries jod kar address theek karta.]]</p>
+<div class="demo" id="d-build"><h4>[[Which step complains? ~~ Kaun sa step bolega?]]</h4><p class="hint">[[Sort each error. ~~ Har error chaanto.]]</p><div class="body"></div></div>
+{{Q:link}}
+{{M:build}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[No past papers; the questions follow the syllabus: constraints, div results and build errors. ~~ Purane paper nahi; constraints, div aur build error par sawaal.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

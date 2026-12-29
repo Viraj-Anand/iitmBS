@@ -1,0 +1,60 @@
+<section id="dijkstra">
+<h2>Dijkstra</h2>
+<p>[[<b>Single source shortest paths</b> with non negative weights. Imagine fire spreading along roads at constant speed: the next vertex to burn is the closest unburnt one. Keep a tentative distance for each vertex, fix the smallest unfixed one, then <b>update</b> its neighbours: $d(v)=\min(d(v),\,d(u)+w)$. ~~ Bina negative weight ke <b>single source shortest paths</b>. Sadkon par ek raftaar se phailti aag socho: agla jalne wala vertex sabse paas wala hai. Har vertex ki kaam chalau doori rakho, sabse chhoti wali pakki karo, phir padosi <b>update</b> karo: $d(v)=\min(d(v),\,d(u)+w)$.]]</p>
+<div class="demo" id="d-dij"><h4>[[Run Dijkstra ~~ Dijkstra chalao]]</h4><div class="body"></div></div>
+<p>[[With a plain list it is $O(n^2)$. With an adjacency list and a min heap (week 6) it is $O((n+m)\log n)$. ~~ Simple list ke saath $O(n^2)$. Adjacency list aur min heap (week 6) ke saath $O((n+m)\log n)$.]]</p>
+{{M:dij}}
+{{Q:dijq}}
+</section>
+
+<section id="negative">
+<h2>[[Negative edges and Bellman-Ford ~~ Negative edges aur Bellman-Ford]]</h2>
+<p>[[A negative edge can make a "finished" vertex cheaper later, so Dijkstra can be wrong. <b>Bellman-Ford</b> simply updates <i>every</i> edge, $n-1$ times, since a shortest path has at most $n-1$ edges. If one more round still improves something, there is a <b>negative cycle</b> and shortest paths are not defined. Cost $O(mn)$. ~~ Negative edge se pakka vertex baad mein sasta ho sakta hai, isliye Dijkstra galat ho sakta hai. <b>Bellman-Ford</b> <i>har</i> edge ko $n-1$ baar update karta hai, kyunki shortest path mein zyada se zyada $n-1$ edges. Ek aur round mein bhi sudhaar ho to <b>negative cycle</b> hai aur shortest path defined nahi. Cost $O(mn)$.]]</p>
+{{M:bell}}
+{{Q:negq}}
+</section>
+
+<section id="floyd">
+<h2>Floyd-Warshall</h2>
+<p>[[<b>All pairs</b> shortest paths. Allow vertices to be used as stopovers one at a time. After round k, $d[i][j]$ is the best route from i to j that stops only at the first k vertices: $d[i][j]=\min(d[i][j],\,d[i][k]+d[k][j])$. Cost $O(n^3)$. It handles negative edges, not negative cycles. ~~ <b>Saari jodiyon</b> ke shortest path. Vertices ko ek ek karke beech ke stop ke roop mein allow karo. k-ve round ke baad $d[i][j]$ sirf pehle k vertices par rukne wala best raasta hai: $d[i][j]=\min(d[i][j],\,d[i][k]+d[k][j])$. Cost $O(n^3)$. Negative edges chalte hain, negative cycle nahi.]]</p>
+{{M:floyd}}
+{{Q:floydq}}
+</section>
+
+<section id="spanning">
+<h2>[[Spanning trees ~~ Spanning tree]]</h2>
+<p>[[A <b>spanning tree</b> connects all n vertices with no cycle. It has exactly $n-1$ edges; adding any edge makes one cycle, and removing any edge disconnects it. A <b>minimum</b> spanning tree has the least total weight: the cheapest way to lay cable to every house. ~~ <b>Spanning tree</b> saare n vertices ko bina cycle jodta hai. Isme theek $n-1$ edges; koi edge jodo to ek cycle, koi hatao to toot jaata hai. <b>Minimum</b> spanning tree ka kul weight sabse kam: har ghar tak sabse sasta cable.]]</p>
+<p>[[<b>Cut property</b>: split the vertices into two groups; the lightest edge crossing them belongs to a minimum spanning tree. With all weights distinct the tree is unique. With equal weights there may be several, but all have the same total. A shortest path tree is usually not a minimum spanning tree. ~~ <b>Cut property</b>: vertices ko do group mein baanto; beech ka sabse halka edge kisi MST mein hota hai. Saare weight alag hon to tree ek hi. Barabar weight par kai ho sakte hain, par total barabar. Shortest path tree aam taur par MST nahi hota.]]</p>
+{{M:span}}
+{{Q:spanq}}
+</section>
+
+<section id="prim">
+<h2>Prim</h2>
+<p>[[Grow one tree. Start anywhere and repeatedly add the lightest edge that leaves the tree to a new vertex. It looks like Dijkstra, but the key is the edge weight alone, not the distance from the start. ~~ Ek hi tree badhao. Kahin se shuru karke baar baar sabse halka edge jodo jo tree se naye vertex tak jaata hai. Dijkstra jaisa hai, par key sirf edge weight hai, start se doori nahi.]]</p>
+<div class="demo" id="d-mst"><h4>[[Build the cheapest network ~~ Sabse sasta network banao]]</h4><div class="body"></div></div>
+{{M:prim}}
+{{Q:primq}}
+</section>
+
+<section id="kruskal">
+<h2>Kruskal</h2>
+<p>[[Sort all edges by weight. Take each one unless it would make a cycle. The pieces are a forest that slowly merges into one tree. Union-Find (week 6) answers "are these two already connected?" quickly, giving $O(m\log n)$. ~~ Saare edges weight se sort karo. Har edge lo jab tak cycle na bane. Tukde ek forest hain jo dheere dheere ek tree banta hai. Union-Find (week 6) jaldi batata hai "kya ye pehle se jude hain?", cost $O(m\log n)$.]]</p>
+{{M:krus}}
+{{Q:krusq}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: properties of spanning trees, Dijkstra, Bellman-Ford and negative edges. ~~ Aksar: spanning tree ki properties, Dijkstra, Bellman-Ford aur negative edges.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+<p class="pyq"><a href="../../../practice/session/?paper=week-cs2002-5">[[Practise the past questions of week 5 ~~ Week 5 ke past questions karo]]</a></p>
+</section>

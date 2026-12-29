@@ -1,0 +1,56 @@
+<section id="bigdata">
+<h2>What big data means</h2>
+<p>[[Big data is not only a size. It is the wish to use all of the data, at any time, with any method, when one machine cannot hold or process it. Volume, velocity and variety are the usual three words. ~~ Big data sirf size nahi. Saara data, kabhi bhi, kisi bhi tareeke se use karna, jab ek machine na rakh sake na chala sake. Volume, velocity aur variety teen aam shabd hain.]]</p>
+<div class="ex ana"><h4>[[Comparison: a wedding kitchen ~~ Misaal: shaadi ki rasoi]]</h4><p>[[One cook can feed a family. For two thousand guests you do not buy a bigger pan; you hire many cooks, split the dishes and bring the food together at the end. ~~ Ek rasoiya parivaar ko khila sakta hai. Do hazaar mehmaanon ke liye badi kadhai nahi, kai rasoiye lagao, kaam baanto aur aakhir mein khaana jodo.]]</p></div>
+{{Q:bigdata}}
+</section>
+
+<section id="divide">
+<h2>Divide and conquer</h2>
+<p>[[Split the problem into parts, solve the parts separately, combine the answers. Merge sort does this inside one machine. Hadoop and Spark do it across many machines. ~~ Problem ko hisson mein todo, har hissa alag hal karo, jawab jodo. Merge sort ek machine mein ye karta hai. Hadoop aur Spark kai machines par.]]</p>
+<p>[[It works when the parts can be handled independently and the combining step is cheap compared with the whole. ~~ Ye tab chalta hai jab hisse alag-alag sambhal sakein aur jodne ka kharcha poore kaam se sasta ho.]]</p>
+{{M:divide}}
+{{Q:divide}}
+</section>
+
+<section id="mapreduce">
+<h2>MapReduce against Spark</h2>
+<p>[[MapReduce has two programmer steps. map turns each record into key and value pairs. The system shuffles equal keys together. reduce combines the values of each key. ~~ MapReduce mein programmer ke do step. map har record se key-value pairs banata hai. System same keys ko saath laata hai (shuffle). reduce har key ki values jodta hai.]]</p>
+<div class="scroll"><table><thead><tr><th></th><th>MapReduce</th><th>Spark</th></tr></thead><tbody>
+<tr><td>[[between steps ~~ steps ke beech]]</td><td>[[writes to disk and waits for all tasks (barrier) ~~ disk par likhta hai, saare tasks ka intezaar (barrier)]]</td><td>[[keeps data in memory where it can ~~ jahan ho sake memory mein]]</td></tr>
+<tr><td>[[when work runs ~~ kaam kab chalta]]</td><td>[[each job as written ~~ har job jaisi likhi]]</td><td>[[only when an action is called ~~ action call hone par]]</td></tr>
+<tr><td>[[many passes over data ~~ data par kai pass]]</td><td>[[slow ~~ dheema]]</td><td>[[fast with caching ~~ cache ke saath tez]]</td></tr></tbody></table></div>
+<p>[[Both still shuffle data over the network when keys must be grouped, so Spark does not remove that cost. ~~ Keys group karni hon to dono network par shuffle karte hain, ye kharcha Spark bhi nahi hataata.]]</p>
+<div class="demo" id="d-mapred"><h4>[[Count words with map and reduce ~~ Map aur reduce se words gino]]</h4><div class="body"></div></div>
+{{M:spark}}
+{{Q:spark}}
+</section>
+
+<section id="sort">
+<h2>Sorting more than memory holds</h2>
+<p>[[To sort data larger than memory: sort pieces that fit, write each sorted piece (a run) to disk, then merge the runs by reading only their front parts. Across machines, each machine sorts its share with limited memory and the machines then merge with one another. ~~ Memory se bada data sort karne ke liye: memory mein aane wale tukde sort karo, har sorted tukda (run) disk par likho, phir runs ke sirf aage wale hisse padhkar merge karo. Kai machines par har machine apna hissa kam memory mein sort karti hai, phir aapas mein merge.]]</p>
+<div class="key">$$\text{runs}=\left\lceil\frac{\text{data}}{\text{memory}}\right\rceil,\qquad \text{HDFS blocks}=\left\lceil\frac{\text{file}}{\text{block}}\right\rceil$$</div>
+<p>[[One petabyte on 10 machines is 100 terabytes each, far more than memory, so loading all of it and calling an ordinary sort cannot work. ~~ 10 machines par 1 petabyte matlab har ek par 100 terabyte, memory se bahut zyada, isliye sab load karke aam sort chalana namumkin.]]</p>
+<div class="demo" id="d-sort"><h4>[[Sort more than fits in memory ~~ Memory se zyada data sort karo]]</h4><div class="body"></div></div>
+{{M:sort}}
+</section>
+
+<section id="hash">
+<h2>Hashing and partitioning</h2>
+<p>[[A hash function turns a key into a number. The number modulo the count of partitions says which machine gets the key, so equal keys always meet. If one key is very common, its partition becomes a hot spot. ~~ Hash function key ko number banata hai. Number modulo partitions batata hai key kis machine par jaayegi, isliye same keys hamesha milti hain. Koi key bahut common ho to uska partition hot spot ban jaata hai.]]</p>
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[how Spark differs from MapReduce, what big data means, which systems use divide and conquer, and sorting a petabyte ~~ Spark MapReduce se kaise alag hai, big data ka matlab, divide and conquer kaun use karta hai, aur petabyte sort karna]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

@@ -1,0 +1,4 @@
+trace('d-rec',['Procedure fact(n)','  if (n == 0) return(1)','  return(n * fact(n - 1))','answer = fact(4)'],snap=>{
+  const stack=[];const f=n=>{stack.push('fact('+n+')');snap(1,{n,stack:[...stack]});if(n===0){stack.pop();snap(1,{'returns':1,stack:[...stack]});return 1}snap(2,{n,stack:[...stack]});const r=n*f(n-1);stack.pop();snap(2,{'returns':r,stack:[...stack]});return r};snap(3,{stack:[]});const a=f(4);snap(3,{answer:a})});
+trace('d-dfs',['dfs(G, v):','  mark v','  for each u in G[v]:','    if u not marked: dfs(G, u)'],snap=>{
+  const G={A:['B','C'],B:['A','D'],C:['A','D'],D:['B','C','E'],E:['D']},visited=[];const d=v=>{visited.push(v);snap(1,{v,visited:[...visited]});for(const u of G[v]){snap(2,{v,u,visited:[...visited]});if(!visited.includes(u)){snap(3,{v,u,visited:[...visited]});d(u)}}};snap(0,{v:'A',visited:[]});d('A')});

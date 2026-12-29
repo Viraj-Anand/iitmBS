@@ -1,0 +1,36 @@
+<!-- Own text and examples. -->
+<section id="sat">
+<h2>[[SAT solvers ~~ SAT solvers]]</h2>
+<p>[[A <b>SAT solver</b> takes a formula in CNF (an AND of OR clauses). <b>DPLL</b> picks a variable, applies <b>unit propagation</b> (a clause with one literal left forces it) and backtracks; modern <b>CDCL</b> solvers also learn a clause from each conflict. They solve huge practical instances although worst case time is exponential. ~~ <b>SAT solver</b> CNF formula leta (OR clauses ka AND). <b>DPLL</b> variable chunta, <b>unit propagation</b> (ek hi literal bacha to majboori) aur backtrack; aaj ke <b>CDCL</b> har takraav se clause seekhte. Bade practical instances hal hote, worst case exponential.]]</p>
+<div class="demo" id="d-unit"><h4>[[Unit propagation ~~ Unit propagation]]</h4><p class="hint">[[Follow the forced choices. ~~ Majboori wale chunaav dekho.]]</p><div class="body"></div></div>
+{{M:sat}}
+</section>
+
+<section id="lp">
+<h2>[[LP and ILP solvers ~~ LP aur ILP solvers]]</h2>
+<p>[[A <b>linear program</b> optimises a linear objective under linear constraints; it is solvable in polynomial time, and solvers use simplex or interior point methods. An <b>integer</b> program is NP-hard; solvers combine LP relaxation, branch and bound and cutting planes. ~~ <b>LP</b> linear objective aur constraints; polynomial mein hal, solvers simplex ya interior point. <b>Integer</b> program NP-hard; solvers LP relaxation, branch and bound, cutting planes jodte.]]</p>
+{{M:lp}}
+</section>
+
+<section id="model">
+<h2>[[Modelling by reduction ~~ Reduction se modelling]]</h2>
+<p>[[To use a solver, translate: graph colouring uses a variable x(v,c) per vertex and colour; clauses say each vertex has a colour and neighbours do not share one. Check that solutions map back. ~~ Solver ke liye anuvaad karo: graph colouring mein har vertex aur rang ka variable x(v,c); clauses: har vertex ka rang, padosi ka same nahi. Hal wapas map hona chahiye.]]</p>
+<div class="ex"><h4>[[Count ~~ Ginti]]</h4><p>[[3 colours, n vertices, m edges: 3n variables, n "at least one colour" clauses and 3m "not both" clauses. ~~ 3 rang, n vertex, m edge: 3n variables, n + 3m clauses.]]</p></div>
+{{Q:col}}
+{{M:model}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[this week has no tagged past questions; be ready to encode a small problem as clauses or an integer program. ~~ is week ke tagged sawaal nahi; chhoti problem ko clauses ya integer program mein likhna aana chahiye.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

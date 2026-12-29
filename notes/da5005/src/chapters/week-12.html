@@ -1,0 +1,43 @@
+<section id="sources">
+<h2>Where bias comes from</h2>
+<p>[[Training text reflects the people who wrote it. Unbalanced data, biased labels, the model's design and feedback loops (learning from biased human ratings, or from its own outputs) can all amplify it. A sentiment model that scores sentences lower just because they name a political or social group shows unintended bias. ~~ Training text likhne walon ko dikhata hai. Asantulit data, pakshpaati labels, model ka design aur feedback loop (pakshpaati insaani rating ya apne output se seekhna) use badha sakte hain. Sirf kisi group ka naam aane se vaakya ko kam score dena anjaane bias ka udaaharan hai.]]</p>
+<div class="ex ana"><h4>[[Comparison: a copy of a copy ~~ Misaal: photocopy ki photocopy]]</h4><p>[[A small smudge grows darker with every copy made from the previous one. ~~ Chhota dhabba har nayi copy mein gehra hota jaata hai.]]</p></div>
+{{M:sources}}
+{{Q:sources}}
+</section>
+
+<section id="fairness">
+<h2>Fairness checks</h2>
+<p>[[Compare the model across groups. Demographic parity asks for equal rates of positive output; equal opportunity asks for equal true positive rates. A system that answers differently for the same question when only a name or gender changes is a concern. ~~ Model ko groups par compare karo. Demographic parity positive output ki barabar dar maangti hai; equal opportunity barabar true positive rate. Sirf naam ya gender badalne par alag jawab chinta ki baat hai.]]</p>
+<div class="demo" id="d-fair"><h4>[[Compare two groups ~~ Do groups ki tulna]]</h4><div class="body"></div></div>
+{{M:fairness}}
+</section>
+
+<section id="mitigate">
+<h2>Mitigation</h2>
+<p>[[Act at three points. Before training: rebalance or augment data, for example swapping gender words. During training: change the loss to penalise unfair behaviour or weight rare groups. After training: adjust thresholds or filter outputs. Document data and limits, and keep people in the loop. ~~ Teen jagah kaam karo. Training se pehle: data santulit ya augment, jaise gender shabd badalna. Training ke dauraan: loss badalkar anyaay par penalty ya kam groups ko weight. Training ke baad: thresholds badlo ya output filter. Data aur seemaayein likho, insaan ko loop mein rakho.]]</p>
+{{M:mitigate}}
+{{Q:mitigate}}
+</section>
+
+<section id="evaluate">
+<h2>Evaluation measures</h2>
+<p>[[Accuracy misleads when classes are uneven, because it counts the common class most: a tagger can be 95 percent right and still fail on rare tags. Use per class precision, recall and macro F1. For generated text, BLEU counts matching n-grams against references, ROUGE measures how much of the reference is covered, and perplexity $e^{-\frac1N\sum\ln p}$ measures how surprised a language model is (lower is better). ~~ Classes asamaan hon to accuracy bhraamak, kyunki aam class sabse zyada ginti hai: tagger 95 percent sahi hokar bhi durlabh tags par fail ho sakta. Har class ka precision, recall aur macro F1 lo. Generated text ke liye BLEU reference se milte n-grams ginta hai, ROUGE reference ka kitna hissa aaya, aur perplexity $e^{-\frac1N\sum\ln p}$ language model kitna chaunka (kam behtar).]]</p>
+<div class="demo" id="d-bleu"><h4>[[Count matching n-grams ~~ Milte n-grams gino]]</h4><p class="hint">[[Reference: "the cat sat on the mat". ~~ Reference: "the cat sat on the mat".]]</p><div class="body"></div></div>
+{{M:evaluate}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[kinds of bias and mitigation, what amplifies bias and why accuracy can mislead ~~ bias aur mitigation ke prakaar, bias kya badhata hai aur accuracy kyun bhraamak]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

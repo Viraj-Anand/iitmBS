@@ -1,0 +1,42 @@
+<!-- Own text and examples. -->
+<section id="dfa">
+<h2>[[Reading a DFA ~~ DFA padhna]]</h2>
+<p>[[The most asked skill here is to look at a machine and say which strings it accepts. A <b>DFA</b> (deterministic finite automaton) has a finite set of states $Q$, an alphabet $\Sigma$, a transition function $\delta$, one start state and a set of accepting states $F$. From every state there is <b>exactly one</b> move for every symbol. ~~ Yahan sabse zyada poochha jaane wala kaam hai machine dekhkar batana ki wo kaunsi strings accept karti hai. <b>DFA</b> mein finite states $Q$, alphabet $\Sigma$, transition function $\delta$, ek start state aur accepting states $F$ hote hain. Har state se har symbol par <b>theek ek</b> move hota hai.]]</p>
+<p>[[A string is accepted if, after reading all of it, the machine stands in a state of $F$. Passing through such a state on the way does not count. ~~ String tab accept hoti hai jab poori padhne ke baad machine $F$ ki state mein ho. Raaste mein aisi state se guzarna nahi ginta.]]</p>
+<p>[[To find the language, ask what each state <b>remembers</b> about the input read so far, for example "even number of 1s" or "last symbol was 0". ~~ Language dhoondne ke liye poochho ki har state ab tak ke input ke baare mein kya <b>yaad</b> rakhti hai, jaise "1 even baar" ya "aakhri symbol 0".]]</p>
+<div class="ex ana"><h4>[[A turnstile ~~ Metro ka gate]]</h4><p>[[A metro gate has two states, locked and open. A tap opens it and walking through locks it. It needs no count of the people, only its present state. ~~ Metro gate ki do states hain, band aur khula. Card tap karne se khulta hai, nikalne se band. Use logon ki ginti nahi chahiye, bas abhi ki state.]]</p></div>
+<div class="demo" id="d-dfa"><h4>[[Feed the machine ~~ Machine ko string do]]</h4><p class="hint">[[Type a string of 0s and 1s and step through it. ~~ 0 aur 1 ki string likho aur step se chalao.]]</p><div class="body"></div></div>
+{{Q:read}}
+{{M:dfa}}
+</section>
+
+<section id="nfa">
+<h2>[[NFA and subset construction ~~ NFA aur subset construction]]</h2>
+<p>[[An <b>NFA</b> may have several moves, or none, for a symbol, and may use $\varepsilon$ moves that read nothing. It accepts a string if <b>some</b> path ends in an accepting state. ~~ <b>NFA</b> mein ek symbol par kai moves ya koi bhi nahi ho sakta, aur bina kuch padhe $\varepsilon$ moves bhi. String accept hoti hai agar <b>koi ek</b> raasta accepting state par khatam ho.]]</p>
+<p>[[NFAs are no more powerful than DFAs. The <b>subset construction</b> builds a DFA whose states are sets of NFA states: start with the $\varepsilon$-closure of the start state, and for each set and symbol collect everywhere you can go. A set is accepting if it contains any accepting state. With $n$ NFA states there are at most $2^n$ subsets, and only the reachable ones are needed. ~~ NFA, DFA se zyada taakatwar nahi. <b>Subset construction</b> aisa DFA banata hai jiski states NFA states ke sets hain: start state ke $\varepsilon$-closure se shuru, har set aur symbol ke liye jahan-jahan ja sakte ho sab ikattha karo. Set accepting hai agar usme koi accepting state ho. $n$ NFA states se zyada se zyada $2^n$ subsets, aur sirf pahunchne layak chahiye.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua sawaal]]</h4><p>[[NFA for "ends in 01": p loops on 0 and 1, p goes to q on 0, q goes to r on 1, r accepts. Subsets: {p} on 0 gives {p,q}; {p,q} on 1 gives {p,r}; {p,r} on 0 gives {p,q}. Three reachable states, not eight. ~~ "01 par khatam" ka NFA: p 0 aur 1 par loop, 0 par q, q se 1 par r, r accepting. Subsets: {p} se 0 par {p,q}; {p,q} se 1 par {p,r}; {p,r} se 0 par {p,q}. Teen reachable states, aath nahi.]]</p></div>
+<div class="demo" id="d-nfa"><h4>[[Many places at once ~~ Ek saath kai jagah]]</h4><p class="hint">[[Watch the set of current states. It is one state of the DFA. ~~ Current states ka set dekho. Wahi DFA ki ek state hai.]]</p><div class="body"></div></div>
+{{Q:subset}}
+{{M:nfa}}
+</section>
+
+<section id="product">
+<h2>[[Tracking two things at once ~~ Do cheezein ek saath]]</h2>
+<p>[[To accept strings that satisfy two conditions, run both machines side by side. The <b>product DFA</b> has pairs of states, so sizes multiply: 3 states for length modulo 3 and 2 for parity give 6 states. For "and", accept when both accept; for "or", when at least one does. ~~ Do shartein ek saath chahiye to dono machines saath chalao. <b>Product DFA</b> ki states pairs hain, isliye size guna hote hain: length mod 3 ki 3 aur parity ki 2 se 6. "Aur" ke liye dono accept karein, "ya" ke liye koi ek.]]</p>
+{{M:product}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[describing the language of a given DFA, deciding which strings a DFA or NFA accepts, and converting an NFA by subset construction. ~~ diye DFA ki language batana, DFA ya NFA kaunsi strings accept karta hai, aur subset construction se NFA ko badalna.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

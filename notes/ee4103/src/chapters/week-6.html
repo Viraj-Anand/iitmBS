@@ -1,0 +1,38 @@
+<!-- Own text and examples. -->
+<section id="arch">
+<h2>[[Receiver architectures ~~ Receiver ka dhancha]]</h2>
+<p>[[A superheterodyne receiver mixes the wanted station down to a fixed intermediate frequency (IF), where one good filter and amplifier serve every station. Tuning changes only the local oscillator. A second input, the image frequency, also lands on the IF, so it must be filtered before the mixer. ~~ Superheterodyne receiver chahiye station ko mix karke ek fixed intermediate frequency (IF) par laata hai, jahan ek achha filter aur amplifier har station ke liye kaam karta hai. Tuning sirf local oscillator badalti hai. Doosri frequency, image, bhi IF par girti hai, to use mixer se pehle filter karte hain.]]</p>
+<div class="key">$$f_{IF}=|f_{LO}-f_{RF}|,\qquad f_{image}=f_{RF}+2f_{IF}\ \ (f_{LO}>f_{RF})$$</div>
+<p>[[A direct conversion (zero IF) receiver mixes straight to complex baseband with I and Q branches. It has no image filter and suits chips, but suffers DC offset, oscillator leakage and I/Q imbalance. ~~ Direct conversion (zero IF) receiver seedha complex baseband par I aur Q se mix karta hai. Image filter nahi, chip ke liye achha, par DC offset, oscillator leakage aur I/Q asantulan ki dikkat.]]</p>
+<div class="demo" id="d-img"><h4>[[Find the image ~~ Image dhoondho]]</h4><p class="hint">[[Tune across the band. ~~ Band mein tune karo.]]</p><div class="body"></div></div>
+{{M:het}}
+</section>
+<section id="noise">
+<h2>[[Noise figure and matching ~~ Noise figure aur matching]]</h2>
+<p>[[Thermal noise at room temperature is about −174 dBm per hertz. A stage adds its own noise; its noise figure in dB is how much the SNR drops through it. In a chain the first stage matters most, so a low noise amplifier with good gain goes first. ~~ Room temperature par thermal noise lagbhag −174 dBm per hertz. Har stage apna noise jodta hai; noise figure dB mein batata hai SNR kitna gira. Kadi mein pehla stage sabse ahem, isliye achhe gain wala low noise amplifier pehle.]]</p>
+<div class="key">$$F=F_1+\frac{F_2-1}{G_1}+\frac{F_3-1}{G_1G_2}+\dots\ \ \text{(linear values)},\qquad N_{dBm}=-174+10\log_{10}B+NF$$</div>
+<p>[[Impedance matching (load equal to the conjugate of the source impedance) passes the most power and avoids reflections, for instance between antenna and amplifier. ~~ Impedance matching (load source impedance ka conjugate) sabse zyada power deta hai aur reflection rokta hai, jaise antenna aur amplifier ke beech.]]</p>
+<div class="ex ana"><h4>[[Comparison: passing a message ~~ Misaal: baat aage pahunchana]]</h4><p>[[If the first person mishears, nobody later can fix it. ~~ Pehla aadmi galat sune to baad wale theek nahi kar sakte.]]</p></div>
+{{Q:first}}
+{{M:nf}}
+</section>
+<section id="link">
+<h2>[[Antennas and link budget ~~ Antenna aur link budget]]</h2>
+<p>[[An antenna gain says how strongly it concentrates power in a direction. Adding gains and subtracting losses in dB gives received power. Free space loss grows with the square of distance and of frequency. Receiver sensitivity is the noise floor plus the SNR required; the spare amount above it is the link margin. ~~ Antenna gain batata hai power kisi disha mein kitni simti. dB mein gain jodo, loss ghatao, received power milegi. Free space loss doori aur frequency ke square se badhta hai. Sensitivity = noise floor + zaroori SNR; usse upar ki bachat link margin.]]</p>
+<div class="key">$$L_{fs}=20\log_{10}\!\frac{4\pi d}{\lambda},\qquad \text{sensitivity}=-174+10\log_{10}B+NF+SNR_{min}$$</div>
+<div class="demo" id="d-link"><h4>[[Close the link ~~ Link band karo]]</h4><p class="hint">[[Change distance, frequency and gains. ~~ Doori, frequency aur gain badlo.]]</p><div class="body"></div></div>
+{{M:link}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[This course has no past papers on file, so these questions follow the syllabus. ~~ Is course ke purane paper uplabdh nahi, isliye sawaal syllabus par hain.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

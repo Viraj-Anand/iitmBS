@@ -1,0 +1,51 @@
+<!-- Own text and examples. -->
+<section id="gd">
+<h2>[[Gradient descent ~~ Gradient descent]]</h2>
+<p>[[Start somewhere. Compute the gradient, which points uphill. Take a step the other way. Repeat. ~~ Kahin se shuru karo. Gradient nikaalo, jo upar ki taraf dikhata hai. Ulti taraf ek kadam lo. Dohraao.]]</p>
+<div class="key">$$x_{t+1}=x_t-\eta\,\nabla f(x_t)$$</div>
+<p>[[The step size $\eta$ matters. Too small and progress crawls. Too large and you jump over the bottom and may move away from it. ~~ Step size $\eta$ mahatvapoorn hai. Bahut chhota to raaste par rengna. Bahut bada to tal ke paar kood jaoge aur door bhi ja sakte ho.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[$f(x)=(x-3)^2$, start $x_0=0$, $\eta=0.25$. The slope is $2(x-3)=-6$, so $x_1=1.5$. Next slope $-3$, so $x_2=2.25$. ~~ $f(x)=(x-3)^2$, shuruaat $x_0=0$, $\eta=0.25$. Dhalaan $2(x-3)=-6$, to $x_1=1.5$. Agli dhalaan $-3$, to $x_2=2.25$.]]</p></div>
+<p>[[For $f(x)=a(x-c)^2$ each step multiplies the distance to $c$ by $1-2\eta a$. It converges when that factor is between $-1$ and $1$. ~~ $f(x)=a(x-c)^2$ ke liye har step $c$ se doori ko $1-2\eta a$ se guna karta hai. Ye factor $-1$ aur $1$ ke beech ho tabhi converge hota hai.]]</p>
+<div class="demo" id="d-gd"><h4>[[Choose the step size ~~ Step size chuno]]</h4><p class="hint">[[Watch five steps on a parabola. ~~ Parabola par paanch step dekho.]]</p><div class="body"></div></div>
+{{Q:gd}}
+{{M:gd}}
+</section>
+
+<section id="descent">
+<h2>[[Descent directions ~~ Descent directions]]</h2>
+<p>[[A direction $d$ is a descent direction at $x$ if a small step along it lowers $f$. The test is $\nabla f(x)^Td\lt 0$. The negative gradient is the steepest choice, but many others work too. ~~ Disha $d$, $x$ par descent direction hai agar us taraf chhota kadam $f$ ghataye. Test hai $\nabla f(x)^Td\lt 0$. Negative gradient sabse tez chunaav hai, par aur bhi kai chalte hain.]]</p>
+{{M:desc}}
+</section>
+
+<section id="taylor">
+<h2>[[Taylor series ~~ Taylor series]]</h2>
+<p>[[Taylor’s series rebuilds a smooth function near a point from its derivatives there. Gradient descent is what you get by trusting only the first two terms. ~~ Taylor series point ke paas smooth function ko uske derivatives se dobara banati hai. Sirf pehle do terms par bharosa karo to gradient descent milta hai.]]</p>
+<div class="key">$$f(x+h)=f(x)+f'(x)h+\tfrac12f''(x)h^2+\tfrac16f'''(x)h^3+\dots$$</div>
+<p>[[In several variables the second term uses the gradient and the third uses the Hessian $H$. ~~ Kai variables mein doosre term mein gradient aur teesre mein Hessian $H$ aata hai.]]</p>
+<div class="key">$$f(x+d)\approx f(x)+\nabla f^Td+\tfrac12d^TH\,d$$</div>
+{{Q:taylor}}
+{{M:taylor}}
+</section>
+
+<section id="stationary">
+<h2>[[Stationary points ~~ Stationary points]]</h2>
+<p>[[A stationary point has zero gradient. In one variable check the second derivative: positive means a minimum, negative a maximum, zero means the test says nothing. In several variables use the eigenvalues of the Hessian from week 6. ~~ Stationary point par gradient zero hota hai. Ek variable mein second derivative dekho: positive to minimum, negative to maximum, zero to test kuch nahi kehta. Kai variables mein week 6 wale Hessian ke eigenvalues lo.]]</p>
+<div class="ex ana"><h4>[[Comparison: flat places on a hill ~~ Misaal: pahaad ki samtal jagah]]</h4><p>[[A lake bed, a summit and a mountain pass all feel flat underfoot. Only the second look, how the ground bends, tells them apart. ~~ Jheel ka tal, choti aur darra, teeno pair ke neeche samtal lagte hain. Doosri nazar, zameen kaise mudti hai, hi unhe alag karti hai.]]</p></div>
+<div class="demo" id="d-stat"><h4>[[Classify the flat points ~~ Flat points pehchano]]</h4><p class="hint">[[Pick a function and slide along it. ~~ Function chuno aur us par slide karo.]]</p><div class="body"></div></div>
+{{M:stat}}
+</section>
+
+<section id="cheat">
+<h2>[[Cheat sheet ~~ Cheat sheet]]</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>[[Self-check ~~ Khud ko parkho]]</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[gradient descent steps, then classifying stationary points, then Taylor series. ~~ gradient descent ke step, phir stationary points pehchanna, phir Taylor series.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">[[Start again with new numbers ~~ Naye numbers se phir shuru]]</button></div>
+</div>
+</section>

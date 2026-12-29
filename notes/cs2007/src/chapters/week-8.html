@@ -1,0 +1,58 @@
+<!-- Own text and examples. -->
+<section id="generative">
+<h2>[[Generative classification ~~ Generative classification]]</h2>
+<p>[[Model how each class produces its features, then flip it with Bayes rule. ~~ Har class apne features kaise banati hai ye model karo, phir Bayes rule se palto.]]</p>
+<div class="key">$$P(y\mid x)\propto P(y)\,P(x\mid y)$$</div>
+<p>[[With $d$ binary features, a full table for $P(x\mid y)$ needs $2^d-1$ numbers per class, which is hopeless. The naive assumption: features are independent once the class is known. ~~ $d$ binary features par $P(x\mid y)$ ki poori table ko har class ke $2^d-1$ numbers chahiye, namumkin. Naive maanyata: class pata ho to features independent hain.]]</p>
+<div class="key">$$P(x\mid y)=\prod_{j=1}^dP(f_j\mid y)$$</div>
+{{M:generative}}
+</section>
+
+<section id="estimate">
+<h2>[[Estimating the parameters ~~ Parameters ka estimate]]</h2>
+<p>[[For binary features and two classes there are $2d+1$ parameters. Each is a simple fraction. ~~ Binary features aur do class mein $2d+1$ parameters. Har ek seedha hissa hai.]]</p>
+<div class="key">$$\hat p=\frac{\#\{y=1\}}{n},\qquad\hat p^{\,y}_j=\frac{\#\{f_j=1,\ y\}}{\#\{y\}}$$</div>
+<p>[[If a word never appeared with a class, its estimate is 0 and it wipes out the whole product. Laplace smoothing adds one example of all ones and one of all zeros to each class. ~~ Koi word kisi class ke saath kabhi na aaya to estimate 0 aur poora guna zero. Laplace smoothing har class mein ek saare 1 wala aur ek saare 0 wala example jodti hai.]]</p>
+<div class="key">$$\hat p^{\,y}_j=\frac{\#\{f_j=1,\ y\}+1}{\#\{y\}+2}$$</div>
+{{Q:smooth}}
+{{M:estimate}}
+</section>
+
+<section id="predict">
+<h2>[[Making a prediction ~~ Prediction karna]]</h2>
+<p>[[For each class multiply its prior by one factor per feature: $p_j$ if the feature is 1 and $1-p_j$ if it is 0. Pick the larger product. ~~ Har class ke liye prior ko har feature ke ek factor se guna karo: feature 1 ho to $p_j$, 0 ho to $1-p_j$. Bada guna chuno.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[Priors 0.4 spam and 0.6 not. For the words (offer, meeting) = (1, 0): spam has $p=(0.8,0.1)$, not spam $(0.1,0.5)$. Spam: $0.4\times0.8\times0.9=0.288$. Not: $0.6\times0.1\times0.5=0.03$. Spam wins. ~~ Prior spam 0.4, not 0.6. Words (offer, meeting) = (1, 0): spam $p=(0.8,0.1)$, not spam $(0.1,0.5)$. Spam: $0.4\times0.8\times0.9=0.288$. Not: $0.6\times0.1\times0.5=0.03$. Spam jeeta.]]</p></div>
+<p>[[For two classes with binary features the decision boundary is linear in the features. ~~ Do class aur binary features mein decision boundary features mein linear hoti hai.]]</p>
+<div class="demo" id="d-nb"><h4>[[Classify a message ~~ Message classify karo]]</h4><p class="hint">[[Switch words on and off. ~~ Words on aur off karo.]]</p><div class="body"></div></div>
+{{Q:predict}}
+{{M:predict}}
+</section>
+
+<section id="gaussian">
+<h2>[[Gaussian naive Bayes ~~ Gaussian naive Bayes]]</h2>
+<p>[[For real valued features, model each class as a Gaussian with mean $\mu_y$ and covariance $\Sigma$. If both classes share $\Sigma$, the boundary is a straight hyperplane. With different covariances it is a quadratic curve. ~~ Real features ke liye har class ko mean $\mu_y$ aur covariance $\Sigma$ wala Gaussian maano. Dono ka $\Sigma$ same ho to seema seedha hyperplane. Alag ho to quadratic curve.]]</p>
+<div class="key">$$w=\Sigma^{-1}(\mu_1-\mu_0)$$</div>
+<div class="demo" id="d-gnb"><h4>[[Where is the boundary? ~~ Seema kahan hai?]]</h4><p class="hint">[[Two one dimensional classes. Change the prior and the spread. ~~ Ek dimension ki do classes. Prior aur phailav badlo.]]</p><div class="body"></div></div>
+{{M:gaussian}}
+</section>
+
+<section id="limit">
+<h2>[[Limitations ~~ Seemayein]]</h2>
+<p>[[The independence assumption is often false, for example the words New and York. Probabilities can then be badly over confident, though the chosen class is often still right. ~~ Independence maanyata aksar galat, jaise New aur York. Tab probabilities bahut zyada bharose wali ho sakti hain, par chuni class aksar sahi.]]</p>
+{{M:limit}}
+</section>
+
+<section id="cheat">
+<h2>[[Cheat sheet ~~ Cheat sheet]]</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>[[Self-check ~~ Khud ko parkho]]</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[estimating naive Bayes parameters (with smoothing), then predicting with Bayes rule. ~~ naive Bayes parameters ka estimate (smoothing ke saath), phir Bayes rule se prediction.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">[[Start again with new numbers ~~ Naye numbers se phir shuru]]</button></div>
+</div>
+</section>

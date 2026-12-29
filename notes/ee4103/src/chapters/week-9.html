@@ -1,0 +1,36 @@
+<!-- Own text and examples. -->
+<section id="binary">
+<h2>[[BPSK and BFSK ~~ BPSK aur BFSK]]</h2>
+<p>[[BPSK sends the carrier with phase 0 or 180 degrees: two points at plus and minus root Eb. The receiver decides which side of zero the sample is. BFSK uses one of two frequencies; orthogonal tones need twice the energy of BPSK (3 dB more) for the same coherent error rate. ~~ BPSK carrier ko 0 ya 180 degree phase par bhejta hai: plus aur minus root Eb par do point. Receiver dekhta hai sample zero ke kis taraf. BFSK do frequencies mein se ek; same coherent error rate ke liye BPSK se dugni energy (3 dB zyada).]]</p>
+<div class="key">$$P_{BPSK}=Q\!\left(\sqrt{\tfrac{2E_b}{N_0}}\right),\qquad P_{BFSK}=Q\!\left(\sqrt{\tfrac{E_b}{N_0}}\right)$$</div>
+<p>[[Q(x) is the chance that a standard normal variable exceeds x, so it falls very fast. ~~ Q(x) standard normal ke x se bada hone ka chance hai, to bahut tezi se ghat-ta hai.]]</p>
+<div class="demo" id="d-ber"><h4>[[Error rate against Eb/N0 ~~ Eb/N0 aur error rate]]</h4><p class="hint">[[Move Eb/N0 in dB. ~~ Eb/N0 dB mein badlo.]]</p><div class="body"></div></div>
+{{M:bpsk}}
+</section>
+<section id="mary">
+<h2>[[QPSK and QAM ~~ QPSK aur QAM]]</h2>
+<p>[[With M points each symbol carries log2 M bits. QPSK is BPSK on I and on Q together: 2 bits per symbol at the same bit error rate, so half the bandwidth of BPSK at the same bit rate. M-QAM uses a grid of amplitudes; denser grids carry more bits but points sit closer, so they need more SNR. Gray labelling makes neighbours differ by one bit. ~~ M points par har symbol log2 M bits. QPSK I aur Q par ek saath BPSK: same bit error rate par 2 bits per symbol, to same bit rate par aadha bandwidth. M-QAM amplitude ka grid; ghana grid zyada bits par points paas, to zyada SNR. Gray labelling se padosi ek bit alag.]]</p>
+<div class="key">$$R_b=R_s\log_2M$$</div>
+<div class="ex ana"><h4>[[Comparison: seats in a hall ~~ Misaal: hall ki seat]]</h4><p>[[Pack more chairs in the same hall and each guest has less room to wobble. ~~ Usi hall mein zyada kursi lagao to har mehmaan ko hilne ki jagah kam.]]</p></div>
+<div class="demo" id="d-con"><h4>[[Constellation ~~ Constellation]]</h4><p class="hint">[[Choose the bits per symbol and see the grid. ~~ Bits per symbol chuno aur grid dekho.]]</p><div class="body"></div></div>
+{{Q:qpsk}}
+{{M:mqam}}
+</section>
+<section id="capacity">
+<h2>[[BER, SNR and capacity ~~ BER, SNR aur capacity]]</h2>
+<p>[[SNR and Eb/N0 are linked by spectral efficiency: SNR = (Eb/N0)(Rb/B). Shannon sets the ceiling; practical systems come close with strong codes, choosing modulation and code rate to match the current channel (adaptive modulation). At very low spectral efficiency the least Eb/N0 possible is about −1.6 dB. ~~ SNR aur Eb/N0 spectral efficiency se jude: SNR = (Eb/N0)(Rb/B). Shannon chhat tay karta hai; strong codes se asli system paas pahunchte hain, channel ke hisaab se modulation aur code rate chunte hain (adaptive modulation). Bahut kam spectral efficiency par sabse kam Eb/N0 lagbhag −1.6 dB.]]</p>
+{{M:cap}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[This course has no past papers on file, so these questions follow the syllabus. ~~ Is course ke purane paper uplabdh nahi, isliye sawaal syllabus par hain.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

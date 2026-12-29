@@ -1,0 +1,39 @@
+<!-- Own text and examples. -->
+<section id="isa">
+<h2>[[Instruction sets and registers ~~ Instruction set aur register]]</h2>
+<p>[[An instruction set is the contract between software and processor. 32 bit x86 has eight general registers: eax, ebx, ecx, edx, esi, edi, ebp, esp, plus eip (next instruction) and eflags. ax is the low 16 bits of eax; al and ah are its low and next bytes. ~~ Instruction set software aur processor ka samjhauta. 32 bit x86 mein aath general registers: eax, ebx, ecx, edx, esi, edi, ebp, esp, saath mein eip aur eflags. ax, eax ke neeche ke 16 bit; al aur ah uske do bytes.]]</p>
+<div class="ex ana"><h4>[[Comparison: Desk and cupboard ~~ Misaal: Mez aur almari]]</h4><p>[[Registers are the papers on your desk: few and instant. Memory is the cupboard: big but a walk away. ~~ Register mez ke kagaz: kam aur turant. Memory almari: badi par uthna padta.]]</p></div>
+<div class="demo" id="d-reg"><h4>[[Parts of eax ~~ eax ke hisse]]</h4><p class="hint">[[Write a value and read al, ah and ax. ~~ Value likho aur al, ah, ax padho.]]</p><div class="body"></div></div>
+{{Q:reg}}
+{{M:isa}}
+</section>
+<section id="memory">
+<h2>[[Memory organisation ~~ Memory organisation]]</h2>
+<p>[[Memory is an array of bytes, each with an address. x86 is little endian: the least significant byte sits at the lowest address. Sizes: byte, word (2), dword (4). ~~ Memory bytes ka array, har ek ka address. x86 little endian: sabse chhota byte sabse chhote address par. Size: byte, word (2), dword (4).]]</p>
+<div class="demo" id="d-endian"><h4>[[Little endian ~~ Little endian]]</h4><p class="hint">[[See how a 32 bit value lies in memory. ~~ 32 bit value memory mein kaise rakhti.]]</p><div class="body"></div></div>
+{{Q:endian}}
+{{M:memory}}
+</section>
+<section id="access">
+<h2>[[Moving data and addressing ~~ Data move aur addressing]]</h2>
+<p>[[mov copies; it does not remove the source. Square brackets mean the memory at that address. Addressing can be base plus index times scale (1, 2, 4, 8) plus a displacement. One instruction cannot move memory to memory. ~~ mov copy karta, source rehta. Square bracket matlab us address ki memory. Address = base + index x scale (1,2,4,8) + displacement. Ek instruction memory se memory nahi.]]</p>
+<pre class="code"><code>mov eax, 5            ; immediate
+mov ebx, [arr]        ; load from memory
+mov ecx, [arr + esi*4]; element esi of an int array
+lea edx, [arr + 8]    ; address only, no memory read</code></pre>
+{{Q:lea}}
+{{M:access}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[There are no past papers for this course, so questions follow the syllabus: sub-registers, byte order and addresses. ~~ Is course ke purane paper nahi; sawaal syllabus se: sub-register, byte order, address.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

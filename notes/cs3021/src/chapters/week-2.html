@@ -1,0 +1,42 @@
+<!-- Own text and examples. -->
+<section id="regex">
+<h2>[[What a regular expression generates ~~ Regular expression kya banata hai]]</h2>
+<p>[[A <b>regular expression</b> is built from symbols with three operations: union, written $+$ (either one), concatenation (one after the other) and star (zero or more repeats). Star binds tightest, then concatenation, then union. So $01^{*}$ means a 0 followed by any number of 1s, while $(01)^{*}$ means repeats of the block 01. ~~ <b>Regular expression</b> symbols se teen operations se banta hai: union $+$ (koi ek), concatenation (ek ke baad ek) aur star (zero ya zyada baar). Star sabse pehle, phir concatenation, phir union. Isliye $01^{*}$ yaani ek 0 aur phir kitne bhi 1, aur $(01)^{*}$ yaani 01 block ka dohraav.]]</p>
+<p>[[To test a string, cut it into pieces that match the parts in order. To name the language, find what every generated string <b>must</b> contain and what it can never contain. ~~ String test karne ke liye use tukdon mein kaato jo parts se kram mein match karein. Language batane ke liye dekho har string mein kya <b>zaroor</b> hai aur kya kabhi nahi ho sakta.]]</p>
+<p>[[$\emptyset$ is the language with no strings, $\varepsilon$ is the language with only the empty string, and $\emptyset^{*}$ equals $\varepsilon$. ~~ $\emptyset$ mein koi string nahi, $\varepsilon$ mein sirf khaali string, aur $\emptyset^{*}$, $\varepsilon$ ke barabar hai.]]</p>
+<div class="ex ana"><h4>[[A menu ~~ Menu card]]</h4><p>[[Union is "tea or coffee", concatenation is "then a snack", star is "as many snacks as you like, or none". ~~ Union matlab "chai ya coffee", concatenation "phir snack", star "jitne chaaho snack, ya ek bhi nahi".]]</p></div>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua sawaal]]</h4><p>[[$(0+1)^{*}01(0+1)^{*}$ is every string with 01 somewhere. The outer parts allow anything, and the middle forces one occurrence. ~~ $(0+1)^{*}01(0+1)^{*}$ matlab har wo string jisme kahin 01 ho. Bahar ke hisse kuch bhi lete hain, beech wala ek baar 01 zaroori karta hai.]]</p></div>
+<div class="demo" id="d-re"><h4>[[Test a string ~~ String jaancho]]</h4><p class="hint">[[Pick an expression and type strings. ~~ Expression chuno aur strings likho.]]</p><div class="body"></div></div>
+{{Q:match}}
+{{M:regex}}
+</section>
+
+<section id="counting">
+<h2>[[Counting strings of one length ~~ Ek length ki strings ginna]]</h2>
+<p>[[A repeated question is how many distinct strings of length $n$ an expression generates. Think about the shape of the strings so that none is counted twice. $0^{*}1^{*}$ has $n+1$ strings of length $n$ (choose where the 1s start). Strings with no two 1s next to each other follow the Fibonacci pattern 2, 3, 5, 8 for $n = 1, 2, 3, 4$. ~~ Baar-baar poochha jaata hai ki expression length $n$ ki kitni alag strings banata hai. String ki banavat socho taaki koi do baar na gine. $0^{*}1^{*}$ ki length $n$ ki $n+1$ strings (1 kahan se shuru). Do 1 saath na hon wali strings Fibonacci 2, 3, 5, 8 dikhati hain.]]</p>
+<div class="demo" id="d-cnt"><h4>[[Count by brute force ~~ Saari strings gino]]</h4><p class="hint">[[Move the length and see which strings survive. ~~ Length badlo aur dekho kaunsi strings bachti hain.]]</p><div class="body"></div></div>
+{{M:count}}
+</section>
+
+<section id="convert">
+<h2>[[Between automata and expressions ~~ Automata aur expressions ke beech]]</h2>
+<p>[[<b>Kleene's theorem</b>: regular expressions, DFAs and NFAs describe exactly the same class, the <b>regular languages</b>. Expression to NFA: build small pieces and join them with $\varepsilon$ moves (Thompson's construction). DFA to expression: <b>state elimination</b>. Add a new start and a new accept state, remove the other states one at a time, and give each path through the removed state $k$ from $i$ to $j$ the label $R_{ik}R_{kk}^{*}R_{kj}$, added to the old label. ~~ <b>Kleene ka theorem</b>: regex, DFA aur NFA ek hi class batate hain, <b>regular languages</b>. Expression se NFA: chhote tukde banao aur $\varepsilon$ moves se jodo (Thompson). DFA se expression: <b>state elimination</b>. Naya start aur naya accept jodo, baaki states ek-ek karke hatao, aur hati state $k$ se hokar $i$ se $j$ wale raaste ko $R_{ik}R_{kk}^{*}R_{kj}$ label do, purane label mein jod kar.]]</p>
+<div class="demo" id="d-elim"><h4>[[Eliminate one state ~~ Ek state hatao]]</h4><p class="hint">[[Follow the new label being formed. ~~ Naya label bante dekho.]]</p><div class="body"></div></div>
+{{Q:elim}}
+{{M:elim}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[which strings or which language an expression describes, counting strings of a given length, and turning a DFA into an expression. ~~ expression kaunsi strings ya language batata hai, di hui length ki strings ginna, aur DFA ko expression mein badalna.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

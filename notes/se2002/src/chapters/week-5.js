@@ -1,0 +1,4 @@
+panel("d-reg",[["b","slope",0,4,.25,1],["a","intercept",-2,4,.5,1]],({a,b})=>{const P=[[1,3],[2,4],[3,7],[4,8],[5,11]],sse=P.reduce((t,p)=>t+(p[1]-a-b*p[0])**2,0),mean=6.6,sst=P.reduce((t,p)=>t+(p[1]-mean)**2,0);
+ return[[plot({x:[0,6],y:[-2,14],curves:[[x=>a+b*x,"--a"]],dots:P.map(p=>[p[0],p[1],"--o"])}),kitTable([L("measure","maap"),L("value","value")],[[L("squared error","squared error"),fx(sse,2)],["R²",fx(1-sse/sst,3)]])],"The best line has slope 2 and intercept 0.6. With intercept steps of 0.5, try 0.5.","Sabse achhi line: slope 2, intercept 0.6. 0.5 step mein 0.5 aazmao."]});
+panel("d-sim",[["t","angle of the second vector (degrees)",0,180,15,45]],({t})=>{const a=t*Math.PI/180,c=Math.cos(a);
+ return[[plot({x:[-1.2,1.2],y:[-.2,1.2],lines:[[0,0,1,0,"--a"],[0,0,Math.cos(a),Math.sin(a),"--o"]]})],`Cosine similarity ${fx(c,3)}. Length does not matter, only direction.`,`Cosine similarity ${fx(c,3)}. Lambai nahi, sirf disha maayne rakhti hai.`]});

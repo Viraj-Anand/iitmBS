@@ -1,0 +1,7 @@
+module.exports=({group,num,mcq,multiq,mc})=>{
+mc('trust','[[Where should the server get the owner id of a new todo? ~~ Naye todo ka owner id server kahan se le?]]',[['from the verified token',1,'Right.'],['from the request body as sent',0,'A client can lie.'],['from the URL query',0,'Also client controlled.'],['from a random number',0,'No.']],'[[What can the client forge? ~~ Client kya badal sakta?]]','[[The token is signed. ~~ Token signed hai.]]');
+group('[[Full stack ~~ Full stack]]');
+multiq('Deploy','deploy','[[Good deployment practice? ~~ Deploy ki achhi aadat?]]',[['secrets in environment variables',1],['HTTPS',1],['the database password in React code',0],['migrations for schema changes',1]],'[[Front end code is public. ~~ Frontend sabko dikhta.]]','[[Never ship secrets to the browser. ~~ Browser ko secret mat bhejo.]]');
+mcq('Validate','flow','[[Client side validation alone is ~~ Sirf client side validation]]',[['not enough, since requests can be sent without the form',1,'Right.'],['fully secure',0,'No.'],['slower than server checks',0,'Not the point.'],['illegal',0,'No.']],'[[Think of curl. ~~ curl socho.]]','[[Server must check. ~~ Server jaanche.]]');
+num('Round trips','flow',[[1,3],[2,5],[1,10]],(a,b)=>({q:`[[A page makes ${a} request for lists and then one request per item for ${b} items. Total requests? ~~ Page lists ki ${a} request, phir ${b} items mein har ek ki ek. Kul requests?]]`,a:a+b,w:[[a*b,'[[Add them, do not multiply. ~~ Jodo, guna nahi.]]']],h:'a + b',s:`${a}+${b} = ${a+b}`}));
+};

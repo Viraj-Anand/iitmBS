@@ -1,0 +1,43 @@
+<!-- Own text and examples. -->
+<section id="arith">
+<h2>[[Arrays and pointer arithmetic ~~ Arrays aur pointer arithmetic]]</h2>
+<p>[[This is the most asked topic of the week. An array is a row of same-type elements in consecutive memory, numbered from 0. In most expressions the array name turns into the address of its first element, so <code>arr[i]</code> means exactly <code>*(arr + i)</code>. That is why <code>2[arr]</code> also works. ~~ Ye is week ka sabse zyada poochha jaane wala topic hai. Array ek type ke elements ki lagataar memory mein qataar hai, 0 se ginti. Zyadatar expressions mein array ka naam pehle element ka address ban jaata hai, isliye <code>arr[i]</code> theek <code>*(arr + i)</code> hai. Isiliye <code>2[arr]</code> bhi chalta hai.]]</p>
+<p>[[Adding 1 to a pointer moves it by <b>one element</b>, not one byte: for an <code>int *</code> with 4-byte ints the address grows by 4. The difference <code>q - p</code> counts elements. ~~ Pointer mein 1 jodne se wo <b>ek element</b> aage jaata hai, ek byte nahi: 4-byte int wale <code>int *</code> ka address 4 badhta hai. <code>q - p</code> elements ginta hai.]]</p>
+<p>[[<code>sizeof(arr)</code> in the block where the array is declared gives the size of the whole array. Inside a function that received it, you only have a pointer. ~~ Jis block mein array bana hai wahan <code>sizeof(arr)</code> poore array ka size deta hai. Function ko mila to sirf pointer hai.]]</p>
+<div class="demo" id="d-walk"><h4>[[Walk a pointer ~~ Pointer chalao]]</h4><p class="hint">[[Move the offset and compare the three ways of writing the same element. ~~ Offset badlo aur ek hi element likhne ke teen tareeke dekho.]]</p><div class="body"></div></div>
+{{Q:offset}}
+{{M:arith}}
+</section>
+
+<section id="strings">
+<h2>[[Strings ~~ Strings]]</h2>
+<p>[[A C string is a <code>char</code> array that ends with the <b>null character</b> <code>'\0'</code> (value 0). <code>"cat"</code> needs 4 bytes. <code>strlen</code> counts characters before the null. <code>strcpy</code> copies including the null, <code>strcmp</code> returns 0 for equal strings, and <code>%s</code> prints until the null. ~~ C string ek <code>char</code> array hai jo <b>null character</b> <code>'\0'</code> (value 0) par khatam hoti hai. <code>"cat"</code> ko 4 bytes chahiye. <code>strlen</code> null se pehle ke characters ginta hai. <code>strcpy</code> null samet copy karta hai, <code>strcmp</code> barabar strings par 0 deta hai, aur <code>%s</code> null tak chhapta hai.]]</p>
+<p>[[<code>char s[] = "test";</code> makes a writable copy. <code>char *p = "test";</code> points at a string literal, which must not be changed. <code>p + 2</code> is the string starting at the third character. ~~ <code>char s[] = "test";</code> badalne layak copy banata hai. <code>char *p = "test";</code> string literal par point karta hai, jise badalna mana hai. <code>p + 2</code> teesre character se shuru hone wali string hai.]]</p>
+<div class="ex ana"><h4>[[A train with a last coach ~~ Aakhri dabbe wali train]]</h4><p>[[The null character is the guard coach. A function walks coach by coach and stops there. Without it, the walk goes off into other memory. ~~ Null character guard ka dabba hai. Function dabba-dabba chalta hai aur wahan rukta hai. Wo na ho to doosri memory mein ghus jaata hai.]]</p></div>
+<div class="demo" id="d-str"><h4>[[Find the end of a string ~~ String ka ant dhoondo]]</h4><p class="hint">[[Step through the loop that strlen performs. ~~ strlen wala loop step se chalao.]]</p><div class="body"></div></div>
+{{Q:len}}
+{{M:str}}
+</section>
+
+<section id="init">
+<h2>[[Declaring, initialising and filling ~~ Declare, initialise aur bharna]]</h2>
+<p>[[<code>int a[5] = {1, 2};</code> sets the rest to 0. <code>int b[] = {4, 5, 6};</code> takes its size, 3, from the list. <code>int c[6] = {[2] = 7};</code> sets only index 2. Reading or writing outside the bounds is undefined behaviour, and C does not check it. ~~ <code>int a[5] = {1, 2};</code> baaki ko 0 karta hai. <code>int b[] = {4, 5, 6};</code> size 3 list se leta hai. <code>int c[6] = {[2] = 7};</code> sirf index 2 bharta hai. Bounds ke bahar padhna-likhna undefined behaviour hai, aur C check nahi karta.]]</p>
+<p>[[Many past programs fill an array from earlier elements. Write the array out and fill one box per round. ~~ Kai purane programs pichhle elements se array bharte hain. Array likh lo aur har round mein ek dabba bharo.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua sawaal]]</h4><p>[[<code>int f[5] = {1, 1};</code> then <code>for (i = 2; i &lt; 5; i++) f[i] = f[i-1] + f[i-2];</code> gives 1, 1, 2, 3, 5. ~~ <code>int f[5] = {1, 1};</code> phir loop <code>f[i] = f[i-1] + f[i-2]</code> se 1, 1, 2, 3, 5.]]</p></div>
+{{M:init}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[pointer plus offset on an array or string and what gets printed, strlen and the null character, and loops that fill an array from earlier elements. ~~ array ya string par pointer plus offset ka output, strlen aur null character, aur pichhle elements se array bharne wale loops.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

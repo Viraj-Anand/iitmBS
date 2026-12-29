@@ -1,0 +1,37 @@
+<!-- Own text and examples. -->
+<section id="sql">
+<h2>[[Relational basics ~~ Relational basics]]</h2>
+<p>[[A table has rows and typed columns. A <b>primary key</b> identifies a row; a <b>foreign key</b> points to another table's key. PostgreSQL types include integer, serial, text, boolean, numeric, timestamp. Core: <code>CREATE TABLE</code>, <code>INSERT</code>, <code>SELECT ... WHERE</code>, <code>UPDATE</code>, <code>DELETE</code>. ~~ Table mein rows aur typed columns. <b>Primary key</b> row ki pehchaan; <b>foreign key</b> doosri table ki key. Types: integer, serial, text, boolean, numeric, timestamp. <code>CREATE TABLE</code>, <code>INSERT</code>, <code>SELECT ... WHERE</code>, <code>UPDATE</code>, <code>DELETE</code>.]]</p>
+<p>[[<code>UPDATE</code> or <code>DELETE</code> without <code>WHERE</code> changes every row. <code>NULL</code> means unknown: test it with <code>IS NULL</code>, never <code>= NULL</code>. ~~ Bina <code>WHERE</code> <code>UPDATE</code>/<code>DELETE</code> sab rows. <code>NULL</code> matlab pata nahi: <code>IS NULL</code> likho, <code>= NULL</code> nahi.]]</p>
+{{Q:nul}}
+{{M:sql}}
+</section>
+
+<section id="group">
+<h2>[[Filtering, grouping, paging ~~ Filter, group, page]]</h2>
+<p>[[The logical order is FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, LIMIT and OFFSET. <b>WHERE</b> filters rows before grouping; <b>HAVING</b> filters groups. <code>COUNT(*)</code> counts rows, <code>COUNT(col)</code> skips NULLs. For page p of size s: <code>LIMIT s OFFSET (p-1)*s</code>, always with ORDER BY. ~~ Logical kram: FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, LIMIT/OFFSET. <b>WHERE</b> grouping se pehle rows, <b>HAVING</b> groups. <code>COUNT(*)</code> rows, <code>COUNT(col)</code> NULL chhodta. Page p, size s: <code>LIMIT s OFFSET (p-1)*s</code>, ORDER BY ke saath.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Solved example]]</h4><p>[[SELECT customer, SUM(amount) FROM orders WHERE status = 'paid' GROUP BY customer HAVING SUM(amount) > 100 ORDER BY 2 DESC. ~~ Paid orders ka customer wise total, sirf 100 se zyada, bade se chhota.]]</p></div>
+<div class="demo" id="d-page"><h4>[[Page through rows ~~ Rows ke page]]</h4><p class="hint">[[Pick a page and size over 47 rows. ~~ 47 rows par page aur size chuno.]]</p><div class="body"></div></div>
+{{M:group}}
+</section>
+
+<section id="join">
+<h2>[[Joins ~~ Joins]]</h2>
+<p>[[<b>INNER JOIN</b> keeps matching pairs only. <b>LEFT JOIN</b> keeps every left row, with NULLs where nothing matches. RIGHT is the mirror and FULL keeps both sides. ~~ <b>INNER JOIN</b> sirf milte jode. <b>LEFT JOIN</b> baayin table ki har row, mel na ho to NULL. RIGHT ulta, FULL dono.]]</p>
+{{M:join}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[which statement about a shown relation or query is correct, mainly grouping, filtering and NULL handling. ~~ diye relation ya query par kaun sa statement sahi, mainly grouping, filtering aur NULL.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

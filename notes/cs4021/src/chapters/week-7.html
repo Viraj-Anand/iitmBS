@@ -1,0 +1,36 @@
+<!-- Own text and examples. -->
+<section id="ratio">
+<h2>[[Approximation ratios ~~ Approximation ratio]]</h2>
+<p>[[For a minimisation problem an algorithm is an <b>alpha approximation</b> if it runs in polynomial time and its cost is at most alpha times OPT on <b>every</b> input. Since OPT is unknown, compare with a <b>lower bound</b> (a matching, an LP value, an MST). ~~ Minimisation mein <b>alpha approximation</b>: polynomial time aur har input par cost zyada se zyada alpha guna OPT. OPT pata nahi, isliye <b>lower bound</b> se tulna (matching, LP, MST).]]</p>
+{{M:ratio}}
+</section>
+
+<section id="vc">
+<h2>[[Vertex cover ~~ Vertex cover]]</h2>
+<p>[[<b>Matching algorithm</b>: take a maximal matching and pick both ends of every edge. Any cover needs one end of each matched edge, so this is a 2 approximation. Taking only <b>one</b> end per edge may not even be a cover, and the degree based greedy has no constant factor. ~~ <b>Matching algorithm</b>: maximal matching lo, har edge ke dono sire chuno. Cover ko har matched edge ka ek sira chahiye, to 2 approximation. Sirf <b>ek</b> sira lena cover bhi nahi ho sakta; degree wala greedy constant factor nahi deta.]]</p>
+<p>[[<b>LP</b>: minimise sum of x_v subject to x_u + x_v at least 1 on each edge, 0 to 1. Its value is at most OPT. <b>Rounding</b>: take v if x_v is at least 1/2; this is a cover of size at most twice the LP value. On a triangle the LP gives 1.5 (all halves) while OPT is 2. In bipartite graphs the LP has an integral optimum. ~~ <b>LP</b>: x_v ka jod minimise, har edge par x_u + x_v kam se kam 1, 0 se 1. Value OPT se kam ya barabar. <b>Rounding</b>: x_v kam se kam 1/2 to v lo; cover LP ke do guna tak. Triangle par LP 1.5 (sab aadhe), OPT 2. Bipartite mein LP ka integer optimum hota hai.]]</p>
+<div class="demo" id="d-vc"><h4>[[Matching cover ~~ Matching wala cover]]</h4><p class="hint">[[Step through it on a path. ~~ Path par kadam se dekho.]]</p><div class="body"></div></div>
+{{Q:half}}
+{{M:vc}}
+</section>
+
+<section id="tsp">
+<h2>[[TSP and set cover ~~ TSP aur set cover]]</h2>
+<p>[[General TSP has no constant approximation unless P = NP. With the <b>triangle inequality</b>: doubling the MST and shortcutting gives 2; <b>Christofides</b> (MST plus a matching on odd degree vertices) gives 1.5. <b>Set cover</b>: greedily take the set covering most new elements; factor about ln n. LPs can have several optimal solutions or none. ~~ Aam TSP ka constant approximation nahi jab tak P = NP nahi. <b>Triangle inequality</b> ho to: MST dugna karke shortcut se 2; <b>Christofides</b> (MST + odd degree par matching) 1.5. <b>Set cover</b>: sabse zyada naye elements wala set lo; factor lagbhag ln n. LP ke kai optimal hal ho sakte ya ek bhi nahi.]]</p>
+{{M:tsp}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[whether a given cover algorithm is optimal or a 2 approximation, and facts about the vertex cover LP on a small graph. This is a heavily asked week. ~~ diya cover algorithm optimal hai ya 2 approximation, aur chhote graph par vertex cover LP. Ye bahut poochha jaane wala week hai.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

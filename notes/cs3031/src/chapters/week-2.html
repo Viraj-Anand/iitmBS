@@ -1,0 +1,47 @@
+<!-- Own text and examples. -->
+<section id="algebra">
+<h2>[[Boolean algebra and simplifying circuits ~~ Boolean algebra aur circuit simplify karna]]</h2>
+<p>[[The most asked task is to write the expression of a gate circuit and simplify it. Write it gate by gate from the inputs. Here $+$ is OR, a product is AND and a bar is NOT. ~~ Sabse zyada poochha jaane wala kaam hai gate circuit ka expression likhkar simplify karna. Inputs se gate-gate likho. Yahan $+$ OR, guna AND aur upar ki line NOT hai.]]</p>
+<ul>
+<li>[[$A + \overline{A} = 1$, $A\overline{A} = 0$, $A + A = A$. ~~ $A + \overline{A} = 1$, $A\overline{A} = 0$, $A + A = A$.]]</li>
+<li>[[Absorption: $A + AB = A$ and $A + \overline{A}B = A + B$. ~~ Absorption: $A + AB = A$ aur $A + \overline{A}B = A + B$.]]</li>
+<li>[[De Morgan: $\overline{AB} = \overline{A} + \overline{B}$ and $\overline{A+B} = \overline{A}\,\overline{B}$. ~~ De Morgan: $\overline{AB} = \overline{A} + \overline{B}$ aur $\overline{A+B} = \overline{A}\,\overline{B}$.]]</li>
+<li>[[XOR: $X \oplus 0 = X$, $X \oplus 1 = \overline{X}$, $X \oplus X = 0$. ~~ XOR: $X \oplus 0 = X$, $X \oplus 1 = \overline{X}$, $X \oplus X = 0$.]]</li>
+</ul>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua sawaal]]</h4><p>[[$F = AB + A\overline{B} + \overline{A}B$. The first two give $A(B+\overline{B}) = A$. Then $A + \overline{A}B = A + B$. ~~ $F = AB + A\overline{B} + \overline{A}B$. Pehle do se $A(B+\overline{B}) = A$. Phir $A + \overline{A}B = A + B$.]]</p></div>
+<div class="demo" id="d-law"><h4>[[Test an identity ~~ Identity jaancho]]</h4><p class="hint">[[Choose a law and flip the inputs: both sides always agree. ~~ Law chuno aur inputs palto: dono taraf hamesha barabar.]]</p><div class="body"></div></div>
+{{Q:simplify}}
+{{M:laws}}
+</section>
+
+<section id="canon">
+<h2>[[Truth tables and canonical forms ~~ Truth table aur canonical forms]]</h2>
+<p>[[A <b>minterm</b> is an AND term containing every variable, true in exactly one row. <b>SOP</b> lists the rows where the function is 1: $F = \Sigma m(1,2,4,7)$. A <b>maxterm</b> is an OR term that is 0 in exactly one row. <b>POS</b> lists the rows where it is 0: $F = \Pi M(0,3,5,6)$. The two lists together make all $2^{n}$ rows. ~~ <b>Minterm</b> har variable wala AND term hai, theek ek row mein true. <b>SOP</b> wo rows likhta hai jahan function 1: $F = \Sigma m(1,2,4,7)$. <b>Maxterm</b> OR term hai jo theek ek row mein 0. <b>POS</b> wo rows jahan 0: $F = \Pi M(0,3,5,6)$. Dono lists milkar saari $2^{n}$ rows.]]</p>
+<p>[[To expand a term such as $AB$ over variables A, B, C, fill the missing variable both ways: minterms 6 and 7. ~~ $AB$ jaise term ko A, B, C par phailane ke liye gayab variable dono tarah bharo: minterms 6 aur 7.]]</p>
+<div class="ex ana"><h4>[[A guest list ~~ Mehmaan list]]</h4><p>[[SOP is the list of who may enter, POS the list of who is turned away. Either one tells the whole rule. ~~ SOP andar aa sakne walon ki list, POS roke jaane walon ki. Koi ek poora niyam bata deti hai.]]</p></div>
+<div class="demo" id="d-truth"><h4>[[Build a truth table ~~ Truth table banao]]</h4><p class="hint">[[Tap a row to change its output and read both forms. ~~ Row dabakar output badlo aur dono forms padho.]]</p><div class="body"></div></div>
+{{Q:maxterm}}
+{{M:canon}}
+</section>
+
+<section id="chance">
+<h2>[[Probability that the output is 1 ~~ Output 1 hone ki probability]]</h2>
+<p>[[If every input is independently 0 or 1 with equal chance, the probability that $F = 1$ is the number of minterms divided by $2^{n}$. Do not multiply gate probabilities when the same input reaches two places. ~~ Har input barabar sambhavna se 0 ya 1 ho to $F = 1$ ki probability minterms ki ginti bata $2^{n}$. Ek hi input do jagah jaata ho to gate probabilities guna mat karo.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua sawaal]]</h4><p>[[$F = AB + C$ is 1 in 5 of the 8 rows (every row with C = 1, plus 110), so the probability is 5/8. ~~ $F = AB + C$ 8 mein se 5 rows mein 1 (C = 1 wali saari, aur 110), to probability 5/8.]]</p></div>
+{{M:chance}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[simplifying the expression of a circuit, matching it with a truth table or minterm list, the probability that the output is 1, and XOR identities. ~~ circuit ka expression simplify karna, truth table ya minterm list se milana, output 1 ki probability, aur XOR identities.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

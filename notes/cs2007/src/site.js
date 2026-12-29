@@ -1,0 +1,6 @@
+module.exports={
+ name:"Machine Learning Techniques",key:"cs2007",langs:true,lib:["hero.js"],
+ desc:"Interactive week by week notes on Machine Learning Techniques in English and Hinglish: PCA, kernels, K-means, EM, regression, trees, naive Bayes, perceptron, SVM, ensembles and loss functions.",
+ intro:"[[Short notes for every week of the classic machine learning algorithms, with something to try and questions that explain your mistake. ~~ Classic machine learning algorithms ke har week ke chhote notes: kuch khud karke dekhne ko, aur sawaal jo galti samjhate hain.]]",
+ links:[["Try it","#problems"],["Weeks","#chapters"],["PYQs","../../practice/?code=CS2007&exam=weekwise"]],
+ problems:[["[[Run Lloyd’s algorithm step by step ~~ Lloyd algorithm step by step chalao]]","week-3:d-km"],["[[Feel the ridge penalty ~~ Ridge penalty ko mehsoos karo]]","week-6:d-ridge"],["[[Find the best split of a tree ~~ Tree ka sabse achha split dhoondo]]","week-7:d-split"],["[[Watch a perceptron learn ~~ Perceptron ko seekhte dekho]]","week-9:d-perc"],["[[Soft margin and slack ~~ Soft margin aur slack]]","week-10:d-slack"],["[[Compare the loss functions ~~ Loss functions compare karo]]","week-12:d-loss"]]};

@@ -1,0 +1,62 @@
+<!-- Own text and examples. -->
+<section id="error">
+<h2>[[Error of an estimator ~~ Estimator ka error]]</h2>
+<p>[[The mean squared error of an estimate splits into bias, how far its average is from the truth, and variance, how much it jumps between data sets. ~~ Estimate ka mean squared error do hisson mein: bias, uska average sach se kitna door, aur variance, data set badalne par kitna uchhalta hai.]]</p>
+<div class="key">$$\text{MSE}=\text{bias}^2+\text{variance}$$</div>
+<p>[[A very flexible model has low bias and high variance. A very stiff one has the reverse. ~~ Bahut lacheela model: bias kam, variance zyada. Bahut akda: ulta.]]</p>
+{{M:error}}
+</section>
+
+<section id="cv">
+<h2>[[Cross-validation ~~ Cross-validation]]</h2>
+<p>[[Never judge a setting on the data it was trained on. Split the data, train on one part and measure on the held out part. ~~ Setting ko us data par kabhi mat parkho jis par train hua. Data baanto, ek hisse par train, bache hisse par naapo.]]</p>
+<div class="scroll"><table><thead><tr><th>Method</th><th>[[Trainings ~~ Training kitni baar]]</th><th>[[Training size ~~ Training size]]</th></tr></thead><tbody>
+<tr><td>[[hold out ~~ hold out]]</td><td>1</td><td>[[usually 80 percent ~~ aam taur 80 percent]]</td></tr>
+<tr><td>[[K fold ~~ K fold]]</td><td>K</td><td>$n(K-1)/K$</td></tr>
+<tr><td>[[leave one out ~~ leave one out]]</td><td>n</td><td>$n-1$</td></tr>
+</tbody></table></div>
+<p>[[Average the validation errors, pick the setting with the smallest average, then retrain on all the data. ~~ Validation errors ka average lo, sabse chhote average wali setting chuno, phir poore data par dobara train karo.]]</p>
+<div class="demo" id="d-fold"><h4>[[Count the training points ~~ Training points gino]]</h4><p class="hint">[[Change n and K and see which points are held out. ~~ n aur K badlo aur dekho kaunse points bahar hain.]]</p><div class="body"></div></div>
+{{Q:cv}}
+{{M:cv}}
+</section>
+
+<section id="ridge">
+<h2>[[Ridge regression ~~ Ridge regression]]</h2>
+<p>[[Add a price on large weights. This trades a little bias for much less variance. ~~ Bade weights par keemat lagao. Thoda bias dekar variance bahut ghatta hai.]]</p>
+<div class="key">$$\min_w\|X^Tw-y\|^2+\lambda\|w\|^2\quad\Rightarrow\quad w=(XX^T+\lambda I)^{-1}Xy$$</div>
+<p>[[$XX^T+\lambda I$ can always be inverted for $\lambda\gt 0$. There is always some $\lambda$ that gives a smaller mean squared error than plain least squares. Equivalently, ridge keeps $w$ inside a ball. ~~ $\lambda\gt 0$ par $XX^T+\lambda I$ hamesha invert hoti hai. Koi na koi $\lambda$ aam least squares se chhota mean squared error deta hai. Barabar roop mein, ridge $w$ ko ek gole ke andar rakhta hai.]]</p>
+<div class="demo" id="d-ridge"><h4>[[Feel the ridge penalty ~~ Ridge penalty ko mehsoos karo]]</h4><p class="hint">[[Raise lambda and watch the slope shrink. ~~ Lambda badhao aur slope sikudte dekho.]]</p><div class="body"></div></div>
+{{Q:ridge}}
+{{M:ridge}}
+</section>
+
+<section id="lasso">
+<h2>[[Lasso ~~ Lasso]]</h2>
+<p>[[Lasso replaces the squared penalty with the sum of absolute values. Its constraint region has corners on the axes, so many weights become exactly zero. That selects features. ~~ Lasso square ki jagah absolute values ka jod leta hai. Iske region ke corners axes par hain, to kai weights bilkul zero ho jaate hain. Ye feature chunta hai.]]</p>
+<div class="key">$$\min_w\|X^Tw-y\|^2+\lambda\|w\|_1$$</div>
+<p>[[Lasso has no closed form answer; it is solved iteratively using subgradients. ~~ Lasso ka closed form jawab nahi; subgradients se baar baar chalakar hal karte hain.]]</p>
+{{Q:lasso}}
+{{M:lasso}}
+</section>
+
+<section id="map">
+<h2>[[The Bayesian view ~~ Bayesian nazariya]]</h2>
+<p>[[With Gaussian noise and a Gaussian prior on $w$ with variance $\gamma^2$, the most probable $w$ after seeing data, the MAP estimate, is exactly ridge with $\lambda=\sigma^2/\gamma^2$. A tight prior means a large penalty. ~~ Gaussian noise aur $w$ par variance $\gamma^2$ wale Gaussian prior ke saath, data ke baad sabse sambhav $w$, yaani MAP estimate, theek ridge hai, $\lambda=\sigma^2/\gamma^2$. Tang prior matlab badi penalty.]]</p>
+{{M:map}}
+</section>
+
+<section id="cheat">
+<h2>[[Cheat sheet ~~ Cheat sheet]]</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>[[Self-check ~~ Khud ko parkho]]</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[ridge and lasso regularisation, then cross-validation. ~~ ridge aur lasso regularisation, phir cross-validation.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">[[Start again with new numbers ~~ Naye numbers se phir shuru]]</button></div>
+</div>
+</section>

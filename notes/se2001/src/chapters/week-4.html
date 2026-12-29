@@ -1,0 +1,65 @@
+<section id="regex">
+<h2>[[Regular expressions and grep ~~ Regular expressions aur grep]]</h2>
+<p>[[<code>grep 'pattern' file</code> prints the lines that <b>contain</b> a match. A regular expression is not the same as a shell wildcard: in a glob, * means any text; in a regex, * means "the previous item, zero or more times". Quote the pattern so the shell leaves it alone. ~~ <code>grep 'pattern' file</code> wo lines chhapta hai jinme match <b>ho</b>. Regex shell wildcard nahi hai: glob mein * matlab koi bhi text; regex mein * matlab "pichhli cheez, zero ya zyada baar". Pattern ko quote karo taaki shell na chhede.]]</p>
+<ul>
+<li><code>.</code> [[any one character ~~ koi ek character]]</li>
+<li><code>^</code> <code>&#36;</code> [[start and end of line ~~ line ki shuruaat aur ant]]</li>
+<li><code>[abc]</code> <code>[a-z]</code> <code>[^0-9]</code> [[one from a set, or not from it ~~ set mein se ek, ya set ke bahar]]</li>
+<li><code>&#91;&#91;:digit:&#93;&#93;</code> [[and similar named classes: alpha, alnum, space, upper ~~ aur aise naam wale class: alpha, alnum, space, upper]]</li>
+<li><code>*</code> [[zero or more of the item before ~~ pichhli cheez zero ya zyada]]</li>
+<li><code>\.</code> [[a real dot ~~ asli dot]]</li>
+</ul>
+<p>[[Options: <code>-i</code> ignore case, <code>-v</code> lines that do not match, <code>-c</code> count lines, <code>-n</code> line numbers, <code>-o</code> only the matched part, <code>-w</code> whole word, <code>-r</code> search folders, <code>-l</code> file names only. ~~ Options: <code>-i</code> case chhodo, <code>-v</code> jo match na karein, <code>-c</code> lines gino, <code>-n</code> line number, <code>-o</code> sirf match, <code>-w</code> poora shabd, <code>-r</code> folders mein, <code>-l</code> sirf file naam.]]</p>
+<div class="demo" id="d-grep"><h4>[[Try a pattern ~~ Pattern aazmao]]</h4><div class="body"></div></div>
+{{M:regex}}
+{{Q:regex}}
+</section>
+<section id="ere">
+<h2>[[Extended regex: egrep ~~ Extended regex: egrep]]</h2>
+<p>[[<code>grep -E</code> (or egrep) adds: <code>+</code> one or more, <code>?</code> zero or one, <code>{n}</code> <code>{n,m}</code> exact or range of repeats, <code>a|b</code> either, <code>( )</code> grouping, and backreference <code>\1</code> for the same text again. In basic regex these need a backslash, such as <code>\{3\}</code> and <code>\(ab\)</code>. ~~ <code>grep -E</code> (ya egrep) mein: <code>+</code> ek ya zyada, <code>?</code> zero ya ek, <code>{n}</code> <code>{n,m}</code> ginti, <code>a|b</code> koi ek, <code>( )</code> group, aur <code>\1</code> wahi text dobara. Basic regex mein inke aage backslash lagta hai, jaise <code>\{3\}</code> aur <code>\(ab\)</code>.]]</p>
+<p>[[<b>Worked example.</b> A roll number like 21f1001234: <code>^[0-9]{2}f[123][0-9]{6}&#36;</code>. Read it piece by piece: two digits, the letter f, one term digit, six more digits, and nothing else. ~~ <b>Hal kiya udaharan.</b> 21f1001234 jaisa roll number: <code>^[0-9]{2}f[123][0-9]{6}&#36;</code>. Tukdo mein padho: do digit, akshar f, ek term digit, chhe aur digit, bas.]]</p>
+{{M:ere}}
+{{Q:ere}}
+</section>
+<section id="find">
+<h2>[[Searching for files: find ~~ Files dhoondhna: find]]</h2>
+<pre><code>find . -name "*.sh"            # [[by name (quote it) ~~ naam se (quote karo)]]
+find /var -type f -size +10M   # [[files over 10 MiB ~~ 10 MiB se badi files]]
+find . -type d -empty
+find . -mtime -7               # [[changed in the last 7 days ~~ pichhle 7 din mein badli]]
+find . -name "*.tmp" -exec rm {} \;
+find . -name "*.log" | xargs wc -l</code></pre>
+<p>[[find walks the whole tree below the start folder. <code>locate</code> is faster but reads a database that may be old. ~~ find start folder ke neeche poora tree ghoomta hai. <code>locate</code> tez hai par purana database padh sakta hai.]]</p>
+<div class="demo" id="d-find"><h4>[[Which files are found? ~~ Kaunsi files milengi?]]</h4><div class="body"></div></div>
+{{M:find}}
+{{Q:find}}
+</section>
+<section id="editors">
+<h2>[[Command line editors ~~ Command line editors]]</h2>
+<p>[[<code>nano</code> is simple. <code>vi</code>/<code>vim</code> has modes: it opens in <b>normal</b> mode, <code>i</code> enters insert mode, Esc returns. <code>:w</code> save, <code>:q</code> quit, <code>:wq</code> both, <code>:q!</code> quit without saving, <code>dd</code> delete line, <code>yy</code> copy, <code>p</code> paste, <code>u</code> undo, <code>/word</code> search, <code>:%s/old/new/g</code> replace everywhere. In <code>emacs</code>: Ctrl+x Ctrl+s saves, Ctrl+x Ctrl+c leaves. <code>ed</code> edits one line at a time and is the parent of sed. ~~ <code>nano</code> aasaan hai. <code>vi</code>/<code>vim</code> mein modes hain: <b>normal</b> mode mein khulta hai, <code>i</code> se insert, Esc se wapas. <code>:w</code> save, <code>:q</code> band, <code>:wq</code> dono, <code>:q!</code> bina save band, <code>dd</code> line hatao, <code>yy</code> copy, <code>p</code> paste, <code>u</code> undo, <code>/word</code> khoj, <code>:%s/old/new/g</code> har jagah badlo. <code>emacs</code>: Ctrl+x Ctrl+s save, Ctrl+x Ctrl+c bahar. <code>ed</code> ek line par kaam karta hai aur sed ka purkha hai.]]</p>
+{{M:vi}}
+{{Q:vi}}
+</section>
+<section id="script">
+<h2>[[Your first bash script ~~ Pehli bash script]]</h2>
+<pre><code>#!/bin/bash
+# hello.sh
+echo "Hello, &#36;USER. Today is &#36;(date +%A)."</code></pre>
+<p>[[The first line (shebang) names the interpreter. <code>chmod +x hello.sh</code> then <code>./hello.sh</code> runs it in a new shell. <code>bash hello.sh</code> needs no x permission. <code>source hello.sh</code> (or <code>. hello.sh</code>) runs it in the current shell, so its variables stay. ~~ Pehli line (shebang) interpreter batati hai. <code>chmod +x hello.sh</code> phir <code>./hello.sh</code> naye shell mein chalata hai. <code>bash hello.sh</code> ko x permission nahi chahiye. <code>source hello.sh</code> (ya <code>. hello.sh</code>) isi shell mein chalata hai, to variables bache rehte hain.]]</p>
+{{M:script}}
+{{Q:script}}
+<p class="pyq"><a href="../../../practice/session/?paper=week-se2001-4">[[Practise past questions on regex and find ~~ Regex aur find ke past questions]]</a> · <a href="../../../practice/session/?paper=week-se2001-2">[[on editors ~~ editors par]]</a></p>
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: which lines a grep or egrep pattern selects, then vi keys and find options. ~~ Aksar poocha jaata hai: grep ya egrep pattern kaunsi lines chunta hai, phir vi keys aur find options.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

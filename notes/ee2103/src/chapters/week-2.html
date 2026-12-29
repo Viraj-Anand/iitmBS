@@ -1,0 +1,56 @@
+<!-- Own text and examples. -->
+<section id="fsm">
+<h2>[[Finite state machines ~~ Finite state machine]]</h2>
+<p>[[An FSM has states, a next state function and outputs. In a Moore machine outputs depend only on the state. In a Mealy machine they depend on state and inputs, so it often needs fewer states and reacts a cycle earlier. ~~ FSM mein states, next state function aur outputs. Moore mein output sirf state se. Mealy mein state aur input dono se, isliye aksar kam states aur ek cycle pehle jawab.]]</p>
+<pre class="code"><code>always @(posedge clk)
+  if (rst) state &lt;= S0; else state &lt;= next;
+always @(*) begin
+  next = state;
+  case (state)
+    S0: if (x) next = S1;
+    S1: if (!x) next = S2; else next = S1;
+    S2: if (x) next = S1; else next = S0;
+  endcase
+end
+assign y = (state == S2) &amp; x;   // Mealy: detects 101</code></pre>
+<div class="ex ana"><h4>[[Comparison: Lift controller ~~ Misaal: Lift ka controller]]</h4><p>[[What a lift does next depends on which floor it is on and which button was pressed. ~~ Lift aage kya kare, ye floor aur button par depend karta.]]</p></div>
+<div class="demo" id="d-fsm"><h4>[[Detect 101 ~~ 101 pakdo]]</h4><p class="hint">[[Feed bits one at a time and watch the state. ~~ Ek ek bit do aur state dekho.]]</p><div class="body"></div></div>
+{{Q:fsm}}
+{{M:fsm}}
+</section>
+<section id="constructs">
+<h2>[[Parameters, generate and arithmetic ~~ Parameter, generate aur arithmetic]]</h2>
+<p>[[parameter makes a module width adjustable. generate with for creates repeated hardware. A case should have a default. A for loop in synthesis unrolls into copies, not a loop in time. Signed values need signed declarations. ~~ parameter se width badal sakte. generate-for repeated hardware banata. case mein default rakho. Synthesis mein for loop copies ban jaata, time wala loop nahi. Signed ke liye signed likho.]]</p>
+<pre class="code"><code>module adder #(parameter W = 8)
+  (input [W-1:0] a, b, output [W:0] s);
+  assign s = a + b;
+endmodule</code></pre>
+{{Q:loop}}
+{{M:constructs}}
+</section>
+<section id="timing">
+<h2>[[Setup, hold and clock period ~~ Setup, hold aur clock period]]</h2>
+<p>[[Data must be stable a setup time before the clock edge and a hold time after it. The longest register to register path sets the minimum period. Hold is checked against the shortest path and does not improve by slowing the clock. ~~ Data clock edge se setup time pehle aur hold time baad tak stable rahe. Sabse lamba register-to-register path minimum period tay karta. Hold sabse chhote path se, clock dheema karne se theek nahi hota.]]</p>
+<div class="key">$$T\ge t_{cq}+t_{max}+t_{su},\qquad t_{cq}+t_{min}\ge t_h$$</div>
+<div class="demo" id="d-time"><h4>[[Meet timing ~~ Timing poori karo]]</h4><p class="hint">[[Change delays and read slack and maximum frequency. ~~ Delay badlo, slack aur max frequency dekho.]]</p><div class="body"></div></div>
+{{M:timing}}
+</section>
+<section id="pipe">
+<h2>[[Pipelining ~~ Pipelining]]</h2>
+<p>[[Cutting a long path with a register raises the clock frequency. Latency in cycles goes up, but a result can still finish every cycle. ~~ Lambe path mein register daalne se clock tez. Latency (cycles) badhti, par har cycle ek result nikal sakta.]]</p>
+{{Q:pipe}}
+{{M:pipe}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[There are no past papers, so these follow the syllabus: state counting, sequence detection, and the minimum clock period. ~~ Purane paper nahi; syllabus se: states, sequence detection, minimum clock period.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

@@ -1,0 +1,5 @@
+(()=>{
+  calc('d-load',[['images',100,5000,100,1000],['batch size',10,200,10,100],['load time in seconds',1,10,1,4]],([n,b,t])=>({head:['where the model is loaded','loads','seconds spent loading'],rows:[['inside the per image loop',n,n*t],['once per batch call',Math.ceil(n/b),Math.ceil(n/b)*t],['once, before iterating the batches',1,t]],note:L('This compares one worker. Loading once saves almost all of that time.','Ye ek worker ki tulna hai. Ek baar load karne se lagbhag poora time bachta hai.')}));
+  const M=[['large',120,95],['large, quantised',60,94],['large, pruned hard',35,91],['tiny',10,78]];
+  calc('d-latency',[['time budget in ms',10,150,5,70],['needed recall in percent',70,95,1,90]],([t,r])=>{const ok=M.filter(m=>m[1]<=t&&m[2]>=r).sort((a,b)=>b[2]-a[2]);return{head:['model (example figures)','ms','recall'],rows:M,note:ok.length?L(`Choose "${ok[0][0]}": it fits and has the best recall.`,`"${ok[0][0]}" chuno: budget mein hai aur recall sabse accha.`):L('No model meets both. Compress further or change the budget.','Koi model dono poore nahi karta. Aur compress karo ya budget badlo.')}});
+})();

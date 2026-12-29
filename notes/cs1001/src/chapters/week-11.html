@@ -1,0 +1,45 @@
+<section id="recursion">
+<h2>Recursion</h2>
+<p>[[A <b>recursive</b> procedure calls itself on a smaller problem. It needs a <b>base case</b> that returns without calling again, and a <b>recursive case</b> that moves towards the base case. ~~ <b>Recursive</b> procedure chhote sawaal par khud ko bulati hai. Use <b>base case</b> chahiye jo dobara bulaye bina lautaye, aur <b>recursive case</b> jo base case ki taraf badhe.]]</p>
+<pre class="scroll" tabindex="0">Procedure total(L)
+    if (length(L) == 0) return(0)
+    return(first(L) + total(rest(L)))
+End total</pre>
+<div class="ex ana"><h4>[[Comparison: opening nested boxes ~~ Misaal: dabbe ke andar dabba]]</h4><p>[[Open a box; if there is a smaller box inside, do the same again. The smallest box stops you. ~~ Dabba kholo; andar chhota dabba ho to wahi phir karo. Sabse chhota dabba rokta hai.]]</p></div>
+{{Q:base}}
+{{M:recursion}}
+</section>
+<section id="trace">
+<h2>Tracing calls</h2>
+<p>[[Write the chain of calls going down until the base case, then fill in the returned values coming back up. A call waits while the call inside it runs. ~~ Base case tak neeche jaati calls ki chain likho, phir upar aate hue lautne wali values bharo. Andar wali call chalti hai tab bahar wali intezaar karti hai.]]</p>
+<div class="demo" id="d-rec"><h4>[[Unwind a recursion ~~ Recursion kholo]]</h4><p class="hint">[[Step down to the base case and back up. ~~ Base case tak neeche aur phir upar.]]</p><div class="body"></div></div>
+{{Q:value}}
+{{M:trace}}
+</section>
+<section id="dfs">
+<h2>Depth first search</h2>
+<p>[[<b>DFS</b> visits a node, marks it, then recursively visits each unvisited neighbour, going as deep as possible before coming back. The visited marks stop it from going round a cycle for ever. ~~ <b>DFS</b> node par jaata hai, mark karta hai, phir har anjaan padosi par recursion se jaata hai, lautne se pehle jitna gehra ho sake. Visited mark use cycle mein ghoomte rehne se rokte hain.]]</p>
+<pre class="scroll" tabindex="0">Procedure dfs(G, v)
+    visited[v] = True
+    foreach u in G[v] {
+        if (not isKey(visited, u)) dfs(G, u)
+    }
+End dfs</pre>
+<p>[[Everything marked after <code>dfs(G, v)</code> is reachable from <code>v</code>. Run it from each unmarked node to count the separate pieces of an undirected graph. ~~ <code>dfs(G, v)</code> ke baad jo bhi mark hai wahan <code>v</code> se pahunch sakte hain. Har bina mark node se chalakar undirected graph ke alag tukde ginte hain.]]</p>
+<div class="demo" id="d-dfs"><h4>[[Depth first search ~~ Depth first search]]</h4><p class="hint">[[Watch the order of visits. ~~ Visit ka kram dekho.]]</p><div class="body"></div></div>
+{{Q:order}}
+{{M:dfs}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[the value returned by a recursive procedure, or the choice of code that completes it. ~~ recursive procedure kya lautati hai, ya use poora karne wala code kaunsa hai.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

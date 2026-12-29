@@ -1,0 +1,62 @@
+<section id="clone">
+<h2>[[Cloning: shallow and deep ~~ Cloning: shallow aur deep]]</h2>
+<p>[[<code>b = a</code> makes no copy. <code>Object.clone()</code> makes a new object and copies the fields one by one: a <b>shallow</b> copy, where reference fields still point to the same inner objects. A <b>deep</b> copy also clones those. Photocopying a list of locker numbers is shallow; copying what is inside the lockers is deep. ~~ <code>b = a</code> copy nahi banata. <code>Object.clone()</code> naya object banakar fields ek-ek copy karta hai: <b>shallow</b> copy, jisme reference fields wahi andar ke objects dekhte hain. <b>Deep</b> copy unhe bhi clone karti hai. Locker numbers ki list ki photocopy shallow hai; locker ke andar ka saamaan copy karna deep.]]</p>
+<p>[[clone is protected in Object. A class offers it by implementing the empty <b>Cloneable</b> marker interface and writing a public clone, otherwise super.clone() throws the checked CloneNotSupportedException. Immutable fields such as String are safe to share. ~~ Object mein clone protected hai. Class <b>Cloneable</b> (khaali marker) implement karke public clone likhti hai, warna super.clone() checked CloneNotSupportedException phenkta hai. String jaise immutable fields share karna safe.]]</p>
+<div class="ex"><h4>[[Worked example: a deep clone ~~ Example: deep clone]]</h4><pre><code>public Cart clone() throws CloneNotSupportedException {
+  Cart c = (Cart) super.clone();   // shallow
+  c.items = items.clone();         // own array
+  return c; }</code></pre><p>[[If the array held mutable objects, each of them would need cloning too. ~~ Array mein badalne wale objects hon to unhe bhi clone karna padega.]]</p></div>
+<div class="demo" id="d-clone"><h4>[[Shallow or deep? ~~ Shallow ya deep?]]</h4><div class="body"></div></div>
+{{M:clone}}
+{{Q:shallow}}
+{{Q:marker}}
+</section>
+
+<section id="infer">
+<h2>[[Type inference with var ~~ var se type inference]]</h2>
+<p>[[<code>var total = 0;</code> lets the compiler work out the type from the right side. It is still static: total is an int for ever. <code>var</code> works only for local variables with an initial value: not for fields, parameters or return types, and not with a bare null. ~~ <code>var total = 0;</code> mein compiler daayein taraf se type nikalta hai. Phir bhi static: total hamesha int. <code>var</code> sirf initial value wale local variables par: fields, parameters, return type par nahi, aur sirf null se bhi nahi.]]</p>
+{{M:infer}}
+{{Q:var}}
+</section>
+
+<section id="lambdas">
+<h2>[[Functions as values ~~ Function bhi value]]</h2>
+<p>[[A <b>functional interface</b> has exactly one abstract method. A <b>lambda</b> such as <code>x -&gt; x * x</code> is a short way to implement it. A higher order method takes such a function: <code>list.removeIf(x -&gt; x &lt; 0)</code>, or <code>sort(names, (a, b) -&gt; a.length() - b.length())</code>. ~~ <b>Functional interface</b> mein theek ek abstract method. <b>Lambda</b> jaise <code>x -&gt; x * x</code> use banane ka chhota tarika. Higher order method aisa function leta hai: <code>list.removeIf(x -&gt; x &lt; 0)</code>, ya lambai se sort.]]</p>
+<div class="scroll"><table><thead><tr><th>Interface</th><th>Method</th><th>[[Shape ~~ Shakal]]</th></tr></thead><tbody>
+<tr><td>Predicate&lt;T&gt;</td><td>test</td><td>T → boolean</td></tr>
+<tr><td>Function&lt;T,R&gt;</td><td>apply</td><td>T → R</td></tr>
+<tr><td>Consumer&lt;T&gt;</td><td>accept</td><td>T → [[nothing ~~ kuch nahi]]</td></tr>
+<tr><td>Supplier&lt;T&gt;</td><td>get</td><td>[[nothing ~~ kuch nahi]] → T</td></tr>
+<tr><td>Comparator&lt;T&gt;</td><td>compare</td><td>(T, T) → int</td></tr>
+</tbody></table></div>
+<p>[[A lambda may read local variables of the enclosing method only if they are never reassigned (effectively final). ~~ Lambda bahar ke local variables tabhi padh sakta hai jab wo dobara assign na hon (effectively final).]]</p>
+<div class="demo" id="d-lambda"><h4>[[Apply a lambda ~~ Lambda lagao]]</h4><div class="body"></div></div>
+{{M:lambdas}}
+{{Q:functional}}
+{{Q:capture}}
+</section>
+
+<section id="refs">
+<h2>[[Method references and a first stream ~~ Method references aur pehli stream]]</h2>
+<p>[[When a lambda only calls one method, name the method: <code>String::length</code> means <code>s -&gt; s.length()</code>, <code>Integer::parseInt</code> means <code>s -&gt; Integer.parseInt(s)</code>, <code>System.out::println</code> means <code>x -&gt; System.out.println(x)</code>, and <code>Student::new</code> builds one. ~~ Lambda sirf ek method bulata ho to method ka naam do: <code>String::length</code> yaani <code>s -&gt; s.length()</code>, <code>Integer::parseInt</code>, <code>System.out::println</code>, aur <code>Student::new</code> naya banata hai.]]</p>
+<pre><code>list.stream()
+    .filter(s -&gt; s.total() &gt;= 255)
+    .map(Student::name)
+    .forEach(System.out::println);</code></pre>
+{{M:refs}}
+{{Q:ref}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: what changes in the original after a shallow or deep clone, then lambdas and var. ~~ Aksar poocha jaata hai: shallow ya deep clone ke baad original mein kya badla, phir lambdas aur var.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

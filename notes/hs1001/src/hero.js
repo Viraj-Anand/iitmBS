@@ -1,0 +1,5 @@
+/* top of the page: one verb across tenses and subjects */
+(()=>{const box=$('#net2');if(!box)return;let s='She',t='present';const pic=el('p',{style:'font-size:1.6rem;text-align:center;margin:20px 0'}),m=say();
+  function draw(){const one=s==='She';const v={present:one?'writes':'write',past:'wrote',future:'will write',perfect:one?'has written':'have written'}[t];pic.textContent=`${s} ${v} a letter.`;
+    m.textContent=t==='present'?L('Only the present tense changes with he, she or it: add s.','Sirf present tense he, she, it ke saath badalta hai: s jodo.'):t==='perfect'?L('has or have carries the agreement; written stays.','Agreement has ya have dikhata hai; written wahi.'):L('This form is the same for every subject.','Ye roop har subject ke liye same.')}
+  box.append(pic,el('div',{class:'dctl'},choice('subject',[['She','She'],['They','They']],s,v=>{s=v;draw()}),choice('tense',[['present','present'],['past','past'],['future','future'],['present perfect','perfect']],t,v=>{t=v;draw()})),m);onLang(draw)})();

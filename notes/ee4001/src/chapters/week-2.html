@@ -1,0 +1,38 @@
+<!-- Own text and examples. -->
+<section id="perception">
+<h2>[[What the ear keeps ~~ Kaan kya rakhta hai]]</h2>
+<p>[[Hearing is not uniform in frequency. We tell 200 Hz from 300 Hz easily but 7200 Hz from 7300 Hz hardly. The mel scale is spaced so that equal steps sound roughly equally far apart. ~~ Sunna har frequency par barabar nahi. 200 aur 300 Hz ka farak aasaan, 7200 aur 7300 Hz ka mushkil. Mel scale aisa bana hai ki barabar kadam barabar door sunte hain.]]</p>
+<div class="key">$$m=2595\log_{10}\!\left(1+\frac{f}{700}\right)$$</div>
+<p>[[Masking: a loud tone hides a weaker tone close to it in frequency or time. Coders drop what would be masked anyway. ~~ Masking: tez tone paas ki frequency ya samay wali dheemi tone ko chhupa deti hai. Coder woh hissa hata dete hain.]]</p>
+<div class="ex ana"><h4>[[Comparison: rupee notes ~~ Misaal: rupaye]]</h4><p>[[A change of 100 rupees matters on a bill of 200 and barely on a bill of 7200. The ear judges frequency steps in much the same proportional way. ~~ 200 ke bill par 100 rupaye ka farak bada, 7200 par chhota. Kaan frequency ke kadam bhi lagbhag anupaat se parakhta hai.]]</p></div>
+<div class="demo" id="d-mel"><h4>[[Hertz to mel ~~ Hertz se mel]]</h4><p class="hint">[[Move by 100 Hz at low and high frequency. ~~ Neeche aur upar 100 Hz badhao.]]</p><div class="body"></div></div>
+{{M:mel}}
+</section>
+<section id="pipeline">
+<h2>[[From frame to filterbank ~~ Frame se filterbank tak]]</h2>
+<p>[[The usual recipe: pre emphasis to lift weak high frequencies; cut into frames of about 25 ms every 10 ms; multiply each by a Hamming window to soften the edges; take the FFT and power; sum the power in triangular mel filters; take the log. ~~ Aam tareeka: pre emphasis se kamzor high frequencies uthao; lagbhag 25 ms ke frame har 10 ms par kaato; har frame par Hamming window lagakar kinare naram karo; FFT aur power lo; triangular mel filters mein power jodo; log lo.]]</p>
+<div class="key">$$\text{frames}=1+\left\lfloor\frac{N-L}{H}\right\rfloor$$</div>
+<p>[[N is the number of samples, L the frame length and H the hop, all in samples. The log imitates loudness and turns a product (source times filter) into a sum. ~~ N samples, L frame length, H hop, sab samples mein. Log loudness ki nakal karta hai aur guna (source guna filter) ko jod bana deta hai.]]</p>
+<div class="demo" id="d-frame"><h4>[[Count the frames ~~ Frames gino]]</h4><p class="hint">[[Change length and hop. ~~ Length aur hop badlo.]]</p><div class="body"></div></div>
+{{Q:hop}}
+{{M:frame}}
+</section>
+<section id="cepstrum">
+<h2>[[Cepstrum and MFCC ~~ Cepstrum aur MFCC]]</h2>
+<p>[[After the log, the slow envelope (the vocal tract) and the fast ripple (the pitch harmonics) are added together. A further transform, the DCT, separates them: low coefficients describe the envelope. The first 12 or 13 are the MFCCs. ~~ Log ke baad dheema envelope (vocal tract) aur tez ripple (pitch harmonics) jude hote hain. Ek aur transform, DCT, unhe alag karta hai: neeche ke coefficients envelope batate hain. Pehle 12 ya 13 hi MFCC hain.]]</p>
+<p>[[The DCT also decorrelates the filterbank energies and packs the information into a few numbers, which lets a Gaussian with a diagonal covariance fit them. Delta and delta delta features add how the numbers change, giving the common 39. ~~ DCT filterbank energies ko decorrelate bhi karta hai aur jaankari kuch numbers mein bhar deta hai, isliye diagonal covariance wala Gaussian fit ho jaata hai. Delta aur delta delta badlav jodte hain, aam taur par kul 39.]]</p>
+{{M:dct}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: the purpose of the DCT in MFCC, the effect of window length, frame arithmetic. ~~ Zyada poocha jata hai: MFCC mein DCT ka kaam, window length ka asar, frame ka hisaab.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

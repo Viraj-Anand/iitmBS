@@ -1,0 +1,71 @@
+<section id="abstract">
+<h2>Abstract classes</h2>
+<p>[[An <b>abstract</b> method has a header and no body. A class with one must be declared abstract, and you cannot say <code>new</code> on it. A subclass must implement every abstract method or be abstract too. The class may still have fields, constructors and normal methods, and can be the type of a variable or array. ~~ <b>Abstract</b> method mein header hai, body nahi. Aisi class abstract honi chahiye aur us par <code>new</code> nahi chalta. Subclass saare abstract methods banaye ya khud abstract rahe. Phir bhi fields, constructors, normal methods ho sakte hain, aur variable ya array ka type ban sakti hai.]]</p>
+<pre><code>abstract class Shape { abstract double area();
+  void show() { System.out.println(area()); } }
+Shape[] s = new Shape[2];   // fine: no Shape object is made
+new Shape();                // error</code></pre>
+{{M:abstract}}
+{{Q:abs}}
+</section>
+
+<section id="interfaces">
+<h2>Interfaces</h2>
+<p>[[An <b>interface</b> is a promise: these methods exist. A class can <b>extend</b> only one class but <b>implement</b> many interfaces. Interface methods are public and abstract unless marked, so the implementing method must be public. Fields are public static final constants. ~~ <b>Interface</b> ek vaada hai: ye methods milenge. Class ek hi class <b>extend</b> karti hai par kai interfaces <b>implement</b> kar sakti hai. Interface methods public abstract hote hain, isliye banaya hua method public ho. Fields public static final constants.]]</p>
+<p>[[A <b>default</b> method gives a body that implementers inherit and may override. A <b>static</b> method belongs to the interface and is called as <code>Name.method()</code>, not through an object. Clash rules: a method from a <b>superclass wins</b> over a default; two interfaces with the same default force the class to override, and it may pick one with <code>Name.super.method()</code>. ~~ <b>default</b> method body deta hai jo virasat mein milta hai aur override ho sakta hai. <b>static</b> method interface ka hota hai, <code>Name.method()</code> se call. Takraav ke niyam: <b>superclass ka method</b> default par bhaari; do interfaces mein same default ho to class ko override karna hi padega, aur <code>Name.super.method()</code> se ek chun sakti hai.]]</p>
+<div class="demo" id="d-default"><h4>[[Resolve the clash ~~ Takraav suljhao]]</h4><div class="body"></div></div>
+{{M:interfaces}}
+{{Q:diamond}}
+{{Q:static}}
+</section>
+
+<section id="callbacks">
+<h2>Callbacks</h2>
+<p>[[A <b>callback</b> lets a helper report back. The caller passes itself (or an object) typed by an interface; when the helper finishes it calls that method. The helper knows only the interface, so it can serve any caller. Like leaving your phone number at a repair shop. ~~ <b>Callback</b> se helper wapas khabar deta hai. Caller apne aap ko (ya koi object) interface type mein bhejta hai; kaam hone par helper wo method bulata hai. Helper sirf interface jaanta hai, to kisi bhi caller ke kaam aata hai. Jaise repair wale ko phone number dena.]]</p>
+<pre><code>interface Owner { void finished(); }
+class Timer implements Runnable { Owner o;
+  Timer(Owner o) { this.o = o; }
+  public void run() { /* wait */ o.finished(); } }</code></pre>
+{{M:callbacks}}
+{{Q:callback}}
+</section>
+
+<section id="inner">
+<h2>[[Private and inner classes ~~ Private aur inner classes]]</h2>
+<p>[[A class declared inside another can be <b>private</b>, so no outside code can name it. A non-static inner object belongs to an outer object and can use its private fields; a <b>static</b> nested class has no outer object. Code outside can still hold such an object through a public interface type, but only call what that interface offers. This gives <b>controlled access</b>: hand out a small key, not the whole house. ~~ Doosri class ke andar bani class <b>private</b> ho sakti hai, to bahar koi uska naam nahi le sakta. Non-static inner object bahar wale object se juda hai aur uske private fields chhoo sakta hai; <b>static</b> nested class ka koi bahari object nahi. Bahar ka code use public interface type mein pakad sakta hai, par sirf interface wale methods. Yahi <b>controlled access</b>: poora ghar nahi, ek chhoti chaabi.]]</p>
+<pre><code>interface Balance { int read(); }
+class Account { private int money = 500;
+  public Balance view(String pin) {
+    return pin.equals("42") ? new View() : null; }
+  private class View implements Balance {
+    public int read() { return money; } } }</code></pre>
+{{M:inner}}
+{{Q:inner}}
+</section>
+
+<section id="iterators">
+<h2>Iterators</h2>
+<p>[[An <b>iterator</b> walks a collection without showing how it is stored. Java has <code>hasNext()</code> and <code>next()</code>; a collection that is <code>Iterable</code> returns one from <code>iterator()</code> and works in for-each. Each iterator keeps its own position, so two can walk at once. It is usually a private inner class. ~~ <b>Iterator</b> collection par chalta hai bina bataye ki andar kaise rakha hai. <code>hasNext()</code> aur <code>next()</code>; <code>Iterable</code> collection <code>iterator()</code> se deta hai aur for-each mein chalta hai. Har iterator ki apni jagah, to do ek saath chal sakte hain. Aam taur par private inner class.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Example]]</h4><pre><code>Iterator&lt;Integer&gt; it = list.iterator();
+while (it.hasNext()) {
+  int x = it.next();         // once per turn
+  if (x % 2 == 0) it.remove();
+}</code></pre></div>
+<div class="demo" id="d-iter"><h4>[[Walk an iterator ~~ Iterator chalao]]</h4><div class="body"></div></div>
+{{M:iterators}}
+{{Q:next}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: interfaces with default and static methods and their clashes, private inner classes, abstract classes and iterators. ~~ Aksar poocha jaata hai: default aur static wale interfaces aur unke takraav, private inner classes, abstract classes aur iterators.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

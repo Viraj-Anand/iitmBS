@@ -1,0 +1,46 @@
+<section id="dcgan">
+<h2>DCGAN</h2>
+<p>[[DCGAN builds both networks from convolutions. The generator uses transposed convolutions to grow a small map into an image, with batch normalisation and ReLU, and tanh at the end. The discriminator uses strided convolutions with leaky ReLU. ~~ DCGAN dono networks convolutions se banata hai. Generator transposed convolutions se chhote map ko image banata hai, batch normalisation aur ReLU ke saath, aakhir mein tanh. Discriminator strided convolutions aur leaky ReLU lagata hai.]]</p>
+<div class="ex ana"><h4>[[Comparison: sketch to painting ~~ Misaal: sketch se painting]]</h4><p>[[A painter begins with a tiny rough layout and enlarges it in passes, adding detail each time. ~~ Painter chhote kachche khaake se shuru karke har pass mein bada karta aur detail jodta hai.]]</p></div>
+</section>
+
+<section id="size">
+<h2>Output size of a transposed convolution</h2>
+<div class="key">$$\text{out}=(\text{in}-1)\times s-2p+k$$</div>
+<p>[[With kernel 4, stride 2 and padding 1 the size exactly doubles. Four such blocks turn 4 by 4 into 64 by 64. ~~ Kernel 4, stride 2, padding 1 par size theek dugna. Aise chaar blocks 4x4 ko 64x64 banate hain.]]</p>
+<div class="demo" id="d-size"><h4>[[Grow a feature map ~~ Feature map badhao]]</h4><div class="body"></div></div>
+{{M:size}}
+{{Q:size}}
+</section>
+
+<section id="cgan">
+<h2>Conditional GAN</h2>
+<p>[[Both G and D also receive a condition y, such as a class label. ~~ G aur D dono ko condition y bhi milti hai, jaise class label.]]</p>
+<div class="key">$$\min_G\max_D\ \mathbb E[\ln D(x,y)]+\mathbb E[\ln(1-D(G(z,y),y))]$$</div>
+<p>[[Keep y fixed and vary z: different samples of the same class. Keep z fixed and change y: the labelled attribute changes while pose and background stay, if the model has separated them. If y is constant, this is the ordinary GAN. If D ignores y, G can learn to ignore it too. ~~ y rok kar z badlo: same class ke alag samples. z rok kar y badlo: label wali khoobi badalti hai, pose aur background wahi, agar model ne alag karna seekha hai. y constant ho to aam GAN. D y ko ignore kare to G bhi ignore karna seekh sakta hai.]]</p>
+<p>[[The label can be fed as a one-hot vector beside z, and to the image discriminator as extra channels of the same height and width, one per class. ~~ Label z ke bagal mein one-hot vector ki tarah, aur image discriminator ko same height-width ke extra channels ki tarah, har class ka ek, de sakte hain.]]</p>
+<p>[[Augmentation must keep the label true: a small crop or mild noise keeps the class, but changing what the label describes does not. ~~ Augmentation se label sach rehna chahiye: chhota crop ya halka noise class rakhta hai, par label wali cheez badalna nahi.]]</p>
+<div class="demo" id="d-cond"><h4>[[Fix z, change the label ~~ z roko, label badlo]]</h4><div class="body"></div></div>
+{{M:cgan}}
+{{Q:cgan}}
+</section>
+
+<section id="guided">
+<h2>GANs as guided samplers</h2>
+<p>[[The discriminator tells the generator which direction makes a sample more real. Its gradient guides sampling, a view that returns later with guidance in diffusion. ~~ Discriminator generator ko batata hai sample kis dishaa mein zyada asli lagega. Uska gradient sampling ko dishaa deta hai, yahi nazariya aage diffusion guidance mein lautta hai.]]</p>
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[what conditioning changes at sampling time, output sizes of transposed convolutions and the shape of the conditioned input ~~ sampling par conditioning kya badalti hai, transposed convolution ke output size aur conditioned input ka shape]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

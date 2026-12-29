@@ -1,0 +1,52 @@
+<section id="self">
+<h2>Self attention</h2>
+<div class="key">$$\text{Attention}(Q,K,V)=\text{softmax}\!\left(\frac{QK^T}{\sqrt{d_k}}\right)V$$</div>
+<p>[[Each word makes a query, a key and a value from its own embedding. In the encoder all three come from the input. The word's new vector mixes the values of all words, so the same word gets a different vector in a different sentence. In cross attention the decoder gives the queries and the encoder the keys and values. ~~ Har shabd apne embedding se query, key, value banata hai. Encoder mein teeno input se. Naya vector saare shabdon ki values milata hai, to wahi shabd alag vaakya mein alag vector. Cross attention mein queries decoder se, keys aur values encoder se.]]</p>
+<div class="ex ana"><h4>[[Comparison: a group discussion ~~ Misaal: group charcha]]</h4><p>[[Every member listens to all others and updates their view, giving more weight to the relevant voices. ~~ Har sadasya sabko sunkar apni raay badalta hai, kaam ki aawaazon ko zyada wazan.]]</p></div>
+<div class="demo" id="d-self"><h4>[[Attention for one word ~~ Ek shabd ka attention]]</h4><p class="hint">[[Sentence "the bank approved". Set how well "bank" matches each word. ~~ Vaakya "the bank approved". Set karo "bank" har shabd se kitna milta hai.]]</p><div class="body"></div></div>
+{{M:self}}
+{{Q:self}}
+</section>
+
+<section id="mask">
+<h2>Masking</h2>
+<p>[[A decoder that must predict the next word may only look back: future positions get score $-\infty$. Without the mask the model sees the answer during training, which leaks information and breaks causality. ~~ Agla shabd predict karne wala decoder sirf peeche dekhe: future positions ka score $-\infty$. Mask ke bina model training mein jawab dekh leta hai, information leak aur causality tootti hai.]]</p>
+{{M:mask}}
+</section>
+
+<section id="multi">
+<h2>Multi head attention</h2>
+<p>[[The model width is split into h heads, $d_k=d/h$. More heads means each head is narrower; the total size stays about the same. Different heads can follow different relations. After attention each position passes through a feed forward network, usually four times wider, with residual connections and layer normalisation. ~~ Width ko h heads mein baante, $d_k=d/h$. Zyada heads matlab har head patla; kul size lagbhag wahi. Alag heads alag rishte pakad sakte hain. Attention ke baad har position feed forward network (aam taur par chaar guna chauda) se guzarti hai, residual aur layer normalisation ke saath.]]</p>
+{{M:multi}}
+{{Q:multi}}
+</section>
+
+<section id="position">
+<h2>Positional encoding</h2>
+<div class="key">$$PE(pos,2i)=\sin\frac{pos}{10000^{2i/d}},\qquad PE(pos,2i+1)=\cos\frac{pos}{10000^{2i/d}}$$</div>
+<p>[[Attention ignores order, so positions are added. Sine and cosine at many frequencies give every position its own pattern, keep values bounded and let nearby positions look alike. At position 0 the pattern is 0, 1, 0, 1. ~~ Attention kram nahi dekhta, isliye positions jodte hain. Kai frequencies ke sine-cosine har position ko alag pattern dete hain, values seemit rehti hain aur paas ki positions milti-julti. Position 0 par pattern 0, 1, 0, 1.]]</p>
+<div class="demo" id="d-pos"><h4>[[Positional encoding values ~~ Positional encoding ke values]]</h4><div class="body"></div></div>
+{{M:position}}
+</section>
+
+<section id="bertgpt">
+<h2>BERT and GPT</h2>
+<p>[[BERT is an encoder stack read in both directions, pretrained with masked language modelling and next sentence prediction; it suits classification and extraction. GPT is a decoder stack that reads left to right and predicts the next token; it suits generation. Zero shot gives no example, one shot gives one example in the prompt, few shot a handful; none of these needs training on that example. ~~ BERT dono dishaon mein padhne wala encoder stack hai, masked language modelling aur next sentence prediction se pretrain; classification aur extraction ke liye. GPT baayein se daayein padhne wala decoder stack, agla token predict; generation ke liye. Zero shot koi example nahi, one shot prompt mein ek, few shot kuch; inmein us example par training nahi.]]</p>
+{{M:bertgpt}}
+{{Q:bertgpt}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[where Q, K and V come from, masking, what more heads do, positional encoding values and BERT against GPT ~~ Q, K, V kahan se, masking, zyada heads ka asar, positional encoding ke values aur BERT banaam GPT]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

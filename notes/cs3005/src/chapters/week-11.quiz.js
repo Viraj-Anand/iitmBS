@@ -1,0 +1,16 @@
+const {C}=require('../q.js');
+module.exports=({group,num,mcq,multiq,mc})=>{
+mc('expand','[[#define DOUBLE(x) x + x. What is DOUBLE(3) * 5? ~~ #define DOUBLE(x) x + x. DOUBLE(3) * 5 kitna?]]',[['18',1,'Right: 3 + 3 * 5.'],['30',0,'That assumes brackets that are not there.'],['15',0,'Expand the macro first.'],['11',0,'The text is 3 + 3 * 5.']],'[[Replace, then apply precedence. ~~ Pehle replace, phir precedence.]]','[[3 + 15 = 18. ~~ 18.]]');
+mc('paste','[[#define NAME(n) item ## n. What does NAME(2) become? ~~ #define NAME(n) item ## n. NAME(2) kya banta hai?]]',[['item2',1,'Right.'],['"item2"',0,'That would need the single hash and quotes.'],['item ## 2',0,'The paste operator disappears after joining.'],['item + 2',0,'Nothing is added.']],'[[Glue. ~~ Jodo.]]','[[item2. ~~ item2.]]');
+group('Macros');
+num('Missing brackets','macros',[[1,2,3,4],[3,3,5,4],[2,1,1,6]],(a,b,c,d)=>({q:`[[What is printed? ~~ Kya chhapega?]]${C(`#define MUL(a, b) a * b\nprintf("%d", MUL(${a} + ${b}, ${c} + ${d}));`)}`,a:a+b*c+d,
+ w:[[(a+b)*(c+d),'The arguments are pasted as text without brackets.']],h:'[[Write out the expanded line. ~~ Expanded line likho.]]',s:`<p>${a} + ${b} * ${c} + ${d} = ${a+b*c+d}.</p>`}));
+num('Half bracketed','macros',[[10,4],[9,2],[20,6]],(a,b)=>({q:`[[What is printed? ~~ Kya chhapega?]]${C(`#define DIFF(a, b) (a) - (b)\nprintf("%d", 2 * DIFF(${a}, ${b}));`)}`,a:2*a-b,
+ w:[[2*(a-b),'The whole body has no outer brackets.']],h:'[[The 2 multiplies only the first bracket. ~~ 2 sirf pehle bracket se guna hota hai.]]',s:`<p>2 * (${a}) - (${b}) = ${2*a-b}.</p>`}));
+num('Redefined constant','ops',[[3,5],[4,9],[2,7]],(a,b)=>({q:`[[What is printed? ~~ Kya chhapega?]]${C(`#ifndef N\n#define N ${a}\n#endif\n#ifdef N\n#undef N\n#define N ${b}\n#endif\nprintf("%d", N * 10);`)}`,a:b*10,
+ w:[[a*10,'N is removed and defined again.']],h:'[[Follow the lines from the top. ~~ Upar se lines follow karo.]]',s:`<p>N is ${b} at the end, so ${b*10}.</p>`}));
+group('[[Build ~~ Build]]');
+mcq('Stage','build','[[Which stage expands macros? ~~ Macros kaunsa stage expand karta hai?]]',[['preprocessing',1,'Right.'],['linking',0,'The linker joins object files.'],['assembling',0,'That turns assembly into object code.'],['running',0,'Macros are gone before the program runs.']],'[[It happens first. ~~ Sabse pehle.]]','[[Preprocessing. ~~ Preprocessing.]]');
+mcq('Stringify','ops','[[Which macro operator turns an argument into a string? ~~ Argument ko string banane wala macro operator?]]',[['#',1,'Right.'],['##',0,'That joins two tokens.'],['&',0,'That is address of or bitwise AND.'],['%',0,'That is remainder.']],'[[One symbol. ~~ Ek chinh.]]','[[The single hash. ~~ Ek hash.]]');
+multiq('Several files','multi','[[Which statements are true? ~~ Kaunse statements sahi hain?]]',[['The linker joins object files',1],['An include guard stops a header being read twice in one file',1],['static at file level makes the name visible to all files',0],['extern declares a variable defined elsewhere',1]],'[[static limits visibility at file level. ~~ File level par static visibility ghatata hai.]]','[[A file level static is private to its file. ~~ File level static usi file tak private hai.]]');
+};

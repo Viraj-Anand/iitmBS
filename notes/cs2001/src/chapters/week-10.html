@@ -1,0 +1,49 @@
+<section id="acid">
+<h2>[[Transactions and ACID ~~ Transactions aur ACID]]</h2>
+<p>[[A transaction is a unit of work, such as moving money between two accounts. <b>Atomicity</b>: all or nothing. <b>Consistency</b>: it takes a correct database to a correct one. <b>Isolation</b>: it does not see half done work of others. <b>Durability</b>: once committed it survives a crash. ~~ Transaction kaam ki ek unit hai, jaise do accounts ke beech paisa. <b>Atomicity</b>: sab ya kuch nahi. <b>Consistency</b>: sahi database se sahi database. <b>Isolation</b>: doosron ka aadha kaam nahi dikhta. <b>Durability</b>: commit ke baad crash mein bhi safe.]]</p>
+<p>[[States: active, partially committed, committed; or failed, then aborted. SQL gives COMMIT, ROLLBACK and SAVEPOINT name, with ROLLBACK TO name to undo only the later part. ~~ States: active, partially committed, committed; ya failed, phir aborted. SQL mein COMMIT, ROLLBACK aur SAVEPOINT; ROLLBACK TO se sirf baad wala hissa undo.]]</p>
+{{M:acid}}
+{{Q:acid}}
+</section>
+
+<section id="serial">
+<h2>[[Conflict serializability ~~ Conflict serializability]]</h2>
+<p>[[A <b>schedule</b> is the order in which the steps of several transactions run. Two steps <b>conflict</b> when they belong to different transactions, touch the same item and at least one is a write. A schedule is conflict serializable if swapping non conflicting neighbours can make it serial. ~~ <b>Schedule</b> kai transactions ke steps ka kram hai. Do steps <b>conflict</b> karte hain jab alag transactions, same item, aur kam se kam ek write. Non conflicting padosi adla-badli karke serial ban jaaye to schedule conflict serializable.]]</p>
+<p>[[Test with the <b>precedence graph</b>: an edge Ti → Tj when a step of Ti conflicts with a later step of Tj. No cycle means serializable, and any topological order is an equivalent serial order. ~~ <b>Precedence graph</b> se test: Ti ka step Tj ke baad wale step se conflict kare to edge Ti → Tj. Cycle nahi to serializable, aur topological order hi serial order.]]</p>
+<p>[[<b>View serializability</b> is looser: same first reads, same reads from writes and same final writes as a serial schedule. Every conflict serializable schedule is view serializable; the extra ones have blind writes. ~~ <b>View serializability</b> dheela hai: same initial reads, same read-from aur same final writes. Har conflict serializable view serializable bhi hai; extra wale mein blind writes hote hain.]]</p>
+<div class="demo" id="d-prec"><h4>[[Draw the precedence graph ~~ Precedence graph banao]]</h4><div class="body"></div></div>
+{{M:prec}}
+{{Q:conflict}}
+</section>
+
+<section id="recover">
+<h2>[[Recoverable and cascadeless schedules ~~ Recoverable aur cascadeless]]</h2>
+<p>[[If Tj reads what Ti wrote, a <b>recoverable</b> schedule makes Ti commit before Tj commits. A <b>cascadeless</b> schedule makes Ti commit before Tj even reads, so one abort cannot drag others down. ~~ Tj ne Ti ka likha padha to <b>recoverable</b> schedule mein Ti, Tj se pehle commit kare. <b>Cascadeless</b> mein Ti padhne se bhi pehle commit kare, taaki ek abort doosron ko na girae.]]</p>
+<div class="ex ana"><h4>[[Comparison: copying homework ~~ Misaal: homework copy karna]]</h4><p>[[If you copy a friend's draft and submit before they finish it, and they tear it up, your submission cannot be taken back. Waiting for them is recoverable; not even reading drafts is cascadeless. ~~ Dost ka draft copy karke uske finish se pehle submit kar diya aur usne phaad diya, to tumhara submit wapas nahi. Uska intezaar recoverable; draft padhna hi nahi cascadeless.]]</p></div>
+{{M:recover}}
+{{Q:recover}}
+</section>
+
+<section id="lock">
+<h2>[[Locks, two phase locking and deadlock ~~ Locks, two phase locking aur deadlock]]</h2>
+<p>[[A <b>shared</b> (S) lock allows reading, an <b>exclusive</b> (X) lock allows writing. Only S with S is compatible. In <b>two phase locking</b> a transaction first only takes locks (growing) and after its first unlock takes no more (shrinking). This guarantees conflict serializability, in the order of the lock points, but not freedom from deadlock. ~~ <b>Shared</b> (S) lock padhne ke liye, <b>exclusive</b> (X) likhne ke liye. Sirf S ke saath S chalta hai. <b>Two phase locking</b> mein pehle sirf lock lo (growing), pehla unlock hote hi naya lock nahi (shrinking). Conflict serializability pakki, deadlock se bachav nahi.]]</p>
+<p>[[<b>Strict</b> 2PL keeps X locks till commit (cascadeless); <b>rigorous</b> keeps all locks. Deadlock prevention by timestamp: in <b>wait-die</b> an older transaction waits and a younger one dies; in <b>wound-wait</b> an older one forces the younger to abort and a younger one waits. ~~ <b>Strict</b> 2PL X locks commit tak rakhta hai; <b>rigorous</b> saare. Timestamp se bachav: <b>wait-die</b> mein bada (older) rukta hai, chhota marta hai; <b>wound-wait</b> mein bada chhote ko abort karwata hai, chhota rukta hai.]]</p>
+<div class="demo" id="d-wait"><h4>[[Who waits, who dies? ~~ Kaun ruke, kaun mare?]]</h4><div class="body"></div></div>
+{{M:lock}}
+{{Q:twopl}}
+<p class="pyq"><a href="../../../practice/session/?paper=week-cs2001-10">[[Practise the past questions of week 10 ~~ Week 10 ke past questions karo]]</a></p>
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: whether a schedule is conflict serializable, and two phase locking. ~~ Aksar poocha jaata hai: schedule conflict serializable hai ya nahi, aur two phase locking.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

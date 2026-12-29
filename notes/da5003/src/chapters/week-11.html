@@ -1,0 +1,48 @@
+<section id="why">
+<h2>Why privacy needs a definition</h2>
+<p>[[Removing names is not enough: combining a few fields can single a person out. Differential privacy asks something stronger: the output of an analysis should look almost the same whether or not any one person's data is changed. ~~ Naam hataana kaafi nahi: kuch fields milakar insaan pehchaana ja sakta hai. Differential privacy zyada maangti hai: kisi ek insaan ka data badle ya na badle, analysis ka output lagbhag ek sa dikhe.]]</p>
+</section>
+
+<section id="response">
+<h2>Randomized response</h2>
+<p>[[Each user holds a bit. They report the true bit with probability p above one half, and the flipped bit otherwise. Any single answer is deniable. The curator who sees the reports can still estimate the true fraction $\pi$, because the expected fraction of yes reports is $q=p\pi+(1-p)(1-\pi)$. ~~ Har user ke paas ek bit. Wo aadhe se zyada probability p se sach, warna ulta batata hai. Koi ek jawab inkaar layak. Curator phir bhi sach fraction $\pi$ nikaal sakta hai, kyunki yes reports ka expected fraction $q=p\pi+(1-p)(1-\pi)$.]]</p>
+<div class="key">$$\hat\pi=\frac{\hat q-(1-p)}{2p-1},\qquad\epsilon=\ln\frac{p}{1-p}$$</div>
+<p>[[A p closer to one half gives more privacy (smaller $\epsilon$) and a noisier estimate, so more users are needed for the same accuracy. In the central model the curator instead receives true data and adds noise to the answer. ~~ p aadhe ke paas ho to zyada privacy (chhota $\epsilon$) aur zyada noisy andaaza, to same accuracy ko zyada users. Central model mein curator ko sach data milta hai aur wo jawab mein noise jodta hai.]]</p>
+<div class="ex ana"><h4>[[Comparison: a secret coin ~~ Misaal: gupt coin]]</h4><p>[[If a coin decides whether you tell the truth, your yes proves nothing about you, yet a crowd of answers reveals the trend. ~~ Coin tay kare sach bolna ya nahi, to tumhara yes kuch sabit nahi karta, par bheed ke jawab se trend dikhta hai.]]</p></div>
+<div class="demo" id="d-rr"><h4>[[Randomized response ~~ Randomized response]]</h4><div class="body"></div></div>
+{{M:response}}
+{{Q:response}}
+</section>
+
+<section id="definition">
+<h2>The definition</h2>
+<p>[[A randomised mechanism M is $\epsilon$ differentially private if for all datasets D and D' differing in one record and all output sets S: ~~ Random mechanism M $\epsilon$ differentially private hai agar ek record mein alag har D, D' aur har output set S ke liye:]]</p>
+<div class="key">$$P[M(D)\in S]\le e^{\epsilon}\,P[M(D')\in S]$$</div>
+<p>[[Smaller $\epsilon$ means stronger privacy. Any computation done on the output afterwards cannot weaken it (post processing). ~~ Chhota $\epsilon$ mazboot privacy. Output par baad mein kuch bhi karo, privacy kamzor nahi hoti (post processing).]]</p>
+{{M:definition}}
+{{Q:definition}}
+</section>
+
+<section id="laplace">
+<h2>The Laplace mechanism</h2>
+<p>[[For a numeric query f, the sensitivity $\Delta$ is the most f can change when one record changes. Add Laplace noise of scale $\Delta/\epsilon$. ~~ Number wali query f ke liye sensitivity $\Delta$: ek record badalne se f zyada se zyada kitna badle. $\Delta/\epsilon$ scale ka Laplace noise jodo.]]</p>
+<div class="key">$$M(D)=f(D)+\text{Lap}(\Delta/\epsilon)$$</div>
+<p>[[A counting query has $\Delta=1$. The mean of n values in [0, 1] has $\Delta=1/n$. ~~ Count query ka $\Delta=1$. [0, 1] ke n values ke mean ka $\Delta=1/n$.]]</p>
+<div class="demo" id="d-lap"><h4>[[Laplace noise ~~ Laplace noise]]</h4><div class="body"></div></div>
+{{M:laplace}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[randomized response estimates and probabilities, the effect of epsilon, and what the curator sees ~~ randomized response ke andaaze aur probabilities, epsilon ka asar, aur curator kya dekhta hai]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

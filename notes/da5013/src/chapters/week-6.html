@@ -1,0 +1,51 @@
+<section id="what">
+<h2>Who spoke when</h2>
+<p>[[Diarization splits a recording into segments and gives each a speaker label, without knowing the speakers in advance. It differs from transcription (what was said) and identification (which known person). The usual modular pipeline: voice activity detection, segmentation, speaker embedding, clustering. ~~ Diarization recording ko segments mein baantkar har ek ko speaker label deti hai, speakers pehle se jaane bina. Transcription (kya kaha) aur identification (kaunsa jaana insaan) se alag. Aam modular pipeline: voice activity detection, segmentation, speaker embedding, clustering.]]</p>
+<div class="ex ana"><h4>[[Comparison: minutes of a meeting ~~ Misaal: meeting ke minutes]]</h4><p>[[Listening to a tape of strangers, you can still write "voice 1" and "voice 2". ~~ Anjaan logon ka tape sunkar bhi "aawaaz 1", "aawaaz 2" likh sakte ho.]]</p></div>
+</section>
+
+<section id="vad">
+<h2>Voice activity detection</h2>
+<p>[[VAD finds the parts that contain speech and removes silence and noise, so later stages do not embed empty audio. ~~ VAD speech wale hisse dhoondta aur silence-noise hataata hai, taaki aage ke stages khaali audio embed na karein.]]</p>
+<div class="demo" id="d-vad"><h4>[[Detect speech by energy ~~ Energy se speech pakdo]]</h4><div class="body"></div></div>
+{{M:vad}}
+{{Q:vad}}
+</section>
+
+<section id="embed">
+<h2>Speaker embeddings</h2>
+<p>[[A pretrained model such as speechbrain's spkrec-ecapa-voxceleb turns a segment into a vector that depends mostly on the voice. It expects mono 16 kHz audio, so convert stereo and resample first. Very short segments give unreliable vectors and can fragment the clusters. ~~ speechbrain ka spkrec-ecapa-voxceleb jaisa pretrained model segment ko aisa vector banata hai jo zyadatar aawaaz par nirbhar. Use mono 16 kHz chahiye, to stereo badlo aur resample pehle. Bahut chhote segments ke vectors bharosemand nahi aur clusters bikhar sakte hain.]]</p>
+<pre>signal = signal.mean(dim=0, keepdim=True)        # stereo to mono
+signal = torchaudio.functional.resample(signal, sr, 16000)
+emb = classifier.encode_batch(signal.to(device))</pre>
+{{M:embed}}
+{{Q:embed}}
+</section>
+
+<section id="cluster">
+<h2>Clustering</h2>
+<p>[[Compare embeddings with cosine similarity and group them. Agglomerative clustering starts with each segment alone and merges the closest groups; linkage can be single, complete, average or Ward. Stop at a distance threshold when the number of speakers is unknown. ~~ Embeddings ko cosine similarity se compare karke group karo. Agglomerative clustering har segment akele se shuru karke sabse paas groups jodta hai; linkage single, complete, average ya Ward. Speakers ki ginti pata na ho to distance threshold par ruko.]]</p>
+<div class="demo" id="d-clust"><h4>[[Cluster speakers ~~ Speakers cluster karo]]</h4><p class="hint">[[Six segment embeddings shown as angles. Merge those closer than the threshold. ~~ Chhe segment embeddings angle ki tarah. Threshold se paas wale jodo.]]</p><div class="body"></div></div>
+{{M:cluster}}
+</section>
+
+<section id="join">
+<h2>Adding the words</h2>
+<p>[[Whisper gives text with timestamps and can be the recogniser in the pipeline. It does not by itself say who spoke. Match each text segment to the speaker whose time range overlaps it most. Keep everything on the same device and process long files in chunks. ~~ Whisper timestamps ke saath text deta hai aur pipeline ka recogniser ban sakta hai. Khud nahi batata kaun bola. Har text segment ko sabse zyada overlap wale speaker se jodo. Sab same device par aur lambi files chunks mein.]]</p>
+{{M:join}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[the stages of a diarization pipeline, what each does, the input the embedding model expects and agglomerative linkage ~~ diarization pipeline ke stages, har ek ka kaam, embedding model ko kaisa input aur agglomerative linkage]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

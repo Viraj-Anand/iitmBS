@@ -1,0 +1,4 @@
+(()=>{
+  walk('d-tts',[['Text','Text','Cleaned input sentence.','Saaf vaakya.','"Room five is open."'],['Tokens','Tokens','Characters or phonemes become ids.','Characters ya phonemes ids mein.','r o o m _ f i v e ...'],['Acoustic model','Acoustic model','Text ids plus speaker embedding give a mel spectrogram.','Text ids aur speaker embedding se mel spectrogram.','shape [frames, 80]'],['Vocoder','Vocoder','The spectrogram becomes samples.','Spectrogram se samples.','shape [samples] at 16 kHz']]);
+  calc('d-rate',[['seconds',1,30,1,4],['old rate in kHz',8,48,8,48],['new rate in kHz',8,48,8,16]],([t,a,b])=>({head:['quantity','value'],rows:[['samples before',t*a*1000],['samples after',t*b*1000],['duration in seconds',t]],note:L('Resampling keeps the duration and pitch.','Resample se duration aur pitch wahi.')}));
+})();

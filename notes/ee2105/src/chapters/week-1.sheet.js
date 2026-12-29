@@ -1,0 +1,5 @@
+const mem={why:"[[Catch it early; it is cheaper. ~~ Jaldi pakdo, sasta.]]",
+types:"[[Function, structure, parameters. ~~ Function, structure, parameters.]]",
+faults:"[[A fault model stands in for a defect. ~~ Fault model, defect ka roop.]]",
+measure:"[[Accuracy is truth, precision is repeatability. ~~ Accuracy sachai, precision dohraav.]]"};
+module.exports={mem,sheet:[["Basics",[["Coverage", "[[ratio ~~ anupaat]]", "detected/total", "faults", "faults"], ["Defect level", "[[escapes ~~ bahar gaye]]", "1-Y^{1-C}", "faults", "faults"], ["Rule of ten", "[[cost ~~ kharch]]", "=[[grows about 10x per level ~~ har level 10x]]", "why", "why"], ["Accuracy", "[[versus precision ~~ vs precision]]", "=[[near truth, versus near each other ~~ sach ke paas, aapas mein paas]]", "measure", "measure"]]]],mistakes:["[[Calling verification and manufacturing test the same thing. ~~ Verification aur manufacturing test ko ek maanna.]]", "[[Reading high resolution as high accuracy. ~~ Zyada resolution ko zyada accuracy samajhna.]]"]};

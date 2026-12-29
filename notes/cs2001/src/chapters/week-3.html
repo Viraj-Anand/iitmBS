@@ -1,0 +1,67 @@
+<section id="joins">
+<h2>Joins</h2>
+<p>[[A join combines rows of two tables that belong together. <b>Inner join</b> keeps only matching pairs. A <b>left outer join</b> also keeps unmatched left rows, with NULL on the right. Right outer is the mirror image, full outer keeps both. ~~ Join do tables ki judi rows ko milata hai. <b>Inner join</b> sirf match wali jodiyan rakhta hai. <b>Left outer join</b> bina match wali left rows bhi rakhta hai, daayein NULL ke saath. Right outer ulta, full outer dono.]]</p>
+<p>[[<b>natural join</b> matches on <i>all</i> columns with the same name, which can surprise you. <b>using(a)</b> matches on the listed columns only, and <b>on</b> on any condition. ~~ <b>natural join</b> <i>saare</i> same naam wale columns par match karta hai, jo dhokha de sakta hai. <b>using(a)</b> sirf bataye columns par, <b>on</b> kisi bhi shart par.]]</p>
+<div class="demo" id="d-join"><h4>[[Try each join ~~ Har join try karo]]</h4><div class="body"></div></div>
+{{M:join}}
+{{Q:join}}
+</section>
+
+<section id="groups">
+<h2>[[Aggregates, GROUP BY and HAVING ~~ Aggregates, GROUP BY aur HAVING]]</h2>
+<p>[[count, sum, avg, min and max turn many rows into one value. GROUP BY makes one group per distinct value, and each group gives one output row. ~~ count, sum, avg, min, max kai rows ko ek value banate hain. GROUP BY har alag value ka ek group banata hai aur har group se ek row nikalti hai.]]</p>
+<p>[[The order of work is FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY. WHERE drops <b>rows</b> before grouping, HAVING drops <b>groups</b> after it, so only HAVING may use an aggregate. ~~ Kaam ka kram: FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY. WHERE grouping se pehle <b>rows</b> hatata hai, HAVING baad mein <b>groups</b>, isliye aggregate sirf HAVING mein.]]</p>
+<p>[[count(*) counts rows. count(x), sum and avg skip NULLs. Every column in SELECT that is not inside an aggregate must be in GROUP BY. ~~ count(*) rows ginta hai. count(x), sum, avg NULL chhod dete hain. SELECT ka har bina-aggregate column GROUP BY mein hona chahiye.]]</p>
+<div class="demo" id="d-group"><h4>[[Group and filter ~~ Group karo aur chhano]]</h4><div class="body"></div></div>
+{{M:group}}
+{{Q:having}}
+</section>
+
+<section id="nested">
+<h2>Nested subqueries</h2>
+<div class="scroll"><table><thead><tr><th>Test</th><th>[[True when ~~ Kab true]]</th></tr></thead><tbody>
+<tr><td>x IN (query)</td><td>[[x is among the results ~~ x results mein ho]]</td></tr>
+<tr><td>x &gt; SOME (query)</td><td>[[x beats at least one ~~ x kam se kam ek se bada ho]]</td></tr>
+<tr><td>x &gt; ALL (query)</td><td>[[x beats every one ~~ x har ek se bada ho]]</td></tr>
+<tr><td>EXISTS (query)</td><td>[[the result is not empty ~~ result khaali na ho]]</td></tr>
+<tr><td>NOT EXISTS (B EXCEPT A)</td><td>[[A contains all of B ~~ A mein B ka sab kuch hai]]</td></tr>
+</tbody></table></div>
+<p>[[A <b>correlated</b> subquery mentions the row of the outer query, so it is evaluated once per outer row. A <b>WITH</b> clause names a temporary result, which makes long queries readable. ~~ <b>Correlated</b> subquery bahar wali row ko use karti hai, isliye har bahar wali row ke liye chalti hai. <b>WITH</b> temporary result ko naam deta hai.]]</p>
+<div class="ex"><h4>[[Worked example: the second highest salary ~~ Example: doosri sabse badi salary]]</h4><pre><code>SELECT max(salary) FROM emp
+WHERE salary &lt; (SELECT max(salary) FROM emp);</code></pre></div>
+<div class="demo" id="d-sub"><h4>SOME, ALL, EXISTS</h4><div class="body"></div></div>
+{{M:nested}}
+{{Q:all}}
+</section>
+
+<section id="sets">
+<h2>[[Set operations and views ~~ Set operations aur views]]</h2>
+<p>[[UNION, INTERSECT and EXCEPT remove duplicates. Add ALL to keep them: with m copies in the first and n in the second, UNION ALL keeps m + n, INTERSECT ALL min(m, n), EXCEPT ALL m − n or 0 if that is negative. Both sides need matching columns. ~~ UNION, INTERSECT, EXCEPT duplicates hatate hain. ALL lagao to rakhte hain: pehle mein m aur doosre mein n copy ho to UNION ALL m + n, INTERSECT ALL min(m, n), EXCEPT ALL m − n (negative ho to 0). Dono taraf columns match hone chahiye.]]</p>
+<p>[[A <b>view</b> is a saved query that behaves like a table: CREATE VIEW v AS SELECT … . It stores no data of its own unless it is materialised, so it always shows current data. A view over one table without DISTINCT, grouping or aggregates can usually be updated. ~~ <b>View</b> saved query hai jo table jaisi lagti hai. Materialised na ho to apna data store nahi karti, isliye hamesha taaza data. Ek table wali view, bina DISTINCT, grouping ya aggregate ke, aam taur par update ho sakti hai.]]</p>
+{{M:sets}}
+{{Q:union}}
+</section>
+
+<section id="rules">
+<h2>[[Constraints, triggers and rights ~~ Constraints, triggers aur rights]]</h2>
+<p>[[NOT NULL, UNIQUE, CHECK and FOREIGN KEY are enforced on every change. A foreign key may say ON DELETE CASCADE (delete the dependants too), SET NULL or SET DEFAULT. Without that, the delete is refused. ~~ NOT NULL, UNIQUE, CHECK, FOREIGN KEY har badlav par lagoo. Foreign key mein ON DELETE CASCADE (aashrit rows bhi hatao), SET NULL ya SET DEFAULT likh sakte ho. Na likho to delete mana ho jaata hai.]]</p>
+<p>[[A <b>function</b> returns a value, a <b>procedure</b> is called for its effect. A <b>trigger</b> runs automatically BEFORE or AFTER an insert, update or delete, for each row or each statement. ~~ <b>Function</b> value lautata hai, <b>procedure</b> kaam ke liye call hoti hai. <b>Trigger</b> insert, update, delete se pehle ya baad apne aap chalta hai.]]</p>
+<p>[[GRANT select ON student TO amit gives a right, REVOKE takes it back. WITH GRANT OPTION lets the receiver pass it on. ~~ GRANT right deta hai, REVOKE wapas leta hai. WITH GRANT OPTION se aage bhi de sakta hai.]]</p>
+{{M:rules}}
+{{Q:cascade}}
+<p class="pyq"><a href="../../../practice/session/?paper=week-cs2001-3">[[Practise the past questions of week 3 ~~ Week 3 ke past questions karo]]</a></p>
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: nested subqueries, aggregates with GROUP BY and HAVING, and join results. ~~ Aksar poocha jaata hai: nested subqueries, GROUP BY aur HAVING wale aggregates, aur join ke result.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

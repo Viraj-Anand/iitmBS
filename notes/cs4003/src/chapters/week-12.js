@@ -1,0 +1,2 @@
+sorter('d-chain',['collect','process','analyse','protect'],[
+ ['Pull submissions with a Reddit API','Reddit API se submissions lana',0,'Gathering data.','Data lena.'],['Tokenise and lemmatise the text','Text ko tokenize aur lemmatize',1,'Preparing data.','Data taiyaar.'],['Find the broker node in a retweet graph','Retweet graph mein broker node',2,'Analysis.','Vishleshan.'],['Generalise ages before release','Release se pehle umar chauda karna',3,'Privacy step.','Privacy kadam.']]);

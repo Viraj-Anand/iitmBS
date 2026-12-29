@@ -1,0 +1,45 @@
+<!-- Own text and examples. -->
+<section id="mapping">
+<h2>[[Mapping reductions ~~ Mapping reductions]]</h2>
+<p>[[This is the most asked topic of the week. $A \le_m B$ means there is a <b>computable</b> function $f$ with $w \in A$ exactly when $f(w) \in B$. Then $B$ is at least as hard as $A$. ~~ Ye is week ka sabse zyada poochha jaane wala topic hai. $A \le_m B$ matlab ek <b>computable</b> function $f$ hai jisme $w \in A$ tabhi jab $f(w) \in B$. Yaani $B$, $A$ se kam mushkil nahi.]]</p>
+<ul>
+<li>[[Good news travels <b>backwards</b>: if $B$ is decidable (or recognisable), so is $A$. ~~ Achhi khabar <b>peeche</b> jaati hai: $B$ decidable (ya recognisable) ho to $A$ bhi.]]</li>
+<li>[[Bad news travels <b>forwards</b>: if $A$ is undecidable (or not recognisable), so is $B$. ~~ Buri khabar <b>aage</b> jaati hai: $A$ undecidable (ya not recognisable) ho to $B$ bhi.]]</li>
+<li>[[$A \le_m B$ also gives $\overline{A} \le_m \overline{B}$. ~~ $A \le_m B$ se $\overline{A} \le_m \overline{B}$ bhi.]]</li>
+</ul>
+<p>[[So to prove a <b>new</b> problem $B$ hard, reduce a <b>known</b> hard problem to it, not the other way round. ~~ Isliye <b>nayi</b> problem $B$ ko mushkil sabit karne ke liye <b>jaani hui</b> mushkil problem ko us mein reduce karo, ulta nahi.]]</p>
+<div class="ex ana"><h4>[[Borrowing a solver ~~ Solver udhaar lena]]</h4><p>[[If you can turn every puzzle of yours into a form that a friend solves, the friend is able enough for your puzzles. If nobody can solve yours, nobody can solve the friend's form either. ~~ Agar tum apni har paheli ko aise roop mein badal do jo dost hal kar le, to dost tumhari paheli ke liye kaafi hai. Agar tumhari paheli koi hal nahi kar sakta, to dost wala roop bhi nahi.]]</p></div>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua sawaal]]</h4><p>[[Show that "M accepts the empty string" is undecidable. From M and w build N: ignore the input, run M on w, accept if M accepts. N accepts the empty string exactly when M accepts w, so A_TM reduces to it. ~~ Dikhao ki "M khaali string accept karti hai" undecidable hai. M aur w se N banao: input ignore karo, M ko w par chalao, M accept kare to accept. N khaali string tabhi accept karti hai jab M, w accept kare, to A_TM isme reduce ho gaya.]]</p></div>
+<div class="demo" id="d-red"><h4>[[What can you conclude? ~~ Kya nikalta hai?]]</h4><p class="hint">[[Each card gives a reduction and one fact. ~~ Har card mein ek reduction aur ek tathya.]]</p><div class="body"></div></div>
+{{Q:direction}}
+{{M:red}}
+</section>
+
+<section id="rice">
+<h2>[[Rice's theorem ~~ Rice ka theorem]]</h2>
+<p>[[<b>Rice's theorem</b>: every <b>non-trivial</b> property of the <b>language</b> of a TM is undecidable. Non-trivial means some recognisable languages have it and some do not. "Is $L(M)$ finite?" and "Does $L(M)$ contain 01?" are undecidable. It says nothing about properties of the <b>machine</b> itself, such as "has more than 5 states", which is decidable. ~~ <b>Rice ka theorem</b>: TM ki <b>language</b> ki har <b>non-trivial</b> property undecidable hai. Non-trivial matlab kuch recognisable languages mein ho aur kuch mein nahi. "Kya $L(M)$ finite hai?" aur "Kya $L(M)$ mein 01 hai?" undecidable. <b>Machine</b> ki property ke baare mein ye kuch nahi kehta, jaise "5 se zyada states hain", jo decidable hai.]]</p>
+{{Q:riceq}}
+{{M:rice}}
+</section>
+
+<section id="pcp">
+<h2>[[Post correspondence problem ~~ Post correspondence problem]]</h2>
+<p>[[In <b>PCP</b> you get tiles with a top and a bottom string and must choose a sequence, repeats allowed, so that the tops joined equal the bottoms joined. It is <b>undecidable</b>, and it is the usual source for showing that CFG ambiguity is undecidable. ~~ <b>PCP</b> mein upar aur neeche string wale tiles milte hain, aur aisa kram chunna hai (dohraav allowed) ki upar ki judi strings neeche ke barabar hon. Ye <b>undecidable</b> hai, aur CFG ambiguity ko undecidable dikhane ka aam zariya.]]</p>
+<div class="demo" id="d-pcp"><h4>[[Lay the tiles ~~ Tiles bichhao]]</h4><p class="hint">[[Tiles: (a, baa), (ab, aa), (bba, bb). Find a match. ~~ Tiles: (a, baa), (ab, aa), (bba, bb). Match dhoondo.]]</p><div class="body"></div></div>
+{{M:pcp}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[what follows from A reducing to B, applying Rice's theorem, and matching tiles in PCP. ~~ A ke B mein reduce hone se kya nikalta hai, Rice ka theorem lagana, aur PCP ke tiles milana.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

@@ -1,0 +1,11 @@
+(()=>{const code=['(q, a, Z) to (q, AZ)    // first a','(q, a, A) to (q, AA)    // more a','(q, b, A) to (p, ε)     // first b','(p, b, A) to (p, ε)     // more b','(p, ε, Z) to (f, Z)     // accept'];
+  const run=w=>{const st=[];let q='q',s=['Z'],i=0;const push=(line,en,hi)=>st.push([line,{state:q,'stack (top left)':s.join(''),'input left':w.slice(i)||'ε'},en,hi]);
+    push(0,'Start with Z on the stack.','Stack par Z se shuru.');
+    while(i<w.length){const c=w[i],t=s[0];if(q==='q'&&c==='a'){s.unshift('A');i++;push(t==='Z'?0:1,'Push one A for this a.','Is a ke liye ek A push.')}else if(c==='b'&&t==='A'){const l=q==='q'?2:3;q='p';s.shift();i++;push(l,'Pop one A for this b.','Is b ke liye ek A pop.')}else{push(q==='q'?0:3,'No move fits: the input is rejected.','Koi move nahi: reject.');return st}}
+    if(q==='p'&&s[0]==='Z'){q='f';push(4,'Input is over and only Z is left: accept.','Input khatam aur sirf Z bacha: accept.')}else push(3,'Input is over but the stack still holds A: reject.','Input khatam par stack par A bache: reject.');return st};
+  tracer('d-pda',[['aaabbb',code,run('aaabbb')],['aaabb',code,run('aaabb')]])})();
+(()=>{const R={S:['AB','BC'],A:['BA','a'],B:['CC','b'],C:['AB','a']};let w='baaba';const out=el('div'),m=say();
+  const draw=()=>{const n=w.length,T=[];for(let l=1;l<=n;l++){T[l]=[];for(let i=0;i+l<=n;i++){const s=new Set();if(l===1){for(const[v,r]of Object.entries(R))if(r.includes(w[i]))s.add(v)}else for(let k=1;k<l;k++)for(const[v,r]of Object.entries(R))for(const x of r)if(x.length===2&&T[k][i].has(x[0])&&T[l-k][i+k].has(x[1]))s.add(v);T[l][i]=s}}
+    out.replaceChildren(el('div',{class:'scroll'},el('table',{style:'min-width:0'},el('tbody',{},...Array.from({length:n},(_,r)=>{const l=n-r;return el('tr',{},el('th',{text:'len '+l}),...T[l].map((s,i)=>el('td',{text:w.slice(i,i+l)+': {'+[...s].join(',')+'}'})))})))));
+    m.textContent=T[n][0].has('S')?L(`S is in the top cell, so ${w} is generated.`,`Upar wale cell mein S hai, to ${w} banti hai.`):L(`S is not in the top cell, so ${w} is not generated.`,`Upar wale cell mein S nahi, to ${w} nahi banti.`)};
+  body('d-cyk').append(row(choice('string',['baaba','ab','aaab','bbab'].map(x=>[x,x]),w,v=>{w=v;draw()})),out,m);onLang(draw)})();

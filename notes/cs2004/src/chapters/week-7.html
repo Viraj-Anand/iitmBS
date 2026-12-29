@@ -1,0 +1,46 @@
+<!-- Own text and examples. -->
+<section id="covariance">
+<h2>[[Centering and the covariance matrix ~~ Centering aur covariance matrix]]</h2>
+<p>[[Principal Component Analysis starts by subtracting the mean from every point, so the cloud sits at the origin. Then the covariance matrix records how the features spread and move together. ~~ Principal Component Analysis mein pehle har point se mean ghatate hain, taaki baadal origin par aa jaye. Phir covariance matrix batati hai ki features kaise phailte aur saath hilte hain.]]</p>
+<div class="key">$$\bar x=\frac1n\sum x_i,\qquad C=\frac1n\sum_{i}(x_i-\bar x)(x_i-\bar x)^T$$</div>
+<p>[[$C$ is symmetric and positive semidefinite. This course divides by $n$. ~~ $C$ symmetric aur positive semidefinite hoti hai. Is course mein $n$ se bhaag dete hain.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[Points $(1,1),(3,3),(5,5)$: the mean is $(3,3)$, the centred points are $(-2,-2),(0,0),(2,2)$, and every entry of $C$ is $8/3$. ~~ Points $(1,1),(3,3),(5,5)$: mean $(3,3)$, centred points $(-2,-2),(0,0),(2,2)$, aur $C$ ki har entry $8/3$.]]</p></div>
+{{M:cov}}
+</section>
+
+<section id="variance">
+<h2>[[Projected variance and reconstruction error ~~ Projected variance aur reconstruction error]]</h2>
+<p>[[Pick a unit direction $w$ and replace each centred point by its projection on $w$. We want the direction where these projections spread the most. That is the most asked idea of the week. ~~ Ek unit disha $w$ lo aur har centred point ko $w$ par uske projection se badlo. Hume wo disha chahiye jahan ye projections sabse zyada phailein. Week ka sabse zyada poocha gaya idea yahi hai.]]</p>
+<div class="key">$$\text{variance along }w=w^TCw,\qquad \text{error}=\frac1n\sum\big\|x_i-(x_i^Tw)w\big\|^2$$</div>
+<p>[[By Pythagoras, for centred data the two add up to a fixed total: the trace of $C$. So making the variance large is the same as making the error small. ~~ Pythagoras se, centred data ke liye dono ka jod fix hai: $C$ ka trace. Isliye variance bada karna aur error chhota karna ek hi baat hai.]]</p>
+<div class="key">$$w^TCw+\text{error}=\operatorname{tr}(C)$$</div>
+<div class="ex ana"><h4>[[Comparison: photographing a group ~~ Misaal: group photo]]</h4><p>[[A photo flattens three dimensions into two. You stand where faces overlap least, so the most information survives. PCA chooses that viewpoint by calculation. ~~ Photo teen dimension ko do mein dabati hai. Aap wahan khade hote ho jahan chehre kam ek doosre ko dhakein, taaki zyada jaankari bache. PCA ye jagah hisaab se chunta hai.]]</p></div>
+<div class="demo" id="d-pca"><h4>[[Turn the axis, measure the variance ~~ Axis ghumao, variance naapo]]</h4><p class="hint">[[Find the angle that makes the variance largest. ~~ Wo angle dhoondo jahan variance sabse zyada ho.]]</p><div class="body"></div></div>
+{{Q:var}}
+{{M:var}}
+</section>
+
+<section id="components">
+<h2>[[Principal components ~~ Principal components]]</h2>
+<p>[[The best direction is the eigenvector of $C$ with the largest eigenvalue, and the variance along it equals that eigenvalue. The next components are the following eigenvectors, at right angles to each other. ~~ Sabse achhi disha $C$ ke sabse bade eigenvalue wala eigenvector hai, aur us par variance usi eigenvalue ke barabar. Agle components baaki eigenvectors hain, ek doosre se samkon par.]]</p>
+<div class="key">$$Cw_j=\lambda_jw_j,\qquad \text{fraction explained by top }k=\frac{\lambda_1+\dots+\lambda_k}{\lambda_1+\dots+\lambda_d}$$</div>
+<p>[[A common rule keeps the smallest $k$ that explains 95 percent. When there are many more features than points, the nonzero eigenvalues can be found from a smaller $n\times n$ matrix, which saves work. ~~ Aam niyam: sabse chhota $k$ rakho jo 95 percent samjhaye. Features points se bahut zyada hon to nonzero eigenvalues chhoti $n\times n$ matrix se mil jaate hain, jisse mehnat bachti hai.]]</p>
+<div class="demo" id="d-evr"><h4>[[How many components? ~~ Kitne components?]]</h4><p class="hint">[[Choose the eigenvalues and the target fraction. ~~ Eigenvalues aur target hissa chuno.]]</p><div class="body"></div></div>
+{{Q:comp}}
+{{M:comp}}
+</section>
+
+<section id="cheat">
+<h2>[[Cheat sheet ~~ Cheat sheet]]</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>[[Self-check ~~ Khud ko parkho]]</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[projected variance and reconstruction error, then principal components from the covariance matrix. ~~ projected variance aur reconstruction error, phir covariance matrix se principal components.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">[[Start again with new numbers ~~ Naye numbers se phir shuru]]</button></div>
+</div>
+</section>

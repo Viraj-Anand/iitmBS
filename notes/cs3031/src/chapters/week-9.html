@@ -1,0 +1,41 @@
+<!-- Own text and examples. -->
+<section id="counters">
+<h2>[[Counters ~~ Counters]]</h2>
+<p>[[This is the most asked topic of the week. A <b>mod-N counter</b> goes through N states and then repeats. After $k$ clocks an up counter that started at $s$ shows $(s + k) \bmod N$, a down counter $(s - k) \bmod N$. A <b>BCD counter</b> is a mod-10 counter. ~~ Ye is week ka sabse zyada poochha jaane wala topic hai. <b>Mod-N counter</b> N states se guzarkar dohrata hai. $k$ clocks baad $s$ se shuru up counter $(s + k) \bmod N$ dikhata hai, down counter $(s - k) \bmod N$. <b>BCD counter</b> mod-10 counter hai.]]</p>
+<p>[[To give N states a binary code you need the smallest number of flip-flops $n$ with $2^{n} \ge N$. ~~ N states ko binary code dene ke liye sabse chhota $n$ flip-flops jisme $2^{n} \ge N$.]]</p>
+<p>[[A <b>synchronous</b> counter gives every flip-flop the same clock, so all change together. An <b>asynchronous</b> (ripple) counter clocks each flip-flop from the previous output, so delays add up. ~~ <b>Synchronous</b> counter mein har flip-flop ko ek hi clock, to sab saath badalte hain. <b>Asynchronous</b> (ripple) counter mein har flip-flop pichhle output se clock leta hai, to delay judti jaati hai.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua sawaal]]</h4><p>[[A mod-10 up counter starts at 0101 (5). After 23 clocks: (5 + 23) mod 10 = 8, that is 1000. ~~ Mod-10 up counter 0101 (5) se shuru. 23 clocks baad (5 + 23) mod 10 = 8, yaani 1000.]]</p></div>
+<div class="ex ana"><h4>[[A clock face ~~ Ghadi]]</h4><p>[[Twenty five hours after 7 o'clock it is 8 on a twelve hour clock. A counter wraps the same way. ~~ 7 baje ke 25 ghante baad 12 ghante wali ghadi par 8 bajte hain. Counter bhi aise hi ghoomta hai.]]</p></div>
+<div class="demo" id="d-count"><h4>[[Run a counter ~~ Counter chalao]]</h4><p class="hint">[[Choose the kind and the number of clocks. ~~ Kism aur clocks chuno.]]</p><div class="body"></div></div>
+{{Q:modk}}
+{{M:counter}}
+</section>
+
+<section id="rings">
+<h2>[[Ring and Johnson counters ~~ Ring aur Johnson counter]]</h2>
+<p>[[A <b>ring counter</b> of $n$ flip-flops circulates a single 1, so it has $n$ states. A <b>Johnson counter</b> feeds the <b>inverted</b> last output back to the first, so it has $2n$ states. Both need little decoding logic but waste many of the $2^{n}$ patterns. ~~ $n$ flip-flops ka <b>ring counter</b> ek akela 1 ghumata hai, to $n$ states. <b>Johnson counter</b> aakhri output ko <b>ulta</b> karke pehle mein deta hai, to $2n$ states. Dono mein decoding logic kam, par $2^{n}$ patterns mein se bahut bekaar.]]</p>
+<div class="demo" id="d-ring"><h4>[[Ring against Johnson ~~ Ring banaam Johnson]]</h4><p class="hint">[[Step both. ~~ Dono chalao.]]</p><div class="body"></div></div>
+{{Q:johnson}}
+{{M:ring}}
+</section>
+
+<section id="registers">
+<h2>[[Registers and state based design ~~ Registers aur state based design]]</h2>
+<p>[[A <b>register</b> is a group of flip-flops with a common clock; a <b>load</b> signal decides whether it takes new data or keeps the old. A <b>shift register</b> moves bits one place per clock, which turns serial data into parallel data. A <b>state machine</b> is designed by naming the states, drawing the transitions, coding the states in bits and deriving the next-state logic. ~~ <b>Register</b> ek hi clock wale flip-flops ka group hai; <b>load</b> signal tay karta hai naya data le ya purana rakhe. <b>Shift register</b> har clock par bits ek jagah khiskata hai, jisse serial data parallel banta hai. <b>State machine</b> banane ke liye states ke naam do, transitions banao, states ko bits mein code karo aur next-state logic nikaalo.]]</p>
+{{M:register}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[the state of a mod-N counter after many clocks, how many flip-flops a number of states needs, how many states a Johnson counter has, and synchronous against asynchronous counters. ~~ bahut clocks baad mod-N counter ki state, itni states ko kitne flip-flops, Johnson counter ki states, aur synchronous banaam asynchronous.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

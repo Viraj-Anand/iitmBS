@@ -1,0 +1,51 @@
+<section id="wave">
+<h2>Sound as numbers</h2>
+<p>[[A waveform is a list of amplitudes. The sample rate says how many per second: samples = rate times seconds. Downsampling from 16 kHz to 8 kHz halves the samples and keeps only frequencies below half the new rate. A batch of mono audio has shape [batch, samples]. ~~ Waveform amplitudes ki list hai. Sample rate batata hai har second kitne: samples = rate guna seconds. 16 kHz se 8 kHz karne par samples aadhe aur sirf naye rate ke aadhe se neeche ki frequencies. Mono audio batch ka shape [batch, samples].]]</p>
+<div class="demo" id="d-audio"><h4>[[From seconds to samples ~~ Seconds se samples]]</h4><div class="body"></div></div>
+{{M:wave}}
+{{Q:wave}}
+</section>
+
+<section id="features">
+<h2>Features</h2>
+<p>[[A spectrogram cuts the signal into short overlapping windows and measures the energy at each frequency; a mel spectrogram spaces the frequencies as the ear hears them. With hop length h the number of frames is about samples over h. ~~ Spectrogram signal ko chhoti overlapping windows mein kaatkar har frequency ki energy naapta hai; mel spectrogram frequencies ko kaan ki tarah rakhta hai. Hop length h par frames lagbhag samples bataa h.]]</p>
+<div class="ex ana"><h4>[[Comparison: sheet music ~~ Misaal: sangeet ka kaagaz]]</h4><p>[[It shows which notes sound at which moment, which is easier to read than the air pressure itself. ~~ Kab kaunsa sur baja, ye hawa ke dabaav se padhna aasaan.]]</p></div>
+{{M:features}}
+</section>
+
+<section id="conv">
+<h2>Convolution over time</h2>
+<div class="key">$$L_{out}=\left\lfloor\frac{L_{in}+2p-k}{s}\right\rfloor+1$$</div>
+<p>[[Conv1d takes [batch, channels, length] and changes the channels to the number of filters. A larger kernel or stride shortens the output; padding lengthens it. MaxPool1d with kernel 2 halves the length. ~~ Conv1d [batch, channels, length] leta hai aur channels ko filters ki sankhya bana deta hai. Bada kernel ya stride output chhota karta hai; padding lamba. Kernel 2 wala MaxPool1d length aadhi.]]</p>
+<div class="demo" id="d-conv1d"><h4>[[Length after a Conv1d ~~ Conv1d ke baad length]]</h4><div class="body"></div></div>
+{{M:conv}}
+{{Q:conv}}
+</section>
+
+<section id="models">
+<h2>Models for audio classification</h2>
+<p>[[Options: a CNN on spectrograms, or a pretrained speech transformer such as Wav2Vec2 with a head. A transformer returns [batch, time, width], a different time length for each clip, so average over time (pooling) to get one fixed vector before classifying. Speaker embedding models such as ECAPA-TDNN give one vector per clip; speaker identification uses a softmax or an angular margin loss. ~~ Raaste: spectrogram par CNN, ya head ke saath Wav2Vec2 jaisa pretrained speech transformer. Transformer [batch, time, width] deta hai, har clip ki alag time length, to classify se pehle time par average (pooling) karke ek fixed vector. ECAPA-TDNN jaise speaker embedding models har clip ka ek vector; speaker identification mein softmax ya angular margin loss.]]</p>
+{{M:models}}
+{{Q:models}}
+</section>
+
+<section id="training">
+<h2>Training details</h2>
+<p>[[When only extracting features, wrap the forward pass in torch.no_grad(), which saves memory and time. Put the model and data on the same device. A warmup schedule raises the learning rate from near zero to the maximum over the first steps: at step t of W warmup steps it is max times t over W. In each step: zero the gradients, forward, loss, backward, optimiser step. ~~ Sirf features nikaalne par forward ko torch.no_grad() mein rakho: memory aur time bachta hai. Model aur data same device par. Warmup schedule learning rate ko lagbhag zero se maximum tak badhata hai: W warmup steps mein step t par max guna t bataa W. Har step: gradients zero, forward, loss, backward, optimiser step.]]</p>
+{{M:training}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[samples from duration and rate, output shapes of 1D convolution and pooling, pooling a transformer output, warmup rates and the training order ~~ duration aur rate se samples, 1D convolution aur pooling ke shapes, transformer output ko pool karna, warmup rate aur training ka kram]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

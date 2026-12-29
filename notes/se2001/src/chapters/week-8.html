@@ -1,0 +1,51 @@
+<section id="raid">
+<h2>[[Managing storage: RAID ~~ Storage sambhalna: RAID]]</h2>
+<p>[[RAID joins several disks into one for speed, safety or both. <b>Striping</b> spreads data, <b>mirroring</b> keeps copies, <b>parity</b> stores a check value that can rebuild one lost part. ~~ RAID kai disks ko jodkar speed, suraksha ya dono deta hai. <b>Striping</b> data baantta hai, <b>mirroring</b> copy rakhta hai, <b>parity</b> ek jaanch value rakhti hai jisse khoya hissa banta hai.]]</p>
+<ul>
+<li>RAID 0: [[striping only, no safety: one failed disk loses all ~~ sirf striping, suraksha nahi: ek disk gayi to sab gaya]]</li>
+<li>RAID 1: [[mirror: capacity of one disk ~~ mirror: ek disk jitni jagah]]</li>
+<li>RAID 5: [[stripes with parity, 3 or more disks, survives 1 failure ~~ striping aur parity, 3 ya zyada disk, 1 fail sah leta hai]]</li>
+<li>RAID 6: [[two parities, 4 or more disks, survives 2 ~~ do parity, 4 ya zyada, 2 fail sahe]]</li>
+<li>RAID 10: [[stripe of mirrors, half the capacity ~~ mirrors ki striping, aadhi jagah]]</li>
+</ul>
+<p>[[<b>Worked example.</b> Four 2 TB disks in RAID 5 give (4 − 1) × 2 = 6 TB. RAID is not a backup: a deleted file is deleted on every disk. ~~ <b>Hal kiya udaharan.</b> Chaar 2 TB disk RAID 5 mein (4 − 1) × 2 = 6 TB. RAID backup nahi: mitaayi file har disk se mitti hai.]]</p>
+<p>[[Disks are partitioned (<code>fdisk</code>), formatted (<code>mkfs.ext4</code>) and mounted (<code>mount</code>, permanent entries in <code>/etc/fstab</code>). LVM lets volumes grow across disks, and <code>mdadm</code> manages software RAID. ~~ Disk partition (<code>fdisk</code>), format (<code>mkfs.ext4</code>) aur mount (<code>mount</code>, pakki entry <code>/etc/fstab</code>) hoti hai. LVM volumes ko disks par badhne deta hai, <code>mdadm</code> software RAID sambhalta hai.]]</p>
+<div class="demo" id="d-raid"><h4>[[Usable space and failures ~~ Kaam ki jagah aur failure]]</h4><div class="body"></div></div>
+{{M:raid}}
+{{Q:raid}}
+</section>
+<section id="git">
+<h2>[[Git: the three areas ~~ Git: teen jagah]]</h2>
+<p>[[Git keeps snapshots (<b>commits</b>). You edit in the <b>working tree</b>, choose changes into the <b>staging area</b> (index) with <code>git add</code>, and save them in the <b>repository</b> with <code>git commit</code>. ~~ Git snapshots (<b>commits</b>) rakhta hai. <b>Working tree</b> mein badlo, <code>git add</code> se <b>staging area</b> (index) mein chuno, <code>git commit</code> se <b>repository</b> mein save karo.]]</p>
+<div class="ex ana"><h4>[[Comparison: posting a parcel ~~ Misaal: parcel bhejna]]</h4><p>[[Your desk is the working tree, the open box is staging, the sealed and numbered parcel is a commit. ~~ Aapki mez working tree, khula dabba staging, band aur number wala parcel commit.]]</p></div>
+<p><code>git init</code>, <code>git clone URL</code>, <code>git status</code>, <code>git diff</code> (<code>--staged</code>), <code>git log --oneline</code>, <code>git restore f</code> ([[discard edits ~~ badlaav hatao]]), <code>git restore --staged f</code> ([[unstage ~~ unstage]]), <code>git revert c</code> ([[new commit that undoes c ~~ c ulta karne wala naya commit]]), <code>git reset --hard</code> ([[throws work away ~~ kaam phenk deta hai]]), <code>.gitignore</code></p>
+<div class="demo" id="d-git"><h4>[[Where is the file now? ~~ File ab kahan hai?]]</h4><div class="body"></div></div>
+{{M:git}}
+{{Q:git}}
+</section>
+<section id="branch">
+<h2>[[Branches and merging ~~ Branch aur merge]]</h2>
+<p>[[A branch is a movable name for a commit. <code>git switch -c feature</code> creates and moves to it. <code>git merge feature</code> (run on the target branch) joins histories: a <b>fast-forward</b> if the target has no new commits, otherwise a merge commit. A <b>conflict</b> happens when both changed the same lines; edit the file, remove the markers, add and commit. <code>git rebase main</code> replays your commits on top of main for a straight history; do not rebase commits others already use. <code>git stash</code> sets work aside. ~~ Branch ek commit ka khiskne wala naam hai. <code>git switch -c feature</code> banata aur us par jaata hai. <code>git merge feature</code> (target branch par) history jodta hai: target par naya commit na ho to <b>fast-forward</b>, warna merge commit. Dono ne wahi lines badli to <b>conflict</b>; file theek karo, markers hatao, add aur commit. <code>git rebase main</code> aapke commits main ke upar dobara lagata hai; doosron ke use kiye commits rebase mat karo. <code>git stash</code> kaam side mein rakhta hai.]]</p>
+{{M:branch}}
+{{Q:branch}}
+</section>
+<section id="collab">
+<h2>[[Remotes, pull requests and issues ~~ Remote, pull request aur issue]]</h2>
+<p>[[A <b>remote</b> (usually origin) is a shared copy. <code>git fetch</code> downloads, <code>git pull</code> is fetch plus merge, <code>git push</code> uploads. A <b>fork</b> is your own copy on the server. A <b>pull request</b> asks others to review and merge your branch. <b>Issues</b> track bugs and tasks; writing "Fixes #12" in a commit or pull request closes issue 12 when merged on GitHub. ~~ <b>Remote</b> (aam taur par origin) saajhi copy hai. <code>git fetch</code> download, <code>git pull</code> fetch aur merge, <code>git push</code> upload. <b>Fork</b> server par aapki copy. <b>Pull request</b> doosron se review aur merge maangta hai. <b>Issues</b> bug aur kaam track karte hain; commit ya pull request mein "Fixes #12" likhne se GitHub par merge hote hi issue 12 band.]]</p>
+{{M:collab}}
+{{Q:collab}}
+<p class="pyq"><a href="../../../practice/session/?paper=week-se2001-10">[[Practise past questions on Git and storage ~~ Git aur storage ke past questions]]</a></p>
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: what a git command does to the working tree, staging area and history. RAID is asked less. ~~ Aksar poocha jaata hai: git command working tree, staging aur history ke saath kya karti hai. RAID kam poocha jaata hai.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

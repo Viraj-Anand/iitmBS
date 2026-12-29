@@ -1,0 +1,55 @@
+<section id="naive">
+<h2>[[The problem and the simple method ~~ Problem aur seedha tareeka]]</h2>
+<p>[[Find where a pattern p of length m occurs in a text t of length n, as with Ctrl+F. The simple method tries every start and compares letter by letter: $O(mn)$, for example on a text of all a with the pattern aaab. The faster methods avoid repeating comparisons. ~~ m length ka pattern p, n length ke text t mein kahan aata hai, Ctrl+F jaisa. Seedha tareeka har start try karke akshar compare karta hai: $O(mn)$, jaise sirf a wale text mein aaab. Tez tareeke wahi comparison dohraate nahi.]]</p>
+{{M:naive}}
+{{Q:naiveq}}
+</section>
+
+<section id="boyer">
+<h2>Boyer-Moore</h2>
+<p>[[Line up the pattern with the text and compare <b>from right to left</b>. On a mismatch look at the text letter c that failed. Keep a table <b>last</b>: the last position of each letter in the pattern. Shift so that this c lines up with its last occurrence, or jump past c if the pattern does not contain it. If that would move backwards, shift by 1. ~~ Pattern ko text par rakho aur <b>daayein se baayein</b> compare karo. Mismatch par text ka fail hua akshar c dekho. <b>last</b> table rakho: pattern mein har akshar ki aakhri position. Pattern itna khiskao ki c apni aakhri position se mil jaaye, ya c pattern mein na ho to uske aage kood jao. Peeche jaana pade to 1 khiskao.]]</p>
+<p>[[Like proofreading for one word: if you meet a letter the word does not have, you can skip the whole word length. In the worst case it is still $O(mn)$, but on normal text it often looks at only a fraction of the letters. ~~ Ek word dhoondte waqt agar aisa akshar mile jo word mein hai hi nahi, to poore word jitna aage kood sakte ho. Worst case phir bhi $O(mn)$, par aam text par aksar kuch hi akshar dekhne padte hain.]]</p>
+<div class="demo" id="d-bm"><h4>[[Jump with Boyer-Moore ~~ Boyer-Moore se koodo]]</h4><div class="body"></div></div>
+{{M:bm}}
+{{Q:bmq}}
+</section>
+
+<section id="rabin">
+<h2>Rabin-Karp</h2>
+<p>[[Turn the pattern into a number and compare it with the number of each window of the text. The next number comes from the old one in $O(1)$: drop the left digit, shift, add the new digit. Reduce everything <b>mod a prime q</b> to keep numbers small. Equal remainders can still be different strings, a <b>spurious hit</b>, so check letter by letter then. Expected time $O(n+m)$, worst $O(mn)$. ~~ Pattern ko number banao aur text ki har window ke number se compare karo. Agla number purane se $O(1)$ mein: baayaan digit hatao, khiskao, naya digit jodo. Numbers chhote rakhne ko sab <b>mod prime q</b>. Barabar remainder par bhi strings alag ho sakti hain, <b>spurious hit</b>, isliye tab akshar akshar check karo. Expected $O(n+m)$, worst $O(mn)$.]]</p>
+<div class="ex"><h4>[[Worked example: q = 13 ~~ Example: q = 13]]</h4><p>[[The pattern 31 has value 31 mod 13 = 5. In the text 21831 the windows are 21 (8), 18 (5), 83 (5), 31 (5). The windows 18 and 83 are spurious hits, 31 is real. ~~ Pattern 31 ki value 31 mod 13 = 5. Text 21831 ki windows 21 (8), 18 (5), 83 (5), 31 (5). 18 aur 83 spurious hit hain, 31 asli.]]</p></div>
+{{M:rk}}
+{{Q:rkq}}
+</section>
+
+<section id="kmp">
+<h2>Knuth-Morris-Pratt</h2>
+<p>[[After matching some letters and then failing, we already know what the text holds there. KMP never moves backwards in the text. It precomputes <b>fail[j]</b>: the length of the longest proper prefix of p[0..j] that is also its suffix. On a mismatch after k matched letters, continue with k = fail[k−1]. Time $O(n+m)$. ~~ Kuch akshar milne ke baad fail hone par hum jaante hain text mein wahan kya hai. KMP text mein kabhi peeche nahi jaata. Pehle se <b>fail[j]</b> nikalta hai: p[0..j] ka sabse lamba proper prefix jo uska suffix bhi hai. k akshar milne ke baad mismatch par k = fail[k−1]. Time $O(n+m)$.]]</p>
+<div class="scroll"><table><thead><tr><th>p</th><th>a</th><th>b</th><th>a</th><th>b</th><th>a</th><th>c</th></tr></thead><tbody><tr><td>fail</td><td>0</td><td>0</td><td>1</td><td>2</td><td>3</td><td>0</td></tr></tbody></table></div>
+<div class="demo" id="d-kmp"><h4>[[Slide with KMP ~~ KMP se khiskao]]</h4><div class="body"></div></div>
+{{M:kmp}}
+{{Q:kmpq}}
+</section>
+
+<section id="automata">
+<h2>[[Automata and regular expressions ~~ Automata aur regular expression]]</h2>
+<p>[[A <b>finite automaton</b> is a machine with a few states that reads one letter at a time, like a turnstile that is locked or open. For a pattern of length m the states 0 to m record how much of the pattern is matched; reaching state m means a match. After building the table, the scan is $O(n)$. ~~ <b>Finite automaton</b> kuch states wali machine hai jo ek ek akshar padhti hai, turnstile jaisi jo lock ya open hai. m length pattern ke liye states 0 se m batate hain kitna mila; state m matlab match. Table banne ke baad scan $O(n)$.]]</p>
+<p>[[A <b>regular expression</b> describes a set of strings using letters, concatenation, choice (|) and repetition (*). <code>(ab|c)*d</code> matches d, abd, cabd. Every regular expression can be turned into a finite automaton. In Python use the <code>re</code> module. ~~ <b>Regular expression</b> akshar, jod, choice (|) aur repetition (*) se strings ka set batata hai. <code>(ab|c)*d</code>: d, abd, cabd. Har regular expression finite automaton ban sakta hai. Python mein <code>re</code> module.]]</p>
+{{M:auto}}
+{{Q:reg}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: the KMP fail function, Rabin-Karp and Boyer-Moore. ~~ Aksar: KMP fail function, Rabin-Karp aur Boyer-Moore.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+<p class="pyq"><a href="../../../practice/session/?paper=week-cs2002-12">[[Practise the past questions on string matching ~~ String matching ke past questions karo]]</a></p>
+</section>

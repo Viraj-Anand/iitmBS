@@ -1,0 +1,8 @@
+module.exports=({group,num,mcq,multiq,mc})=>{
+mc('fpt','[[Which running time shows fixed parameter tractability in k? ~~ Kaun sa time k mein FPT dikhata?]]',[['2^k times n',1,'Right.'],['n to the power k',0,'The degree grows with k.'],['2 to the power n',0,'Exponential in n.'],['k to the power n',0,'Exponential in n.']],'[[The exponent of n must be fixed. ~~ n ka power tay ho.]]','[[f(k) × poly(n) ~~ f(k) × poly(n)]]');
+group('Parameterized');
+num('Clique treewidth','tw',[[4],[6],[10]],n=>({q:`[[Treewidth of a clique on ${n} vertices? ~~ ${n} vertices wale clique ka treewidth?]]`,a:n-1,w:[[n,'[[Bag size minus one. ~~ Bag size minus ek.]]']],h:'n − 1',s:`${n-1}`}));
+num('Cycle treewidth','tw',[[5],[8],[20]],n=>({q:`[[Treewidth of a simple cycle on ${n} vertices? ~~ ${n} vertices wale cycle ka treewidth?]]`,a:2,w:[[1,'[[1 is for forests. ~~ 1 forest ka hai.]]']],h:'[[not a tree ~~ tree nahi]]',s:'2'}));
+num('Leaves','fpt',[[3],[5],[10]],k=>({q:`[[The vertex cover branching with budget k = ${k} has at most how many leaves? ~~ Budget k = ${k} wale vertex cover branching mein zyada se zyada leaves?]]`,a:2**k,w:[[2*k,'[[Each level doubles. ~~ Har level dugna.]]']],h:'2^k',s:`${2**k}`}));
+mcq('DFS edges','tw','[[In a DFS tree of an undirected graph, a non tree edge joins ~~ Undirected DFS tree mein non tree edge jodta]]',[['an ancestor and a descendant',1,'Right.'],['two vertices in different subtrees',0,'DFS would have explored it first.'],['only two leaves',0,'No.'],['a vertex to itself',0,'Not in a simple graph.']],'[[No cross edges. ~~ Cross edge nahi.]]','[[Back edges only. ~~ Sirf back edges.]]');
+};

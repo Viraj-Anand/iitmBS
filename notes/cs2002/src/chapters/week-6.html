@@ -1,0 +1,47 @@
+<section id="unionfind">
+<h2>Union-Find</h2>
+<p>[[Union-Find keeps a set split into groups. <b>Find</b>(x) names the group of x, <b>Union</b> joins two groups. Think of merging student clubs: each member remembers the club name. When two clubs merge, always relabel the <b>smaller</b> one. An element is relabelled only when its group at least doubles, so at most $\log_2 n$ times, and m unions cost $O(m\log m)$ in total. ~~ Union-Find ek set ko groups mein rakhta hai. <b>Find</b>(x) x ka group batata hai, <b>Union</b> do group jodta hai. Clubs ka merge socho: har member club ka naam yaad rakhta hai. Do club milein to hamesha <b>chhote</b> wale ka naam badlo. Element ka label tabhi badalta hai jab uska group kam se kam double ho, yaani zyada se zyada $\log_2 n$ baar, aur m unions ka kul $O(m\log m)$.]]</p>
+{{M:uf}}
+{{Q:ufq}}
+</section>
+
+<section id="heaps">
+<h2>[[Priority queues and heaps ~~ Priority queue aur heap]]</h2>
+<p>[[A <b>priority queue</b> serves the most urgent item first, like a hospital emergency room. A <b>heap</b> implements it: a binary tree filled level by level, left to right, where every parent is at least as large as its children (max heap) or at most as large (min heap). Siblings have no order between them. ~~ <b>Priority queue</b> sabse zaroori item pehle deti hai, hospital emergency jaisa. <b>Heap</b> ise banata hai: level by level, baayein se daayein bhara binary tree jisme har parent apne bachchon se bada ya barabar (max heap) ya chhota ya barabar (min heap). Bhai behen mein koi kram nahi.]]</p>
+<p>[[Store it in a list. For index i (from 0): children at $2i+1$ and $2i+2$, parent at $\lfloor (i-1)/2\rfloor$. ~~ List mein rakho. Index i (0 se) ke bachche $2i+1$ aur $2i+2$, parent $\lfloor (i-1)/2\rfloor$.]]</p>
+<div class="demo" id="d-heap"><h4>[[Work a heap ~~ Heap chalao]]</h4><div class="body"></div></div>
+<p>[[<b>Insert</b>: put the item at the end and move it up while it beats its parent. <b>Delete the top</b>: move the last item to the root and move it down, always swapping with the better child. Both are $O(\log n)$. <b>Heapify</b> builds a heap from a list by sifting down from the last parent to the root, in $O(n)$. ~~ <b>Insert</b>: item ant mein rakho aur jab tak parent se behtar ho, upar le jao. <b>Top delete</b>: aakhri item root par lao aur neeche le jao, hamesha behtar bachche se swap. Dono $O(\log n)$. <b>Heapify</b> list se heap banata hai, aakhri parent se root tak sift down karke, $O(n)$ mein.]]</p>
+{{M:heap}}
+{{Q:heapq}}
+</section>
+
+<section id="heapuse">
+<h2>[[Heaps inside other algorithms ~~ Doosre algorithms ke andar heap]]</h2>
+<p>[[<b>Heap sort</b>: heapify into a max heap, then repeatedly delete the maximum into the free place at the end: $O(n\log n)$ in place. <b>Dijkstra and Prim</b> need "which vertex is smallest now?": a min heap answers in $O(\log n)$ and gives $O((n+m)\log n)$. In Python, <code>heapq</code> is a min heap; store negative numbers to get a max heap. ~~ <b>Heap sort</b>: max heap banao, phir maximum ko baar baar ant ki khaali jagah mein daalo: in place $O(n\log n)$. <b>Dijkstra aur Prim</b> ko chahiye "abhi sabse chhota kaun?": min heap $O(\log n)$ mein batata hai aur kul $O((n+m)\log n)$. Python ka <code>heapq</code> min heap hai; max heap ke liye negative number rakho.]]</p>
+{{M:use}}
+{{Q:useq}}
+</section>
+
+<section id="bst">
+<h2>[[Binary search trees ~~ Binary search tree]]</h2>
+<p>[[In a BST every value in the left subtree is smaller than the node and every value in the right subtree is larger. So an <b>inorder</b> walk lists the values sorted. Search, insert and delete follow one path from the root, costing $O(h)$ for height h. ~~ BST mein baayein subtree ki har value node se chhoti aur daayein ki badi. Isliye <b>inorder</b> walk sorted list deta hai. Search, insert, delete root se ek hi raasta chalte hain, height h par $O(h)$.]]</p>
+<div class="demo" id="d-bst"><h4>[[Build a search tree ~~ Search tree banao]]</h4><div class="body"></div></div>
+<p>[[<b>Delete</b>: a leaf is just removed; a node with one child is replaced by that child; with two children copy the <b>predecessor</b> (largest value on the left) into the node and delete that one instead. Inserting sorted data gives a chain with $h=n$, which week 7 fixes. ~~ <b>Delete</b>: leaf hata do; ek bachche wale node ki jagah bachcha; do bachche hon to <b>predecessor</b> (baayein ka sabse bada) node mein copy karo aur use delete karo. Sorted data daalne se chain banti hai, $h=n$; week 7 ise theek karta hai.]]</p>
+{{M:bst}}
+{{Q:bstq}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: heaps and priority queues, and binary search trees. ~~ Aksar: heaps aur priority queue, aur binary search tree.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+<p class="pyq"><a href="../../../practice/session/?paper=week-cs2002-6">[[Practise the past questions of week 6 ~~ Week 6 ke past questions karo]]</a></p>
+</section>

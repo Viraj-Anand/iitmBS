@@ -1,0 +1,4 @@
+sorter('d-syll',[['1','1'],['2','2'],['3','3'],['4','4']],[
+['strength','strength',0,'One vowel sound.','Ek vowel awaaz.'],['water','water',1,'wa-ter.','wa-ter.'],['beautiful','beautiful',2,'beau-ti-ful.','beau-ti-ful.'],['education','education',3,'e-du-ca-tion.','e-du-ca-tion.'],['cake','cake',0,'The final e is silent.','Aakhri e silent.'],['banana','banana',2,'ba-na-na.','ba-na-na.']]);
+sorter('d-plural',[['add s','s jodo'],['add es','es jodo'],['ies','ies'],['irregular or same','aniyamit ya same']],[
+['book','book',0,'books.','books.'],['church','church',1,'After ch add es.','ch ke baad es.'],['baby','baby',2,'Consonant + y.','Consonant + y.'],['tooth','tooth',3,'teeth.','teeth.'],['boy','boy',0,'A vowel before y: boys.','y se pehle vowel: boys.'],['deer','deer',3,'Same in the plural.','Plural wahi.'],['box','box',1,'boxes.','boxes.']]);

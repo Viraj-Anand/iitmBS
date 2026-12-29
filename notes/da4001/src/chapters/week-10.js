@@ -1,0 +1,5 @@
+(()=>{
+  calc('d-series',[['trend per month',-5,10,1,3],['season size',0,40,5,20],['months shown',4,12,1,8]],([t,s,n])=>{const R=Array.from({length:n},(_,i)=>{const tr=100+t*(i+1),se=Math.round(s*Math.sin(i*Math.PI/2));return[i+1,tr,se,tr+se]});return{head:['month','trend','season (period 4)','value'],rows:R,note:L('The season repeats every 4 months while the trend keeps moving.','Season har 4 mahine dohraata hai, trend chalta rehta hai.')}});
+  const V=[20,22,21,23,22,40,23,21];
+  calc('d-anom',[['k',1,3,.25,2,2]],([k])=>{const mean=V.reduce((a,b)=>a+b)/V.length,sd=Math.sqrt(V.reduce((a,b)=>a+(b-mean)**2,0)/V.length),bad=V.filter(v=>Math.abs(v-mean)>k*sd);return{head:['value','z score','flag'],rows:V.map(v=>[v,fx((v-mean)/sd),Math.abs(v-mean)>k*sd?'anomaly':'']),note:L(`Mean ${fx(mean)}, standard deviation ${fx(sd)}: ${bad.length} point(s) flagged. A large outlier also inflates the standard deviation.`,`Mean ${fx(mean)}, standard deviation ${fx(sd)}: ${bad.length} point flag. Bada outlier standard deviation ko bhi phulata hai.`)}});
+})();

@@ -1,0 +1,4 @@
+(()=>{
+  calc('d-steps',[['samples',1000,1000000,1000,25600],['batch size',1,256,1,100],['accumulation steps',1,16,1,1],['context length',128,4096,128,1024]],([n,b,a,c])=>({head:['quantity','value'],rows:[['batches per epoch',Math.ceil(n/b)],['optimiser updates',Math.ceil(Math.ceil(n/b)/a)],['tokens per epoch (millions)',fx(n*c/1e6,1)],['effective batch',a*b]],note:L('Accumulation changes updates, not the tokens seen.','Accumulation updates badalta hai, dekhe tokens nahi.')}));
+  pickshow('d-peft',[['["q_proj","v_proj"]',['q_proj','v_proj']],['["c_attn"]',['c_attn']],['[] (empty)',[]]],t=>{const M=['q_proj','k_proj','v_proj','o_proj'];return{head:['module','LoRA'],rows:M.map(m=>[m,t.includes(m)?'yes':'no']),note:t.some(m=>M.includes(m))?L('Only the named modules get adapters.','Sirf naam wale modules ko adapter.'):L('No name matches this model, so nothing is adapted.','Is model mein koi naam match nahi, kuch adapt nahi.')}});
+})();

@@ -1,0 +1,16 @@
+const {C}=require('../q.js');
+module.exports=({group,num,mcq,multiq,mc})=>{
+mc('mode','[[Which mode allows reading and writing and keeps the existing content? ~~ Kaunsa mode padhne-likhne deta hai aur purana content bachata hai?]]',[['r+',1,'Right. The file must already exist.'],['w+',0,'w+ erases the content.'],['w',0,'w erases and does not allow reading.'],['r',0,'r does not allow writing.']],'[[w always erases. ~~ w hamesha mitata hai.]]','[[r+. ~~ r+.]]');
+mc('shift','[[What is 13 >> 2? ~~ 13 >> 2 kya hai?]]',[['3',1,'Right: 13 is 1101, and two bits fall off leaving 11.'],['52',0,'That is a left shift.'],['6',0,'That is a shift by one.'],['1',0,'That is the remainder of 13 divided by 4.']],'[[Divide by 4 and drop the remainder. ~~ 4 se bhaag, remainder chhodo.]]','[[13 / 4 = 3. ~~ 13 / 4 = 3.]]');
+group('[[Bits ~~ Bits]]');
+num('AND, OR, XOR','bits',[[10,6],[12,5],[14,9]],(a,b)=>({q:`[[What is (a & b) * 100 + (a ^ b)? ~~ (a & b) * 100 + (a ^ b) kitna?]]${C(`int a = ${a}, b = ${b};`)}`,a:(a&b)*100+(a^b),
+ w:[[(a|b)*100+(a^b),'The first bracket is AND, not OR.'],[100+(a^b),'& works bit by bit. It is not the logical AND.']],h:'[[Write both numbers in 4 bits. ~~ Dono ko 4 bits mein likho.]]',s:`<p>AND = ${a&b}, XOR = ${a^b}.</p>`}));
+num('Nibble','bits',[[0xB7],[0x5C],[0xE2]],x=>({q:`[[What decimal value does (x >> 4) & 0x0F give for x = 0x${x.toString(16).toUpperCase()}? ~~ x = 0x${x.toString(16).toUpperCase()} par (x >> 4) & 0x0F ki decimal value?]]`,a:x>>4,
+ w:[[x&15,'Shift first: the upper four bits are wanted.'],[x,'The shift and the mask both change the value.']],h:'[[Which hex digit is moved to the bottom? ~~ Kaunsa hex digit neeche aata hai?]]',s:`<p>The upper digit: ${x>>4}.</p>`}));
+num('Set and clear','bits',[[5,1],[9,2],[3,3]],(x,k)=>{const r=(x|(1<<k))&~1;return{q:`[[What is x at the end? ~~ Aakhir mein x?]]${C(`int x = ${x};\nx |= 1 << ${k};\nx &= ~1;`)}`,a:r,
+ w:[[x|(1<<k),'The last line clears the lowest bit.']],h:'[[First set bit k, then clear bit 0. ~~ Pehle bit k set, phir bit 0 saaf.]]',s:`<p>After the first line ${x|(1<<k)}, then ${r}.</p>`}});
+group('[[Files ~~ Files]]');
+mcq('Position','files','[[Which function moves the file position to a chosen place? ~~ File position ko chuni jagah le jaane wala function?]]',[['fseek',1,'Right.'],['ftell',0,'ftell only reports the position.'],['fflush',0,'fflush writes out buffered data.'],['fclose',0,'fclose ends the work with the file.']],'[[Seek means search for a place. ~~ Seek yaani jagah dhoondna.]]','[[fseek. ~~ fseek.]]');
+mcq('Append','files','[[data.txt holds 4 characters. It is opened with "a", 3 characters are written and it is closed. How long is it? ~~ data.txt mein 4 characters. "a" se khola, 3 likhe, band kiya. Ab lambai?]]',[['7',1,'Right: append keeps and adds.'],['3',0,'That is what w would give.'],['4',0,'The new characters are written.'],['11',0,'Nothing else is added.']],'[[Append adds at the end. ~~ Append ant mein jodta hai.]]','[[4 + 3 = 7. ~~ 7.]]');
+multiq('Writing','files','[[Which functions can write to a file? ~~ Kaunse functions file mein likh sakte hain?]]',[['fprintf',1],['fputs',1],['fwrite',1],['fgets',0]],'[[get reads, put writes. ~~ get padhta hai, put likhta hai.]]','[[fgets reads a line. ~~ fgets line padhta hai.]]');
+};

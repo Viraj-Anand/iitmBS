@@ -1,0 +1,52 @@
+<section id="sync">
+<h2>synchronized</h2>
+<p>[[Every Java object has a <b>lock</b>. A <code>synchronized</code> method takes the lock of <code>this</code>; a <code>synchronized (obj) { }</code> block takes the lock of obj; a static synchronized method takes the lock of the class. A thread holds the lock until it leaves, even by exception, and can take the same lock again (reentrant). Threads that lock <b>different</b> objects do not exclude each other, and unsynchronized methods ignore the lock. Like a room with one key per room, not one for the whole building. ~~ Har Java object ka ek <b>lock</b> hai. <code>synchronized</code> method <code>this</code> ka lock leta hai; <code>synchronized (obj)</code> block obj ka; static synchronized class ka. Thread bahar aane tak (exception se bhi) lock rakhta hai, aur wahi lock dobara le sakta hai (reentrant). <b>Alag</b> objects lock karne wale ek doosre ko nahi rokte, aur unsynchronized method lock ki parwah nahi karta. Har kamre ki apni chaabi, poori building ki ek nahi.]]</p>
+<div class="ex"><h4>[[Worked example: ticket counter ~~ Example: ticket counter]]</h4><pre><code>public synchronized void book(String who, int n) {
+  if (available &gt;= n) { available -= n; /* booked */ }
+  else { /* cannot book */ } }</code></pre><p>[[Test and update happen under one lock, so two threads can never both take the last seat. ~~ Jaanch aur badlaav ek lock mein, to do threads aakhri seat nahi le sakte.]]</p></div>
+<div class="demo" id="d-sync"><h4>[[Will they block each other? ~~ Kya ek doosre ko rokenge?]]</h4><div class="body"></div></div>
+{{M:sync}}
+{{Q:objects}}
+{{Q:static}}
+</section>
+
+<section id="waiting">
+<h2>[[wait and notify ~~ wait aur notify]]</h2>
+<p>[[Inside synchronized code, <code>wait()</code> <b>releases the lock</b> and sleeps; <code>notify()</code> wakes one waiting thread and <code>notifyAll()</code> wakes all. A woken thread must get the lock back before going on. Call them on the object whose lock you hold, else IllegalMonitorStateException. Always wait in a <code>while</code> loop, because the condition may be false again. wait and join throw the checked InterruptedException. ~~ synchronized code mein <code>wait()</code> <b>lock chhod kar</b> sota hai; <code>notify()</code> ek ko, <code>notifyAll()</code> sab ko jagata hai. Jaaga thread aage badhne se pehle lock wapas le. Jis object ka lock hai usi par bulao, warna IllegalMonitorStateException. Hamesha <code>while</code> loop mein wait, shart phir jhooth ho sakti hai. wait aur join checked InterruptedException dete hain.]]</p>
+<pre><code>public synchronized void take() throws InterruptedException {
+  while (items == 0) wait();
+  items--;
+  notifyAll(); }</code></pre>
+<div class="demo" id="d-buffer"><h4>[[Producer and consumer ~~ Producer aur consumer]]</h4><div class="body"></div></div>
+{{M:waiting}}
+{{Q:notify}}
+</section>
+
+<section id="locks">
+<h2>[[Explicit locks ~~ Explicit locks]]</h2>
+<p>[[A <code>ReentrantLock</code> does the job of synchronized with more control: <code>lock()</code>, then <code>try { … } finally { unlock(); }</code>. A <code>Condition</code> from <code>lock.newCondition()</code> offers await and signal, so you can have separate queues. If two threads take two locks in opposite order they can <b>deadlock</b>: take locks in one fixed order. ~~ <code>ReentrantLock</code> synchronized ka kaam zyada niyantran se: <code>lock()</code>, phir <code>try … finally unlock()</code>. <code>lock.newCondition()</code> se await, signal aur alag qataarein. Do threads do locks ulte kram mein lein to <b>deadlock</b>: locks ek tay kram mein lo.]]</p>
+{{M:locks}}
+{{Q:unlock}}
+</section>
+
+<section id="safe">
+<h2>[[Thread safe collections and examples ~~ Thread safe collections aur examples]]</h2>
+<p>[[ArrayList and HashMap are not safe when threads change them together. <code>Collections.synchronizedList</code> wraps one lock around every call. <code>ConcurrentHashMap</code> allows many readers and writers at once and each single operation is atomic; a check followed by a put is still two operations, so use <code>putIfAbsent</code> or <code>merge</code>. A <code>BlockingQueue</code> (such as ArrayBlockingQueue) makes <code>put</code> wait when full and <code>take</code> wait when empty, which solves producer and consumer for you. A classic example splits work between threads, joins them, then combines the partial results. ~~ Threads saath badlein to ArrayList, HashMap safe nahi. <code>Collections.synchronizedList</code> har call par ek lock. <code>ConcurrentHashMap</code> kai readers, writers saath, har akeli operation atomic; par check phir put do operations hain, to <code>putIfAbsent</code> ya <code>merge</code>. <code>BlockingQueue</code> mein bhari ho to <code>put</code> rukta hai, khaali ho to <code>take</code>: producer consumer khud sulajh gaya. Aam example: kaam threads mein baanto, join karo, adhoore nateeje jodo.]]</p>
+{{M:safe}}
+{{Q:blocking}}
+{{Q:compound}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: programs with synchronized methods and their possible output, then thread safe collections and BlockingQueue. ~~ Aksar poocha jaata hai: synchronized methods wale programs ke mumkin output, phir thread safe collections aur BlockingQueue.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

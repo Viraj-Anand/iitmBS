@@ -1,0 +1,9 @@
+calc('d-blind',[['a','Our liking, blind %','Humari pasand, blind %',0,100,1,48],['b','Rival liking, blind %','Rival pasand, blind %',0,100,1,56],['l','Lift from our brand name (points)','Humare naam se badhat (points)',0,30,1,15]],v=>{const n=Math.min(100,v.a+v.l);
+  return{rows:[[['','',],['Ours','Humara'],'Rival'],[['Blind','Blind'],v.a+'%',v.b+'%'],[['Our name shown','Humara naam dikhaya'],n+'%',v.b+'%']],say:v.a<v.b&&n>v.b?['The name hides a weaker product. Only the blind test shows it.','Naam kamzor product ko chhupa raha hai. Sirf blind test dikhata hai.']:v.a>=v.b?['The product itself holds its own.','Product khud mazboot hai.']:['Weaker blind and branded. Improve the product.','Blind aur branded dono mein kamzor. Product sudhaaro.']}});
+sorter('d-study',[['Brand health'],['Customer satisfaction'],['Ad pre-test'],['Concept test'],['Product test'],['Channel satisfaction']],[
+ ['Are shopkeepers happy with the number of credit days?','Kya dukandaar credit ke dinon se khush hain?',5,'Trade terms belong to the channel.','Trade terms channel ke hain.'],
+ ['Which of three new chocolates do children prefer on tasting?','Chakhne par bachche teen mein se kaunsa chocolate pasand karte hain?',4,'Real samples are tried.','Asli samples try hote hain.'],
+ ['Is the promise of our planned water purifier unique?','Kya planned purifier ka vaada unique hai?',3,'There is no product yet, only the promise.','Product abhi nahi, sirf vaada.'],
+ ['Was the service at the billing counter good?','Billing counter par service achhi thi?',1,'This is a buyer experience.','Ye khareedar ka anubhav hai.'],
+ ['Which brands do people consider good quality?','Log kin brands ko achhi quality maante hain?',0,'Standing of brands is brand health.','Brand ki pehchan brand health hai.'],
+ ['Will the planned TV film cut through?','Kya planned TV film nazar aayegi?',2,'It tests an ad before release.','Release se pehle ad ka test.']]);

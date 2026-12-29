@@ -1,0 +1,5 @@
+calc('d-product',[['l','Labour L','Labour L',1,20,1,6]],v=>{const q=x=>12*x*x-.5*x*x*x,mp=x=>24*x-1.5*x*x,ap=x=>12*x-.5*x*x,c=plot(420,260,'MP and AP',0,20,-60,100);
+  c.curve(mp,'--b');c.curve(ap,'--o');c.line([[0,0],[20,0]],'--mut',true);c.dot(v.l,mp(v.l),'--b');c.dot(v.l,ap(v.l),'--o');
+  return{node:c.p,rows:[['q',f2(q(v.l))],['MP',f2(mp(v.l))],['AP',f2(ap(v.l))]],say:v.l<12?['MP is above AP, so AP is rising.','MP AP se upar, AP badh raha hai.']:v.l>12?['MP is below AP, so AP is falling.','MP AP se neeche, AP gir raha hai.']:['MP equals AP: AP is at its highest.','MP = AP: AP sabse ooncha.']}});
+calc('d-cost',[['w','Wage w','Wage w',1,20,1,4],['r','Rental rate r','Rent r',1,20,1,1],['q','Output q','Output q',5,50,5,10]],v=>{const L_=v.q*Math.sqrt(v.r/v.w),K=v.q*Math.sqrt(v.w/v.r);
+  return{rows:[['L*',f2(L_)],['K*',f2(K)],['K / L',f2(K/L_)],[['Minimum cost','Minimum cost'],f2(v.w*L_+v.r*K)]],say:['K over L equals w over r: the dearer input is used less.','K bata L = w bata r: mehnga input kam use hota hai.']}});

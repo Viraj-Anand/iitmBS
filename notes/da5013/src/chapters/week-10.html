@@ -1,0 +1,64 @@
+<section id="task">
+<h2>Detection and box formats</h2>
+<p>[[Detection gives a class, a box and a score for every object. Boxes are written as corners (x1, y1, x2, y2), as top left plus size (x, y, w, h, used by COCO), or as normalised centre and size (cx, cy, w, h, used by YOLO labels). To go to pixels multiply x and width by image width, y and height by image height. ~~ Detection har object ki class, box aur score deta hai. Box corners (x1, y1, x2, y2), top left aur size (x, y, w, h, COCO), ya normalised centre aur size (cx, cy, w, h, YOLO labels) mein. Pixels ke liye x aur width ko image width se, y aur height ko height se guna.]]</p>
+<div class="demo" id="d-box"><h4>[[Box formats ~~ Box formats]]</h4><p class="hint">[[Image 640 by 640. ~~ Image 640x640.]]</p><div class="body"></div></div>
+{{M:task}}
+{{Q:task}}
+</section>
+
+<section id="iou">
+<h2>Intersection over union</h2>
+<div class="key">$$IoU=\frac{\text{area of overlap}}{\text{area of union}},\qquad \text{union}=A+B-\text{overlap}$$</div>
+<p>[[A prediction is a true positive if its class is right and IoU with a ground truth box passes a threshold, often 0.5. Each truth box can be matched once. Precision, recall, F1 and mean average precision (mAP) are built on this. ~~ Prediction true positive hai agar class sahi ho aur ground truth box se IoU threshold (aksar 0.5) paar kare. Har truth box ek hi baar. Precision, recall, F1 aur mean average precision (mAP) isi par.]]</p>
+<div class="demo" id="d-iou"><h4>[[Overlap of two boxes ~~ Do boxes ka overlap]]</h4><p class="hint">[[Two 100 by 100 boxes; move the second. ~~ Do 100x100 boxes; doosra khiskao.]]</p><div class="body"></div></div>
+{{M:iou}}
+{{Q:iou}}
+</section>
+
+<section id="nms">
+<h2>Non maximum suppression</h2>
+<p>[[A detector outputs many overlapping boxes for one object. Drop boxes below a confidence threshold; then repeatedly keep the highest scoring box and delete others of the same class whose IoU with it is above the NMS threshold. ~~ Detector ek object ke kai overlapping boxes deta hai. Confidence threshold se neeche wale hatao; phir sabse zyada score wala box rakho aur same class ke jinka IoU NMS threshold se upar ho unhe mitao, dohrao.]]</p>
+{{M:nms}}
+</section>
+
+<section id="rcnn">
+<h2>The R-CNN family</h2>
+<p>[[R-CNN runs a CNN on each proposed region, very slow. Fast R-CNN runs the CNN once on the image and crops each proposal from the feature map with RoI pooling, which turns regions of any size into a fixed size. Faster R-CNN replaces the separate proposal method with a Region Proposal Network, fully convolutional and sharing features with the detector. It returns a variable number of boxes per image. ~~ R-CNN har proposed region par CNN chalata, bahut dheema. Fast R-CNN image par ek baar CNN chalakar RoI pooling se har proposal feature map se kaatta, jo kisi bhi size ko fixed size banata. Faster R-CNN alag proposal tareeke ki jagah Region Proposal Network lagata, poora convolutional aur features saanjhe. Har image par alag sankhya mein boxes.]]</p>
+<pre>model = torchvision.models.detection.fasterrcnn_resnet50_fpn(weights="DEFAULT")
+model.eval()
+out = model([image])      # boxes, labels, scores; count varies per image</pre>
+{{M:rcnn}}
+{{Q:rcnn}}
+</section>
+
+<section id="yolo">
+<h2>YOLO</h2>
+<p>[[YOLO is one stage: a single pass predicts boxes and classes straight from the image grid, with no separate proposal step. It is much faster and sees the whole image, while two stage detectors have often been better on small objects. Newer versions are anchor free. A dataset is described by a YAML file listing paths, the number of classes nc and names; each image has a text label file. ~~ YOLO ek stage: ek hi pass mein image grid se seedhe boxes aur classes, alag proposal step nahi. Kaafi tez aur poori image dekhta, jabki do stage detectors chhote objects par aksar behtar rahe. Naye versions anchor free. Dataset YAML file mein paths, classes ki sankhya nc aur names; har image ki text label file.]]</p>
+<pre>from ultralytics import YOLO
+model = YOLO("yolov8n.pt")
+model.train(data="data.yaml", imgsz=640, epochs=50)
+res = model.predict("img.jpg", conf=0.25, iou=0.7)</pre>
+<div class="ex ana"><h4>[[Comparison: one glance ~~ Misaal: ek nazar]]</h4><p>[[One looks once and names everything; the other first circles candidate spots and then studies each. ~~ Ek ek nazar mein sab bata deta; doosra pehle shak wali jagah gol karta phir har ek jaanchta.]]</p></div>
+{{M:yolo}}
+</section>
+
+<section id="imbalance">
+<h2>Real datasets</h2>
+<p>[[Background dominates and some classes are rare. Use more data or augmentation for rare classes, sampling, class weights or focal loss, and check per class results. ~~ Background haavi aur kuch classes durlabh. Durlabh classes ko zyada data ya augmentation, sampling, class weights ya focal loss, aur har class ke results dekho.]]</p>
+{{M:imbalance}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[box coordinate conversions, IoU and F1, one stage against two stage detectors, RoI pooling, the RPN and reading YOLO code and configuration ~~ box coordinates badalna, IoU aur F1, ek stage banaam do stage detectors, RoI pooling, RPN aur YOLO code-config padhna]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

@@ -1,0 +1,50 @@
+<!-- Own text and examples. -->
+<section id="knn">
+<h2>[[K nearest neighbours ~~ K nearest neighbours]]</h2>
+<p>[[To label a new point, look at its $k$ closest training points and take the majority label. For regression, take their average. There is no training step. ~~ Naye point ko label dene ke liye uske $k$ sabse paas training points dekho aur majority label lo. Regression mein average. Koi training step nahi.]]</p>
+<p>[[Small $k$ gives a jagged boundary that follows noise. Large $k$ smooths it, and $k=n$ always predicts the majority class. With $k=1$ the training error is zero. ~~ Chhota $k$ tedhi medhi seema jo shor ke peeche bhaagti hai. Bada $k$ use smooth karta hai, aur $k=n$ hamesha majority class. $k=1$ par training error zero.]]</p>
+<p>[[Its weaknesses: every prediction scans all the data, distance loses meaning in very high dimensions, and features on big scales dominate. Choose $k$ by cross-validation. ~~ Kamzori: har prediction poora data dekhta hai, bahut oonchi dimension mein doori bemaani ho jaati hai, aur bade scale wale feature haavi. $k$ cross-validation se chuno.]]</p>
+<div class="demo" id="d-knn"><h4>[[Change k ~~ k badlo]]</h4><p class="hint">[[Move the new point and change k. ~~ Naya point hilao aur k badlo.]]</p><div class="body"></div></div>
+{{Q:knn}}
+{{M:knn}}
+</section>
+
+<section id="tree">
+<h2>[[Decision trees ~~ Decision trees]]</h2>
+<p>[[A decision tree asks questions of the form: is feature $f\le\theta$? Each leaf predicts the majority label of the training points that reach it. The boundary is made of axis parallel pieces. ~~ Decision tree aise sawaal poochta hai: kya feature $f\le\theta$? Har leaf wahan pahunche training points ka majority label deta hai. Seema axis ke parallel tukdon se banti hai.]]</p>
+<p>[[A tree grown until every leaf is pure overfits. Limiting its depth helps. ~~ Har leaf pure hone tak badha tree overfit karta hai. Depth seemit karna madad karta hai.]]</p>
+{{M:tree}}
+</section>
+
+<section id="gain">
+<h2>[[Entropy and information gain ~~ Entropy aur information gain]]</h2>
+<p>[[Entropy measures how mixed a node is. With a fraction $p$ of positive points: ~~ Entropy batati hai node kitna mila jula hai. Positive points ka hissa $p$ ho to:]]</p>
+<div class="key">$$H(p)=-p\log_2p-(1-p)\log_2(1-p),\qquad H(0)=H(1)=0$$</div>
+<p>[[A split is scored by how much entropy it removes, weighting each child by its share of points. Choose the question with the largest gain. ~~ Split ko is se naapte hain ki usne kitni entropy hatayi, har child ko uske points ke hisse se tolkar. Sabse bade gain wala sawaal chuno.]]</p>
+<div class="key">$$\text{Gain}=H(\text{parent})-\Big[\gamma H(\text{left})+(1-\gamma)H(\text{right})\Big]$$</div>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[Parent has 4 positive and 4 negative, $H=1$. Left gets 4 points, all positive. Right gets 4, all negative. Both children have $H=0$, so the gain is 1. ~~ Parent mein 4 positive, 4 negative, $H=1$. Left ko 4 sab positive, right ko 4 sab negative. Dono child $H=0$, to gain 1.]]</p></div>
+<div class="demo" id="d-split"><h4>[[Find the best split ~~ Sabse achha split dhoondo]]</h4><p class="hint">[[Move the threshold and watch the gain. ~~ Threshold hilao aur gain dekho.]]</p><div class="body"></div></div>
+{{Q:gain}}
+{{M:gain}}
+</section>
+
+<section id="gendisc">
+<h2>[[Generative and discriminative models ~~ Generative aur discriminative models]]</h2>
+<p>[[A generative model describes how the data arises, $P(x,y)=P(y)P(x\mid y)$. A discriminative model learns only $P(y\mid x)$ or just the boundary. K-NN and trees are discriminative. ~~ Generative model batata hai data kaise banta hai, $P(x,y)=P(y)P(x\mid y)$. Discriminative model sirf $P(y\mid x)$ ya bas seema seekhta hai. K-NN aur trees discriminative hain.]]</p>
+{{M:gendisc}}
+</section>
+
+<section id="cheat">
+<h2>[[Cheat sheet ~~ Cheat sheet]]</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>[[Self-check ~~ Khud ko parkho]]</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[decision trees with entropy and information gain, then K nearest neighbours. ~~ entropy aur information gain wale decision trees, phir K nearest neighbours.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">[[Start again with new numbers ~~ Naye numbers se phir shuru]]</button></div>
+</div>
+</section>

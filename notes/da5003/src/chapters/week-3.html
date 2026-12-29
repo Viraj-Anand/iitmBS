@@ -1,0 +1,51 @@
+<section id="ann">
+<h2>Approximate nearest neighbours</h2>
+<p>[[Finding the exact nearest neighbour means comparing with every point. The approximate version accepts any point within distance cr if some point is within r, for a factor $c\gt1$. ~~ Exact nearest neighbour ke liye har point se tulna. Approximate roop: kisi point ki doori r ke andar ho to cr ($c\gt1$) ke andar koi bhi point chalega.]]</p>
+<div class="ex ana"><h4>[[Comparison: a library shelf ~~ Misaal: library ki shelf]]</h4><p>[[Books on the same subject sit on the same shelf, so you search one shelf instead of the building. ~~ Ek vishay ki kitaabein ek shelf par, to poori building ke bajaye ek shelf dhoondo.]]</p></div>
+</section>
+
+<section id="family">
+<h2>Sensitive families</h2>
+<p>[[A family H of hash functions is $(r,cr,p_1,p_2)$ sensitive if, for a random h from H: points within r collide with probability at least $p_1$, and points farther than cr collide with probability at most $p_2$, with $p_1\gt p_2$. ~~ Hash functions ka parivaar H $(r,cr,p_1,p_2)$ sensitive hai agar random h ke liye: r ke andar wale points kam se kam $p_1$ se takraayein, aur cr se door wale zyada se zyada $p_2$ se, $p_1\gt p_2$.]]</p>
+<div class="key">$$d(x,y)\le r\Rightarrow P[h(x)=h(y)]\ge p_1,\qquad d(x,y)\ge cr\Rightarrow P[h(x)=h(y)]\le p_2$$</div>
+<p>[[For bit strings, picking one random coordinate gives collision probability $1-\text{Hamming}/d$. A good family has a large gap, measured by $\rho=\ln(1/p_1)/\ln(1/p_2)$, smaller is better. ~~ Bit strings mein ek random coordinate lene se collision probability $1-\text{Hamming}/d$. Accha parivaar bada gap deta hai, $\rho=\ln(1/p_1)/\ln(1/p_2)$ se naapa, chhota behtar.]]</p>
+{{M:family}}
+{{Q:family}}
+</section>
+
+<section id="andor">
+<h2>K hashes and L tables</h2>
+<p>[[A bucket key joins K independent hashes, so two points share it only if all K agree: probability $p^K$. There are L independent tables, and a pair is a candidate if it shares a bucket in at least one. ~~ Bucket key K independent hashes jodti hai, to do points tabhi saath jab saare K mel khaayein: $p^K$. L independent tables hain, aur jodi candidate hai agar kam se kam ek mein bucket saanjha.]]</p>
+<div class="key">$$P(\text{candidate})=1-(1-p^K)^L$$</div>
+<p>[[Larger K makes collisions harder (fewer false positives, more misses). Larger L gives more chances (fewer misses, more false positives). ~~ Bada K takraana mushkil (false positive kam, miss zyada). Bada L zyada mauke (miss kam, false positive zyada).]]</p>
+<div class="demo" id="d-lsh"><h4>[[Tune an LSH scheme ~~ LSH ko tune karo]]</h4><div class="body"></div></div>
+{{M:andor}}
+{{Q:andor}}
+</section>
+
+<section id="rates">
+<h2>TPR and FPR</h2>
+<p>[[The true positive rate is the chance that a truly near pair becomes a candidate; the false positive rate is the same chance for a far pair. To raise TPR, raise L or lower K; both also raise FPR. To get both high TPR and low FPR, raise K and L together. ~~ True positive rate: sach mein paas jodi ke candidate banne ka chance; false positive rate: door jodi ka. TPR badhana ho to L badhao ya K ghatao; dono se FPR bhi badhta hai. TPR upar aur FPR neeche ke liye K aur L saath badhao.]]</p>
+</section>
+
+<section id="families">
+<h2>Hyperplane hashing</h2>
+<p>[[For angle similarity pick a random vector w and set $h(x)=\text{sign}(w^Tx)$. Two vectors at angle $\theta$ collide with probability $1-\theta/\pi$. ~~ Angle similarity ke liye random vector w lo, $h(x)=\text{sign}(w^Tx)$. $\theta$ angle wale do vectors $1-\theta/\pi$ probability se takraate hain.]]</p>
+<div class="demo" id="d-hyper"><h4>[[Random hyperplane hashing ~~ Random hyperplane hashing]]</h4><div class="body"></div></div>
+{{M:families}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[the sensitivity definition, candidate probability with K hashes and L tables, TPR and FPR, and which way to change K and L. This is the most asked week ~~ sensitivity ki definition, K hashes aur L tables se candidate probability, TPR aur FPR, aur K, L kis taraf badlein. Sabse zyada poocha jaane wala week]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

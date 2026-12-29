@@ -1,0 +1,70 @@
+<section id="relational">
+<h2>[[The relational model ~~ Relational model]]</h2>
+<p>[[Data sits in <b>relations</b>, seen as tables. A row is a <b>tuple</b>, a column is an <b>attribute</b>, and the allowed values of an attribute form its <b>domain</b>. The number of attributes is the degree, the number of tuples the cardinality. ~~ Data <b>relations</b> mein hota hai, jo tables dikhte hain. Row ko <b>tuple</b>, column ko <b>attribute</b> aur allowed values ko <b>domain</b> kehte hain. Attributes ki ginti degree, tuples ki ginti cardinality.]]</p>
+<p>[[A relation is a set: no two tuples are identical and their order does not matter. <b>NULL</b> means unknown or not applicable. It is not zero and not an empty string. ~~ Relation ek set hai: do tuples bilkul same nahi aur order ka matlab nahi. <b>NULL</b> yaani pata nahi ya laagu nahi. Ye zero ya khaali string nahi.]]</p>
+</section>
+
+<section id="keys">
+<h2>Keys</h2>
+<ul>
+<li>[[<b>Superkey</b>: a set of attributes whose values differ in every tuple. ~~ <b>Superkey</b>: attributes ka set jiski value har tuple mein alag ho.]]</li>
+<li>[[<b>Candidate key</b>: a superkey from which nothing can be removed. ~~ <b>Candidate key</b>: aisa superkey jisme se kuch hata nahi sakte.]]</li>
+<li>[[<b>Primary key</b>: the candidate key chosen to identify rows. It may not be NULL. ~~ <b>Primary key</b>: chuni hui candidate key. NULL nahi ho sakti.]]</li>
+<li>[[<b>Foreign key</b>: attributes that must match a key value in another relation, or be NULL. ~~ <b>Foreign key</b>: ye values doosri relation ki key se match karein, ya NULL hon.]]</li>
+</ul>
+<div class="ex ana"><h4>[[Comparison: roll number ~~ Misaal: roll number]]</h4><p>[[Roll number alone identifies a student, so it is a candidate key. Roll number plus name also identifies, but the name is extra baggage: only a superkey. ~~ Akela roll number student pehchaan leta hai, candidate key. Roll number ke saath naam bhi pehchaanta hai, par naam fuzool saaman hai: sirf superkey.]]</p></div>
+<p>[[A key is a rule about all possible data, not about today's rows. A table can only show that something is <i>not</i> a key. ~~ Key saare possible data ke liye niyam hai, sirf aaj ki rows ke liye nahi. Table sirf ye dikha sakti hai ki koi set key <i>nahi</i> hai.]]</p>
+<div class="demo" id="d-keys"><h4>[[Test a set of columns ~~ Columns ka set parkho]]</h4><p class="hint">[[Press columns and see whether they identify every row of this data. ~~ Columns dabao aur dekho ki data ki har row pehchaani jaati hai ya nahi.]]</p><div class="body"></div></div>
+{{M:keys}}
+{{Q:keys}}
+</section>
+
+<section id="ddl">
+<h2>[[Creating tables ~~ Table banana]]</h2>
+<pre><code>CREATE TABLE takes (
+  roll    CHAR(8),
+  course  CHAR(6),
+  marks   NUMERIC(5,2) CHECK (marks BETWEEN 0 AND 100),
+  PRIMARY KEY (roll, course),
+  FOREIGN KEY (roll) REFERENCES student);</code></pre>
+<p>[[<b>char(n)</b> is padded to n characters, <b>varchar(n)</b> holds up to n. <b>numeric(p,d)</b> has p digits in total, d of them after the point, so numeric(3,1) holds 44.5 but not 444.5. ~~ <b>char(n)</b> n characters tak bharta hai, <b>varchar(n)</b> n tak. <b>numeric(p,d)</b> mein kul p digits, d point ke baad, isliye numeric(3,1) mein 44.5 aata hai, 444.5 nahi.]]</p>
+<p>[[INSERT adds rows, DELETE FROM removes rows but keeps the table, DROP TABLE removes the table itself, ALTER TABLE adds or drops columns. ~~ INSERT rows jodta hai, DELETE FROM rows hatata hai par table rehti hai, DROP TABLE table hi mita deta hai, ALTER TABLE columns jodta-hatata hai.]]</p>
+{{M:create}}
+{{Q:create}}
+</section>
+
+<section id="select">
+<h2>SELECT</h2>
+<pre><code>SELECT DISTINCT name, salary * 1.1 AS raised
+FROM instructor
+WHERE dept = 'CS' AND salary BETWEEN 60000 AND 90000
+ORDER BY salary DESC, name;</code></pre>
+<p>[[FROM makes the rows (a comma means every combination, a Cartesian product), WHERE filters them, SELECT picks columns. Without DISTINCT, duplicates stay. ~~ FROM rows banata hai (comma yaani har combination, Cartesian product), WHERE filter karta hai, SELECT columns chunta hai. DISTINCT na ho to duplicates rehte hain.]]</p>
+<p>[[In LIKE, % stands for any run of characters and _ for exactly one. So name LIKE '_a%' means the second letter is a. ~~ LIKE mein % kitne bhi characters aur _ theek ek. Isliye name LIKE '_a%' yaani doosra letter a.]]</p>
+<div class="demo" id="d-where"><h4>[[Predict the result ~~ Result socho]]</h4><div class="body"></div></div>
+{{M:select}}
+{{Q:like}}
+</section>
+
+<section id="nulls">
+<h2>[[NULL and three valued logic ~~ NULL aur teen value wala logic]]</h2>
+<p>[[Comparing with NULL gives <b>unknown</b>. WHERE keeps only rows that are true, so unknown rows are dropped. Test with IS NULL, never with = NULL. ~~ NULL se compare karne par <b>unknown</b> milta hai. WHERE sirf true rows rakhta hai, unknown hat jaati hain. IS NULL se test karo, = NULL se kabhi nahi.]]</p>
+<ul><li>unknown OR true = true</li><li>unknown AND false = false</li><li>NOT unknown = unknown</li></ul>
+{{M:null}}
+{{Q:null}}
+<p class="pyq"><a href="../../../practice/session/?paper=week-cs2001-2">[[Practise the past questions of week 2 ~~ Week 2 ke past questions karo]]</a></p>
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: what a SELECT or CREATE TABLE statement does, and the kinds of keys. ~~ Aksar poocha jaata hai: SELECT ya CREATE TABLE statement ka kaam, aur keys ke type.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

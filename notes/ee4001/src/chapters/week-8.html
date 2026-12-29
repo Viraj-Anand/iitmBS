@@ -1,0 +1,38 @@
+<!-- Own text and examples. -->
+<section id="mlp">
+<h2>[[Layers and activations ~~ Layers aur activation]]</h2>
+<p>[[A feedforward network stacks layers: each multiplies by weights, adds a bias and applies a nonlinearity. Without the nonlinearity many layers collapse into one linear map. A useful activation is nonlinear and has a usable slope; a constant, or a plain linear function, is of no use. ~~ Feedforward network layers ka dher hai: har layer weights se guna, bias jod, phir nonlinearity. Nonlinearity ke bina kai layers ek linear map ban jaati hain. Kaam ka activation nonlinear ho aur uska dhalaan ho; constant ya seedha linear kisi kaam ka nahi.]]</p>
+<div class="ex"><h4>[[Worked example: NAND with one neuron ~~ Udaharan: ek neuron se NAND]]</h4><p>[[Output 1 when w1 x1 + w2 x2 + b is at least 0. Choose w1 = w2 = −1 and b = 1.5. Inputs 00, 01, 10 give 1.5, 0.5, 0.5 (output 1); 11 gives −0.5 (output 0). XOR cannot be done with one neuron; it needs a hidden layer. ~~ Output 1 jab w1 x1 + w2 x2 + b kam se kam 0. w1 = w2 = −1, b = 1.5 lo. 00, 01, 10 par 1.5, 0.5, 0.5 (output 1); 11 par −0.5 (output 0). XOR ek neuron se nahi banta; hidden layer chahiye.]]</p></div>
+<div class="demo" id="d-nand"><h4>[[Build a gate ~~ Gate banao]]</h4><p class="hint">[[Find weights and bias that give NAND. ~~ NAND dene wale weights aur bias dhoondho.]]</p><div class="body"></div></div>
+{{M:act}}
+</section>
+<section id="backprop">
+<h2>[[Backpropagation and training ~~ Backpropagation aur training]]</h2>
+<p>[[Training minimises a loss by gradient descent. Backpropagation gets every gradient with the chain rule, working from the output backwards. The sigmoid has a neat derivative, and it is at most 0.25, so deep sigmoid stacks shrink gradients. ~~ Training gradient descent se loss ghatati hai. Backpropagation chain rule se output se peeche chalte hue har gradient nikalta hai. Sigmoid ka derivative saaf hai aur zyada se zyada 0.25, isliye gehre sigmoid dher mein gradient chhota hota jaata hai.]]</p>
+<div class="key">$$\sigma(z)=\frac1{1+e^{-z}},\quad\sigma'(z)=\sigma(z)\big(1-\sigma(z)\big),\quad w\leftarrow w-\eta\,\frac{\partial L}{\partial w}$$</div>
+<div class="ex ana"><h4>[[Comparison: tracing a late parcel ~~ Misaal: late parcel]]</h4><p>[[To find who caused a delay you walk back from the delivery, asking each step how much it added. ~~ Deri kisne ki, ye jaanne ko delivery se peeche chalte hain aur har kadam ka hissa poochte hain.]]</p></div>
+<p>[[Training can stall in a poor local minimum or a flat region; momentum, mini batches, good initialisation and learning rate schedules help. ~~ Training kharab local minimum ya sapaat jagah par atak sakti hai; momentum, mini batch, achhi shuruaat aur learning rate schedule madad karte hain.]]</p>
+{{M:grad}}
+</section>
+<section id="ctc">
+<h2>[[Connectionist temporal classification ~~ CTC]]</h2>
+<p>[[Speech has many more frames than letters and the alignment is unknown. CTC lets the network output one symbol or a blank per frame. A path is collapsed by first merging repeated symbols, then deleting blanks. The blank allows silence and separates a true double letter. ~~ Speech mein frames akshar se bahut zyada hain aur alignment pata nahi. CTC har frame par ek symbol ya blank deta hai. Path collapse: pehle lagatar dohre symbol milao, phir blank hatao. Blank chuppi dikhata aur asli double akshar ko alag rakhta hai.]]</p>
+<div class="key">$$P(y\mid x)=\sum_{a\,\to\, y}\;\prod_{t=1}^{T}p_t(a_t)$$</div>
+<p>[[The probability of the text sums over every path that collapses to it, computed by a forward backward method. So CTC learns alignments as part of training. It also assumes the frame outputs are independent given the audio, so it carries no built in language model. Decoding is greedy or by beam search. ~~ Text ki probability usme collapse hone wale har path ka jod hai, forward backward se. Isliye CTC training mein hi alignment seekhta hai. Ye audio diye frame outputs ko independent maanta hai, to andar koi language model nahi. Decoding greedy ya beam search se.]]</p>
+<div class="demo" id="d-ctc"><h4>[[All paths for AB in 3 frames ~~ 3 frames mein AB ke saare paths]]</h4><p class="hint">[[Set the frame probabilities and watch the sum. A blank is shown as _. ~~ Frame probability badlo aur jod dekho. Blank _ hai.]]</p><div class="body"></div></div>
+{{Q:collapse}}
+{{M:ctc}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: which functions are valid activations, the sigmoid derivative, building a gate with an MLP, listing and summing CTC alignment paths, true and false statements about CTC. ~~ Zyada poocha jata hai: kaun se activation sahi, sigmoid derivative, MLP se gate, CTC paths list karke jodna, CTC ke sahi galat kathan.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

@@ -1,0 +1,72 @@
+<section id="quick">
+<h2>Quicksort</h2>
+<p>[[Choose a <b>pivot</b>, move everything not larger than it to its left and everything larger to its right, then sort the two sides. The pivot lands in its final place. Like a teacher asking all students shorter than one student to stand on the left. ~~ Ek <b>pivot</b> chuno, usse bade nahi wale baayein, bade wale daayein, phir dono taraf sort karo. Pivot apni pakki jagah par aa jaata hai. Teacher jaise kahe: is student se chhote sab baayein khade ho.]]</p>
+<p>[[In the lectures the first element is the pivot. One scan keeps the slice in three parts: not larger, larger, not yet seen. At the end the pivot is swapped with the last item of the first part. ~~ Lectures mein pehla element pivot hai. Ek scan mein teen hisse rehte hain: bade nahi, bade, abhi nahi dekhe. Ant mein pivot ko pehle hisse ke aakhri item se swap karte hain.]]</p>
+<div class="demo" id="d-partition"><h4>[[Partition around a pivot ~~ Pivot se partition]]</h4><div class="body"></div></div>
+<p>[[Good pivots split evenly: $T(n)=2T(n/2)+n$, so $O(n\log n)$. A sorted list with the first element as pivot gives the worst split, $T(n)=T(n-1)+n$, so $O(n^2)$. Picking the pivot <b>at random</b> makes the expected time $O(n\log n)$ on every input. ~~ Achha pivot barabar baant-ta hai: $T(n)=2T(n/2)+n$, yaani $O(n\log n)$. Sorted list mein pehla element pivot ho to sabse bura split, $T(n)=T(n-1)+n$, yaani $O(n^2)$. Pivot <b>random</b> chunne se har input par expected time $O(n\log n)$.]]</p>
+{{M:quick}}
+{{Q:pivot}}
+</section>
+
+<section id="compare">
+<h2>[[Comparing sorting methods ~~ Sorting tareekon ki tulna]]</h2>
+<p>[[A sort is <b>stable</b> if items with equal keys keep their original order. Sort by name first, then stably by marks: students with equal marks stay alphabetical. It is <b>in place</b> if it needs only a little extra memory. ~~ Sort <b>stable</b> hai agar barabar key wale items apna purana kram rakhte hain. Pehle naam se sort, phir stable tareeke se marks se: barabar marks wale alphabetical rahenge. <b>In place</b> matlab bahut kam extra memory.]]</p>
+<div class="scroll"><table><thead><tr><th>Sort</th><th>Worst</th><th>Stable</th><th>In place</th></tr></thead><tbody>
+<tr><td>Selection</td><td>O(n²)</td><td>[[no ~~ nahi]]</td><td>[[yes ~~ haan]]</td></tr>
+<tr><td>Insertion</td><td>O(n²)</td><td>[[yes ~~ haan]]</td><td>[[yes ~~ haan]]</td></tr>
+<tr><td>Merge</td><td>O(n log n)</td><td>[[yes ~~ haan]]</td><td>[[no ~~ nahi]]</td></tr>
+<tr><td>Quick</td><td>O(n²)</td><td>[[no ~~ nahi]]</td><td>[[yes ~~ haan]]</td></tr>
+</tbody></table></div>
+<p>[[No sort that only compares items can beat $\Omega(n\log n)$ in the worst case, since it must tell apart $n!$ orders. ~~ Sirf comparison wala koi sort worst case mein $\Omega(n\log n)$ se behtar nahi ho sakta, kyunki use $n!$ kram pehchanne hain.]]</p>
+{{M:stable}}
+{{Q:stableq}}
+</section>
+
+<section id="lists">
+<h2>[[Arrays against linked lists ~~ Array banaam linked list]]</h2>
+<p>[[An <b>array</b> is one solid block, like numbered seats in a row: reaching position i takes $O(1)$, but inserting at the front shifts everything, $O(n)$. A <b>linked list</b> is a treasure hunt: each node holds a value and a pointer to the next. Inserting after a node you already hold is $O(1)$, but reaching position i takes $O(i)$. A Python list is an array inside, which is why append is cheap on average and insert(0, x) is not. ~~ <b>Array</b> ek lagataar block hai, numbered seats jaisa: position i tak $O(1)$, par aage insert karo to sab khiskaana padta hai, $O(n)$. <b>Linked list</b> treasure hunt hai: har node mein value aur agle ka pointer. Jo node haath mein hai uske baad insert $O(1)$, par position i tak pahunchna $O(i)$. Python list andar se array hai, isliye append average mein sasta aur insert(0, x) mehnga.]]</p>
+<pre><code>class Node:
+    def __init__(self, v=None, nxt=None):
+        self.value, self.next = v, nxt
+    def insert_front(self, v):
+        if self.value is None:
+            self.value = v
+            return
+        new = Node(self.value, self.next)
+        self.value, self.next = v, new</code></pre>
+<p>[[The head node keeps its identity, so we swap values instead of moving the head. An empty list is one node with value None. ~~ Head node wahi rehta hai, isliye head hilane ke bajaye values badalte hain. Khaali list ek node hai jiski value None hai.]]</p>
+{{M:lists}}
+{{Q:listq}}
+</section>
+
+<section id="dicts">
+<h2>[[Dictionaries and hashing ~~ Dictionary aur hashing]]</h2>
+<p>[[A <b>hash function</b> turns a key into a slot number, like sending a letter to a pigeon hole by its first letter. Lookup, insert and delete take $O(1)$ on average. Two keys wanting one slot is a <b>collision</b>. ~~ <b>Hash function</b> key ko slot number banata hai, jaise chitthi ko pehle akshar se khaane mein daalna. Lookup, insert, delete average $O(1)$. Do keys ek hi slot chahein to <b>collision</b>.]]</p>
+<p>[[Two cures. <b>Open addressing</b>: try the next free slot (linear probing) or another probe sequence. <b>Chaining</b>: each slot holds a list. When the table gets crowded it is enlarged and every key is placed again. Keys must be immutable, so a list cannot be a key. ~~ Do ilaj. <b>Open addressing</b>: agla khaali slot (linear probing). <b>Chaining</b>: har slot mein list. Table bharne lage to badi karke har key dobara rakhte hain. Keys immutable honi chahiye, isliye list key nahi ban sakti.]]</p>
+<div class="demo" id="d-hash"><h4>[[Fill a hash table ~~ Hash table bharo]]</h4><div class="body"></div></div>
+{{M:hash}}
+{{Q:hashq}}
+</section>
+
+<section id="stacks">
+<h2>[[Stacks and queues ~~ Stack aur queue]]</h2>
+<p>[[A <b>stack</b> is a pile of plates: last in, first out. A <b>queue</b> is a ticket line: first in, first out. In Python: <code>s.append(x)</code> and <code>s.pop()</code> for a stack; for a queue add at one end and remove at the other. <code>pop(0)</code> on a list costs $O(n)$, while <code>collections.deque</code> does it in $O(1)$. ~~ <b>Stack</b> plates ka dher: last in, first out. <b>Queue</b> ticket line: first in, first out. Python mein stack ke liye <code>append</code> aur <code>pop()</code>; queue ke liye ek siri par daalo, doosri se nikalo. List par <code>pop(0)</code> $O(n)$ hai, <code>deque</code> $O(1)$ mein karta hai.]]</p>
+<p>[[Stacks run function calls, undo and bracket matching. Queues run waiting jobs and breadth first search. ~~ Stack se function calls, undo aur bracket matching. Queue se waiting jobs aur breadth first search.]]</p>
+{{M:stack}}
+{{Q:stackq}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: hashing and dictionaries, linked lists, quicksort partition, stacks and queues. ~~ Aksar: hashing aur dictionary, linked list, quicksort partition, stack aur queue.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+<p class="pyq"><a href="../../../practice/session/?paper=week-cs2002-3">[[Practise the past questions of week 3 ~~ Week 3 ke past questions karo]]</a></p>
+</section>

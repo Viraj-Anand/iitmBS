@@ -1,0 +1,72 @@
+<section id="inherit">
+<h2>[[Subclasses and hierarchies ~~ Subclasses aur hierarchies]]</h2>
+<p>[[<code>class Manager extends Employee</code> gives Manager every field and method of Employee, and lets it add or change behaviour. A class has one direct superclass, and every class ends up under <b>Object</b>. Private fields are inherited in the object but cannot be named in the subclass. ~~ <code>class Manager extends Employee</code> se Manager ko Employee ke saare fields aur methods milte hain, aur wo jod ya badal sakta hai. Class ka ek hi seedha superclass, aur sabse upar <b>Object</b>. Private fields object mein aate hain par subclass unka naam nahi le sakti.]]</p>
+<p>[[A subclass constructor first runs a superclass constructor, with <code>super(…)</code> as its first line. If you leave it out Java inserts <code>super()</code>, which fails to compile when the parent has no constructor without arguments. So building starts from the top of the family tree. ~~ Subclass constructor pehle superclass constructor chalata hai, pehli line <code>super(…)</code>. Na likho to Java <code>super()</code> daalta hai, jo parent mein bina argument wala constructor na ho to compile nahi hota. Matlab banna ped ke upar se shuru.]]</p>
+<div class="ex"><h4>[[Worked example: order of construction ~~ Example: banne ka kram]]</h4><pre><code>class A { A() { System.out.print("A "); } }
+class B extends A { B() { System.out.print("B "); } }
+class C extends B { C() { System.out.print("C "); } }
+new C();          // A B C</code></pre></div>
+{{M:inherit}}
+{{Q:super}}
+</section>
+
+<section id="dispatch">
+<h2>[[Overriding and dynamic dispatch ~~ Overriding aur dynamic dispatch]]</h2>
+<p>[[A subclass <b>overrides</b> a method by declaring the same name and parameter types. Two different checks happen. The <b>compiler</b> looks at the declared type of the variable to decide whether the call is allowed. At <b>run time</b> the class of the object decides which body runs. A TV remote shows the buttons the remote knows; what each does depends on the TV in the room. ~~ Subclass same naam aur parameter types se method <b>override</b> karti hai. Do alag jaanch hoti hain. <b>Compiler</b> variable ka declared type dekhta hai ki call allowed hai ya nahi. <b>Run time</b> par object ki class tay karti hai kaunsa body chalega. Remote par buttons remote ke, par kaam saamne wale TV par nirbhar.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Example]]</h4><pre><code>class Emp     { int sal = 10; int bonus() { return 1; } }
+class Manager extends Emp { int sal = 20; int bonus() { return 5; } void meet() {} }
+
+Emp e = new Manager();
+e.bonus();   // 5   method: chosen by the object
+e.sal;       // 10  field: chosen by the declared type
+e.meet();    // does not compile: Emp has no meet</code></pre></div>
+<p>[[Only instance methods are dispatched this way. Fields, static methods and private methods are settled by the declared type. ~~ Aise sirf instance methods chune jaate hain. Fields, static methods aur private methods declared type se tay hote hain.]]</p>
+<div class="demo" id="d-dispatch"><h4>[[Which method runs? ~~ Kaunsa method chalega?]]</h4><div class="body"></div></div>
+{{M:dispatch}}
+{{Q:dyn}}
+{{Q:field}}
+</section>
+
+<section id="casting">
+<h2>[[Subtypes and casting ~~ Subtypes aur casting]]</h2>
+<p>[[A subclass object can go wherever the superclass is expected (upcast, automatic). The other direction needs a cast, <code>(Manager) e</code>. It compiles when the two types are related, but throws <b>ClassCastException</b> at run time if the object is not really a Manager. Check first with <code>e instanceof Manager</code>. ~~ Subclass object superclass ki jagah chal jaata hai (upcast, apne aap). Ulti taraf cast chahiye, <code>(Manager) e</code>. Types rishtedaar hon to compile hota hai, par object sach mein Manager na ho to run time par <b>ClassCastException</b>. Pehle <code>e instanceof Manager</code> se jaancho.]]</p>
+<p>[[Arrays are covariant: a Manager[] can be used as an Emp[], but storing a plain Emp in it then throws ArrayStoreException. ~~ Arrays covariant hain: Manager[] ko Emp[] ki tarah use kar sakte ho, par usmein saada Emp rakhne par ArrayStoreException.]]</p>
+{{M:casting}}
+{{Q:cast}}
+</section>
+
+<section id="modifiers">
+<h2>Modifiers: private, protected, static, final</h2>
+<div class="scroll"><table><thead><tr><th>[[Visible in ~~ Kahan dikhta]]</th><th>private</th><th>[[(none) ~~ (kuch nahi)]]</th><th>protected</th><th>public</th></tr></thead><tbody>
+<tr><td>[[same class ~~ wahi class]]</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><td>[[same package ~~ wahi package]]</td><td>✗</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><td>[[subclass elsewhere ~~ doosre package ki subclass]]</td><td>✗</td><td>✗</td><td>✓</td><td>✓</td></tr>
+<tr><td>[[everyone ~~ sab]]</td><td>✗</td><td>✗</td><td>✗</td><td>✓</td></tr>
+</tbody></table></div>
+<p>[[<b>static</b> belongs to the class: a static method has no <code>this</code> and cannot touch instance fields directly. <b>final</b> means fixed: a final variable is assigned once, a final method cannot be overridden, a final class cannot be extended. An override may not make a method less visible. ~~ <b>static</b> class ka hota hai: static method mein <code>this</code> nahi, instance fields seedhe nahi chhoo sakta. <b>final</b> matlab pakka: final variable ek baar, final method override nahi, final class extend nahi. Override visibility kam nahi kar sakta.]]</p>
+<div class="demo" id="d-access"><h4>[[Who can see it? ~~ Kisko dikhega?]]</h4><div class="body"></div></div>
+{{M:modifiers}}
+{{Q:final}}
+</section>
+
+<section id="object">
+<h2>[[Overloading and the Object class ~~ Overloading aur Object class]]</h2>
+<p>[[<b>Overloading</b> is several methods with one name and different parameter lists; the compiler picks one from the declared types of the arguments. <b>Overriding</b> replaces an inherited method and is picked at run time. The return type alone cannot distinguish overloads. ~~ <b>Overloading</b>: ek naam, alag parameter list; compiler arguments ke declared types se chunta hai. <b>Overriding</b> virasat wala method badalta hai aur run time par chuna jaata hai. Sirf return type se overload alag nahi hote.]]</p>
+<p>[[Object supplies <code>equals</code>, <code>hashCode</code> and <code>toString</code>. The default equals is the same as ==. To override it the parameter must be <code>Object</code>; <code>equals(Emp e)</code> only overloads. Equal objects must give equal hash codes. ~~ Object se <code>equals</code>, <code>hashCode</code>, <code>toString</code> milte hain. Default equals == jaisa. Override ke liye parameter <code>Object</code> hona chahiye; <code>equals(Emp e)</code> sirf overload hai. Barabar objects ka hash code barabar.]]</p>
+{{M:object}}
+{{Q:overload}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often, by a wide margin: which method runs through a superclass variable, then access modifiers, final and static. ~~ Sabse zyada poocha jaata hai: superclass variable se kaunsa method chalega, phir access modifiers, final aur static.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

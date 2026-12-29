@@ -1,0 +1,37 @@
+<!-- Own text and examples. -->
+<section id="police">
+<h2>[[Social media and policing ~~ Social media aur police]]</h2>
+<p>[[Police use social media to inform, to ask for tips, to watch for events and to talk with residents. Studies of police and resident interaction find police posts mostly <b>formal and instrumental</b> (notices, traffic, actions taken) while residents are more emotional. Actionable posts give a place, time and problem. Police should care because crimes and rumours show up there and people expect replies, but they must respect privacy. ~~ Police soochna dene, tips maangne, ghatnaon par nazar aur logon se baat ke liye social media use karti hai. Police posts aam taur par <b>formal aur instrumental</b>, residents zyada emotional. Kaam ki post mein jagah, samay aur samasya. Police ko parwah isliye kyunki apraadh aur afwah yahin dikhte hain, par privacy ka dhyaan zaroori.]]</p>
+<div class="ex"><h4>[[Three actionable tweets ~~ Teen actionable tweets]]</h4><p>[["Signal at Ring Road crossing is off since 8 am." "Two bikes without number plates racing near the school gate at 4 pm." "Flood water rising in Sector 5, an old couple stuck on the first floor." ~~ Har tweet mein jagah, samay ya samasya saaf hai.]]</p></div>
+{{M:police}}
+</section>
+
+<section id="identity">
+<h2>[[Identity resolution ~~ Identity resolution]]</h2>
+<p>[[<b>Identity resolution</b> finds which accounts on different platforms belong to the same person. (It is not about creating many profiles.) It uses <b>profile</b> attributes (name, username, location, picture), <b>content</b> (writing style, time of posting, cross posting of the same link) and <b>network</b> (common friends). Each pair of accounts gets a <b>linkability score</b>: a similarity per feature, then combined, for example by a weighted sum or a classifier. It helps police trace offenders, but also lets attackers build profiles, so tools such as nudges and privacy frameworks help users control their linkability. ~~ <b>Identity resolution</b> pata karta hai ki alag platforms ke kaun se accounts ek hi insaan ke hain (kai profiles banana nahi). <b>Profile</b> (naam, username, jagah, photo), <b>content</b> (likhne ka andaaz, post ka samay, ek link dono par) aur <b>network</b> (saajhe dost) use hote hain. Har jode ko <b>linkability score</b> milta hai. Police ko madad, par hamlawar bhi profile bana sakte, isliye users ko apni linkability control karne ke tools.]]</p>
+<p>[[The architecture to draw: a client that collects the handle, a server that fetches candidate profiles through APIs, a feature extractor, a scorer and a ranked result. ~~ Architecture: client handle bhejta, server APIs se candidate profiles laata, feature extractor, scorer, aur ranked result.]]</p>
+<div class="demo" id="d-link"><h4>[[Score two accounts ~~ Do accounts ko score do]]</h4><p class="hint">[[Turn each matching signal on and watch the linkability score. ~~ Har milta sanket on karo aur score dekho.]]</p><div class="body"></div></div>
+{{Q:idres}}
+{{M:identity}}
+</section>
+
+<section id="leak">
+<h2>[[Leaks and privacy policy ~~ Leaks aur privacy policy]]</h2>
+<p>[[People leak sensitive facts in posts, for example a photo of a voter card or a boarding pass. A detector can scan a draft for patterns (ID numbers, addresses) and images with text, then warn before posting. A <b>privacy policy</b> should say what is collected, why, how it is used and shared, how long it is kept, how it is protected, what choices and rights users have, how cookies are used, and how to complain. It builds trust and makes the company accountable. ~~ Log posts mein sensitive baatein leak karte hain, jaise voter card ya boarding pass ki photo. Detector draft mein patterns (ID number, address) dhoondkar post se pehle chetavani de sakta hai. <b>Privacy policy</b> mein: kya data, kyun, kaise use aur share, kitne din, suraksha, users ke chunaav aur adhikaar, cookies, shikayat ka raasta. Isse bharosa aur jawabdehi.]]</p>
+{{M:leak}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[identity resolution (definition, features, architecture), police and resident communication, privacy policy components, leak detection. ~~ identity resolution (matlab, features, architecture), police aur residents, privacy policy ke hisse, leak pakadna.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

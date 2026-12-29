@@ -1,0 +1,38 @@
+<!-- Own text and examples. -->
+<section id="polyred">
+<h2>[[Polynomial time reductions ~~ Polynomial time reductions]]</h2>
+<p>[[$A \le_p B$ is a mapping reduction whose function runs in <b>polynomial time</b>. If $B \in P$ then $A \in P$. If $A$ is hard, so is $B$. Such reductions compose, so they can be chained. ~~ $A \le_p B$ aisa mapping reduction hai jiska function <b>polynomial time</b> mein chalta hai. $B \in P$ ho to $A \in P$. $A$ mushkil ho to $B$ bhi. Ye jud sakte hain, isliye chain ban sakti hai.]]</p>
+<p>[[A problem is <b>NP-hard</b> if every NP problem reduces to it, and <b>NP-complete</b> if it is also in NP. The <b>Cook-Levin theorem</b> says that SAT is NP-complete. From then on, one reduction from a known NP-complete problem is enough. ~~ Problem <b>NP-hard</b> hai agar har NP problem usme reduce ho, aur <b>NP-complete</b> agar wo NP mein bhi ho. <b>Cook-Levin theorem</b>: SAT NP-complete hai. Uske baad kisi jaani NP-complete problem se ek reduction kaafi hai.]]</p>
+{{Q:consequence}}
+{{M:polyred}}
+</section>
+
+<section id="three">
+<h2>[[Three classic reductions ~~ Teen classic reductions]]</h2>
+<p>[[On a graph with $n$ vertices, a set $S$ is <b>independent</b> (no edge inside it) exactly when the other vertices form a <b>vertex cover</b> (they touch every edge). $S$ is a <b>clique</b> in $G$ exactly when it is independent in the complement graph. So Independent Set, Vertex Cover and Clique reduce to each other: a set of size $k$ becomes a cover of size $n-k$. ~~ $n$ vertices wale graph mein set $S$ <b>independent</b> (andar koi edge nahi) tabhi jab baaki vertices <b>vertex cover</b> hon (har edge ko chhooyein). $S$, $G$ mein <b>clique</b> tabhi jab complement graph mein independent. Isliye Independent Set, Vertex Cover aur Clique ek doosre mein reduce hote hain: size $k$ ka set, size $n-k$ ka cover ban jaata hai.]]</p>
+<p>[[From <b>3-SAT</b> to Independent Set: make a triangle for every clause, one vertex per literal, and join each $x$ to every $\neg x$. The formula is satisfiable exactly when there is an independent set with one vertex per clause. ~~ <b>3-SAT</b> se Independent Set: har clause ka ek triangle, har literal ka ek vertex, aur har $x$ ko har $\neg x$ se jodo. Formula tabhi satisfiable jab har clause se ek vertex wala independent set ho.]]</p>
+<div class="demo" id="d-cover"><h4>[[Pick an independent set ~~ Independent set chuno]]</h4><p class="hint">[[The graph is a 5-cycle. Watch the other vertices. ~~ Graph 5 ka cycle hai. Baaki vertices par nazar rakho.]]</p><div class="body"></div></div>
+{{M:three}}
+</section>
+
+<section id="hard">
+<h2>[[Hard problems to recognise ~~ Pehchanne layak mushkil problems]]</h2>
+<p>[[NP-complete: SAT, 3-SAT, Clique, Vertex Cover, Hamiltonian Cycle, Subset Sum, 3-Colouring. In P: 2-SAT, shortest path, Euler circuit, 2-Colouring, maximum matching. A small change in the question can move a problem across. ~~ NP-complete: SAT, 3-SAT, Clique, Vertex Cover, Hamiltonian Cycle, Subset Sum, 3-Colouring. P mein: 2-SAT, shortest path, Euler circuit, 2-Colouring, maximum matching. Sawaal ka chhota badlaav problem ko paar le ja sakta hai.]]</p>
+<div class="demo" id="d-pnp"><h4>[[Easy or hard? ~~ Aasaan ya mushkil?]]</h4><p class="hint">[[Sort each problem. ~~ Har problem chhaanto.]]</p><div class="body"></div></div>
+{{M:hard}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[no past questions are available for this week, so it follows the syllabus: what a polynomial reduction proves and the standard reductions between hard problems. ~~ is week ke past questions nahi hain, isliye syllabus ke hisaab se: polynomial reduction kya sabit karta hai aur mushkil problems ke beech ke standard reductions.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

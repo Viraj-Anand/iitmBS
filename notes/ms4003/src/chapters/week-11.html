@@ -1,0 +1,45 @@
+<!-- Own text and examples. -->
+<section id="clean">
+<h2>[[Preparing text ~~ Text taiyar karna]]</h2>
+<p>[[Emails, complaints and invoices hold clues, but as free text. First cut it into tokens (words), lower the case, drop punctuation and remove stop words such as "the", "is" and "of", which carry little meaning on their own. What is removed depends on the task: "not" can matter a great deal. ~~ Email, shikayat aur invoice mein suraag hote hain, par khule text mein. Pehle tokens (shabd) mein kaato, lower case karo, punctuation hatao aur "the", "is", "of" jaise stop words nikalo jinka akele matlab kam. Kya hatana hai kaam par tika hai: "not" bahut maayne rakh sakta hai.]]</p>
+<div class="demo" id="d-text"><h4>[[Clean a sentence ~~ Sentence saaf karo]]</h4><p class="hint">[[Switch each step on and off. ~~ Har step on off karo.]]</p><div class="body"></div></div>
+{{M:clean}}
+</section>
+<section id="stem">
+<h2>[[Stemming and lemmatisation ~~ Stemming aur lemmatisation]]</h2>
+<p>[[Both bring different forms of a word together. Stemming chops endings by rule and can produce a non word: "industries" becomes "industri". Lemmatisation uses a dictionary and grammar to return the real base form: "went" becomes "go" and "better" can become "good". Stemming is faster; lemmatisation is more accurate. ~~ Dono ek shabd ke alag roop ko ek karte hain. Stemming rule se ant kaat-ti hai aur aisa bana sakti hai jo shabd nahi: "industries" se "industri". Lemmatisation dictionary aur grammar se asli mool roop deti hai: "went" se "go", "better" se "good". Stemming tez, lemmatisation sahi.]]</p>
+{{Q:which}}
+{{M:stem}}
+</section>
+<section id="vectors">
+<h2>[[Text as numbers ~~ Text ko sankhya banana]]</h2>
+<p>[[A bag of words counts how often each vocabulary word appears in a document and ignores order. TF IDF lowers the weight of words that appear in most documents, so rarer and more telling words count more. Word embeddings give each word a vector in which similar words lie close. ~~ Bag of words har shabd kitni baar aaya ginta hai, kram ignore. TF IDF zyadatar documents mein aane wale shabdon ka weight ghatata hai, to khaas shabd zyada ginte hain. Word embedding har shabd ko aisa vector deta hai jisme milte julte shabd paas.]]</p>
+<div class="key">$$\text{tfidf}(t,d)=tf(t,d)\times\ln\frac{N}{df(t)}$$</div>
+{{M:vectors}}
+</section>
+<section id="similar">
+<h2>[[Measuring similarity ~~ Similarity naapna]]</h2>
+<p>[[Cosine similarity is the cosine of the angle between two vectors: 1 means the same direction, 0 means nothing shared. Jaccard similarity compares word sets: shared words over all words. Edit distance counts the fewest insertions, deletions and substitutions that turn one string into another. ~~ Cosine similarity do vectors ke beech angle ka cosine: 1 matlab same disha, 0 matlab kuch saajha nahi. Jaccard shabdon ke set compare karta hai: saajhe bata saare. Edit distance ek string ko doosri banane ke kam se kam insert, delete, badlav ginta hai.]]</p>
+<div class="key">$$\cos(a,b)=\frac{a\cdot b}{\lVert a\rVert\,\lVert b\rVert},\qquad J(A,B)=\frac{|A\cap B|}{|A\cup B|}$$</div>
+<div class="demo" id="d-sim"><h4>[[Two vectors ~~ Do vector]]</h4><p class="hint">[[Make one vector a multiple of the other. ~~ Ek vector ko doosre ka guna banao.]]</p><div class="body"></div></div>
+{{M:similar}}
+</section>
+<section id="entity">
+<h2>[[Entity resolution ~~ Entity resolution]]</h2>
+<p>[[Entity resolution decides which records refer to the same real person or company, such as "Acme Traders Pvt Ltd" and "ACME Traders". Clean the text, compare only plausible pairs (blocking), score each pair on name, address and identifiers, and link those above a threshold. In fraud work this exposes one actor hiding behind several names. ~~ Entity resolution tay karta hai kaunse record ek hi asli insaan ya company ke hain, jaise "Acme Traders Pvt Ltd" aur "ACME Traders". Text saaf karo, sirf sambhav jode compare karo (blocking), naam, pata aur ID par score do, aur threshold se upar wale jodo. Fraud mein isse ek hi aadmi ke kai naam pakde jaate hain.]]</p>
+<div class="ex ana"><h4>[[Comparison: phone contacts ~~ Misaal: phone contacts]]</h4><p>[[Your phone offers to merge "Ravi K" and "Ravi Kumar" with the same number. That is entity resolution. ~~ Phone "Ravi K" aur "Ravi Kumar" (same number) ko merge karne ko poochta hai. Yahi entity resolution hai.]]</p></div>
+{{M:entity}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: stemming against lemmatisation, stop word removal on a given sentence, cosine similarity and what a high or low value means, which measures compare strings. ~~ Zyada poocha jata hai: stemming banaam lemmatisation, sentence se stop words hatana, cosine similarity aur uska matlab, string compare karne ke measures.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

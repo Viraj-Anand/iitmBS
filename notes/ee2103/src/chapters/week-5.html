@@ -1,0 +1,36 @@
+<!-- Own text and examples. -->
+<section id="sta">
+<h2>[[Static timing analysis ~~ Static timing analysis]]</h2>
+<p>[[Static timing analysis checks every path without input patterns. Constraints tell the tool the clock period and input and output delays. Slack is required time minus arrival time; negative slack means failure. The worst path is the critical path. ~~ STA bina input ke har path jaanchta. Constraints clock period aur I/O delay batate. Slack = required - arrival; negative matlab fail. Sabse kharab path critical path.]]</p>
+<p>[[Positive skew, where the capture clock arrives later, helps setup and hurts hold. False paths and multicycle paths are declared so the tool does not optimise what cannot happen. ~~ Positive skew (capture clock der se) setup ko madad, hold ko nuksaan. False aur multicycle path batao taaki tool bekaar na jooje.]]</p>
+<div class="key">$$T+t_{skew}\ge t_{cq}+t_{max}+t_{su}$$</div>
+<div class="demo" id="d-skew"><h4>[[Skew the clock ~~ Clock skew]]</h4><p class="hint">[[See setup and hold slack move in opposite directions. ~~ Setup aur hold slack ulti disha mein dekho.]]</p><div class="body"></div></div>
+{{Q:sta}}
+{{M:sta}}
+</section>
+<section id="dft">
+<h2>[[Design for testability ~~ Testability ke liye design]]</h2>
+<p>[[Scan replaces flip-flops with muxed ones joined into a chain, so test values can be shifted in and results shifted out. Built in self test puts a pattern generator and a signature register on chip. ~~ Scan mein flip-flops ko mux wale banake chain mein jodte: test values andar shift, nateeje bahar. BIST chip par hi pattern generator aur signature register rakhta.]]</p>
+<div class="ex ana"><h4>[[Comparison: Ward rounds ~~ Misaal: Ward ka round]]</h4><p>[[Instead of guessing from outside, the doctor can read every patient's chart one by one. ~~ Bahar se andaaza ke bajaye har chart ek ek karke padhna.]]</p></div>
+{{Q:dft}}
+{{M:dft}}
+</section>
+<section id="debug">
+<h2>[[Debugging on hardware ~~ Hardware par debugging]]</h2>
+<p>[[Simulate first. On the board, an integrated logic analyser captures internal signals around a trigger. Check clock, reset and pin constraints before suspecting the logic. ~~ Pehle simulate. Board par integrated logic analyser trigger ke aas paas andar ke signals pakadta. Logic par shak se pehle clock, reset, pin constraints dekho.]]</p>
+<div class="demo" id="d-bug"><h4>[[Order the debugging steps ~~ Debug ke steps]]</h4><p class="hint">[[Sort each problem by where to look first. ~~ Har problem pehle kahan dekhein, chaanto.]]</p><div class="body"></div></div>
+{{M:debug}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[No past papers; the questions follow the syllabus: slack, skew, scan shifting and first debugging checks. ~~ Purane paper nahi; slack, skew, scan shift aur debugging par sawaal.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

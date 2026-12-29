@@ -1,0 +1,82 @@
+<section id="metrics">
+<h2>Confusion matrix, precision and recall</h2>
+<p>[[A confusion matrix counts how often each actual class was predicted as each class. Here rows are actual and columns are predicted. ~~ Confusion matrix ginta hai ki har actual class kitni baar kis class predict hui. Yahan rows actual hain aur columns predicted.]]</p>
+<div class="key">$$\text{precision}=\frac{TP}{TP+FP},\qquad \text{recall}=\frac{TP}{TP+FN},\qquad F_1=\frac{2PR}{P+R}$$</div>
+<p>[[For one class, precision looks down its column and recall looks along its row. Accuracy is the diagonal divided by the total. ~~ Ek class ke liye precision uske column mein dekhta hai aur recall uski row mein. Accuracy diagonal bataa total hai.]]</p>
+<div class="ex ana"><h4>[[Comparison: fishing with a net ~~ Misaal: jaal se machhli pakadna]]</h4><p>[[Precision asks what share of your catch is really fish. Recall asks what share of all the fish you caught. A tiny net in the right place has high precision and low recall. ~~ Precision: pakde hue mein se kitni sach mein machhli hai. Recall: saari machhliyon mein se kitni pakdi. Sahi jagah chhota jaal: precision zyada, recall kam.]]</p></div>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya example]]</h4><p>[[Class cat: 8 cats predicted as cat, 2 dogs predicted as cat, 4 cats predicted as dog. Precision is 8 out of 10, recall is 8 out of 12. ~~ Class cat: 8 cats ko cat bola, 2 dogs ko cat bola, 4 cats ko dog. Precision 10 mein se 8, recall 12 mein se 8.]]</p></div>
+<div class="demo" id="d-conf"><h4>[[Read a confusion matrix ~~ Confusion matrix padho]]</h4><p class="hint">[[Change the counts for two classes and watch the three numbers move. ~~ Do classes ke counts badlo aur teeno numbers dekho.]]</p><div class="body"></div></div>
+{{M:metrics}}
+{{Q:metrics}}
+</section>
+
+<section id="loss">
+<h2>Log loss</h2>
+<p>[[Accuracy only looks at the final label. Log loss looks at the probability, and punishes a confident wrong answer hard. ~~ Accuracy sirf final label dekhti hai. Log loss probability dekhta hai aur confident galti ko kadi saza deta hai.]]</p>
+<div class="key">$$\text{log loss}=-\frac1n\sum_i\big[y_i\ln p_i+(1-y_i)\ln(1-p_i)\big]$$</div>
+<p>[[Here p is the predicted probability of class 1. For each row take the probability given to the true class, take its natural log, change the sign, and average. ~~ p class 1 ki predicted probability hai. Har row mein sahi class ko di gayi probability lo, uska natural log, sign badlo, aur average karo.]]</p>
+{{Q:logloss}}
+{{M:logloss}}
+</section>
+
+<section id="pipeline">
+<h2>Pipelines and encoding</h2>
+<p>[[A Pipeline chains the preprocessing steps and the model, so that fit learns only from the training data and predict repeats the same steps. ~~ Pipeline preprocessing aur model ko jodta hai, taaki fit sirf training data se seekhe aur predict wahi steps dohraye.]]</p>
+<pre>pre = ColumnTransformer(
+    [("cat", OneHotEncoder(handle_unknown="ignore"), ["city"]),
+     ("ord", OrdinalEncoder(), ["size"])],
+    remainder="passthrough")
+model = Pipeline([("pre", pre), ("clf", LogisticRegression())])
+model.fit(X_train, y_train)</pre>
+<p>[[One-hot encoding makes one column per category. Ordinal encoding keeps one column. remainder passthrough keeps the other columns, and the default, drop, throws them away. ~~ One-hot har category ka ek column banata hai. Ordinal ek hi column rakhta hai. remainder passthrough baaki columns rakhta hai, aur default drop unhe phenk deta hai.]]</p>
+<div class="demo" id="d-cols"><h4>[[Count the columns after encoding ~~ Encoding ke baad columns gino]]</h4><p class="hint">[[Set the number of categories and columns. ~~ Categories aur columns set karo.]]</p><div class="body"></div></div>
+{{M:encode}}
+{{Q:encode}}
+</section>
+
+<section id="trees">
+<h2>Decision trees and information gain</h2>
+<p>[[A tree picks the split that makes the child nodes purest. Entropy measures how mixed a node is: 0 when pure, 1 for two classes in equal halves. ~~ Tree wo split chunta hai jisse child nodes sabse saaf hon. Entropy node ki milawat naapti hai: saaf node par 0, do classes aadhi-aadhi par 1.]]</p>
+<div class="key">$$H=-\sum_k p_k\log_2 p_k,\qquad \text{gain}=H_{\text{parent}}-\sum_c\frac{n_c}{n}H_c$$</div>
+<p>[[If a split sends all of class A to one side and all of class B to the other, both children have entropy 0 and the gain equals the parent entropy. ~~ Split saari class A ek taraf aur saari class B doosri taraf bhej de to dono children ki entropy 0 aur gain parent ki entropy ke barabar.]]</p>
+{{Q:gain}}
+</section>
+
+<section id="overfit">
+<h2>Overfitting and regularisation</h2>
+<p>[[A model overfits when training loss keeps falling but validation loss turns upward. It has high variance. A model that does badly on both has high bias. ~~ Training loss girti rahe aur validation loss upar mudne lage to model overfit kar raha hai: high variance. Dono par kharab ho to high bias.]]</p>
+<div class="ex ana"><h4>[[Comparison: two students ~~ Misaal: do students]]</h4><p>[[One memorises last year's paper word for word and fails on new questions: variance. The other learns one rule and uses it everywhere: bias. ~~ Ek pichhle saal ka paper ratta maarta hai aur naye sawaal par fail: variance. Doosra ek hi rule har jagah lagata hai: bias.]]</p></div>
+<p>[[Cures for overfitting: more real data, early stopping, a smaller model, and regularisation. Ridge (L2) shrinks all weights. Lasso (L1) can make some exactly zero, so it selects features. Copying the same rows again adds no information. ~~ Overfitting ka ilaaj: zyada asli data, early stopping, chhota model, regularisation. Ridge (L2) saare weights chhote karta hai. Lasso (L1) kuch ko bilkul zero kar sakta hai, yaani features chunta hai. Same rows dobara copy karne se nayi jaankari nahi aati.]]</p>
+{{Q:overfit}}
+{{M:overfit}}
+</section>
+
+<section id="tuning">
+<h2>Cross-validation and grid search</h2>
+<p>[[GridSearchCV tries every combination in the parameter grid, each with k-fold cross-validation, and keeps the best mean score. ~~ GridSearchCV grid ke har combination ko k-fold cross-validation se try karta hai aur best mean score wala rakhta hai.]]</p>
+<div class="key">$$\text{fits}=\Big(\prod_{\text{parameters}}\text{number of values}\Big)\times k\;(+1\text{ refit})$$</div>
+<p>[[The winner depends on the scoring metric. It is the best among the values you listed, not the best possible. Change scoring from accuracy to recall and a different model may win. ~~ Jeetne wala scoring metric par nirbhar hai. Wo sirf tumhari di hui values mein best hai, duniya mein best nahi. accuracy ki jagah recall do to koi aur model jeet sakta hai.]]</p>
+<pre>GridSearchCV(clf, {"C": [0.1, 1, 10], "penalty": ["l1", "l2"]},
+             cv=5, scoring="f1")</pre>
+{{Q:grid}}
+</section>
+
+<section id="cluster">
+<h2>Clustering</h2>
+<p>[[Clustering groups points without labels. KMeans picks k centres, gives each point to the nearest centre, moves each centre to the mean of its points, and repeats. It is sensitive to the scale of the features, so scale first. ~~ Clustering bina label ke points ke group banata hai. KMeans k centres chunta hai, har point ko paas wale centre ko deta hai, centre ko apne points ke mean par le jaata hai, aur dohraata hai. Features ke scale se farak padta hai, isliye pehle scale karo.]]</p>
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[precision and recall from a table, overfitting and regularisation, then log loss, encoding, information gain and grid search ~~ table se precision aur recall, overfitting aur regularisation, phir log loss, encoding, information gain aur grid search]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

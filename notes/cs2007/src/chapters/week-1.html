@@ -1,0 +1,61 @@
+<!-- Own text and examples. -->
+<section id="paradigm">
+<h2>[[Learning paradigms ~~ Learning paradigms]]</h2>
+<p>[[Supervised learning learns from examples with answers. Unsupervised learning finds structure in data without answers. Sequential learning, such as online or reinforcement learning, sees data one step at a time and reacts. ~~ Supervised learning jawab wale examples se seekhta hai. Unsupervised bina jawab ke data mein dhaancha dhoondta hai. Sequential learning, jaise online ya reinforcement, data ek ek step dekhta aur jawab deta hai.]]</p>
+<p>[[This course starts with the unsupervised side: how to represent data well. ~~ Ye course unsupervised taraf se shuru hota hai: data ko achhe se kaise darshayein.]]</p>
+{{M:para}}
+</section>
+
+<section id="representation">
+<h2>[[Representation learning ~~ Representation learning]]</h2>
+<p>[[Suppose all points lie close to one line through the origin. Then each point can be stored as one number, its coefficient along a unit vector $w$, called the representative. ~~ Maan lo saare points origin se jaane wali ek line ke paas hain. Tab har point ko ek number, unit vector $w$ par uska coefficient, se rakh sakte hain. $w$ representative kehlata hai.]]</p>
+<div class="key">$$\text{proxy of }x_i=(x_i^Tw)\,w,\qquad \text{residue}=x_i-(x_i^Tw)\,w$$</div>
+<p>[[We can repeat on the residues to get a second direction, at a right angle to the first. If the residues become zero after $k$ rounds, the data lived in a $k$ dimensional subspace. Storage then drops from $nd$ numbers to $dk+nk$. ~~ Residues par yahi dohrao to doosri disha milti hai, pehli se samkon par. $k$ round ke baad residues zero ho jayein to data $k$ dimension ke subspace mein tha. Storage $nd$ se ghatkar $dk+nk$.]]</p>
+<div class="ex ana"><h4>[[Comparison: an address in a lane ~~ Misaal: gali ka pata]]</h4><p>[[On a straight lane you do not need latitude and longitude for every house. The lane once, then one house number each. ~~ Seedhi gali mein har ghar ke liye latitude aur longitude nahi chahiye. Gali ek baar, phir har ghar ka ek number.]]</p></div>
+{{Q:rep}}
+{{M:rep}}
+</section>
+
+<section id="covariance">
+<h2>[[Centre the data ~~ Data ko centre karo]]</h2>
+<p>[[A line through the origin is a poor fit if the cloud sits far away. So first subtract the mean, then form the covariance matrix. ~~ Baadal origin se door ho to origin wali line bekaar. Isliye pehle mean ghatao, phir covariance matrix banao.]]</p>
+<div class="key">$$x_i\leftarrow x_i-\bar x,\qquad C=\frac1n\sum_{i=1}^nx_ix_i^T=\frac1nXX^T$$</div>
+<p>[[Here $X$ is $d\times n$, one point per column. $C$ is $d\times d$, symmetric and positive semidefinite. ~~ Yahan $X$, $d\times n$ hai, har column ek point. $C$, $d\times d$, symmetric aur positive semidefinite.]]</p>
+{{M:cov}}
+</section>
+
+<section id="pca">
+<h2>[[Principal components ~~ Principal components]]</h2>
+<p>[[The best unit direction maximises $w^TCw$. The answer is the eigenvector of $C$ with the largest eigenvalue. The next best, at right angles, is the eigenvector with the second largest, and so on. ~~ Sabse achhi unit disha $w^TCw$ ko sabse bada karti hai. Jawab $C$ ka sabse bade eigenvalue wala eigenvector hai. Agli, samkon par, doosre sabse bade wala, aur aise hi.]]</p>
+<div class="key">$$Cw_k=\lambda_kw_k,\qquad \lambda_1\ge\lambda_2\ge\dots\ge0$$</div>
+<p>[[Each eigenvalue is the variance of the data along its component. ~~ Har eigenvalue us component par data ka variance hai.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[Centred points $(2,2),(-2,-2),(1,-1),(-1,1)$. $C$ has rows $(2.5,1.5)$ and $(1.5,2.5)$, eigenvalues 4 and 1, and the first component is $(1,1)/\sqrt2$. ~~ Centred points $(2,2),(-2,-2),(1,-1),(-1,1)$. $C$ ki rows $(2.5,1.5)$, $(1.5,2.5)$, eigenvalues 4 aur 1, pehla component $(1,1)/\sqrt2$.]]</p></div>
+<div class="demo" id="d-rep"><h4>[[Choose a representative line ~~ Representative line chuno]]</h4><p class="hint">[[Turn the line and watch the total squared residue. ~~ Line ghumao aur kul squared residue dekho.]]</p><div class="body"></div></div>
+{{Q:pca}}
+{{M:pca}}
+</section>
+
+<section id="variance">
+<h2>[[Variance explained and error ~~ Samjhaya variance aur error]]</h2>
+<p>[[For centred data, projected variance plus average squared residue is constant and equals the sum of all eigenvalues. Maximising one is minimising the other. ~~ Centred data mein projected variance aur average squared residue ka jod constant hai, saare eigenvalues ke jod ke barabar. Ek badhana doosra ghatana hai.]]</p>
+<div class="key">$$\text{error with }k\text{ components}=\sum_{j>k}\lambda_j,\qquad \text{explained}=\frac{\sum_{j\le k}\lambda_j}{\sum_j\lambda_j}$$</div>
+<p>[[A common choice is the smallest $k$ that explains at least 95 percent. ~~ Aam chunaav: sabse chhota $k$ jo kam se kam 95 percent samjhaye.]]</p>
+<div class="demo" id="d-evr"><h4>[[Variance explained ~~ Samjhaya variance]]</h4><p class="hint">[[Set the eigenvalues and the target. ~~ Eigenvalues aur target set karo.]]</p><div class="body"></div></div>
+{{Q:var}}
+{{M:var}}
+</section>
+
+<section id="cheat">
+<h2>[[Cheat sheet ~~ Cheat sheet]]</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>[[Self-check ~~ Khud ko parkho]]</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[projected variance and reconstruction error, then principal components from the covariance matrix. ~~ projected variance aur reconstruction error, phir covariance matrix se principal components.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">[[Start again with new numbers ~~ Naye numbers se phir shuru]]</button></div>
+</div>
+</section>

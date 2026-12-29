@@ -1,0 +1,38 @@
+<!-- Own text and examples. -->
+<section id="tts">
+<h2>[[Text to speech ~~ Text to speech]]</h2>
+<p>[[A TTS system turns text into phonemes, predicts a mel spectrogram, and a vocoder turns that into a waveform. Autoregressive models such as Tacotron produce frames one by one: natural, but slow and able to skip or repeat. Non autoregressive models such as FastSpeech predict each phoneme's duration and then all frames at once: fast and stable. ~~ TTS text ko phonemes banata, mel spectrogram batata, aur vocoder use waveform banata hai. Tacotron jaise autoregressive model frame ek ek karke: natural, par dheeme aur chhoot ya dohraav sambhav. FastSpeech jaise non autoregressive model har phoneme ki duration bata kar saare frame ek saath: tez aur sthir.]]</p>
+<p>[[To check a TTS to ASR loop, compare the recovered text with the original by word error rate. ~~ TTS se ASR loop jaanchne ko wapas aaya text asli se word error rate se milao.]]</p>
+<div class="key">$$\mathrm{WER}=\frac{S+D+I}{N}$$</div>
+<p>[[S, D and I are substitutions, deletions and insertions; N is the number of words in the reference. It can exceed 1. ~~ S, D, I badle, chhoote aur jude shabd; N reference ke shabd. Ye 1 se bada ho sakta hai.]]</p>
+{{M:wer}}
+</section>
+<section id="verify">
+<h2>[[Speaker verification ~~ Speaker verification]]</h2>
+<p>[[Verification asks whether two recordings are the same person; identification picks who among many. A network maps an utterance to a fixed size speaker embedding (such as x-vectors, trained to classify speakers). Trials are scored by cosine similarity or PLDA against a threshold. ~~ Verification poochta hai ki do recording ek hi insaan ki hain; identification kai mein se kaun. Network utterance ko fixed size speaker embedding banata hai (jaise x-vector, speakers classify karke train). Trial cosine similarity ya PLDA se threshold ke saamne score hote hain.]]</p>
+<div class="key">$$\cos(a,b)=\frac{a\cdot b}{\lVert a\rVert\,\lVert b\rVert}$$</div>
+<p>[[A low threshold lets impostors in (false accepts); a high one locks the owner out (false rejects). The equal error rate (EER) is where the two rates match. Two speakers with identical accents and words are hardest for verification, since only voice traits differ. ~~ Neeche threshold se nakli andar (false accept); ooncha asli ko bahar (false reject). Jahan dono rate barabar, wahi equal error rate (EER). Ek jaise accent aur shabd wale do speaker verification ke liye sabse mushkil, sirf awaaz ke gun alag.]]</p>
+<div class="ex ana"><h4>[[Comparison: a watchman ~~ Misaal: chowkidar]]</h4><p>[[A strict watchman stops residents too; a relaxed one lets strangers through. ~~ Sakht chowkidar niwasiyon ko bhi rokta; dheela ajnabi ko jaane deta.]]</p></div>
+<div class="demo" id="d-eer"><h4>[[Move the threshold ~~ Threshold khiskao]]</h4><p class="hint">[[Ten genuine and ten impostor scores. Find where the two error rates meet. ~~ Das asli aur das nakli score. Jahan dono error rate milein, dhoondho.]]</p><div class="body"></div></div>
+{{Q:thr}}
+{{M:eer}}
+</section>
+<section id="diar">
+<h2>[[Speaker diarization ~~ Speaker diarization]]</h2>
+<p>[[Diarization answers who spoke when. The classic pipeline: find speech, cut it into short segments, embed each and cluster them. It struggles with overlapping speech. End to end models output an activity track per speaker; since the speaker order is arbitrary, the loss tries every ordering of the labels and keeps the smallest (permutation invariant training). ~~ Diarization batata hai kaun kab bola. Purana tareeka: speech dhoondho, chhote tukde karo, har ek ka embedding lekar cluster karo. Ek saath bolne par dikkat. End to end model har speaker ka activity track dete hain; speaker ka kram manmaana hai, to loss labels ke har kram ko aazma kar sabse chhota rakhta hai (permutation invariant training).]]</p>
+<div class="demo" id="d-pit"><h4>[[Permutation invariant loss ~~ Permutation invariant loss]]</h4><p class="hint">[[Choose what the model predicted and see both orderings scored. ~~ Model ka output chuno aur dono kram ka score dekho.]]</p><div class="body"></div></div>
+{{M:pit}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: which system is hurt when two speakers sound alike, how to measure a TTS and ASR loop, verification scoring, the permutation invariant loss in diarization. ~~ Zyada poocha jata hai: milti awaaz se kaunsa system pareshaan, TTS ASR loop kaise naapein, verification scoring, diarization ka permutation invariant loss.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

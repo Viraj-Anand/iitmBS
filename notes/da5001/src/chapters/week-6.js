@@ -1,0 +1,4 @@
+(()=>{
+  calc('d-push',[['rows in big table (thousands)',100,1000,100,500],['rows in other table (thousands)',10,200,10,50],['filter keeps percent',1,100,1,10]],([n,m,p])=>{const k=Math.round(n*p/100);return{head:['plan','rows entering the join (thousands)'],rows:[['join, then filter',n+m],['filter, then join',k+m]],note:L(`Filtering first sends ${n-k} thousand fewer rows into the join.`,`Pehle filter karne se join mein ${n-k} hazaar rows kam jaati hain.`)}});
+  calc('d-join',[['rows m (thousands)',1,100,1,10],['rows n (thousands)',10,1000,10,100]],([m,n])=>{const M=m*1000,N=n*1000,f=x=>x.toExponential(2);return{head:['join','rough operations'],rows:[['nested loop',f(M*N)],['sort-merge',f(M*Math.log2(M)+N*Math.log2(N))],['hash',f(M+N)]],note:L('Hash and sort-merge grow far more slowly than comparing every pair.','Hash aur sort-merge har jodi compare karne se bahut dheere badhte hain.')}});
+})();

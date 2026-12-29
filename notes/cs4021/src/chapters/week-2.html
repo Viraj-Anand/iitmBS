@@ -1,0 +1,33 @@
+<!-- Own text and examples. -->
+<section id="mat">
+<h2>[[Matroids ~~ Matroids]]</h2>
+<p>[[A <b>matroid</b> is a finite universe U with a family of <b>independent</b> subsets such that: the empty set is independent; every subset of an independent set is independent (<b>hereditary</b>); and if A and B are independent with A smaller than B, some element of B not in A can be added to A keeping it independent (<b>exchange</b>). ~~ <b>Matroid</b> ek finite universe U aur <b>independent</b> subsets ka parivaar: khaali set independent; independent set ka har subset bhi (<b>hereditary</b>); A, B independent aur A chhota ho to B ka koi element A mein jod sakte (<b>exchange</b>).]]</p>
+<p>[[A maximal independent set is a <b>basis</b>, and all bases have the same size (the <b>rank</b>). A <b>circuit</b> is a minimal dependent set. ~~ Maximal independent set <b>basis</b>; sab basis ka size barabar (<b>rank</b>). <b>Circuit</b> sabse chhota dependent set.]]</p>
+<p>[[Examples: <b>uniform</b> matroid (sets of size at most k), <b>linear</b> matroid (linearly independent vectors), <b>graphic</b> matroid (edge sets without a cycle; bases are spanning forests, circuits are cycles) and <b>partition</b> matroid (at most a fixed number from each block). Matchings of a graph, as edge sets, do <b>not</b> form a matroid. ~~ Udaharan: <b>uniform</b> (size k tak), <b>linear</b> (vectors), <b>graphic</b> (bina cycle edge sets; basis spanning forest, circuit cycle), <b>partition</b> (har block se seemit). Graph ki matchings matroid <b>nahi</b> banati.]]</p>
+{{Q:matching}}
+<div class="demo" id="d-mat"><h4>[[Matroid or not? ~~ Matroid hai ya nahi?]]</h4><p class="hint">[[Sort each family. ~~ Har parivaar chhaanto.]]</p><div class="body"></div></div>
+{{M:mat}}
+</section>
+
+<section id="greedy">
+<h2>[[Greedy on matroids ~~ Matroid par greedy]]</h2>
+<p>[[To find a maximum weight independent set, sort elements by weight from heavy to light and add each if the set stays independent. This greedy is optimal for every weight function <b>exactly</b> when the family is a matroid (given hereditary). Kruskal's spanning tree is this on the graphic matroid. ~~ Sabse zyada weight ka independent set: weight ke ghatte kram mein, independent rahe to jodo. Har weight ke liye greedy optimal <b>tabhi</b> jab parivaar matroid ho (hereditary maan kar). Kruskal yahi graphic matroid par hai.]]</p>
+<p>[[<b>Unit task scheduling with deadlines and penalties</b>: a set of tasks is independent if all can finish on time, checked by: for each t, the number with deadline at most t is at most t. Take tasks in decreasing penalty while independent; append the rest at the end. ~~ <b>Unit task scheduling</b> (deadline, penalty): tasks ka set independent agar sab time par ho sakein: har t ke liye deadline t tak wale tasks zyada se zyada t. Penalty ke ghatte kram mein lo; baaki aakhir mein.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Solved example]]</h4><p>[[Tasks (deadline, penalty): a(1,30), b(2,60), c(2,40), d(1,20). Take b, then c (two tasks by time 2: fine), skip a and d. Penalty paid = 30 + 20 = 50. ~~ b, phir c lo; a aur d chhoote. Penalty 50.]]</p></div>
+{{M:greedy}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[circuits and independence, whether a given set system is a matroid, and task scheduling with deadlines. ~~ circuit aur independence, set system matroid hai ya nahi, aur deadline wali task scheduling.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

@@ -1,0 +1,8 @@
+/* top of the page: walk through the stages of one job of this course */
+(()=>{const box=$('#net2');if(!box)return;
+  const J=[["GAN", "GAN", [["Draw random noise z", "Random noise z lo"], ["The generator turns it into a sample", "Generator use sample banata hai"], ["The discriminator judges real against fake", "Discriminator asli-nakli parakhta hai"], ["Both update in turn", "Dono baari baari update"]]], ["VAE", "VAE", [["The encoder maps x to a distribution over z", "Encoder x ko z ki distribution banata hai"], ["Sample z with mean plus noise", "mean aur noise se z lo"], ["The decoder rebuilds x", "Decoder x dobara banata hai"], ["Maximise the ELBO", "ELBO maximize karo"]]], ["Diffusion", "Diffusion", [["Add noise to data step by step", "Data mein step-step noise milao"], ["A network learns to predict the noise", "Network noise predict karna seekhta hai"], ["Start from pure noise", "Khaalis noise se shuru"], ["Remove a little noise many times", "Kai baar thoda-thoda noise hatao"]]]];
+  let k=0,i=0;const list=el('ol'),m=say(),ctl=el('div',{class:'dctl'});
+  function draw(){const s=J[k][2];list.replaceChildren(...s.map((x,n)=>el('li',{style:n<=i?'font-weight:600':'opacity:.4',text:L(x[0],x[1])})));
+    m.textContent=L(`Stage ${i+1} of ${s.length}.`,`Stage ${i+1}, kul ${s.length}.`);
+    ctl.replaceChildren(el('div',{class:'seg',role:'group','aria-label':'Example'},...J.map((x,n)=>{const b=btn(L(x[0],x[1]),()=>{k=n;i=0;draw()},'');b.setAttribute('aria-pressed',n===k);return b})),btn(L('Next stage','Agla stage'),()=>{i=(i+1)%s.length;draw()}))}
+  box.append(ctl,list,m);onLang(draw)})();

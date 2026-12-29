@@ -1,0 +1,32 @@
+<!-- Own text and examples. -->
+<section id="greedy">
+<h2>[[Greedy and exchange arguments ~~ Greedy aur exchange argument]]</h2>
+<p>[[A <b>greedy</b> algorithm makes one irrevocable best looking choice at a time. It is correct only if proved, usually by an <b>exchange argument</b> (turn any optimal solution into the greedy one without making it worse) or by showing greedy <b>stays ahead</b>. ~~ <b>Greedy</b> har baar ek pakka, sabse achha dikhta chunaav karta. Sahi tabhi jab saabit ho: <b>exchange argument</b> (kisi optimal hal ko bina bigaade greedy jaisa banao) ya <b>greedy aage rehta</b>.]]</p>
+<p>[[<b>Interval scheduling</b> (most non overlapping jobs): sort by <b>finish time</b> and take each job that fits. Choosing the earliest start or the shortest job fails. <b>File storage</b> on a tape: to minimise average retrieval time store files in increasing length; with access frequencies, in increasing length divided by frequency. ~~ <b>Interval scheduling</b> (zyada se zyada bina takraav jobs): <b>finish time</b> se sort, jo fit ho lo. Sabse pehla start ya sabse chhota galat. <b>Tape</b> par files: average time kam karne ko chhoti pehle; frequency ho to length/frequency badhte kram mein.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Solved example]]</h4><p>[[Jobs (1,4), (3,5), (0,6), (5,7), (8,11), (6,10). By finish: (1,4) take, (3,5) skip, (0,6) skip, (5,7) take, (6,10) skip, (8,11) take. Three jobs. ~~ Finish ke kram mein (1,4), (5,7), (8,11): teen jobs.]]</p></div>
+<div class="demo" id="d-int"><h4>[[Pick the jobs ~~ Jobs chuno]]</h4><p class="hint">[[Step through earliest finish first. ~~ Earliest finish first ko kadam se dekho.]]</p><div class="body"></div></div>
+{{M:greedy}}
+</section>
+
+<section id="stable">
+<h2>[[Stable matching ~~ Stable matching]]</h2>
+<p>[[There are n proposers and n receivers, each with a full ranking of the other side. A matching is <b>stable</b> if there is no <b>blocking pair</b>: two people who each prefer the other over their current partner. <b>Gale Shapley</b>: every free proposer proposes to the best one not yet tried; a receiver holds the best offer so far and rejects the rest. It ends within n^2 proposals and always gives a stable matching. ~~ n proposers, n receivers, sabki poori ranking. Matching <b>stable</b> hai agar <b>blocking pair</b> nahi: do log jo apne partner se zyada ek doosre ko chahte. <b>Gale Shapley</b>: har free proposer agle best ko propose; receiver ab tak ka best rakhta, baaki mana. n^2 proposals ke andar khatam, hamesha stable.]]</p>
+<p>[[The result is <b>proposer optimal</b>: each proposer gets the best partner possible in any stable matching, and each receiver the worst. The order in which free proposers act does not change the result. ~~ Natija <b>proposer optimal</b>: har proposer ko sabhi stable matchings mein sambhav sabse achha, receiver ko sabse kharab. Kaun pehle propose kare, isse natija nahi badalta.]]</p>
+{{Q:block}}
+{{M:stable}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[whether a given matching is stable, naming a blocking pair, and running greedy on job data. ~~ di gayi matching stable hai ya nahi, blocking pair batana, aur job data par greedy chalana.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

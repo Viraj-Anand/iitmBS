@@ -1,0 +1,7 @@
+panel("d-credit",[["c","score cut-off",0,4,1,1]],({c})=>{const band=[[400,.20],[500,.12],[600,.07],[500,.04],[300,.02]];let n=0,d=0;band.forEach((b,i)=>{if(i>=c){n+=b[0];d+=b[0]*b[1]}});const gain=(n-d)*600-d*8000;
+ return[[kitTable([L("measure","maap"),L("value","value")],[[L("approved","approve"),n],[L("expected defaults","expected default"),fx(d,0)],[L("default rate %","default rate %"),fx(d/n*100,1)],[L("expected profit Rs","expected profit Rs"),fx(gain,0)]])],"Each good loan earns Rs 600 and each default loses Rs 8000 here. The best cut-off is not the one with the fewest defaults.","Yahan har achha loan Rs 600 kamata aur har default Rs 8000 khota hai. Sabse achha cut-off wo nahi jismein default sabse kam."]});
+sorter("d-nudge",[["Default","Default"],["Social proof","Social proof"],["Loss framing","Loss framing"],["Anchoring","Anchoring"]],[
+ ["Nine of ten users in your city pay before the due date","Aapke shehar ke 10 mein 9 users due date se pehle dete hain",1,"it points to what others do.","ye doosron ka vyavahaar dikhata hai."],
+ ["Pay today or your cashback expires","Aaj chukao warna cashback khatam",2,"the message stresses what you lose.","zor kho-ne par hai."],
+ ["Full payment is pre-selected on the bill screen","Bill screen par poora payment pehle se chuna hai",0,"doing nothing gives this choice.","kuch na karo to yahi chunaav."],
+ ["Was Rs 999, now Rs 499","Pehle Rs 999, ab Rs 499",3,"the first number sets the yardstick.","pehla number paimana ban jaata hai."]]);

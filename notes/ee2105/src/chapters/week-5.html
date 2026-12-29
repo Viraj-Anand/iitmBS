@@ -1,0 +1,34 @@
+<!-- Own text and examples. -->
+<section id="faults">
+<h2>[[Functional fault models ~~ Functional fault model]]</h2>
+<p>[[Stuck-at (a cell holds 0 or 1), transition (cannot make 0 to 1 or 1 to 0), coupling (writing one cell changes another), and address decoder faults (wrong cell or no cell chosen). Neighbourhood pattern sensitive faults depend on surrounding cells. ~~ Stuck-at, transition, coupling (ek cell likhne se doosra badle), address decoder fault (galat ya koi cell nahi). Pattern sensitive fault aas paas ke cells par depend.]]</p>
+<div class="ex ana"><h4>[[Comparison: Hostel pigeonholes ~~ Misaal: Hostel ke khaane]]</h4><p>[[A jammed slot, two slots that share a wall that leaks, or a wrong label on a slot. ~~ Atka khaana, leak wali deewar wale do khaane, ya galat label.]]</p></div>
+{{Q:couple}}
+{{M:faults}}
+</section>
+<section id="march">
+<h2>[[March tests ~~ March test]]</h2>
+<p>[[A March test visits every address in order and applies reads and writes. MATS+ is: any order write 0; up (read 0, write 1); down (read 1, write 0). March C- has 10n operations and also finds unlinked coupling faults. Time grows linearly with size, unlike older n squared patterns. ~~ March test har address par order se read/write. MATS+: w0; up (r0,w1); down (r1,w0). March C- 10n operations, coupling faults bhi. Time size ke saath linear, purane n^2 pattern se behtar.]]</p>
+<div class="demo" id="d-march"><h4>[[Run MATS+ on 8 cells ~~ 8 cells par MATS+]]</h4><p class="hint">[[Inject a stuck cell and see it caught. ~~ Atka cell daalo aur pakadte dekho.]]</p><div class="body"></div></div>
+{{Q:ops}}
+{{M:march}}
+</section>
+<section id="mbist">
+<h2>[[Memory BIST and repair ~~ Memory BIST aur repair]]</h2>
+<p>[[Memory BIST has an address counter, data generator, comparator and controller on chip. Repair uses spare rows and columns; built-in self repair records failing addresses and remaps them, raising yield. ~~ MBIST mein address counter, data generator, comparator, controller. Repair spare rows/columns se; BISR kharab address yaad karke remap karta, yield badhta.]]</p>
+<div class="demo" id="d-rep"><h4>[[Can spares fix it? ~~ Spare se theek hoga?]]</h4><p class="hint">[[Faulty cells against spare rows and columns. ~~ Kharab cells aur spare rows/columns.]]</p><div class="body"></div></div>
+{{M:mbist}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[No past papers; the questions follow the syllabus: operation counts, test time and fault types. ~~ Purane paper nahi; operation count, test time aur fault types par sawaal.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

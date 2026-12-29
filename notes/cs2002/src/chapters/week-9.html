@@ -1,0 +1,58 @@
+<section id="memo">
+<h2>[[Inductive definitions, memoisation and DP ~~ Inductive definition, memoisation aur DP]]</h2>
+<p>[[Many problems are defined through smaller ones, as $fib(n)=fib(n-1)+fib(n-2)$. Plain recursion solves the same subproblem again and again. <b>Memoisation</b> writes each answer in a notebook and looks there first. <b>Dynamic programming</b> fills the notebook in an order where every needed entry is already there. The dependencies must form a DAG. ~~ Kai problems chhoti problems se define hoti hain, jaise $fib(n)=fib(n-1)+fib(n-2)$. Seedha recursion wahi subproblem baar baar hal karta hai. <b>Memoisation</b> har jawab copy mein likhta hai aur pehle wahan dekhta hai. <b>Dynamic programming</b> copy aise kram mein bharta hai ki zaroori entry pehle se ho. Dependencies DAG honi chahiye.]]</p>
+<pre><code>def fib(n, memo={}):
+    if n in memo:
+        return memo[n]
+    memo[n] = n if n &lt;= 1 else fib(n-1) + fib(n-2)
+    return memo[n]</code></pre>
+<p>[[Cost = number of different subproblems × work per subproblem. ~~ Cost = alag subproblems ki ginti × har subproblem ka kaam.]]</p>
+{{M:dp}}
+{{Q:memoq}}
+</section>
+
+<section id="grid">
+<h2>[[Grid paths ~~ Grid paths]]</h2>
+<p>[[Count routes from (0,0) to (m,n) moving only right or up, like walking city blocks. Without blocks the answer is $\binom{m+n}{m}$. With blocked crossings, use $P(i,j)=P(i-1,j)+P(i,j-1)$, and 0 at a blocked point. Cost $O(mn)$. ~~ (0,0) se (m,n) tak sirf right ya up chal kar raaste gino, shehar ke blocks jaisa. Bina rukawat jawab $\binom{m+n}{m}$. Rukawat ho to $P(i,j)=P(i-1,j)+P(i,j-1)$, band point par 0. Cost $O(mn)$.]]</p>
+<div class="demo" id="d-grid"><h4>[[Count paths around holes ~~ Holes ke aas paas raaste gino]]</h4><div class="body"></div></div>
+{{M:grid}}
+{{Q:gridq}}
+</section>
+
+<section id="subseq">
+<h2>[[Common subwords and subsequences ~~ Common subword aur subsequence]]</h2>
+<p>[[A <b>subword</b> is a block of neighbouring letters. A <b>subsequence</b> may skip letters but keeps the order. "sec" is a subsequence of "secret" and also a subword; "srt" is only a subsequence. ~~ <b>Subword</b> lagataar akshar hain. <b>Subsequence</b> akshar chhod sakti hai par kram wahi. "secret" mein "sec" subword bhi hai aur subsequence bhi; "srt" sirf subsequence.]]</p>
+<p>[[Longest common <b>subword</b> starting at i and j: if $a_i=b_j$ it is $1+W(i+1,j+1)$, else 0; answer is the largest entry. Longest common <b>subsequence</b>: if $a_i=b_j$ it is $1+L(i+1,j+1)$, else $\max(L(i+1,j), L(i,j+1))$. Both cost $O(mn)$. ~~ i, j se shuru longest common <b>subword</b>: $a_i=b_j$ to $1+W(i+1,j+1)$, warna 0; jawab sabse badi entry. Longest common <b>subsequence</b>: $a_i=b_j$ to $1+L(i+1,j+1)$, warna $\max(L(i+1,j), L(i,j+1))$. Dono $O(mn)$.]]</p>
+{{M:lcs}}
+{{Q:lcsq}}
+</section>
+
+<section id="edit">
+<h2>Edit distance</h2>
+<p>[[The fewest single letter <b>inserts, deletes and replacements</b> that turn one word into another, as a spell checker does. If the first letters match, move on at no cost. Otherwise $1+\min$ of the three choices: replace (both move), delete (first moves), insert (second moves). The border row and column are the remaining lengths. ~~ Ek word ko doosre mein badalne ke liye kam se kam single letter <b>insert, delete, replace</b>, spell checker jaisa. Pehle akshar milein to bina kharch aage. Warna teen mein se $1+\min$: replace (dono aage), delete (pehla aage), insert (doosra aage). Border row aur column bache hue length hain.]]</p>
+<div class="demo" id="d-dp"><h4>[[Fill the table ~~ Table bharo]]</h4><div class="body"></div></div>
+{{M:edit}}
+{{Q:editq}}
+</section>
+
+<section id="chain">
+<h2>[[Matrix chain multiplication ~~ Matrix chain multiplication]]</h2>
+<p>[[Multiplying a $p\times q$ by a $q\times r$ matrix costs $pqr$. Matrix multiplication is associative, so brackets do not change the answer but change the cost hugely. Try every place for the <b>last</b> multiplication: $C(i,j)=\min_k\,[C(i,k)+C(k+1,j)+r_i c_k c_j]$. There are $O(n^2)$ subproblems and $O(n)$ choices each, so $O(n^3)$. ~~ $p\times q$ ko $q\times r$ se guna karne ki cost $pqr$. Matrix guna associative hai, to brackets jawab nahi, cost bahut badalte hain. <b>Aakhri</b> guna kahan ho, har jagah try karo: $C(i,j)=\min_k\,[C(i,k)+C(k+1,j)+r_i c_k c_j]$. $O(n^2)$ subproblems, har ek $O(n)$ choice, to $O(n^3)$.]]</p>
+{{M:chain}}
+{{Q:chainq}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: subsequences, subwords and edit distance, then grid paths and matrix chains. ~~ Aksar: subsequence, subword aur edit distance, phir grid paths aur matrix chain.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+<p class="pyq"><a href="../../../practice/session/?paper=week-cs2002-9">[[Practise the past questions of week 9 ~~ Week 9 ke past questions karo]]</a></p>
+</section>

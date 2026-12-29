@@ -1,0 +1,4 @@
+(()=>{
+  calc('d-attn',[['score on token 1',-3,3,.5,1,1],['score on token 2',-3,3,.5,0,1],['score on token 3 (itself)',-3,3,.5,2,1],['score on token 4 (future)',-3,3,.5,3,1]],s=>{const e=s.slice(0,3).map(Math.exp),t=e[0]+e[1]+e[2];return{head:['token','masked score','weight'],rows:s.map((v,i)=>[i+1,i<3?fx(v,1):'-inf',i<3?fx(e[i]/t,3):'0']),note:L('However large the future score is, its weight stays 0.','Future score kitna bhi bada ho, weight 0 hi.')}});
+  calc('d-param',[['model width d',64,1024,64,512],['heads h',1,16,1,8]],([d,h])=>d%h?{note:L('d must be divisible by h.','d, h se divide hona chahiye.')}:{head:['quantity','value'],rows:[['width per head',d/h],['W_Q, W_K, W_V without bias',3*d*d],['W_O without bias',d*d],['total',4*d*d]],note:L('Changing the number of heads does not change the total.','Heads badalne se total nahi badalta.')});
+})();

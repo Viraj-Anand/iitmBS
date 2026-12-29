@@ -1,0 +1,41 @@
+<!-- Own text and examples. -->
+<section id="files">
+<h2>[[Working with files ~~ Files ke saath kaam]]</h2>
+<p>[[File functions and modes are the most asked topic of the week. <code>FILE *f = fopen(name, mode);</code> opens a file and returns <code>NULL</code> if it fails. <code>fclose(f)</code> finishes the work and writes out what is still buffered. ~~ File functions aur modes is week ka sabse zyada poochha jaane wala topic hai. <code>FILE *f = fopen(name, mode);</code> file kholta hai aur fail hone par <code>NULL</code> deta hai. <code>fclose(f)</code> kaam khatam karta hai aur buffer mein bacha data likh deta hai.]]</p>
+<ul>
+<li>[[<code>"r"</code>: read; the file must exist. ~~ <code>"r"</code>: padhna; file honi chahiye.]]</li>
+<li>[[<code>"w"</code>: write; creates the file or <b>erases</b> its old content. ~~ <code>"w"</code>: likhna; file banata hai ya purana content <b>mita</b> deta hai.]]</li>
+<li>[[<code>"a"</code>: append; every write goes to the end. ~~ <code>"a"</code>: append; har write ant mein jaata hai.]]</li>
+<li>[[<code>"r+"</code>: read and write, keeps the content, file must exist. <code>"w+"</code>: read and write, erases. <code>"a+"</code>: read and append. ~~ <code>"r+"</code>: padho-likho, content bachta hai, file honi chahiye. <code>"w+"</code>: padho-likho, mita deta hai. <code>"a+"</code>: padho aur append.]]</li>
+</ul>
+<p>[[Add <code>b</code>, as in <code>"rb"</code>, for <b>binary</b> mode. Text mode may translate line endings; binary mode copies the bytes as they are. ~~ <b>Binary</b> mode ke liye <code>b</code> jodo, jaise <code>"rb"</code>. Text mode line endings badal sakta hai; binary mode bytes jaise ke taise rakhta hai.]]</p>
+<p>[[To write: <code>fprintf</code>, <code>fputs</code>, <code>fputc</code>, <code>fwrite</code>. To read: <code>fscanf</code>, <code>fgets</code>, <code>fgetc</code>, <code>fread</code>. <code>fseek</code> moves the position and <code>ftell</code> reports it. <code>fgetc</code> returns <code>EOF</code> at the end, so store its result in an <code>int</code>. ~~ Likhne ke liye: <code>fprintf</code>, <code>fputs</code>, <code>fputc</code>, <code>fwrite</code>. Padhne ke liye: <code>fscanf</code>, <code>fgets</code>, <code>fgetc</code>, <code>fread</code>. <code>fseek</code> position badalta hai aur <code>ftell</code> batata hai. <code>fgetc</code> ant par <code>EOF</code> deta hai, isliye result <code>int</code> mein rakho.]]</p>
+<div class="demo" id="d-file"><h4>[[Open, write, close ~~ Kholo, likho, band karo]]</h4><p class="hint">[[Choose a mode and see what the file holds afterwards. ~~ Mode chuno aur dekho baad mein file mein kya hai.]]</p><div class="body"></div></div>
+{{Q:mode}}
+{{M:files}}
+</section>
+
+<section id="bits">
+<h2>[[Bit operators, masks and shifts ~~ Bit operators, masks aur shifts]]</h2>
+<p>[[<code>&amp;</code> (AND) gives 1 where both bits are 1. <code>|</code> (OR) gives 1 where at least one is 1. <code>^</code> (XOR) gives 1 where they differ. <code>~</code> flips every bit. <code>x &lt;&lt; n</code> moves bits left and multiplies by 2^n while no 1 falls off; <code>x >> n</code> divides an unsigned x by 2^n, dropping the remainder. ~~ <code>&amp;</code> (AND) wahan 1 deta hai jahan dono bits 1 hon. <code>|</code> (OR) jahan kam se kam ek 1 ho. <code>^</code> (XOR) jahan alag hon. <code>~</code> har bit palatta hai. <code>x &lt;&lt; n</code> bits baayein khiskata hai aur 2^n se guna karta hai jab tak koi 1 na gire; <code>x >> n</code> unsigned x ko 2^n se bhaag deta hai, remainder chhod ke.]]</p>
+<p>[[A <b>mask</b> picks bits: <code>x &amp; mask</code> keeps them, <code>x | mask</code> sets them to 1, <code>x &amp; ~mask</code> clears them, <code>x ^ mask</code> flips them. The single forms <code>&amp;</code> and <code>|</code> are different from the logical <code>&amp;&amp;</code> and the OR operator, which give only 0 or 1. ~~ <b>Mask</b> bits chunta hai: <code>x &amp; mask</code> unhe rakhta hai, <code>x | mask</code> 1 karta hai, <code>x &amp; ~mask</code> saaf karta hai, <code>x ^ mask</code> palatta hai. Ek chinh wale <code>&amp;</code> aur <code>|</code> logical <code>&amp;&amp;</code> aur OR se alag hain, jo sirf 0 ya 1 dete hain.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua sawaal]]</h4><p>[[Take x = 0xB7. To read its upper four bits: <code>(x >> 4) &amp; 0x0F</code> gives 0x0B. To keep the lower four: <code>x &amp; 0x0F</code> gives 0x07. ~~ x = 0xB7 lo. Upar ke chaar bits: <code>(x >> 4) &amp; 0x0F</code> = 0x0B. Neeche ke chaar: <code>x &amp; 0x0F</code> = 0x07.]]</p></div>
+<div class="demo" id="d-mask"><h4>[[Play with a mask ~~ Mask se khelo]]</h4><p class="hint">[[Change the value, the mask and the operator. ~~ Value, mask aur operator badlo.]]</p><div class="body"></div></div>
+{{Q:shift}}
+{{M:bits}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[which file mode keeps or erases content, the function used for each file job, and the result of masks and shifts. ~~ kaunsa file mode content bachata ya mitata hai, har file kaam ka function, aur masks aur shifts ka result.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

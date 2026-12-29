@@ -1,0 +1,37 @@
+<!-- Own text and examples. -->
+<section id="ngram">
+<h2>[[N-gram language models ~~ N-gram language model]]</h2>
+<p>[[By the chain rule a sentence probability is a product of each word given all earlier words. An n-gram model keeps only the last n − 1 words: a bigram one word, a trigram two. Probabilities are counts from a corpus, with the marker s for the sentence start and end. ~~ Chain rule se vaakya ki probability har shabd ki, pichhle saare shabd dekh kar, guna hai. N-gram model sirf pichhle n − 1 shabd rakhta hai: bigram ek, trigram do. Probability corpus ki ginti se, s marker vaakya ke shuru aur ant ke liye.]]</p>
+<div class="key">$$P(w_i\mid w_{i-1})=\frac{C(w_{i-1}w_i)}{C(w_{i-1})},\qquad P(w_1\dots w_T)\approx\prod_i P(w_i\mid w_{i-1})$$</div>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya udaharan]]</h4><p>[[Corpus: (s) I like tea (s), (s) I like milk (s), (s) you like tea (s). P(I | s) = 2/3, P(like | I) = 1, P(tea | like) = 2/3, P(s | tea) = 1. So P(I like tea) = 4/9. ~~ Corpus: (s) I like tea (s), (s) I like milk (s), (s) you like tea (s). P(I | s) = 2/3, P(like | I) = 1, P(tea | like) = 2/3, P(s | tea) = 1. To P(I like tea) = 4/9.]]</p></div>
+<div class="ex ana"><h4>[[Comparison: phone keyboard ~~ Misaal: phone keyboard]]</h4><p>[[The next word suggestion looks at the last word or two, not your whole message. ~~ Agle shabd ka sujhaav pichhle ek do shabd dekhta hai, poora message nahi.]]</p></div>
+<div class="demo" id="d-bi"><h4>[[Bigram calculator ~~ Bigram calculator]]</h4><p class="hint">[[Pick the words of a sentence built on the corpus above. ~~ Upar wale corpus par vaakya ke shabd chuno.]]</p><div class="body"></div></div>
+{{Q:gram}}
+{{M:ngram}}
+</section>
+<section id="smooth">
+<h2>[[Unseen words and smoothing ~~ Anjaan shabd aur smoothing]]</h2>
+<p>[[A bigram never seen gets probability zero and wipes out the whole sentence. Add one smoothing adds 1 to every count and the vocabulary size V to the denominator; back off uses a shorter context. Quality is measured by perplexity: lower is better. ~~ Kabhi na dekha bigram zero probability deta hai aur poora vaakya mita deta hai. Add one smoothing har count mein 1 aur denominator mein vocabulary size V jodta hai; back off chhota context leta hai. Quality perplexity se: kam behtar.]]</p>
+<div class="key">$$P_{+1}(w\mid h)=\frac{C(hw)+1}{C(h)+V}$$</div>
+{{M:smooth}}
+</section>
+<section id="nn">
+<h2>[[Neural network basics ~~ Neural network ki buniyaad]]</h2>
+<p>[[A neuron takes a weighted sum of inputs plus a bias and applies a nonlinear activation such as sigmoid, tanh or ReLU. Softmax turns the final scores into probabilities that add to one. For classifying a frame into one of many phones, the loss is categorical cross entropy: minus the log of the probability given to the correct class. ~~ Neuron inputs ka weighted jod aur bias lekar nonlinear activation (sigmoid, tanh, ReLU) lagata hai. Softmax aakhri scores ko jod ek wali probability banata hai. Frame ko kai phones mein se ek mein baantne ka loss categorical cross entropy hai: sahi class ko di probability ka minus log.]]</p>
+<div class="key">$$p_k=\frac{e^{z_k}}{\sum_j e^{z_j}},\qquad L=-\log p_{\text{true}}$$</div>
+<div class="demo" id="d-soft"><h4>[[Softmax and loss ~~ Softmax aur loss]]</h4><p class="hint">[[The true class is the first one. ~~ Sahi class pehli hai.]]</p><div class="body"></div></div>
+{{M:ce}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: the bigram or trigram probability of a sentence from a small corpus, how many previous words a model uses, the loss for phone classification, softmax with cross entropy. ~~ Zyada poocha jata hai: chhote corpus se vaakya ki bigram ya trigram probability, model kitne pichhle shabd leta, phone classification ka loss, softmax aur cross entropy.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

@@ -1,0 +1,4 @@
+(()=>{
+  pickshow('d-sets',[['A = {1,2,3,4}, B = {3,4,5}',[[1,2,3,4],[3,4,5]]],['A = {2,4,6}, B = {1,3,5}',[[2,4,6],[1,3,5]]],['A = {1,2}, B = {1,2,3}',[[1,2],[1,2,3]]]],([A,B])=>{const s=x=>'{'+x.sort((a,b)=>a-b).join(', ')+'}';return{head:['operation','result'],rows:[['union',s([...new Set([...A,...B])])],['intersection',s(A.filter(x=>B.includes(x)))],['A - B',s(A.filter(x=>!B.includes(x)))],['symmetric difference',s([...A.filter(x=>!B.includes(x)),...B.filter(x=>!A.includes(x))])]]}});
+  calc('d-sum',[['from',1,50,1,3],['to',1,50,1,10]],([a,b])=>b<a?{note:L('The upper limit is below the lower: the sum is empty, 0.','Upar ki limit neeche wali se kam: sum khaali, 0.')}:{head:['sum','value'],rows:[['k',b*(b+1)/2-(a-1)*a/2],['k squared',b*(b+1)*(2*b+1)/6-(a-1)*a*(2*a-1)/6]],note:L('Full sum to the top minus the part before the start.','Upar tak ka jod minus shuru se pehle wala.')});
+})();

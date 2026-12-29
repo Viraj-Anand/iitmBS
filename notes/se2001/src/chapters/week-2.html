@@ -1,0 +1,61 @@
+<section id="vars">
+<h2>[[Shell variables ~~ Shell variables]]</h2>
+<p>[[Set with <code>name=value</code>, with no spaces around =. Read with <code>&#36;name</code> or <code>&#36;{name}</code>. A plain variable lives only in this shell. <code>export name</code> makes it an <b>environment variable</b>, copied into child processes. A child can never change the parent's variables. <code>env</code> or <code>printenv</code> lists the environment, <code>unset</code> removes, <code>readonly</code> locks. ~~ <code>name=value</code> se set karo, = ke aas-paas space nahi. <code>&#36;name</code> ya <code>&#36;{name}</code> se padho. Saada variable sirf isi shell mein rehta hai. <code>export name</code> se <b>environment variable</b> banta hai, jo child processes ko copy milta hai. Child parent ke variables kabhi nahi badal sakta. <code>env</code> ya <code>printenv</code> list, <code>unset</code> hatao, <code>readonly</code> lock.]]</p>
+<div class="ex ana"><h4>[[Comparison: photocopy ~~ Misaal: photocopy]]</h4><p>[[export hands the child a photocopy. Writing on the copy does not change your original. ~~ export child ko photocopy deta hai. Copy par likhne se original nahi badalta.]]</p></div>
+<p>[[Common ones: <code>HOME</code>, <code>PATH</code> (folders searched for commands, separated by :), <code>PWD</code>, <code>SHELL</code>, <code>USER</code>, <code>PS1</code> (the prompt: \u user, \h host, \w folder). Put settings in <code>~/.bashrc</code>. ~~ Aam variables: <code>HOME</code>, <code>PATH</code> (command dhoondhne ke folders, : se alag), <code>PWD</code>, <code>SHELL</code>, <code>USER</code>, <code>PS1</code> (prompt: \u user, \h host, \w folder). Settings <code>~/.bashrc</code> mein rakho.]]</p>
+{{M:var}}
+{{Q:var}}
+</section>
+<section id="quotes">
+<h2>[[Quoting, substitution and arithmetic ~~ Quoting, substitution aur arithmetic]]</h2>
+<pre><code>x=5
+echo "&#36;x files"      # 5 files     [[double quotes expand ~~ double quote mein expand]]
+echo '&#36;x files'      # &#36;x files    [[single quotes are literal ~~ single quote mein jaisa likha]]
+echo \&#36;x             # &#36;x
+echo &#36;(date +%Y)     # [[output of a command ~~ command ka output]]
+echo &#36;((x * 3 - 1))  # 14          [[integer arithmetic ~~ integer arithmetic]]</code></pre>
+<p>[[<b>Worked example.</b> <code>echo &#36;((10*10-5*4))</code>: multiply first, 100 minus 20, prints 80. Division drops the fraction: <code>&#36;((7/2))</code> is 3. ~~ <b>Hal kiya udaharan.</b> <code>echo &#36;((10*10-5*4))</code>: pehle guna, 100 minus 20, yaani 80. Bhaag mein fraction girta hai: <code>&#36;((7/2))</code> = 3.]]</p>
+<div class="demo" id="d-quote"><h4>[[What will echo print? ~~ echo kya chhapega?]]</h4><div class="body"></div></div>
+{{M:quote}}
+{{Q:quote}}
+</section>
+<section id="special">
+<h2>[[Special variables ~~ Special variables]]</h2>
+<ul>
+<li><code>&#36;?</code> [[exit status of the last command: 0 means success ~~ pichhli command ka exit status: 0 matlab safal]]</li>
+<li><code>&#36;&#36;</code> [[PID of this shell ~~ is shell ka PID]]</li>
+<li><code>&#36;!</code> [[PID of the last background job ~~ aakhri background job ka PID]]</li>
+<li><code>&#36;0</code> [[name of the shell or script ~~ shell ya script ka naam]]</li>
+<li><code>&#36;-</code> [[current shell options ~~ shell ke options]]</li>
+</ul>
+<p>[[127 means command not found, 126 found but not executable, 130 ended by Ctrl+C. ~~ 127 command nahi mili, 126 mili par executable nahi, 130 Ctrl+C se band.]]</p>
+{{M:special}}
+{{Q:special}}
+</section>
+<section id="process">
+<h2>[[Processes ~~ Processes]]</h2>
+<p>[[A running program is a <b>process</b> with a number (PID) and a parent (PPID). A command like <code>ls</code> runs in a child. <code>( ... )</code> runs in a subshell, <code>{ ...; }</code> runs in the current shell. <code>ps</code> lists processes of this terminal, <code>ps -ef</code> or <code>ps aux</code> all of them, <code>top</code> shows them live, <code>pstree</code> as a tree. ~~ Chalta hua program <b>process</b> hai, jiska number (PID) aur parent (PPID) hota hai. <code>ls</code> jaisi command child mein chalti hai. <code>( ... )</code> subshell mein, <code>{ ...; }</code> isi shell mein. <code>ps</code> is terminal ke, <code>ps -ef</code> ya <code>ps aux</code> saare, <code>top</code> live, <code>pstree</code> ped jaisa.]]</p>
+{{M:proc}}
+{{Q:proc}}
+</section>
+<section id="jobs">
+<h2>[[Jobs and signals ~~ Jobs aur signals]]</h2>
+<p>[[<code>cmd &amp;</code> runs in the background. Ctrl+Z stops the foreground job, <code>bg</code> continues it behind, <code>fg</code> brings it forward, <code>jobs</code> lists. <code>kill PID</code> sends SIGTERM (15), a polite request that a program may catch. <code>kill -9 PID</code> sends SIGKILL, which cannot be caught. Ctrl+C sends SIGINT (2). <code>trap</code> runs your code when a signal arrives. <code>nohup cmd &amp;</code> survives logout. ~~ <code>cmd &amp;</code> background mein. Ctrl+Z job rokta hai, <code>bg</code> peeche chalata hai, <code>fg</code> aage laata hai, <code>jobs</code> list. <code>kill PID</code> SIGTERM (15) bhejta hai, vinamra request jise program pakad sakta hai. <code>kill -9 PID</code> SIGKILL, jise pakda nahi ja sakta. Ctrl+C SIGINT (2). <code>trap</code> signal aane par aapka code chalata hai. <code>nohup cmd &amp;</code> logout ke baad bhi chalta hai.]]</p>
+<div class="demo" id="d-job"><h4>[[Start, stop, resume ~~ Shuru, roko, phir chalao]]</h4><div class="body"></div></div>
+{{M:sig}}
+{{Q:sig}}
+<p class="pyq"><a href="../../../practice/session/?paper=week-se2001-3">[[Practise past questions on processes ~~ Processes ke past questions]]</a> · <a href="../../../practice/session/?paper=week-se2001-5">[[on variables ~~ variables par]]</a></p>
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: what echo prints after some variable settings, export and subshells, ps and kill. ~~ Aksar poocha jaata hai: variables ke baad echo kya chhapega, export aur subshell, ps aur kill.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

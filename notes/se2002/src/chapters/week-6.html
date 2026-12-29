@@ -1,0 +1,51 @@
+<!-- Own text and examples. -->
+<section id="tests">
+<h2>[[Tests and continuous integration ~~ Test aur continuous integration]]</h2>
+<p>[[A unit test checks one function; an integration test checks parts together; an end to end test follows a user’s path. A test states input and expected output and fails loudly otherwise. In Python, pytest runs functions whose names start with test_. ~~ Unit test ek function jaanchta hai; integration test kai hisse saath; end to end test user ka poora raasta. Test input aur expected output batata hai aur na mile to saaf fail hota hai. Python mein pytest test_ se shuru hone wale functions chalata hai.]]</p>
+<p>[[Continuous integration runs the tests on every push, for example with GitHub Actions. Continuous delivery keeps a release ready; continuous deployment releases it automatically after the checks pass. A gradual, canary release watches real traffic before going to everyone. ~~ Continuous integration har push par test chalata hai, jaise GitHub Actions se. Continuous delivery release tayyar rakhta hai; continuous deployment jaanch paas hote hi khud release karta hai. Canary release pehle thode asli traffic par dekhta hai, phir sabko deta hai.]]</p>
+{{Q:cd}}
+{{M:tests}}
+</section>
+
+<section id="debug">
+<h2>[[Debugging and reproducibility ~~ Debugging aur reproducibility]]</h2>
+<p>[[Reproduce the problem first, then narrow it: check the input, then each step, and compare counts before and after joins. Unexpectedly high totals often come from duplicated rows. To rebuild a result months later, keep the raw snapshot or its hash, the source and date, the code version and the pinned dependencies. ~~ Pehle samasya dobara paida karo, phir ghero: input, phir har step, aur join se pehle aur baad ki ginti milao. Achanak bade total aksar dohraayi rows se aate hain. Mahino baad natija banane ko raw snapshot ya uska hash, srot aur tareekh, code version aur pinned dependencies rakho.]]</p>
+{{Q:dup}}
+</section>
+
+<section id="validate">
+<h2>[[Validation and leakage ~~ Validation aur leakage]]</h2>
+<p>[[Split data into training, validation and test parts. Leakage means information that would not be known at prediction time reaches training: statistics computed before the split, future rows in a time series, or the same person in both parts. It gives a great test score and a poor real one. ~~ Data ko training, validation aur test mein baanto. Leakage matlab prediction ke samay na milne wali jaankari training mein pahunch jaaye: split se pehle nikale statistics, time series mein bhavishya ki rows, ya ek hi insaan dono hisson mein. Test score shaandaar, asli kharaab.]]</p>
+<div class="scroll"><table><thead><tr><th>Measure</th><th>Formula</th><th>[[Matters when ~~ Kab zaroori]]</th></tr></thead><tbody>
+<tr><td>Accuracy</td><td>(TP + TN) / all</td><td>[[classes are balanced ~~ class barabar hon]]</td></tr>
+<tr><td>Precision</td><td>TP / (TP + FP)</td><td>[[false alarms are costly ~~ jhootha alarm mehnga ho]]</td></tr>
+<tr><td>Recall</td><td>TP / (TP + FN)</td><td>[[misses are costly ~~ chookna mehnga ho]]</td></tr>
+</tbody></table></div>
+<p>[[With 99 percent normal cases, saying "normal" always scores 99 percent accuracy and finds no fraud. ~~ 99 percent normal case hon to hamesha "normal" kehne par 99 percent accuracy aati hai aur ek bhi fraud nahi milta.]]</p>
+<div class="demo" id="d-pr"><h4>[[Precision and recall ~~ Precision aur recall]]</h4><p class="hint">[[Move the threshold. ~~ Threshold khiskao.]]</p><div class="body"></div></div>
+<div class="demo" id="d-leak"><h4>[[Is it leakage? ~~ Kya ye leakage hai?]]</h4><p class="hint">[[Judge each setup. ~~ Har setup parkho.]]</p><div class="body"></div></div>
+{{Q:leak}}
+{{M:leak}}
+</section>
+
+<section id="privacy">
+<h2>[[Privacy and anonymisation ~~ Privacy aur anonymisation]]</h2>
+<p>[[Collect only what is needed. Mask or drop names and contact details, replace identifiers with tokens, and group exact values into ranges. Hashing alone is weak for small sets such as phone numbers, which can be guessed. Combinations such as birth date, pin code and gender can identify a person even without a name. ~~ Sirf zaroori data lo. Naam aur sampark mask ya hatao, pehchaan ko token se badlo, aur exact value ko range mein daalo. Phone number jaise chhote set par sirf hashing kamzor hai, andaaza lag sakta hai. Janm tareekh, pin code aur ling ka jod naam ke bina bhi insaan pehchaan sakta hai.]]</p>
+{{Q:anon}}
+{{M:privacy}}
+</section>
+
+<section id="cheat">
+<h2>[[Cheat sheet ~~ Cheat sheet]]</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>[[Self-check ~~ Khud ko parkho]]</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[testing and continuous integration, data leakage and validation, and hiding personal data ~~ testing aur continuous integration, data leakage aur validation, aur personal data chhupana]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">[[Start again with new numbers ~~ Naye numbers se phir shuru]]</button></div>
+</div>
+</section>

@@ -1,0 +1,42 @@
+<!-- Own text and examples. -->
+<section id="hazards">
+<h2>[[Kinds of hazard ~~ Hazard ke prakaar]]</h2>
+<p>[[Structural: two instructions need the same hardware. Data: an instruction needs a result not yet written. Control: the next address is not yet known after a branch. ~~ Structural: do ko ek hi hardware chahiye. Data: result abhi likha nahi. Control: branch ke baad agla address pata nahi.]]</p>
+<div class="ex ana"><h4>[[Comparison: Relay race ~~ Misaal: Relay race]]</h4><p>[[The next runner cannot start before the baton arrives. ~~ Baton aaye bina agla runner nahi daud sakta.]]</p></div>
+{{M:hazards}}
+</section>
+<section id="data">
+<h2>[[Data hazards and forwarding ~~ Data hazard aur forwarding]]</h2>
+<p>[[Forwarding sends an ALU result from later pipeline registers straight back to the ALU input, so dependent ALU instructions need no stall. A load followed immediately by a use still needs one stall, since the data comes only after MEM. Without forwarding, with the register file writing in the first half and reading in the second half of a cycle, two stalls are needed for a back to back dependence. ~~ Forwarding ALU result ko aage ke pipeline register se seedha ALU input par bhejta, to stall nahi. Load ke turant baad use mein phir bhi ek stall, kyunki data MEM ke baad. Bina forwarding (register file pehle half likhta, doosre padhta) back-to-back dependence mein do stall.]]</p>
+<pre class="code"><code>lw   x1, 0(x2)
+add  x3, x1, x4    // needs one stall even with forwarding
+sub  x5, x3, x6    // forwarded, no stall</code></pre>
+<div class="demo" id="d-stall"><h4>[[Count the stalls ~~ Stalls gino]]</h4><p class="hint">[[Choose the pair and switch forwarding. ~~ Jodi chuno aur forwarding on/off.]]</p><div class="body"></div></div>
+{{Q:load}}
+{{M:data}}
+</section>
+<section id="branch">
+<h2>[[Control hazards ~~ Control hazard]]</h2>
+<p>[[Simple hardware guesses not taken and flushes wrong instructions if the branch is taken. The penalty depends on the stage that resolves the branch: resolving in EX costs two cycles. Prediction reduces the average cost. ~~ Saada hardware not taken maanta aur branch lene par galat instructions flush karta. Penalty branch kis stage mein tay hua: EX mein do cycle. Prediction average kharch ghatata.]]</p>
+<div class="demo" id="d-cpi"><h4>[[Effective CPI ~~ Asli CPI]]</h4><p class="hint">[[Set the mix of branches and load uses. ~~ Branch aur load use ka mix set karo.]]</p><div class="body"></div></div>
+{{Q:branch}}
+{{M:branch}}
+</section>
+<section id="timing">
+<h2>[[Timing of the pipelined processor ~~ Pipeline ki timing]]</h2>
+<p>[[Forwarding multiplexers and hazard detection add delay to stages. Each stage must still fit in the period: the longest register to register path, including a forwarding path, sets the clock. ~~ Forwarding mux aur hazard detection stage mein delay jodte. Har stage period mein fit ho: sabse lamba register path (forwarding samet) clock tay karta.]]</p>
+{{M:timing}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[No past papers; the questions follow the syllabus: stall counts, branch penalty and effective CPI. ~~ Purane paper nahi; stall count, branch penalty, effective CPI par sawaal.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

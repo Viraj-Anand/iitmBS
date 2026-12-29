@@ -1,0 +1,38 @@
+<!-- Own text and examples. -->
+<section id="router">
+<h2>[[React Router ~~ React Router]]</h2>
+<p>[[A single page app changes views without reloading. <b>React Router</b> matches the URL to components: wrap in <code>BrowserRouter</code>, declare <code>Routes</code> with <code>Route path="/users/:id"</code>, move with <code>Link to</code> or <code>useNavigate()</code>, read <code>:id</code> with <code>useParams()</code> and <code>?q=</code> with <code>useSearchParams()</code>. A plain anchor tag reloads the whole app. ~~ Single page app bina reload view badalta. <b>React Router</b>: <code>BrowserRouter</code>, <code>Routes</code> aur <code>Route path="/users/:id"</code>, <code>Link to</code> ya <code>useNavigate()</code>, <code>useParams()</code> se <code>:id</code>, <code>useSearchParams()</code> se <code>?q=</code>. Saada anchor tag poora app reload karta.]]</p>
+<div class="demo" id="d-match"><h4>[[Which route? ~~ Kaunsa route?]]</h4><p class="hint">[[Pick a URL and see the match. ~~ URL chuno aur mel dekho.]]</p><div class="body"></div></div>
+{{M:router}}
+</section>
+
+<section id="fetch">
+<h2>[[Calling APIs ~~ API bulana]]</h2>
+<p>[[<code>fetch</code> returns a promise that rejects only on network failure; a 404 or 500 still resolves, so check <code>res.ok</code>. <b>Axios</b> rejects for non 2xx statuses and parses JSON into <code>data</code>. Show three states: loading, error, data. Abort or ignore stale requests in the effect cleanup. ~~ <code>fetch</code> sirf network fail par reject; 404/500 bhi resolve, isliye <code>res.ok</code> jaancho. <b>Axios</b> non 2xx par reject aur JSON <code>data</code> mein. Teen states: loading, error, data. Purani request cleanup mein abort karo.]]</p>
+<pre class="c"><code>useEffect(() => {
+  const c = new AbortController();
+  fetch('/api/users', { signal: c.signal })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(setUsers)
+    .catch(e => { if (e.name !== 'AbortError') setError(e.message); });
+  return () => c.abort();
+}, []);</code></pre>
+<p>[[When the front end and API are on different origins the server must allow it with <b>CORS</b>. ~~ Frontend aur API alag origin par hon to server ko <b>CORS</b> allow karna padta.]]</p>
+{{Q:ok}}
+{{M:fetch}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[no past questions yet; know res.ok, the three states and useParams. ~~ abhi past sawaal nahi; res.ok, teen states, useParams yaad rakho.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

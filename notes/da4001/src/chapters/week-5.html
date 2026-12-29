@@ -1,0 +1,75 @@
+<section id="tokenizer">
+<h2>Tokenizers</h2>
+<p>[[A model reads numbers, not words. The tokenizer cuts text into tokens, often pieces of words, and maps each to an id. Use the tokenizer that belongs to the model. ~~ Model numbers padhta hai, words nahi. Tokenizer text ko tokens (aksar words ke tukde) mein kaatta hai aur har ek ko id deta hai. Model wala hi tokenizer use karo.]]</p>
+<pre>tok = AutoTokenizer.from_pretrained("bert-base-uncased")
+out = tok(["hi there", "a much longer second sentence"],
+          padding=True, truncation=True, max_length=16, return_tensors="pt")
+out.keys()    # input_ids, attention_mask, token_type_ids</pre>
+<p>[[With padding=True every sequence in the batch gets the length of the longest one. The attention mask is 1 on real tokens and 0 on padding. BERT style tokenizers add [CLS] at the start and [SEP] at the end. ~~ padding=True se batch ka har sequence sabse lambe jitna ho jaata hai. Attention mask asli tokens par 1 aur padding par 0. BERT wale tokenizer shuru mein [CLS] aur aakhir mein [SEP] jodte hain.]]</p>
+<div class="ex ana"><h4>[[Comparison: seats in a bus ~~ Misaal: bus ki seatein]]</h4><p>[[Every row of the batch must have the same number of seats. Short families get empty seats (padding), and the conductor's list (the mask) says which seats are really taken. ~~ Batch ki har row mein barabar seatein chahiye. Chhote parivaar ko khaali seatein (padding) milti hain, aur conductor ki list (mask) batati hai kaunsi seat sach mein bhari hai.]]</p></div>
+{{Q:pad}}
+{{M:pad}}
+</section>
+
+<section id="datasets">
+<h2>The datasets library</h2>
+<p>[[A Dataset is a table with named columns. map runs a function on every example and returns a new Dataset. The function returns a dictionary, and its keys become columns. ~~ Dataset naam wale columns ki table hai. map har example par function chalata hai aur naya Dataset lautata hai. Function dictionary lautata hai, uski keys columns ban jaati hain.]]</p>
+<pre>def count(ex):
+    return {"n_chars": len(ex["text"])}
+ds = ds.map(count)
+
+small = ds.select(range(0, 500, 10))   # rows 0, 10, ..., 490: 50 rows
+both = concatenate_datasets([a, b])    # same column names and types</pre>
+<p>[[map, select and filter do not change the original object, so keep the result. To stack two datasets their schemas must match: use rename_column first if a name differs. load_dataset with streaming=True reads examples one by one without downloading everything first. ~~ map, select aur filter original nahi badalte, result pakdo. Do datasets jodne ke liye schema same ho: naam alag ho to pehle rename_column. streaming=True se poora download kiye bina ek-ek example padh sakte ho.]]</p>
+<div class="demo" id="d-pick"><h4>[[What will the call return? ~~ Call kya lautayega?]]</h4><div class="body"></div></div>
+{{M:ds}}
+{{Q:map}}
+</section>
+
+<section id="pipeline">
+<h2>pipeline</h2>
+<p>[[pipeline bundles tokenizer, model and post-processing. For sentiment analysis it returns a list with one dictionary per input, holding label and score. ~~ pipeline tokenizer, model aur post-processing ek saath deta hai. Sentiment ke liye har input ki ek dictionary (label, score) wali list milti hai.]]</p>
+<pre>clf = pipeline("sentiment-analysis")
+clf(["great course", "slow server"])
+# [{'label': 'POSITIVE', 'score': ...}, {'label': 'NEGATIVE', 'score': ...}]</pre>
+</section>
+
+<section id="trainer">
+<h2>Trainer and update steps</h2>
+<p>[[Trainer runs the training loop for you. TrainingArguments sets batch size, epochs, accumulation and so on. ~~ Trainer training loop khud chalata hai. TrainingArguments mein batch size, epochs, accumulation wagairah dete hain.]]</p>
+<div class="key">$$\text{update steps}=\left\lceil\frac{\text{samples}}{\text{batch}\times\text{GPUs}}\right\rceil\div\text{accumulation}\;\times\;\text{epochs}$$</div>
+<div class="demo" id="d-steps"><h4>[[Count the optimizer steps ~~ Optimizer steps gino]]</h4><div class="body"></div></div>
+{{M:steps}}
+</section>
+
+<section id="lora">
+<h2>LoRA with PEFT</h2>
+<p>[[LoRA freezes the large weight matrices and trains two thin ones beside them, chosen by name in target_modules. Only layers whose names match are adapted. An empty list matches nothing. ~~ LoRA bade weight matrices freeze karke unke bagal mein do patli matrices train karta hai, jinhe target_modules mein naam se chunte hain. Sirf match hone wali layers badalti hain. Khaali list se kuch match nahi hota.]]</p>
+<pre>cfg = LoraConfig(r=8, lora_alpha=16, target_modules=["query", "value"])
+model = get_peft_model(model, cfg)
+model.print_trainable_parameters()</pre>
+</section>
+
+<section id="generate">
+<h2>Generation settings</h2>
+<p>[[Temperature T divides the logits before softmax. Small T sharpens the distribution, large T flattens it, so rare words appear more often. Temperature only matters when sampling is on (do_sample=True). ~~ Temperature T softmax se pehle logits ko bhaag deta hai. Chhota T distribution ko nukila, bada T flat karta hai, to kam sambhav words bhi aate hain. Temperature ka asar tabhi jab sampling on ho (do_sample=True).]]</p>
+<p>[[Greedy decoding (no sampling) gives the same output every run. Sampling gives the same output only with a fixed seed. top_k keeps the k most likely tokens, top_p keeps the smallest set whose probabilities add to p. ~~ Greedy decoding (bina sampling) har run mein same output deta hai. Sampling mein same output fixed seed se hi. top_k sabse sambhav k tokens rakhta hai, top_p sabse chhota set jiska jod p ho.]]</p>
+<div class="demo" id="d-temp"><h4>[[What temperature does ~~ Temperature kya karta hai]]</h4><p class="hint">[[Three next words with logits 3, 2 and 0. ~~ Teen agle words, logits 3, 2 aur 0.]]</p><div class="body"></div></div>
+{{Q:temp}}
+{{M:temp}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[what map, select and concatenate_datasets do, what the tokenizer returns with padding, then pipeline output, step counts, LoRA targets and temperature ~~ map, select, concatenate_datasets kya karte hain, padding ke saath tokenizer kya lautata hai, phir pipeline output, steps ki ginti, LoRA targets aur temperature]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

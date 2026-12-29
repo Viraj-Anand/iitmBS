@@ -1,0 +1,4 @@
+const mem={rc:"[[RISC: simple, fixed, load-store. ~~ RISC: saada, fixed, load-store.]]",
+formats:"[[R, I, S, B, U, J. ~~ R, I, S, B, U, J.]]",
+encode:"[[Opcode first, then funct fields. ~~ Pehle opcode, phir funct.]]"};
+module.exports={mem,sheet:[["Instructions",[["RISC vs CISC", "[[style]]", "=[[fixed and load-store, or variable with memory operands ~~ fixed load-store, ya variable memory operand]]", "rc", "rc"], ["R type", "[[fields]]", "7+5+5+3+5+7=32", "formats", "formats"], ["I immediate", "[[range]]", "-2^{11}\\ldots 2^{11}-1", "formats", "formats"], ["add and sub", "[[difference]]", "=[[only funct7 differs ~~ sirf funct7 alag]]", "encode", "encode"]]]],mistakes:["[[Treating the immediate as unsigned. ~~ Immediate ko unsigned maanna.]]", "[[Reading rs2 where rd sits. ~~ rd ki jagah rs2 padhna.]]"]};

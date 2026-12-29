@@ -1,0 +1,4 @@
+const mem={sta:"[[Slack is required minus arrival. ~~ Slack = required - arrival.]]",
+dft:"[[Scan: shift in, capture, shift out. ~~ Shift in, capture, shift out.]]",
+debug:"[[Power, clock, reset, pins first. ~~ Pehle power, clock, reset, pins.]]"};
+module.exports={mem,sheet:[["Advanced",[["Slack", "[[timing ~~ timing]]", "t_{req}-t_{arr}", "sta", "sta"], ["Skew", "[[later capture ~~ der se capture]]", "=[[helps setup, hurts hold ~~ setup madad, hold nuksaan]]", "sta", "sta"], ["Scan test", "[[one pattern ~~ ek pattern]]", "2n+1", "dft", "dft"], ["On-board debug", "[[tool ~~ tool]]", "=[[internal logic analyser with trigger ~~ trigger wala logic analyser]]", "debug", "debug"]]]],mistakes:["[[Believing a design that simulates correctly also meets timing. ~~ Simulation sahi to timing bhi sahi maanna.]]", "[[Declaring a real path false to hide a failure. ~~ Fail chhupane ko asli path ko false batana.]]"]};

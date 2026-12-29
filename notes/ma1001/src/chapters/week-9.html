@@ -1,0 +1,49 @@
+<section id="riemann">
+<h2>Area by rectangles: Riemann sums</h2>
+<p>[[To estimate the area under $f$ on $[a,b]$, cut it into $n$ strips of width $h=(b-a)/n$ and give each a rectangle. The left sum takes the height at the left end of each strip, the right sum at the right end, the midpoint sum at the middle. ~~ $[a,b]$ par $f$ ke neeche ka area andaazne ke liye use $h=(b-a)/n$ chaudai ki $n$ patti mein kaato aur har ek par rectangle rakho. Left sum har patti ke baayein sire ki height leta hai, right sum daayein ki, midpoint sum beech ki.]]</p>
+<div class="key">$$L_n=h\sum_{i=0}^{n-1}f(a+ih),\qquad R_n=h\sum_{i=1}^{n}f(a+ih)$$</div>
+<div class="ex ana"><h4>[[Comparison: rain gauge ~~ Misaal: baarish ka andaaza]]</h4><p>[[Read the rate of rain once an hour and pretend it stayed so for that hour. Add the pieces. Read every minute and the total gets better. ~~ Har ghante baarish ki raftaar padho aur maano poore ghante wahi rahi. Tukde jodo. Har minute padhoge to total behtar.]]</p></div>
+<p>[[For an increasing function the left sum is too small and the right sum too large. For a decreasing one it is the other way. ~~ Badhte function mein left sum chhota aur right sum bada padta hai. Ghatte mein ulta.]]</p>
+<div class="demo" id="d-riem"><h4>[[Stack rectangles ~~ Rectangles lagao]]</h4><p class="hint">[[Increase n and switch between left, middle and right. ~~ n badhao aur left, middle, right badlo.]]</p><div class="body"></div></div>
+{{Q:left}}
+{{M:riemann}}
+</section>
+<section id="definite">
+<h2>The definite integral</h2>
+<p>[[The definite integral $\int_a^b f(x)\,dx$ is the limit of these sums as $n\to\infty$. It is a signed area: parts below the x-axis count as negative. ~~ Definite integral $\int_a^b f(x)\,dx$ in sums ki limit hai jab $n\to\infty$. Ye signed area hai: x-axis ke neeche wale hisse negative ginte hain.]]</p>
+<div class="key">$$\int_a^b(f+g)=\int_a^bf+\int_a^bg,\quad \int_a^bf=\int_a^cf+\int_c^bf,\quad \int_b^af=-\int_a^bf$$</div>
+<p>[[Symmetry saves work: on $[-a,a]$ the integral of an odd function is 0, and of an even function is twice the integral from 0 to $a$. ~~ Symmetry se mehnat bachti hai: $[-a,a]$ par odd function ka integral 0, aur even function ka 0 se $a$ ka do guna.]]</p>
+{{Q:odd}}
+{{M:definite}}
+</section>
+<section id="theorem">
+<h2>The fundamental theorem of calculus</h2>
+<p>[[Integration and differentiation undo each other. If $F'=f$, then: ~~ Integration aur differentiation ek doosre ko ulta karte hain. Agar $F'=f$, to:]]</p>
+<div class="key">$$\int_a^bf(x)\,dx=F(b)-F(a),\qquad \frac{d}{dx}\int_a^xf(t)\,dt=f(x)$$</div>
+<div class="scroll"><table><thead><tr><th>$f$</th><th>$F$</th></tr></thead><tbody><tr><td>[[$x^n$, $n\ne-1$ ~~ $x^n$, $n\ne-1$]]</td><td>$x^{n+1}/(n+1)$</td></tr><tr><td>$1/x$</td><td>$\ln|x|$</td></tr><tr><td>$e^{kx}$</td><td>$e^{kx}/k$</td></tr><tr><td>$\cos x$</td><td>$\sin x$</td></tr><tr><td>$\sin x$</td><td>$-\cos x$</td></tr></tbody></table></div>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[$\int_1^3(2x+1)\,dx=[x^2+x]_1^3=12-2=10$. ~~ $\int_1^3(2x+1)\,dx=[x^2+x]_1^3=12-2=10$.]]</p></div>
+<div class="demo" id="d-acc"><h4>[[Area so far ~~ Ab tak ka area]]</h4><p class="hint">[[Move x. The second number is the accumulated area, and its slope is the height of f. ~~ x hilao. Jama hua area dekho, uska slope f ki height hai.]]</p><div class="body"></div></div>
+{{Q:ftc}}
+{{M:theorem}}
+</section>
+<section id="between">
+<h2>Areas between curves and substitution</h2>
+<p>[[The area between two curves is the integral of top minus bottom, between the points where they meet. If they cross inside, split there. ~~ Do curves ke beech ka area "upar minus neeche" ka integral hai, unke milne wale points ke beech. Beech mein cross karein to wahan todo.]]</p>
+<div class="key">$$\text{area}=\int_a^b|f(x)-g(x)|\,dx$$</div>
+<p>[[Substitution reverses the chain rule: in $\int 2x\,e^{x^2}dx$ put $u=x^2$, $du=2x\,dx$, giving $e^{x^2}$. In a definite integral, change the limits to $u$ too. ~~ Substitution chain rule ka ulta hai: $\int 2x\,e^{x^2}dx$ mein $u=x^2$, $du=2x\,dx$ rakho, jawab $e^{x^2}$. Definite integral mein limits bhi $u$ mein badlo.]]</p>
+{{Q:between}}
+{{M:between}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[areas and definite integrals, then left and right Riemann sums. ~~ areas aur definite integrals, phir left aur right Riemann sums.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

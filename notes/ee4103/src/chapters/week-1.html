@@ -1,0 +1,36 @@
+<!-- Own text and examples. -->
+<section id="chain">
+<h2>[[The communication chain ~~ Communication ki kadi]]</h2>
+<p>[[A source produces a message. A transmitter turns it into a signal suited to the channel. The channel attenuates it, distorts it and adds noise. A receiver recovers an estimate of the message. ~~ Source sandesh banata hai. Transmitter use channel layak signal banata hai. Channel use kamzor karta, bigadta aur noise jodta hai. Receiver sandesh ka andaza wapas nikalta hai.]]</p>
+<div class="ex ana"><h4>[[Comparison: talking across a noisy hall ~~ Misaal: shor wale hall mein baat]]</h4><p>[[You can shout (more power), speak slowly (less data), or repeat in a different tone. Engineers have the same choices. ~~ Zor se bolo (zyada power), dheere bolo (kam data), ya alag sur mein dohrao. Engineer ke paas bhi yahi raaste hain.]]</p></div>
+<p>[[Radio, wired telephone, Wi-Fi, satellite TV and optical fibre differ in the medium, not in this outline. ~~ Radio, telephone, Wi-Fi, satellite TV aur fibre ka medium alag hai, dhancha yahi.]]</p>
+{{M:chain}}
+</section>
+<section id="analog">
+<h2>[[Analog and digital ~~ Analog aur digital]]</h2>
+<p>[[An analog system sends a waveform that copies the message; every bit of noise stays with it. A digital system sends one of a finite set of symbols; the receiver only has to decide which. A repeater can then rebuild clean symbols, so noise does not pile up hop by hop. Digital also allows error correction, compression and encryption, at the price of quantization and synchronisation. ~~ Analog system sandesh jaisa waveform bhejta hai; noise saath chipka rehta hai. Digital gine chune symbols mein se ek bhejta hai; receiver ko bas pehchanna hota hai. Repeater saaf symbol dobara bana sakta hai, to noise har padav par jama nahi hota. Digital mein error correction, compression, encryption bhi, keemat quantization aur synchronisation.]]</p>
+<div class="demo" id="d-sys"><h4>[[Analog or digital? ~~ Analog ya digital?]]</h4><p class="hint">[[Sort each feature. ~~ Har gun ko sahi jagah rakho.]]</p><div class="body"></div></div>
+{{Q:regen}}
+{{M:digital}}
+</section>
+<section id="resources">
+<h2>[[Power, bandwidth and noise ~~ Power, bandwidth aur noise]]</h2>
+<p>[[The two main resources are transmit power and bandwidth; noise sets the limit. Shannon capacity gives the highest error free bit rate on an additive white Gaussian noise channel. ~~ Do mukhya saadhan transmit power aur bandwidth hain; seema noise tay karta hai. Shannon capacity additive white Gaussian noise channel par sabse badi error free bit rate batati hai.]]</p>
+<div class="key">$$C=B\log_2\!\left(1+\frac{S}{N}\right),\qquad \text{dB}=10\log_{10}\frac{P_2}{P_1},\qquad N=N_0B$$</div>
+<p>[[Capacity grows in proportion to bandwidth at fixed signal to noise ratio but only logarithmically with power. Note that widening the band also lets in more noise. Useful decibels: 3 dB is about double, 10 dB is ten times, and 0 dBm is 1 milliwatt. ~~ Fixed SNR par capacity bandwidth ke anupaat mein badhti hai, par power se sirf logarithm mein. Chauda band zyada noise bhi laata hai. Kaam ke decibel: 3 dB lagbhag dugna, 10 dB das guna, 0 dBm yani 1 milliwatt.]]</p>
+<div class="demo" id="d-cap"><h4>[[Trade power for bandwidth ~~ Power aur bandwidth ka len den]]</h4><p class="hint">[[Change B and SNR. ~~ B aur SNR badlo.]]</p><div class="body"></div></div>
+{{M:shannon}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[This course has no past papers on file, so these questions follow the syllabus. ~~ Is course ke purane paper uplabdh nahi, isliye sawaal syllabus par hain.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

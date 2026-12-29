@@ -1,0 +1,2 @@
+(()=>{const run=f=>{let s=[0,0,0];const st=[];for(let i=0;i<7;i++){const n=f(...s);st.push([i%3,{clock:i,'state Q1Q2Q3':s.join(''),'next D1D2D3':n.join('')},`All three flip-flops take their D values together: ${s.join('')} becomes ${n.join('')}.`,`Teeno flip-flops ek saath D lete hain: ${s.join('')} se ${n.join('')}.`]);s=n}return st};
+  tracer('d-seq',[['twisted ring',["D1 = Q3'",'D2 = Q1','D3 = Q2'],run((a,b,c)=>[1-c,a,b])],['worked example',['D1 = Q3','D2 = Q1',"D3 = Q2'"],run((a,b,c)=>[c,a,1-b])]])})();

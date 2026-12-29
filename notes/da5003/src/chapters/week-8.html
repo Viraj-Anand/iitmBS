@@ -1,0 +1,46 @@
+<section id="risk">
+<h2>Training error versus true risk</h2>
+<p>[[For one classifier fixed in advance, its training error is an average of n independent 0 or 1 losses, so Hoeffding applies: ~~ Pehle se tay ek classifier ke liye training error n independent 0/1 losses ka average hai, to Hoeffding lagta hai:]]</p>
+<div class="key">$$P\big(|\hat R(h)-R(h)|\ge\epsilon\big)\le2e^{-2n\epsilon^2}$$</div>
+<p>[[But the classifier we pick was chosen by looking at the data, so this alone is not enough. ~~ Par hum jo classifier chunte hain wo data dekh kar chuna gaya, isliye sirf ye kaafi nahi.]]</p>
+<div class="ex ana"><h4>[[Comparison: lucky student ~~ Misaal: kismat wala student]]</h4><p>[[One of a thousand guessers will ace a short quiz. Picking the top scorer picks luck. ~~ Hazaar tukkebaazon mein ek chhoti quiz mein full le aayega. Topper chunna kismat chunna hai.]]</p></div>
+</section>
+
+<section id="union">
+<h2>Union bound over the class</h2>
+<p>[[Demand that the estimate be good for every h in a finite class at once: add the failure chances. ~~ Finite class ke har h ke liye ek saath accha andaaza maango: fail hone ke chance jodo.]]</p>
+<div class="key">$$P\big(\exists h\in H:|\hat R(h)-R(h)|\ge\epsilon\big)\le2|H|e^{-2n\epsilon^2}$$</div>
+<div class="demo" id="d-gap"><h4>[[Training error versus truth ~~ Training error banaam sach]]</h4><p class="hint">[[Every classifier in the class is a pure guesser (true risk 0.5). See the best training error among them. ~~ Har classifier khaalis tukka (true risk 0.5). Unmein sabse kam training error dekho.]]</p><div class="body"></div></div>
+</section>
+
+<section id="uniform">
+<h2>Uniform convergence and ERM</h2>
+<p>[[If every training error is within $\epsilon$ of its true risk, then empirical risk minimisation is within $2\epsilon$ of the best in the class: ~~ Har training error apne true risk ke $\epsilon$ andar ho to empirical risk minimisation class ke best se $2\epsilon$ ke andar:]]</p>
+<div class="key">$$R(\hat h)\le R(h_H)+2\epsilon$$</div>
+{{M:uniform}}
+{{Q:uniform}}
+</section>
+
+<section id="complexity">
+<h2>Sample complexity</h2>
+<div class="key">$$n\ge\frac{1}{2\epsilon^2}\ln\frac{2|H|}{\delta}$$</div>
+<p>[[The needed data grows with $1/\epsilon^2$ and only with the logarithm of the class size and of $1/\delta$. In the realisable case, where some h in H has zero error, $n\ge\frac1\epsilon\ln(|H|/\delta)$ is enough. This result needs a finite class; infinite classes use VC dimension. ~~ Zaroori data $1/\epsilon^2$ se badhta hai, aur class size aur $1/\delta$ ke sirf logarithm se. Realisable case (koi h zero error) mein $n\ge\frac1\epsilon\ln(|H|/\delta)$ kaafi. Ye finite class ke liye; infinite class ko VC dimension chahiye.]]</p>
+<div class="demo" id="d-comp"><h4>[[Samples for a finite class ~~ Finite class ke samples]]</h4><div class="body"></div></div>
+{{M:complexity}}
+{{Q:complexity}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[sample bounds for finite classes and how n, the class size, epsilon and delta move each other ~~ finite class ke sample bounds aur n, class size, epsilon, delta ek doosre ko kaise badalte hain]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

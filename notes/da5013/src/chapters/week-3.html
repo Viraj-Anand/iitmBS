@@ -1,0 +1,53 @@
+<section id="head">
+<h2>A new head for a new task</h2>
+<p>[[A pretrained model gives hidden states. Each task adds a small output layer: classification reads one vector per sentence, token classification one per token, question answering predicts start and end positions. The head starts random and must be trained. ~~ Pretrained model hidden states deta hai. Har kaam ek chhoti output layer jodta hai: classification har vaakya ka ek vector, token classification har token ka, question answering shuru aur ant ki position. Head random shuru hota hai, train karna padta hai.]]</p>
+</section>
+
+<section id="choose">
+<h2>Prompt, adapt or fully tune</h2>
+<p>[[With very little data and a very large model, start with zero shot or few shot prompting: no weights change. With more data, parameter efficient tuning trains a small set of weights. Full fine tuning updates everything and needs the most data and memory. ~~ Bahut kam data aur bahut bada model ho to zero shot ya few shot prompting se shuru: weights nahi badalte. Zyada data par parameter efficient tuning thode weights train karti hai. Full fine tuning sab badalti hai, sabse zyada data aur memory.]]</p>
+<div class="ex ana"><h4>[[Comparison: a suit ~~ Misaal: suit]]</h4><p>[[Ask for it to be worn differently, alter the sleeves, or stitch a new one. ~~ Alag tarah pehno, sleeves theek karwao, ya naya silwao.]]</p></div>
+{{M:choose}}
+{{Q:choose}}
+</section>
+
+<section id="trainer">
+<h2>The Trainer</h2>
+<pre>args = TrainingArguments(output_dir="out", per_device_train_batch_size=16,
+                         num_train_epochs=3, learning_rate=2e-5)
+trainer = Trainer(model=model, args=args, train_dataset=tr,
+                  eval_dataset=ev, compute_metrics=metrics)
+trainer.train()</pre>
+<p>[[The Trainer runs the loop: batches, loss, backward, optimiser step, logging and evaluation. compute_metrics receives predictions and labels. ~~ Trainer loop chalata hai: batches, loss, backward, optimiser step, logging, evaluation. compute_metrics ko predictions aur labels milte hain.]]</p>
+{{M:trainer}}
+</section>
+
+<section id="memory">
+<h2>Where the memory goes</h2>
+<p>[[Full fine tuning needs memory for weights, one gradient per weight, and the optimiser state: Adam keeps two numbers per weight. In float32 each is 4 bytes, so roughly 16 bytes per parameter before activations. For a large model the optimiser state is the biggest part; the input token ids are negligible. ~~ Full fine tuning ko weights, har weight ka ek gradient aur optimiser state chahiye: Adam har weight ke do numbers rakhta hai. float32 mein har ek 4 bytes, to activations se pehle lagbhag 16 bytes per parameter. Bade model mein optimiser state sabse bada hissa; input token ids na ke barabar.]]</p>
+<div class="demo" id="d-mem"><h4>[[Memory for fine tuning ~~ Fine tuning ki memory]]</h4><div class="body"></div></div>
+{{M:memory}}
+{{Q:memory}}
+</section>
+
+<section id="metrics">
+<h2>Metrics</h2>
+<p>[[Accuracy for balanced classes; precision, recall and F1 when classes are uneven; exact match for answer spans. Macro averaging treats classes equally, micro averaging treats examples equally. ~~ Santulit classes par accuracy; asamaan par precision, recall, F1; answer spans par exact match. Macro averaging classes ko barabar, micro examples ko barabar maanta hai.]]</p>
+<div class="demo" id="d-f1"><h4>[[Scores from counts ~~ Counts se scores]]</h4><div class="body"></div></div>
+{{M:metrics}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[F1 style scores, what takes memory in full fine tuning and when prompting is the right first step ~~ F1 jaise scores, full fine tuning mein memory kahan aur kab prompting pehla kadam]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

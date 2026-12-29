@@ -1,0 +1,38 @@
+<!-- Own text and examples. -->
+<section id="nextstate">
+<h2>[[Following a sequential circuit ~~ Sequential circuit ko follow karna]]</h2>
+<p>[[This is the most asked skill of the week. A clocked circuit is <b>registers</b> (flip-flops) plus <b>combinational logic</b> that computes their next inputs from the present outputs. Method: write an equation for every flip-flop input, start at the given state, compute all inputs, then update <b>all flip-flops together</b>. Repeat until a state returns. ~~ Ye is week ka sabse zyada poochha jaane wala kaam hai. Clocked circuit matlab <b>registers</b> (flip-flops) aur <b>combinational logic</b> jo abhi ke outputs se agle inputs nikaalta hai. Tareeka: har flip-flop input ki equation likho, di hui state se shuru karo, saare inputs nikaalo, phir <b>saare flip-flops ek saath</b> badlo. State dobara aane tak dohrao.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua sawaal]]</h4><p>[[Three D flip-flops with $D_1 = Q_3$, $D_2 = Q_1$, $D_3 = \overline{Q_2}$, start 000. After one clock the state is 001. Then $D_1 = 1$, $D_2 = 0$, $D_3 = 1$, giving 101. Always compute from the old values. ~~ Teen D flip-flops: $D_1 = Q_3$, $D_2 = Q_1$, $D_3 = \overline{Q_2}$, start 000. Ek clock baad 001. Phir $D_1 = 1$, $D_2 = 0$, $D_3 = 1$, yaani 101. Hamesha purani values se nikaalo.]]</p></div>
+<div class="demo" id="d-seq"><h4>[[Step the circuit ~~ Circuit chalao]]</h4><p class="hint">[[Watch the three bits change together. ~~ Teeno bits ko ek saath badalte dekho.]]</p><div class="body"></div></div>
+{{Q:together}}
+{{M:next}}
+</section>
+
+<section id="design">
+<h2>[[Designing the logic for a wanted sequence ~~ Chahiye sequence ke liye logic banana]]</h2>
+<p>[[Write a table of present state and wanted next state. With <b>D</b> flip-flops, $D = Q_{n+1}$, so each D column is the next-state column: minimise it with a K-map. With <b>JK</b> flip-flops use the <b>excitation table</b>: 0 to 0 needs J = 0, K = X; 0 to 1 needs J = 1, K = X; 1 to 0 needs J = X, K = 1; 1 to 1 needs J = X, K = 0. The don't cares (X) make JK logic simple. ~~ Present state aur chahiye next state ki table banao. <b>D</b> flip-flop mein $D = Q_{n+1}$, to har D column hi next-state column hai: K-map se minimise karo. <b>JK</b> mein <b>excitation table</b>: 0 se 0 ko J = 0, K = X; 0 se 1 ko J = 1, K = X; 1 se 0 ko J = X, K = 1; 1 se 1 ko J = X, K = 0. X (don't care) se JK logic aasaan hota hai.]]</p>
+{{Q:excite}}
+{{M:design}}
+</section>
+
+<section id="ms">
+<h2>[[Master-slave flip-flops ~~ Master-slave flip-flop]]</h2>
+<p>[[In a level triggered JK latch with J = K = 1, the output can toggle again and again while the clock stays high: the <b>race around</b> condition. A <b>master-slave</b> flip-flop puts two latches in series with opposite clocks. The master reads while the clock is high; the slave copies it when the clock goes low. So the output changes at most once per clock pulse. ~~ Level triggered JK latch mein J = K = 1 ho to clock high rehte output baar-baar palat sakta hai: ise <b>race around</b> kehte hain. <b>Master-slave</b> flip-flop mein do latch series mein, ulti clock ke saath. Master clock high par padhta hai; slave clock low hone par copy karta hai. To har pulse par output zyada se zyada ek baar badalta hai.]]</p>
+<div class="ex ana"><h4>[[Two doors ~~ Do darwaze]]</h4><p>[[An airlock never opens both doors at once, so nothing runs straight through. ~~ Airlock ke dono darwaze ek saath nahi khulte, isliye koi seedha paar nahi bhaag sakta.]]</p></div>
+{{M:ms}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[the sequence of states or outputs of a small flip-flop circuit, the logic needed in front of D or JK flip-flops for a wanted sequence, and what a master-slave flip-flop prevents. ~~ chhote flip-flop circuit ki states ya outputs ka kram, chahiye sequence ke liye D ya JK ke aage ka logic, aur master-slave kya rokta hai.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

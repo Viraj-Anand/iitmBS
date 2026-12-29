@@ -1,0 +1,44 @@
+<!-- Own text and examples. -->
+<section id="faults">
+<h2>[[Common board faults ~~ Aam board faults]]</h2>
+<p>[[Opens, shorts (solder bridges), cold joints, wrong or missing or reversed parts and damaged tracks. ~~ Open, short (solder bridge), thanda joint, galat/gayab/ulta part, tooti track.]]</p>
+{{M:faults}}
+</section>
+<section id="debug">
+<h2>[[Manual debugging ~~ Haath se debugging]]</h2>
+<p>[[Look first, then check for shorts with power off, then power rails, clock and reset, then signals stage by stage. Split the problem in halves. ~~ Pehle dekho, phir power band karke short, phir power rails, clock, reset, phir stage by stage signal. Problem ko aadha aadha baanto.]]</p>
+<div class="ex ana"><h4>[[Comparison: Finding a dead bulb string ~~ Misaal: Jhalar ka kharab bulb]]</h4><p>[[Test the middle first; it tells you which half to check. ~~ Beech se jaancho; pata chalta kaunsa aadha.]]</p></div>
+<div class="demo" id="d-order"><h4>[[What would find it? ~~ Kaise milega?]]</h4><p class="hint">[[Match each fault to a method. ~~ Har fault ko tareeke se milao.]]</p><div class="body"></div></div>
+{{Q:half}}
+{{M:debug}}
+</section>
+<section id="inspect">
+<h2>[[Optical, X-ray and electrical test ~~ Optical, X-ray aur electrical]]</h2>
+<p>[[Automated optical inspection (AOI) sees placement and visible solder. X-ray sees hidden joints under BGA packages. In-circuit test uses a bed of nails to probe nets; flying probe needs no fixture but is slower. ~~ AOI placement aur dikhne wale solder dekhta. X-ray BGA ke neeche chhupe joints. In-circuit test bed of nails; flying probe fixture nahi, par dheema.]]</p>
+{{Q:xray}}
+{{M:inspect}}
+</section>
+<section id="jtag">
+<h2>[[Boundary scan (JTAG) ~~ Boundary scan (JTAG)]]</h2>
+<p>[[IEEE 1149.1 adds a scan cell at each chip pin, controlled by a test access port: TCK, TMS, TDI, TDO and optional TRST. Driving from one chip and capturing at the next tests board wiring without probes. To find shorts among N nets, about ceil(log2(N+2)) patterns are enough with a counting sequence. ~~ IEEE 1149.1 har pin par scan cell lagata; TAP: TCK, TMS, TDI, TDO, TRST (optional). Ek chip se drive, agle par capture: bina probe wiring test. N nets mein short dhoondhne ko counting sequence se ceil(log2(N+2)) patterns.]]</p>
+<div class="demo" id="d-jtag"><h4>[[Test four nets ~~ Chaar nets test karo]]</h4><p class="hint">[[Add a short or open and read what the receiver sees. ~~ Short ya open daalo aur receiver dekho.]]</p><div class="body"></div></div>
+{{M:jtag}}
+</section>
+<section id="emc">
+<h2>[[EMI and EMC basics ~~ EMI aur EMC]]</h2>
+<p>[[EMI is unwanted electromagnetic noise; EMC means a product neither disturbs others nor is disturbed. Good ground planes, short return paths, decoupling capacitors, shielding and filtering help. ~~ EMI anchaaha electromagnetic noise; EMC matlab na doosron ko pareshan kare na ho. Ground plane, chhota return path, decoupling capacitor, shielding, filter madad.]]</p>
+{{M:emc}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[No past papers; the questions follow the syllabus: inspection methods, JTAG pins, pattern counts and debugging order. ~~ Purane paper nahi; inspection, JTAG pins, pattern count aur debugging order par sawaal.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

@@ -1,0 +1,52 @@
+<!-- Own text and examples. -->
+<section id="linear">
+<h2>[[Linear regression and normal equations ~~ Linear regression aur normal equations]]</h2>
+<p>[[We predict a number as $w^Tx$. Here $X$ is $d\times n$ with one point per column and $y$ holds the $n$ targets. The sum of squared errors is $\|X^Tw-y\|^2$. ~~ Number ko $w^Tx$ se predict karte hain. Yahan $X$, $d\times n$ hai, har column ek point, aur $y$ mein $n$ targets. Squared errors ka jod $\|X^Tw-y\|^2$.]]</p>
+<div class="key">$$(XX^T)\,w^*=Xy$$</div>
+<p>[[Geometrically, the predictions $X^Tw^*$ are the projection of $y$ onto the span of the rows of $X$. If $XX^T$ cannot be inverted, a pseudo inverse picks one of the solutions. ~~ Geometry mein predictions $X^Tw^*$, $X$ ki rows ke span par $y$ ka projection hain. $XX^T$ invert na ho to pseudo inverse ek hal chunta hai.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[One feature, no intercept, data $(1,2),(2,3)$: $w=(1\cdot2+2\cdot3)/(1+4)=1.6$. ~~ Ek feature, bina intercept, data $(1,2),(2,3)$: $w=(1\cdot2+2\cdot3)/(1+4)=1.6$.]]</p></div>
+{{Q:normal}}
+{{M:normal}}
+</section>
+
+<section id="gd">
+<h2>[[Gradient descent for regression ~~ Regression ke liye gradient descent]]</h2>
+<p>[[Inverting a $d\times d$ matrix costs about $d^3$. Gradient descent avoids it. ~~ $d\times d$ matrix invert karna lagbhag $d^3$ kharcha hai. Gradient descent isse bachta hai.]]</p>
+<div class="key">$$w_{t+1}=w_t-\eta\,\nabla,\qquad\nabla=2(XX^Tw_t-Xy)$$</div>
+<p>[[Stochastic gradient descent uses a small random sample at each step: cheaper and noisier, and the average of the iterates is taken at the end. ~~ Stochastic gradient descent har step mein chhota random sample leta hai: sasta aur shor wala, aur aakhir mein iterates ka average lete hain.]]</p>
+<div class="demo" id="d-gdr"><h4>[[Gradient descent on one weight ~~ Ek weight par gradient descent]]</h4><p class="hint">[[Choose the step size and watch w approach the best value. ~~ Step size chuno aur w ko best value ki taraf jaate dekho.]]</p><div class="body"></div></div>
+{{Q:gdr}}
+{{M:gdr}}
+</section>
+
+<section id="kreg">
+<h2>[[Kernel regression ~~ Kernel regression]]</h2>
+<p>[[The best $w$ is a combination of the data points, $w=X\alpha$. Then only dot products are needed, so a kernel can replace them and fit curves. ~~ Best $w$ data points ka mel hai, $w=X\alpha$. Tab sirf dot products chahiye, to kernel unki jagah lekar curve fit kar sakta hai.]]</p>
+<div class="key">$$K\alpha=y,\qquad\hat y(x)=\sum_{i=1}^n\alpha_i\,k(x_i,x)$$</div>
+<p>[[There is one coefficient per training point, so all the training data is needed at prediction time. Such a method is called nonparametric. ~~ Har training point ka ek coefficient, to prediction ke waqt poora training data chahiye. Aise method ko nonparametric kehte hain.]]</p>
+<div class="demo" id="d-krr"><h4>[[Kernel width ~~ Kernel ki chaudai]]</h4><p class="hint">[[Change the width of a Gaussian kernel. ~~ Gaussian kernel ki chaudai badlo.]]</p><div class="body"></div></div>
+{{Q:kreg}}
+{{M:kreg}}
+</section>
+
+<section id="prob">
+<h2>[[The probabilistic view ~~ Probabilistic nazariya]]</h2>
+<p>[[Suppose $y=w^Tx+\epsilon$ with Gaussian noise $\epsilon\sim\mathcal N(0,\sigma^2)$. Then maximising the likelihood is exactly minimising the squared error. ~~ Maano $y=w^Tx+\epsilon$, Gaussian noise $\epsilon\sim\mathcal N(0,\sigma^2)$. Tab likelihood maximise karna theek squared error minimise karna hai.]]</p>
+<p>[[The estimate is unbiased, and its expected squared distance from the true $w$ is $\sigma^2\,\text{trace}\big((XX^T)^{-1}\big)$. Small eigenvalues of $XX^T$ make it unstable, which motivates ridge regression next week. ~~ Estimate unbiased hai, aur asli $w$ se expected squared doori $\sigma^2\,\text{trace}\big((XX^T)^{-1}\big)$. $XX^T$ ke chhote eigenvalues ise asthir banate hain, isliye agle week ridge.]]</p>
+{{M:prob}}
+</section>
+
+<section id="cheat">
+<h2>[[Cheat sheet ~~ Cheat sheet]]</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>[[Self-check ~~ Khud ko parkho]]</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[the least squares solution and normal equations, then gradient descent, then kernel regression. ~~ least squares ka hal aur normal equations, phir gradient descent, phir kernel regression.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">[[Start again with new numbers ~~ Naye numbers se phir shuru]]</button></div>
+</div>
+</section>

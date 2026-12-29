@@ -1,0 +1,47 @@
+<section id="density">
+<h2>Probability density functions</h2>
+<p>[[A continuous variable is described by a density $f$. Probability is the <b>area</b> under it. The density is never negative and the total area is 1. A single point has probability 0, so $\lt$ and $\le$ give the same answer. A density can be bigger than 1. ~~ Continuous variable density $f$ se bayaan hota hai. Probability uske neeche ka <b>area</b> hai. Density kabhi negative nahi, total area 1. Ek point ki probability 0, isliye $\lt$ aur $\le$ same jawab. Density 1 se badi ho sakti hai.]]</p>
+<div class="key">$$P(a\le X\le b)=\int_a^bf(x)\,dx,\qquad F(x)=\int_{-\infty}^xf(t)\,dt,\qquad f=F'$$</div>
+<p>[[For a straight-line density you can find the area with triangles and rectangles. ~~ Seedhi line wali density mein area triangle aur rectangle se nikaal sakte ho.]]</p>
+<div class="demo" id="d-area"><h4>[[Area under a density ~~ Density ke neeche area]]</h4><p class="hint">[[f(x) = x/8 on 0 to 4. Choose the interval. ~~ 0 se 4 par f(x) = x/8. Interval chuno.]]</p><div class="body"></div></div>
+{{Q:dens}}
+{{M:density}}
+</section>
+<section id="uniform">
+<h2>Uniform distribution</h2>
+<p>[[Every value in $[a,b]$ is equally dense, so probability is just length over total length. ~~ $[a,b]$ ki har value ki density barabar, to probability bas lambai bata kul lambai.]]</p>
+<div class="key">$$f=\frac1{b-a},\quad P(c\le X\le d)=\frac{d-c}{b-a},\quad E[X]=\frac{a+b}2,\quad \operatorname{Var}=\frac{(b-a)^2}{12}$$</div>
+<div class="ex ana"><h4>[[Comparison: a bus with no timetable ~~ Misaal: bina timetable bus]]</h4><p>[[A bus comes every 20 minutes and you arrive at a random moment. Your wait is uniform on 0 to 20. ~~ Bus har 20 minute par aati hai aur tum kisi bhi pal pahunchte ho. Intezaar 0 se 20 par uniform.]]</p></div>
+{{Q:unif}}
+{{M:uniform}}
+</section>
+<section id="exponential">
+<h2>Exponential distribution</h2>
+<p>[[Waiting time between events that arrive at rate $\lambda$: ~~ Rate $\lambda$ se aane wale events ke beech ka intezaar:]]</p>
+<div class="key">$$f(x)=\lambda e^{-\lambda x},\quad F(x)=1-e^{-\lambda x},\quad P(X\gt x)=e^{-\lambda x},\quad E[X]=\frac1\lambda,\quad \operatorname{Var}=\frac1{\lambda^2}$$</div>
+<p>[[It has no memory: $P(X\gt s+t\mid X\gt s)=P(X\gt t)$. Having waited already does not shorten the remaining wait. ~~ Iski koi yaad nahi: $P(X\gt s+t\mid X\gt s)=P(X\gt t)$. Pehle se intezaar karne se bacha intezaar chhota nahi hota.]]</p>
+{{Q:memory}}
+{{M:exponential}}
+</section>
+<section id="normal">
+<h2>Normal distribution</h2>
+<p>[[The bell curve with mean $\mu$ and standard deviation $\sigma$. It is symmetric about $\mu$. Standardise to use one table: ~~ Mean $\mu$ aur SD $\sigma$ wala bell curve. $\mu$ ke dono taraf ek jaisa. Ek hi table ke liye standardise karo:]]</p>
+<div class="key">$$Z=\frac{X-\mu}{\sigma},\qquad P(Z\le -z)=1-P(Z\le z)$$</div>
+<p>[[About 68% of values lie within one $\sigma$ of the mean, 95% within two and 99.7% within three. ~~ Lagbhag 68% values mean se ek $\sigma$ ke andar, 95% do ke andar, 99.7% teen ke andar.]]</p>
+<div class="demo" id="d-z"><h4>[[The normal curve ~~ Normal curve]]</h4><p class="hint">[[Move z and read the area to the left. ~~ z hilao aur baayein ka area padho.]]</p><div class="body"></div></div>
+{{Q:norm}}
+{{M:normal}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[uniform probabilities, means and variances; exponential waiting times; areas under a given density. ~~ uniform ki probability, mean, variance; exponential waiting time; di gayi density ke neeche area.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

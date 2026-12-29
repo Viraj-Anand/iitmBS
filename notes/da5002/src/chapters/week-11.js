@@ -1,0 +1,4 @@
+(()=>{
+  calc('d-return',[['reward at step 0',-5,5,1,1],['reward at step 1',-5,5,1,0],['reward at step 2',-5,5,1,4],['discount',0,1,.1,.5,1]],([a,b,c,g])=>{const G2=c,G1=b+g*G2,G0=a+g*G1;return{head:['step','reward','reward to go'],rows:[[0,a,fx(G0,3)],[1,b,fx(G1,3)],[2,c,fx(G2,3)]],note:L('Start at the last step and work back.','Aakhri step se shuru karke peeche aao.')}});
+  calc('d-ppo',[['old probability',.05,.95,.05,.2,2],['new probability',.05,.95,.05,.3,2],['advantage',-5,5,.5,2,1],['epsilon',.05,.4,.05,.2,2]],([o,n,A,e])=>{const r=n/o,c=Math.min(1+e,Math.max(1-e,r)),v=Math.min(r*A,c*A);return{head:['quantity','value'],rows:[['ratio r',fx(r,3)],['r A',fx(r*A,3)],['clipped r A',fx(c*A,3)],['PPO term (min)',fx(v,3)]],note:v!==r*A?L('Clipped: no gradient pushes further.','Clipped: aage dhakelne wala gradient nahi.'):L('Not clipped: the gradient flows.','Clip nahi hua: gradient behta hai.')}});
+})();

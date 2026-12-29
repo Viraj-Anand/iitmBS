@@ -1,0 +1,74 @@
+<section id="template">
+<h2>Prompt templates</h2>
+<p>[[A prompt template is a sentence with blanks. LangChain fills the blanks from a dictionary whose keys match the names in braces. A missing name raises an error. ~~ Prompt template khaali jagah wala sentence hai. LangChain braces wale naamon se match karti keys wali dictionary se bharta hai. Koi naam gayab ho to error.]]</p>
+<pre>prompt = PromptTemplate.from_template(
+    "What is the capital of {country}?")
+prompt.invoke({"country": "France"})</pre>
+<p>[[Chat prompts hold a list of messages, usually a system message with the rules and a human message with the question. ~~ Chat prompt messages ki list hai: aam taur par rules wala system message aur sawaal wala human message.]]</p>
+<div class="demo" id="d-fill"><h4>[[Fill the template ~~ Template bharo]]</h4><div class="body"></div></div>
+{{Q:fill}}
+{{M:fill}}
+</section>
+
+<section id="chain">
+<h2>Chains with the pipe</h2>
+<p>[[The pipe symbol connects runnables. The output of one is the input of the next. ~~ Pipe symbol runnables ko jodta hai. Ek ka output agle ka input.]]</p>
+<pre>chain = prompt | llm | StrOutputParser()
+chain.invoke({"country": "France"})
+chain.batch([{"country": "France"}, {"country": "Japan"}])</pre>
+<p>[[invoke handles one input. batch takes a list and returns a list of answers in the same order, running them concurrently. To see what flows through, add RunnableLambda(print) style steps that return their input, or call the prompt alone. ~~ invoke ek input leta hai. batch list leta hai, usi kram mein jawab ki list deta hai aur saath-saath chalata hai. Andar kya beh raha hai dekhna ho to input ko lautane wala print step jodo, ya prompt akela invoke karo.]]</p>
+<pre>def peek(x):
+    print(x)
+    return x            # pass it on
+chain = prompt | RunnableLambda(peek) | llm</pre>
+<div class="ex ana"><h4>[[Comparison: a kitchen line ~~ Misaal: kitchen ki line]]</h4><p>[[One cook chops, the next fries, the last plates. Each takes exactly what the previous hands over. A peek step is a cook who tastes and passes the pan on unchanged. ~~ Ek kaat-ta hai, agla talta hai, aakhri plate lagata hai. Har koi pichhle se mila saamaan leta hai. Peek step wo cook hai jo chakh kar kadhai waise hi aage de deta hai.]]</p></div>
+<div class="demo" id="d-chainflow"><h4>[[Follow a chain ~~ Chain ko follow karo]]</h4><div class="body"></div></div>
+{{M:chain}}
+{{Q:chain}}
+</section>
+
+<section id="parser">
+<h2>Output parsers</h2>
+<p>[[A model replies with a message object. StrOutputParser takes out the text. JSON and Pydantic parsers turn the text into structured Python objects and can check the fields. ~~ Model message object deta hai. StrOutputParser uska text nikaalta hai. JSON aur Pydantic parsers text ko structured Python object banate hain aur fields check kar sakte hain.]]</p>
+<pre>class City(BaseModel):
+    name: str
+    country: str
+parser = PydanticOutputParser(pydantic_object=City)</pre>
+{{Q:parser}}
+</section>
+
+<section id="api">
+<h2>Calling model APIs</h2>
+<p>[[Hosted models (OpenAI, Gemini) need an API key, kept in an environment variable and never in the code. Ollama runs a model on your own machine. Set temperature to 0 to make answers as repeatable as the service allows. ~~ Hosted models (OpenAI, Gemini) ko API key chahiye, jo environment variable mein rakho, code mein nahi. Ollama model tumhari machine par chalata hai. Jawab zyada se zyada repeatable chahiye to temperature 0.]]</p>
+<pre>llm = ChatOpenAI(model="...", temperature=0)
+local = ChatOllama(model="llama3")
+reply = llm.invoke("Say hi")
+reply.content</pre>
+</section>
+
+<section id="memory">
+<h2>Memory</h2>
+<p>[[A model call is stateless: it remembers nothing unless the history is sent again. A buffer memory keeps every message, a window memory keeps the last few, a summary memory keeps a short text. With return_messages=True the history comes back as a list of message objects, otherwise as one formatted string. ~~ Model call stateless hai: history dobara na bhejo to kuch yaad nahi. Buffer memory har message rakhti hai, window memory aakhri kuch, summary memory chhota text. return_messages=True par history message objects ki list aati hai, warna ek formatted string.]]</p>
+{{M:memory}}
+{{Q:memory}}
+</section>
+
+<section id="prompting">
+<h2>Prompt engineering</h2>
+<p>[[Zero-shot: only the instruction. Few-shot: a few solved examples first. Chain of thought: ask for the steps before the answer. Say the role, the format you want and what to do when the answer is unknown. ~~ Zero-shot: sirf instruction. Few-shot: pehle kuch hal kiye examples. Chain of thought: jawab se pehle steps maango. Role, format aur jawab na pata hone par kya kare, ye saaf likho.]]</p>
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[what a chain takes as input and returns (invoke, batch, debugging the pipe), then memory, output parsers, template variables and repeatable calls ~~ chain ko kya input chahiye aur wo kya lautati hai (invoke, batch, pipe debug karna), phir memory, output parsers, template variables aur repeatable calls]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

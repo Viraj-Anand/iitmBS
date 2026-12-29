@@ -1,0 +1,4 @@
+(()=>{
+  calc('d-part',[['partitions',1,12,1,6],['consumers in one group',1,12,1,4]],([p,c])=>{const R=Array.from({length:c},(_,i)=>{const L1=[];for(let k=i;k<p;k+=c)L1.push('p'+k);return['consumer '+(i+1),L1.join(' ')||'idle']});return{head:['consumer','partitions'],rows:R,note:c>p?L(`${c-p} consumer(s) are idle.`,`${c-p} consumer khaali hain.`):L('Every partition has exactly one reader in the group.','Har partition ka group mein theek ek reader.')}});
+  calc('d-water',[['latest event time seen (minute)',20,60,1,40],['allowed lateness (minutes)',0,20,1,10],['time of the late event',0,60,1,27]],([m,d,e])=>({head:['quantity','value'],rows:[['watermark',m-d],['late event',e]],note:e>=m-d?L('The event is not older than the watermark, so it is counted.','Event watermark se purana nahi, gina jaayega.'):L('Older than the watermark: it may be dropped.','Watermark se purana: chhoda ja sakta hai.')}));
+})();

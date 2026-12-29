@@ -1,0 +1,59 @@
+<section id="shell">
+<h2>[[Virtual machine, terminal and shell ~~ Virtual machine, terminal aur shell]]</h2>
+<p>[[A <b>virtual machine</b> (for example with VirtualBox, or WSL on Windows) runs Linux inside your computer. The <b>kernel</b> controls the hardware. The <b>shell</b> (usually bash) reads what you type, expands it and starts programs. The <b>terminal</b> is only the window. ~~ <b>Virtual machine</b> (jaise VirtualBox, ya Windows par WSL) aapke computer ke andar Linux chalati hai. <b>Kernel</b> hardware sambhalta hai. <b>Shell</b> (aam taur par bash) type ki hui line padhta, expand karta aur program chalata hai. <b>Terminal</b> sirf window hai.]]</p>
+<div class="ex ana"><h4>[[Comparison: a restaurant ~~ Misaal: restaurant]]</h4><p>[[The shell is the waiter, the kernel is the kitchen. You never walk into the kitchen. You tell the waiter. ~~ Shell waiter hai, kernel kitchen. Aap kitchen mein nahi jaate, waiter ko batate ho.]]</p></div>
+<p>[[A command line is: command, then options (start with -), then arguments. <code>ls -l /etc</code> ~~ Command line: command, phir options (- se shuru), phir arguments. <code>ls -l /etc</code>]]</p>
+</section>
+<section id="basic">
+<h2>[[Simple commands ~~ Aasaan commands]]</h2>
+<ul>
+<li><code>pwd</code>, <code>cd</code>, <code>ls -l -a</code>: [[where am I, move, list (-a shows hidden names starting with a dot) ~~ kahan hoon, jao, list karo (-a dot se shuru hidden naam bhi)]]</li>
+<li><code>mkdir -p</code>, <code>touch</code>, <code>cp -r</code>, <code>mv</code>, <code>rm -r</code>: [[make, create empty or update time, copy, move or rename, remove ~~ banao, khaali file ya time update, copy, move ya rename, hatao]]</li>
+<li><code>cat</code>, <code>less</code>, <code>head -n 3</code>, <code>tail -n 3</code>, <code>wc -l</code>: [[show and count ~~ dikhao aur gino]]</li>
+<li><code>man ls</code>, <code>info</code>, <code>ls --help</code>: [[read the manual ~~ manual padho]]</li>
+<li><code>type cd</code>, <code>which ls</code>, <code>alias ll='ls -l'</code>: [[is it a builtin, an alias or a file, and where ~~ builtin, alias ya file, aur kahan]]</li>
+<li><code>date</code>, <code>uname -a</code>, <code>whoami</code>, <code>history</code>, <code>file x</code></li>
+</ul>
+<div class="demo" id="d-cmd"><h4>[[Which command does it? ~~ Kaunsi command karegi?]]</h4><div class="body"></div></div>
+{{M:cmd}}
+{{Q:cmd}}
+</section>
+<section id="tree">
+<h2>[[The file tree ~~ File tree]]</h2>
+<p>[[Everything hangs below <code>/</code>. <code>/etc</code> holds configuration, <code>/bin</code> and <code>/usr/bin</code> programs, <code>/home</code> your folders, <code>/var</code> changing data such as logs, <code>/tmp</code> temporary files, <code>/dev</code> devices, <code>/proc</code> live information from the kernel. An <b>absolute</b> path starts with /. A <b>relative</b> path starts where you are. <code>.</code> is here, <code>..</code> the parent, <code>~</code> your home, <code>cd -</code> the previous place. ~~ Sab kuch <code>/</code> ke neeche hai. <code>/etc</code> mein settings, <code>/bin</code> aur <code>/usr/bin</code> mein programs, <code>/home</code> mein aapke folders, <code>/var</code> mein badalta data jaise logs, <code>/tmp</code> temporary, <code>/dev</code> devices, <code>/proc</code> kernel ki live jaankari. <b>Absolute</b> path / se shuru hota hai, <b>relative</b> aapki jagah se. <code>.</code> yahin, <code>..</code> upar, <code>~</code> home, <code>cd -</code> pichhli jagah.]]</p>
+{{M:path}}
+{{Q:path}}
+</section>
+<section id="perms">
+<h2>[[Permissions ~~ Permissions]]</h2>
+<p>[[<code>ls -l</code> starts with a string such as <code>-rwxr-x---</code>. The first character is the type (- file, d directory, l link). Then three groups: owner, group, others. r is worth 4, w 2, x 1. So this file is 750. ~~ <code>ls -l</code> ki shuruaat <code>-rwxr-x---</code> jaisi hoti hai. Pehla character type (- file, d directory, l link). Phir teen group: owner, group, others. r = 4, w = 2, x = 1. Yaani ye file 750 hai.]]</p>
+<p>[[On a <b>directory</b>, r lets you list names, w lets you create or delete entries, x lets you enter it and reach what is inside. ~~ <b>Directory</b> par r se naam list hote hain, w se entries ban ya hat sakti hain, x se andar ja sakte ho.]]</p>
+<pre><code>chmod 640 notes.txt      # rw- r-- ---
+chmod u+x,o-r run.sh     # [[symbolic form ~~ symbolic tareeka]]
+chown asha:staff f       # [[owner and group ~~ owner aur group]]
+umask 022                # [[new files 644, new directories 755 ~~ nayi file 644, nayi directory 755]]</code></pre>
+<p>[[<b>Worked example.</b> umask 027. A new directory starts from 777 and the mask removes 027, giving 750. A new file starts from 666 (no x), giving 640. ~~ <b>Hal kiya udaharan.</b> umask 027. Nayi directory 777 se shuru, mask 027 hata kar 750. Nayi file 666 se (x nahi), to 640.]]</p>
+<div class="demo" id="d-perm"><h4>[[Set the permissions ~~ Permissions lagao]]</h4><div class="body"></div></div>
+{{M:perm}}
+{{Q:perm}}
+</section>
+<section id="links">
+<h2>[[Inodes, hard links and soft links ~~ Inode, hard link aur soft link]]</h2>
+<p>[[A file's data and details live in an <b>inode</b>. A directory entry is a name that points to an inode. <code>ln a b</code> adds a second name for the same inode (hard link): delete a and b still works. <code>ln -s a c</code> makes a small file holding the path a (soft link): delete a and c is broken. Hard links cannot cross file systems and normally cannot point to directories. <code>ls -i</code> shows inode numbers. ~~ File ka data aur jaankari <b>inode</b> mein hoti hai. Directory entry ek naam hai jo inode ko point karta hai. <code>ln a b</code> usi inode ka doosra naam (hard link): a mita do, b chalta rahega. <code>ln -s a c</code> ek chhoti file jisme path a likha hai (soft link): a mitaya to c toot gaya. Hard link doosre file system ya (aam taur par) directory par nahi banta. <code>ls -i</code> inode number dikhata hai.]]</p>
+{{M:link}}
+{{Q:link}}
+<p class="pyq"><a href="../../../practice/session/?paper=week-se2001-1">[[Practise past questions on these basics ~~ In basics ke past questions karo]]</a></p>
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: what a simple command prints or does, moving around the file tree, permissions and links. ~~ Aksar poocha jaata hai: aasaan command kya karti hai, file tree mein ghoomna, permissions aur links.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

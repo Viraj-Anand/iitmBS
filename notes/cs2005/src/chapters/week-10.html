@@ -1,0 +1,51 @@
+<section id="threads">
+<h2>Threads</h2>
+<p>[[A <b>thread</b> is its own path of execution inside one program. Threads share the heap but each has its own stack. Either extend <code>Thread</code> and override <code>run()</code>, or implement <code>Runnable</code> and pass it to <code>new Thread(r)</code>. <code>start()</code> creates the new thread, which then runs run(). Calling <code>run()</code> yourself is an ordinary method call on the current thread. <code>t.join()</code> waits until t finishes and throws the checked InterruptedException. ~~ <b>Thread</b> ek program ke andar execution ka apna raasta hai. Heap saanjha, stack apna. <code>Thread</code> extend karke <code>run()</code> likho, ya <code>Runnable</code> bana kar <code>new Thread(r)</code> ko do. <code>start()</code> naya thread banata hai. <code>run()</code> khud bulao to wo current thread par aam call hai. <code>t.join()</code> t ke khatam hone tak rukta hai (checked InterruptedException).]]</p>
+<p>[[The scheduler decides who runs when, so the output of two threads can interleave differently on every run. Only the order inside each thread is fixed. ~~ Kab kaun chalega scheduler tay karta hai, to do threads ka output har baar alag mil sakta hai. Sirf har thread ke andar ka kram pakka.]]</p>
+{{M:threads}}
+{{Q:start}}
+{{Q:inter}}
+</section>
+
+<section id="race">
+<h2>Race conditions</h2>
+<p>[[<code>count++</code> is really three steps: load, add, store. If two threads load the same old value, one update is lost. A <b>race condition</b> is when the result depends on the timing. The code that touches shared data is the <b>critical section</b>; <b>mutual exclusion</b> means only one thread is inside it at a time. Two people editing the same register entry is the same accident. ~~ <code>count++</code> asal mein teen kadam: load, add, store. Do threads purani value padh lein to ek update kho jaata hai. Jab nateeja timing par nirbhar ho to <b>race condition</b>. Saanjha data chhoone wala code <b>critical section</b>; <b>mutual exclusion</b> matlab usme ek baar mein ek thread. Do log ek hi register entry badlein, wahi haadsa.]]</p>
+<div class="demo" id="d-race"><h4>[[Schedule two threads ~~ Do threads chalao]]</h4><div class="body"></div></div>
+{{M:race}}
+{{Q:lost}}
+</section>
+
+<section id="mutex">
+<h2>[[Protocols for mutual exclusion ~~ Mutual exclusion ke protocols]]</h2>
+<p>[[A single shared <code>turn</code> variable keeps the two apart but forces them to alternate: one can be stuck while the other is not even interested. Two flags alone can <b>deadlock</b> when both raise them. <b>Peterson's algorithm</b> joins the two ideas: raise your flag, offer the turn to the other, then wait only while the other is interested and holds the turn. For many threads, Lamport's <b>bakery algorithm</b> hands out token numbers, smallest first. ~~ Ek saanjha <code>turn</code> alag to rakhta hai par baari-baari zabardasti: doosre ko chahat na ho tab bhi pehla atak sakta hai. Sirf do flags <b>deadlock</b> de sakte hain. <b>Peterson</b> dono ko jodta hai: apna flag uthao, baari doosre ko do, aur tab tak ruko jab tak doosra ichhuk ho aur baari uski ho. Kai threads ke liye Lamport ka <b>bakery algorithm</b> token baant-ta hai, chhota pehle.]]</p>
+<pre><code>flag[i] = true;          // I want in
+turn = j;                // you first
+while (flag[j] &amp;&amp; turn == j) { }   // wait
+/* critical section */
+flag[i] = false;</code></pre>
+<p>[[Hardware helps with <b>test-and-set</b>: read a lock and set it in one unbreakable step. Threads loop until they read false. ~~ Hardware <b>test-and-set</b> deta hai: lock padhna aur set karna ek atoot kadam mein. Thread false milne tak ghoomta hai.]]</p>
+<div class="demo" id="d-peterson"><h4>[[Peterson step by step ~~ Peterson kadam-kadam]]</h4><div class="body"></div></div>
+{{M:mutex}}
+{{Q:turn}}
+</section>
+
+<section id="monitor">
+<h2>[[Semaphores and monitors ~~ Semaphores aur monitors]]</h2>
+<p>[[A <b>semaphore</b> is a counter with two atomic operations: P waits until it is positive and subtracts 1, V adds 1. Starting at 1 it works as a lock; starting at k it lets k threads in. It is flexible but easy to misuse. A <b>monitor</b> puts the data and its operations together, lets only one thread be active inside, and offers <b>wait</b> and <b>notify</b> on conditions. After waking, a thread must <b>check the condition again</b>. ~~ <b>Semaphore</b> ek counter hai jiske do atomic kaam: P positive hone tak rukta aur 1 ghatata hai, V 1 jodta hai. 1 se shuru to lock, k se shuru to k threads. Lachila par galti aasaan. <b>Monitor</b> data aur operations saath rakhta hai, andar ek hi thread active, aur condition par <b>wait</b>, <b>notify</b>. Jaagne ke baad <b>shart dobara jaancho</b>.]]</p>
+{{M:monitor}}
+{{Q:sem}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: the possible outputs when threads share a variable, with and without join. ~~ Aksar poocha jaata hai: saanjha variable wale threads ke mumkin output, join ke saath aur bina.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

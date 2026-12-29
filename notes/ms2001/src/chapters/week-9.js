@@ -1,0 +1,5 @@
+panel("d-channel",[["a","hires from job portal (cost 90000)",1,15,1,5],["b","hires from referrals (cost 40000)",1,15,1,4],["c","hires from agency (cost 150000)",1,15,1,6]],({a,b,c})=>{const L2=[[L("job portal","job portal"),90000,a],[L("referrals","referral"),40000,b],[L("agency","agency"),150000,c]],best=[...L2].sort((x,y)=>x[1]/x[2]-y[1]/y[2])[0][0];
+ return[[kitTable([L("channel","channel"),L("cost per hire","cost per hire")],L2.map(x=>[x[0],fx(x[1]/x[2],0)]))],`Cheapest per hire: ${best}. Check too how long those hires stay.`,`Per hire sabse sasta: ${best}. Ye bhi dekho ki wo log kitna tikte hain.`]});
+panel("d-rank",[["a","weight of test score",0,10,1,5],["b","weight of experience",0,10,1,3],["c","weight of low expected salary",0,10,1,2]],({a,b,c})=>{const P=[["Asha",9,4,3],["Ravi",6,9,4],["Meena",7,6,9]],T=a+b+c||1;
+ const S2=P.map(p=>[p[0],(a*p[1]+b*p[2]+c*p[3])/T]).sort((x,y)=>y[1]-x[1]);
+ return[[kitTable([L("candidate","candidate"),L("score out of 10","10 mein score")],S2.map(x=>[x[0],fx(x[1],2)]))],`${S2[0][0]} ranks first with these weights.`,`In weights ke saath ${S2[0][0]} pehle number par.`]});

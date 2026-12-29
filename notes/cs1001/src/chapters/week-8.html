@@ -1,0 +1,38 @@
+<section id="grouping">
+<h2>Dictionaries of lists</h2>
+<p>[[When each key needs many values, let the value be a list. Create the list the first time, then append. ~~ Jab har key ko kai values chahiye, to value list rakho. Pehli baar list banao, phir jodo.]]</p>
+<pre class="scroll" tabindex="0">if (isKey(D, x.city)) D[x.city] = D[x.city] ++ [x.name]
+else D[x.city] = [x.name]</pre>
+<p>[[<code>length(D[city])</code> is then the count for that city, and <code>keys(D)</code> the cities seen. ~~ <code>length(D[city])</code> us shehar ki ginti hai, aur <code>keys(D)</code> dekhe gaye shehar.]]</p>
+<div class="demo" id="d-group"><h4>[[Group by city ~~ Shehar se group karo]]</h4><p class="hint">[[Step through and watch the lists grow. ~~ Step chalao aur list badhte dekho.]]</p><div class="body"></div></div>
+{{Q:len}}
+{{M:grouping}}
+</section>
+<section id="nested">
+<h2>Nested dictionaries</h2>
+<p>[[The value can itself be a dictionary: <code>D["Asha"]["Maths"] = 90</code> stores marks by student and then by subject. Check the outer key, then the inner key. Two keys can also answer two level questions, such as sales by city and by month. ~~ Value khud dictionary ho sakti hai: <code>D["Asha"]["Maths"] = 90</code> marks pehle student phir subject se rakhta hai. Pehle bahari key jaancho, phir andar wali. Do keys se do level ke sawaal hal hote hain, jaise shehar aur mahine ke hisaab se bikri.]]</p>
+<div class="ex ana"><h4>[[Comparison: a library ~~ Misaal: library]]</h4><p>[[First find the shelf (outer key), then the book on that shelf (inner key). ~~ Pehle shelf dhoondho (bahari key), phir us shelf par kitaab (andar ki key).]]</p></div>
+{{Q:two}}
+{{M:nested}}
+</section>
+<section id="effects">
+<h2>Side effects</h2>
+<p>[[A procedure has a <b>side effect</b> when it changes something outside itself, such as a list, dictionary or table passed to it. In this course, a collection that a procedure modifies stays modified for the caller, while assigning a new number to a parameter does not change the caller's variable. ~~ Procedure ka <b>side effect</b> tab hota hai jab wo khud ke bahar kuch badle, jaise di gayi list, dictionary ya table. Is course mein procedure jo collection badalti hai wo bulane wale ke liye bhi badli rehti hai, jabki parameter mein naya number likhne se bulane wale ka variable nahi badalta.]]</p>
+<p>[[The common trap: a procedure that empties Table 1 as it reads. A second call then returns 0, unless the rows are moved back. ~~ Aam jaal: procedure padhte hue Table 1 khaali kar de. Rows wapas na hon to doosri call 0 lautati hai.]]</p>
+<div class="demo" id="d-side"><h4>[[Who changed my list? ~~ Meri list kisne badli?]]</h4><p class="hint">[[Compare a procedure that edits the list with one that works on a new list. ~~ List badalne wali aur nayi list par kaam karne wali procedure milao.]]</p><div class="body"></div></div>
+{{Q:table}}
+{{M:effects}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[reading what a dictionary of lists holds after a loop; then side effects and nested dictionaries. ~~ loop ke baad lists wali dictionary mein kya hai; phir side effects aur nested dictionaries.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

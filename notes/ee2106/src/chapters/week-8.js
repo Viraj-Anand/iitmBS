@@ -1,0 +1,3 @@
+(()=>{const box=body('d-path'),P=['IMem','RegRead','ALU','DMem','RegWrite'],D=[200,100,200,200,100],U={R:[1,1,1,0,1],lw:[1,1,1,1,1],sw:[1,1,1,1,0],beq:[1,1,1,0,0]},out=el('div'),m=say(),ctl=el('div');let k='lw';
+const draw=()=>{const t=D.reduce((s,d,i)=>s+d*U[k][i],0);out.replaceChildren(table(P,[U[k].map((u,i)=>u?D[i]+' ps':'-')]));m.textContent=L(`${k} needs ${t} ps. The clock must be at least 800 ps (the load).`,`${k} ko ${t} ps. Clock kam se kam 800 ps (load).`)};
+onLang(()=>{ctl.replaceChildren(row(...Object.keys(U).map(n=>btn(n,()=>{k=n;draw()},'btn quiet'))));draw()});box.append(ctl,out,m)})();

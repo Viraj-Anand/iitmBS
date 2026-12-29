@@ -1,0 +1,45 @@
+<section id="bernoulli">
+<h2>Bernoulli trials</h2>
+<p>[[A <b>Bernoulli</b> variable is 1 for success with probability $p$ and 0 for failure. Its mean is $p$ and variance $p(1-p)$. Trials are <b>i.i.d.</b> when they are independent and all have the same $p$. ~~ <b>Bernoulli</b> variable success par 1 (probability $p$) aur failure par 0. Mean $p$, variance $p(1-p)$. Trials <b>i.i.d.</b> tab jab independent hon aur sabka $p$ same ho.]]</p>
+{{Q:bern}}
+{{M:bernoulli}}
+</section>
+<section id="binomial">
+<h2>Binomial distribution</h2>
+<p>[[$X$ = number of successes in $n$ i.i.d. trials, with $n$ fixed in advance. ~~ $X$ = $n$ i.i.d. trials mein success ki ginti, $n$ pehle se tay.]]</p>
+<div class="key">$$P(X=k)={}^nC_k\,p^k(1-p)^{n-k},\qquad E[X]=np,\qquad \operatorname{Var}(X)=np(1-p)$$</div>
+<div class="ex ana"><h4>[[Comparison: guessing a quiz ~~ Misaal: quiz mein tukka]]</h4><p>[[Ten questions, four options each, pure guessing: each is a trial with $p=0.25$, and the score is binomial. ~~ Dus sawaal, chaar option, sirf tukka: har sawaal $p=0.25$ wala trial, aur score binomial.]]</p></div>
+<div class="demo" id="d-binom"><h4>[[Shape a binomial ~~ Binomial ka aakaar]]</h4><p class="hint">[[Change n and p. See when the shape is symmetric and when skewed. ~~ n aur p badlo. Kab symmetric aur kab tirchha, dekho.]]</p><div class="body"></div></div>
+{{Q:binom}}
+{{M:binomial}}
+</section>
+<section id="poisson">
+<h2>Poisson distribution</h2>
+<p>[[Counts of rare events in a fixed interval of time or space, occurring independently at a steady average rate $\lambda$: calls per minute, typos per page. ~~ Tay samay ya jagah mein durlabh events ki ginti, jo independent aur steady average rate $\lambda$ se hote hain: har minute calls, har page typos.]]</p>
+<div class="key">$$P(X=k)=\frac{e^{-\lambda}\lambda^k}{k!},\qquad E[X]=\operatorname{Var}(X)=\lambda$$</div>
+<p>[[Scale the rate to the interval asked: 3 per hour means 1.5 per half hour. It also approximates a binomial with large $n$ and small $p$, using $\lambda=np$. ~~ Rate ko poochhe gaye interval ke hisaab se badlo: 3 per hour matlab aadhe ghante mein 1.5. Bade $n$ aur chhote $p$ wale binomial ka andaaza bhi, $\lambda=np$.]]</p>
+<div class="demo" id="d-pois"><h4>[[Arrivals per hour ~~ Ghante mein aane wale]]</h4><p class="hint">[[Change the rate and watch the bars move right and spread. ~~ Rate badlo aur bars ko daayein khiskte, failte dekho.]]</p><div class="body"></div></div>
+{{Q:pois}}
+{{M:poisson}}
+</section>
+<section id="waiting">
+<h2>Waiting: geometric and negative binomial</h2>
+<p>[[<b>Geometric:</b> the number of trials up to and including the first success. ~~ <b>Geometric:</b> pehli success tak (use milakar) trials ki ginti.]]</p>
+<div class="key">$$P(X=k)=(1-p)^{k-1}p,\qquad E[X]=\frac1p,\qquad \operatorname{Var}(X)=\frac{1-p}{p^2}$$</div>
+<p>[[<b>Negative binomial:</b> trials needed for the $r$th success, $P(X=k)={}^{k-1}C_{r-1}p^r(1-p)^{k-r}$ with mean $r/p$. Some books count failures instead, so read the definition. ~~ <b>Negative binomial:</b> $r$vi success tak trials, $P(X=k)={}^{k-1}C_{r-1}p^r(1-p)^{k-r}$, mean $r/p$. Kuch kitaabein failures ginti hain, definition padho.]]</p>
+{{Q:geo}}
+{{M:waiting}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[binomial and Poisson probabilities, means and variances; recognising which model a story describes. ~~ binomial aur Poisson ki probability, mean, variance; kahani kis model ki hai, ye pehchanna.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

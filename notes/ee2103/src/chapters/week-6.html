@@ -1,0 +1,40 @@
+<!-- Own text and examples. -->
+<section id="arch">
+<h2>[[What an SoC holds ~~ SoC mein kya hota]]</h2>
+<p>[[A system on chip integrates processor cores, memories, peripherals, accelerators and the interconnect between them. A bus is simple; a crossbar or network on chip lets several transfers run at once. ~~ SoC mein processor cores, memory, peripherals, accelerator aur unhe jodne wala interconnect. Bus saadi; crossbar ya network-on-chip kai transfer ek saath.]]</p>
+<div class="ex ana"><h4>[[Comparison: A small town ~~ Misaal: Chhota shahar]]</h4><p>[[Homes, shops and offices are the blocks; the roads are the interconnect. ~~ Ghar, dukaan, daftar blocks; sadkein interconnect.]]</p></div>
+{{M:arch}}
+</section>
+<section id="ip">
+<h2>[[IP cores ~~ IP core]]</h2>
+<p>[[An IP core is a reusable block. A soft core is synthesisable code, a firm core is a netlist, a hard core is a fixed layout. Hard cores are fastest but least flexible. ~~ IP core dobara use hone wala block. Soft core synthesisable code, firm netlist, hard fixed layout. Hard sabse tez par sabse kam lachila.]]</p>
+<div class="demo" id="d-ip"><h4>[[Soft, firm or hard? ~~ Soft, firm ya hard?]]</h4><p class="hint">[[Sort each description. ~~ Har description chaanto.]]</p><div class="body"></div></div>
+{{Q:ip}}
+{{M:ip}}
+</section>
+<section id="system">
+<h2>[[System level design choices ~~ System design ke faisle]]</h2>
+<p>[[Split work between software and hardware: software is flexible, an accelerator is fast and power efficient for one job. Amdahl's law limits the gain: if a fraction f is accelerated by s, the total speedup is 1/((1-f) + f/s). ~~ Kaam software aur hardware mein baanto: software lachila, accelerator ek kaam mein tez aur kam power. Amdahl: f hissa s guna tez ho to total speedup 1/((1-f) + f/s).]]</p>
+<div class="key">$$S=\frac{1}{(1-f)+f/s}$$</div>
+<div class="demo" id="d-amd"><h4>[[Amdahl's limit ~~ Amdahl ki seema]]</h4><p class="hint">[[Change the fraction and the accelerator speed. ~~ Fraction aur accelerator speed badlo.]]</p><div class="body"></div></div>
+{{Q:amd}}
+{{M:system}}
+</section>
+<section id="integrate">
+<h2>[[Integration and hardware/software flow ~~ Integration aur HW/SW flow]]</h2>
+<p>[[Agree on the address map and interrupts, check each block against its interface, then boot firmware. Interrupts let a peripheral call the processor instead of being polled. ~~ Address map aur interrupts tay karo, har block ko interface se jaancho, phir firmware boot. Interrupt se peripheral khud bulata, baar baar poochna (polling) nahi padta.]]</p>
+{{M:integrate}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[No past papers; the questions follow the syllabus: IP core types, speedup and integration. ~~ Purane paper nahi; IP core, speedup aur integration par sawaal.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

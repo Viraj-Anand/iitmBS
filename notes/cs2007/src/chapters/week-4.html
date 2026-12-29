@@ -1,0 +1,69 @@
+<!-- Own text and examples. -->
+<section id="mle">
+<h2>[[Maximum likelihood ~~ Maximum likelihood]]</h2>
+<p>[[We assume the data came from a model with an unknown parameter, and pick the parameter under which this data is most probable. For independent points the likelihood is a product, so we maximise its logarithm. ~~ Maante hain data kisi anjaan parameter wale model se aaya, aur wo parameter chunte hain jiske neeche ye data sabse sambhav ho. Independent points par likelihood guna hai, isliye uska log maximise karte hain.]]</p>
+<div class="key">$$\hat\theta=\arg\max_\theta\sum_i\log P(x_i;\theta)$$</div>
+<div class="scroll"><table><thead><tr><th>Data model</th><th>$\hat\theta_{ML}$</th></tr></thead><tbody>
+<tr><td>Bernoulli(p)</td><td>[[fraction of ones ~~ ek ka hissa]]</td></tr>
+<tr><td>[[Gaussian, mean ~~ Gaussian, mean]]</td><td>[[sample mean ~~ sample mean]]</td></tr>
+<tr><td>[[Gaussian, variance ~~ Gaussian, variance]]</td><td>$\frac1n\sum(x_i-\bar x)^2$</td></tr>
+<tr><td>Uniform(0, a)</td><td>$\max_ix_i$</td></tr>
+</tbody></table></div>
+{{M:mle}}
+</section>
+
+<section id="bayes">
+<h2>[[Bayesian estimation ~~ Bayesian estimation]]</h2>
+<p>[[The Bayesian view treats the parameter as random, with a prior belief. After seeing data, Bayes rule gives the posterior. ~~ Bayesian nazariya parameter ko random maanta hai, ek prior vishwas ke saath. Data dekhne ke baad Bayes rule posterior deta hai.]]</p>
+<div class="key">$$P(\theta\mid D)\propto P(D\mid\theta)\,P(\theta)$$</div>
+<p>[[For a coin, a Beta($\alpha,\beta$) prior is convenient: after $n_1$ heads and $n_0$ tails the posterior is again Beta. ~~ Sikke ke liye Beta($\alpha,\beta$) prior suvidhajanak hai: $n_1$ heads aur $n_0$ tails ke baad posterior phir Beta.]]</p>
+<div class="key">$$\theta\mid D\sim\text{Beta}(\alpha+n_1,\beta+n_0),\qquad E[\theta\mid D]=\frac{\alpha+n_1}{\alpha+\beta+n}$$</div>
+<p>[[So the prior acts like imaginary tosses. With lots of data its effect fades. ~~ To prior kalpanik toss jaisa kaam karta hai. Bahut data par uska asar mit jaata hai.]]</p>
+<div class="demo" id="d-beta"><h4>[[Prior plus data ~~ Prior aur data]]</h4><p class="hint">[[Change the imaginary and the real tosses. ~~ Kalpanik aur asli toss badlo.]]</p><div class="body"></div></div>
+{{Q:beta}}
+{{M:beta}}
+</section>
+
+<section id="gmm">
+<h2>[[Gaussian mixture models ~~ Gaussian mixture models]]</h2>
+<p>[[One Gaussian has one hump. A mixture adds several: first a hidden component $z_i$ is chosen with probability $\pi_k$, then the point is drawn from that Gaussian. ~~ Ek Gaussian mein ek hump. Mixture kai jodta hai: pehle chhupa component $z_i$, probability $\pi_k$ se chunte hain, phir us Gaussian se point aata hai.]]</p>
+<div class="key">$$p(x)=\sum_{k=1}^K\pi_k\,\mathcal N(x;\mu_k,\sigma_k^2),\qquad\sum\pi_k=1$$</div>
+<p>[[With $K$ components in one dimension there are $3K-1$ free parameters: $K$ means, $K$ variances and $K-1$ weights. ~~ Ek dimension mein $K$ components ke $3K-1$ free parameters: $K$ means, $K$ variances aur $K-1$ weights.]]</p>
+{{Q:gmm}}
+{{M:gmm}}
+</section>
+
+<section id="jensen">
+<h2>[[Convexity and Jensen ~~ Convexity aur Jensen]]</h2>
+<p>[[The log of a sum is awkward to maximise. Since $\log$ is concave, Jensen’s inequality gives a lower bound that is easy to handle, and EM climbs that bound. ~~ Jod ka log maximise karna mushkil hai. $\log$ concave hai, to Jensen inequality ek aasaan lower bound deti hai, aur EM usi bound par chadhta hai.]]</p>
+<div class="key">$$\log\Big(\sum_k\lambda_ka_k\Big)\ge\sum_k\lambda_k\log a_k,\qquad\lambda_k\ge0,\ \sum\lambda_k=1$$</div>
+{{M:jensen}}
+</section>
+
+<section id="em">
+<h2>[[The EM algorithm ~~ EM algorithm]]</h2>
+<ol>
+<li>[[E step: compute the responsibility $\lambda_{ik}$ of each component for each point, using current parameters. ~~ E step: maujooda parameters se har point ke liye har component ki zimmedari $\lambda_{ik}$ nikaalo.]]</li>
+<li>[[M step: update means, variances and weights as weighted averages with those responsibilities. ~~ M step: unhi zimmedariyon se weighted average lekar means, variances aur weights badlo.]]</li>
+</ol>
+<div class="key">$$\lambda_{ik}=\frac{\pi_kf_k(x_i)}{\sum_j\pi_jf_j(x_i)},\quad\mu_k=\frac{\sum_i\lambda_{ik}x_i}{\sum_i\lambda_{ik}},\quad\pi_k=\frac1n\sum_i\lambda_{ik}$$</div>
+<p>[[The likelihood never falls, but EM can stop at a local maximum. K-means is what you get when the choices are forced to be 0 or 1 and the variances are equal and tiny. ~~ Likelihood kabhi nahi girti, par EM local maximum par ruk sakta hai. Zimmedari 0 ya 1 ho aur variances barabar aur bahut chhoti hon to K-means milta hai.]]</p>
+<div class="demo" id="d-resp"><h4>[[Responsibility of a component ~~ Component ki zimmedari]]</h4><p class="hint">[[Two Gaussians with variance 1. Move the point and the weight. ~~ Variance 1 wale do Gaussians. Point aur weight hilao.]]</p><div class="body"></div></div>
+{{Q:em}}
+{{M:em}}
+</section>
+
+<section id="cheat">
+<h2>[[Cheat sheet ~~ Cheat sheet]]</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>[[Self-check ~~ Khud ko parkho]]</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[maximum likelihood estimates, Gaussian mixtures with EM, then Bayesian estimation with a prior. ~~ maximum likelihood estimates, EM ke saath Gaussian mixtures, phir prior wala Bayesian estimation.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">[[Start again with new numbers ~~ Naye numbers se phir shuru]]</button></div>
+</div>
+</section>

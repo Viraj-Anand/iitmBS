@@ -1,0 +1,10 @@
+const g=(a,b)=>b?g(b,a%b):a;
+module.exports=({group,num,mcq,multiq,mc,multi})=>{
+mc('divide','[[If d divides both a and b, which must d divide? ~~ d, a aur b dono ko kaate to kise zaroor kaatega?]]',[['$5a-3b$',1,'Right, any integer combination.'],['$a+b+1$',0,'The extra 1 breaks it in general.'],['$a/b$',0,'That need not be an integer.']],'[[Combinations. ~~ Combinations.]]','[[d divides ax + by. ~~ d, ax + by ko kaatta.]]');
+mc('gcd','[[Which equation has no integer solutions? ~~ Kis equation ke integer hal nahi?]]',[['$6x+9y=10$',1,'Right, 3 does not divide 10.'],['$6x+9y=3$',0,'x = -1, y = 1 works.'],['$5x+7y=1$',0,'The gcd is 1.']],'[[gcd must divide the right side. ~~ gcd ko daayan paksh kaatna chahiye.]]','[[gcd(6, 9) = 3. ~~ gcd(6, 9) = 3.]]');
+group('[[Numbers ~~ Numbers]]');
+num('GCD','euclid',[[252,198],[1071,462],[610,377]],(a,b)=>({q:`<p>[[gcd of ${a} and ${b}? ~~ ${a} aur ${b} ka gcd?]]</p>`,a:g(a,b),w:[[a%b,'[[Keep going until the remainder is 0. ~~ Remainder 0 tak chalte raho.]]']],h:'[[Euclidean algorithm. ~~ Euclidean algorithm.]]',s:`<p>${g(a,b)}.</p>`}));
+num('LCM','gcd',[[12,18],[84,90],[35,21]],(a,b)=>({q:`<p>[[lcm of ${a} and ${b}? ~~ ${a} aur ${b} ka lcm?]]</p>`,a:a*b/g(a,b),w:[[a*b,'[[Divide by the gcd. ~~ gcd se bhaag do.]]']],h:'[[ab over gcd. ~~ ab bataa gcd.]]',s:`<p>${a*b/g(a,b)}.</p>`}));
+num('Remainder by 9','tests',[[58231],[99998],[12345]],(n)=>({q:`<p>[[Remainder of ${n} on division by 9? ~~ ${n} ko 9 se bhaag par remainder?]]</p>`,a:n%9,w:[[String(n).split('').reduce((s,d)=>s+ +d,0),'[[Reduce the digit sum modulo 9 as well. ~~ Digit sum ka bhi mod 9 lo.]]']],h:'[[digit sum. ~~ digit sum.]]',s:`<p>${n%9}.</p>`}));
+num('Quotient and remainder','divide',[[-17,5],[-30,7],[-8,3]],(a,b)=>({q:`<p>[[Write ${a} = ${b}q + r with r from 0 to ${b-1}. What is r? ~~ ${a} = ${b}q + r jahan r 0 se ${b-1}. r?]]</p>`,a:((a%b)+b)%b,w:[[a%b,'[[The remainder cannot be negative. ~~ Remainder negative nahi.]]']],h:'[[take q one lower. ~~ q ek kam lo.]]',s:`<p>${((a%b)+b)%b}.</p>`}));
+};

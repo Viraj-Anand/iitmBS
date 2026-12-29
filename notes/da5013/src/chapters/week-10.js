@@ -1,0 +1,4 @@
+(()=>{
+  calc('d-box',[['cx (normalised)',0,1,.05,.5,2],['cy',0,1,.05,.5,2],['w',.05,1,.05,.2,2],['h',.05,1,.05,.3,2]],([cx,cy,w,h])=>({head:['value','pixels'],rows:[['centre x',fx(cx*640,0)],['centre y',fx(cy*640,0)],['top left x',fx((cx-w/2)*640,0)],['top left y',fx((cy-h/2)*640,0)]],note:(cx-w/2<0||cy-h/2<0||cx+w/2>1||cy+h/2>1)?L('This box sticks out of the image.','Ye box image se bahar nikal raha hai.'):L('Centre minus half the size gives the corner.','Centre minus aadha size se corner.')}));
+  calc('d-iou',[['shift right',0,150,5,50],['shift down',0,150,5,0]],([dx,dy])=>{const o=Math.max(0,100-dx)*Math.max(0,100-dy),u=20000-o;return{head:['quantity','value'],rows:[['overlap area',o],['union area',u],['IoU',fx(o/u,3)]],note:o/u>=.5?L('Counts as a match at threshold 0.5.','0.5 threshold par match.'):L('Not a match at threshold 0.5.','0.5 threshold par match nahi.')}});
+})();

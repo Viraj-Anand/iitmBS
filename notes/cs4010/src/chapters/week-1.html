@@ -1,0 +1,45 @@
+<!-- Own text and examples. -->
+<section id="big">
+<h2>[[Complexity and data structures ~~ Complexity aur data structures]]</h2>
+<p>[[<b>Big O</b> says how work grows with input size n. Common orders: O(1), O(log n), O(n), O(n log n), O(n^2), O(2^n). ~~ <b>Big O</b> batata hai n badhne par kaam kaise badhta hai: O(1), O(log n), O(n), O(n log n), O(n^2), O(2^n).]]</p>
+<ul>
+<li>[[<b>Array</b>: index access O(1), insert in the middle O(n). ~~ <b>Array</b>: index O(1), beech mein insert O(n).]]</li>
+<li>[[<b>Linked list</b>: insert at a known node O(1), search O(n). ~~ <b>Linked list</b>: pata node par insert O(1), search O(n).]]</li>
+<li>[[<b>Stack</b> is last in first out, <b>queue</b> first in first out. ~~ <b>Stack</b> LIFO, <b>queue</b> FIFO.]]</li>
+<li>[[<b>Hash table</b>: average O(1) lookup, worst O(n). ~~ <b>Hash table</b>: average O(1), worst O(n).]]</li>
+<li>[[<b>Tree</b> and <b>graph</b>: hierarchy and relations; a balanced search tree gives O(log n). ~~ <b>Tree</b>, <b>graph</b>: hierarchy aur rishte; balanced search tree O(log n).]]</li>
+</ul>
+{{M:big}}
+</section>
+
+<section id="tech">
+<h2>[[Recursion, greedy and DP ~~ Recursion, greedy aur DP]]</h2>
+<p>[[<b>Recursion</b> solves a problem through smaller copies and needs a base case. <b>Greedy</b> takes the best looking step each time, which is not always optimal. <b>Dynamic programming</b> (DP) stores answers to overlapping subproblems. ~~ <b>Recursion</b> chhoti copy se hal, base case zaroori. <b>Greedy</b> har baar sabse achha dikhta kadam, hamesha sahi nahi. <b>DP</b> overlapping subproblems ke jawab store karta hai.]]</p>
+<p>[[<b>Kadane</b> finds the largest sum of a contiguous subarray in O(n): keep the best sum ending here, cur = max(x, cur + x), and the best seen. <b>Coin change</b> (fewest coins): dp[a] = 1 + min over coins c of dp[a - c], with dp[0] = 0. ~~ <b>Kadane</b> O(n) mein sabse bada lagataar subarray sum: cur = max(x, cur + x) aur best. <b>Coin change</b>: dp[a] = 1 + min dp[a - c], dp[0] = 0.]]</p>
+<div class="ex"><h4>[[Greedy can fail ~~ Greedy fail ho sakta]]</h4><p>[[Coins 1, 3, 4 and amount 6: greedy picks 4, 1, 1 (three coins), DP finds 3 + 3 (two). ~~ Coins 1, 3, 4, amount 6: greedy 4+1+1 (teen), DP 3+3 (do).]]</p></div>
+<pre class="c"><code>function maxSum(a) {
+  let cur = a[0], best = a[0];
+  for (const x of a.slice(1)) {
+    cur = Math.max(x, cur + x);
+    best = Math.max(best, cur);
+  }
+  return best;
+}</code></pre>
+<div class="demo" id="d-kad"><h4>[[Run Kadane ~~ Kadane chalao]]</h4><p class="hint">[[Step through the array -2, 5, -1, 4, -7. ~~ Array -2, 5, -1, 4, -7 par kadam se chalo.]]</p><div class="body"></div></div>
+{{M:tech}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[coin change with DP, maximum sum subarray and peak or trend problems on arrays. ~~ DP coin change, maximum subarray sum aur array mein peak wale sawaal.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

@@ -1,0 +1,51 @@
+<section id="clustering">
+<h2>Clustering as a graph problem</h2>
+<p>[[Make each point a vertex and join similar points with a weighted edge. Clusters are groups with strong links inside and weak links between. This handles shapes, such as two rings, where k-means on raw coordinates fails. ~~ Har point ek vertex, milte-julte points weighted edge se jodo. Cluster wo group jiske andar mazboot aur bahar kamzor links. Do rings jaise shapes bhi sambhalta hai jahan raw coordinates par k-means fail.]]</p>
+<div class="ex ana"><h4>[[Comparison: friend circles ~~ Misaal: dost mandli]]</h4><p>[[Split a party into two so that as few friendships as possible are broken. ~~ Party ko do mein baanto taaki kam se kam dostiyan tootein.]]</p></div>
+</section>
+
+<section id="laplacian">
+<h2>The Laplacian</h2>
+<div class="key">$$L=D-W,\qquad D_{ii}=\sum_j W_{ij},\qquad x^TLx=\tfrac12\sum_{i,j}W_{ij}(x_i-x_j)^2$$</div>
+<p>[[L is symmetric, every row sums to 0, and $x^TLx$ counts each edge once as weight times squared difference, so it is never negative. ~~ L symmetric hai, har row ka jod 0, aur $x^TLx$ har edge ko ek baar weight guna squared farak se ginta hai, to kabhi negative nahi.]]</p>
+<div class="demo" id="d-quad"><h4>[[The Laplacian quadratic form ~~ Laplacian quadratic form]]</h4><p class="hint">[[Path 1 - 2 - 3 with unit weights. ~~ Unit weight wala path 1 - 2 - 3.]]</p><div class="body"></div></div>
+{{M:laplacian}}
+{{Q:laplacian}}
+</section>
+
+<section id="eigen">
+<h2>Eigenvalues of L</h2>
+<p>[[The smallest eigenvalue is 0 with the constant vector. The number of zero eigenvalues equals the number of connected components. The second smallest, the Fiedler value, is small when the graph is nearly split. ~~ Sabse chhota eigenvalue 0, constant vector ke saath. Zero eigenvalues ki sankhya = connected components. Doosra sabse chhota (Fiedler value) tab chhota jab graph lagbhag bata ho.]]</p>
+<p>[[For the complete graph on n vertices the other eigenvalues are all n. ~~ n vertices ke complete graph mein baaki eigenvalues sab n.]]</p>
+{{M:eigen}}
+{{Q:eigen}}
+</section>
+
+<section id="cuts">
+<h2>Cuts</h2>
+<div class="key">$$cut(S)=\sum_{i\in S,\,j\notin S}W_{ij},\qquad RatioCut=cut(S)\Big(\frac1{|S|}+\frac1{|\bar S|}\Big)$$</div>
+<p>[[A plain minimum cut tends to slice off one stray vertex. Dividing by the sizes (ratio cut) or by the volumes (normalised cut) asks for balance. Minimising them exactly is NP hard; relaxing the labels to real numbers gives the second eigenvector. ~~ Saada min cut aksar ek akela vertex kaat deta hai. Size (ratio cut) ya volume (normalised cut) se bhaag dene par santulan. Exact minimum NP hard; labels ko real numbers karne par doosra eigenvector.]]</p>
+<div class="demo" id="d-cut"><h4>[[Cut a small graph ~~ Chhota graph kaato]]</h4><p class="hint">[[Two triangles joined by one edge, plus a pendant vertex 7 on vertex 6. ~~ Ek edge se jude do triangles, aur vertex 6 par latakta vertex 7.]]</p><div class="body"></div></div>
+{{M:cuts}}
+{{Q:cuts}}
+</section>
+
+<section id="algorithm">
+<h2>The algorithm</h2>
+<p>[[Build W, form L (or the normalised $I-D^{-1/2}WD^{-1/2}$), take the eigenvectors of the k smallest eigenvalues, treat each row as a new point, and run k-means on those rows. ~~ W banao, L (ya normalised $I-D^{-1/2}WD^{-1/2}$) banao, k sabse chhote eigenvalues ke eigenvectors lo, har row ko naya point maano aur un par k-means.]]</p>
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[building the Laplacian, its eigenvalues and zero eigenvalues, and cut values ~~ Laplacian banana, uske eigenvalues aur zero eigenvalues, aur cut values]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

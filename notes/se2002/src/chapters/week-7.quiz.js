@@ -1,0 +1,15 @@
+module.exports=({group,num,mcq,multiq,mc,r})=>{
+mc("axis","[[A bar chart starting its value axis at 95 mainly ~~ Jis bar chart ka value axis 95 se shuru ho wo]]",[
+ ["[[exaggerates the differences ~~ farak ko badha chadha kar dikhata hai]]",1,"[[Right. ~~ Sahi.]]"],["[[hides the categories ~~ category chhupata hai]]",0,"[[The categories stay. ~~ Category rehti hain.]]"],["[[changes the data ~~ data badal deta hai]]",0,"[[Only the drawing changes. ~~ Sirf drawing badalti hai.]]"]],"[[Bar length is read as size. ~~ Bar ki lambai size maani jaati hai.]]","[[Exaggeration. ~~ Badha chadha.]]");
+mc("tableau","[[In Tableau a workbook is ~~ Tableau mein workbook hota hai]]",[
+ ["[[the file holding sheets, dashboards and stories ~~ sheets, dashboard aur story wali file]]",1,"[[Right. ~~ Sahi.]]"],["[[a single bar in a chart ~~ chart ka ek bar]]",0,"[[That is a mark. ~~ Wo mark hai.]]"],["[[the database server ~~ database server]]",0,"[[That is a data source. ~~ Wo data source hai.]]"]],"[[Think of the file. ~~ File socho.]]","[[The container file. ~~ Container file.]]");
+mc("title","[[The best title for a chart for a busy manager ~~ Vyast manager ke liye chart ka sabse achha title]]",[
+ ["[[Returns doubled in March after the packaging change ~~ Packaging badlav ke baad March mein returns dugne]]",1,"[[Right, it states the finding. ~~ Sahi, natija batata hai.]]"],["[[Returns data ~~ Returns data]]",0,"[[No message. ~~ Koi sandesh nahi.]]"],["[[Figure 3 ~~ Figure 3]]",0,"[[No message at all. ~~ Bilkul sandesh nahi.]]"]],"[[Say the finding. ~~ Natija bolo.]]","[[Message as title. ~~ Sandesh hi title.]]");
+group("[[Charts and stories ~~ Chart aur story]]");
+mcq("Distribution","charts","[[Which chart shows the median, quartiles and outliers together? ~~ Median, quartile aur outlier ek saath kaunsa chart dikhata hai?]]",[
+ ["[[box plot ~~ box plot]]",1,"[[Right. ~~ Sahi.]]"],["[[pie chart ~~ pie chart]]",0,"[[It shows parts of a whole. ~~ Ye hisse dikhata hai.]]"],["[[line chart ~~ line chart]]",0,"[[It shows change over an order. ~~ Ye badlav dikhata hai.]]"]],"[[A box and whiskers. ~~ Box aur whisker.]]","[[Box plot. ~~ Box plot.]]");
+multiq("Good practice","story","[[Which help a reader trust a report? ~~ Report par bharosa kis se badhta hai?]]",[
+ ["[[stating the source and date ~~ srot aur tareekh likhna]]",1],["[[saying what the data cannot show ~~ data kya nahi dikha sakta ye batana]]",1],["[[removing inconvenient points silently ~~ asuvidha wale points chupchap hatana]]",0],["[[3D effects on every chart ~~ har chart par 3D effect]]",0]],"[[Honesty first. ~~ Pehle imaandaari.]]","[[The first two. ~~ Pehle do.]]");
+num("Percent change for a headline","story",[[200,260],[500,450],[80,160]],(a,b)=>({q:`<p>[[Sales went from ${a} to ${b}. Percentage change (negative if it fell)? ~~ Sales ${a} se ${b}. Percent badlav (ghati to negative)?]]</p>`,a:+r((b-a)/a*100,2),tol:.011,
+ w:[[+r((b-a)/b*100,2),"[[Divide by the old value. ~~ Purani value se bhaag do.]]"]],h:"(new − old) / old.",s:`<p>(${b} − ${a}) / ${a} × 100 = ${r((b-a)/a*100,2)}%.</p>`}));
+};

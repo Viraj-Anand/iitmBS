@@ -1,0 +1,6 @@
+tracer('d-struct',[['struct',['struct P a = {100};','struct P b = a;','struct P *q = &a;','b.hp -= 30;','q->hp -= 5;','(*q).hp += 1;'],
+ [[0,{'a.hp':100},'One struct.','Ek struct.'],[1,{'a.hp':100,'b.hp':100},'b is a full copy.','b poori copy hai.'],[2,{'a.hp':100,'b.hp':100,q:'-> a'},'q holds the address of a.','q mein a ka address.'],[3,{'a.hp':100,'b.hp':70,q:'-> a'},'Only the copy changes.','Sirf copy badli.'],[4,{'a.hp':95,'b.hp':70,q:'-> a'},'The arrow changes a itself.','Arrow asli a badalta hai.'],[5,{'a.hp':96,'b.hp':70,q:'-> a'},'(*q).hp means the same as q->hp.','(*q).hp aur q->hp ek hi.']]]]);
+(()=>{let x=0,y=10;const box=el('div',{class:'vars'}),m=say();
+  const draw=()=>{const v=[x,x+1,y,y+1];box.replaceChildren(...['RED','AMBER','GREEN','BLUE'].map((n,i)=>el('div',{class:i%2?'':'new'},el('small',{text:n}),el('b',{text:v[i]}))));
+    m.textContent=L(`enum { RED = ${x}, AMBER, GREEN = ${y}, BLUE }; Names without a value count on from the previous one.`,`enum { RED = ${x}, AMBER, GREEN = ${y}, BLUE }; bina value wale naam pichhle se aage ginte hain.`)};
+  body('d-enum').append(slider('RED',-3,9,1,x,v=>String(v),v=>{x=v;draw()}),slider('GREEN',0,20,1,y,v=>String(v),v=>{y=v;draw()}),box,m);onLang(draw)})();

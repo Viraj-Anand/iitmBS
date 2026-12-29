@@ -1,0 +1,50 @@
+<section id="shatter">
+<h2>Shattering</h2>
+<p>[[A class H shatters a set of points if it can produce every possible labelling of them. For m points and two classes that means all $2^m$ labellings. ~~ Class H points ke set ko shatter karti hai agar har sambhav labelling bana sake. m points, do classes mein saari $2^m$ labellings.]]</p>
+<div class="ex ana"><h4>[[Comparison: a flexible lock ~~ Misaal: lacheela taala]]</h4><p>[[A set is shattered if for any pattern you demand, some member of the class can match it. ~~ Set shatter hai agar tum jo pattern maango, class ka koi sadasya use bana de.]]</p></div>
+<div class="demo" id="d-shatter"><h4>[[Shatter points with intervals ~~ Intervals se shatter]]</h4><p class="hint">[[Points at 1, 2, 3 on a line. The classifier says 1 inside an interval. Toggle the wanted labels. ~~ Line par points 1, 2, 3. Interval ke andar 1. Chahiye labels badlo.]]</p><div class="body"></div></div>
+</section>
+
+<section id="vc">
+<h2>VC dimension</h2>
+<p>[[The VC dimension is the size of the largest set that H shatters. To show it equals d: give one set of d points that is shattered, and show that no set of d+1 points can be. It is enough that one set of size d works. ~~ VC dimension sabse bade shatter hone wale set ka size hai. d dikhane ko: d points ka ek set shatter karke dikhao, aur dikhao ki d+1 ka koi set nahi ho sakta. d ke liye ek hi set kaafi.]]</p>
+{{M:vc}}
+{{Q:vc}}
+</section>
+
+<section id="examples">
+<h2>Standard values</h2>
+<div class="scroll"><table><thead><tr><th>Class</th><th>VC</th></tr></thead><tbody>
+<tr><td>[[thresholds on a line, one direction ~~ line par threshold, ek dishaa]]</td><td>1</td></tr>
+<tr><td>[[intervals on a line ~~ line par intervals]]</td><td>2</td></tr>
+<tr><td>[[circles centred at the origin, inside positive ~~ origin wale circles, andar positive]]</td><td>1</td></tr>
+<tr><td>[[linear classifiers in d dimensions with bias ~~ d dimension mein bias wale linear classifiers]]</td><td>d+1</td></tr>
+<tr><td>[[axis parallel rectangles in the plane ~~ plane mein axis parallel rectangles]]</td><td>4</td></tr>
+<tr><td>[[axis parallel boxes in d dimensions ~~ d dimension ke axis parallel boxes]]</td><td>2d</td></tr>
+<tr><td>[[all functions, or trees of unlimited depth ~~ saare functions, ya anant gehraai ke trees]]</td><td>[[infinite ~~ infinite]]</td></tr></tbody></table></div>
+<p>[[A finite class has VC dimension at most $\log_2|H|$, since shattering d points needs $2^d$ different classifiers. ~~ Finite class ka VC zyada se zyada $\log_2|H|$, kyunki d points shatter karne ko $2^d$ alag classifiers chahiye.]]</p>
+{{M:examples}}
+{{Q:examples}}
+</section>
+
+<section id="bound">
+<h2>Growth and generalisation</h2>
+<p>[[The growth function counts the most labellings H can produce on m points. Sauer lemma: if VC is d, it is at most $\sum_{i=0}^{d}\binom mi$, polynomial instead of $2^m$. So a finite VC dimension means learning is possible, with samples of order $(d+\ln(1/\delta))/\epsilon^2$. ~~ Growth function: m points par H zyada se zyada kitni labellings. Sauer lemma: VC d ho to zyada se zyada $\sum_{i=0}^{d}\binom mi$, $2^m$ ke bajaye polynomial. To finite VC matlab seekhna sambhav, samples order $(d+\ln(1/\delta))/\epsilon^2$.]]</p>
+<div class="demo" id="d-growth"><h4>[[Growth of a class ~~ Class ki growth]]</h4><div class="body"></div></div>
+{{M:bound}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[the VC dimension of standard classes, which classes are finite or infinite, and counting labellings ~~ standard classes ka VC dimension, kaunsi finite ya infinite, aur labellings ginna]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

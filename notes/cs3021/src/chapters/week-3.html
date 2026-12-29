@@ -1,0 +1,44 @@
+<!-- Own text and examples. -->
+<section id="nerode">
+<h2>[[Minimum DFA and Myhill-Nerode ~~ Minimum DFA aur Myhill-Nerode]]</h2>
+<p>[[This is the most asked topic of the week. Call two strings $x$ and $y$ <b>distinguishable</b> if some ending $z$ puts exactly one of $xz$, $yz$ in $L$. The classes of indistinguishable strings are the <b>Myhill-Nerode classes</b>. $L$ is regular exactly when there are finitely many of them, and their number (the <b>index</b>) equals the number of states of the smallest DFA. ~~ Ye is week ka sabse zyada poochha jaane wala topic hai. Do strings $x$, $y$ <b>distinguishable</b> hain agar kisi ending $z$ se $xz$, $yz$ mein se theek ek $L$ mein ho. Na pehchani ja sakne wali strings ki classes <b>Myhill-Nerode classes</b> hain. $L$ tabhi regular hai jab classes finite hon, aur unki ginti (<b>index</b>) sabse chhote DFA ki states ke barabar hai.]]</p>
+<p>[[To find the minimum size, ask what is the least the machine must remember. "Number of 1s divisible by 3" needs 3 states. "Ends in 01" needs 3: nothing useful yet, just saw 0, just saw 01. ~~ Minimum size ke liye poochho ki machine ko kam se kam kya yaad rakhna hai. "1 ki ginti 3 se divisible" ko 3 states. "01 par khatam" ko 3: kuch kaam ka nahi, abhi 0 dekha, abhi 01 dekha.]]</p>
+<p>[[To minimise a given DFA: remove unreachable states, split states into accepting and non-accepting groups, then split any group whose members go to different groups on some symbol, until nothing changes. ~~ DFA minimise karne ke liye: unreachable states hatao, accepting aur non-accepting ke groups banao, phir jis group ke members kisi symbol par alag groups mein jaate hain use todo, jab tak badlaav ruke.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua sawaal]]</h4><p>[[For "length exactly 2" over {a}: the lengths 0, 1, 2 and "3 or more" all behave differently, so 4 states, one of them a dead state. ~~ {a} par "theek length 2": length 0, 1, 2 aur "3 ya zyada" sab alag behave karte hain, to 4 states, jisme ek dead state.]]</p></div>
+<div class="demo" id="d-min"><h4>[[Split until stable ~~ Stable hone tak todo]]</h4><p class="hint">[[Follow the groups. ~~ Groups par nazar rakho.]]</p><div class="body"></div></div>
+{{Q:index}}
+{{M:nerode}}
+</section>
+
+<section id="closure">
+<h2>[[Closure properties ~~ Closure properties]]</h2>
+<p>[[Regular languages are closed under union, intersection, complement, difference, concatenation, star and reversal. So if $L \cap R$ is not regular and $R$ is regular, then $L$ is not regular. Closure does not run backwards by itself: the union of two non-regular languages can be regular. ~~ Regular languages union, intersection, complement, difference, concatenation, star aur reversal ke under closed hain. Isliye agar $L \cap R$ regular nahi aur $R$ regular hai, to $L$ regular nahi. Ulta apne aap nahi chalta: do non-regular languages ka union regular ho sakta hai.]]</p>
+<p>[[A language is regular when a <b>fixed, finite</b> memory is enough. Comparing two unbounded counts, such as equal numbers of a and b, is not possible. Checking the order $a^{*}b^{*}$ or a count modulo $k$ is. ~~ Language tab regular hai jab <b>tay, finite</b> memory kaafi ho. Do bina seema wali gintiyon ki tulna, jaise a aur b barabar, nahi ho sakti. $a^{*}b^{*}$ ka kram ya mod $k$ ginti ho sakti hai.]]</p>
+<div class="demo" id="d-reg"><h4>[[Regular or not? ~~ Regular ya nahi?]]</h4><p class="hint">[[Sort each language. ~~ Har language ko chhaanto.]]</p><div class="body"></div></div>
+{{M:closure}}
+</section>
+
+<section id="pumping">
+<h2>[[The pumping lemma ~~ Pumping lemma]]</h2>
+<p>[[If $L$ is regular there is a length $p$ such that every $w \in L$ with $|w| \ge p$ can be cut as $w = xyz$ with $|y| \ge 1$, $|xy| \le p$, and $xy^{i}z \in L$ for every $i \ge 0$. It is used to prove that a language is <b>not</b> regular. Read it as a game: the opponent picks $p$, you pick $w$, the opponent picks the cut, and you pick an $i$ that leaves $L$. ~~ Agar $L$ regular hai to ek length $p$ hai ki $|w| \ge p$ wali har $w \in L$ ko $w = xyz$ mein kaat sakte hain, $|y| \ge 1$, $|xy| \le p$, aur har $i \ge 0$ ke liye $xy^{i}z \in L$. Iska use sabit karne mein hai ki language regular <b>nahi</b>. Ise game ki tarah padho: saamne wala $p$ chunta hai, tum $w$, wo cut, aur tum aisa $i$ jo $L$ se bahar le jaaye.]]</p>
+<p>[[The lemma works one way only: some non-regular languages also pump. ~~ Lemma ek hi taraf chalta hai: kuch non-regular languages bhi pump ho jaati hain.]]</p>
+<div class="ex ana"><h4>[[A short corridor ~~ Chhota corridor]]</h4><p>[[A walker with more steps than there are rooms must enter some room twice. That loop can be walked again any number of times. ~~ Rooms se zyada kadam chalne wala kisi room mein do baar aayega. Wo chakkar kitni bhi baar lagaya ja sakta hai.]]</p></div>
+<div class="demo" id="d-pump"><h4>[[Play the pumping game ~~ Pumping game khelo]]</h4><p class="hint">[[The language is $a^{n}b^{n}$. Choose how long y is and how often to repeat it. ~~ Language $a^{n}b^{n}$ hai. y ki length aur dohraav chuno.]]</p><div class="body"></div></div>
+{{Q:pump}}
+{{M:pumping}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[the minimum number of DFA states or the Myhill-Nerode index, deciding which languages are regular using closure, and applying the pumping lemma. ~~ minimum DFA states ya Myhill-Nerode index, closure se regular languages pehchanna, aur pumping lemma lagana.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

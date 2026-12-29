@@ -1,0 +1,42 @@
+<!-- Own text and examples. -->
+<section id="degree">
+<h2>[[Degree centrality ~~ Degree centrality]]</h2>
+<p>[[<b>Centrality</b> asks which node matters most, and there is more than one meaning of matters. <b>Degree centrality</b> counts direct neighbours; normalised it is deg(v)/(n-1). It finds the popular node. ~~ <b>Centrality</b> poochta hai kaun sa node sabse ahem, aur ahem ke kai matlab. <b>Degree centrality</b> seedhe neighbours ginti hai; normalise karke deg(v)/(n-1). Popular node dhoondta.]]</p>
+{{M:degree}}
+</section>
+
+<section id="close">
+<h2>[[Closeness centrality ~~ Closeness centrality]]</h2>
+<p>[[<b>Closeness centrality</b> says how near a node is to everyone: (n-1) divided by the sum of its shortest path distances to all others. A large value means it can reach all quickly. The <b>average shortest path length</b> of a node is the sum divided by (n-1), so lower is more central. ~~ <b>Closeness</b> batata hai node sabke kitna paas: (n-1) bata sabse shortest doori ka jod. Bada value matlab jaldi pahunch. Node ki <b>average shortest path length</b> = jod bata (n-1), kam matlab zyada central.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Solved example]]</h4><p>[[Path A-B-C-D-E. For C the distances are 2, 1, 1, 2: sum 6, closeness 4/6 = 0.67. For A they are 1, 2, 3, 4: sum 10, closeness 0.4. C is more central. ~~ Path A-B-C-D-E. C ki doori 2,1,1,2 jod 6, closeness 0.67. A ki 1,2,3,4 jod 10, closeness 0.4. C zyada central.]]</p></div>
+{{M:close}}
+</section>
+
+<section id="between">
+<h2>[[Betweenness centrality ~~ Betweenness centrality]]</h2>
+<p>[[<b>Betweenness</b> counts how often a node lies on shortest paths between other pairs. For each pair s, t take the fraction of their shortest paths that pass through v, and add up. It finds <b>bridges and brokers</b>. Normalised for undirected graphs: divide by (n-1)(n-2)/2. ~~ <b>Betweenness</b> batata hai node doosre jodon ke shortest raaston par kitni baar aata hai. Har jode s, t ke liye v se guzarne wale raaston ka hissa jodo. Ye <b>pul aur beech ke aadmi</b> dhoondta. Undirected normalise: (n-1)(n-2)/2 se bhaag.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Solved example]]</h4><p>[[In path A-B-C-D-E, C lies between A-D, A-E, B-D, B-E: betweenness 4. B lies between A-C, A-D, A-E: 3. Ends get 0. ~~ Path mein C, jodon A-D, A-E, B-D, B-E ke beech: 4. B, A-C, A-D, A-E ke beech: 3. Siron ka 0.]]</p></div>
+<div class="demo" id="d-graph"><h4>[[Read a graph ~~ Graph padho]]</h4><p class="hint">[[Pick a graph and a node to see all three measures. ~~ Graph aur node chuno, teeno maap dekho.]]</p><div class="body"></div></div>
+{{Q:bridge}}
+{{M:between}}
+</section>
+
+<section id="papers">
+<h2>[[Reading research papers ~~ Research papers padhna]]</h2>
+<p>[[Paper discussion weeks apply the course ideas to studies. Read for the question, data and how it was collected, method, baseline, result, limitations and ethics. ~~ Paper wale weeks course ke vichaar studies par lagate hain. Padhte waqt: sawaal, data aur kaise liya, tareeka, baseline, natija, seemayein aur ethics.]]</p>
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[computing degree, closeness and betweenness on a drawn graph, and naming which centrality finds bridges. ~~ diye graph par degree, closeness aur betweenness nikalna, aur pul kaun sa centrality dhoondta.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

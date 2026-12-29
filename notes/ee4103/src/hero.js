@@ -1,0 +1,2 @@
+/* top of the page: what a channel can carry at most */
+if($('#hero')){$('#hero').append(el('div',{class:'body'}));calc('hero',[['b','Bandwidth (MHz)','Bandwidth (MHz)',1,100,1,20],['s','SNR (dB)','SNR (dB)',0,40,1,15]],v=>({rows:[[['Capacity (Mbit/s)','Capacity (Mbit/s)'],f2(v.b*Math.log2(1+10**(v.s/10)),1)]],say:['Shannon limit: no scheme can beat it.','Shannon seema: koi tareeka isse upar nahi.']}));}

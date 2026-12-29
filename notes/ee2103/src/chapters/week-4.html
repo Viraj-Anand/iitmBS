@@ -1,0 +1,46 @@
+<!-- Own text and examples. -->
+<section id="memory">
+<h2>[[Memories on chip ~~ Chip ki memory]]</h2>
+<p>[[A memory with a address bits and d data bits holds 2 to the a words. Block RAM in FPGAs is synchronous: the data appears after the clock edge. Small memories can be built from LUTs and read at once. ~~ a address bits aur d data bits wali memory mein 2^a words. FPGA ka block RAM synchronous: data clock edge ke baad aata. Chhoti memory LUT se banti aur turant padhi jaati.]]</p>
+<pre class="code"><code>reg [7:0] mem [0:1023];
+always @(posedge clk) begin
+  if (we) mem[addr] &lt;= din;
+  dout &lt;= mem[addr];
+end</code></pre>
+<div class="ex ana"><h4>[[Comparison: Library shelves ~~ Misaal: Library ki almari]]</h4><p>[[The address is the shelf number; the data is the book on it. ~~ Address almari ka number, data uspar rakhi kitaab.]]</p></div>
+<div class="demo" id="d-mem"><h4>[[Size a memory ~~ Memory ka size]]</h4><p class="hint">[[Change the address and data widths. ~~ Address aur data width badlo.]]</p><div class="body"></div></div>
+{{Q:mem}}
+{{M:memory}}
+</section>
+<section id="decode">
+<h2>[[Memory mapped peripherals ~~ Memory mapped peripherals]]</h2>
+<p>[[Peripheral registers are given addresses, so ordinary load and store instructions control them. An address decoder looks at the high bits and enables one device. ~~ Peripheral ke registers ko address milte, to aam load/store se chalte. Address decoder upar ke bits dekh kar ek device ko enable karta.]]</p>
+<div class="demo" id="d-map"><h4>[[Which device answers? ~~ Kaun jawab dega?]]</h4><p class="hint">[[Slide the address and see the device selected. ~~ Address slide karo aur device dekho.]]</p><div class="body"></div></div>
+{{M:decode}}
+</section>
+<section id="serial">
+<h2>[[Serial interfaces ~~ Serial interface]]</h2>
+<p>[[UART sends without a shared clock: a start bit, data bits (usually 8, least significant first) and a stop bit at an agreed baud rate. SPI uses a clock, two data lines and a chip select. I2C uses two wires and device addresses. ~~ UART bina shared clock ke: start bit, data bits (aam taur 8, LSB pehle) aur stop bit, tay baud rate par. SPI mein clock, do data line aur chip select. I2C mein do taar aur device address.]]</p>
+<div class="key">$$t_{byte}=\frac{10}{\text{baud}}\quad(8\text{ data bits, 1 start, 1 stop})$$</div>
+{{Q:uart}}
+{{M:serial}}
+</section>
+<section id="bus">
+<h2>[[Bus protocols and handshakes ~~ Bus protocol aur handshake]]</h2>
+<p>[[A bus lets many blocks share wires under rules. In a valid/ready handshake data moves on a clock edge only when both valid and ready are high. AXI, AHB and Wishbone are common on chip buses. ~~ Bus par kai blocks niyam se taar share karte. valid/ready mein data tabhi jaata jab clock edge par dono high hon. AXI, AHB, Wishbone aam on-chip bus hain.]]</p>
+<p>[[Signals crossing from one clock to another need a synchroniser (two flip-flops) or a FIFO. ~~ Ek clock se doosri clock mein jaane wale signal ko synchroniser (do flip-flop) ya FIFO chahiye.]]</p>
+{{M:bus}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[No past papers; the questions follow the syllabus on memory size, decoding, serial timing and handshakes. ~~ Purane paper nahi; memory size, decoding, serial timing aur handshake par sawaal.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

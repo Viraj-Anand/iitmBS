@@ -1,0 +1,8 @@
+/* top of the page: walk through the stages of one job of this course */
+(()=>{const box=$('#net2');if(!box)return;
+  const J=[["Ticket sale", "Ticket sale", [["The booking app sends a copy of the sale to a Kafka topic", "Booking app sale ki copy Kafka topic mein bhejta hai"], ["Brokers keep it in a partition with replicas", "Broker use replicas wale partition mein rakhte hain"], ["Structured Streaming reads new records every few seconds", "Structured Streaming har kuch second naye records padhta hai"], ["The counts per destination are updated on a dashboard", "Har destination ki ginti dashboard par update hoti hai"]]], ["Nightly report", "Raat ki report", [["Extract the day's rows from the database", "Din ki rows database se nikaalo"], ["Store them in cloud storage", "Unhe cloud storage mein rakho"], ["Spark joins and aggregates them on a cluster", "Spark cluster par join aur aggregate karta hai"], ["A scheduler runs the job and retries failures", "Scheduler job chalata hai aur fail hone par retry"]]]];
+  let k=0,i=0;const list=el('ol'),m=say(),ctl=el('div',{class:'dctl'});
+  function draw(){const s=J[k][2];list.replaceChildren(...s.map((x,n)=>el('li',{style:n<=i?'font-weight:600':'opacity:.4',text:L(x[0],x[1])})));
+    m.textContent=L(`Stage ${i+1} of ${s.length}.`,`Stage ${i+1}, kul ${s.length}.`);
+    ctl.replaceChildren(el('div',{class:'seg',role:'group','aria-label':'Example'},...J.map((x,n)=>{const b=btn(L(x[0],x[1]),()=>{k=n;i=0;draw()},'');b.setAttribute('aria-pressed',n===k);return b})),btn(L('Next stage','Agla stage'),()=>{i=(i+1)%s.length;draw()}))}
+  box.append(ctl,list,m);onLang(draw)})();

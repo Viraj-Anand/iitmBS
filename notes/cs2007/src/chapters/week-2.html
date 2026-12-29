@@ -1,0 +1,73 @@
+<!-- Own text and examples. -->
+<section id="limits">
+<h2>[[Where standard PCA struggles ~~ Standard PCA kahan atakta hai]]</h2>
+<p>[[First, cost. With $d$ features the matrix $C$ is $d\times d$ and finding its eigenvectors costs about $d^3$. When $d$ is far larger than the number of points $n$, this is wasteful. ~~ Pehla, kharcha. $d$ features par $C$, $d\times d$ hai aur eigenvectors nikaalna lagbhag $d^3$. $d$, points $n$ se bahut bada ho to ye barbaadi hai.]]</p>
+<p>[[The way out: use the $n\times n$ matrix $K=X^TX$ instead. It has the same nonzero eigenvalues as $XX^T$, and if $K\beta=\mu\beta$ with unit $\beta$, then $w=X\beta/\sqrt\mu$ is a unit principal component. ~~ Raasta: $n\times n$ matrix $K=X^TX$ lo. Iske nonzero eigenvalues $XX^T$ wale hi hain, aur $K\beta=\mu\beta$ (unit $\beta$) ho to $w=X\beta/\sqrt\mu$ unit principal component hai.]]</p>
+<p>[[Second, shape. PCA only finds straight directions. Points on a circle are one dimensional in nature, yet PCA sees two equally important axes. ~~ Doosra, shape. PCA sirf seedhi dishaayein dhoondta hai. Circle ke points asal mein ek dimension ke hain, par PCA ko do barabar axes dikhte hain.]]</p>
+{{M:limits}}
+</section>
+
+<section id="feature">
+<h2>[[Feature transformation ~~ Feature transformation]]</h2>
+<p>[[Map each point $x$ to a longer vector $\phi(x)$ where the curved pattern becomes flat. A circle $x_1^2+x_2^2=4$ is a plane in the features $(x_1^2,x_2^2)$. ~~ Har point $x$ ko lambe vector $\phi(x)$ mein bhejo jahan muda hua pattern seedha ho jaye. Circle $x_1^2+x_2^2=4$, features $(x_1^2,x_2^2)$ mein plane hai.]]</p>
+<div class="key">$$\phi(x)=(1,\;\sqrt2x_1,\;\sqrt2x_2,\;x_1^2,\;x_2^2,\;\sqrt2x_1x_2)$$</div>
+<p>[[The catch is size: all monomials up to degree $p$ in $d$ variables give $\binom{d+p}{p}$ features. ~~ Dikkat size hai: $d$ variables mein degree $p$ tak ke saare monomials $\binom{d+p}{p}$ features dete hain.]]</p>
+<div class="demo" id="d-lift"><h4>[[Lift a circle ~~ Circle ko uthao]]</h4><p class="hint">[[Switch between the raw view and the squared features. ~~ Asli view aur squared features ke beech badlo.]]</p><div class="body"></div></div>
+{{M:feat}}
+</section>
+
+<section id="kernel">
+<h2>[[The kernel trick ~~ Kernel trick]]</h2>
+<p>[[A kernel gives the dot product in the new space without building it. ~~ Kernel naye space ka dot product, wo space banaye bina, de deta hai.]]</p>
+<div class="key">$$k(x,y)=\phi(x)^T\phi(y)$$</div>
+<div class="scroll"><table><thead><tr><th>Kernel</th><th>Formula</th></tr></thead><tbody>
+<tr><td>linear</td><td>$x^Ty$</td></tr>
+<tr><td>[[polynomial, degree p ~~ polynomial, degree p]]</td><td>$(x^Ty+1)^p$</td></tr>
+<tr><td>Gaussian (RBF)</td><td>$\exp\big(-\|x-y\|^2/2\sigma^2\big)$</td></tr>
+</tbody></table></div>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[For $x=(1,2)$, $y=(3,1)$ and degree 2: $x^Ty=5$, so $k=(5+1)^2=36$. No six dimensional vectors were needed. ~~ $x=(1,2)$, $y=(3,1)$, degree 2: $x^Ty=5$, to $k=(5+1)^2=36$. Chhe dimension ke vectors banane hi nahi pade.]]</p></div>
+{{Q:kern}}
+{{M:kern}}
+</section>
+
+<section id="valid">
+<h2>[[Which functions are kernels ~~ Kaunse function kernel hain]]</h2>
+<p>[[A function is a valid kernel exactly when it is symmetric and, for every finite set of points, the matrix $K_{ij}=k(x_i,x_j)$ is positive semidefinite. This is Mercer’s condition, and it is asked often. ~~ Function valid kernel tabhi hai jab symmetric ho aur har finite point set ke liye matrix $K_{ij}=k(x_i,x_j)$ positive semidefinite ho. Ye Mercer ki shart hai, aksar poochi jaati hai.]]</p>
+<div class="scroll"><table><thead><tr><th>[[If $k_1,k_2$ are kernels ~~ $k_1,k_2$ kernel hon]]</th><th>Valid?</th></tr></thead><tbody>
+<tr><td>$k_1+k_2$, and $ck_1$ with $c\ge0$</td><td>[[yes ~~ haan]]</td></tr>
+<tr><td>$k_1\cdot k_2$</td><td>[[yes ~~ haan]]</td></tr>
+<tr><td>$f(x)\,k_1(x,y)\,f(y)$</td><td>[[yes ~~ haan]]</td></tr>
+<tr><td>$k_1-k_2$</td><td>[[not in general ~~ zaroori nahi]]</td></tr>
+</tbody></table></div>
+<p>[[Quick tests to reject: $k(x,x)$ must never be negative, and $k(x,y)^2\le k(x,x)\,k(y,y)$. ~~ Reject karne ke jaldi test: $k(x,x)$ kabhi negative nahi, aur $k(x,y)^2\le k(x,x)\,k(y,y)$.]]</p>
+<div class="demo" id="d-valid"><h4>[[Valid kernel or not? ~~ Valid kernel hai ya nahi?]]</h4><p class="hint">[[Sort each function of x and y. ~~ x aur y ke har function ko chhaanto.]]</p><div class="body"></div></div>
+{{Q:valid}}
+{{M:valid}}
+</section>
+
+<section id="kpca">
+<h2>[[Kernel PCA ~~ Kernel PCA]]</h2>
+<p>[[Kernel PCA is PCA in the feature space, done entirely through $K$. Compute $K$, centre it, take its top eigenvectors, and read off the coordinates of each point. ~~ Kernel PCA feature space mein PCA hai, poora $K$ ke zariye. $K$ banao, centre karo, top eigenvectors lo, aur har point ke coordinates padho.]]</p>
+<ol>
+<li>[[$K^c=(I-\tfrac1n\mathbf 1\mathbf 1^T)K(I-\tfrac1n\mathbf 1\mathbf 1^T)$ ~~ $K^c=(I-\tfrac1n\mathbf 1\mathbf 1^T)K(I-\tfrac1n\mathbf 1\mathbf 1^T)$]]</li>
+<li>[[Eigenpairs $K^c\beta=\mu\beta$, then $\alpha=\beta/\sqrt\mu$. ~~ Eigenpairs $K^c\beta=\mu\beta$, phir $\alpha=\beta/\sqrt\mu$.]]</li>
+<li>[[Coordinates of point $i$: $\sum_j\alpha_jK^c_{ij}$. ~~ Point $i$ ke coordinates: $\sum_j\alpha_jK^c_{ij}$.]]</li>
+</ol>
+<p>[[We get the projections of the points, but usually not the direction $w$ itself, since $w$ lives in the large space. ~~ Points ke projections milte hain, par aam taur par $w$ khud nahi, kyunki wo bade space mein hai.]]</p>
+{{M:kpca}}
+</section>
+
+<section id="cheat">
+<h2>[[Cheat sheet ~~ Cheat sheet]]</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>[[Self-check ~~ Khud ko parkho]]</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[kernel functions (which are valid, and computing values), then polynomial feature maps and kernel PCA. ~~ kernel functions (kaun valid hai, value nikaalna), phir polynomial feature maps aur kernel PCA.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">[[Start again with new numbers ~~ Naye numbers se phir shuru]]</button></div>
+</div>
+</section>

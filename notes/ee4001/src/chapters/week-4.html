@@ -1,0 +1,38 @@
+<!-- Own text and examples. -->
+<section id="vq">
+<h2>[[Vector quantization ~~ Vector quantization]]</h2>
+<p>[[Vector quantization replaces each feature vector by the index of the nearest codeword in a codebook. K-means builds the codebook: assign each point to its nearest centroid, move each centroid to the mean of its points, repeat. K is fixed in advance and the result depends on the start, so it need not be the global best. ~~ Vector quantization har feature vector ko codebook ke sabse paas wale codeword ke index se badal deta hai. K-means codebook banata hai: har point sabse paas wale centroid ko do, centroid ko apne points ke mean par le jao, dohrao. K pehle se fixed hai aur natija shuruaat par nirbhar, isliye global best zaroori nahi.]]</p>
+<p>[[The LBG algorithm grows a codebook: start with one centroid, split each into two nearby copies, run K-means, and repeat until the size is reached. Residual VQ quantizes the input, then quantizes the leftover error with a second codebook, and so on; N layers of K codewords give K to the power N combinations from only K times N entries. ~~ LBG codebook ko badhata hai: ek centroid se shuru, har ek ko do paas ki copy mein todo, K-means chalao, size aane tak dohrao. Residual VQ input quantize karta hai, phir bachi error ko doosre codebook se, aage bhi; K codewords ki N layers sirf K guna N entries se K ki power N combinations deti hain.]]</p>
+<div class="ex ana"><h4>[[Comparison: shirt sizes ~~ Misaal: shirt size]]</h4><p>[[Every body is different, yet a shop stocks S, M, L. You are given the nearest size. ~~ Har sharir alag, par dukaan S, M, L rakhti hai. Tumhe sabse paas wala size milta hai.]]</p></div>
+<div class="demo" id="d-km"><h4>[[One dimensional K-means ~~ Ek dimension K-means]]</h4><p class="hint">[[Points 2, 4, 5, 8, 9, 14. Press to assign and update. ~~ Points 2, 4, 5, 8, 9, 14. Dabakar assign aur update karo.]]</p><div class="body"></div></div>
+{{M:vq}}
+</section>
+<section id="markov">
+<h2>[[Markov chains ~~ Markov chain]]</h2>
+<p>[[In a first order Markov chain the next state depends only on the present one. It needs initial probabilities and a transition matrix whose rows add to one. The probability of a state sequence is the initial probability times each transition used. ~~ First order Markov chain mein agla state sirf maujooda state par nirbhar. Chahiye initial probabilities aur transition matrix jiski har row ka jod ek. State sequence ki probability: initial guna har istemaal hua transition.]]</p>
+<div class="key">$$P(q_1,\dots,q_T)=\pi_{q_1}\prod_{t=2}^{T}a_{q_{t-1}q_t}$$</div>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya udaharan]]</h4><p>[[Start Sunny with probability 1, Sunny to Sunny 0.8, Sunny to Rainy 0.2. Sunny, Sunny, Rainy has probability 1 × 0.8 × 0.2 = 0.16. ~~ Shuru Sunny (probability 1), Sunny se Sunny 0.8, Sunny se Rainy 0.2. Sunny, Sunny, Rainy = 1 × 0.8 × 0.2 = 0.16.]]</p></div>
+{{Q:row}}
+{{M:markov}}
+</section>
+<section id="viterbi">
+<h2>[[Greedy decoding and Viterbi ~~ Greedy aur Viterbi]]</h2>
+<p>[[When states are hidden and we only see observations, we want the single most probable state path. Greedy picks the best state at each step and can never undo a choice. Viterbi keeps, for every state, the best path that ends there, and traces back at the end. ~~ Jab states chhipe hon aur sirf observations dikhein, sabse sambhavit ek state path chahiye. Greedy har kadam par sabse achha state chunta hai aur wapas nahi le sakta. Viterbi har state ke liye wahan khatam hone wala best path rakhta hai aur ant mein traceback karta hai.]]</p>
+<div class="key">$$\delta_1(j)=\pi_j b_j(o_1),\qquad\delta_t(j)=\max_i\big[\delta_{t-1}(i)\,a_{ij}\big]b_j(o_t)$$</div>
+<p>[[With N states and T observations the cost grows as N squared times T, against N to the power T for listing every path. ~~ N states aur T observations par kharch N squared guna T, jabki har path ginne par N ki power T.]]</p>
+<div class="demo" id="d-vit"><h4>[[Greedy against Viterbi ~~ Greedy banaam Viterbi]]</h4><p class="hint">[[Tags N and V for two words after a Noun. Word 2 emits 0.5 from both tags; word 3 emits 0.6 from V. ~~ Noun ke baad do shabdon ke tag N ya V. Word 2 dono tag se 0.5; word 3 V se 0.6.]]</p><div class="body"></div></div>
+{{M:vit}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: facts about K-means, one K-means or LBG iteration, nearest codeword, the best path by greedy and by Viterbi. ~~ Zyada poocha jata hai: K-means ke tathya, K-means ya LBG ka ek iteration, sabse paas codeword, greedy aur Viterbi se best path.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

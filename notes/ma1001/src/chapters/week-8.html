@@ -1,0 +1,50 @@
+<section id="differentiable">
+<h2>The derivative and differentiability</h2>
+<p>[[The derivative is the limit of the slope of a secant as the two points come together. It is the slope of the tangent and the rate of change at that instant. ~~ Derivative, secant ke slope ki limit hai jab dono points paas aate hain. Yahi tangent ka slope aur us pal ki badlaav ki raftaar hai.]]</p>
+<div class="key">$$f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}{h}$$</div>
+<p>[[Differentiable implies continuous, but not the other way round. $|x|$ is continuous at 0 yet has a corner: the slope is $-1$ from the left and $1$ from the right. Jumps, corners and vertical tangents all break differentiability. ~~ Differentiable ho to continuous hoga, ulta zaruri nahi. $|x|$, 0 par continuous hai par wahan kona hai: left se slope $-1$, right se $1$. Jump, kona aur vertical tangent teeno differentiability todte hain.]]</p>
+<div class="ex ana"><h4>[[Comparison: a speedometer ~~ Misaal: speedometer]]</h4><p>[[Average speed uses a whole trip. The speedometer shows the speed at this instant: that is a derivative. ~~ Average speed poore safar ki hoti hai. Speedometer is pal ki speed dikhata hai: wahi derivative hai.]]</p></div>
+<div class="demo" id="d-tan"><h4>[[Secant becomes tangent ~~ Secant se tangent]]</h4><p class="hint">[[Shrink h and watch the secant slope settle. Try it on the corner too. ~~ h ko chhota karo aur secant ka slope tikta dekho. Kone par bhi try karo.]]</p><div class="body"></div></div>
+{{Q:corner}}
+{{M:differentiable}}
+</section>
+<section id="rules">
+<h2>Rules for computing derivatives</h2>
+<div class="scroll"><table><thead><tr><th>$f$</th><th>$f'$</th></tr></thead><tbody>
+<tr><td>$x^n$</td><td>$nx^{n-1}$</td></tr><tr><td>$e^x$</td><td>$e^x$</td></tr><tr><td>$\ln x$</td><td>$1/x$</td></tr><tr><td>$\sin x$</td><td>$\cos x$</td></tr><tr><td>$\cos x$</td><td>$-\sin x$</td></tr></tbody></table></div>
+<div class="key">$$(uv)'=u'v+uv',\quad \Big(\frac uv\Big)'=\frac{u'v-uv'}{v^2},\quad \big(g(h(x))\big)'=g'(h(x))\,h'(x)$$</div>
+<p>[[L'Hopital's rule: for a limit of the form $0/0$ or $\infty/\infty$, you may differentiate the top and the bottom separately. Check the form first. ~~ L'Hopital rule: $0/0$ ya $\infty/\infty$ form ki limit mein upar aur neeche ko alag-alag differentiate kar sakte ho. Pehle form check karo.]]</p>
+{{Q:chain}}
+{{M:rules}}
+</section>
+<section id="tangent">
+<h2>Tangent lines and linear approximation</h2>
+<p>[[The tangent at $x=a$ is the best straight-line stand-in for $f$ near $a$. ~~ $x=a$ par tangent, $a$ ke paas $f$ ka sabse achha seedha-line roop hai.]]</p>
+<div class="key">$$L(x)=f(a)+f'(a)\,(x-a)$$</div>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[$f(4)=6$ and $f'(4)=-2$. Then $f(4.2)\approx6+(-2)(0.2)=5.6$. ~~ $f(4)=6$, $f'(4)=-2$. To $f(4.2)\approx6+(-2)(0.2)=5.6$.]]</p></div>
+<p>[[The normal line is perpendicular to the tangent, with slope $-1/f'(a)$. ~~ Normal line tangent par perpendicular hai, slope $-1/f'(a)$.]]</p>
+{{Q:linear}}
+{{M:tangent}}
+</section>
+<section id="extrema">
+<h2>Critical points, maxima and minima</h2>
+<p>[[A critical point is where $f'(x)=0$ or does not exist. If $f'$ changes from positive to negative there, it is a local maximum; from negative to positive, a local minimum; no change, neither. ~~ Critical point wahan hai jahan $f'(x)=0$ ho ya exist na kare. $f'$ plus se minus ho to local maximum; minus se plus to local minimum; badlaav na ho to koi nahi.]]</p>
+<p>[[Second derivative test: at a point with $f'=0$, $f''\lt0$ means maximum and $f''\gt0$ means minimum. $f''=0$ decides nothing. For the largest or smallest value on $[a,b]$, compare $f$ at the critical points and at both ends. ~~ Second derivative test: $f'=0$ wale point par $f''\lt0$ to maximum, $f''\gt0$ to minimum. $f''=0$ se kuch tay nahi. $[a,b]$ par sabse badi ya chhoti value ke liye critical points aur dono siron par $f$ milao.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[$f=x^3-12x$. $f'=3x^2-12=0$ at $x=\pm2$. $f''=6x$: maximum at $-2$ (value 16), minimum at 2 (value $-16$). ~~ $f=x^3-12x$. $f'=3x^2-12=0$, $x=\pm2$. $f''=6x$: $-2$ par maximum (16), 2 par minimum ($-16$).]]</p></div>
+<div class="demo" id="d-ext"><h4>[[Find the peaks and valleys ~~ Peaks aur valleys dhoondo]]</h4><p class="hint">[[Slide x, read the slope, and find where it becomes 0. ~~ x khiskao, slope padho, aur dhoondo kahan 0 hota hai.]]</p><div class="body"></div></div>
+{{Q:kind}}
+{{M:extrema}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[maxima, minima and critical points; tangents and linear approximation; where a function is not differentiable; computing derivatives and limits with L'Hopital. ~~ maxima, minima aur critical points; tangent aur linear approximation; function kahan differentiable nahi; derivative nikaalna aur L'Hopital se limit.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

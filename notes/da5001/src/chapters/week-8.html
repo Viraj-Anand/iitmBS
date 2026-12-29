@@ -1,0 +1,84 @@
+<section id="kafka">
+<h2>Topics, partitions and offsets</h2>
+<p>[[A Kafka topic is split into partitions. Each partition is an ordered log, and every record has an offset. A record with a key goes to the partition chosen by the partitioner, usually a hash of the key, so records of one key stay in order. Records stay for a retention time and can be read again. ~~ Kafka topic partitions mein bata hota hai. Har partition kram wala log hai aur har record ka offset. Key wala record partitioner ke chune partition mein jaata hai, aam taur par key ka hash, isliye ek key ke records kram mein rehte hain. Records retention time tak rehte hain aur dobara padhe ja sakte hain.]]</p>
+<pre>producer = KafkaProducer(bootstrap_servers="host:9092")
+future = producer.send("tickets", key=b"PNQ", value=b"1")
+future.add_callback(on_ok).add_errback(on_fail)</pre>
+{{M:kafka}}
+{{Q:kafka}}
+</section>
+
+<section id="replicas">
+<h2>Replicas and acknowledgements</h2>
+<p>[[Each partition has one leader and follower copies on other brokers. The producer writes to the leader. With acks set to all, the write is confirmed only when the in-sync replicas have it, which is safer and slower. With acks 1 only the leader confirms. If a broker dies, an in-sync follower becomes leader. ~~ Har partition ka ek leader aur doosre brokers par follower copies. Producer leader ko likhta hai. acks=all par write tab pakka hota hai jab in-sync replicas ke paas ho, safe par dheema. acks 1 par sirf leader confirm karta hai. Broker mare to in-sync follower leader banta hai.]]</p>
+<p>[[With one partition and two synchronous copies on two brokers, adding more consumers does not add parallel reading of that partition, and both brokers do the work of every write. ~~ Do brokers par ek partition ki do synchronous copies hon to zyada consumers us partition ki reading parallel nahi karte, aur har write ka kaam dono brokers karte hain.]]</p>
+{{M:replicas}}
+{{Q:replicas}}
+</section>
+
+<section id="groups">
+<h2>Consumer groups</h2>
+<p>[[Consumers with the same group_id form a group and share the partitions: each partition is read by exactly one member of the group. Extra members beyond the number of partitions stay idle. A different group reads everything again with its own offsets. ~~ Same group_id wale consumers group bante hain aur partitions baantte hain: har partition group ke theek ek member ke paas. Partitions se zyada members khaali baithte hain. Doosra group apne offsets se sab dobara padhta hai.]]</p>
+<div class="demo" id="d-part"><h4>[[Spread partitions over consumers ~~ Partitions consumers mein baanto]]</h4><div class="body"></div></div>
+{{M:groups}}
+{{Q:groups}}
+</section>
+
+<section id="speed">
+<h2>A slow Kafka pipeline</h2>
+<p>[[Look for the bottleneck. Brokers serve recent data from the operating system page cache, so more memory per broker helps; more brokers spread partitions and load. Memory costs more than disk, but slow reads from disk cost time. More partitions allow more consumers to work at once. ~~ Rukawat dhoondo. Brokers taaza data OS page cache se dete hain, isliye broker ki zyada memory madad karti hai; zyada brokers partitions aur load baantte hain. Memory disk se mehngi hai par disk se dheema padhna samay leta hai. Zyada partitions zyada consumers ko saath kaam karne dete hain.]]</p>
+</section>
+
+<section id="structured">
+<h2>Structured Streaming with Kafka</h2>
+<p>[[Spark treats a stream as a table that keeps growing. The same query can be written for batch or streaming: mostly the read and write calls change. A trigger says how often a micro-batch runs. ~~ Spark stream ko badhti table maanta hai. Wahi query batch ya streaming ke liye likhi ja sakti hai: mukhya roop se read aur write calls badalte hain. Trigger batata hai micro-batch kitni baar chale.]]</p>
+<pre># streaming
+df = spark.readStream.format("kafka").option("subscribe", "in").load()
+df.writeStream.format("kafka").option("topic", "out") \
+  .option("checkpointLocation", ck).trigger(processingTime="10 seconds").start()
+
+# batch over the same topic
+df = spark.read.format("kafka").option("subscribe", "in").load()
+df.write.format("kafka").option("topic", "out").save()</pre>
+{{M:structured}}
+{{Q:structured}}
+</section>
+
+<section id="exactly">
+<h2>Failures and exactly-once</h2>
+<p>[[The checkpoint stores which offsets each batch covered and the state. After a machine failure the job restarts and continues from those offsets. A batch that was half done runs again. ~~ Checkpoint likhta hai har batch ne kaunse offsets liye aur state kya hai. Machine fail ho to job restart hokar unhi offsets se aage badhta hai. Aadha hua batch dobara chalta hai.]]</p>
+<p>[[Exactly-once output needs a replayable source, checkpointing and a sink that is idempotent or transactional. A side effect inside the processing, such as printing the time or sending an email, is not undone: after a rerun it happens twice and is visible. The Kafka sink of Spark is at-least-once, so duplicates there are possible. ~~ Exactly-once output ke liye replay wala source, checkpoint aur idempotent ya transactional sink chahiye. Processing ke andar ka side effect, jaise time print karna ya email bhejna, wapas nahi hota: dobara chalne par do baar hota hai aur dikhta hai. Spark ka Kafka sink at-least-once hai, wahan duplicates ho sakte hain.]]</p>
+<div class="ex ana"><h4>[[Comparison: a bookmark ~~ Misaal: bookmark]]</h4><p>[[If you lose your place you go back to the bookmark and read those pages again. Notes you already wrote in the margin are written a second time. ~~ Jagah kho jaaye to bookmark se dobara padhte ho. Margin mein pehle likhe notes doosri baar likhe jaate hain.]]</p></div>
+{{M:exactly}}
+{{Q:exactly}}
+</section>
+
+<section id="watermark">
+<h2>Windows and watermarks</h2>
+<p>[[Events can arrive late. A watermark says how late is still accepted: it trails the latest event time seen by the chosen delay. Windows that end before the watermark are closed and their state can be dropped. ~~ Events der se aa sakte hain. Watermark batata hai kitni der tak maanein: wo sabse naye event time se chuni hui delay peeche chalta hai. Watermark se pehle khatm hone wali windows band hoti hain aur unki state hatai ja sakti hai.]]</p>
+<div class="key">$$\text{watermark}=\max(\text{event time seen})-\text{allowed lateness}$$</div>
+<div class="demo" id="d-water"><h4>[[Is the late event counted? ~~ Der wala event gina jaayega?]]</h4><div class="body"></div></div>
+{{M:watermark}}
+</section>
+
+<section id="design">
+<h2>Designing a live dashboard</h2>
+<p>[[To show the top destinations of ticket sales in near real time: send a copy of each sale to a Kafka topic, let Structured Streaming read it every few seconds, aggregate per destination and write the result where the dashboard reads. Do not run heavy queries on the booking database. For a slow legacy report, capture database changes with CDC into Kafka and process them with Spark. ~~ Ticket sales ke top destinations lagbhag turant dikhane ko: har sale ki copy Kafka topic mein bhejo, Structured Streaming har kuch second padhe, destination ke hisaab se aggregate kare aur dashboard ki jagah likhe. Booking database par bhaari query mat chalao. Dheeme purane report ke liye CDC se database badlaav Kafka mein laao aur Spark se process karo.]]</p>
+{{M:design}}
+{{Q:design}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[what happens after a machine failure, designing a real time pipeline with CDC and Kafka, batch against streaming code, side effects seen twice, speeding up Kafka and replicas ~~ machine fail hone par kya hota hai, CDC aur Kafka se real time pipeline, batch banaam streaming code, do baar dikhne wale side effects, Kafka tez karna aur replicas]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

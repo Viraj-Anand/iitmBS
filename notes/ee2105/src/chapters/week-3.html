@@ -1,0 +1,43 @@
+<!-- Own text and examples. -->
+<section id="meter">
+<h2>[[Multimeter and power supply ~~ Multimeter aur power supply]]</h2>
+<p>[[Voltage is measured in parallel with a high input resistance; current in series with a small shunt. A meter loads the circuit: a 10 megaohm input across a high resistance node changes the reading. A bench supply has voltage and current limit modes. ~~ Voltage parallel mein high input resistance se; current series mein chhote shunt se. Meter circuit par load daalta: high resistance node par reading badal jaati. Supply mein voltage aur current limit mode.]]</p>
+<div class="key">$$V_{meas}=V_{true}\frac{R_{in}}{R_{in}+R_s}$$</div>
+<div class="demo" id="d-load"><h4>[[Meter loading ~~ Meter ka load]]</h4><p class="hint">[[Change the source resistance. ~~ Source resistance badlo.]]</p><div class="body"></div></div>
+{{Q:load}}
+{{M:meter}}
+</section>
+<section id="scope">
+<h2>[[Oscilloscope and signal generator ~~ Oscilloscope aur signal generator]]</h2>
+<p>[[A scope plots voltage against time. Choose bandwidth at least several times the signal frequency, and trigger on a stable edge. A 10x probe lowers loading and capacitance. A generator supplies sine, square and pulse waves. ~~ Scope voltage vs time dikhata. Bandwidth signal se kai guna, trigger stable edge par. 10x probe load aur capacitance ghatata. Generator sine, square, pulse deta.]]</p>
+<div class="key">$$t_r\approx\frac{0.35}{BW}$$</div>
+<div class="ex ana"><h4>[[Comparison: Camera shutter ~~ Misaal: Camera shutter]]</h4><p>[[A slow camera blurs a fast ball; a low bandwidth scope rounds off a fast edge. ~~ Dheema camera tez ball ko dhundhla karta; kam bandwidth scope edge ko gol.]]</p></div>
+{{Q:bw}}
+{{M:scope}}
+</section>
+<section id="spectrum">
+<h2>[[Spectrum and logic analysers ~~ Spectrum aur logic analyser]]</h2>
+<p>[[A spectrum analyser shows power against frequency. A logic analyser captures many digital lines as 0 or 1 with timing, not analog shape. ~~ Spectrum analyser frequency vs power. Logic analyser kai digital lines 0/1 aur timing, analog shape nahi.]]</p>
+{{M:spectrum}}
+</section>
+<section id="fft">
+<h2>[[Sampling, FFT and noise ~~ Sampling, FFT aur noise]]</h2>
+<p>[[Sampling must exceed twice the highest frequency, else aliasing shows a false lower frequency. An FFT of N samples at rate fs has bins fs/N apart. Averaging K readings cuts random noise by the square root of K. ~~ Sampling sabse badi frequency ke dugne se zyada, warna aliasing jhoothi kam frequency dikhata. FFT bin fs/N door. K readings ka average random noise ko root K se ghatata.]]</p>
+<div class="key">$$\Delta f=\frac{f_s}{N},\qquad \sigma_{avg}=\frac{\sigma}{\sqrt K}$$</div>
+<div class="demo" id="d-alias"><h4>[[See aliasing ~~ Aliasing dekho]]</h4><p class="hint">[[Change signal and sampling frequency. ~~ Signal aur sampling frequency badlo.]]</p><div class="body"></div></div>
+{{Q:alias}}
+{{M:fft}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[No past papers; the questions follow the syllabus: loading error, rise time, FFT resolution, aliasing and averaging. ~~ Purane paper nahi; loading, rise time, FFT resolution, aliasing aur averaging par sawaal.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

@@ -1,0 +1,35 @@
+<!-- Own text and examples. -->
+<section id="bnb">
+<h2>[[Branch and bound ~~ Branch and bound]]</h2>
+<p>[[Exact methods accept exponential time but prune. <b>Backtracking</b> abandons partial solutions that are already infeasible. <b>Branch and bound</b> also computes a bound on the best completion and drops a branch that cannot beat the best solution found so far. For knapsack the fractional (greedy by value per weight) value is an upper bound. ~~ Exact tareeke exponential time maan kar kaat-chhaant karte. <b>Backtracking</b> namumkin adhoore hal chhodta. <b>Branch and bound</b> us branch ka best bound nikalta aur jo ab tak ke best se behtar na ho sake use chhodta. Knapsack mein fractional (value/weight greedy) upper bound.]]</p>
+<div class="demo" id="d-bb"><h4>[[Prune or explore? ~~ Kaatein ya dekhein?]]</h4><p class="hint">[[Move the best found value and see which branches die. ~~ Best value badlo aur dekho kaun si branch mari.]]</p><div class="body"></div></div>
+{{M:bnb}}
+</section>
+
+<section id="ie">
+<h2>[[Inclusion exclusion and TSP DP ~~ Inclusion exclusion aur TSP DP]]</h2>
+<p>[[<b>Inclusion exclusion</b> counts what avoids all bad properties: total minus singles plus pairs and so on, 2^k terms. It counts Hamiltonian paths as walks that miss no vertex, using polynomial space. <b>Held Karp</b> DP for TSP: C(S, v) is the cheapest path from the start through exactly S ending at v; time O(n^2 2^n), space O(n 2^n), far better than n!. ~~ <b>Inclusion exclusion</b> saari buri property se bachne walon ko ginta: total - ek + do ..., 2^k terms. Hamiltonian path ko aise walks se ginta jo koi vertex na chhodein, polynomial space. <b>Held Karp</b>: C(S, v) start se exactly S hokar v tak sabse sasta; time O(n^2 2^n), space O(n 2^n), n! se bahut behtar.]]</p>
+{{Q:hk}}
+{{M:ie}}
+</section>
+
+<section id="local">
+<h2>[[Local search ~~ Local search]]</h2>
+<p>[[Start with any solution and apply small improving changes (2-opt swaps two edges of a tour) until none helps. The result is a <b>local</b> optimum, maybe far from the best; restarts or random moves (simulated annealing) help. For <b>max cut</b>, moving a vertex while it increases the cut ends with at least half the edges cut. ~~ Kisi hal se shuru, chhote sudhaar (2-opt tour ke do edge badalta) jab tak koi madad na kare. Natija <b>local</b> optimum, best se door ho sakta; restart ya random moves (simulated annealing) madad karte. <b>Max cut</b> mein vertex khiskate raho: ant mein kam se kam aadhe edges cut.]]</p>
+{{M:local}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[this week has no tagged past questions; learn the Held Karp bound, when a branch is pruned and the max cut half guarantee. ~~ is week ke tagged past sawaal nahi; Held Karp bound, branch kab katti aur max cut aadha guarantee yaad karo.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

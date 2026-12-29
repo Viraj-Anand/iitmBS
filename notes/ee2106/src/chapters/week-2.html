@@ -1,0 +1,43 @@
+<!-- Own text and examples. -->
+<section id="jump">
+<h2>[[Flags and jumps ~~ Flags aur jumps]]</h2>
+<p>[[cmp a, b subtracts without saving and sets flags. Then je, jne, jl, jg use signed meaning and jb, ja unsigned. loop decrements ecx and jumps if it is not zero. ~~ cmp a, b ghatata par save nahi, flags set karta. je, jne, jl, jg signed; jb, ja unsigned. loop ecx ghata kar zero na ho to jump.]]</p>
+<pre class="code"><code>      mov ecx, 5
+      xor eax, eax
+next: add eax, ecx
+      loop next       ; eax = 15</code></pre>
+{{Q:jump}}
+{{M:jump}}
+</section>
+<section id="stack">
+<h2>[[The stack ~~ Stack]]</h2>
+<p>[[The stack grows towards lower addresses. push subtracts 4 from esp and stores; pop loads and adds 4. Last in, first out. ~~ Stack neeche address ki taraf badhta. push esp se 4 ghata kar store; pop load karke 4 jodta. Aakhri andar, pehla bahar.]]</p>
+<div class="ex ana"><h4>[[Comparison: Stack of plates ~~ Misaal: Plate ka dher]]</h4><p>[[You take the plate you put last. ~~ Jo plate aakhri rakhi wahi pehle uthti.]]</p></div>
+<div class="demo" id="d-stack"><h4>[[Push and pop ~~ Push aur pop]]</h4><p class="hint">[[Watch esp move. ~~ esp ko chalte dekho.]]</p><div class="body"></div></div>
+{{Q:stack}}
+{{M:stack}}
+</section>
+<section id="call">
+<h2>[[Call and return ~~ Call aur return]]</h2>
+<p>[[call pushes the address of the next instruction and jumps. ret pops it into eip. If the stack is not balanced before ret, the program jumps to a wrong place. ~~ call agle instruction ka address push karke jump. ret use eip mein pop. ret se pehle stack barabar na ho to galat jagah jump.]]</p>
+{{M:call}}
+</section>
+<section id="string">
+<h2>[[String instructions ~~ String instructions]]</h2>
+<p>[[movsb copies a byte from [esi] to [edi] and moves both pointers; rep repeats it ecx times. stosb stores al, lodsb loads al, scasb and cmpsb compare. cld makes pointers go up, std down. ~~ movsb [esi] se [edi] byte copy karke pointer badhata; rep ecx baar. stosb al store, lodsb al load, scasb/cmpsb compare. cld upar, std neeche.]]</p>
+{{Q:rep}}
+{{M:string}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[No past papers; the questions follow the syllabus: loop results, stack pointer values and rep counts. ~~ Purane paper nahi; loop result, stack pointer aur rep count par sawaal.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

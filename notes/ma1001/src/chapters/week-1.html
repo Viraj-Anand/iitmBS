@@ -1,0 +1,59 @@
+<section id="numbers">
+<h2>Number systems</h2>
+<p>[[The natural numbers $\mathbb N$ are used to count. The integers $\mathbb Z$ add zero and the negatives. A rational number in $\mathbb Q$ is a fraction $p/q$ of integers with $q\ne 0$. The real numbers $\mathbb R$ also contain numbers such as $\sqrt2$ and $\pi$ that are no such fraction. ~~ Natural numbers $\mathbb N$ ginne ke kaam aate hain. Integers $\mathbb Z$ mein zero aur negative bhi hain. Rational number $\mathbb Q$ integers ka fraction $p/q$ hota hai jisme $q\ne 0$. Real numbers $\mathbb R$ mein $\sqrt2$ aur $\pi$ jaise numbers bhi hain jo aise fraction nahi hain.]]</p>
+<p>[[Each of these sits inside the next: $\mathbb N\subset\mathbb Z\subset\mathbb Q\subset\mathbb R$. A decimal that ends or repeats is rational. One that goes on without repeating is irrational. Some courses count 0 as natural and some do not, so read what the question says. ~~ Har set agle ke andar hai: $\mathbb N\subset\mathbb Z\subset\mathbb Q\subset\mathbb R$. Jo decimal khatam ho ya repeat ho wo rational hai. Jo bina repeat kiye chalta rahe wo irrational. Kahin 0 ko natural maante hain, kahin nahi, isliye sawaal dhyaan se padho.]]</p>
+</section>
+<section id="sets">
+<h2>Sets, subsets and products</h2>
+<p>[[A set is a collection of distinct things. Order and repeats do not matter. $A\subseteq B$ means every member of $A$ is in $B$. A set with $n$ members has $2^n$ subsets, counting the empty set and itself. ~~ Set alag-alag cheezon ka collection hai. Order aur repeat se farak nahi padta. $A\subseteq B$ matlab $A$ ka har member $B$ mein hai. $n$ members wale set ke $2^n$ subsets hote hain, empty set aur khud ko milakar.]]</p>
+<div class="key">$$A\cup B,\quad A\cap B,\quad A\setminus B,\quad A\times B=\{(a,b): a\in A,\ b\in B\}$$</div>
+<p>[[Union is everything in either, intersection is what is in both, $A\setminus B$ is in $A$ but not in $B$. The Cartesian product $A\times B$ lists all ordered pairs, so it has $|A|\times|B|$ members. ~~ Union mein dono ka sab kuch, intersection mein jo dono mein ho, $A\setminus B$ mein wo jo $A$ mein ho par $B$ mein nahi. Cartesian product $A\times B$ saare ordered pairs hai, isliye usme $|A|\times|B|$ members hote hain.]]</p>
+<div class="ex ana"><h4>[[Comparison: a thali menu ~~ Misaal: thali ka menu]]</h4><p>[[With 3 sabzis and 4 rotis, every plate with one of each is a pair (sabzi, roti). There are 12 plates: the product of the two sets. ~~ 3 sabzi aur 4 roti hon to har plate ek pair (sabzi, roti) hai. Kul 12 plates: yahi do sets ka product hai.]]</p></div>
+{{Q:subsets}}
+{{M:sets}}
+</section>
+<section id="venn">
+<h2>Counting with Venn diagrams</h2>
+<p>[[When groups overlap, adding their sizes counts the shared people twice. So subtract the overlap once. ~~ Groups overlap karein to sizes jodne par common log do baar gin liye jaate hain. Isliye overlap ek baar ghatao.]]</p>
+<div class="key">$$|A\cup B|=|A|+|B|-|A\cap B|$$</div>
+<div class="key">$$|A\cup B\cup C|=|A|+|B|+|C|-|A\cap B|-|B\cap C|-|A\cap C|+|A\cap B\cap C|$$</div>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[In a class of 60, 35 like cricket, 30 like football and 12 like both. At least one: $35+30-12=53$. Neither: $60-53=7$. Only cricket: $35-12=23$. ~~ 60 ki class mein 35 ko cricket, 30 ko football aur 12 ko dono pasand. Kam se kam ek: $35+30-12=53$. Koi nahi: $60-53=7$. Sirf cricket: $35-12=23$.]]</p></div>
+<p>[[With three sets, fill the diagram from the middle outwards: first all three, then "exactly these two", then "only one". ~~ Teen sets mein diagram beech se bahar bharo: pehle teeno wala hissa, phir "sirf ye do", phir "sirf ek".]]</p>
+{{Q:venn}}
+{{M:venn}}
+</section>
+<section id="relations">
+<h2>Relations</h2>
+<p>[[A relation $R$ on a set $A$ is any set of ordered pairs from $A\times A$. We write $aRb$ when $(a,b)\in R$. With $|A|=n$ there are $2^{n^2}$ relations. ~~ Set $A$ par relation $R$, $A\times A$ ke ordered pairs ka koi bhi set hai. $(a,b)\in R$ ho to $aRb$ likhte hain. $|A|=n$ ho to $2^{n^2}$ relations bante hain.]]</p>
+<div class="scroll"><table><thead><tr><th>[[Property ~~ Property]]</th><th>[[It demands ~~ Shart]]</th><th>[[How to break it ~~ Kaise tootti hai]]</th></tr></thead><tbody>
+<tr><td>Reflexive</td><td>[[every $a$ has $aRa$ ~~ har $a$ ke liye $aRa$]]</td><td>[[one missing loop ~~ ek bhi loop gayab]]</td></tr>
+<tr><td>Symmetric</td><td>[[$aRb$ gives $bRa$ ~~ $aRb$ ho to $bRa$]]</td><td>[[one pair without its mirror ~~ koi pair bina mirror ke]]</td></tr>
+<tr><td>Transitive</td><td>[[$aRb$ and $bRc$ give $aRc$ ~~ $aRb$ aur $bRc$ ho to $aRc$]]</td><td>[[a two-step route with no direct pair ~~ do kadam ka raasta, seedha pair nahi]]</td></tr></tbody></table></div>
+<p>[[All three together make an equivalence relation. It cuts the set into classes of things that count as the same, such as integers with the same remainder on division by 3. ~~ Teeno saath hon to equivalence relation. Wo set ko classes mein baant deta hai jinki cheezein "ek jaisi" maani jaati hain, jaise 3 se bhaag par same remainder wale integers.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[On the integers, let $aRb$ mean $a-b$ is even. $a-a=0$ is even: reflexive. If $a-b$ is even so is $b-a$: symmetric. A sum of two even numbers is even, so $a-c$ is even: transitive. Two classes: evens and odds. ~~ Integers par $aRb$ matlab $a-b$ even. $a-a=0$ even hai: reflexive. $a-b$ even to $b-a$ bhi: symmetric. Do even ka jod even, to $a-c$ even: transitive. Do classes: even aur odd.]]</p></div>
+<div class="demo" id="d-rel"><h4>[[Test a relation ~~ Relation ko test karo]]</h4><p class="hint">[[Tap pairs on {1, 2, 3} to put them in or take them out. The verdict shows the pair that breaks each property. ~~ {1, 2, 3} par pairs ko tap karke andar-bahar karo. Jo pair property todta hai wo dikhega.]]</p><div class="body"></div></div>
+{{Q:rel}}
+{{M:rel}}
+</section>
+<section id="functions">
+<h2>Functions: one-one and onto</h2>
+<p>[[A function $f:A\to B$ gives every member of $A$ exactly one member of $B$. $A$ is the domain, $B$ the codomain, and the values actually reached form the range. ~~ Function $f:A\to B$, $A$ ke har member ko $B$ ka theek ek member deta hai. $A$ domain, $B$ codomain, aur jo values sach mein milti hain wo range.]]</p>
+<p>[[One-one (injective): different inputs give different outputs. Onto (surjective): the range is all of the codomain. Bijective: both. The answer depends on the domain and codomain, not only on the formula: $x^2$ is not one-one on $\mathbb R$, but it is on $x\ge 0$. ~~ One-one (injective): alag input, alag output. Onto (surjective): range poora codomain ho. Bijective: dono. Jawab sirf formula par nahi, domain aur codomain par bhi nirbhar hai: $x^2$ poore $\mathbb R$ par one-one nahi, par $x\ge 0$ par hai.]]</p>
+<div class="ex"><h4>[[Finding a domain ~~ Domain nikaalna]]</h4><p>[[Take all real $x$ and throw out what is not allowed: a zero denominator, or a negative number under a square root. For $\sqrt{x-2}/(x-5)$ we need $x\ge 2$ and $x\ne 5$. ~~ Saare real $x$ lo aur jo mana hai hata do: denominator zero, ya square root ke andar negative. $\sqrt{x-2}/(x-5)$ ke liye $x\ge 2$ aur $x\ne 5$.]]</p></div>
+<div class="demo" id="d-map"><h4>[[One-one or onto? ~~ One-one ya onto?]]</h4><p class="hint">[[Choose where each input goes. Change the size of the codomain too. ~~ Har input ko kahin bhejo. Codomain ka size bhi badlo.]]</p><div class="body"></div></div>
+{{Q:onto}}
+{{M:func}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[testing a relation for reflexive, symmetric and transitive; counting subsets and products; Venn diagram counting; one-one, onto and domain. ~~ relation ko reflexive, symmetric, transitive ke liye jaanchna; subsets aur product ginna; Venn diagram se ginti; one-one, onto aur domain.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

@@ -1,0 +1,35 @@
+<section id="graph">
+<h2>Graphs</h2>
+<p>[[A <b>graph</b> has <b>nodes</b> (the things) and <b>edges</b> (the connections). In an <b>undirected</b> graph an edge works both ways, like friendship. In a <b>directed</b> graph it has a direction, like following someone. A <b>weighted</b> edge carries a number, such as a distance. ~~ <b>Graph</b> mein <b>nodes</b> (cheezein) aur <b>edges</b> (jod) hote hain. <b>Undirected</b> graph mein edge dono taraf chalta hai, jaise dosti. <b>Directed</b> mein disha hoti hai, jaise follow karna. <b>Weighted</b> edge par ek number hota hai, jaise doori.]]</p>
+<div class="ex ana"><h4>[[Comparison: a metro map ~~ Misaal: metro map]]</h4><p>[[Stations are nodes and the lines between neighbouring stations are edges. ~~ Station nodes hain aur padosi stations ke beech ki line edges.]]</p></div>
+<div class="demo" id="d-graph"><h4>[[Add and remove edges ~~ Edge jodo aur hatao]]</h4><p class="hint">[[Toggle friendships among four people and read the degrees. ~~ Chaar logon ki dosti on off karo aur degree padho.]]</p><div class="body"></div></div>
+{{Q:direct}}
+{{M:graph}}
+</section>
+<section id="degree">
+<h2>Degree</h2>
+<p>[[The <b>degree</b> of a node is the number of edges at it. In a directed graph count <b>in-degree</b> and <b>out-degree</b> separately. Every undirected edge adds 1 to two nodes, so: ~~ Node ki <b>degree</b> us par lage edges ki ginti hai. Directed graph mein <b>in-degree</b> aur <b>out-degree</b> alag gino. Har undirected edge do nodes mein 1 jodta hai, isliye:]]</p>
+<div class="key">$$\sum\text{degrees}=2\times\text{edges},\qquad\text{at most }\tfrac{n(n-1)}2\text{ edges}$$</div>
+{{Q:sum}}
+{{M:degree}}
+</section>
+<section id="build">
+<h2>Building graphs from data</h2>
+<p>[[First decide what a node is and what an edge means. Students are nodes and "born in the same month" is an edge. Then use a nested loop over pairs to add edges, and store the graph as a dictionary of neighbours or as a matrix. ~~ Pehle tay karo node kya hai aur edge ka matlab kya. Students nodes hain aur "same month mein janm" edge. Phir pairs par nested loop se edges jodo, aur graph ko padosiyon ki dictionary ya matrix mein rakho.]]</p>
+<div class="demo" id="d-model"><h4>[[Node or edge? ~~ Node ya edge?]]</h4><p class="hint">[[Decide how each item should be modelled. ~~ Batao har cheez ko kaise model karein.]]</p><div class="body"></div></div>
+{{Q:model}}
+{{M:build}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[what an edge or a path means in a graph built from a dataset. ~~ dataset se bane graph mein edge ya path ka matlab kya hai.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

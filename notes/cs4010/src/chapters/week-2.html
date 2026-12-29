@@ -1,0 +1,40 @@
+<!-- Own text and examples. -->
+<section id="lang">
+<h2>[[Values, references and copies ~~ Values, references aur copy]]</h2>
+<p>[[<code>let</code> and <code>const</code> are block scoped; <code>var</code> is function scoped and hoisted as undefined. <code>const</code> stops reassignment, not mutation. Objects and arrays are held by reference: <code>b = a</code> copies the reference only. <b>Shallow copies</b> of an array: <code>[...a]</code>, <code>a.slice()</code>, <code>Array.from(a)</code>, <code>a.concat()</code>. Nested objects stay shared; <code>structuredClone(a)</code> makes a deep copy. <code>===</code> compares without type conversion, <code>==</code> converts. ~~ <code>let</code>, <code>const</code> block scoped; <code>var</code> function scoped aur hoisted (undefined). <code>const</code> reassign rokta, badlav nahi. Objects, arrays reference se: <code>b = a</code> sirf reference. <b>Shallow copy</b>: <code>[...a]</code>, <code>a.slice()</code>, <code>Array.from(a)</code>, <code>a.concat()</code>. Andar ke objects shared; <code>structuredClone(a)</code> deep copy. <code>===</code> bina type badle, <code>==</code> badalkar.]]</p>
+<pre class="c"><code>const a = [{ n: 1 }, 2];
+const b = [...a];
+b[1] = 9;      // a[1] stays 2
+b[0].n = 5;    // a[0].n is now 5</code></pre>
+<p>[[Functions are values. Arrow functions take <code>this</code> from where they are written. Destructuring, rest and spread, template strings and <code>map</code>, <code>filter</code>, <code>reduce</code> are the usual ES6+ tools. ~~ Functions bhi values hain. Arrow function <code>this</code> likhne ki jagah se leta hai. Destructuring, rest/spread, template strings, <code>map</code>, <code>filter</code>, <code>reduce</code> ES6+ ke aam auzaar.]]</p>
+{{Q:copy}}
+{{M:lang}}
+</section>
+
+<section id="async">
+<h2>[[Asynchronous order ~~ Async ka kram]]</h2>
+<p>[[JavaScript runs one thing at a time. Synchronous code runs first. Then all <b>microtasks</b> (promise callbacks, code after <code>await</code>) run, and only then one <b>macrotask</b> (<code>setTimeout</code>, events). ~~ JavaScript ek waqt ek kaam karta hai. Pehle synchronous code, phir saare <b>microtasks</b> (promise callbacks, <code>await</code> ke baad ka code), tab ek <b>macrotask</b> (<code>setTimeout</code>, events).]]</p>
+<pre class="c"><code>console.log('A');
+setTimeout(() => console.log('B'), 0);
+Promise.resolve().then(() => console.log('C'));
+console.log('D');
+// A D C B</code></pre>
+<div class="demo" id="d-loop"><h4>[[Watch the queues ~~ Queues dekho]]</h4><p class="hint">[[Step through and see what prints when. ~~ Kadam se chalo aur dekho kab kya print hota.]]</p><div class="body"></div></div>
+<p>[[An <code>async</code> function always returns a promise; <code>await</code> pauses that function, not the program. Use try/catch for rejections, and <code>Promise.all</code> to wait for several at once. ~~ <code>async</code> function hamesha promise lautata; <code>await</code> sirf us function ko rokta hai. Rejection ke liye try/catch, kai ke liye <code>Promise.all</code>.]]</p>
+{{M:async}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[console output order, shallow copies and reference behaviour. ~~ console output ka kram, shallow copy aur reference.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

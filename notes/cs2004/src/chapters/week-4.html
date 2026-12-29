@@ -1,0 +1,53 @@
+<!-- Own text and examples. -->
+<section id="eigen">
+<h2>[[Eigenvalues and eigenvectors ~~ Eigenvalues aur eigenvectors]]</h2>
+<p>[[A nonzero vector $v$ is an eigenvector of a square matrix $A$ if $Av=\lambda v$. The number $\lambda$ is the eigenvalue. The matrix only stretches, shrinks or flips $v$. ~~ Nonzero vector $v$, square matrix $A$ ka eigenvector hai agar $Av=\lambda v$. $\lambda$ eigenvalue hai. Matrix $v$ ko bas kheenchta, sikodta ya palatta hai.]]</p>
+<div class="key">$$\det(A-\lambda I)=0$$</div>
+<p>[[Two quick checks save time: the eigenvalues add up to the trace (sum of the diagonal) and multiply to the determinant. ~~ Do tez check: eigenvalues ka jod trace (diagonal ka jod) hota hai aur guna determinant.]]</p>
+<div class="key">$$\sum\lambda_i=\operatorname{tr}(A),\qquad \prod\lambda_i=\det(A)$$</div>
+<div class="scroll"><table><thead><tr><th>Matrix</th><th>Eigenvalues</th></tr></thead><tbody>
+<tr><td>$A^k$</td><td>$\lambda^k$</td></tr>
+<tr><td>$A^{-1}$</td><td>$1/\lambda$</td></tr>
+<tr><td>$A+cI$</td><td>$\lambda+c$</td></tr>
+<tr><td>$A^T$</td><td>[[the same ~~ wahi]]</td></tr>
+</tbody></table></div>
+<p>[[A triangular matrix shows its eigenvalues on the diagonal. A real symmetric matrix has only real eigenvalues. ~~ Triangular matrix ke eigenvalues diagonal par dikhte hain. Real symmetric matrix ke eigenvalues hamesha real hote hain.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[$A$ has rows $(2,1)$ and $(1,2)$. Trace 4, determinant 3, so $\lambda^2-4\lambda+3=0$ and $\lambda=1,3$. ~~ $A$ ki rows $(2,1)$ aur $(1,2)$ hain. Trace 4, determinant 3, to $\lambda^2-4\lambda+3=0$ aur $\lambda=1,3$.]]</p></div>
+<div class="demo" id="d-eig"><h4>[[Find the eigenvalues ~~ Eigenvalues dhoondo]]</h4><p class="hint">[[Set the four entries of a 2 by 2 matrix. ~~ 2 by 2 matrix ki chaar entries set karo.]]</p><div class="body"></div></div>
+{{Q:eig}}
+{{M:eig}}
+</section>
+
+<section id="diagonal">
+<h2>[[Diagonalisation and matrix powers ~~ Diagonalisation aur matrix powers]]</h2>
+<p>[[If an $n\times n$ matrix has $n$ independent eigenvectors, put them in the columns of $P$ and the eigenvalues on the diagonal of $D$. ~~ $n\times n$ matrix ke $n$ independent eigenvectors hon to unhe $P$ ke columns mein aur eigenvalues ko $D$ ke diagonal par rakho.]]</p>
+<div class="key">$$A=PDP^{-1},\qquad A^k=PD^kP^{-1}$$</div>
+<p>[[Distinct eigenvalues always give independent eigenvectors. With a repeated eigenvalue you must count: the matrix with rows $(2,1)$ and $(0,2)$ has only one eigenvector direction, so it cannot be diagonalised. A symmetric matrix can always be diagonalised with an orthogonal $P$. ~~ Alag alag eigenvalues se eigenvectors hamesha independent aate hain. Repeated eigenvalue ho to ginna padta hai: rows $(2,1)$, $(0,2)$ wali matrix ki sirf ek eigenvector disha hai, to diagonalise nahi hoti. Symmetric matrix hamesha orthogonal $P$ se diagonalise hoti hai.]]</p>
+<div class="ex ana"><h4>[[Comparison: changing the map ~~ Misaal: naksha badalna]]</h4><p>[[In a tilted city, directions are messy on a north-south map. Turn the map to line up with the streets and every trip is just so many blocks each way. $P$ turns the map, $D$ does the simple walk. ~~ Tirchhe shehar mein north-south map par raasta uljha lagta hai. Map ko sadkon ke saath ghuma do to har safar bas itne block idhar, itne udhar. $P$ map ghumata hai, $D$ seedha chalna hai.]]</p></div>
+{{Q:diag}}
+{{M:diag}}
+</section>
+
+<section id="regression">
+<h2>[[Linear and polynomial regression ~~ Linear aur polynomial regression]]</h2>
+<p>[[Put one row per data point in $X$, with a column of ones for the intercept. The least squares weights solve the normal equations from week 3. ~~ $X$ mein har data point ki ek row rakho, intercept ke liye ones ka column. Least squares weights week 3 wali normal equations se milte hain.]]</p>
+<div class="key">$$X^TX\,w=X^Ty$$</div>
+<p>[[Polynomial regression is the same method with extra columns $x^2,x^3$ and so on. It is still linear in the weights. A very high degree bends through the noise: that is overfitting. ~~ Polynomial regression wahi tareeka hai, bas $x^2,x^3$ jaise extra columns. Weights mein abhi bhi linear hai. Bahut oonchi degree noise ke saath mud jaati hai: yahi overfitting hai.]]</p>
+<div class="demo" id="d-poly"><h4>[[Degree of a polynomial fit ~~ Polynomial fit ki degree]]</h4><p class="hint">[[Raise the degree and compare the two errors. ~~ Degree badhao aur dono errors compare karo.]]</p><div class="body"></div></div>
+{{M:reg}}
+</section>
+
+<section id="cheat">
+<h2>[[Cheat sheet ~~ Cheat sheet]]</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>[[Self-check ~~ Khud ko parkho]]</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[eigenvalues with trace and determinant, then diagonalisation and matrix powers, then fitting by regression. ~~ trace aur determinant ke saath eigenvalues, phir diagonalisation aur matrix powers, phir regression fit.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">[[Start again with new numbers ~~ Naye numbers se phir shuru]]</button></div>
+</div>
+</section>

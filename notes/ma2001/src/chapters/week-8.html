@@ -1,0 +1,45 @@
+<section id="limit">
+<h2>Limit of a sequence</h2>
+<div class="key">$$a_n\to L:\quad\forall\epsilon\gt0\ \exists N\ \forall n\ge N:\ |a_n-L|\lt\epsilon$$</div>
+<p>[[Whatever tolerance is demanded, all terms after some point stay within it. To prove a limit, solve $|a_n-L|\lt\epsilon$ for n and name N. A limit, if it exists, is unique, and convergent sequences are bounded. ~~ Jo bhi tolerance maango, kisi jagah ke baad saare terms uske andar. Limit saabit karne ko $|a_n-L|\lt\epsilon$ ko n ke liye hal karke N batao. Limit ho to ek hi, aur convergent sequence bounded.]]</p>
+<div class="ex ana"><h4>[[Comparison: a challenge game ~~ Misaal: chunauti ka khel]]</h4><p>[[Your opponent names how close; you must name from when. You win if you can always answer. ~~ Saamne wala batata hai kitna paas; tumhe batana hai kab se. Har baar jawab de sako to jeet.]]</p></div>
+<div class="demo" id="d-limit"><h4>[[Chase a limit ~~ Limit ka peecha]]</h4><p class="hint">$a_n=\dfrac{2n+1}{n+3}$</p><div class="body"></div></div>
+{{M:limit}}
+{{Q:limit}}
+</section>
+
+<section id="laws">
+<h2>Limit laws</h2>
+<p>[[If $a_n\to a$ and $b_n\to b$ then sums, products and, when $b\ne0$, quotients converge to the expected values. For a ratio of polynomials in n, divide by the highest power. $(-1)^n$ is bounded but has no limit. ~~ $a_n\to a$, $b_n\to b$ ho to jod, guna, aur $b\ne0$ par bhaag bhi usi tarah. n ke polynomials ke ratio mein sabse badi power se bhaag do. $(-1)^n$ bounded hai par limit nahi.]]</p>
+{{M:laws}}
+</section>
+
+<section id="continuity">
+<h2>Continuity</h2>
+<p>[[f is continuous at c if for every $\epsilon\gt0$ there is $\delta\gt0$ with $|x-c|\lt\delta\Rightarrow|f(x)-f(c)|\lt\epsilon$. Equivalently (sequential continuity) $x_n\to c$ implies $f(x_n)\to f(c)$. To show discontinuity, find one sequence that breaks it. ~~ f, c par continuous agar har $\epsilon\gt0$ ke liye $\delta\gt0$ ho jahan $|x-c|\lt\delta\Rightarrow|f(x)-f(c)|\lt\epsilon$. Barabar (sequential): $x_n\to c$ se $f(x_n)\to f(c)$. Discontinuity ko ek bigadne wali sequence kaafi.]]</p>
+{{M:continuity}}
+{{Q:continuity}}
+</section>
+
+<section id="ivt">
+<h2>Intermediate value theorem</h2>
+<p>[[If f is continuous on [a, b] and y lies between f(a) and f(b), some c in [a, b] has f(c) = y. It relies on completeness. Halving the interval while keeping a sign change traps a root. ~~ f [a, b] par continuous aur y, f(a) aur f(b) ke beech ho to kisi c par f(c) = y. Ye completeness par tika. Sign badlaav rakhte hue interval aadha karte jao to root pakda jaata.]]</p>
+<div class="demo" id="d-bisect"><h4>[[Trap a root ~~ Root pakdo]]</h4><p class="hint">$f(x)=x^2-2$</p><div class="body"></div></div>
+{{M:ivt}}
+{{Q:ivt}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[epsilon proofs of a limit, continuity by sequences and using the intermediate value theorem to show a root exists ~~ epsilon se limit ka proof, sequence se continuity aur intermediate value theorem se root dikhana]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

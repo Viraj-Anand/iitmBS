@@ -1,0 +1,38 @@
+<!-- Own text and examples. -->
+<section id="route">
+<h2>[[Express routing ~~ Express routing]]</h2>
+<p>[[<b>Express</b> maps a method and a path to a handler. <code>app.get</code>, <code>app.post</code>, <code>app.put</code>, <code>app.delete</code> match one method; <code>app.all</code> matches every method; <code>app.use</code> matches every method for paths that <b>start with</b> the given path. Routes are tried in the order written. <code>req.params</code> holds <code>:id</code> parts, <code>req.query</code> the string after <code>?</code>, <code>req.body</code> the parsed body (needs <code>express.json()</code>). <code>express.Router()</code> groups routes under a prefix. ~~ <b>Express</b> method aur path ko handler se jodta. <code>app.get/post/put/delete</code> ek method; <code>app.all</code> sab; <code>app.use</code> sab method, us path se <b>shuru hone</b> wale. Likhe kram mein jaanch. <code>req.params</code> <code>:id</code>, <code>req.query</code> <code>?</code> ke baad, <code>req.body</code> (<code>express.json()</code> chahiye). <code>express.Router()</code> prefix ke neeche routes.]]</p>
+<pre class="c"><code>app.use(express.json());
+app.get('/users/:id', (req, res) => res.json({ id: req.params.id }));
+app.all('/ping', (req, res) => res.send('pong'));</code></pre>
+{{Q:all}}
+{{M:route}}
+</section>
+
+<section id="mw">
+<h2>[[Middleware ~~ Middleware]]</h2>
+<p>[[<b>Middleware</b> is a function <code>(req, res, next)</code> that runs between the request and the final handler: logging, parsing, authentication, CORS. It must either send a response or call <code>next()</code>; if it does neither, the request hangs. Sending twice throws "headers already sent", so <code>return</code> after sending. ~~ <b>Middleware</b> <code>(req, res, next)</code> function jo request aur aakhri handler ke beech chalta: logging, parsing, auth, CORS. Ya response bhejo ya <code>next()</code>; dono nahi to request latak jaati. Do baar bhejne par "headers already sent", isliye bhejne ke baad <code>return</code>.]]</p>
+<div class="demo" id="d-chain"><h4>[[Send a request through ~~ Request bhejo]]</h4><p class="hint">[[Choose whether each step calls next or answers. ~~ Har step next kare ya jawab de, chuno.]]</p><div class="body"></div></div>
+{{M:mw}}
+</section>
+
+<section id="err">
+<h2>[[Errors and CRUD ~~ Errors aur CRUD]]</h2>
+<p>[[An <b>error handler</b> has four arguments <code>(err, req, res, next)</code> and is registered after the routes. Call <code>next(err)</code> to reach it. In Express 4, a rejected promise inside an async handler is not caught for you; use try/catch and <code>next(err)</code> (Express 5 forwards it). A CRUD API: POST creates (201), GET lists or reads, PUT or PATCH updates, DELETE removes (204), 404 when missing. ~~ <b>Error handler</b> ke chaar argument <code>(err, req, res, next)</code>, routes ke baad. <code>next(err)</code> se pahunchte. Express 4 async handler ka rejected promise khud nahi pakadta; try/catch aur <code>next(err)</code> (Express 5 bhej deta). CRUD: POST 201, GET, PUT/PATCH, DELETE 204, na mile to 404.]]</p>
+{{M:err}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[which methods trigger a route, what a middleware returns or logs, and statements about routing and middleware. This is one of the most asked weeks. ~~ kaun se method route chalaate, middleware kya lautata ya log karta, aur routing/middleware ke statements. Ye sabse zyada poochhe jaane wale weeks mein.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

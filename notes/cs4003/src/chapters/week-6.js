@@ -1,0 +1,3 @@
+(()=>{const W=[['username',.3],['same photo',.25],['same city',.15],['same link shared',.2],['common friends',.1]],on=W.map(()=>0),o=el('p',{class:'lab'}),m=say();
+  const draw=()=>{const s=W.reduce((a,w,i)=>a+w[1]*on[i],0);o.textContent=L('Score: ','Score: ')+s.toFixed(2);m.textContent=s>=.6?L('Likely the same person (made up threshold 0.6).','Shayad ek hi insaan (kalpit seema 0.6).'):L('Not enough evidence.','Saboot kaafi nahi.')};
+  body('d-link').append(row(...W.map((w,i)=>{const b=btn(w[0]+' ('+w[1]+')',()=>{on[i]^=1;b.setAttribute('aria-pressed',!!on[i]);draw()},'btn quiet');b.setAttribute('aria-pressed',false);return b})),o,m);onLang(draw)})();

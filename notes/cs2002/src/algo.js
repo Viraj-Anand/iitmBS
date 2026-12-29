@@ -1,0 +1,54 @@
+/* algorithms used by the demos (in the page) and by the questions (at build time) */
+const A={
+ gcd(a,b){const s=[[a,b]];while(b){[a,b]=[b,a%b];s.push([a,b])}return{g:a,steps:s}},
+ trial(n,root){let c=0;for(let i=2;root?i*i<=n:i<n;i++){c++;if(n%i===0)return{prime:false,c,d:i}}return{prime:n>1,c}},
+ bsearch(a,v){let lo=0,hi=a.length;const s=[];while(lo<hi){const m=Math.floor((lo+hi)/2);s.push([lo,hi,m]);if(a[m]===v)return{found:m,s};v<a[m]?hi=m:lo=m+1}return{found:-1,s}},
+ selection(x){const a=[...x],s=[];let cmp=0;for(let i=0;i<a.length;i++){let m=i;for(let j=i+1;j<a.length;j++){cmp++;if(a[j]<a[m])m=j}[a[i],a[m]]=[a[m],a[i]];s.push([...a])}return{s,cmp}},
+ insertion(x){const a=[...x],s=[];let cmp=0,shift=0;for(let i=1;i<a.length;i++){let j=i;while(j>0){cmp++;if(a[j]>=a[j-1])break;[a[j],a[j-1]]=[a[j-1],a[j]];j--;shift++}s.push([...a])}return{s,cmp,shift}},
+ merge(L,R){const C=[];let i=0,j=0,cmp=0,inv=0;while(i<L.length&&j<R.length){cmp++;if(L[i]<=R[j])C.push(L[i++]);else{inv+=L.length-i;C.push(R[j++])}}return{C:C.concat(L.slice(i),R.slice(j)),cmp,inv}},
+ msort(x){let cmp=0,inv=0;const s=[];const go=a=>{if(a.length<2)return a;const m=a.length>>1,l=go(a.slice(0,m)),r=go(a.slice(m)),z=A.merge(l,r);cmp+=z.cmp;inv+=z.inv;s.push([l,r,z.C,z.inv]);return z.C};return{a:go(x),cmp,inv,s}},
+ /* partition as in the lectures: the first element is the pivot */
+ partition(x){const a=[...x],p=a[0],s=[];let lower=1,upper=1;for(let i=1;i<a.length;i++){if(a[i]>p)upper++;else{[a[i],a[lower]]=[a[lower],a[i]];lower++;upper++}s.push({a:[...a],lower,upper})}[a[0],a[lower-1]]=[a[lower-1],a[0]];return{a,pos:lower-1,s}},
+ probe(keys,m){const t=Array(m).fill(null),log=[];for(const k of keys){let i=k%m,n=1;while(t[i]!==null&&n<m){i=(i+1)%m;n++}t[i]=k;log.push({k,home:k%m,slot:i,probes:n,t:[...t]})}return{t,log}},
+ adj(V,E,dir){const g={};V.forEach(v=>g[v]=[]);E.forEach(([u,v,w])=>{g[u].push([v,w]);if(!dir)g[v].push([u,w])});V.forEach(v=>g[v].sort((a,b)=>String(a[0]).localeCompare(String(b[0]))));return g},
+ bfs(g,s){const level={[s]:0},par={},q=[s],order=[],log=[];while(q.length){const u=q.shift();order.push(u);for(const[v]of g[u])if(!(v in level)){level[v]=level[u]+1;par[v]=u;q.push(v)}log.push({u,q:[...q],level:{...level},par:{...par}})}return{order,level,par,log}},
+ dfs(g,s){const pre={},post={},par={},order=[];let c=0;const go=u=>{pre[u]=c++;order.push(u);for(const[v]of g[u])if(!(v in pre)){par[v]=u;go(v)}post[u]=c++};go(s);for(const v in g)if(!(v in pre))go(v);return{pre,post,par,order}},
+ topo(V,E){const d={};V.forEach(v=>d[v]=0);E.forEach(([,v])=>d[v]++);const done=new Set(),order=[],long={},log=[];V.forEach(v=>long[v]=0);let r;while((r=V.find(v=>!done.has(v)&&!d[v]))!==undefined){done.add(r);order.push(r);E.forEach(([u,v])=>{if(u===r){d[v]--;long[v]=Math.max(long[v],long[r]+1)}});log.push({u:r,deg:{...d},long:{...long},order:[...order]})}return{order,long,log}},
+ allTopo(V,E){const out=[];const go=(o,left)=>{if(!left.length){out.push(o.join(' '));return}left.filter(v=>E.every(([u,w])=>w!==v||o.includes(u))).forEach(v=>go([...o,v],left.filter(z=>z!==v)))};go([],V);return out},
+ dijkstra(V,E,s,dir){const g=A.adj(V,E,dir),d={},done=[],par={},log=[];V.forEach(v=>d[v]=Infinity);d[s]=0;while(done.length<V.length){let u=null;for(const v of V)if(!done.includes(v)&&(u===null||d[v]<d[u]))u=v;if(d[u]===Infinity)break;done.push(u);for(const[v,w]of g[u])if(!done.includes(v)&&d[u]+w<d[v]){d[v]=d[u]+w;par[v]=u}log.push({u,d:{...d},done:[...done],par:{...par}})}return{d,order:done,par,log}},
+ bellman(V,E,s){const d={},log=[];V.forEach(v=>d[v]=Infinity);d[s]=0;for(let r=1;r<V.length;r++){for(const[u,v,w]of E)if(d[u]+w<d[v])d[v]=d[u]+w;log.push({...d})}return{d,log,neg:E.some(([u,v,w])=>d[u]+w<d[v])}},
+ floyd(V,E){const d=V.map((u,i)=>V.map((v,j)=>i===j?0:Infinity));E.forEach(([u,v,w])=>d[V.indexOf(u)][V.indexOf(v)]=w);const log=[d.map(r=>[...r])];V.forEach((_,k)=>{V.forEach((_,i)=>V.forEach((_,j)=>{d[i][j]=Math.min(d[i][j],d[i][k]+d[k][j])}));log.push(d.map(r=>[...r]))});return{d,log}},
+ prim(V,E,s){const inT=[s],T=[];let total=0;while(inT.length<V.length){let best=null;for(const e of E){if(inT.includes(e[0])!==inT.includes(e[1])&&(!best||e[2]<best[2]))best=e}if(!best)break;T.push(best);total+=best[2];inT.push(inT.includes(best[0])?best[1]:best[0])}return{T,total,order:inT}},
+ kruskal(V,E){const c={};V.forEach(v=>c[v]=v);const T=[],log=[];let total=0;for(const e of [...E].sort((a,b)=>a[2]-b[2])){const[u,v,w]=e,take=c[u]!==c[v];if(take){const old=c[v],nw=c[u];V.forEach(z=>{if(c[z]===old)c[z]=nw});T.push(e);total+=w}log.push({e,take,T:[...T]})}return{T,total,log}},
+ /* heaps on an array: max true for a max heap */
+ up(h,i,max){const s=[];while(i>0){const p=(i-1)>>1;if(max?h[i]<=h[p]:h[i]>=h[p])break;[h[i],h[p]]=[h[p],h[i]];s.push([p,i]);i=p}return s},
+ down(h,i,max){const s=[],b=(a,c)=>max?a>c:a<c;for(;;){let m=i;for(const k of [2*i+1,2*i+2])if(k<h.length&&b(h[k],h[m]))m=k;if(m===i)return s;[h[i],h[m]]=[h[m],h[i]];s.push([i,m]);i=m}},
+ heapify(x,max){const h=[...x];let swaps=0;for(let i=(h.length>>1)-1;i>=0;i--)swaps+=A.down(h,i,max).length;return{h,swaps}},
+ hpush(h,v,max){const a=[...h,v],s=A.up(a,a.length-1,max);return{h:a,swaps:s.length}},
+ hpop(h,max){const a=[...h],top=a[0],z=a.pop();let swaps=0;if(a.length){a[0]=z;swaps=A.down(a,0,max).length}return{h:a,top,swaps}},
+ /* search trees: a node is {v,l,r} */
+ ht:t=>t?1+Math.max(A.ht(t.l),A.ht(t.r)):0,
+ rotR(t){const x=t.l;t.l=x.r;x.r=t;return x},
+ rotL(t){const x=t.r;t.r=x.l;x.l=t;return x},
+ ins(t,v,bal,log){if(!t)return{v,l:null,r:null};if(v<t.v)t.l=A.ins(t.l,v,bal,log);else if(v>t.v)t.r=A.ins(t.r,v,bal,log);if(!bal)return t;
+   const s=A.ht(t.l)-A.ht(t.r);if(s>1){if(A.ht(t.l.l)<A.ht(t.l.r)){log&&log.push(['L',t.l.v]);t.l=A.rotL(t.l)}log&&log.push(['R',t.v]);return A.rotR(t)}if(s<-1){if(A.ht(t.r.r)<A.ht(t.r.l)){log&&log.push(['R',t.r.v]);t.r=A.rotR(t.r)}log&&log.push(['L',t.v]);return A.rotL(t)}return t},
+ tree(a,bal,log){return a.reduce((t,v)=>A.ins(t,v,bal,log),null)},
+ walk(t,kind,o=[]){if(!t)return o;if(kind==='pre')o.push(t.v);A.walk(t.l,kind,o);if(kind==='in')o.push(t.v);A.walk(t.r,kind,o);if(kind==='post')o.push(t.v);return o},
+ huffman(f){let q=Object.entries(f).map(([c,w])=>({w,c,k:c}));const log=[];while(q.length>1){q.sort((a,b)=>a.w-b.w||a.k.localeCompare(b.k));const[a,b,...r]=q,n={w:a.w+b.w,l:a,r:b,k:a.k+b.k};log.push([a.k,a.w,b.k,b.w]);q=[...r,n]}const code={};const go=(n,p)=>{if(n.c!==undefined)code[n.c]=p||'0';else{go(n.l,p+'0');go(n.r,p+'1')}};go(q[0],'');const bits=Object.entries(f).reduce((s,[c,w])=>s+w*code[c].length,0),tot=Object.values(f).reduce((a,b)=>a+b,0);return{code,log,bits,abl:bits/tot}},
+ intervals(J,key){const k={finish:j=>j[2],start:j=>j[1],short:j=>j[2]-j[1]}[key],chosen=[],log=[];for(const j of [...J].sort((a,b)=>k(a)-k(b))){const ok=chosen.every(c=>j[1]>=c[2]||j[2]<=c[1]);if(ok)chosen.push(j);log.push({j,ok,chosen:[...chosen]})}return{chosen,log}},
+ lateness(J){let t=0,max=0;const s=[...J].sort((a,b)=>a[2]-b[2]).map(([n,len,due])=>{const st=t;t+=len;const late=Math.max(0,t-due);max=Math.max(max,late);return{n,st,end:t,due,late}});return{s,max}},
+ grid(m,n,holes=[]){const h=new Set(holes.map(String)),P=[];for(let i=0;i<=m;i++){P.push([]);for(let j=0;j<=n;j++)P[i][j]=h.has(String([i,j]))?0:(!i&&!j)?1:(i?P[i-1][j]:0)+(j?P[i][j-1]:0)}return{P,n:P[m][n]}},
+ lcs(a,b){const T=Array.from({length:a.length+1},()=>Array(b.length+1).fill(0));for(let i=a.length-1;i>=0;i--)for(let j=b.length-1;j>=0;j--)T[i][j]=a[i]===b[j]?1+T[i+1][j+1]:Math.max(T[i+1][j],T[i][j+1]);let i=0,j=0,w='';while(i<a.length&&j<b.length){if(a[i]===b[j]){w+=a[i];i++;j++}else if(T[i+1][j]>=T[i][j+1])i++;else j++}return{T,len:T[0][0],w}},
+ lcw(a,b){const T=Array.from({length:a.length+1},()=>Array(b.length+1).fill(0));let best=0,w='';for(let i=a.length-1;i>=0;i--)for(let j=b.length-1;j>=0;j--)if(a[i]===b[j]){T[i][j]=1+T[i+1][j+1];if(T[i][j]>best){best=T[i][j];w=a.slice(i,i+best)}}return{T,len:best,w}},
+ edit(a,b){const T=Array.from({length:a.length+1},()=>Array(b.length+1).fill(0));for(let i=a.length;i>=0;i--)for(let j=b.length;j>=0;j--)T[i][j]=i===a.length?b.length-j:j===b.length?a.length-i:a[i]===b[j]?T[i+1][j+1]:1+Math.min(T[i+1][j+1],T[i+1][j],T[i][j+1]);return{T,d:T[0][0]}},
+ chain(d){const n=d.length-1,C=Array.from({length:n},()=>Array(n).fill(0)),K=C.map(r=>[...r]);for(let len=2;len<=n;len++)for(let i=0;i+len<=n;i++){const j=i+len-1;C[i][j]=Infinity;for(let k=i;k<j;k++){const c=C[i][k]+C[k+1][j]+d[i]*d[k+1]*d[j+1];if(c<C[i][j]){C[i][j]=c;K[i][j]=k}}}const show=(i,j)=>i===j?'M'+(i+1):'('+show(i,K[i][j])+' '+show(K[i][j]+1,j)+')';return{C,best:C[0][n-1],how:show(0,n-1)}},
+ /* Boyer-Moore with the last occurrence table only */
+ boyer(t,p){const last={};[...p].forEach((c,i)=>last[c]=i);const log=[],hits=[];let i=0,cmp=0;while(i<=t.length-p.length){let j=p.length-1;while(j>=0){cmp++;if(t[i+j]!==p[j])break;j--}let shift=1;if(j<0)hits.push(i);else{const c=t[i+j],l=c in last?last[c]:-1;shift=Math.max(1,j-l)}log.push({i,j,shift,hit:j<0});i+=shift}return{hits,log,cmp,last}},
+ rk(t,p,q){const val=s=>[...s].reduce((v,c)=>(v*10+Number(c))%q,0),h=val(p),log=[];let spurious=0;const hits=[];for(let i=0;i+p.length<=t.length;i++){const w=t.slice(i,i+p.length),v=val(w),same=v===h,real=w===p;if(same&&!real)spurious++;if(real)hits.push(i);log.push({i,w,v,same,real})}return{h,log,hits,spurious}},
+ fail(p){const f=Array(p.length).fill(0);let j=1,k=0;while(j<p.length){if(p[j]===p[k]){f[j]=k+1;j++;k++}else if(k>0)k=f[k-1];else j++}return f},
+ kmp(t,p){const f=A.fail(p),log=[],hits=[];let j=0,k=0,cmp=0;while(j<t.length){cmp++;const ok=t[j]===p[k];log.push({j,k,ok});if(ok){j++;k++;if(k===p.length){hits.push(j-k);k=f[k-1]}}else if(k>0)k=f[k-1];else j++}return{f,log,hits,cmp}},
+ /* maximise c.x for x,y >= 0 and rows [a,b,limit] meaning ax+by <= limit */
+ lp(c,R){const L=[...R,[1,0,0],[0,1,0]],pts=[];for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const[a,b,p]=L[i],[d,e,q]=L[j],D=a*e-b*d;if(!D)continue;const x=(p*e-b*q)/D,y=(a*q-p*d)/D;if(x>=-1e-9&&y>=-1e-9&&R.every(([u,v,w])=>u*x+v*y<=w+1e-9)&&!pts.some(z=>Math.abs(z[0]-x)+Math.abs(z[1]-y)<1e-6))pts.push([Math.abs(x),Math.abs(y),c[0]*x+c[1]*y])}pts.sort((a,b)=>b[2]-a[2]);return{pts,best:pts[0]}},
+ flow(E,s,t){const r={};E.forEach(([u,v,c])=>{(r[u]=r[u]||{})[v]=((r[u]||{})[v]||0)+c;(r[v]=r[v]||{})[u]=(r[v]||{})[u]||0});let total=0;const paths=[];for(;;){const par={[s]:null},q=[s];while(q.length){const u=q.shift();for(const v in r[u])if(r[u][v]>0&&!(v in par)){par[v]=u;q.push(v)}}if(!(t in par))return{total,paths,cut:Object.keys(par)};const p=[t];while(par[p[0]]!==null)p.unshift(par[p[0]]);let f=Infinity;for(let i=1;i<p.length;i++)f=Math.min(f,r[p[i-1]][p[i]]);for(let i=1;i<p.length;i++){r[p[i-1]][p[i]]-=f;r[p[i]][p[i-1]]+=f}total+=f;paths.push([p,f])}}
+};
+if(typeof module!=='undefined'&&module.exports)module.exports=A;

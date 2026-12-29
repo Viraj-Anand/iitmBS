@@ -1,0 +1,42 @@
+<!-- Own text and examples. -->
+<section id="dp">
+<h2>[[Designing a DP ~~ DP banana]]</h2>
+<p>[[<b>Dynamic programming</b> works when a problem has <b>optimal substructure</b> and <b>overlapping subproblems</b>. Write: what the state means, the recurrence, base cases, the order to fill, and where the answer is. Running time = number of states times work per state. ~~ <b>DP</b> tab jab <b>optimal substructure</b> aur <b>overlapping subproblems</b> hon. Likho: state ka matlab, recurrence, base case, bharne ka kram, jawab kahan. Time = states guna har state ka kaam.]]</p>
+<div class="ex"><h4>[[Maximum subarray ~~ Maximum subarray]]</h4><p>[[maxSum[i] is the best sum of a subarray ending at i: max(L[i], maxSum[i-1] + L[i]). The answer is the largest entry, not the last one. O(n). ~~ maxSum[i] i par khatam hone wale subarray ka best: max(L[i], maxSum[i-1] + L[i]). Jawab sabse badi entry, aakhri nahi. O(n).]]</p></div>
+{{Q:ans}}
+{{M:dp}}
+</section>
+
+<section id="classic">
+<h2>[[Classic tables ~~ Classic tables]]</h2>
+<ul>
+<li>[[<b>LIS</b>: len[i] = 1 + max len[j] over j before i with a smaller value; O(n^2), or O(n log n) with binary search. ~~ <b>LIS</b>: len[i] = 1 + max len[j] jahan j pehle aur chhota; O(n^2) ya O(n log n).]]</li>
+<li>[[<b>Edit distance</b>: D[i][j] = min(D[i-1][j]+1, D[i][j-1]+1, D[i-1][j-1] + (letters differ)). ~~ <b>Edit distance</b>: delete, insert, ya replace ka minimum.]]</li>
+<li>[[<b>Subset sum</b>: can[i][s] = can[i-1][s] or can[i-1][s - a_i]; O(nS), which is <b>pseudo-polynomial</b>. ~~ <b>Subset sum</b>: can[i][s] = can[i-1][s] ya can[i-1][s - a_i]; O(nS), <b>pseudo-polynomial</b>.]]</li>
+<li>[[<b>Optimal BST</b>: cost(i,j) = min over root r of cost(i,r-1) + cost(r+1,j) + sum of frequencies i to j; O(n^3). ~~ <b>Optimal BST</b>: har root r aazmao, saari frequencies jodo; O(n^3).]]</li>
+</ul>
+<div class="demo" id="d-edit"><h4>[[Fill the edit table ~~ Edit table bharo]]</h4><p class="hint">[[Choose two words and read the table. ~~ Do shabd chuno aur table padho.]]</p><div class="body"></div></div>
+{{M:classic}}
+</section>
+
+<section id="tree">
+<h2>[[DP on trees and subsets ~~ Tree aur subset DP]]</h2>
+<p>[[<b>Maximum independent set on a tree</b>: for each vertex, in(v) = 1 + sum of out(c), out(v) = sum of max(in(c), out(c)) over children. O(n). ~~ Tree par <b>max independent set</b>: in(v) = 1 + bachchon ke out ka jod, out(v) = bachchon ke max(in, out) ka jod. O(n).]]</p>
+<p>[[<b>Subset DP</b> indexes states by a set, such as best(S, v) for paths that visit exactly S and end at v; to compute it, look up best(S without v, u) for neighbours u. ~~ <b>Subset DP</b> state set se: best(S, v) jo exactly S ghoom kar v par khatam; iske liye best(S - v, u) dekho, u padosi.]]</p>
+{{M:tree}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[maximum subarray and f(n) recurrences, tree independent set size, and which DP entries a subset state looks up. This is the most asked week. ~~ maximum subarray aur f(n) recurrence, tree independent set, aur subset state kaun si entries dekhta. Ye sabse zyada poochha jaane wala week hai.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

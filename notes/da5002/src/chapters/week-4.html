@@ -1,0 +1,64 @@
+<section id="trouble">
+<h2>Why GAN training is hard</h2>
+<p>[[When the real and generated distributions do not overlap, the Jensen-Shannon divergence is stuck at $\ln 2$, so it gives no direction and the gradient vanishes. A discriminator that separates the two perfectly has the same effect. ~~ Asli aur banayi distributions overlap na karein to Jensen-Shannon divergence $\ln 2$ par atka rehta hai, koi dishaa nahi, gradient gayab. Perfect alag karne wala discriminator bhi yahi karta hai.]]</p>
+<p>[[Mode collapse: many different z give the same kind of output, for example only the digit 3. Overfitting: G reproduces training images, and D then sits near 0.5 on them. ~~ Mode collapse: alag-alag z se same output, jaise sirf digit 3. Overfitting: G training images hi bana deta hai, un par D 0.5 ke paas.]]</p>
+{{M:trouble}}
+{{Q:trouble}}
+</section>
+
+<section id="wgan">
+<h2>Wasserstein GAN</h2>
+<p>[[The Wasserstein-1 distance is the least total work needed to move one pile of probability into the other: mass times distance, minimised over all transport plans. It still changes smoothly when the piles do not overlap. ~~ Wasserstein-1 distance ek probability ke dher ko doosre mein badalne ka sabse kam kul kaam hai: mass guna doori, saare transport plans mein minimum. Dher overlap na karein to bhi ye smoothly badalta hai.]]</p>
+<div class="key">$$W_1(P,Q)=\sup_{\|f\|_L\le 1}\mathbb E_{P}[f(x)]-\mathbb E_{Q}[f(x)]$$</div>
+<p>[[The network f is called the critic. Its output is a score, not a probability. A transport plan is a joint table whose rows sum to P and columns sum to Q. ~~ Network f ko critic kehte hain. Uska output score hai, probability nahi. Transport plan ek joint table hai jiski rows P aur columns Q ke barabar judte hain.]]</p>
+<div class="ex ana"><h4>[[Comparison: levelling soil ~~ Misaal: mitti samtal karna]]</h4><p>[[Shifting soil to a nearby hole is less work than to one across the field, even if the amount is the same. ~~ Utni hi mitti paas ke gaddhe mein daalna door wale se kam mehnat hai.]]</p></div>
+<div class="demo" id="d-ot"><h4>[[Move earth between histograms ~~ Histograms ke beech mitti dhoyo]]</h4><p class="hint">[[Mass is spread on positions 0, 1, 2. ~~ Mass positions 0, 1, 2 par hai.]]</p><div class="body"></div></div>
+{{M:wgan}}
+{{Q:wgan}}
+</section>
+
+<section id="lipschitz">
+<h2>Keeping the critic Lipschitz</h2>
+<p>[[1-Lipschitz means the output changes no faster than the input. Three usual ways: clip the weights to a small range, add a gradient penalty that pushes the gradient norm towards 1, or use spectral normalisation. Clipping too tightly makes the critic too simple and harms the gradients. Batch size, learning rate or an L2 loss by themselves do not enforce it. ~~ 1-Lipschitz matlab output input se tez nahi badalta. Teen aam tareeke: weights chhote range mein clip karo, gradient norm ko 1 ki taraf dhakelne wala gradient penalty lagao, ya spectral normalisation. Bahut tang clipping critic ko bahut saada banakar gradients bigaadti hai. Sirf batch size, learning rate ya L2 loss ise lagu nahi karte.]]</p>
+<pre>for p in critic.parameters():
+    p.data.clamp_(-0.01, 0.01)     # after each critic step</pre>
+{{M:lipschitz}}
+</section>
+
+<section id="bigan">
+<h2>BiGAN and inversion</h2>
+<p>[[A plain GAN cannot tell which z produced a given image. BiGAN adds an encoder E. The discriminator judges pairs: real pairs $(x,E(x))$ against generated pairs $(G(z),z)$. At the optimum the two joint distributions match and E and G invert each other. ~~ Saada GAN nahi bata sakta kis z ne di hui image banayi. BiGAN encoder E jodta hai. Discriminator jodiyan parakhta hai: asli $(x,E(x))$ banaam banayi $(G(z),z)$. Optimum par dono joint distributions milti hain aur E aur G ek doosre ke ulte.]]</p>
+<p>[[To edit a real photo: invert it to get z, change z in the wanted direction, decode with G. ~~ Asli photo edit karne ko: invert karke z lo, z ko chahi dishaa mein badlo, G se decode karo.]]</p>
+<p>[[The input of the pair discriminator has size data dimension plus latent dimension, for every sample in the batch. ~~ Pair discriminator ka input size data dimension plus latent dimension, batch ke har sample ke liye.]]</p>
+{{M:bigan}}
+{{Q:bigan}}
+</section>
+
+<section id="domain">
+<h2>Domain adversarial learning</h2>
+<p>[[To make a model work on a new domain, a domain classifier tries to tell source from target features, and the feature network is trained to fool it. If the classifier still reaches 100 percent, the domains are not aligned. ~~ Model ko naye domain par chalane ke liye domain classifier source aur target features pehchanne ki koshish karta hai, aur feature network use dhokha dena seekhta hai. Classifier phir bhi 100 percent ho to domains align nahi.]]</p>
+</section>
+
+<section id="fid">
+<h2>Evaluation with FID</h2>
+<p>[[Frechet Inception Distance fits a Gaussian to the features of real images and another to generated ones, using the last pooling layer of an Inception-v3 network. Lower is better. ~~ Frechet Inception Distance asli images ke features par ek Gaussian aur banayi par doosra fit karta hai, Inception-v3 ki aakhri pooling layer se. Kam behtar.]]</p>
+<div class="key">$$\text{FID}=\|\mu_r-\mu_g\|^2+\mathrm{Tr}\big(\Sigma_r+\Sigma_g-2(\Sigma_r\Sigma_g)^{1/2}\big)$$</div>
+<p>[[The first term measures a shift of the mean, the second a mismatch of spread. In one dimension it is $(\mu_r-\mu_g)^2+(\sigma_r-\sigma_g)^2$. ~~ Pehla term mean ka khiskaav, doosra phailaav ka mel na khaana. Ek dimension mein $(\mu_r-\mu_g)^2+(\sigma_r-\sigma_g)^2$.]]</p>
+<div class="demo" id="d-fid"><h4>[[FID in one dimension ~~ Ek dimension mein FID]]</h4><div class="body"></div></div>
+{{M:fid}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[transport cost and Wasserstein distance, the Lipschitz condition, BiGAN pairs and shapes, FID, mode collapse and vanishing gradients ~~ transport cost aur Wasserstein distance, Lipschitz condition, BiGAN pairs aur shapes, FID, mode collapse aur vanishing gradients]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

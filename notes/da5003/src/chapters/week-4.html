@@ -1,0 +1,47 @@
+<section id="svd">
+<h2>The singular value decomposition</h2>
+<div class="key">$$A=U\Sigma V^T=\sum_{i=1}^{r}\sigma_i u_i v_i^T,\qquad\sigma_1\ge\sigma_2\ge\dots\ge0$$</div>
+<p>[[Every m by n matrix has one. The columns of U and V are orthonormal, the number of non zero singular values is the rank r. The right singular vectors are eigenvectors of $A^TA$ with eigenvalues $\sigma_i^2$. ~~ Har m x n matrix ka hota hai. U aur V ke columns orthonormal, non zero singular values ki sankhya rank r. Right singular vectors, $A^TA$ ke eigenvectors, eigenvalues $\sigma_i^2$.]]</p>
+<div class="ex ana"><h4>[[Comparison: layers of a picture ~~ Misaal: picture ki layers]]</h4><p>[[The first term is the boldest brush stroke, each later one adds finer detail. ~~ Pehla term sabse mota stroke, baad wale baareek detail.]]</p></div>
+{{M:svd}}
+{{Q:svd}}
+</section>
+
+<section id="lowrank">
+<h2>Best rank k approximation</h2>
+<p>[[Keep the first k terms: $A_k$. It is the closest rank k matrix in both the spectral and Frobenius norms. ~~ Pehle k terms rakho: $A_k$. Spectral aur Frobenius dono norm mein sabse kareeb rank k matrix.]]</p>
+<div class="key">$$\|A-A_k\|_2=\sigma_{k+1},\qquad\|A-A_k\|_F^2=\sum_{i\gt k}\sigma_i^2$$</div>
+<p>[[Storing $A_k$ needs k(m+n+1) numbers instead of mn. ~~ $A_k$ rakhne ko mn ke bajaye k(m+n+1) numbers.]]</p>
+<div class="demo" id="d-svd"><h4>[[Keep the top singular values ~~ Bade singular values rakho]]</h4><p class="hint">[[Singular values 10, 6, 3, 2, 1. ~~ Singular values 10, 6, 3, 2, 1.]]</p><div class="body"></div></div>
+{{M:lowrank}}
+{{Q:lowrank}}
+</section>
+
+<section id="power">
+<h2>Power iteration</h2>
+<p>[[Start with a random vector x and repeat $x\leftarrow A^TAx/\|A^TAx\|$. It turns towards the top right singular vector, faster when $\sigma_1/\sigma_2$ is larger. Remove the found term and repeat for the next. ~~ Random vector x se shuru karke $x\leftarrow A^TAx/\|A^TAx\|$ dohrao. Ye sabse bade right singular vector ki taraf mudta hai, $\sigma_1/\sigma_2$ bada ho to tez. Mila term hata kar agla dhoondo.]]</p>
+<div class="demo" id="d-power"><h4>[[Power iteration ~~ Power iteration]]</h4><p class="hint">$A^TA=\begin{pmatrix}3&1\\1&2\end{pmatrix}$</p><div class="body"></div></div>
+{{M:power}}
+</section>
+
+<section id="random">
+<h2>Randomized SVD</h2>
+<p>[[A full SVD costs about $mn\min(m,n)$. Randomized SVD first multiplies A by a random n by (k+p) matrix $\Omega$, takes an orthonormal basis Q of $Y=A\Omega$, then computes the SVD of the small matrix $Q^TA$. The cost is about $mnk$, and with high probability $QQ^TA$ is close to the best rank k approximation. Length squared sampling of columns is another route. ~~ Poora SVD lagbhag $mn\min(m,n)$. Randomized SVD pehle A ko random n x (k+p) matrix $\Omega$ se guna karta hai, $Y=A\Omega$ ka orthonormal basis Q leta hai, phir chhoti matrix $Q^TA$ ka SVD. Kharcha lagbhag $mnk$, aur high probability se $QQ^TA$ best rank k ke kareeb. Columns ko length squared se sample karna doosra raasta.]]</p>
+{{M:random}}
+{{Q:random}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[the error of the best rank k approximation, how many terms are needed, and the cost of randomized SVD ~~ best rank k approximation ka error, kitne terms chahiye aur randomized SVD ka kharcha]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

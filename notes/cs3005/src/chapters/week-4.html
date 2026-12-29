@@ -1,0 +1,43 @@
+<!-- Own text and examples. -->
+<section id="loops">
+<h2>[[Loops ~~ Loops]]</h2>
+<p>[[Loops are the most asked topic of this week, mostly as "what is the output" questions with two loops inside each other. A <code>for (start; test; step)</code> runs start once, then repeats: test, body, step. A <code>while</code> tests before the body. A <code>do ... while</code> tests <b>after</b> the body, so it runs at least once. ~~ Loops is week ka sabse zyada poochha jaane wala topic hai, aksar "output kya hoga" ke roop mein, do loops ek ke andar ek. <code>for (start; test; step)</code> start ek baar chalata hai, phir dohraata hai: test, body, step. <code>while</code> body se pehle test karta hai. <code>do ... while</code> body ke <b>baad</b> test karta hai, isliye kam se kam ek baar chalta hai.]]</p>
+<p>[[<code>continue</code> jumps to the next round (in a <code>for</code>, the step still runs). <code>break</code> leaves the <b>nearest</b> loop only. ~~ <code>continue</code> agle round par kood jaata hai (<code>for</code> mein step phir bhi chalta hai). <code>break</code> sirf <b>sabse paas wale</b> loop se bahar nikalta hai.]]</p>
+<p>[[In <code>while (i++ &lt; 3)</code> the test compares the old value of i, and the body already sees i increased by one. ~~ <code>while (i++ &lt; 3)</code> mein test purani i se hota hai, aur body mein i pehle hi ek badh chuka hota hai.]]</p>
+<div class="ex ana"><h4>[[Laps on a track ~~ Track ke chakkar]]</h4><p>[[The outer loop is the lap and the inner loop is the set of markers you touch in one lap. All markers are touched again in every new lap. ~~ Bahar wala loop chakkar hai aur andar wala ek chakkar mein chhune wale nishaan. Har naye chakkar mein saare nishaan dobara chhute hain.]]</p></div>
+<div class="demo" id="d-loop"><h4>[[Trace a nested loop ~~ Nested loop trace karo]]</h4><p class="hint">[[Write the output on paper first, then step. ~~ Pehle output kaagaz par likho, phir step chalao.]]</p><div class="body"></div></div>
+{{Q:dowhile}}
+{{M:loops}}
+</section>
+
+<section id="switch">
+<h2>[[switch and fall-through ~~ switch aur fall-through]]</h2>
+<p>[[<code>switch (x)</code> jumps to the <code>case</code> that matches the integer value of x, and then keeps running <b>downwards</b> through the following cases until a <code>break</code> or the closing brace. <code>default</code> runs when nothing matches. It is optional. ~~ <code>switch (x)</code> x ki integer value wale <code>case</code> par kood jaata hai, aur phir <b>neeche</b> ke cases chalata rehta hai jab tak <code>break</code> ya closing brace na aaye. <code>default</code> tab chalta hai jab kuch match na ho. Wo optional hai.]]</p>
+<p>[[Case labels must be constant integers or characters, not ranges or variables. ~~ Case labels constant integer ya character hone chahiye, range ya variable nahi.]]</p>
+<div class="demo" id="d-switch"><h4>[[Where does it fall? ~~ Kahan tak girta hai?]]</h4><p class="hint">[[Choose a value and see which lines run. ~~ Value chuno aur dekho kaunsi lines chalti hain.]]</p><div class="body"></div></div>
+{{Q:fall}}
+{{M:switch}}
+</section>
+
+<section id="cond">
+<h2>[[if, else and conditions ~~ if, else aur conditions]]</h2>
+<p>[[An <code>else</code> belongs to the nearest <code>if</code> that has no <code>else</code>. Two <code>if</code> statements in a row are independent: both may run. In a chain of <code>if ... else if ... else</code> only one branch runs. ~~ <code>else</code> sabse paas wale bina-else <code>if</code> ka hota hai. Lagataar do <code>if</code> alag-alag hain: dono chal sakte hain. <code>if ... else if ... else</code> ki chain mein sirf ek shaakh chalti hai.]]</p>
+<p>[[Any non-zero value is true, so <code>if (a % 2)</code> means "a is odd". <code>if (x = 5)</code> assigns 5 and is always true. A stray semicolon, as in <code>if (x > 0);</code>, gives the <code>if</code> an empty body. ~~ Har non-zero value true hai, to <code>if (a % 2)</code> matlab "a odd hai". <code>if (x = 5)</code> 5 assign karta hai aur hamesha true hai. <code>if (x > 0);</code> mein galat semicolon <code>if</code> ko khaali body de deta hai.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua sawaal]]</h4><p>[[With n = 15, <code>if (n % 3 == 0) printf("F"); if (n % 5 == 0) printf("B");</code> prints FB, but with <code>else</code> before the second <code>if</code> it prints only F. ~~ n = 15 par do alag <code>if</code> FB chhapte hain, par doosre se pehle <code>else</code> ho to sirf F.]]</p></div>
+{{M:cond}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[output of loops, especially nested ones with break and continue, then switch with missing break, then if and else conditions. ~~ loops ka output, khaaskar break aur continue wale nested loops, phir bina break wala switch, phir if-else conditions.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

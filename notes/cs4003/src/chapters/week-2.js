@@ -1,0 +1,3 @@
+(()=>{let k='submission',q='python',t='7d';const o=el('pre',{class:'c'}),m=say();
+  const draw=()=>{o.textContent='GET https://api.pushshift.io/reddit/search/'+k+'/?q='+q+'&after='+t+'&size=50';m.textContent=L('Asks for up to 50 '+k+'s containing '+q+' from the last '+t+'.','Pichhle '+t+' ke '+q+' wale 50 tak '+k+' maangta hai.')};
+  body('d-url').append(row(choice('kind',[['submission','submission'],['comment','comment']],k,v=>{k=v;draw()})),row(choice('keyword',[['python','python'],['exam','exam']],q,v=>{q=v;draw()})),row(choice('after',[['1d','1d'],['7d','7d'],['30d','30d']],t,v=>{t=v;draw()})),o,m);onLang(draw)})();

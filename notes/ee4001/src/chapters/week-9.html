@@ -1,0 +1,38 @@
+<!-- Own text and examples. -->
+<section id="rnn">
+<h2>[[The recurrent cell ~~ Recurrent cell]]</h2>
+<p>[[An RNN applies the same weights at every time step and keeps a hidden state that summarises the past. It is trained by backpropagation through time: unroll the steps and pass gradients back along them. ~~ RNN har kadam par wahi weights lagata hai aur hidden state mein ateet ka saar rakhta hai. Training backpropagation through time se: kadam kholo aur gradient peeche bhejo.]]</p>
+<div class="key">$$h_t=\tanh(Wx_t+Uh_{t-1}+b),\qquad y_t=\mathrm{softmax}(Vh_t)$$</div>
+<p>[[Because the recurrence already carries order, an RNN needs no position encoding. A bidirectional RNN also reads from the end, useful when the whole utterance is available. ~~ Recurrence mein kram pehle se hai, isliye RNN ko position encoding nahi chahiye. Bidirectional RNN ant se bhi padhta hai, jab poora utterance mojood ho.]]</p>
+{{M:rnn}}
+</section>
+<section id="lstm">
+<h2>[[Vanishing gradients and LSTM ~~ Vanishing gradient aur LSTM]]</h2>
+<p>[[The gradient over many steps is a long product of factors. Factors below one make it vanish, above one make it explode. So a plain RNN suffers both and forgets long range links. Clipping tames explosion. ~~ Kai kadam ka gradient lambi product hai. Ek se chhote factor use gayab, bade use phaad dete hain. Isliye saada RNN dono se pareshaan aur door ke rishte bhool jaata hai. Explosion ko clipping rokti hai.]]</p>
+<p>[[An LSTM adds a cell state and three gates: forget (what to drop), input (what to add) and output (what to reveal). The additive path through the cell lets gradients travel far. ~~ LSTM cell state aur teen gate jodta hai: forget (kya hatana), input (kya jodna), output (kya dikhana). Cell ka jod wala raasta gradient ko door tak le jaata hai.]]</p>
+<div class="key">$$c_t=f_t\odot c_{t-1}+i_t\odot\tilde c_t,\qquad h_t=o_t\odot\tanh(c_t)$$</div>
+<div class="ex ana"><h4>[[Comparison: a notebook ~~ Misaal: notebook]]</h4><p>[[A plain RNN retells the story from memory at each step. An LSTM keeps a notebook: cross out, write, read. ~~ Saada RNN har kadam kahani yaad se sunata hai. LSTM notebook rakhta hai: kaato, likho, padho.]]</p></div>
+<div class="demo" id="d-van"><h4>[[Watch a gradient fade ~~ Gradient ko mitte dekho]]</h4><p class="hint">[[Change the factor per step and the number of steps. ~~ Har kadam ka factor aur kadam badlo.]]</p><div class="body"></div></div>
+{{Q:gate}}
+{{M:lstm}}
+</section>
+<section id="rnnt">
+<h2>[[RNN language models and RNN-T ~~ RNN language model aur RNN-T]]</h2>
+<p>[[As a language model an RNN predicts the next word from its state, with no fixed n. The RNN transducer has an encoder over audio, a predictor over the labels already emitted (like a language model), and a joiner that combines them to output a label or blank. ~~ Language model ke roop mein RNN apne state se agla shabd batata hai, koi fixed n nahi. RNN transducer mein audio par encoder, nikle labels par predictor (language model jaisa), aur dono ko jodne wala joiner jo label ya blank deta hai.]]</p>
+<p>[[Picture a grid with t frames along one side and u labels along the other. A blank moves to the next frame (t + 1, u). A label moves to the next label (t, u + 1) without using up a frame. An alignment has T blanks and U labels, ending in a blank, so there are C(T + U − 1, U) of them. If the joiner adds the two vectors and the encoder output is zero, only the predictor is left: an unconditional language model. ~~ Grid socho: ek taraf t frames, doosri taraf u labels. Blank agle frame par le jaata hai (t + 1, u). Label agle label par (t, u + 1), frame kharch kiye bina. Alignment mein T blank aur U label, ant blank par, to kul C(T + U − 1, U). Joiner jodta ho aur encoder output zero ho to sirf predictor bacha: bina audio ka language model.]]</p>
+<div class="demo" id="d-rnnt"><h4>[[Count transducer alignments ~~ Transducer alignments gino]]</h4><p class="hint">[[Change frames and labels. ~~ Frames aur labels badlo.]]</p><div class="body"></div></div>
+{{M:rnnt}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: vanishing and exploding gradients, what gives LSTM its long memory, what blank does in the RNN-T grid, what the predictor conditions on, listing alignments. ~~ Zyada poocha jata hai: vanishing aur exploding gradient, LSTM ki lambi yaad kisse, RNN-T grid mein blank, predictor kis par nirbhar, alignments likhna.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

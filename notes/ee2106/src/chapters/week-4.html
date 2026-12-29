@@ -1,0 +1,39 @@
+<!-- Own text and examples. -->
+<section id="flow">
+<h2>[[How a program runs ~~ Program kaise chalta]]</h2>
+<p>[[The loader places code, data and stack in memory and jumps to the entry point; startup code calls main. eip moves to the next instruction unless a jump, call or return changes it. ~~ Loader code, data, stack memory mein rakh kar entry point par jump; startup code main bulata. eip agle instruction par, jab tak jump, call, ret na badle.]]</p>
+{{M:flow}}
+</section>
+<section id="frame">
+<h2>[[The stack frame ~~ Stack frame]]</h2>
+<p>[[A typical 32 bit function starts with push ebp, mov ebp, esp, sub esp, N for locals. It ends with mov esp, ebp, pop ebp, ret. Then arguments are at ebp+8, ebp+12 and locals at ebp-4, ebp-8. ~~ Function push ebp, mov ebp, esp, sub esp, N se shuru; mov esp, ebp, pop ebp, ret par khatam. Arguments ebp+8, ebp+12; locals ebp-4, ebp-8.]]</p>
+<div class="ex ana"><h4>[[Comparison: A private desk drawer ~~ Misaal: Apni daraaz]]</h4><p>[[Each call gets its own drawer for its papers, and empties it before leaving. ~~ Har call ko apni daraaz, jaate waqt khaali.]]</p></div>
+<div class="demo" id="d-frame"><h4>[[Walk the frame ~~ Frame mein ghoomo]]</h4><p class="hint">[[Pick an offset from ebp. ~~ ebp se offset chuno.]]</p><div class="body"></div></div>
+{{Q:arg}}
+{{M:frame}}
+</section>
+<section id="conv">
+<h2>[[Calling conventions ~~ Calling convention]]</h2>
+<p>[[In cdecl (32 bit C), arguments are pushed right to left, the caller removes them, and the result is in eax. eax, ecx, edx may be destroyed by the callee; ebx, esi, edi, ebp must be preserved. In 64 bit System V the first six integer arguments go in rdi, rsi, rdx, rcx, r8, r9. ~~ cdecl mein arguments right se left push, caller hatata, result eax mein. eax, ecx, edx callee bigaad sakta; ebx, esi, edi, ebp bachane padte. 64 bit System V mein pehle chhe integer argument rdi, rsi, rdx, rcx, r8, r9 mein.]]</p>
+<div class="demo" id="d-save"><h4>[[Who saves it? ~~ Kaun bachaye?]]</h4><p class="hint">[[Sort the registers. ~~ Register chaanto.]]</p><div class="body"></div></div>
+{{Q:cdecl}}
+{{M:conv}}
+</section>
+<section id="manage">
+<h2>[[Function management ~~ Function ka prabandh]]</h2>
+<p>[[Local variables vanish when the function returns, so returning a pointer to one is a bug. Deep or endless recursion overflows the stack. ~~ Local variable return par gayab, isliye uska pointer lautana bug. Gehri ya anant recursion stack overflow.]]</p>
+{{M:manage}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[No past papers; the questions follow the syllabus: frame offsets, argument order and caller cleanup. ~~ Purane paper nahi; frame offset, argument order, caller cleanup par sawaal.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

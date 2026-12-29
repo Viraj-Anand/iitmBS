@@ -1,0 +1,62 @@
+<!-- Own text and examples. -->
+<section id="subspaces">
+<h2>[[The four fundamental subspaces ~~ Chaar fundamental subspaces]]</h2>
+<p>[[An $m\times n$ matrix $A$ carries four subspaces. The column space holds every output $Ax$. The null space holds every $x$ with $Ax=0$. The row space and the left null space are the same two ideas for $A^T$. ~~ $m\times n$ matrix $A$ ke saath chaar subspaces aate hain. Column space mein har output $Ax$ hai. Null space mein wo saare $x$ jinke liye $Ax=0$. Row space aur left null space yahi do idea $A^T$ ke liye hain.]]</p>
+<div class="scroll"><table><thead><tr><th>Subspace</th><th>[[Lives in ~~ Kahan rehta hai]]</th><th>Dimension</th></tr></thead><tbody>
+<tr><td>column space C(A)</td><td>$\mathbb R^m$</td><td>$r$</td></tr>
+<tr><td>null space N(A)</td><td>$\mathbb R^n$</td><td>$n-r$</td></tr>
+<tr><td>row space $C(A^T)$</td><td>$\mathbb R^n$</td><td>$r$</td></tr>
+<tr><td>left null space $N(A^T)$</td><td>$\mathbb R^m$</td><td>$m-r$</td></tr>
+</tbody></table></div>
+<p>[[Here $r$ is the rank: the number of independent columns, which always equals the number of independent rows. The rank and nullity add to the number of columns. ~~ Yahan $r$ rank hai: independent columns ki sankhya, jo hamesha independent rows ke barabar hoti hai. Rank aur nullity milkar columns ki sankhya dete hain.]]</p>
+<div class="key">$$\text{rank}(A)+\text{nullity}(A)=n$$</div>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[$A$ has rows $(1,2,3)$ and $(2,4,6)$. The second row is twice the first, so the rank is 1 and the nullity is $3-1=2$. ~~ $A$ ki rows $(1,2,3)$ aur $(2,4,6)$ hain. Doosri row pehli ki dugni hai, to rank 1 aur nullity $3-1=2$.]]</p></div>
+<p>[[The row space is at a right angle to the null space, and the column space is at a right angle to the left null space. ~~ Row space, null space se samkon par hota hai, aur column space, left null space se.]]</p>
+<div class="demo" id="d-rank"><h4>[[Rank and nullity ~~ Rank aur nullity]]</h4><p class="hint">[[Change the third row and watch the rank. ~~ Teesri row badlo aur rank dekho.]]</p><div class="body"></div></div>
+{{Q:rank}}
+{{M:rank}}
+</section>
+
+<section id="orthogonal">
+<h2>[[Orthogonal vectors and matrices ~~ Orthogonal vectors aur matrices]]</h2>
+<p>[[Two vectors are orthogonal when $u^Tv=0$. A set is orthonormal when the vectors are orthogonal and each has length 1. A square matrix $Q$ with orthonormal columns is an orthogonal matrix. ~~ Do vectors orthogonal hain jab $u^Tv=0$. Set orthonormal hai jab vectors orthogonal hon aur har ek ki length 1. Orthonormal columns wali square matrix $Q$ orthogonal matrix hai.]]</p>
+<div class="key">$$Q^TQ=QQ^T=I,\qquad Q^{-1}=Q^T,\qquad \|Qx\|=\|x\|$$</div>
+<p>[[So an orthogonal matrix only rotates or reflects. It never changes lengths or angles, it has full rank and nullity zero, and its determinant is $1$ or $-1$. ~~ Orthogonal matrix sirf ghumati ya palatti hai. Length ya angle nahi badalti, full rank aur nullity zero, aur determinant $1$ ya $-1$.]]</p>
+{{Q:orth}}
+{{M:orth}}
+</section>
+
+<section id="projection">
+<h2>[[Projection onto a line and a subspace ~~ Line aur subspace par projection]]</h2>
+<p>[[The projection of $b$ is the point of the subspace closest to $b$. The leftover $e=b-p$ is at a right angle to the subspace. ~~ $b$ ka projection subspace ka wo point hai jo $b$ ke sabse paas hai. Bacha hua $e=b-p$ subspace se samkon par hota hai.]]</p>
+<div class="key">$$p=\frac{a^Tb}{a^Ta}\,a,\qquad P=\frac{aa^T}{a^Ta},\qquad P=A(A^TA)^{-1}A^T$$</div>
+<p>[[A projection matrix is symmetric and satisfies $P^2=P$: projecting twice changes nothing. ~~ Projection matrix symmetric hoti hai aur $P^2=P$: do baar project karne se kuch nahi badalta.]]</p>
+<div class="ex ana"><h4>[[Comparison: the shadow at noon ~~ Misaal: dopahar ki parchhaai]]</h4><p>[[With the sun straight above, the shadow of a slanting stick on the floor is its projection. The height lost is the error, and it points straight up, at a right angle to the floor. ~~ Sooraj seedha sar par ho to tirchhi lathi ki zameen par parchhaai uska projection hai. Khoyi hui oonchai error hai, jo seedha upar, zameen se samkon par hai.]]</p></div>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[Project $b=(3,4)$ on $a=(1,0)$: $p=(3,0)$ and $e=(0,4)$, so the error length is 4. ~~ $b=(3,4)$ ko $a=(1,0)$ par project karo: $p=(3,0)$, $e=(0,4)$, error ki length 4.]]</p></div>
+<div class="demo" id="d-proj"><h4>[[Project and see the error ~~ Project karo aur error dekho]]</h4><p class="hint">[[Move $b$ and the line. The orange segment is the error. ~~ $b$ aur line hilao. Narangi tukda error hai.]]</p><div class="body"></div></div>
+{{Q:proj}}
+{{M:proj}}
+</section>
+
+<section id="leastsq">
+<h2>[[Least squares ~~ Least squares]]</h2>
+<p>[[When $Ax=b$ has no solution, choose $\hat x$ so that $A\hat x$ is the projection of $b$ on the column space. That gives the normal equations. ~~ $Ax=b$ ka hal na ho to aisa $\hat x$ lo jisse $A\hat x$, column space par $b$ ka projection bane. Isse normal equations milti hain.]]</p>
+<div class="key">$$A^TA\hat x=A^Tb$$</div>
+<p>[[If the columns of $A$ are independent, $A^TA$ can be inverted and the answer is unique. ~~ $A$ ke columns independent hon to $A^TA$ invert hoti hai aur jawab ek hi hota hai.]]</p>
+{{M:lsq}}
+</section>
+
+<section id="cheat">
+<h2>[[Cheat sheet ~~ Cheat sheet]]</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>[[Self-check ~~ Khud ko parkho]]</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[the four fundamental subspaces with rank and nullity, then projection onto a line or subspace, then orthogonal vectors and matrices. ~~ rank aur nullity ke saath chaar fundamental subspaces, phir line ya subspace par projection, phir orthogonal vectors aur matrices.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">[[Start again with new numbers ~~ Naye numbers se phir shuru]]</button></div>
+</div>
+</section>

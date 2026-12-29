@@ -1,0 +1,38 @@
+<!-- Own text and examples. -->
+<section id="nondet">
+<h2>[[Nondeterministic Turing machines ~~ Nondeterministic Turing machine]]</h2>
+<p>[[A <b>nondeterministic TM</b> may have several moves from one configuration. It accepts if <b>some</b> branch accepts. A deterministic TM simulates it by searching the tree of configurations <b>breadth first</b>, so an endless branch cannot block the others. With at most $b$ choices per step, level $k$ has at most $b^{k}$ configurations, and levels 0 to $k$ have at most $1 + b + \dots + b^{k} = (b^{k+1}-1)/(b-1)$. ~~ <b>Nondeterministic TM</b> ke ek configuration se kai moves ho sakte hain. <b>Koi ek</b> shaakh accept kare to accept. Deterministic TM ise configurations ke ped ko <b>breadth first</b> khoj kar chalata hai, taaki ek anant shaakh baaki ko na roke. Har step par $b$ vikalp hon to level $k$ par zyada se zyada $b^{k}$ configurations, aur level 0 se $k$ tak $(b^{k+1}-1)/(b-1)$.]]</p>
+<div class="demo" id="d-tree"><h4>[[Grow the configuration tree ~~ Configuration ka ped ugaao]]</h4><p class="hint">[[Change the branching factor and depth. ~~ Branching factor aur gehrai badlo.]]</p><div class="body"></div></div>
+{{Q:nodes}}
+{{M:nondet}}
+</section>
+
+<section id="multitape">
+<h2>[[Multitape machines and other variants ~~ Multitape machines aur doosre roop]]</h2>
+<p>[[A <b>multitape TM</b> has several tapes with independent heads. A single tape machine simulates it by writing the tapes one after another with separators and marking the head positions. $t$ steps cost $O(t^{2})$ steps on one tape. So the variants change <b>speed</b>, not <b>power</b>. Two-way infinite tape, stay-put moves and several heads are all equal in power too. ~~ <b>Multitape TM</b> mein kai tapes aur alag-alag heads. Single tape machine tapes ko separators ke saath ek ke baad ek likhti hai aur head positions mark karti hai. $t$ steps ek tape par $O(t^{2})$ steps lete hain. Yaani roop badalne se <b>speed</b> badalti hai, <b>taakat</b> nahi. Dono taraf anant tape, ruk jaane wala move aur kai heads bhi barabar taakatwar.]]</p>
+<div class="demo" id="d-var"><h4>[[Power or only speed? ~~ Taakat ya sirf speed?]]</h4><p class="hint">[[Does the change add new languages? ~~ Kya badlaav se nayi languages judti hain?]]</p><div class="body"></div></div>
+{{Q:multi}}
+{{M:variants}}
+</section>
+
+<section id="church">
+<h2>[[Enumerators and the Church-Turing thesis ~~ Enumerators aur Church-Turing thesis]]</h2>
+<p>[[An <b>enumerator</b> is a TM that prints strings. A language is recognisable exactly when some enumerator lists it, which is why it is called recursively enumerable. To recognise $w$, run the enumerator and accept when $w$ appears; for a non-member this may never stop. If the strings come in length order, the language is even decidable. ~~ <b>Enumerator</b> strings chhaapne wali TM hai. Language tabhi recognisable hai jab koi enumerator use list kare, isiliye use recursively enumerable kehte hain. $w$ pehchanne ke liye enumerator chalao aur $w$ aaye to accept; non-member par shayad kabhi na ruke. Strings length ke kram mein aayein to language decidable bhi hai.]]</p>
+<p>[[The <b>Church-Turing thesis</b> says that whatever can be computed by an effective procedure can be computed by a Turing machine. It is a thesis, not a theorem, because "effective procedure" is an informal idea. ~~ <b>Church-Turing thesis</b> kehta hai ki jo bhi kisi effective procedure se compute ho sakta hai, wo Turing machine se ho sakta hai. Ye theorem nahi, thesis hai, kyunki "effective procedure" anaupchaarik vichaar hai.]]</p>
+{{M:church}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[counting configurations of a nondeterministic machine, the cost of simulating several tapes on one, and what an enumerator proves about a language. ~~ nondeterministic machine ke configurations ginna, kai tapes ko ek par chalane ki keemat, aur enumerator language ke baare mein kya batata hai.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

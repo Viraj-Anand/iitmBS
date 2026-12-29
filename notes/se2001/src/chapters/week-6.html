@@ -1,0 +1,64 @@
+<section id="sed">
+<h2>[[sed: the stream editor ~~ sed: stream editor]]</h2>
+<p>[[sed reads one line into the <b>pattern space</b>, runs your commands on it, prints it, and takes the next. The form is <code>sed 'address command' file</code>. The file is not changed unless you use <code>-i</code>. <code>-n</code> turns automatic printing off, so only <code>p</code> prints. ~~ sed ek line <b>pattern space</b> mein laata hai, commands chalata hai, chhapta hai, phir agli. Roop: <code>sed 'address command' file</code>. <code>-i</code> ke bina file nahi badalti. <code>-n</code> apne-aap chhapna band karta hai, sirf <code>p</code> chhapta hai.]]</p>
+<div class="ex ana"><h4>[[Comparison: a conveyor belt ~~ Misaal: conveyor belt]]</h4><p>[[Each parcel (line) passes one worker who may relabel it, drop it or photograph it. The worker never walks back. ~~ Har parcel (line) ek karigar ke saamne se guzarta hai, jo label badle, hataye ya photo le. Karigar peeche nahi jaata.]]</p></div>
+<ul>
+<li><code>5p</code> <code>2,4d</code> <code>&#36;d</code> [[line numbers, a range, the last line ~~ line number, range, aakhri line]]</li>
+<li><code>/ERROR/d</code> <code>/start/,/end/p</code> [[pattern addresses ~~ pattern address]]</li>
+<li><code>1~3p</code> [[every third line from 1 (GNU) ~~ 1 se har teesri line (GNU)]]</li>
+<li><code>!</code> [[negates: <code>3!d</code> keeps only line 3 ~~ ulta: <code>3!d</code> sirf line 3 rakhta hai]]</li>
+<li><code>a</code> <code>i</code> <code>c</code> [[add after, before, replace the line ~~ baad mein, pehle, line badlo]]; <code>=</code> [[print the line number ~~ line number chhapo]]; <code>q</code> [[quit ~~ ruk jao]]</li>
+</ul>
+{{M:sed}}
+{{Q:sed}}
+</section>
+<section id="subst">
+<h2>[[Substitution ~~ Substitution]]</h2>
+<pre><code>s/old/new/      # [[first match on each line ~~ har line ka pehla match]]
+s/old/new/g     # [[all matches ~~ saare match]]
+s/old/new/2     # [[only the second ~~ sirf doosra]]
+s/old/new/gI    # [[ignore case ~~ case chhodo]]
+s#/usr/bin#/opt#          # [[any separator ~~ koi bhi separator]]
+s/[0-9]\+/&lt;&amp;&gt;/      # &amp; [[is the matched text ~~ match hua text]]
+sed -E 's/([a-z]+) ([a-z]+)/\2 \1/'   # [[swap two words ~~ do shabd badlo]]</code></pre>
+<p>[[Without -E, grouping is <code>\( \)</code> and one-or-more is <code>\+</code>. Several commands: <code>-e</code> twice or join with ;. ~~ -E ke bina group <code>\( \)</code> aur ek-ya-zyada <code>\+</code>. Kai commands: <code>-e</code> do baar ya ; se.]]</p>
+<div class="demo" id="d-sed"><h4>[[Run a sed command ~~ sed command chalao]]</h4><div class="body"></div></div>
+{{M:sub}}
+{{Q:sub}}
+</section>
+<section id="awk">
+<h2>[[awk: patterns and fields ~~ awk: pattern aur fields]]</h2>
+<p>[[awk reads a line (record) and splits it into fields <code>&#36;1</code>, <code>&#36;2</code>, …; <code>&#36;0</code> is the whole line. A program is a list of <code>pattern {action}</code>. A missing pattern means every line; a missing action means print. <code>NR</code> is the record number, <code>NF</code> the number of fields (so <code>&#36;NF</code> is the last field). <code>-F,</code> sets the separator, <code>OFS</code> the output separator. ~~ awk ek line (record) ko fields <code>&#36;1</code>, <code>&#36;2</code>, … mein todta hai; <code>&#36;0</code> poori line. Program <code>pattern {action}</code> ki list hai. Pattern na ho to har line; action na ho to print. <code>NR</code> record number, <code>NF</code> fields ki ginti (<code>&#36;NF</code> aakhri field). <code>-F,</code> separator, <code>OFS</code> output separator.]]</p>
+<pre><code>awk '{print &#36;2, &#36;1}' f
+awk -F: '&#36;3 &gt;= 1000 {print &#36;1}' /etc/passwd
+awk '/fail/ {c++} END {print c+0}' log
+awk 'NR&gt;1 &amp;&amp; &#36;3 ~ /^A/' marks</code></pre>
+<p>[[In print, a comma inserts OFS (a space); writing values side by side joins them with nothing. ~~ print mein comma OFS (space) daalta hai; saath-saath likhne par bina kuch jude.]]</p>
+{{M:awk}}
+{{Q:awk}}
+</section>
+<section id="awkprog">
+<h2>[[awk as a programming language ~~ awk programming language ki tarah]]</h2>
+<pre><code>BEGIN { FS=","; print "report" }      # [[before any line ~~ kisi line se pehle]]
+NR&gt;1  { sum[&#36;2] += &#36;3; n[&#36;2]++ }      # [[associative arrays ~~ associative arrays]]
+END   { for (d in sum) printf "%s %.1f\n", d, sum[d]/n[d] }</code></pre>
+<p>[[Variables start as empty or 0, no declaration. It has if, for, while, and functions such as <code>length</code>, <code>substr(s,start,len)</code> (starts at 1), <code>index</code>, <code>split</code>, <code>sub</code>, <code>gsub</code>, <code>toupper</code>, <code>int</code>. <code>for (k in a)</code> visits keys in no fixed order. <code>next</code> skips to the next line. ~~ Variables khaali ya 0 se shuru, declare nahi karte. if, for, while aur functions: <code>length</code>, <code>substr(s,start,len)</code> (1 se ginti), <code>index</code>, <code>split</code>, <code>sub</code>, <code>gsub</code>, <code>toupper</code>, <code>int</code>. <code>for (k in a)</code> ka kram tay nahi. <code>next</code> agli line par.]]</p>
+<p>[[<b>Worked example.</b> Lines <code>a 5</code>, <code>b 7</code>, <code>a 1</code> with <code>{s[&#36;1]+=&#36;2} END{print s["a"]}</code> print 6. ~~ <b>Hal kiya udaharan.</b> Lines <code>a 5</code>, <code>b 7</code>, <code>a 1</code> aur <code>{s[&#36;1]+=&#36;2} END{print s["a"]}</code> se 6 chhapta hai.]]</p>
+<div class="demo" id="d-awk"><h4>[[Run an awk program ~~ awk program chalao]]</h4><div class="body"></div></div>
+{{M:prog}}
+{{Q:prog}}
+<p class="pyq"><a href="../../../practice/session/?paper=week-se2001-8">[[Practise past questions on sed ~~ sed ke past questions]]</a> · <a href="../../../practice/session/?paper=week-se2001-9">[[on awk ~~ awk par]]</a></p>
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: the output of a sed address or substitution, and of an awk program with BEGIN, END, NR, NF or arrays. ~~ Aksar poocha jaata hai: sed address ya substitution ka output, aur BEGIN, END, NR, NF ya arrays wale awk program ka.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

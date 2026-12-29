@@ -1,0 +1,45 @@
+<!-- Own text and examples. -->
+<section id="margin">
+<h2>[[Hard margin SVM ~~ Hard margin SVM]]</h2>
+<p>[[For separable data many lines work. SVM chooses the one with the widest empty strip around it. Scale $w$ so the closest points satisfy $y_iw^Tx_i=1$. Then the strip between $w^Tx=1$ and $w^Tx=-1$ has width $2/\|w\|$. ~~ Separable data ko kai lines alag karti hain. SVM sabse chaudi khaali patti wali line chunta hai. $w$ ko aise scale karo ki sabse paas points par $y_iw^Tx_i=1$. Tab $w^Tx=1$ aur $w^Tx=-1$ ke beech ki patti $2/\|w\|$ chaudi.]]</p>
+<div class="key">$$\min_w\tfrac12\|w\|^2\quad\text{subject to}\quad y_i\,w^Tx_i\ge1$$</div>
+<div class="ex ana"><h4>[[Comparison: the widest road ~~ Misaal: sabse chaudi sadak]]</h4><p>[[Lay the widest road you can between two villages without knocking down a house. The few houses touching the kerbs decide where it goes. ~~ Do gaon ke beech bina ghar giraye sabse chaudi sadak banao. Kinare chhoote thode ghar hi tay karte hain wo kahan jayegi.]]</p></div>
+<div class="demo" id="d-marg"><h4>[[Weight length and margin ~~ Weight ki length aur margin]]</h4><p class="hint">[[Change w and watch the strip. ~~ w badlo aur patti dekho.]]</p><div class="body"></div></div>
+{{Q:marg}}
+{{M:marg}}
+</section>
+
+<section id="dual">
+<h2>[[Dual and support vectors ~~ Dual aur support vectors]]</h2>
+<p>[[Give each constraint a price $\alpha_i\ge0$. The dual problem involves only dot products of data points, so kernels fit in directly. ~~ Har constraint ko keemat $\alpha_i\ge0$ do. Dual problem mein sirf data points ke dot products hain, to kernels seedhe lag jaate hain.]]</p>
+<div class="key">$$\max_{\alpha\ge0}\ \alpha^T\mathbf1-\tfrac12\alpha^TY^TKY\alpha,\qquad w^*=\sum_i\alpha_iy_ix_i$$</div>
+<p>[[Complementary slackness says $\alpha_i\big(1-y_iw^Tx_i\big)=0$. So $\alpha_i\gt0$ only for points exactly on the margin: the support vectors. All other points could be removed without changing the answer. ~~ Complementary slackness: $\alpha_i\big(1-y_iw^Tx_i\big)=0$. Isliye $\alpha_i\gt0$ sirf margin par baithe points ke liye: support vectors. Baaki points hata do to jawab nahi badalta.]]</p>
+<p>[[For a new point predict $\operatorname{sign}\big(\sum_i\alpha_iy_ik(x_i,x)\big)$. ~~ Naye point par $\operatorname{sign}\big(\sum_i\alpha_iy_ik(x_i,x)\big)$ predict karo.]]</p>
+{{Q:dual}}
+{{M:dual}}
+</section>
+
+<section id="soft">
+<h2>[[Soft margin SVM ~~ Soft margin SVM]]</h2>
+<p>[[Real data has noise and outliers, so allow violations $\xi_i$ and charge for them. ~~ Asli data mein shor aur outliers hain, isliye violations $\xi_i$ allow karo aur unki keemat lo.]]</p>
+<div class="key">$$\min_{w,\xi}\tfrac12\|w\|^2+C\sum_i\xi_i,\qquad y_iw^Tx_i+\xi_i\ge1,\ \xi_i\ge0$$</div>
+<p>[[At the optimum $\xi_i=\max(0,1-y_iw^Tx_i)$: this is the hinge loss. Large $C$ punishes violations hard and gives a narrow margin. Small $C$ accepts some for a wider one. ~~ Optimum par $\xi_i=\max(0,1-y_iw^Tx_i)$: yahi hinge loss hai. Bada $C$ violation par sakht, margin patla. Chhota $C$ kuch violations sah kar margin chauda.]]</p>
+<div class="demo" id="d-slack"><h4>[[Soft margin and slack ~~ Soft margin aur slack]]</h4><p class="hint">[[Move one point and read its slack. ~~ Ek point hilao aur uska slack padho.]]</p><div class="body"></div></div>
+{{Q:slack}}
+{{M:soft}}
+</section>
+
+<section id="cheat">
+<h2>[[Cheat sheet ~~ Cheat sheet]]</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>[[Self-check ~~ Khud ko parkho]]</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[the hard margin problem and margin width, then the dual and support vectors, then slack and the soft margin. ~~ hard margin problem aur margin width, phir dual aur support vectors, phir slack aur soft margin.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">[[Start again with new numbers ~~ Naye numbers se phir shuru]]</button></div>
+</div>
+</section>

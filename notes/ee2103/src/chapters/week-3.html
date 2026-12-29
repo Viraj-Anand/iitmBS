@@ -1,0 +1,47 @@
+<!-- Own text and examples. -->
+<section id="cycle">
+<h2>[[Fetch, decode, execute ~~ Fetch, decode, execute]]</h2>
+<p>[[A CPU repeats: read the instruction at the program counter, decode it, do the operation, write the result, and move the counter on. Instruction bits say which operation and which registers. ~~ CPU dohrata hai: program counter par instruction padho, decode, operation, result likho, counter aage. Instruction ke bits operation aur registers batate.]]</p>
+<div class="ex ana"><h4>[[Comparison: Kitchen order slips ~~ Misaal: Rasoi ki parchi]]</h4><p>[[The cook takes the next slip, reads it, cooks, serves and picks up the next one. ~~ Cook agli parchi leta, padhta, banata, parosta, phir agli.]]</p></div>
+{{M:cycle}}
+</section>
+<section id="datapath">
+<h2>[[Datapath blocks ~~ Datapath ke blocks]]</h2>
+<p>[[The register file has two read ports and one write port. Reads are usually combinational, writes happen on the clock edge. The ALU does add, subtract, AND, OR and compare, chosen by a control code. Multiplexers choose what feeds each block. ~~ Register file mein do read aur ek write port. Read aam taur par combinational, write clock edge par. ALU control code se add, sub, AND, OR, compare karta. Mux tay karte kiske paas kya jaaye.]]</p>
+<pre class="code"><code>always @(*) case (alu_op)
+  3'b000: y = a + b;
+  3'b001: y = a - b;
+  3'b010: y = a &amp; b;
+  3'b011: y = a | b;
+  default: y = 0;
+endcase
+always @(posedge clk) if (we &amp;&amp; rd != 0) regs[rd] &lt;= wdata;</code></pre>
+<div class="demo" id="d-alu"><h4>[[Run the ALU ~~ ALU chalao]]</h4><p class="hint">[[Pick operands and an operation on 8 bits. ~~ 8 bit operands aur operation chuno.]]</p><div class="body"></div></div>
+{{Q:alu}}
+{{M:datapath}}
+</section>
+<section id="control">
+<h2>[[The control unit ~~ Control unit]]</h2>
+<p>[[The control unit turns the opcode into signals: register write, memory read and write, ALU source and operation, branch. A hardwired single cycle control is a big case statement. A multicycle design uses an FSM that activates different signals in each state. ~~ Control unit opcode se signals banata: register write, memory read/write, ALU source aur operation, branch. Single cycle mein bada case statement; multicycle mein FSM har state mein alag signals.]]</p>
+<div class="demo" id="d-ctrl"><h4>[[Set the control signals ~~ Control signals set karo]]</h4><p class="hint">[[Choose an instruction and read the signals. ~~ Instruction chuno aur signals padho.]]</p><div class="body"></div></div>
+{{Q:ctrl}}
+{{M:control}}
+</section>
+<section id="verify">
+<h2>[[Checking the design ~~ Design jaanchna]]</h2>
+<p>[[Test the ALU and register file alone, then run short programs in simulation and compare registers and memory with expected values. Waveforms show where the first wrong value appears. ~~ ALU aur register file alag jaancho, phir chhote programs chalao aur registers, memory ko expected se milao. Waveform pehli galat value dikhata hai.]]</p>
+{{M:verify}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[No past papers exist for this course; the questions follow the syllabus on datapath and control. ~~ Purane paper nahi; sawaal datapath aur control par syllabus ke hisaab se.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

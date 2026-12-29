@@ -1,0 +1,36 @@
+<!-- Own text and examples. -->
+<section id="state">
+<h2>[[State and events ~~ State aur events]]</h2>
+<p>[[<b>State</b> is data a component remembers; changing it re renders. <code>const [n, setN] = useState(0)</code>. State is a snapshot for that render: after <code>setN(n + 1)</code> the variable <code>n</code> is still old. To build on the latest value pass a function: <code>setN(c => c + 1)</code>. Never mutate arrays or objects; make new ones. ~~ <b>State</b> component ki yaad; badle to re-render. <code>const [n, setN] = useState(0)</code>. Ek render mein state snapshot: <code>setN(n + 1)</code> ke baad bhi <code>n</code> purana. Latest par banane ko <code>setN(c => c + 1)</code>. Array/object mutate mat karo, naya banao.]]</p>
+<p>[[Events take a function, not a call: <code>onClick={save}</code> or <code>onClick={() => save(id)}</code>. A <b>controlled input</b> takes its value from state and updates it in <code>onChange</code>. ~~ Events ko function do, call nahi: <code>onClick={save}</code> ya <code>onClick={() => save(id)}</code>. <b>Controlled input</b> ki value state se, <code>onChange</code> mein update.]]</p>
+<div class="demo" id="d-set"><h4>[[Three updates ~~ Teen update]]</h4><p class="hint">[[Compare setN(n+1) thrice with the function form. ~~ setN(n+1) teen baar banaam function form.]]</p><div class="body"></div></div>
+{{Q:snap}}
+{{M:state}}
+</section>
+
+<section id="effect">
+<h2>[[useEffect ~~ useEffect]]</h2>
+<p>[[An <b>effect</b> syncs with something outside React: fetching, timers, subscriptions. It runs after painting. No dependency array: after every render. <code>[]</code>: once after mounting. <code>[id]</code>: after mounting and when id changes. Return a <b>cleanup</b> function to stop timers or listeners. In development Strict Mode runs effects twice on mount to expose missing cleanup. ~~ <b>Effect</b> React ke bahar ki cheez se taal: fetch, timer, subscription. Paint ke baad chalta. Dependency array nahi: har render; <code>[]</code>: mount par ek baar; <code>[id]</code>: mount aur id badalne par. <b>Cleanup</b> function lautao. Development Strict Mode mount par do baar chalata.]]</p>
+{{M:effect}}
+</section>
+
+<section id="cond">
+<h2>[[Conditions and lists ~~ Conditions aur lists]]</h2>
+<p>[[Use <code>cond ? a : b</code> or <code>cond &amp;&amp; x</code> (careful: <code>0 &amp;&amp; x</code> shows 0). Render lists with <code>map</code> and a stable <code>key</code> such as an id, not the index when items move. Hooks are called at the top level only, never inside loops or conditions. ~~ <code>cond ? a : b</code> ya <code>cond &amp;&amp; x</code> (dhyaan: <code>0 &amp;&amp; x</code> 0 dikhata). List <code>map</code> se, sthir <code>key</code> (id), items khisakte hon to index nahi. Hooks sirf top level par, loop ya if ke andar nahi.]]</p>
+{{M:cond}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[no past questions yet; practise what each useState and useEffect snippet does. ~~ abhi past sawaal nahi; useState aur useEffect ke snippets ka behaviour practise karo.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

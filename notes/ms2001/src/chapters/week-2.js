@@ -1,0 +1,7 @@
+sorter("d-source",[["Primary","Primary"],["Secondary","Secondary"]],[
+ ["You interview 40 shopkeepers about your new biscuit","Aap apne naye biscuit par 40 dukaandaaron ka interview lete ho",0,"you collected it for this question.","aapne isi sawaal ke liye joda."],
+ ["Population tables from the Census","Census ki aabaadi tables",1,"collected by the government for its own use.","sarkar ne apne kaam ke liye joda."],
+ ["An industry association’s yearly sales report","Industry association ki saalana sales report",1,"someone else compiled it.","kisi aur ne banayi."],
+ ["You count footfall outside a proposed shop site","Prastavit dukaan ke bahar aap log ginte ho",0,"direct observation by you.","aapka apna observation."]]);
+panel("d-demo",[["city","urban share %",10,90,5,40],["inc","share above the income line %",10,90,5,30],["young","share with a member aged 18 to 30 %",10,90,5,50]],({city,inc,young})=>{const all=1000,a=all*city/100,b=a*inc/100,c=b*young/100;
+ return[[kitTable([L("step","step"),L("households (thousand)","gharane (hazaar)")],[[L("all","sab"),all],[L("urban","shehri"),fx(a,0)],[L("and above income line","aur income line se upar"),fx(b,0)],[L("and with a young member","aur yuva sadasya wale"),fx(c,0)]])],`Target group: ${fx(c,0)} thousand of 1000. Multiplying shares assumes they are independent, which real data may not be.`,`Target group: 1000 mein se ${fx(c,0)} hazaar. Share ko guna karna unhe independent maanta hai, asli data mein aisa zaroori nahi.`]});

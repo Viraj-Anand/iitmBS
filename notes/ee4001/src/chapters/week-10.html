@@ -1,0 +1,38 @@
+<!-- Own text and examples. -->
+<section id="cnn">
+<h2>[[Convolution, stride and length ~~ Convolution, stride aur length]]</h2>
+<p>[[A convolution slides a small kernel over the input and reuses the same weights everywhere. Kernel size K sets how much it sees, stride S how far it jumps, padding P adds zeros at the ends and dilation spaces out the kernel taps. ~~ Convolution chhota kernel input par khiskata hai aur har jagah wahi weights. Kernel size K kitna dikhta, stride S kitna koodta, padding P kinare zero, dilation kernel ke beech jagah.]]</p>
+<div class="key">$$L_{out}=\left\lfloor\frac{L+2P-K}{S}\right\rfloor+1,\qquad\text{total downsampling}=\prod_\ell S_\ell$$</div>
+<p>[[With several layers the strides multiply: strides 3, 2, 4 shrink time by 24. In speech encoders a stack of 1D convolutions turns 16 kHz samples into about 50 vectors a second. ~~ Kai layers mein strides guna hote hain: 3, 2, 4 samay ko 24 guna chhota karte hain. Speech encoder mein 1D convolutions 16 kHz samples ko lagbhag 50 vector per second banate hain.]]</p>
+<div class="ex ana"><h4>[[Comparison: a magnifying glass ~~ Misaal: magnifying glass]]</h4><p>[[You move one glass across a page looking for the same shape everywhere. ~~ Ek hi lens page par ghumaakar har jagah wahi aakaar dhoondhte ho.]]</p></div>
+<div class="demo" id="d-conv"><h4>[[Output length ~~ Output length]]</h4><p class="hint">[[Change kernel, stride and padding. ~~ Kernel, stride, padding badlo.]]</p><div class="body"></div></div>
+{{M:conv}}
+</section>
+<section id="w2v">
+<h2>[[Word embeddings ~~ Word embedding]]</h2>
+<p>[[A one hot vector says nothing about meaning. Word2Vec learns short dense vectors from context: CBOW predicts a word from its neighbours, skip gram predicts the neighbours from the word. Words used alike end up close. ~~ One hot vector matlab nahi batata. Word2Vec context se chhote ghane vector seekhta hai: CBOW padosiyon se shabd, skip gram shabd se padosi. Ek jaise istemaal wale shabd paas aate hain.]]</p>
+<p>[[Each word has one fixed vector, and a rare or new word gets a poor one or none. Subword models such as fastText build from character pieces; contextual models such as BERT give a vector that depends on the sentence. ~~ Har shabd ka ek fixed vector, aur durlabh ya naye shabd ka kamzor ya koi nahi. fastText jaise subword model character tukdon se banate hain; BERT jaise contextual model vaakya ke hisaab se vector dete hain.]]</p>
+{{M:w2v}}
+</section>
+<section id="attention">
+<h2>[[Sequence to sequence and attention ~~ Sequence to sequence aur attention]]</h2>
+<p>[[An encoder reads the input, a decoder writes the output. A classic encoder squeezes everything into one fixed vector, which fails for long inputs. Attention lets each decoder step weight all encoder states and take their weighted sum. ~~ Encoder input padhta, decoder output likhta. Purana encoder sab kuch ek fixed vector mein dabata hai, lambe input par fail. Attention har decoder kadam ko saare encoder states par weight lagakar unka weighted jod lene deta hai.]]</p>
+<div class="key">$$\alpha_{ti}=\frac{e^{e_{ti}}}{\sum_je^{e_{tj}}},\qquad c_t=\sum_i\alpha_{ti}h_i$$</div>
+<p>[[Weights at one step add to one. Nothing forces them to move forward across steps: speech alignment should be monotonic, so weights that jump back cause repeats and skips, and uniform weights mean no alignment. A coverage penalty, asking each frame to get about one unit of attention in total, or location aware attention helps. ~~ Ek kadam ke weights ka jod ek. Kadamon ke beech aage badhne ki koi majboori nahi: speech alignment monotonic hona chahiye, to peeche koodne wale weights dohraav aur chhoot laate hain, aur ek barabar weights matlab koi alignment nahi. Coverage penalty (har frame ko kul lagbhag ek attention) ya location aware attention madad karta hai.]]</p>
+<div class="demo" id="d-att"><h4>[[Attention weights ~~ Attention weights]]</h4><p class="hint">[[Change the scores over three encoder states with values 10, 20, 30. ~~ Teen encoder states (maan 10, 20, 30) ke score badlo.]]</p><div class="body"></div></div>
+{{Q:mono}}
+{{M:att}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: total downsampling from strides, output length of a convolution, the fixed vector problem and how attention fixes it, what bad attention weights mean. ~~ Zyada poocha jata hai: strides se kul downsampling, convolution ka output length, fixed vector samasya aur attention, kharab attention weights ka matlab.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

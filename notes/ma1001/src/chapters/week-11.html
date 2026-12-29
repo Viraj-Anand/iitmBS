@@ -1,0 +1,46 @@
+<section id="dijkstra">
+<h2>Shortest paths: Dijkstra</h2>
+<p>[[In a weighted graph the length of a path is the sum of its weights. Dijkstra finds shortest distances from one source when no weight is negative. Keep a tentative distance for every vertex, pick the unvisited vertex with the smallest one, fix it, and improve its neighbours. ~~ Weighted graph mein path ki lambai weights ka jod hai. Koi weight negative na ho to Dijkstra ek source se sabse chhoti dooriyan deta hai. Har vertex ki kaam-chalau doori rakho, sabse chhoti wala unvisited vertex chuno, use pakka karo, aur uske padosiyon ko sudhaaro.]]</p>
+<div class="key">$$d(v)\leftarrow\min\big(d(v),\ d(u)+w(u,v)\big)$$</div>
+<div class="ex ana"><h4>[[Comparison: water spreading ~~ Misaal: paani ka failna]]</h4><p>[[Pour water at the source. It reaches nearer places first, and once a place is wet, no later water can have got there sooner. ~~ Source par paani daalo. Paas ki jagah pehle bheegti hai, aur jo bheeg gayi wahan baad wala paani pehle nahi pahunch sakta.]]</p></div>
+<div class="demo" id="d-dij"><h4>[[Run Dijkstra ~~ Dijkstra chalao]]</h4><p class="hint">[[Each step fixes one vertex and updates the table. ~~ Har step ek vertex pakka karta hai aur table badalta hai.]]</p><div class="body"></div></div>
+{{Q:relax}}
+{{M:dijkstra}}
+</section>
+<section id="negative">
+<h2>Negative weights: Bellman-Ford and Floyd-Warshall</h2>
+<p>[[A negative edge can make a fixed Dijkstra distance wrong. Bellman-Ford instead relaxes every edge, $n-1$ times; if something still improves after that, there is a negative cycle and shortest paths are not defined. Its cost is $O(nm)$. ~~ Negative edge Dijkstra ki pakki doori galat kar sakta hai. Bellman-Ford saare edges ko $n-1$ baar relax karta hai; uske baad bhi kuch sudhre to negative cycle hai aur shortest path defined nahi. Cost $O(nm)$.]]</p>
+<p>[[Floyd-Warshall finds all pairs: for each vertex $k$ in turn, see if going through $k$ is shorter. It costs $O(n^3)$. ~~ Floyd-Warshall saari jodiyan nikaalta hai: har vertex $k$ ke liye dekho ki $k$ se jaana chhota hai kya. Cost $O(n^3)$.]]</p>
+<div class="key">$$D_k[i][j]=\min\big(D_{k-1}[i][j],\ D_{k-1}[i][k]+D_{k-1}[k][j]\big)$$</div>
+{{Q:negative}}
+{{M:negative}}
+</section>
+<section id="longest">
+<h2>Longest paths and transitive closure</h2>
+<p>[[In a DAG of tasks, the longest path gives the least time to finish everything when independent tasks run together. Go through a topological order: a task starts after the latest of its prerequisites finishes. ~~ Tasks ke DAG mein longest path batata hai ki saath-saath chalne wale kaam ke baad bhi sab khatam hone ka kam se kam samay kitna hai. Topological order mein chalo: task apne sabse der wale prerequisite ke baad shuru hota hai.]]</p>
+<p>[[The transitive closure adds a pair $(u,v)$ whenever some path leads from $u$ to $v$. It can be read from powers of the adjacency matrix or from a Warshall style loop. ~~ Transitive closure mein har $(u,v)$ jodi aati hai jahan $u$ se $v$ tak koi path ho. Ye adjacency matrix ki powers ya Warshall jaisi loop se milta hai.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[A takes 2 months, B 3, C needs A and takes 4, D needs B and C and takes 1. Finish times: A 2, B 3, C 6, D 7. At least 7 months. ~~ A 2 mahine, B 3, C ko A chahiye aur 4 mahine, D ko B aur C chahiye aur 1 mahina. Khatam: A 2, B 3, C 6, D 7. Kam se kam 7 mahine.]]</p></div>
+{{Q:longest}}
+{{M:longest}}
+</section>
+<section id="mst">
+<h2>Minimum cost spanning trees</h2>
+<p>[[A spanning tree connects all $n$ vertices with $n-1$ edges and no cycle. The cheapest one is the MCST. <b>Kruskal</b> takes edges from cheapest upward, skipping any that closes a cycle. <b>Prim</b> grows one tree, always adding the cheapest edge leaving it. ~~ Spanning tree saare $n$ vertices ko $n-1$ edges se bina cycle jodta hai. Sabse sasta MCST hai. <b>Kruskal</b> sabse saste edge se upar jaata hai aur cycle banane wale ko chhod deta hai. <b>Prim</b> ek hi tree badhata hai, hamesha usse bahar jaane wala sabse sasta edge jodkar.]]</p>
+<p>[[If all weights are different, the MCST is unique. With equal weights there can be several trees, all with the same total. A shortest path tree is a different thing from an MCST. ~~ Saare weights alag hon to MCST ek hi hota hai. Barabar weights par kai tree ho sakte hain, sabka total same. Shortest path tree aur MCST alag cheezein hain.]]</p>
+<div class="demo" id="d-mst"><h4>[[Grow a spanning tree ~~ Spanning tree ugao]]</h4><p class="hint">[[Step through Kruskal or Prim and compare the order in which edges are taken. ~~ Kruskal ya Prim ko step se chalao aur edges ka kram milao.]]</p><div class="body"></div></div>
+{{Q:tree}}
+{{M:mst}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[minimum spanning trees with Prim and Kruskal, far more than the rest; then longest paths in prerequisite problems and shortest path algorithms. ~~ sabse zyada Prim aur Kruskal se minimum spanning tree; phir prerequisite wale longest path aur shortest path algorithms.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

@@ -1,0 +1,35 @@
+<!-- Own text and examples. -->
+<section id="fpt">
+<h2>[[Fixed parameter tractability ~~ Fixed parameter tractability]]</h2>
+<p>[[A problem with parameter k is <b>FPT</b> if solvable in f(k) times a polynomial in n. For <b>vertex cover</b> of size k: pick an uncovered edge uv; one of u or v is in the cover, so branch on both with k-1: O(2^k (n+m)). Compare n^k, which is not FPT. ~~ Parameter k wali problem <b>FPT</b> agar f(k) guna n ka polynomial mein hal. <b>Vertex cover</b> size k: uncovered edge uv lo; u ya v cover mein, dono par k-1 se branch: O(2^k (n+m)). n^k FPT nahi.]]</p>
+<div class="demo" id="d-branch"><h4>[[Grow the search tree ~~ Search tree badhao]]</h4><p class="hint">[[Change k and see the number of leaves. ~~ k badlo aur leaves dekho.]]</p><div class="body"></div></div>
+{{Q:fpt}}
+{{M:fpt}}
+</section>
+
+<section id="string">
+<h2>[[Closest string and k-path ~~ Closest string aur k-path]]</h2>
+<p>[[<b>Closest string</b>: find a string within Hamming distance d of all given strings. Start at one input; if some string differs in more than d places, try fixing one of d+1 of those places; depth d gives O((d+1)^d) branches. <b>k-path</b> by <b>colour coding</b>: colour vertices randomly with k colours and find a path using all colours by subset DP in O(2^k m); a given path is colourful with probability about e^-k, so repeat. ~~ <b>Closest string</b>: sab se Hamming distance d ke andar string. Ek input se shuru; koi d se zyada jagah alag ho to un d+1 jagah mein se ek theek karo; depth d, O((d+1)^d). <b>k-path</b> <b>colour coding</b> se: k random rang, subset DP se saare rang wala path O(2^k m); diya path colourful hone ka chance lagbhag e^-k, dohrao.]]</p>
+{{M:string}}
+</section>
+
+<section id="tw">
+<h2>[[Treewidth ~~ Treewidth]]</h2>
+<p>[[<b>Treewidth</b> measures how tree like a graph is. A tree (with an edge) has treewidth 1, a cycle 2, a clique on n vertices n-1. Many hard problems become DP over a tree decomposition in f(tw) times n. In a <b>DFS tree</b> of an undirected graph every non tree edge joins an ancestor and a descendant, a fact used in such arguments. ~~ <b>Treewidth</b> graph kitna ped jaisa. Tree (edge wala) 1, cycle 2, n clique n-1. Kai mushkil problems tree decomposition par f(tw) guna n DP ban jaati. Undirected graph ke <b>DFS tree</b> mein har non tree edge poorvaj aur vanshaj ko jodta.]]</p>
+{{M:tw}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[treewidth of simple graphs and properties of DFS trees. ~~ saade graphs ka treewidth aur DFS tree ke gun.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

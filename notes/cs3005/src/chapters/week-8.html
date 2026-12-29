@@ -1,0 +1,51 @@
+<!-- Own text and examples. -->
+<section id="structs">
+<h2>[[Structures, dot and arrow ~~ Structures, dot aur arrow]]</h2>
+<p>[[This is the most asked topic of the week. A <code>struct</code> groups members of different types under one name. Use <code>.</code> with a struct variable and <code>-></code> with a pointer to a struct: <code>p->x</code> is short for <code>(*p).x</code>. ~~ Ye is week ka sabse zyada poochha jaane wala topic hai. <code>struct</code> alag types ke members ko ek naam mein jodta hai. Struct variable ke saath <code>.</code> aur struct pointer ke saath <code>-></code> lagta hai: <code>p->x</code> yaani <code>(*p).x</code>.]]</p>
+<p>[[Assigning one struct to another copies <b>all</b> members. A struct passed to a function is also copied, so the function cannot change the original unless it receives a pointer. ~~ Ek struct ko doosre mein assign karne se <b>saare</b> members copy hote hain. Function ko diya struct bhi copy hota hai, isliye asli badalne ke liye pointer chahiye.]]</p>
+<pre class="c"><code>struct Player { int hp; char tag; };
+struct Player a = {100, 'A'};
+struct Player *p = &amp;a;
+p->hp -= 5;          // a.hp is now 95
+struct Player b = a; // a separate copy</code></pre>
+<div class="demo" id="d-struct"><h4>[[Copy or pointer? ~~ Copy ya pointer?]]</h4><p class="hint">[[Watch which object changes. ~~ Dekho kaunsa object badalta hai.]]</p><div class="body"></div></div>
+{{Q:arrow}}
+{{M:struct}}
+</section>
+
+<section id="enums">
+<h2>[[Enumerations ~~ Enumerations]]</h2>
+<p>[[An <code>enum</code> gives names to integer constants. The first is 0 unless you set it, and every later name without a value is <b>one more than the one before</b>. <code>enum { MON = 1, TUE, WED = 7, THU };</code> gives 1, 2, 7, 8. ~~ <code>enum</code> integer constants ko naam deta hai. Pehla 0 hota hai jab tak tum na badlo, aur bina value wala har agla naam <b>pichhle se ek zyada</b>. <code>enum { MON = 1, TUE, WED = 7, THU };</code> se 1, 2, 7, 8.]]</p>
+<div class="demo" id="d-enum"><h4>[[Number the names ~~ Naamon ko number do]]</h4><p class="hint">[[Set two values and see the rest follow. ~~ Do values set karo aur baaki dekho.]]</p><div class="body"></div></div>
+{{Q:enumq}}
+{{M:enum}}
+</section>
+
+<section id="unions">
+<h2>[[Unions ~~ Unions]]</h2>
+<p>[[In a <code>union</code> all members <b>share the same memory</b>. Its size is that of the largest member (plus any padding), and writing one member overwrites the others. A struct instead gives every member its own space. ~~ <code>union</code> ke saare members <b>ek hi memory baantte hain</b>. Size sabse bade member jitna (plus padding), aur ek member likhne se baaki mit jaate hain. Struct mein har member ki apni jagah hoti hai.]]</p>
+<div class="ex ana"><h4>[[One almirah shelf ~~ Almirah ka ek khana]]</h4><p>[[A union is one shelf that can hold a shirt or a bag but only one at a time. A struct is a cupboard with a separate shelf for each. ~~ Union ek khana hai jisme shirt ya bag, ek waqt mein ek hi. Struct har cheez ke alag khane wali almirah hai.]]</p></div>
+{{Q:usize}}
+{{M:union}}
+</section>
+
+<section id="typedef">
+<h2>[[typedef ~~ typedef]]</h2>
+<p>[[<code>typedef</code> creates another <b>name</b> for an existing type. It creates no new type and no variable. <code>typedef struct { int x, y; } Point;</code> lets you write <code>Point p;</code>, and <code>typedef int *IntPtr;</code> makes <code>IntPtr a, b;</code> two pointers. ~~ <code>typedef</code> maujood type ka doosra <b>naam</b> banata hai. Na naya type, na variable. <code>typedef struct { int x, y; } Point;</code> se <code>Point p;</code> likh sakte ho, aur <code>typedef int *IntPtr;</code> se <code>IntPtr a, b;</code> dono pointers.]]</p>
+{{M:typedef}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[member access with dot and arrow on copies and pointers, how enum values are numbered, and how a union differs from a struct in memory. ~~ copy aur pointer par dot aur arrow, enum values ki numbering, aur memory mein union aur struct ka antar.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

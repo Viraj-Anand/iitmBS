@@ -1,0 +1,8 @@
+(()=>{let mode='w';const box=el('div',{class:'vars'}),m=say();
+  const draw=()=>{const R={r:['abc','"r" is read only, so the write fails and the file is unchanged.','"r" sirf padhne ke liye, write fail aur file waisi hi.'],w:['XY','"w" erases the old content first.','"w" pehle purana mita deta hai.'],a:['abcXY','"a" writes after the old content.','"a" purane ke baad likhta hai.'],'r+':['XYc','"r+" keeps the content and writes from the start, over the old characters.','"r+" content rakhta hai aur shuru se likhta hai, purane characters ke upar.']}[mode];
+    box.replaceChildren(el('div',{},el('small',{text:L('before','pehle')}),el('b',{text:'abc'})),el('div',{},el('small',{text:'fopen'}),el('b',{text:'"'+mode+'"'})),el('div',{},el('small',{text:'fputs'}),el('b',{text:'"XY"'})),el('div',{class:'new'},el('small',{text:L('after','baad')}),el('b',{text:R[0]})));m.textContent=L(R[1],R[2])};
+  body('d-file').append(row(choice('mode',['r','w','a','r+'].map(x=>[x,x]),mode,v=>{mode=v;draw()})),box,m);onLang(draw)})();
+(()=>{let x=182,k=15,op='and';const box=el('div',{class:'vars'}),m=say(),bin=v=>(v&255).toString(2).padStart(8,'0');
+  const draw=()=>{const r={and:x&k,or:x|k,xor:x^k,clear:x&~k&255}[op],t={and:'x & mask',or:'x | mask',xor:'x ^ mask',clear:'x & ~mask'}[op];
+    box.replaceChildren(...[['x',x],['mask',k],[t,r]].map(([n,v])=>el('div',{},el('small',{text:n}),el('b',{text:bin(v)+'  = '+v}))));m.textContent=L(`${t} = ${r}. Compare the bit columns.`,`${t} = ${r}. Bit columns compare karo.`)};
+  body('d-mask').append(slider('x',0,255,1,x,v=>String(v),v=>{x=v;draw()}),slider('mask',0,255,1,k,v=>String(v),v=>{k=v;draw()}),row(choice('operator',[['AND','and'],['OR','or'],['XOR','xor'],['clear','clear']],op,v=>{op=v;draw()})),box,m);onLang(draw)})();

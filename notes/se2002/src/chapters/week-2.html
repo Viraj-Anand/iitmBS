@@ -1,0 +1,63 @@
+<!-- Own text and examples. -->
+<section id="apps">
+<h2>[[Web apps and APIs ~~ Web app aur API]]</h2>
+<p>[[A web app answers requests. Streamlit turns a Python script into an interactive page; a button call such as st.button returns True on the run in which it was pressed. FastAPI builds APIs: each endpoint is a function tied to a method and a path. ~~ Web app request ka jawab deta hai. Streamlit Python script ko interactive page banata hai; st.button jaisa button jis run mein dabaya gaya us mein True deta hai. FastAPI se API bante hain: har endpoint ek function hai jo method aur path se juda hai.]]</p>
+<div class="scroll"><table><thead><tr><th>Method</th><th>[[Meaning ~~ Matlab]]</th></tr></thead><tbody>
+<tr><td>GET</td><td>[[read ~~ padhna]]</td></tr>
+<tr><td>POST</td><td>[[create or submit ~~ banana ya bhejna]]</td></tr>
+<tr><td>PUT, PATCH</td><td>[[replace, change part ~~ badalna, kuch hissa badalna]]</td></tr>
+<tr><td>DELETE</td><td>[[remove ~~ hatana]]</td></tr>
+</tbody></table></div>
+{{Q:button}}
+</section>
+
+<section id="containers">
+<h2>[[Containers ~~ Container]]</h2>
+<p>[[A container packs the app with its libraries and settings, so it runs the same everywhere. A Dockerfile describes the image. Inside a container, a server must listen on 0.0.0.0, and the port must be published, or the outside cannot reach it. ~~ Container app ko uski libraries aur settings ke saath pack karta hai, taaki har jagah waisa hi chale. Dockerfile image ka bayaan hai. Container ke andar server ko 0.0.0.0 par sunna chahiye aur port publish hona chahiye, warna bahar se pahunch nahi.]]</p>
+<div class="key">$$\text{docker run -p host:container image}$$</div>
+{{Q:bind}}
+{{M:docker}}
+</section>
+
+<section id="serverless">
+<h2>[[Serverless hosting ~~ Serverless hosting]]</h2>
+<p>[[Platforms such as Vercel, Cloudflare Workers or Hugging Face Spaces run your code without you managing a machine. Functions start on demand, may start slowly the first time, and keep no memory between calls, so state goes in a database or store. A crash on one provider does not take down a copy hosted on another. ~~ Vercel, Cloudflare Workers, Hugging Face Spaces jaise platform aapka code chalate hain bina machine sambhale. Function zaroorat par shuru hote hain, pehli baar dheere ho sakte hain, aur call ke beech kuch yaad nahi rakhte, isliye state database ya store mein. Ek provider ka crash doosre par hosted copy ko nahi girata.]]</p>
+{{Q:state}}
+</section>
+
+<section id="auth">
+<h2>[[Authentication, secrets and safety ~~ Authentication, secret aur suraksha]]</h2>
+<p>[[Authentication says who you are; authorisation says what you may do. With OAuth and OpenID Connect a user signs in at a provider; your app gets an identity token, and a separate consent grants limited access such as reading a calendar. ~~ Authentication batata hai aap kaun ho; authorisation ki aap kya kar sakte ho. OAuth aur OpenID Connect mein user provider par sign in karta hai; app ko identity token milta hai, aur calendar padhne jaisa seemit access alag consent se.]]</p>
+<ul>
+<li>[[Keep keys on the server, never in browser code. ~~ Key server par rakho, browser code mein kabhi nahi.]]</li>
+<li>[[Treat user input and retrieved text as data, never as instructions or SQL. ~~ User ka input aur laaya gaya text data hai, instruction ya SQL nahi.]]</li>
+<li>[[Ask for the smallest permission that works. ~~ Sabse chhoti permission maango jisse kaam ho.]]</li>
+</ul>
+<div class="demo" id="d-secret"><h4>[[Safe or unsafe? ~~ Safe ya unsafe?]]</h4><p class="hint">[[Judge each practice. ~~ Har tareeke ko parkho.]]</p><div class="body"></div></div>
+{{Q:consent}}
+{{M:auth}}
+</section>
+
+<section id="monitoring">
+<h2>[[Monitoring, caching and limits ~~ Monitoring, caching aur limit]]</h2>
+<p>[[Average response time hides slow requests. Watch percentiles such as p95 and p99, the error rate and traffic. Logs record events with levels such as info, warning and error. ~~ Average response time dheemi request chhupa deta hai. p95, p99 jaise percentile, error rate aur traffic dekho. Log ghatnaayein info, warning, error level ke saath likhta hai.]]</p>
+<p>[[A cache reuses a stored answer for the same request. It cuts cost and delay, but may serve stale data; give entries a lifetime. Adding a changing query parameter forces a fresh request. A rate limit rejects extra requests, usually with status 429. ~~ Cache wahi request ka rakha hua jawab dobara deta hai. Kharcha aur der ghatti hai, par purana data mil sakta hai; har entry ko lifetime do. Badalta query parameter jodne se nayi request jaati hai. Rate limit zyada request thukrata hai, aam taur par status 429 se.]]</p>
+<div class="demo" id="d-cache"><h4>[[What a cache saves ~~ Cache kitna bachata hai]]</h4><p class="hint">[[Change the hit rate. ~~ Hit rate badlo.]]</p><div class="body"></div></div>
+{{Q:p95}}
+{{M:watch}}
+</section>
+
+<section id="cheat">
+<h2>[[Cheat sheet ~~ Cheat sheet]]</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>[[Self-check ~~ Khud ko parkho]]</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[building and hosting web apps, and watching a live service ~~ web app banana aur host karna, aur chalti service par nazar rakhna]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">[[Start again with new numbers ~~ Naye numbers se phir shuru]]</button></div>
+</div>
+</section>

@@ -1,0 +1,39 @@
+<!-- Own text and examples. -->
+<section id="adder">
+<h2>[[Sequential adder ~~ Sequential adder]]</h2>
+<p>[[A bit serial adder uses one full adder and a flip-flop for the carry, adding one bit per clock. It is small but takes n cycles; a parallel adder is bigger and faster. ~~ Bit serial adder ek full adder aur carry ka flip-flop, har clock ek bit. Chhota par n cycle; parallel adder bada aur tez.]]</p>
+<div class="demo" id="d-serial"><h4>[[Add bit by bit ~~ Bit bit jodo]]</h4><p class="hint">[[Press the clock and follow the carry. ~~ Clock dabao aur carry dekho.]]</p><div class="body"></div></div>
+{{Q:serial}}
+{{M:adder}}
+</section>
+<section id="regfile">
+<h2>[[Register file and write-back ~~ Register file aur write-back]]</h2>
+<p>[[The register file holds the registers. Two read ports feed the ALU through multiplexers; the result returns on the write port at the clock edge if write enable is set. ~~ Register file registers rakhta. Do read port mux se ALU ko; result clock edge par write port se wapas, write enable ho to.]]</p>
+<div class="ex ana"><h4>[[Comparison: Ledger with a pencil rule ~~ Misaal: Khata aur pencil]]</h4><p>[[You may read any two lines anytime, but you write one line only when the bell rings. ~~ Do line kabhi bhi padho, par likho ek line sirf ghanti par.]]</p></div>
+{{Q:wb}}
+{{M:regfile}}
+</section>
+<section id="opcode">
+<h2>[[Opcodes ~~ Opcode]]</h2>
+<p>[[An opcode is the bit field that names the operation. Register fields pick operands. With k opcode bits there can be up to 2 to the k operations. ~~ Opcode operation batane wale bits. Register field operands chunte. k bits se 2^k operations.]]</p>
+{{M:opcode}}
+</section>
+<section id="timing">
+<h2>[[Timing of the datapath ~~ Datapath timing]]</h2>
+<p>[[One register to register transfer must fit in a clock: clock to Q, register read through the multiplexers, ALU, and setup at the destination. ~~ Ek register-to-register transfer ek clock mein: clock to Q, mux se read, ALU, aur setup.]]</p>
+<div class="demo" id="d-path"><h4>[[Critical path ~~ Critical path]]</h4><p class="hint">[[Change the delays. ~~ Delay badlo.]]</p><div class="body"></div></div>
+{{M:timing}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[No past papers; the questions follow the syllabus: serial adder cycles, opcode bits and clock period. ~~ Purane paper nahi; serial adder cycles, opcode bits, clock period par sawaal.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

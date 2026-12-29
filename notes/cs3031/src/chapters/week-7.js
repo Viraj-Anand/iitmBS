@@ -1,0 +1,6 @@
+(()=>{const clk=[0,1,1,0,0,1,1,0,0,1,1,0],D=[1,1,0,0,1,0,1,1,0,1,0,0];const o=el('div'),m=say();let t=0;
+  const L1=[],F=[];let l=0,f=0;for(let i=0;i<clk.length;i++){if(clk[i])l=D[i];if(clk[i]&&!(i&&clk[i-1]))f=D[i];L1.push(l);F.push(f)}
+  const draw=()=>{o.replaceChildren(el('div',{class:'scroll'},el('table',{style:'min-width:0'},el('tbody',{},...[['clock / enable',clk],['D',D],['latch Q',L1],['flip-flop Q',F]].map(([n,s])=>el('tr',{},el('th',{text:n}),...s.map((v,i)=>el('td',{text:i<=t?(v?'▔':'▁'):'·'}))))))));
+    const edge=clk[t]&&!(t&&clk[t-1]);m.textContent=edge?L('Rising edge: the flip-flop samples D now.','Rising edge: flip-flop abhi D leta hai.'):clk[t]?L('Clock high, no edge: only the latch follows D.','Clock high, edge nahi: sirf latch D follow karta hai.'):L('Clock low: both hold.','Clock low: dono ruke hain.')};
+  body('d-latch').append(slider('time',0,11,1,0,v=>String(v),v=>{t=v;draw()}),o,m);onLang(draw)})();
+(()=>{let q=0;panel('d-sr',['S','R'],[0,0],([s,r])=>{if(s&&r)return{out:[['Q',0],["Q'",0]],en:'S = R = 1 forces both outputs to 0: not allowed.',hi:'S = R = 1 se dono outputs 0: ye mana hai.'};if(s)q=1;else if(r)q=0;return{out:[['Q',q],["Q'",1-q]],en:s?'Set.':r?'Reset.':'Hold: the latch remembers the last value.',hi:s?'Set.':r?'Reset.':'Hold: latch pichhli value yaad rakhta hai.'}})})();

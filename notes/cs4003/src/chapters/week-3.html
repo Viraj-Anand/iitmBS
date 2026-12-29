@@ -1,0 +1,42 @@
+<!-- Own text and examples. -->
+<section id="pre">
+<h2>[[Cleaning social media text ~~ Social media text saaf karna]]</h2>
+<p>[[Social posts are short and noisy: slang, spelling variants, hashtags, mentions, links, emojis, code mixing such as Hinglish. A usual <b>preprocessing pipeline</b> is: lowercase, remove or replace URLs and mentions, <b>tokenization</b> (split into words or sentences), remove stop words and punctuation, then <b>stemming</b> or <b>lemmatization</b>. ~~ Posts chhote aur shor bhare: slang, galat spelling, hashtags, mentions, links, emojis, Hinglish jaisa mix. Aam <b>preprocessing pipeline</b>: lowercase, URL aur mentions hatao, <b>tokenization</b> (words ya sentences mein todna), stop words aur punctuation hatao, phir <b>stemming</b> ya <b>lemmatization</b>.]]</p>
+<div class="ex ana"><h4>[[Stemming or lemmatization? ~~ Stemming ya lemmatization?]]</h4><p>[[Stemming chops endings by rule: "studies" may become "studi". It is fast but can produce non words. Lemmatization uses vocabulary and grammar to return the dictionary form, "study". It is slower and better when meaning matters. ~~ Stemming niyam se end kaatta hai: "studies" se "studi" ban sakta. Tez, par nakli shabd. Lemmatization shabdkosh aur vyakaran se asli roop "study" deta hai. Dheema, par arth maayne rakhe to behtar.]]</p></div>
+<pre class="c"><code>from nltk.tokenize import word_tokenize, sent_tokenize
+s = "Wow! The sunset is very beautiful."
+word_tokenize(s)   # ['Wow', '!', 'The', 'sunset', 'is', 'very', 'beautiful', '.']
+sent_tokenize(s)   # ['Wow!', 'The sunset is very beautiful.']</code></pre>
+<p>[[A <b>POS tag</b> labels each word (noun, verb), a <b>chunk</b> groups words into phrases ("the red car" is a noun phrase) and a <b>dependency role</b> says how a word relates to another (subject, object). ~~ <b>POS tag</b> har shabd ka prakaar (noun, verb), <b>chunk</b> shabdon ka samooh ("the red car" noun phrase), <b>dependency role</b> ek shabd ka doosre se rishta (subject, object).]]</p>
+{{Q:lemma}}
+</section>
+
+<section id="tfidf">
+<h2>[[Bag of words and TF-IDF ~~ Bag of words aur TF-IDF]]</h2>
+<p>[[<b>Bag of words</b> represents a document by word counts and ignores order. <b>TF-IDF</b> raises words frequent in one document but rare across documents. <b>TF</b> = count of the term in the document divided by total words there. <b>IDF</b> = log(N / df), where N is the number of documents and df the number containing the term. A word in every document gets IDF 0. ~~ <b>Bag of words</b> document ko word counts se dikhata hai, kram bhool jaata hai. <b>TF-IDF</b> us shabd ko bhaari karta hai jo ek document mein zyada par baaki mein kam ho. <b>TF</b> = shabd ki ginti bata us document ke kul shabd. <b>IDF</b> = log(N / df). Har document mein aane wale shabd ka IDF 0.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Solved example]]</h4><p>[[D1: "this is a a sample" (5 words). D2: "this is another another example example example" (7 words). For "this": it is in both, so IDF = log(2/2) = 0 and TF-IDF = 0. For "example": TF in D2 = 3/7, IDF = log10(2/1) = 0.301, TF-IDF = 0.129 in D2 and 0 in D1. ~~ "this" dono mein hai, isliye IDF 0. "example": D2 mein TF = 3/7, IDF = log10(2) = 0.301, TF-IDF = 0.129, D1 mein 0.]]</p></div>
+<div class="demo" id="d-tfidf"><h4>[[Move the counts ~~ Counts badlo]]</h4><p class="hint">[[Change how often the word appears and in how many of the 10 documents. ~~ Shabd kitni baar aaya aur 10 mein se kitne documents mein, badlo.]]</p><div class="body"></div></div>
+{{M:tfidf}}
+</section>
+
+<section id="embed">
+<h2>[[Embeddings and BERT ~~ Embeddings aur BERT]]</h2>
+<p>[[A <b>word embedding</b> is a dense vector learnt so that words used in similar contexts are close. <b>word2vec</b> and <b>GloVe</b> are static: one vector per word, so "bank" of a river and a financial "bank" share it. <b>BERT</b> is contextual: it reads both sides and gives different vectors for the two. word2vec trains either CBOW (predict the word from context) or skip-gram (predict context from the word). Unlike bag of words or TF-IDF, embeddings capture meaning. ~~ <b>Word embedding</b> ek dense vector jo aise seekha jaata hai ki milte julte context wale shabd paas hon. <b>word2vec</b> aur <b>GloVe</b> static: har shabd ka ek vector, isliye nadi wala aur paise wala "bank" ek hi. <b>BERT</b> contextual: dono taraf padhta hai, alag vector. word2vec CBOW (context se shabd) ya skip-gram (shabd se context) se train hota hai.]]</p>
+<p>[[<b>LIWC</b> is a dictionary that counts psychological word categories such as emotions and pronouns; it is mainly English, so Indian languages need their own lexicons. BERT can carry biases from training data, is hard to interpret and costs compute. ~~ <b>LIWC</b> dictionary emotions, pronouns jaise categories ginta hai; mainly English, Indian languages ke liye alag lexicon chahiye. BERT mein training data ke bias, samajhna mushkil aur compute mehenga.]]</p>
+{{M:embed}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[computing TF-IDF, tokenization and preprocessing steps, stemming against lemmatization, static against contextual embeddings, BERT. ~~ TF-IDF nikalna, tokenization aur preprocessing steps, stemming banaam lemmatization, static banaam contextual embeddings, BERT.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

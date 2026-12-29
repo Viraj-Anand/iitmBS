@@ -1,0 +1,57 @@
+<section id="setup">
+<h2>Generator and discriminator</h2>
+<p>[[The generator G takes noise z and produces a sample. The discriminator D takes a sample and outputs the probability that it is real. D is trained on real samples (label 1) and generated samples (label 0). G never sees real data: it learns only from the gradient that flows back through D. ~~ Generator G noise z se sample banata hai. Discriminator D sample lekar uske asli hone ki probability deta hai. D asli (label 1) aur banaye (label 0) samples par train hota hai. G asli data kabhi nahi dekhta: wo D se wapas aate gradient se hi seekhta hai.]]</p>
+<div class="ex ana"><h4>[[Comparison: forger and inspector ~~ Misaal: jaalsaaz aur inspector]]</h4><p>[[The forger improves from the inspector's reactions, without ever holding a real note. The inspector sees both and sharpens with time. ~~ Jaalsaaz inspector ke reaction se sudhrta hai, asli note haath mein liye bina. Inspector dono dekhta hai aur waqt ke saath tez hota hai.]]</p></div>
+<p>[[After training, G can make new images that were not in the training set, because it has learned an approximation of the distribution, not a list of pictures. ~~ Training ke baad G aisi nayi images bana sakta hai jo training set mein nahi thi, kyunki usne pictures ki list nahi, distribution ka andaaza seekha hai.]]</p>
+</section>
+
+<section id="value">
+<h2>The value function</h2>
+<div class="key">$$\min_G\max_D V=\mathbb E_{x\sim p_x}[\ln D(x)]+\mathbb E_{z}[\ln(1-D(G(z)))]$$</div>
+<p>[[D wants V large: D(x) near 1 and D(G(z)) near 0. G wants V small. In practice G maximises $\ln D(G(z))$ instead (the non-saturating loss), because $\ln(1-D(G(z)))$ gives a weak gradient when D easily rejects the fakes. ~~ D, V ko bada chahta hai: D(x) 1 ke paas, D(G(z)) 0 ke paas. G, V ko chhota. Practice mein G $\ln D(G(z))$ badhata hai (non-saturating loss), kyunki D nakli ko aasaani se pakde to $\ln(1-D(G(z)))$ kamzor gradient deta hai.]]</p>
+{{M:value}}
+{{Q:value}}
+</section>
+
+<section id="optimal">
+<h2>The optimal discriminator</h2>
+<div class="key">$$D^*(x)=\frac{p_x(x)}{p_x(x)+p_g(x)}$$</div>
+<p>[[Put this back and the game becomes $V=2\,JSD(p_x\|p_g)-\ln 4$. So the best generator has $p_g=p_x$, then $D^*=0.5$ everywhere and $V=-\ln 4\approx-1.386$. The loss of G is then not zero. ~~ Ise wapas daalo to $V=2\,JSD(p_x\|p_g)-\ln 4$. Best generator par $p_g=p_x$, har jagah $D^*=0.5$ aur $V=-\ln 4\approx-1.386$. Tab G ka loss zero nahi hota.]]</p>
+<div class="demo" id="d-opt"><h4>[[The best discriminator ~~ Sabse accha discriminator]]</h4><p class="hint">[[At one point x, set the two densities. ~~ Ek point x par dono densities set karo.]]</p><div class="body"></div></div>
+{{M:optimal}}
+{{Q:optimal}}
+</section>
+
+<section id="updates">
+<h2>Alternating updates</h2>
+<p>[[Training alternates. Hold G fixed and take a gradient ascent step on D, often several times. Then hold D fixed and take a descent step on G. If D becomes too strong too early, G gets almost no signal. ~~ Training baari baari. G rok kar D par gradient ascent step lo, aksar kai baar. Phir D rok kar G par descent step. D bahut jaldi bahut tez ho jaye to G ko lagbhag koi signal nahi milta.]]</p>
+<p>[[Small worked game: $D(x)=\sigma(wx)$, real point $x_r$, fake point $x_f$. Then $V=\ln\sigma(wx_r)+\ln(1-\sigma(wx_f))$ and $\dfrac{dV}{dw}=(1-\sigma(wx_r))x_r-\sigma(wx_f)x_f$. ~~ Chhota hal: $D(x)=\sigma(wx)$, asli point $x_r$, nakli $x_f$. Tab $V=\ln\sigma(wx_r)+\ln(1-\sigma(wx_f))$ aur $\dfrac{dV}{dw}=(1-\sigma(wx_r))x_r-\sigma(wx_f)x_f$.]]</p>
+<div class="demo" id="d-gan"><h4>[[Train a one number GAN ~~ Ek number wala GAN train karo]]</h4><p class="hint">[[Real data is always 2. The generator outputs its one parameter g. D(x) = sigmoid(w x + b). ~~ Asli data hamesha 2. Generator apna ek parameter g deta hai. D(x) = sigmoid(w x + b).]]</p><div class="body"></div></div>
+</section>
+
+<section id="code">
+<h2>Reading GAN code</h2>
+<p>[[A loop that runs the discriminator step K times before one generator step means D is updated more often. detach() on the fake batch stops the D step from changing G. Count parameters of a linear layer as inputs times outputs plus outputs for the bias. ~~ Loop jo ek generator step se pehle K discriminator steps chalata hai, matlab D zyada update hota hai. Nakli batch par detach() D step ko G badalne se rokta hai. Linear layer ke parameters: inputs guna outputs, plus bias ke outputs.]]</p>
+<pre>for _ in range(K):
+    loss_d = bce(D(real), ones) + bce(D(G(z).detach()), zeros)
+    opt_d.zero_grad(); loss_d.backward(); opt_d.step()
+loss_g = bce(D(G(z)), ones)
+opt_g.zero_grad(); loss_g.backward(); opt_g.step()</pre>
+{{M:code}}
+{{Q:code}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[the optimal discriminator and what it gives at equilibrium, value function numericals, one gradient step, who sees real data and parameter counts ~~ optimal discriminator aur equilibrium, value function ke numericals, ek gradient step, asli data kaun dekhta hai aur parameters ginna]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

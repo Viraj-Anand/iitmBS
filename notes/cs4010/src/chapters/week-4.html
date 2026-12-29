@@ -1,0 +1,46 @@
+<!-- Own text and examples. -->
+<section id="node">
+<h2>[[Node and the event loop ~~ Node aur event loop]]</h2>
+<p>[[<b>Node.js</b> runs JavaScript outside the browser on the V8 engine, mainly for servers and tools. Your code runs on one thread; slow input and output is handed to the system and libuv, and a callback runs when it is done (<b>non blocking</b>, <b>event driven</b>). Order: synchronous code, <code>process.nextTick</code>, promise microtasks, then the event loop phases (timers, I/O, <code>setImmediate</code>). ~~ <b>Node.js</b> V8 engine par browser ke bahar JavaScript chalata, zyaadatar server aur tools. Aapka code ek thread par; dheema I/O system aur libuv ko, poora hone par callback (<b>non blocking</b>, <b>event driven</b>). Kram: sync, <code>process.nextTick</code>, promise microtasks, phir loop phases (timers, I/O, <code>setImmediate</code>).]]</p>
+<p>[[An <b>EventEmitter</b> lets code <code>on('name', fn)</code> and <code>emit('name')</code>; emit calls the listeners <b>synchronously</b>, in the order they were added. ~~ <b>EventEmitter</b> mein <code>on('naam', fn)</code> aur <code>emit('naam')</code>; emit listeners ko <b>synchronously</b>, jode gaye kram mein bulata.]]</p>
+{{Q:emit}}
+{{M:node}}
+</section>
+
+<section id="ts">
+<h2>[[TypeScript setup ~~ TypeScript setup]]</h2>
+<p>[[TypeScript adds static types and is compiled to JavaScript by <b>tsc</b>; types vanish at run time. <code>ts-node</code> or <code>tsx</code> run files directly by compiling in memory. In <b>tsconfig.json</b>: <code>target</code> is the JavaScript version to emit, <code>module</code> the module system, <code>rootDir</code> the source folder, <code>outDir</code> the output folder, <code>strict</code> turns on strict checks, <code>esModuleInterop</code> eases importing CommonJS packages. ~~ TypeScript static types deta aur <b>tsc</b> use JavaScript banata; run time par types gayab. <code>ts-node</code> ya <code>tsx</code> seedha chalate. <b>tsconfig.json</b>: <code>target</code> JavaScript version, <code>module</code> module system, <code>rootDir</code> source folder, <code>outDir</code> output, <code>strict</code> sakht jaanch, <code>esModuleInterop</code> CommonJS import aasaan.]]</p>
+<p>[[ES modules use <code>import</code> and <code>export</code>; CommonJS uses <code>require</code> and <code>module.exports</code>. ~~ ES modules <code>import</code>/<code>export</code>, CommonJS <code>require</code>/<code>module.exports</code>.]]</p>
+<div class="demo" id="d-ts"><h4>[[Which option? ~~ Kaunsa option?]]</h4><p class="hint">[[Match each need to a compiler option. ~~ Har zaroorat ko option se milao.]]</p><div class="body"></div></div>
+{{M:ts}}
+</section>
+
+<section id="server">
+<h2>[[A plain HTTP server ~~ Saada HTTP server]]</h2>
+<pre class="c"><code>import http from 'http';
+http.createServer((req, res) => {
+  if (req.url === '/hi') {
+    res.writeHead(200, {'Content-Type': 'text/plain'});
+    return res.end('hello');
+  }
+  res.writeHead(404);
+  res.end('Not found');
+}).listen(3000);</code></pre>
+<p>[[Every request must be ended with <code>res.end</code>, or the client waits until it times out. <code>req.url</code> includes the query string, so compare the path carefully. ~~ Har request ko <code>res.end</code> se khatam karo, warna client timeout tak rukta. <code>req.url</code> mein query string bhi aati.]]</p>
+{{M:server}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[what a small Node server returns or does, tsconfig options and what running a TypeScript file does. ~~ chhota Node server kya lautata, tsconfig options, aur TypeScript file chalane par kya hota.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

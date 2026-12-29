@@ -1,0 +1,4 @@
+(()=>{const box=body('d-pad'),out=el('div'),m=say(),ctl=el('div'),S={char:1,short:2,int:4};let o=['char','int','short'];
+const draw=()=>{let off=0;const rows=o.map(t=>{const a=S[t],start=Math.ceil(off/a)*a,pad=start-off;off=start+a;return[t,start,pad]});const total=Math.ceil(off/4)*4;out.replaceChildren(table([L('Member','Member'),'offset','padding'],rows));m.textContent=`sizeof = ${total}`};
+onLang(()=>{ctl.replaceChildren(row(...[['char','int','short'],['int','short','char'],['char','short','int']].map(x=>btn(x.join(', '),()=>{o=x;draw()},'btn quiet'))));draw()});box.append(ctl,out,m)})();
+calc('d-rec',[['n','n','n',1,8,1,4]],v=>{const f=k=>k<=1?1:k*f(k-1);return{head:[['Frame','Frame'],['Returns','Lautata']],rows:Array.from({length:v.n},(_,i)=>[`fact(${v.n-i})`,f(v.n-i)]),say:[`${v.n} frames are live at the deepest point.`,`Sabse gehre par ${v.n} frames.`]}});

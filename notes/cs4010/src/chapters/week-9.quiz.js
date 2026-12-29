@@ -1,0 +1,7 @@
+module.exports=({group,num,mcq,multiq,mc})=>{
+mc('props','[[Can a child change its props directly? ~~ Child apne props seedha badal sakta?]]',[['no, they are read only',1,'Right.'],['yes, freely',0,'The parent owns them.'],['only numbers',0,'No.'],['only in JSX',0,'No.']],'[[Who owns them? ~~ Kiske hain?]]','[[Read only. ~~ Sirf padhna.]]');
+group('React');
+multiq('JSX rules','jsx','[[Which are true of JSX? ~~ JSX ke baare mein kaun sahi?]]',[['use className for CSS classes',1],['expressions go in braces',1],['a component returns one root or a fragment',1],['component names start in lower case',0]],'[[Lower case means an HTML tag. ~~ Chhota akshar HTML tag.]]','[[Capitalise components. ~~ Component bade akshar se.]]');
+mcq('Virtual DOM','vdom','[[React updates the real DOM by ~~ React asli DOM kaise badalta]]',[['applying only the differences it found',1,'Right.'],['reloading the page',0,'No.'],['replacing the whole body',0,'That would be wasteful.'],['editing the HTML file on the server',0,'No.']],'[[Diffing. ~~ Fark nikalna.]]','[[Reconciliation. ~~ Reconciliation.]]');
+num('Patched nodes','vdom',[[10,1],[100,3],[25,5]],(n,k)=>({q:`[[A list of ${n} keyed items re renders and only ${k} texts changed. How many list items need a DOM text update? ~~ ${n} keyed items ki list re-render, sirf ${k} text badle. Kitne items ka DOM text update?]]`,a:k,w:[[n,'[[Unchanged nodes are left alone. ~~ Na badle nodes chhode jaate.]]']],h:'[[only the changes ~~ sirf badlav]]',s:`${k}`}));
+};

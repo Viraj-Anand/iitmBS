@@ -1,0 +1,40 @@
+<!-- Own text and examples. -->
+<section id="hierarchy">
+<h2>[[Which class is a language in? ~~ Language kis class mein hai?]]</h2>
+<p>[[This is the most asked topic of the week. The <b>Chomsky hierarchy</b> orders four classes: Type 0 (recursively enumerable, Turing machines) contains Type 1 (context-sensitive, linear bounded automata), which contains Type 2 (context-free, PDAs), which contains Type 3 (regular, finite automata). ~~ Ye is week ka sabse zyada poochha jaane wala topic hai. <b>Chomsky hierarchy</b> chaar classes ka kram hai: Type 0 (recursively enumerable, Turing machine) ke andar Type 1 (context-sensitive, linear bounded automaton), uske andar Type 2 (context-free, PDA), uske andar Type 3 (regular, finite automaton).]]</p>
+<p>[[One stack can match <b>one pair</b> of counts: $a^{n}b^{n}c^{m}$ is context-free. It cannot match three, so $a^{n}b^{n}c^{n}$ is not, and it cannot copy in the same order, so $ww$ is not. Both are context-sensitive. $ww^{R}$ is context-free because a stack reverses. ~~ Ek stack <b>ek jodi</b> ginti mila sakta hai: $a^{n}b^{n}c^{m}$ context-free hai. Teen nahi, isliye $a^{n}b^{n}c^{n}$ nahi, aur usi kram mein copy nahi, isliye $ww$ bhi nahi. Dono context-sensitive hain. $ww^{R}$ context-free hai kyunki stack ulta karta hai.]]</p>
+<p>[[A <b>context-sensitive grammar</b> never shortens: every rule $\alpha \to \beta$ has $|\alpha| \le |\beta|$ (apart from a special $S \to \varepsilon$). ~~ <b>Context-sensitive grammar</b> kabhi chhota nahi karta: har rule $\alpha \to \beta$ mein $|\alpha| \le |\beta|$ (khaas $S \to \varepsilon$ ko chhod kar).]]</p>
+<div class="demo" id="d-class"><h4>[[Place each language ~~ Har language ko jagah do]]</h4><p class="hint">[[Pick the smallest class that holds it. ~~ Sabse chhoti class chuno jisme wo aaye.]]</p><div class="body"></div></div>
+{{Q:smallest}}
+{{M:hier}}
+</section>
+
+<section id="cfl">
+<h2>[[Closure and non context-free languages ~~ Closure aur non context-free languages]]</h2>
+<p>[[CFLs are closed under union, concatenation and star, but <b>not</b> under intersection or complement. The intersection of $a^{n}b^{n}c^{m}$ and $a^{m}b^{n}c^{n}$ is $a^{n}b^{n}c^{n}$. The intersection of a CFL with a <b>regular</b> language is always context-free. ~~ CFLs union, concatenation aur star ke under closed hain, par intersection aur complement ke under <b>nahi</b>. $a^{n}b^{n}c^{m}$ aur $a^{m}b^{n}c^{n}$ ka intersection $a^{n}b^{n}c^{n}$ hai. CFL ka <b>regular</b> language ke saath intersection hamesha context-free hota hai.]]</p>
+<p>[[The <b>pumping lemma for CFLs</b> proves that a language is not context-free: a long string splits as $uvxyz$ with $|vxy| \le p$, $|vy| \ge 1$, and $uv^{i}xy^{i}z \in L$ for all $i$. Two parts are pumped together. ~~ <b>CFL ka pumping lemma</b> sabit karta hai ki language context-free nahi: lambi string $uvxyz$ mein tootti hai, $|vxy| \le p$, $|vy| \ge 1$, aur har $i$ par $uv^{i}xy^{i}z \in L$. Do hisse saath pump hote hain.]]</p>
+{{Q:inter}}
+{{M:cfl}}
+</section>
+
+<section id="tm">
+<h2>[[Turing machines ~~ Turing machines]]</h2>
+<p>[[A <b>Turing machine</b> has a finite control and an unlimited tape that it can read, write and move over. A move $\delta(q,a)=(p,b,R)$ writes $b$, goes to state $p$ and moves right. It halts in an accept or a reject state, or runs for ever. A <b>recogniser</b> accepts exactly the strings of $L$ but may loop on others; a <b>decider</b> always halts. ~~ <b>Turing machine</b> ke paas finite control aur asimit tape hai jise wo padh, likh aur uspar chal sakti hai. $\delta(q,a)=(p,b,R)$ $b$ likhta hai, state $p$ mein jaata hai aur daayein chalta hai. Accept ya reject state mein rukti hai, ya hamesha chalti rehti hai. <b>Recogniser</b> theek $L$ ki strings accept karta hai par baaki par loop kar sakta hai; <b>decider</b> hamesha rukta hai.]]</p>
+<div class="demo" id="d-tm"><h4>[[Run a Turing machine ~~ Turing machine chalao]]</h4><p class="hint">[[This one checks a^n b^n by marking pairs. ~~ Ye jodiyan mark karke a^n b^n jaanchti hai.]]</p><div class="body"></div></div>
+{{M:tm}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[which of regular, context-free or context-sensitive a language is, closure of context-free languages, and reading what a Turing machine does. ~~ language regular, context-free ya context-sensitive hai, CFL closure, aur Turing machine kya karti hai.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

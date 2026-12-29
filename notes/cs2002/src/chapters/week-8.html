@@ -1,0 +1,58 @@
+<section id="inversions">
+<h2>[[Divide and conquer: counting inversions ~~ Divide and conquer: inversions ginna]]</h2>
+<p>[[<b>Divide and conquer</b>: split into smaller parts of the same kind, solve them, combine. An <b>inversion</b> is a pair in the wrong order. It measures how much two rankings disagree, say your film ranking against a friend's. A list of n items has from 0 to $n(n-1)/2$ inversions. ~~ <b>Divide and conquer</b>: usi tarah ke chhote hisso mein todo, hal karo, jodo. <b>Inversion</b> galat kram wali jodi hai. Ye do rankings ka jhagda naapta hai, jaise tumhari aur dost ki film ranking. n items mein 0 se $n(n-1)/2$ inversions.]]</p>
+<p>[[Checking every pair is $O(n^2)$. Instead, count during merge sort: when an item from the right half is taken, it forms an inversion with <b>all items still waiting in the left half</b>. Total $O(n\log n)$. ~~ Har jodi dekhna $O(n^2)$. Iske bajaye merge sort ke dauran gino: daayein hisse se item lete waqt wo <b>baayein ke saare bache items</b> ke saath inversion banata hai. Kul $O(n\log n)$.]]</p>
+<div class="demo" id="d-inv"><h4>[[Count while merging ~~ Merge karte hue gino]]</h4><div class="body"></div></div>
+{{M:inv}}
+{{Q:invq}}
+</section>
+
+<section id="closest">
+<h2>[[The closest pair of points ~~ Sabse paas wale do points]]</h2>
+<p>[[Trying all pairs costs $O(n^2)$. Split the points by x into two halves, find the closest distance d inside each, then only look at a <b>strip</b> of width d on each side of the dividing line. Inside the strip, sorted by y, each point needs checking against only a <b>constant</b> number of neighbours, because points on one side are at least d apart. With presorting the total is $O(n\log n)$. ~~ Saari jodiyan $O(n^2)$. Points ko x se do hisso mein baanto, har ek mein sabse kam doori d nikalo, phir sirf dividing line ke dono taraf d chaudi <b>strip</b> dekho. Strip mein y se sorted har point ko sirf <b>constant</b> padosiyon se compare karna hai, kyunki ek taraf ke points kam se kam d door hain. Presorting ke saath kul $O(n\log n)$.]]</p>
+<p>[[Picture sorting a crowd into two halls: you only need to check people near the shared door. ~~ Bheed ko do hall mein baanto: sirf beech wale darwaze ke paas walon ko check karna hai.]]</p>
+{{M:closest}}
+{{Q:closeq}}
+</section>
+
+<section id="multiply">
+<h2>[[Multiplying large integers ~~ Bade integers ka guna]]</h2>
+<p>[[School multiplication of two n digit numbers takes $O(n^2)$. Split $x = x_1 B + x_0$ and $y = y_1 B + y_0$. Four half size products give $T(n)=4T(n/2)+n$, still $n^2$. <b>Karatsuba</b> needs only three: $x_1y_1$, $x_0y_0$ and $(x_1+x_0)(y_1+y_0)$, the middle term being the third minus the first two. $T(n)=3T(n/2)+n$, about $n^{1.59}$. ~~ School wala guna $O(n^2)$. $x = x_1 B + x_0$, $y = y_1 B + y_0$ likho. Chaar aadhe size ke guna se $T(n)=4T(n/2)+n$, ab bhi $n^2$. <b>Karatsuba</b> ko sirf teen chahiye: $x_1y_1$, $x_0y_0$, $(x_1+x_0)(y_1+y_0)$; beech wala term = teesra minus pehle do. $T(n)=3T(n/2)+n$, lagbhag $n^{1.59}$.]]</p>
+{{M:kara}}
+{{Q:karaq}}
+</section>
+
+<section id="trees">
+<h2>[[Recursion trees ~~ Recursion tree]]</h2>
+<p>[[For $T(n)=aT(n/b)+f(n)$, draw the calls level by level. Level k has $a^k$ nodes of size $n/b^k$. There are about $\log_b n$ levels, ending in $n^{\log_b a}$ leaves. Add the work of all levels. ~~ $T(n)=aT(n/b)+f(n)$ ke liye calls level by level banao. Level k par $a^k$ nodes, size $n/b^k$. Kul $\log_b n$ levels aur sabse neeche $n^{\log_b a}$ leaves. Saare levels ka kaam jodo.]]</p>
+<div class="scroll"><table><thead><tr><th>f(n) = n^d</th><th>T(n)</th><th>[[Who wins ~~ Kaun jeetta hai]]</th></tr></thead><tbody>
+<tr><td>a &lt; b^d</td><td>Θ(n^d)</td><td>[[the root ~~ root]]</td></tr>
+<tr><td>a = b^d</td><td>Θ(n^d log n)</td><td>[[all levels equally ~~ saare level barabar]]</td></tr>
+<tr><td>a &gt; b^d</td><td>Θ(n^(log_b a))</td><td>[[the leaves ~~ leaves]]</td></tr>
+</tbody></table></div>
+<div class="demo" id="d-tree"><h4>[[Add up a recursion tree ~~ Recursion tree jodo]]</h4><div class="body"></div></div>
+{{M:tree}}
+{{Q:treeq}}
+</section>
+
+<section id="select">
+<h2>[[Selection: the k-th smallest ~~ Selection: k-waan sabse chhota]]</h2>
+<p>[[Sorting and reading position k costs $O(n\log n)$. <b>Quickselect</b> partitions as in quicksort and continues only in the side that holds position k: $O(n)$ expected, $O(n^2)$ worst case. <b>Median of medians</b> picks a good pivot on purpose: cut into groups of 5, take each group's median, then recursively the median of those. At least 30 percent of items fall on each side, so $T(n)=T(n/5)+T(7n/10)+O(n)$, which is $O(n)$ in the worst case. ~~ Sort karke position k padhna $O(n\log n)$. <b>Quickselect</b> quicksort jaisa partition karke sirf us taraf jaata hai jahan position k hai: expected $O(n)$, worst $O(n^2)$. <b>Median of medians</b> soch kar achha pivot chunta hai: 5-5 ke group, har ka median, phir un medians ka median recursively. Har taraf kam se kam 30 percent items, isliye $T(n)=T(n/5)+T(7n/10)+O(n)$, yaani worst case $O(n)$.]]</p>
+{{M:select}}
+{{Q:selq}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: counting inversions, recursion trees and recurrences, then selection and median of medians. ~~ Aksar: inversions ginna, recursion tree aur recurrence, phir selection aur median of medians.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+<p class="pyq"><a href="../../../practice/session/?paper=week-cs2002-8">[[Practise the past questions of week 8 ~~ Week 8 ke past questions karo]]</a></p>
+</section>

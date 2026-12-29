@@ -1,0 +1,43 @@
+<!-- Own text and examples. -->
+<section id="api">
+<h2>[[APIs and limits ~~ API aur seemayein]]</h2>
+<p>[[An <b>API</b> (Application Programming Interface) is the official door a platform offers programs. Using it gives structured data (usually JSON) under the platform's rules. <b>Rate limits</b> cap how many requests you can make in a time window. Common problems: limits, restricted history, fields that change, paid access and policy changes. ~~ <b>API</b> platform ka programs ke liye official darwaza hai. Isse platform ke niyam ke saath structured data (aam taur par JSON) milta hai. <b>Rate limit</b> ek samay mein requests ki seema. Aam dikkatein: limits, purana data kam, fields badalna, paid access aur niti badalna.]]</p>
+<p>[[The alternative is <b>web scraping</b> (reading the page's HTML, with libraries such as requests with BeautifulSoup, Scrapy or Selenium). It is fragile: when the site's markup changes, the code breaks, and it may breach the terms of service. ~~ Doosra tareeka <b>web scraping</b> (page ka HTML padhna, requests aur BeautifulSoup, Scrapy, Selenium). Ye naazuk hai: site ka markup badla to code toota, aur terms bhi tootne ka khatra.]]</p>
+{{Q:scrape}}
+</section>
+
+<section id="tw">
+<h2>[[Twitter API: historical and live ~~ Twitter API: purana aur live]]</h2>
+<p>[[Python's <b>Tweepy</b> library wraps the Twitter API. Keys and tokens identify you: the <b>API key and secret</b> identify the app, the <b>access token and secret</b> say which user the app acts for, and a <b>bearer token</b> gives read access to public data as the app. ~~ Python ki <b>Tweepy</b> library Twitter API ko aasaan banati hai. <b>API key aur secret</b> app ki pehchaan, <b>access token aur secret</b> batate hain kis user ki taraf se, <b>bearer token</b> app ke roop mein public data padhne deta hai.]]</p>
+<p>[[<b>Search</b> endpoints give past tweets (historical); <b>streaming</b> endpoints push new tweets as they arrive (live), filtered by keywords or rules. A tweet ID is a large number, so keep it as a string. ~~ <b>Search</b> endpoint purane tweets deta hai; <b>streaming</b> naye tweets aate hi bhejta hai, keywords ya rules se filter karke. Tweet ID bahut bada number hai, isliye string rakho.]]</p>
+<pre class="c"><code>import tweepy
+client = tweepy.Client(bearer_token=TOKEN)
+res = client.search_recent_tweets(query="rain lang:en", max_results=50)
+for t in res.data or []:
+    print(t.id, t.text)</code></pre>
+{{M:tw}}
+</section>
+
+<section id="reddit">
+<h2>[[Reddit and Pushshift ~~ Reddit aur Pushshift]]</h2>
+<p>[[Reddit is organised into <b>subreddits</b> (communities); posts are called <b>submissions</b> and have comment trees. A user can join many communities. Reddit's official API (used from Python through <b>PRAW</b>) is different from <b>Pushshift</b>, a third party public archive for searching old submissions and comments by keyword and time. Access to Pushshift has since been restricted, but the course asks about it. ~~ Reddit <b>subreddits</b> mein banta hai; posts ko <b>submissions</b> kehte hain aur comments ke ped hote hain. User kai communities join kar sakta hai. Official API (Python mein <b>PRAW</b>) alag hai, aur <b>Pushshift</b> ek third party archive hai jo purane submissions aur comments keyword aur samay se dhoondta hai. Pushshift ki pahunch ab seemit hai, par course mein poocha jaata hai.]]</p>
+<p>[[Facebook's <b>Graph API</b> reads and writes the social graph: users, pages and posts are nodes, relations are edges. ~~ Facebook ka <b>Graph API</b> social graph padhta-likhta hai: users, pages, posts nodes, rishte edges.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Solved example]]</h4><p>[[A GET request for comments in r/india from the last day: https://api.pushshift.io/reddit/search/comment/?subreddit=india&amp;after=24h&amp;size=100. Parameters after, before, q (keyword) and size filter the result. ~~ r/india ke pichhle ek din ke comments ka GET request: https://api.pushshift.io/reddit/search/comment/?subreddit=india&amp;after=24h&amp;size=100. after, before, q (keyword) aur size se filter.]]</p></div>
+<div class="demo" id="d-url"><h4>[[Build a request ~~ Request banao]]</h4><p class="hint">[[Choose the options and read the URL that results. ~~ Options chuno aur banne wala URL padho.]]</p><div class="body"></div></div>
+{{M:reddit}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[API tokens, API problems and rate limits, Graph API, Pushshift request URLs, and why scraping is fragile. ~~ API tokens, API dikkatein aur rate limit, Graph API, Pushshift ka request URL, aur scraping naazuk kyun.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

@@ -1,0 +1,42 @@
+<!-- Own text and examples. -->
+<section id="mux">
+<h2>[[Multiplexers ~~ Multiplexers]]</h2>
+<p>[[This is the most asked topic of the week. A <b>$2^{n}:1$ multiplexer</b> copies one of $2^{n}$ data inputs to its output, chosen by $n$ select lines. For 2:1, $Y = \overline{S}I_0 + SI_1$. For 4:1, each data input is ANDed with its select pattern and the four are ORed. ~~ Ye is week ka sabse zyada poochha jaane wala topic hai. <b>$2^{n}:1$ multiplexer</b> $2^{n}$ data inputs mein se ek ko output par bhejta hai, $n$ select lines se chunkar. 2:1 mein $Y = \overline{S}I_0 + SI_1$. 4:1 mein har data input apne select pattern se AND hota hai aur chaaron OR.]]</p>
+<p>[[A mux can build any function. Use some variables as selects; each data input then becomes 0, 1, the last variable or its complement. So a function of 3 variables fits one 4:1 mux. To build a large mux from small ones, arrange them as a tree: a 4:1 needs three 2:1. ~~ Mux se koi bhi function ban sakta hai. Kuch variables select par lagao; har data input 0, 1, aakhri variable ya uska complement ban jaata hai. Isliye 3 variables ka function ek 4:1 mux mein aata hai. Chhote mux se bada mux ped ki tarah: 4:1 ko teen 2:1.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua sawaal]]</h4><p>[[$F = A \oplus B$ with select A: when A = 0, F = B; when A = 1, F = $\overline{B}$. If only B is given, $\overline{B}$ needs one more 2:1 mux, so two in all. ~~ $F = A \oplus B$, select A: A = 0 par F = B; A = 1 par F = $\overline{B}$. Sirf B diya ho to $\overline{B}$ ko ek aur 2:1 mux, kul do.]]</p></div>
+<div class="demo" id="d-mux"><h4>[[Drive a 4:1 mux ~~ 4:1 mux chalao]]</h4><p class="hint">[[Set the selects and data. ~~ Selects aur data set karo.]]</p><div class="body"></div></div>
+{{Q:muxcount}}
+{{M:mux}}
+</section>
+
+<section id="decoder">
+<h2>[[Decoders and encoders ~~ Decoders aur encoders]]</h2>
+<p>[[An <b>n-to-$2^{n}$ decoder</b> turns on exactly one output, the one whose number is on the inputs, so output $i$ is minterm $i$. OR the wanted outputs to get any function. A 5-to-32 decoder selects one of 32 memory locations. An <b>encoder</b> does the reverse, and a <b>priority encoder</b> reports the highest active input. ~~ <b>n-to-$2^{n}$ decoder</b> theek ek output on karta hai, jiska number inputs par hai, to output $i$ hi minterm $i$. Chahiye outputs OR karo aur koi bhi function ban gaya. 5-to-32 decoder 32 memory locations mein se ek chunta hai. <b>Encoder</b> ulta karta hai, aur <b>priority encoder</b> sabse oonche active input ko batata hai.]]</p>
+<p>[[With only NOT and 2-input gates, the longest path of a 3-to-8 decoder is a NOT followed by two levels of AND. ~~ Sirf NOT aur 2-input gates hon to 3-to-8 decoder ka sabse lamba raasta NOT aur phir AND ke do level.]]</p>
+<div class="ex ana"><h4>[[Lift buttons ~~ Lift ke button]]</h4><p>[[A decoder lights the one floor lamp that matches the number. A priority encoder is a lift that, with several buttons pressed, serves the top floor first. ~~ Decoder number wali ek hi lamp jalata hai. Priority encoder wo lift hai jo kai button dabne par sabse upar wali floor pehle leti hai.]]</p></div>
+<div class="demo" id="d-dec"><h4>[[Decode and encode ~~ Decode aur encode]]</h4><p class="hint">[[Flip the inputs. ~~ Inputs palto.]]</p><div class="body"></div></div>
+{{Q:delay}}
+{{M:decoder}}
+</section>
+
+<section id="compare">
+<h2>[[Comparators ~~ Comparators]]</h2>
+<p>[[A <b>comparator</b> tells whether A is greater than, equal to or less than B. For one bit, $A>B$ is $A\overline{B}$, $A&lt;B$ is $\overline{A}B$ and $A=B$ is XNOR. For longer numbers compare from the top bit down: the first differing bit decides, and equality needs every XNOR to be 1. ~~ <b>Comparator</b> batata hai A, B se bada, barabar ya chhota. Ek bit mein $A>B$ = $A\overline{B}$, $A&lt;B$ = $\overline{A}B$, $A=B$ XNOR. Lambe numbers mein upar ke bit se compare karo: pehla alag bit faisla karta hai, aur barabari ke liye har XNOR 1.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua sawaal]]</h4><p>[[A = 1010, B = 1001. Bits 3 and 2 match; at bit 1, A has 1 and B has 0, so A is greater. Bit 0 does not matter. ~~ A = 1010, B = 1001. Bit 3, 2 same; bit 1 par A mein 1, B mein 0, to A bada. Bit 0 maayne nahi rakhta.]]</p></div>
+{{M:compare}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[how many multiplexers a function needs, reading a mux or decoder circuit, decoder delay and addressing, and small comparators. ~~ function ko kitne multiplexer, mux ya decoder circuit padhna, decoder ki delay aur addressing, aur chhote comparators.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

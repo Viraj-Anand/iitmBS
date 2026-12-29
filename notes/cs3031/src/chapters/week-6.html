@@ -1,0 +1,38 @@
+<!-- Own text and examples. -->
+<section id="sim">
+<h2>[[Designing and testing in a simulator ~~ Simulator mein design aur testing]]</h2>
+<p>[[<b>CircuitVerse</b> is a free online logic simulator. You place inputs, gates and outputs, join them with wires and flip the inputs to watch the result. A good habit: build small blocks (a half adder, then a full adder), test each, save it as a <b>subcircuit</b> and reuse it. ~~ <b>CircuitVerse</b> muft online logic simulator hai. Inputs, gates aur outputs rakho, wire se jodo aur inputs palat kar result dekho. Achhi aadat: chhote block banao (half adder, phir full adder), har ek test karo, <b>subcircuit</b> bana kar dobara use karo.]]</p>
+<ul>
+<li>[[Test <b>every</b> input pattern when there are few inputs: 4 inputs means 16 cases. ~~ Kam inputs hon to <b>har</b> pattern test karo: 4 inputs yaani 16 cases.]]</li>
+<li>[[When an output is wrong, follow the signal gate by gate from the inputs. ~~ Output galat ho to inputs se gate-gate signal follow karo.]]</li>
+<li>[[Name every input and output, and keep the most significant bit on one fixed side. ~~ Har input-output ka naam rakho, aur sabse bada bit hamesha ek hi taraf.]]</li>
+</ul>
+<div class="ex ana"><h4>[[Testing a torch ~~ Torch test karna]]</h4><p>[[You check the battery, then the bulb, then the switch, not all at once. Test a circuit block by block. ~~ Pehle battery, phir bulb, phir switch, sab ek saath nahi. Circuit ko bhi block-block test karo.]]</p></div>
+{{Q:cases}}
+{{M:sim}}
+</section>
+
+<section id="seven">
+<h2>[[Seven segment display ~~ Seven segment display]]</h2>
+<p>[[A <b>seven segment display</b> has seven bars named a to g: a on top, then b and c down the right side, d at the bottom, e and f up the left side, g in the middle. In a <b>common cathode</b> display a segment lights when driven with 1; in a <b>common anode</b> display it lights when driven with 0. ~~ <b>Seven segment display</b> mein saat pattiyan a se g: a upar, b aur c daayin taraf neeche, d sabse neeche, e aur f baayin taraf upar, g beech mein. <b>Common cathode</b> mein segment 1 se jalta hai, <b>common anode</b> mein 0 se.]]</p>
+<p>[[A <b>BCD to seven segment decoder</b> takes 4 bits (0 to 9) and gives 7 outputs, one K-map per segment. Inputs 10 to 15 never occur in BCD, so they are don't cares and make the logic much smaller. ~~ <b>BCD to seven segment decoder</b> 4 bits (0 se 9) leta hai aur 7 outputs deta hai, har segment ka ek K-map. 10 se 15 BCD mein aate hi nahi, to don't care, jisse logic bahut chhota hota hai.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua sawaal]]</h4><p>[[Segment e is on only for 0, 2, 6 and 8. With don't cares 10 to 15, the K-map gives $e = \overline{B}\,\overline{D} + C\overline{D}$, where A is the high bit and D the low bit. ~~ Segment e sirf 0, 2, 6, 8 par jalta hai. 10 se 15 don't care lekar K-map se $e = \overline{B}\,\overline{D} + C\overline{D}$, jahan A sabse bada bit aur D sabse chhota.]]</p></div>
+<div class="demo" id="d-seg"><h4>[[Light the segments ~~ Segments jalao]]</h4><p class="hint">[[Pick a digit. ~~ Digit chuno.]]</p><div class="body"></div></div>
+{{Q:segment}}
+{{M:seven}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[no past questions are available for this week, so it follows the syllabus: simulating and testing a circuit, and driving a seven segment display. ~~ is week ke past questions nahi hain, isliye syllabus ke hisaab se: circuit simulate aur test karna, aur seven segment display chalana.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

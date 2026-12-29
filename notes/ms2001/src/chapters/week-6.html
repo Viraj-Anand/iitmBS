@@ -1,0 +1,62 @@
+<!-- Own text and examples. -->
+<section id="inventory">
+<h2>[[Inventory metrics ~~ Inventory metrics]]</h2>
+<p>[[An inventory ledger lists every receipt and issue of a stock keeping unit (SKU). Closing stock = opening stock + receipts − issues. From it we ask how fast stock moves. ~~ Inventory ledger har SKU (stock keeping unit) ki har aamad aur nikaasi likhta hai. Closing stock = opening + aamad − nikaasi. Isse poochte hain stock kitni tezi se chalta hai.]]</p>
+<div class="key">$$\text{turnover}=\frac{\text{COGS or units sold}}{\text{average inventory}},\qquad \text{days}=\frac{\text{inventory}}{\text{daily usage}}$$</div>
+<p>[[High days of inventory means money and shelf space are stuck. Very low days means a risk of running out. Turnover and days move opposite ways. ~~ Zyada days of inventory matlab paisa aur jagah phansi hai. Bahut kam matlab stock khatam hone ka khatra. Turnover aur days ulti disha mein chalte hain.]]</p>
+<div class="ex"><h4>[[Which SKU is slow? ~~ Kaunsa SKU dheema hai?]]</h4><p>[[A has 600 units and sells 20 a day: 30 days. B has 300 units and sells 5 a day: 60 days. B has less stock yet is the slower one. ~~ A: 600 unit, roz 20 bikte: 30 din. B: 300 unit, roz 5: 60 din. B ka stock kam hai phir bhi wo dheema hai.]]</p></div>
+<div class="demo" id="d-abc"><h4>[[Days of inventory ~~ Days of inventory]]</h4><p class="hint">[[Change stock and daily sales. ~~ Stock aur roz ki bikri badlo.]]</p><div class="body"></div></div>
+{{Q:doi}}
+{{M:days}}
+</section>
+
+<section id="abc">
+<h2>[[ABC analysis ~~ ABC analysis]]</h2>
+<p>[[ABC analysis ranks items by yearly consumption value (units × unit cost). Class A is a small share of items, often around 10 to 20 percent, carrying most of the value, roughly 70 to 80 percent. B is in the middle. C is many items with little value. ~~ ABC analysis item ko saalana consumption value (unit × keemat) se rank karta hai. Class A thode item, aksar 10 se 20 percent, par zyadatar value, lagbhag 70 se 80 percent. B beech mein. C bahut item, kam value.]]</p>
+<p>[[Give A items close control and frequent counting, and keep fast moving ones near the processing area. C items can be ordered in bulk with simple rules. ~~ A item par kadi nigrani aur baar baar ginti, aur tez chalne wale processing area ke paas. C item simple niyam se bulk mein.]]</p>
+{{Q:abc}}
+{{M:abc}}
+</section>
+
+<section id="lookup">
+<h2>[[VLOOKUP and joins ~~ VLOOKUP aur join]]</h2>
+<p>[[VLOOKUP finds a key in the first column of a table and returns the value from a column counted from the left. Its form is VLOOKUP(key, table, column number, FALSE). FALSE asks for an exact match. Lock the table with dollar signs before copying. ~~ VLOOKUP table ke pehle column mein key dhoondta hai aur baayein se gine gaye column ki value deta hai. Roop: VLOOKUP(key, table, column number, FALSE). FALSE matlab exact match. Copy se pehle table ko dollar se lock karo.]]</p>
+<p>[[If the lookup column has extra spaces or numbers stored as text, the match fails with #N/A. XLOOKUP or INDEX with MATCH can also look to the left. ~~ Lookup column mein extra space ho ya number text ki tarah pade hon to #N/A aata hai. XLOOKUP ya INDEX-MATCH baayein bhi dekh sakte hain.]]</p>
+{{Q:vlookup}}
+</section>
+
+<section id="books">
+<h2>[[The books ~~ Khaate]]</h2>
+<p>[[Every transaction keeps one equation true. Assets are what the firm owns; liabilities are what it owes; equity is the owners’ claim. ~~ Har transaction ek equation ko sach rakhta hai. Assets wo jo company ke paas hai; liabilities jo usko dena hai; equity maalikon ka hissa.]]</p>
+<div class="key">$$\text{Assets}=\text{Liabilities}+\text{Equity}$$</div>
+<div class="scroll"><table><thead><tr><th>[[Statement ~~ Statement]]</th><th>[[Answers ~~ Jawab]]</th></tr></thead><tbody>
+<tr><td>[[Balance sheet ~~ Balance sheet]]</td><td>[[position on one date ~~ ek tareekh ki sthiti]]</td></tr>
+<tr><td>[[Income statement ~~ Income statement]]</td><td>[[profit over a period ~~ ek period ka munafa]]</td></tr>
+<tr><td>[[Cash flow statement ~~ Cash flow statement]]</td><td>[[cash in and out over a period ~~ period mein cash aaya-gaya]]</td></tr>
+</tbody></table></div>
+<p>[[If a share of face value Rs 10 is issued at Rs 50, Rs 10 goes to share capital and Rs 40 to share premium, a part of reserves. It is not sales income. ~~ Rs 10 face value wala share Rs 50 par bika to Rs 10 share capital mein aur Rs 40 share premium (reserves) mein. Ye bikri ki kamai nahi.]]</p>
+<div class="demo" id="d-entry"><h4>[[What moves in the books? ~~ Khaate mein kya badalta hai?]]</h4><p class="hint">[[Pick the effect of each event. ~~ Har ghatna ka asar chuno.]]</p><div class="body"></div></div>
+{{Q:equation}}
+{{M:books}}
+</section>
+
+<section id="cash">
+<h2>[[Profit is not cash ~~ Munafa cash nahi hai]]</h2>
+<p>[[The indirect method starts from net profit and adds back costs that used no cash, such as depreciation, then adjusts working capital: a rise in receivables or inventory lowers cash, a rise in payables raises it. Buying or selling equipment is investing cash flow. Loans, shares and dividends are financing cash flow. ~~ Indirect method net profit se shuru karke bina-cash kharche (jaise depreciation) wapas jodta hai, phir working capital theek karta hai: receivables ya inventory badhe to cash ghata, payables badhe to cash badha. Equipment kharid-bikri investing hai. Loan, share, dividend financing hai.]]</p>
+{{Q:cashflow}}
+</section>
+
+<section id="cheat">
+<h2>[[Cheat sheet ~~ Cheat sheet]]</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>[[Self-check ~~ Khud ko parkho]]</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[days of inventory, inventory turnover and ABC classes, then lookups and where an entry lands in the books ~~ days of inventory, inventory turnover aur ABC class, phir lookup aur khaate mein entry kahan jaati hai]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">[[Start again with new numbers ~~ Naye numbers se phir shuru]]</button></div>
+</div>
+</section>

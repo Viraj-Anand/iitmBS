@@ -1,0 +1,2 @@
+sorter('d-ts',['target','outDir','rootDir','strict'],[
+ ['Emit ES2020 syntax','ES2020 syntax banana',0,'target sets the output language level.','target version tay karta.'],['Put compiled files in dist','Compiled files dist mein',1,'outDir is the output folder.','outDir output folder.'],['Sources live in src','Sources src mein',2,'rootDir is the source root.','rootDir source.'],['Catch possible null values','Null ki galti pakadna',3,'strict includes strict null checks.','strict mein null check.']]);

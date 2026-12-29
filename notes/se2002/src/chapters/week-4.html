@@ -1,0 +1,62 @@
+<!-- Own text and examples. -->
+<section id="clean">
+<h2>[[Cleaning values ~~ Values saaf karna]]</h2>
+<p>[[First profile the data: count rows, types, missing values, distinct values and extremes. Then decide, column by column. Dropping rows with missing values is easy but can bias the result; filling with a median or a label keeps rows but must be recorded. ~~ Pehle data ki profile banao: rows, type, missing, alag values aur extremes. Phir har column ka faisla. Missing wali rows hatana aasaan hai par natija jhuk sakta hai; median ya label se bharna rows bachata hai par likhkar rakhna padta hai.]]</p>
+<p>[[Standardise text before comparing: trim spaces, fix case, map spellings to one form. OpenRefine clusters near identical spellings. Convert dates to one format such as YYYY-MM-DD. Keep the raw file unchanged and script every step, so the result can be rebuilt. ~~ Compare se pehle text ek jaisa karo: space hatao, case theek karo, spelling ek roop mein laao. OpenRefine milti julti spelling ko cluster karta hai. Date ek format mein, jaise YYYY-MM-DD. Raw file waisi rakho aur har step script mein likho, taaki natija dobara ban sake.]]</p>
+<p>[[One-hot encoding turns a category column into one 0 or 1 column per category, so the table gets wider. ~~ One-hot encoding ek category column ko har category ke liye 0 ya 1 column bana deta hai, isliye table chaudi ho jaati hai.]]</p>
+<div class="demo" id="d-wrangle"><h4>[[Order of cleaning ~~ Safai ka kram]]</h4><p class="hint">[[Switch steps on and see how the duplicate count changes. ~~ Step on karo aur dekho duplicate ginti kaise badalti hai.]]</p><div class="body"></div></div>
+{{Q:onehot}}
+{{M:clean}}
+</section>
+
+<section id="pandas">
+<h2>[[Pandas reshaping ~~ Pandas reshaping]]</h2>
+<div class="scroll"><table><thead><tr><th>Task</th><th>Call</th></tr></thead><tbody>
+<tr><td>[[missing per column ~~ har column mein missing]]</td><td><code>df.isna().sum()</code></td></tr>
+<tr><td>[[remove repeats ~~ dohraav hatao]]</td><td><code>df.drop_duplicates()</code></td></tr>
+<tr><td>[[summary per group ~~ har group ka saar]]</td><td><code>df.groupby("cuisine")["rating"].mean()</code></td></tr>
+<tr><td>[[join tables ~~ table jodo]]</td><td><code>df.merge(other, on="id", how="left")</code></td></tr>
+<tr><td>[[long to wide ~~ lambi se chaudi]]</td><td><code>df.pivot_table(index=, columns=, values=)</code></td></tr>
+<tr><td>[[text to dates ~~ text se date]]</td><td><code>pd.to_datetime(col, format=...)</code></td></tr>
+</tbody></table></div>
+{{Q:group}}
+{{M:pandas}}
+</section>
+
+<section id="regex">
+<h2>[[Regular expressions and logs ~~ Regular expression aur log]]</h2>
+<p>[[A regular expression describes a text pattern. Log files have a fixed layout, so one pattern with groups can split each line into fields. ~~ Regular expression text ka pattern batata hai. Log file ka dhaancha tay hota hai, isliye group wala ek pattern har line ko field mein tod sakta hai.]]</p>
+<div class="scroll"><table><thead><tr><th>Piece</th><th>[[Matches ~~ Milata hai]]</th></tr></thead><tbody>
+<tr><td><code>\d</code>, <code>\w</code>, <code>\s</code></td><td>[[digit, word character, space ~~ ank, word akshar, space]]</td></tr>
+<tr><td><code>+</code>, <code>*</code>, <code>?</code></td><td>[[one or more, zero or more, zero or one ~~ ek ya zyada, shunya ya zyada, shunya ya ek]]</td></tr>
+<tr><td><code>{4}</code></td><td>[[exactly four ~~ theek chaar]]</td></tr>
+<tr><td><code>[A-Z]</code></td><td>[[one of a set ~~ set mein se ek]]</td></tr>
+<tr><td><code>^</code> and <code>$</code></td><td>[[start and end ~~ shuruat aur ant]]</td></tr>
+<tr><td><code>(...)</code></td><td>[[a captured group ~~ pakda hua group]]</td></tr>
+</tbody></table></div>
+<p>[[Timestamps are read with format codes: <code>%d</code> day, <code>%b</code> short month name, <code>%m</code> month number, <code>%Y</code> year, <code>%H:%M:%S</code> time, <code>%z</code> offset. ~~ Timestamp format code se padhte hain: <code>%d</code> din, <code>%b</code> mahine ka chhota naam, <code>%m</code> mahine ka number, <code>%Y</code> saal, <code>%H:%M:%S</code> samay, <code>%z</code> offset.]]</p>
+<div class="demo" id="d-regex"><h4>[[Regex tester ~~ Regex tester]]</h4><p class="hint">[[Pick a pattern and see which lines match. ~~ Pattern chuno aur dekho kaunsi lines milti hain.]]</p><div class="body"></div></div>
+{{Q:stamp}}
+{{M:regex}}
+</section>
+
+<section id="sheets">
+<h2>[[Spreadsheet preparation ~~ Spreadsheet se taiyaari]]</h2>
+<p>[[Text to Columns splits one column at a delimiter such as a comma; with no delimiter chosen nothing is split. TRIM removes extra spaces, Remove Duplicates drops repeats, and a pivot table summarises; its Value Field Settings switch between sum, count and average. ~~ Text to Columns ek column ko delimiter (jaise comma) par todta hai; delimiter na chuno to kuch nahi tootta. TRIM extra space hata-ta hai, Remove Duplicates dohraav, aur pivot table saar banata hai; Value Field Settings se sum, count, average badalta hai.]]</p>
+{{Q:split}}
+</section>
+
+<section id="cheat">
+<h2>[[Cheat sheet ~~ Cheat sheet]]</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>[[Self-check ~~ Khud ko parkho]]</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[handling missing, duplicate and inconsistent values, pandas grouping, and spreadsheet or regex parsing ~~ missing, duplicate aur bemel values sambhalna, pandas grouping, aur spreadsheet ya regex parsing]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">[[Start again with new numbers ~~ Naye numbers se phir shuru]]</button></div>
+</div>
+</section>

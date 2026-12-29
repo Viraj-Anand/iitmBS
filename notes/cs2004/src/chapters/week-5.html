@@ -1,0 +1,58 @@
+<!-- Own text and examples. -->
+<section id="inner">
+<h2>[[Complex vectors and inner product ~~ Complex vectors aur inner product]]</h2>
+<p>[[With complex entries, $x^Tx$ can be zero or negative even for a nonzero $x$: try $x=(1,i)$. So we conjugate one side. The conjugate transpose $x^*$ is the transpose with every $i$ replaced by $-i$. ~~ Complex entries ke saath nonzero $x$ ke liye bhi $x^Tx$ zero ya negative ho sakta hai: $x=(1,i)$ lo. Isliye ek taraf conjugate lete hain. Conjugate transpose $x^*$ yaani transpose aur har $i$ ki jagah $-i$.]]</p>
+<div class="key">$$\langle x,y\rangle=x^*y,\qquad \|x\|^2=x^*x=\sum_k|x_k|^2$$</div>
+<p>[[The order matters: $\langle y,x\rangle$ is the conjugate of $\langle x,y\rangle$. Two vectors are orthogonal when $x^*y=0$. ~~ Kram maayne rakhta hai: $\langle y,x\rangle$, $\langle x,y\rangle$ ka conjugate hai. $x^*y=0$ ho to vectors orthogonal.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[For $x=(1+i,\,2)$: $\|x\|^2=|1+i|^2+|2|^2=2+4=6$. ~~ $x=(1+i,\,2)$ ke liye: $\|x\|^2=|1+i|^2+|2|^2=2+4=6$.]]</p></div>
+{{M:inner}}
+</section>
+
+<section id="hermitian">
+<h2>[[Hermitian matrices ~~ Hermitian matrices]]</h2>
+<p>[[A matrix is Hermitian when $A^*=A$. It is the complex version of a symmetric matrix, and it is the most asked idea of this week. The diagonal entries must be real, and entries across the diagonal are conjugates. ~~ Matrix Hermitian hai jab $A^*=A$. Ye symmetric matrix ka complex roop hai, aur is week ka sabse zyada poocha gaya idea. Diagonal entries real honi chahiye, aur diagonal ke aar paar entries conjugate.]]</p>
+<div class="key">$$A=\begin{bmatrix}2&1-i\\1+i&3\end{bmatrix}$$</div>
+<ol>
+<li>[[All eigenvalues are real. ~~ Saare eigenvalues real hain.]]</li>
+<li>[[Eigenvectors of different eigenvalues are orthogonal. ~~ Alag eigenvalues ke eigenvectors orthogonal hain.]]</li>
+<li>[[$x^*Ax$ is a real number for every $x$. ~~ Har $x$ ke liye $x^*Ax$ real number hai.]]</li>
+</ol>
+<p>[[If $A^*=-A$ the matrix is skew Hermitian and its eigenvalues are purely imaginary. So $iA$ is then Hermitian. ~~ $A^*=-A$ ho to matrix skew Hermitian hai aur eigenvalues purely imaginary. Tab $iA$ Hermitian hai.]]</p>
+<p>[[For any matrix $B$, both $B+B^*$ and $B^*B$ are Hermitian. ~~ Kisi bhi matrix $B$ ke liye $B+B^*$ aur $B^*B$ dono Hermitian hain.]]</p>
+<div class="demo" id="d-kind"><h4>[[Hermitian, unitary or neither? ~~ Hermitian, unitary ya koi nahi?]]</h4><p class="hint">[[Sort each matrix. Rows are separated by a semicolon. ~~ Har matrix ko chhaanto. Rows semicolon se alag hain.]]</p><div class="body"></div></div>
+{{Q:herm}}
+{{M:herm}}
+</section>
+
+<section id="unitary">
+<h2>[[Unitary matrices ~~ Unitary matrices]]</h2>
+<p>[[$U$ is unitary when $U^*U=I$. It is the complex version of an orthogonal matrix: it preserves lengths, its columns are orthonormal, and every eigenvalue has absolute value 1. ~~ $U$ unitary hai jab $U^*U=I$. Ye orthogonal matrix ka complex roop hai: length bachata hai, columns orthonormal hain, aur har eigenvalue ka absolute value 1.]]</p>
+<div class="key">$$U^{-1}=U^*,\qquad \|Ux\|=\|x\|,\qquad |\lambda|=1,\qquad |\det U|=1$$</div>
+<div class="ex ana"><h4>[[Comparison: turning a steering wheel ~~ Misaal: steering ghumana]]</h4><p>[[Turning the wheel moves every mark on it, but each stays the same distance from the centre. A unitary matrix moves vectors in the same way. ~~ Steering ghumane se har nishaan hilta hai, par centre se doori wahi rehti hai. Unitary matrix vectors ko aise hi hilati hai.]]</p></div>
+<div class="demo" id="d-rot"><h4>[[Multiply by a unit complex number ~~ Unit complex number se guna karo]]</h4><p class="hint">[[A 1 by 1 unitary matrix is a number on the unit circle. ~~ 1 by 1 unitary matrix unit circle par ek number hai.]]</p><div class="body"></div></div>
+{{Q:unit}}
+{{M:unit}}
+</section>
+
+<section id="spectral">
+<h2>[[Unitary diagonalisation ~~ Unitary diagonalisation]]</h2>
+<p>[[Schur’s theorem: every square matrix can be written $A=UTU^*$ with $U$ unitary and $T$ upper triangular. When $A$ is Hermitian, $T$ becomes diagonal with real entries: this is the spectral theorem. ~~ Schur ka theorem: har square matrix $A=UTU^*$ likhi ja sakti hai, $U$ unitary aur $T$ upper triangular. $A$ Hermitian ho to $T$ real diagonal ban jaata hai: yahi spectral theorem hai.]]</p>
+<div class="key">$$A=U\Lambda U^*$$</div>
+<p>[[More generally, a matrix is unitarily diagonalisable exactly when it is normal, meaning $A^*A=AA^*$. Hermitian, skew Hermitian and unitary matrices are all normal. ~~ Aam taur par matrix unitarily diagonalisable tabhi hai jab normal ho, yaani $A^*A=AA^*$. Hermitian, skew Hermitian aur unitary sab normal hain.]]</p>
+{{M:spec}}
+</section>
+
+<section id="cheat">
+<h2>[[Cheat sheet ~~ Cheat sheet]]</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>[[Self-check ~~ Khud ko parkho]]</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[Hermitian matrices and their eigenvalues, then unitary matrices, then complex inner products and unitary diagonalisation. ~~ Hermitian matrices aur unke eigenvalues, phir unitary matrices, phir complex inner product aur unitary diagonalisation.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">[[Start again with new numbers ~~ Naye numbers se phir shuru]]</button></div>
+</div>
+</section>

@@ -1,0 +1,36 @@
+<!-- Own text and examples. -->
+<section id="sync">
+<h2>[[Synchronization, UART and packets ~~ Synchronization, UART aur packet]]</h2>
+<p>[[The receiver needs symbol timing, frame timing and, for radio, carrier timing. A UART has no shared clock: the line idles high, a low start bit marks the beginning, then data bits (least significant first), an optional parity bit and high stop bits. Both ends agree the baud rate beforehand. ~~ Receiver ko symbol, frame aur radio mein carrier timing chahiye. UART mein saajha clock nahi: line khaali mein high, low start bit shuruaat batata hai, phir data bits (least significant pehle), chahe to parity, aur high stop bit. Baud rate dono pehle tay karte hain.]]</p>
+<p>[[Packet systems send a preamble for synchronisation, a header with addresses and length, the payload and a check sequence. ~~ Packet system synchronisation ke liye preamble, address aur length wala header, payload aur check sequence bhejta hai.]]</p>
+<div class="demo" id="d-uart"><h4>[[Frame a byte ~~ Byte ko frame karo]]</h4><p class="hint">[[Pick a byte; see the bits on the line with even parity. ~~ Byte chuno; even parity ke saath line par bits dekho.]]</p><div class="body"></div></div>
+{{M:uart}}
+</section>
+<section id="errors">
+<h2>[[Error detection and ARQ ~~ Error detection aur ARQ]]</h2>
+<p>[[A parity bit makes the number of ones even (or odd) and catches any odd number of flips, but misses two. A cyclic redundancy check (CRC) divides the message by a generator polynomial and appends the remainder; it catches all short bursts. ~~ Parity bit ones ki ginti even (ya odd) karta hai aur odd sankhya mein palte bits pakadta hai, do chhoot jaate hain. CRC sandesh ko generator polynomial se bhaag kar remainder jodta hai; chhote burst sab pakadta hai.]]</p>
+<p>[[Automatic repeat request: the receiver acknowledges good packets and the sender resends after a timeout. Stop and wait sends one at a time; go back N keeps a window and resends from the lost one; selective repeat resends only the lost one. ~~ ARQ: receiver sahi packet ka ACK deta hai, timeout par sender dobara bhejta hai. Stop and wait ek ek; go back N window rakh kar kho gaye se sab dobara; selective repeat sirf kho gaya.]]</p>
+<div class="key">$$\eta_{SW}=\frac{(1-p)\,T_{f}}{T_f+RTT}$$</div>
+<div class="ex ana"><h4>[[Comparison: registered post ~~ Misaal: registered post]]</h4><p>[[No receipt in time, send again. ~~ Samay par raseed na aaye to dobara bhejo.]]</p></div>
+<div class="demo" id="d-arq"><h4>[[Stop and wait efficiency ~~ Stop and wait efficiency]]</h4><p class="hint">[[Change the round trip time and loss. ~~ Round trip time aur loss badlo.]]</p><div class="body"></div></div>
+{{Q:par}}
+{{M:arq}}
+</section>
+<section id="line">
+<h2>[[Line codes ~~ Line code]]</h2>
+<p>[[A line code maps bits to voltages. NRZ holds a level per bit: narrow, but long runs lose timing and add DC. Return to zero drops to zero mid bit, using more bandwidth. Manchester puts a transition in every bit, so timing is easy and there is no DC, at roughly twice the bandwidth of NRZ. AMI alternates the sign of ones to remove DC. ~~ Line code bits ko voltage banata hai. NRZ har bit mein ek level: kam bandwidth, par lambi line mein timing khoti aur DC. RZ bich mein zero par, zyada bandwidth. Manchester har bit mein badlav rakhta hai, timing aasaan aur DC nahi, lagbhag NRZ ka dugna bandwidth. AMI ones ka sign badal kar DC hatata hai.]]</p>
+{{M:line}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[This course has no past papers on file, so these questions follow the syllabus. ~~ Is course ke purane paper uplabdh nahi, isliye sawaal syllabus par hain.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

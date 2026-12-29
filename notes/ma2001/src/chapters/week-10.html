@@ -1,0 +1,52 @@
+<section id="derivative">
+<h2>The derivative</h2>
+<div class="key">$$f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}{h}$$</div>
+<p>[[It is the slope of the tangent, the limit of secant slopes. Differentiable implies continuous, but not the reverse: $|x|$ is continuous at 0 with no derivative there. ~~ Ye tangent ki slope hai, secant slopes ki limit. Differentiable to continuous, ulta zaroori nahi: $|x|$ 0 par continuous par derivative nahi.]]</p>
+<div class="ex ana"><h4>[[Comparison: a speedometer ~~ Misaal: speedometer]]</h4><p>[[Average speed over a shorter and shorter time becomes the reading at one instant. ~~ Chhote se chhote samay ki average speed ek pal ki reading banti hai.]]</p></div>
+<div class="demo" id="d-slope"><h4>[[Secant to tangent ~~ Secant se tangent]]</h4><p class="hint">$f(x)=x^3$</p><div class="body"></div></div>
+{{M:derivative}}
+{{Q:derivative}}
+</section>
+
+<section id="rules">
+<h2>Rules</h2>
+<div class="key">$$(fg)'=f'g+fg',\quad\Big(\frac fg\Big)'=\frac{f'g-fg'}{g^2},\quad(f\circ g)'=f'(g)\,g'$$</div>
+<p>[[Each rule follows from the definition and limit laws. Power rule $(x^n)'=nx^{n-1}$, $(e^x)'=e^x$, $(\ln x)'=1/x$, $(\sin x)'=\cos x$. ~~ Har niyam definition aur limit laws se. $(x^n)'=nx^{n-1}$, $(e^x)'=e^x$, $(\ln x)'=1/x$, $(\sin x)'=\cos x$.]]</p>
+{{M:rules}}
+{{Q:rules}}
+</section>
+
+<section id="higher">
+<h2>Higher derivatives</h2>
+<p>[[Differentiate again: $f''$ measures how the slope changes, $f^{(n)}$ is the n-th derivative. Leibniz: $(fg)^{(n)}=\sum_k\binom nkf^{(k)}g^{(n-k)}$, like the binomial theorem. ~~ Dobara differentiate karo: $f''$ slope ka badlaav, $f^{(n)}$ n-va derivative. Leibniz: $(fg)^{(n)}=\sum_k\binom nkf^{(k)}g^{(n-k)}$, binomial theorem jaisa.]]</p>
+{{M:higher}}
+</section>
+
+<section id="faa">
+<h2>Faa di Bruno's formula</h2>
+<p>[[The n-th derivative of $f(g(x))$ is a sum over the ways to split n labelled derivatives into blocks: each set partition gives $f^{(\#blocks)}(g)$ times $g^{(\text{size})}$ for every block. For n = 2: $f''(g)g'^2+f'(g)g''$. For n = 3: $f'''g'^3+3f''g'g''+f'g'''$. The number of terms counted with multiplicity is the Bell number: 1, 2, 5, 15. ~~ $f(g(x))$ ka n-va derivative n labelled derivatives ko blocks mein baantne ke tareekon par jod hai: har set partition $f^{(\#blocks)}(g)$ guna har block ka $g^{(\text{size})}$ deta. n = 2: $f''(g)g'^2+f'(g)g''$. n = 3: $f'''g'^3+3f''g'g''+f'g'''$. Multiplicity samet terms Bell number: 1, 2, 5, 15.]]</p>
+{{M:faa}}
+{{Q:faa}}
+</section>
+
+<section id="use">
+<h2>Using derivatives</h2>
+<p>[[At an interior maximum or minimum of a differentiable function $f'=0$. Taylor's approximation uses higher derivatives: $f(a+h)\approx f(a)+f'(a)h+f''(a)h^2/2$. ~~ Differentiable function ke andar wale maximum ya minimum par $f'=0$. Taylor approximation upar ke derivatives use karta: $f(a+h)\approx f(a)+f'(a)h+f''(a)h^2/2$.]]</p>
+<div class="demo" id="d-taylor"><h4>[[Higher derivatives at work ~~ Upar ke derivatives ka kaam]]</h4><p class="hint">$e^h$</p><div class="body"></div></div>
+{{M:use}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[derivatives from the definition, the product and chain rules and the small cases of Faa di Bruno ~~ definition se derivative, product aur chain rule aur Faa di Bruno ke chhote cases]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

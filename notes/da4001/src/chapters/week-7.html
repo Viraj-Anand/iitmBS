@@ -1,0 +1,77 @@
+<section id="rag">
+<h2>What RAG does</h2>
+<p>[[Retrieval-augmented generation first finds passages from your own documents, then asks the model to answer using them. The weights do not change. ~~ Retrieval-augmented generation pehle tumhare documents se passages dhoondhta hai, phir model se unke aadhaar par jawab maangta hai. Weights nahi badalte.]]</p>
+<div class="ex ana"><h4>[[Comparison: an open book exam ~~ Misaal: open book exam]]</h4><p>[[RAG is searching the book before answering. Fine-tuning is studying a subject for months so that the style becomes your own. ~~ RAG jawab se pehle kitaab mein dhoondhna hai. Fine-tuning mahino padhkar ek style apna lena hai.]]</p></div>
+<p>[[The steps are: load, split into chunks, embed each chunk, store the vectors, retrieve the closest chunks for a question, put them in the prompt, generate. ~~ Steps: load, chunks mein todo, har chunk embed karo, vectors store karo, sawaal ke sabse paas ke chunks nikaalo, prompt mein daalo, generate karo.]]</p>
+</section>
+
+<section id="choose">
+<h2>RAG or fine-tuning?</h2>
+<div class="scroll"><table><thead><tr><th>[[Need ~~ Zaroorat]]</th><th>[[Better choice ~~ Behtar]]</th></tr></thead><tbody>
+<tr><td>[[answers must come from documents that change ~~ badalte documents se jawab]]</td><td>RAG</td></tr>
+<tr><td>[[answers must show their sources ~~ jawab ke saath source]]</td><td>RAG</td></tr>
+<tr><td>[[a fixed house style, tone or format ~~ tay style, tone ya format]]</td><td>Fine-tuning</td></tr>
+<tr><td>[[a narrow task done the same way every time ~~ ek chhota kaam har baar same tareeke se]]</td><td>Fine-tuning</td></tr></tbody></table></div>
+<p>[[RAG lowers made-up answers because the facts are in front of the model, but it does not remove them. ~~ RAG mein facts saamne hote hain, isliye banaye hue jawab kam hote hain, khatam nahi.]]</p>
+<div class="demo" id="d-which"><h4>[[RAG or fine-tuning? ~~ RAG ya fine-tuning?]]</h4><div class="body"></div></div>
+{{M:choose}}
+{{Q:choose}}
+</section>
+
+<section id="chunk">
+<h2>Chunking</h2>
+<p>[[A splitter cuts documents into pieces of at most chunk_size characters. chunk_overlap repeats the end of one piece at the start of the next, so an idea cut at a boundary survives in one of them. The recursive splitter tries paragraph breaks, then lines, then spaces, then single characters. ~~ Splitter documents ko zyada se zyada chunk_size characters ke tukdon mein kaatta hai. chunk_overlap ek tukde ka aakhri hissa agle ke shuru mein dohraata hai, taaki seema par kata idea kisi ek mein bacha rahe. Recursive splitter pehle paragraph break, phir line, phir space, phir akshar par todta hai.]]</p>
+<div class="key">$$\text{chunks}\approx 1+\left\lceil\frac{\text{length}-\text{size}}{\text{size}-\text{overlap}}\right\rceil$$</div>
+<p>[[This formula holds for cutting at fixed positions. A real splitter cuts at spaces, so its count can differ. ~~ Ye formula tay jagah par kaatne ke liye hai. Asli splitter space par kaatta hai, isliye ginti thodi alag ho sakti hai.]]</p>
+<p>[[Very large chunks mix many topics, so the embedding becomes blurry and the retrieved text is mostly irrelevant. Very small chunks lose context. Fewer vectors make search a bit faster, but that is rarely worth worse answers. ~~ Bahut bade chunks mein kai topics mil jaate hain, embedding dhundhli hoti hai aur mila text zyadatar bekaar. Bahut chhote chunks context kho dete hain. Kam vectors se search thoda tez hota hai, par kharab jawab ke badle ye shayad hi theek hai.]]</p>
+<div class="demo" id="d-chunk"><h4>[[Cut text into chunks ~~ Text ko chunks mein kaato]]</h4><div class="body"></div></div>
+{{M:chunk}}
+{{Q:chunk}}
+</section>
+
+<section id="embed">
+<h2>Embeddings and similarity</h2>
+<p>[[An embedding model turns a text into a vector, and texts with close meaning get close vectors. Cosine similarity compares directions. ~~ Embedding model text ko vector banata hai, aur paas matlab wale texts ke vectors paas hote hain. Cosine similarity dishaon ki tulna karti hai.]]</p>
+<div class="key">$$\cos\theta=\frac{\mathbf a\cdot\mathbf b}{\lVert\mathbf a\rVert\,\lVert\mathbf b\rVert}$$</div>
+<div class="demo" id="d-near"><h4>[[Find the nearest chunk ~~ Sabse paas ka chunk dhoondo]]</h4><p class="hint">[[Move the question vector. ~~ Sawaal ka vector hilao.]]</p><div class="body"></div></div>
+</section>
+
+<section id="store">
+<h2>Vector databases and top k</h2>
+<p>[[FAISS is a library that searches vectors in memory. Chroma stores them with metadata, locally. Pinecone is a hosted service. k says how many chunks come back. ~~ FAISS memory mein vector search karne wali library hai. Chroma metadata ke saath local store karta hai. Pinecone hosted service hai. k batata hai kitne chunks wapas aayenge.]]</p>
+<pre>db = FAISS.from_documents(chunks, embedder)
+db.similarity_search("refund rule", k=2)          # 2 Documents
+retriever = db.as_retriever(search_kwargs={"k": 2})</pre>
+<p>[[If an answer needs facts from several documents, raise k so that more of them reach the prompt. ~~ Jawab ko kai documents ke facts chahiye to k badhao taaki zyada prompt tak pahunchein.]]</p>
+{{Q:topk}}
+</section>
+
+<section id="chain">
+<h2>The retrieval chain</h2>
+<p>[[The prompt needs two things: context (the retrieved text) and the question. The same question goes to both branches. ~~ Prompt ko do cheezein chahiye: context (mila text) aur question. Wahi sawaal dono taraf jaata hai.]]</p>
+<pre>def format_docs(docs):
+    return "\n\n".join(d.page_content for d in docs)
+
+chain = ({"context": retriever | format_docs,
+          "question": RunnablePassthrough()}
+         | prompt | llm | StrOutputParser())
+chain.invoke("What is the refund rule?")</pre>
+<p>[[Order matters: the retriever gives Document objects, and format_docs turns them into text, so the retriever comes first. ~~ Kram zaroori hai: retriever Document objects deta hai, format_docs unhe text banata hai, isliye retriever pehle.]]</p>
+{{Q:fix}}
+{{M:chain}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[choosing chunk size and overlap, RAG against fine-tuning, retrieving the top k chunks and repairing a retrieval chain ~~ chunk size aur overlap chunna, RAG banaam fine-tuning, top k chunks lana aur retrieval chain theek karna]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

@@ -1,0 +1,54 @@
+<!-- Own text and examples. -->
+<section id="kmeans">
+<h2>[[K-means and Lloyd’s algorithm ~~ K-means aur Lloyd algorithm]]</h2>
+<p>[[Clustering splits unlabelled points into $k$ groups. K-means asks for the smallest total squared distance of points from the mean of their own group. ~~ Clustering bina label wale points ko $k$ group mein baant ta hai. K-means chahta hai ki points ki apne group ke mean se kul squared doori sabse kam ho.]]</p>
+<div class="key">$$J=\sum_{i=1}^n\|x_i-\mu_{z_i}\|^2$$</div>
+<p>[[Trying all partitions is hopeless, so Lloyd’s algorithm alternates two simple steps. ~~ Saare partitions try karna namumkin, isliye Lloyd algorithm do aasaan step baari baari karta hai.]]</p>
+<ol>
+<li>[[Assign each point to the nearest mean. ~~ Har point ko sabse paas wale mean ko do.]]</li>
+<li>[[Recompute each mean as the average of its points. ~~ Har mean ko uske points ka average banao.]]</li>
+</ol>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[Points 1, 2, 8, 11 with starting means 1 and 2. Assignment: {1} and {2, 8, 11}. New means 1 and 7. Next: {1, 2} and {8, 11}, means 1.5 and 9.5. Nothing changes after that. ~~ Points 1, 2, 8, 11, shuruaati means 1 aur 2. Assignment: {1} aur {2, 8, 11}. Naye means 1 aur 7. Agla: {1, 2} aur {8, 11}, means 1.5 aur 9.5. Iske baad kuch nahi badalta.]]</p></div>
+<div class="demo" id="d-km"><h4>[[Lloyd’s algorithm step by step ~~ Lloyd algorithm step by step]]</h4><p class="hint">[[Choose the starting means on a number line. ~~ Number line par shuruaati means chuno.]]</p><div class="body"></div></div>
+{{Q:lloyd}}
+{{M:lloyd}}
+</section>
+
+<section id="converge">
+<h2>[[Convergence and cluster shape ~~ Convergence aur cluster ki shape]]</h2>
+<p>[[The objective never increases and there are only finitely many partitions, so the algorithm stops. It may stop at a local minimum that is not the best. ~~ Objective kabhi nahi badhta aur partitions gine chune hain, isliye algorithm rukta hai. Par local minimum par ruk sakta hai jo sabse achha nahi.]]</p>
+<p>[[The boundary between two clusters is the perpendicular bisector of their means, so the regions are straight sided Voronoi cells. K-means cannot separate two concentric rings without a kernel. ~~ Do clusters ke beech ki seema unke means ka perpendicular bisector hai, to regions seedhi bhujaon wale Voronoi cells hain. Do concentric rings ko K-means bina kernel alag nahi kar sakta.]]</p>
+{{M:conv}}
+</section>
+
+<section id="init">
+<h2>[[Initialisation and K-means++ ~~ Initialisation aur K-means++]]</h2>
+<p>[[The starting means decide which local minimum you reach. K-means++ spreads them out: pick the first at random, then pick each next one with probability proportional to its squared distance from the nearest mean chosen so far. ~~ Shuruaati means tay karte hain ki kaunsa local minimum milega. K-means++ unhe door door rakhta hai: pehla random, phir har agla point ab tak ke sabse paas wale mean se squared doori ke anupaat mein probability se chuno.]]</p>
+<div class="key">$$P(x)=\frac{D(x)^2}{\sum_{x'}D(x')^2}$$</div>
+<p>[[It is still random, but far points are much more likely to be picked, which usually gives a better result and fewer iterations. ~~ Ye ab bhi random hai, par door ke points ka chance bahut zyada, jisse aam taur par behtar nateeja aur kam iterations.]]</p>
+<div class="ex ana"><h4>[[Comparison: opening shops ~~ Misaal: dukaan kholna]]</h4><p>[[After one shop opens, the next is best placed where people are farthest from any shop, though you still allow some luck. ~~ Ek dukaan ke baad agli wahan achhi jahan log sabse door hon, thoda kismat ko bhi jagah dete hue.]]</p></div>
+<div class="demo" id="d-pp"><h4>[[K-means++ probabilities ~~ K-means++ ki probabilities]]</h4><p class="hint">[[Move the first centre and see who is likely to be next. ~~ Pehla centre hilao aur dekho agla kaun ho sakta hai.]]</p><div class="body"></div></div>
+{{Q:pp}}
+{{M:pp}}
+</section>
+
+<section id="choosek">
+<h2>[[Choosing the number of clusters ~~ Clusters ki sankhya chunna]]</h2>
+<p>[[The objective keeps falling as $k$ grows and reaches 0 when every point is its own cluster. So we add a price for extra clusters, or look for the elbow where the fall slows sharply. ~~ $k$ badhne par objective ghat ta rehta hai aur har point apna cluster ho to 0. Isliye zyada clusters ki keemat jodte hain, ya wo elbow dhoondte hain jahan girna achanak dheema ho.]]</p>
+{{M:choose}}
+</section>
+
+<section id="cheat">
+<h2>[[Cheat sheet ~~ Cheat sheet]]</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>[[Self-check ~~ Khud ko parkho]]</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[the steps of Lloyd’s algorithm (assign, then update means), and K-means++ initialisation. ~~ Lloyd algorithm ke step (assign, phir means update), aur K-means++ initialisation.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">[[Start again with new numbers ~~ Naye numbers se phir shuru]]</button></div>
+</div>
+</section>

@@ -1,0 +1,8 @@
+module.exports=({group,num,mcq,multiq,mc})=>{
+mc('hk','[[Held Karp for TSP on n cities runs in ~~ n cities par Held Karp ka time]]',[['O(n^2 2^n)',1,'Right.'],['O(n!)',0,'That is brute force.'],['O(n^3)',0,'No polynomial algorithm is known.'],['O(2^n) space only and linear time',0,'No.']],'[[States times transitions. ~~ States guna transitions.]]','[[n 2^n states, n each. ~~ n 2^n states, har ek n.]]');
+group('[[Exact ~~ Exact]]');
+num('Tours','ie',[[5],[6],[8]],n=>{let f=1;for(let i=2;i<n;i++)f*=i;return{q:`[[How many distinct tours does a symmetric TSP on ${n} cities have? ~~ ${n} cities ke symmetric TSP mein kitne alag tours?]]`,a:f/2,w:[[f,'[[A tour and its reverse are the same. ~~ Tour aur ulta ek hi.]]']],h:'(n−1)!/2',s:`${f/2}`}});
+num('Max cut guarantee','local',[[10],[24],[50]],m=>({q:`[[A graph has ${m} edges. Local search for max cut ends with at least how many cut edges? ~~ ${m} edges. Max cut local search ant mein kam se kam kitne cut edges?]]`,a:m/2,w:[[m,'[[Only half is guaranteed. ~~ Sirf aadha pakka.]]']],h:'m / 2',s:`${m/2}`}));
+num('IE terms','ie',[[3],[5],[10]],k=>({q:`[[Inclusion exclusion over ${k} properties has how many terms, counting the empty one? ~~ ${k} properties par inclusion exclusion mein kitne terms (khaali samet)?]]`,a:2**k,w:[[k,'[[One term per subset. ~~ Har subset ka ek term.]]']],h:'2^k',s:`${2**k}`}));
+mcq('Prune','bnb','[[When maximising, a branch with upper bound 40 and best found 45 is ~~ Maximise: branch upper bound 40, best 45. Ye]]',[['pruned',1,'Right.'],['explored first',0,'It cannot beat 45.'],['the new best',0,'No.'],['infeasible by definition',0,'It may be feasible but useless.']],'[[Can it beat 45? ~~ 45 se aage ja sakti?]]','[[No, so cut it. ~~ Nahi, kaato.]]');
+};

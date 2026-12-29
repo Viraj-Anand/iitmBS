@@ -1,0 +1,52 @@
+<section id="rules">
+<h2>Sum and product rules</h2>
+<p>[[Independent choices in sequence multiply; separate cases that cannot both happen add. If every object is counted the same number of times, divide. ~~ Ek ke baad ek chunaav guna hote hain; alag cases jo saath nahi ho sakte jud-te hain. Har cheez barabar baar gini ho to bhaag do.]]</p>
+{{M:rules}}
+</section>
+
+<section id="perm">
+<h2>Permutations</h2>
+<div class="key">$$P(n,k)=\frac{n!}{(n-k)!},\qquad\text{words with repeats: }\frac{n!}{n_1!\,n_2!\cdots}$$</div>
+<p>[[Order matters. For the letters of a word divide by the factorials of the repeated letters. ~~ Kram maayne rakhta. Shabd ke akshar mein dohraaye akshar ke factorial se bhaag.]]</p>
+{{M:perm}}
+{{Q:perm}}
+</section>
+
+<section id="binom">
+<h2>Binomial coefficients</h2>
+<div class="key">$$\binom nk=\frac{n!}{k!(n-k)!},\quad\binom nk=\binom{n-1}{k-1}+\binom{n-1}{k},\quad(x+y)^n=\sum_k\binom nkx^ky^{n-k}$$</div>
+<p>[[It counts k element subsets. Pascal's rule splits them by whether a chosen element is in. Putting x = y = 1 shows the row sums to $2^n$. A combinatorial proof counts one set in two ways. ~~ Ye k element wale subsets ginta hai. Pascal rule ek element andar hai ya nahi se baantta. x = y = 1 se row ka jod $2^n$. Combinatorial proof ek hi set do tarah ginta hai.]]</p>
+<div class="ex ana"><h4>[[Comparison: picking a team ~~ Misaal: team chunna]]</h4><p>[[Choosing who plays is the same as choosing who sits out. ~~ Kaun khelega chunna aur kaun baithega chunna ek hi baat.]]</p></div>
+<div class="demo" id="d-pascal"><h4>[[Grow Pascal's triangle ~~ Pascal triangle badhao]]</h4><div class="body"></div></div>
+{{M:binom}}
+{{Q:binom}}
+</section>
+
+<section id="paths">
+<h2>Lattice paths</h2>
+<p>[[Paths from (0,0) to (m,n) using unit steps right and up: choose which of the m+n steps go up, $\binom{m+n}{n}$. To force a point, multiply the counts of the two legs; to avoid it, subtract from the total. ~~ (0,0) se (m,n) tak daayein aur upar ke unit steps wale paths: m+n steps mein upar wale chuno, $\binom{m+n}{n}$. Kisi point se guzarna ho to dono hisson ki ginti guna; bachna ho to kul se ghatao.]]</p>
+<div class="demo" id="d-paths"><h4>[[Count lattice paths ~~ Lattice paths gino]]</h4><div class="body"></div></div>
+{{M:paths}}
+{{Q:paths}}
+</section>
+
+<section id="sampling">
+<h2>Random sampling</h2>
+<p>[[If all outcomes are equally likely, probability is favourable count over total count. Sampling k without replacement gives $\binom nk$ equally likely sets; with replacement, $n^k$ sequences. ~~ Saare outcomes barabar sambhav hon to probability = anukool ginti bataa kul. Bina replacement k chunne par $\binom nk$ barabar sambhav sets; replacement ke saath $n^k$ sequences.]]</p>
+{{M:sampling}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[counting arguments, lattice paths through a point and identities proved by counting twice ~~ ginti ke tark, point se guzarne wale lattice paths aur do tarah gin kar identity]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

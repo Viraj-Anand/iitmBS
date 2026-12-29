@@ -1,0 +1,6 @@
+module.exports={
+ name:"Business Data Management",key:"ms2001",langs:true,lib:["hero.js"],
+ desc:"Interactive week by week notes on Business Data Management in English and Hinglish: demand and supply, elasticity, market sizing, pivot tables, Pareto, inventory, ratios, OEE, HR, fintech and A/B testing.",
+ intro:"[[Short notes on how businesses work and what their data says, with something to try and questions that explain your mistake. ~~ Business kaise chalta hai aur uska data kya kehta hai, iske chhote notes: kuch khud karke dekhne ko, aur sawaal jo galti samjhate hain.]]",
+ links:[["Try it","#problems"],["Weeks","#chapters"],["PYQs","../../practice/?code=MS2001&exam=weekwise"]],
+ problems:[["[[Buy until the next unit is not worth it ~~ Tab tak khareedo jab tak agli unit keemat ke layak ho]]","week-1:d-mu"],["[[Does a price cut raise revenue? ~~ Price ghatane se revenue badhta hai?]]","week-3:d-elas"],["[[Find the vital few with Pareto ~~ Pareto se zaroori thode dhoondo]]","week-5:d-pareto"],["[[Test a company’s liquidity ~~ Company ki liquidity jaancho]]","week-7:d-ratio"],["[[Break down OEE ~~ OEE ko todke dekho]]","week-8:d-oee"],["[[Read an A/B test ~~ A/B test padho]]","week-11:d-ab"]]};

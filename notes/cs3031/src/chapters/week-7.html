@@ -1,0 +1,40 @@
+<!-- Own text and examples. -->
+<section id="dlatch">
+<h2>[[Latches, D flip-flops and clocks ~~ Latches, D flip-flops aur clock]]</h2>
+<p>[[This is the most asked topic of the week. A <b>combinational</b> circuit depends only on its present inputs. A <b>sequential</b> circuit has <b>feedback</b>, so it remembers. A gated <b>D latch</b> is <b>level sensitive</b>: while write enable is 1, Q follows D; while it is 0, Q holds. A <b>positive edge triggered D flip-flop</b> copies D only at the instant the clock rises from 0 to 1. ~~ Ye is week ka sabse zyada poochha jaane wala topic hai. <b>Combinational</b> circuit sirf abhi ke inputs par nirbhar hai. <b>Sequential</b> circuit mein <b>feedback</b> hota hai, isliye wo yaad rakhta hai. Gated <b>D latch</b> <b>level sensitive</b> hai: write enable 1 rehne tak Q, D ko follow karta hai; 0 par Q ruka rehta hai. <b>Positive edge triggered D flip-flop</b> sirf clock ke 0 se 1 hone ke pal D copy karta hai.]]</p>
+<div class="ex ana"><h4>[[A camera and a window ~~ Camera aur khidki]]</h4><p>[[A latch is an open window: you see every change while it is open. A flip-flop is a camera: it keeps only what was there at the click. ~~ Latch khuli khidki hai: khuli rehne tak har badlaav dikhta hai. Flip-flop camera hai: click ke pal jo tha wahi rakhta hai.]]</p></div>
+<p>[[To read a timing diagram of an edge triggered flip-flop, mark the rising edges and look at D only there. For a latch, look at every moment when enable is high. ~~ Edge triggered flip-flop ka timing diagram padhne ke liye rising edges mark karo aur D sirf wahin dekho. Latch ke liye enable high ke har pal ko dekho.]]</p>
+<div class="demo" id="d-latch"><h4>[[Latch against flip-flop ~~ Latch banaam flip-flop]]</h4><p class="hint">[[Move through time and compare the two outputs. ~~ Time mein aage badho aur dono outputs compare karo.]]</p><div class="body"></div></div>
+{{Q:edge}}
+{{M:dff}}
+</section>
+
+<section id="sr">
+<h2>[[The SR latch ~~ SR latch]]</h2>
+<p>[[Two cross coupled <b>NOR</b> gates make an <b>SR latch</b>: S = 1 sets Q to 1, R = 1 resets it, both 0 holds, and both 1 is not allowed. With <b>NAND</b> gates the inputs are active low: 0 does the setting, and both 0 is not allowed. A gated D latch is an SR latch fed with D and its complement, so the bad case can never happen. ~~ Do cross coupled <b>NOR</b> gates <b>SR latch</b> banate hain: S = 1 se Q 1, R = 1 se reset, dono 0 par hold, aur dono 1 mana. <b>NAND</b> gates mein inputs active low hain: 0 kaam karta hai, aur dono 0 mana. Gated D latch ek SR latch hai jise D aur uska complement milta hai, to kharab case ho hi nahi sakta.]]</p>
+<div class="demo" id="d-sr"><h4>[[Set and reset ~~ Set aur reset]]</h4><p class="hint">[[This is a NOR latch. ~~ Ye NOR latch hai.]]</p><div class="body"></div></div>
+{{M:sr}}
+</section>
+
+<section id="jk">
+<h2>[[The JK flip-flop ~~ JK flip-flop]]</h2>
+<p>[[The <b>JK flip-flop</b> allows all four inputs: JK = 00 hold, 01 reset, 10 set, 11 <b>toggle</b>. Its next state is $Q^{+} = J\overline{Q} + \overline{K}Q$. In circuits, J or K is often wired from Q or $\overline{Q}$ through a gate: first work out J and K from the present Q, then apply the table. ~~ <b>JK flip-flop</b> chaaron inputs allow karta hai: JK = 00 hold, 01 reset, 10 set, 11 <b>toggle</b>. Next state $Q^{+} = J\overline{Q} + \overline{K}Q$. Circuits mein J ya K aksar Q ya $\overline{Q}$ se gate hokar aata hai: pehle abhi ke Q se J aur K nikaalo, phir table lagao.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua sawaal]]</h4><p>[[J = 1 fixed and K = Q. From Q = 0: K = 0, so set to 1. From Q = 1: K = 1, so JK = 11 toggles to 0. The output alternates 1, 0, 1, 0. ~~ J = 1 aur K = Q. Q = 0 se: K = 0, to set 1. Q = 1 se: K = 1, JK = 11 toggle 0. Output 1, 0, 1, 0.]]</p></div>
+{{Q:toggle}}
+{{M:jk}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[timing of a D latch against an edge triggered D flip-flop, what each JK input pair does, and how sequential circuits differ from combinational ones. ~~ D latch aur edge triggered D flip-flop ki timing, har JK input pair kya karta hai, aur sequential aur combinational circuit ka farak.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

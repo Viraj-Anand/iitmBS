@@ -1,0 +1,50 @@
+<!-- Own text and examples. -->
+<section id="recursion">
+<h2>[[Recursion ~~ Recursion]]</h2>
+<p>[[Recursion is the most asked topic of this week. A recursive function calls itself on a smaller input. It needs a <b>base case</b> that returns without another call, and each call must move towards it. Without this the stack fills up and the program crashes (stack overflow). ~~ Recursion is week ka sabse zyada poochha jaane wala topic hai. Recursive function chhote input par khud ko call karta hai. Use ek <b>base case</b> chahiye jo bina call ke lautta hai, aur har call use uske paas le jaaye. Warna stack bhar jaata hai aur program crash (stack overflow).]]</p>
+<p>[[To trace one, write the calls going down, stop at the base case, then fill the answers coming back up. Work placed <b>before</b> the recursive call happens on the way down; work placed <b>after</b> it happens on the way up, in reverse order. ~~ Trace karne ke liye neeche jaati calls likho, base case par ruko, phir upar lautte hue jawab bharo. Recursive call se <b>pehle</b> ka kaam neeche jaate hue hota hai; <b>baad</b> ka kaam upar lautte hue, ulte kram mein.]]</p>
+<div class="ex ana"><h4>[[A queue of questions ~~ Sawaalon ki line]]</h4><p>[[You ask the person ahead of you "what is your position?", and that person asks the next. The first one answers 1, and each person adds one while passing the answer back. ~~ Tum aage wale se poochhte ho "tumhara number kya hai?", wo aage poochhta hai. Sabse aage wala 1 kehta hai, aur har koi jawab lautate hue ek jodta hai.]]</p></div>
+<div class="demo" id="d-rec"><h4>[[Watch the stack grow and shrink ~~ Stack ko badhte-ghatte dekho]]</h4><p class="hint">[[Note what is printed before and after the call. ~~ Dhyan do call se pehle aur baad mein kya chhapta hai.]]</p><div class="body"></div></div>
+{{Q:base}}
+{{M:rec}}
+</section>
+
+<section id="pass">
+<h2>[[Passing arguments by value ~~ Value se argument pass karna]]</h2>
+<p>[[C always passes <b>copies</b>. A function that changes its plain <code>int</code> parameter does not change the variable of the caller. A swap written with plain ints does nothing outside; week 6 fixes it with pointers. Arguments are evaluated before the function starts, so in <code>f(g(x))</code> g runs first. ~~ C hamesha <b>copies</b> pass karta hai. Saada <code>int</code> parameter badalne se caller ka variable nahi badalta. Saade int wala swap bahar kuch nahi karta; week 6 ise pointer se theek karta hai. Arguments function shuru hone se pehle evaluate hote hain, isliye <code>f(g(x))</code> mein pehle g chalta hai.]]</p>
+<div class="demo" id="d-copy"><h4>[[The swap that does not swap ~~ Swap jo swap nahi karta]]</h4><p class="hint">[[Follow the two sets of variables. ~~ Variables ke do sets par nazar rakho.]]</p><div class="body"></div></div>
+{{Q:swapv}}
+{{M:value}}
+</section>
+
+<section id="scope">
+<h2>[[Scope and static ~~ Scope aur static]]</h2>
+<p>[[A variable declared inside a block <code>{ }</code> is <b>local</b> to it. An inner variable with the same name <b>hides</b> the outer one until the block ends. A <b>global</b> is declared outside all functions and starts at 0. ~~ Block <code>{ }</code> ke andar bana variable us block ka <b>local</b> hai. Usi naam ka andar wala variable block khatam hone tak bahar wale ko <b>chhupa</b> deta hai. <b>Global</b> saare functions ke bahar banta hai aur 0 se shuru hota hai.]]</p>
+<p>[[A <code>static</code> local is created only once, keeps its value between calls and starts at 0 if you give no value. An ordinary (automatic) local starts with an unpredictable value. The storage class keywords are <code>auto</code>, <code>register</code>, <code>static</code> and <code>extern</code>. ~~ <code>static</code> local sirf ek baar banta hai, calls ke beech value yaad rakhta hai aur value na do to 0 se shuru hota hai. Saade (automatic) local mein anjaan kachra value hoti hai. Storage class keywords: <code>auto</code>, <code>register</code>, <code>static</code>, <code>extern</code>.]]</p>
+<pre class="c"><code>int next(void) {
+    static int n;     // set to 0 once
+    return ++n;       // 1, 2, 3, ... on successive calls
+}</code></pre>
+{{Q:stat}}
+{{M:scope}}
+</section>
+
+<section id="declare">
+<h2>[[Declaring and defining ~~ Declare aur define]]</h2>
+<p>[[A <b>declaration</b> (prototype) such as <code>int area(int w, int h);</code> tells the compiler the name, return type and parameter types. A <b>definition</b> also has the body. Declare before use when the definition comes later. A <code>void</code> function returns no value, but may use <code>return;</code> to leave early. ~~ <b>Declaration</b> (prototype) jaise <code>int area(int w, int h);</code> compiler ko naam, return type aur parameter types batata hai. <b>Definition</b> mein body bhi hoti hai. Definition baad mein ho to use se pehle declare karo. <code>void</code> function koi value nahi lautata, par <code>return;</code> se jaldi bahar aa sakta hai.]]</p>
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[tracing recursive functions, what changes after a call by value, and static or shadowed variables. ~~ recursive functions trace karna, call by value ke baad kya badalta hai, aur static ya chhupe variables.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

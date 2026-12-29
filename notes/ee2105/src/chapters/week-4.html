@@ -1,0 +1,40 @@
+<!-- Own text and examples. -->
+<section id="dcac">
+<h2>[[DC and AC tests ~~ DC aur AC test]]</h2>
+<p>[[DC tests measure offset, leakage, supply current and output levels. AC tests measure gain, bandwidth and slew rate. Test limits are set inside the data sheet limits (a guard band) to allow for tester error. ~~ DC test offset, leakage, supply current, output level naapte. AC test gain, bandwidth, slew rate. Test limit data sheet limit ke andar (guard band) tester error ke liye.]]</p>
+<div class="ex ana"><h4>[[Comparison: Marking with a margin ~~ Misaal: Margin ke saath marking]]</h4><p>[[Pass only if clearly above the line, since the ruler itself may be slightly off. ~~ Saaf upar ho tabhi pass, kyunki scale khud thoda galat ho sakti.]]</p></div>
+<div class="demo" id="d-guard"><h4>[[Guard banding ~~ Guard band]]</h4><p class="hint">[[Move the guard and watch good parts rejected and bad ones passed. ~~ Guard badlo, achhe reject aur kharab pass dekho.]]</p><div class="body"></div></div>
+{{M:dcac}}
+</section>
+<section id="distortion">
+<h2>[[Distortion and noise ~~ Distortion aur noise]]</h2>
+<p>[[THD compares harmonic power with the fundamental. SNR compares signal with noise. SINAD includes both. In decibels, voltage ratios use 20 log10. ~~ THD harmonics ko fundamental se compare karta. SNR signal vs noise. SINAD dono. dB mein voltage ratio 20 log10.]]</p>
+<div class="key">$$THD=\frac{\sqrt{V_2^2+V_3^2+\cdots}}{V_1},\qquad dB=20\log_{10}\frac{V}{V_{ref}}$$</div>
+{{Q:db}}
+{{M:distortion}}
+</section>
+<section id="adc">
+<h2>[[Testing ADCs and DACs ~~ ADC aur DAC test]]</h2>
+<p>[[For N bits the step is the full scale over 2 to the N. Static tests: offset, gain error, DNL (step width error) and INL (deviation from the ideal line). A DNL of -1 LSB means a missing code. Dynamic tests use a sine wave and an FFT: ENOB = (SINAD - 1.76)/6.02. ~~ N bit mein step = full scale / 2^N. Static: offset, gain error, DNL, INL. DNL -1 LSB matlab missing code. Dynamic: sine aur FFT, ENOB = (SINAD - 1.76)/6.02.]]</p>
+<div class="demo" id="d-dnl"><h4>[[Read DNL ~~ DNL padho]]</h4><p class="hint">[[Set the width of one code. ~~ Ek code ki chaudai badlo.]]</p><div class="body"></div></div>
+{{Q:dnl}}
+{{M:adc}}
+</section>
+<section id="rfate">
+<h2>[[RF circuits and automated test ~~ RF aur automated test]]</h2>
+<p>[[RF tests measure gain, noise figure, output power and linearity with matched impedance, usually 50 ohms. Automatic test equipment (ATE) sources signals, measures and bins parts by software; test time is money. ~~ RF test gain, noise figure, power, linearity, matched impedance (50 ohm). ATE signal deta, naapta, software se parts baant-ta; test time paisa hai.]]</p>
+{{M:rfate}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[No past papers; the questions follow the syllabus: LSB size, ideal SNR, ENOB, decibels and DNL. ~~ Purane paper nahi; LSB, ideal SNR, ENOB, dB aur DNL par sawaal.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

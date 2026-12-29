@@ -1,0 +1,48 @@
+<section id="storage">
+<h2>[[Storage hierarchy and files ~~ Storage hierarchy aur files]]</h2>
+<p>[[From fast and small to slow and large: cache, main memory, flash, magnetic disk, optical disk, tape. The first two are volatile. A database lives on disk or flash and works on copies in memory. ~~ Tez-chhote se dheeme-bade tak: cache, main memory, flash, magnetic disk, optical, tape. Pehle do volatile hain. Database disk ya flash par rehta hai aur memory mein copy par kaam karta hai.]]</p>
+<p>[[Records are kept in blocks. Fixed length records are easy to find, variable length ones use a <b>slotted page</b>: a header lists where each record starts. A file can be a heap (any place), sequential (sorted by a key) or hashed. ~~ Records blocks mein hote hain. Fixed length records dhoondna aasaan, variable length ke liye <b>slotted page</b>: header batata hai har record kahan hai. File heap (kahin bhi), sequential (key se sorted) ya hashed ho sakti hai.]]</p>
+{{M:storage}}
+{{Q:storage}}
+</section>
+
+<section id="disk">
+<h2>[[Disk access time and capacity ~~ Disk access time aur capacity]]</h2>
+<p>[[Capacity = platters × surfaces × tracks × sectors × bytes. Time to read = seek (move the arm) + rotational latency (wait for the sector, on average half a turn) + transfer. At r revolutions per minute one turn takes 60000 / r milliseconds. ~~ Capacity = platters × surfaces × tracks × sectors × bytes. Padhne ka time = seek (arm hilana) + rotational latency (sector ka intezaar, average aadha chakkar) + transfer. r rpm par ek chakkar 60000 / r ms.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Example]]</h4><p>[[6000 rpm gives a 10 ms turn, so the average latency is 5 ms. With seek 4 ms and 1 ms of transfer the access takes 10 ms. If the blocks are scattered, seek and latency are paid for each block again. ~~ 6000 rpm par ek chakkar 10 ms, average latency 5 ms. Seek 4 ms aur transfer 1 ms ho to kul 10 ms. Blocks bikhre hon to har block par seek aur latency dobara.]]</p></div>
+<div class="demo" id="d-disk"><h4>[[Time one read ~~ Ek read ka time]]</h4><div class="body"></div></div>
+{{M:disk}}
+{{Q:latency}}
+</section>
+
+<section id="buffer">
+<h2>[[The buffer and replacement ~~ Buffer aur replacement]]</h2>
+<p>[[The buffer holds copies of blocks in memory. If a block is there it is a <b>hit</b>. If not and the buffer is full, one block must leave. <b>LRU</b> throws out the one used longest ago, <b>MRU</b> the one used most recently (good for a repeated scan), <b>FIFO</b> the one that came in first. ~~ Buffer memory mein blocks ki copy rakhta hai. Block mil jaaye to <b>hit</b>. Na mile aur buffer bhara ho to ek nikalna padta hai. <b>LRU</b> sabse purana use hua, <b>MRU</b> abhi-abhi use hua (baar-baar scan mein accha), <b>FIFO</b> sabse pehle aaya.]]</p>
+<div class="demo" id="d-lru"><h4>[[Run the buffer ~~ Buffer chalao]]</h4><div class="body"></div></div>
+{{M:replace}}
+{{Q:lru}}
+</section>
+
+<section id="trees">
+<h2>[[Data structures and binary search trees ~~ Data structures aur binary search trees]]</h2>
+<p>[[Arrays give any element at once but insertion shifts others. Linked lists insert cheaply but must be walked. Stacks and queues restrict where you add and remove. Binary search needs sorted data with direct access and takes O(log n). ~~ Array mein koi bhi element turant, par insert mein baaki khisakte hain. Linked list mein insert sasta, par chalkar jaana padta hai. Stack aur queue jodne-nikalne ki jagah baandhte hain. Binary search sorted aur direct access data par O(log n).]]</p>
+<p>[[In a <b>binary search tree</b> smaller keys go left and larger go right. The shape depends on insertion order. Height counts edges on the longest path from the root. Sorted input gives a chain. ~~ <b>Binary search tree</b> mein chhoti key baayein, badi daayein. Shape insert karne ke kram par depend karta hai. Height root se sabse lambe raaste ke edges. Sorted input se chain banti hai.]]</p>
+<div class="demo" id="d-bst"><h4>[[Insert and measure ~~ Insert karo aur naapo]]</h4><div class="body"></div></div>
+{{M:bst}}
+{{Q:probe}}
+<p class="pyq"><a href="../../../practice/session/?paper=week-cs2001-8">[[Practise the past questions of week 8 ~~ Week 8 ke past questions karo]]</a></p>
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: disk capacity and access time sums, the height of a binary search tree, and LRU page replacement. ~~ Aksar poocha jaata hai: disk capacity aur access time ke sawaal, BST ki height, aur LRU replacement.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

@@ -1,0 +1,47 @@
+<!-- Own text and examples. -->
+<section id="sampling">
+<h2>[[Sampling a signal ~~ Signal ko sample karna]]</h2>
+<p>[[A microphone gives a continuous voltage. Sampling reads it at equal time gaps, so many times per second. A band limited signal can be rebuilt exactly only if the sampling rate is at least twice its highest frequency. ~~ Microphone lagataar voltage deta hai. Sampling barabar samay par use padhta hai. Band limited signal poori tarah tabhi wapas banta hai jab sampling rate uski sabse badi frequency ka kam se kam dugna ho.]]</p>
+<div class="key">$$f_s\ge 2f_{max},\qquad \text{samples in a frame}=f_s\times \text{duration}$$</div>
+<p>[[At 16000 samples per second the anti aliasing low pass filter must cut off at 8000 Hz or below, and it is applied before sampling. A 10 ms frame holds 16000 times 0.010, that is 160 samples. ~~ 16000 samples per second par anti aliasing low pass filter ka cut off 8000 Hz ya kam hona chahiye, aur ye sampling se pehle lagta hai. 10 ms frame mein 16000 guna 0.010 yani 160 samples.]]</p>
+<div class="ex ana"><h4>[[Comparison: photos of a fan ~~ Misaal: pankhe ki photo]]</h4><p>[[Photograph a spinning fan too slowly and it seems to turn backwards. A tone above half the sampling rate likewise shows up as a false lower tone. This is aliasing. ~~ Ghoomte pankhe ki photo dheere dheere lo to woh ulta ghoomta lagta hai. Aadhi sampling rate se upar ki tone bhi jhoothi neechi tone ban kar dikhti hai. Yahi aliasing hai.]]</p></div>
+<div class="demo" id="d-alias"><h4>[[Watch a tone alias ~~ Tone ko alias hote dekho]]</h4><p class="hint">[[Raise the tone above half the sampling rate. ~~ Tone ko aadhi sampling rate se upar le jao.]]</p><div class="body"></div></div>
+{{Q:alias}}
+{{M:nyq}}
+</section>
+<section id="fourier">
+<h2>[[Fourier analysis and frames ~~ Fourier analysis aur frames]]</h2>
+<p>[[Fourier analysis writes a signal as a sum of sinusoids. A periodic signal with period T needs only the harmonics of 1/T (Fourier series). A general finite frame is handled by the discrete Fourier transform, computed fast by the FFT. ~~ Fourier analysis signal ko sinusoids ke jod ki tarah likhta hai. Period T wale periodic signal ko sirf 1/T ke harmonics chahiye (Fourier series). Aam chhote frame ke liye discrete Fourier transform, jise FFT tez nikalta hai.]]</p>
+<div class="key">$$X[k]=\sum_{n=0}^{N-1}x[n]\,e^{-j2\pi kn/N},\qquad \Delta f=f_s/N$$</div>
+<p>[[Speech is not stationary: its spectrum keeps changing. Over 20 to 30 ms the mouth hardly moves, so speech is treated as quasi stationary and analysed frame by frame. This is the short time Fourier transform (STFT), and its picture over time is the spectrogram. ~~ Speech stationary nahi: spectrum badalta rehta hai. 20 se 30 ms mein muh mushkil se hilta hai, isliye ise quasi stationary maankar frame by frame dekhte hain. Yahi short time Fourier transform (STFT) hai, aur samay ke saath uski tasveer spectrogram.]]</p>
+<p>[[A short window locates events sharply in time but blurs frequency (poor frequency resolution). A long window does the opposite. ~~ Chhoti window samay mein saaf, frequency mein dhundhli (frequency resolution kharab). Lambi window ulta.]]</p>
+{{M:stft}}
+</section>
+<section id="systems">
+<h2>[[Linear and time invariant systems ~~ Linear aur time invariant system]]</h2>
+<p>[[A system is linear if the response to a x1 + b x2 is a times the response to x1 plus b times the response to x2. It is time invariant if delaying the input only delays the output by the same amount. Test both separately. ~~ System linear hai agar a x1 + b x2 ka jawab a guna x1 ka jawab jod b guna x2 ka jawab ho. Time invariant hai agar input deri se do to output utni hi deri se aaye. Dono alag alag jaancho.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya udaharan]]</h4><p>[[y[n] = n x[n] is linear (the factor n does not touch the scaling of x) but not time invariant (delaying x gives n x[n−d], not (n−d) x[n−d]). y[n] = x[n] squared is time invariant but not linear (doubling x gives four times y). y[n] = x[n] − 0.97 x[n−1], the pre emphasis filter, is both. ~~ y[n] = n x[n] linear hai (factor n scaling nahi bigadta) par time invariant nahi (x ko deri do to n x[n−d] aata hai, (n−d) x[n−d] nahi). y[n] = x[n] ka square time invariant par linear nahi (x dugna to y chaar guna). y[n] = x[n] − 0.97 x[n−1], pre emphasis filter, dono hai.]]</p></div>
+<p>[[An LTI system is fully described by its impulse response h, and its output is the convolution of x with h. ~~ LTI system uske impulse response h se poori tarah tay hota hai, aur output x aur h ka convolution.]]</p>
+<div class="demo" id="d-lti"><h4>[[Which property fails? ~~ Kaunsi property toot-ti hai?]]</h4><p class="hint">[[Classify each system. ~~ Har system ko pehchano.]]</p><div class="body"></div></div>
+{{M:lti}}
+</section>
+<section id="production">
+<h2>[[How speech is produced and heard ~~ Speech kaise banti aur sunti hai]]</h2>
+<p>[[Air from the lungs passes the vocal folds. If they vibrate the sound is voiced and nearly periodic, with a fundamental frequency (pitch) F0. If they stay open and air hisses through a narrow gap the sound is unvoiced and aperiodic. ~~ Phephdon ki hawa vocal folds se guzarti hai. Woh kaanpein to awaaz voiced aur lagbhag periodic, fundamental frequency (pitch) F0 ke saath. Khule rahein aur hawa tang jagah se phuskare to unvoiced aur aperiodic.]]</p>
+<p>[[The throat, mouth and nose form a filter whose resonances are the formants. This is the source filter model. Nasals such as /m/ and /n/ let air out through the nose; stops such as /p/ block and release it; fricatives such as /s/ create friction. ~~ Gala, muh aur naak ek filter banate hain jiske resonance formants hain. Yahi source filter model. /m/, /n/ jaise nasals hawa naak se nikalte hain; /p/ jaise stops rok kar chhodte hain; /s/ jaise fricatives ragad banate hain.]]</p>
+<p>[[In the ear the basilar membrane in the cochlea works as a frequency analyser: different places along it respond to different frequencies, with finer resolution at low frequencies. ~~ Kaan mein cochlea ki basilar membrane frequency analyser ki tarah kaam karti hai: alag jagah alag frequency par jawab deti hai, neeche frequencies par zyada baareek.]]</p>
+{{M:src}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: sampling rate and anti aliasing cut off, samples in a frame, why speech is analysed in short frames, linearity and time invariance. ~~ Zyada poocha jata hai: sampling rate aur anti aliasing cut off, frame ke samples, chhote frames kyun, linearity aur time invariance.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

@@ -1,0 +1,45 @@
+<section id="tests">
+<h2>Vertical and horizontal line tests</h2>
+<p>[[Vertical line test: a graph is a function only if no vertical line meets it twice. Horizontal line test: a function is one-one only if no horizontal line meets it twice. ~~ Vertical line test: graph tabhi function hai jab koi vertical line use do baar na kaate. Horizontal line test: function tabhi one-one hai jab koi horizontal line do baar na kaate.]]</p>
+<div class="ex ana"><h4>[[Comparison: roll numbers ~~ Misaal: roll number]]</h4><p>[[A student with two roll numbers breaks the rule "one input, one output". Two students sharing a roll number breaks "one-one". ~~ Ek student ke do roll number hon to "ek input, ek output" tootta hai. Do students ka ek roll number ho to "one-one" tootta hai.]]</p></div>
+{{M:tests}}
+</section>
+<section id="compose">
+<h2>Composite functions and their domains</h2>
+<p>[[$(f\circ g)(x)=f(g(x))$: $g$ works first, then $f$. In general $f\circ g$ and $g\circ f$ are different. ~~ $(f\circ g)(x)=f(g(x))$: pehle $g$, phir $f$. Aam taur par $f\circ g$ aur $g\circ f$ alag hote hain.]]</p>
+<p>[[The domain has two conditions: $x$ must be allowed in $g$, and the value $g(x)$ must be allowed in $f$. Check both, before simplifying. ~~ Domain ki do shartein hain: $x$, $g$ mein allowed ho, aur $g(x)$ ki value $f$ mein allowed ho. Simplify karne se pehle dono check karo.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[$f(x)=\sqrt x$, $g(x)=2x-6$. Then $f(g(x))=\sqrt{2x-6}$ needs $x\ge3$. But $g(f(x))=2\sqrt x-6$ needs only $x\ge0$. ~~ $f(x)=\sqrt x$, $g(x)=2x-6$. $f(g(x))=\sqrt{2x-6}$ ke liye $x\ge3$ chahiye. Par $g(f(x))=2\sqrt x-6$ ke liye bas $x\ge0$.]]</p></div>
+<div class="demo" id="d-comp"><h4>[[Two machines in a row ~~ Do machine ek ke baad ek]]</h4><p class="hint">[[Choose two functions and an input. Compare f after g with g after f. ~~ Do functions aur ek input chuno. f-after-g aur g-after-f milao.]]</p><div class="body"></div></div>
+{{Q:comp}}
+{{M:compose}}
+</section>
+<section id="inverse">
+<h2>Inverse functions</h2>
+<p>[[$f^{-1}$ undoes $f$: $f^{-1}(f(x))=x$. It exists only when $f$ is one-one onto its range. Its domain is the range of $f$. To find it, write $y=f(x)$, solve for $x$, then rename. ~~ $f^{-1}$, $f$ ko ulta karta hai: $f^{-1}(f(x))=x$. Ye tabhi hota hai jab $f$ apni range par one-one ho. Iska domain $f$ ki range hai. Nikaalne ke liye $y=f(x)$ likho, $x$ ke liye solve karo, phir naam badlo.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[$y=(2x+3)/(x-1)$. Then $yx-y=2x+3$, so $x(y-2)=y+3$ and $f^{-1}(x)=(x+3)/(x-2)$. ~~ $y=(2x+3)/(x-1)$. $yx-y=2x+3$, to $x(y-2)=y+3$, aur $f^{-1}(x)=(x+3)/(x-2)$.]]</p></div>
+<p>[[The graphs of $f$ and $f^{-1}$ are mirror images in the line $y=x$. Note that $f^{-1}(x)$ is not $1/f(x)$. ~~ $f$ aur $f^{-1}$ ke graphs line $y=x$ mein ek doosre ki parchhaayi hain. Dhyaan rahe, $f^{-1}(x)$, $1/f(x)$ nahi hai.]]</p>
+<div class="demo" id="d-inv"><h4>[[Mirror in the line y = x ~~ Line y = x mein parchhaayi]]</h4><p class="hint">[[Move the point on the curve and watch its mirror point on the inverse. ~~ Curve par point hilao aur inverse par uski parchhaayi dekho.]]</p><div class="body"></div></div>
+{{Q:inv}}
+{{M:inverse}}
+</section>
+<section id="exponential">
+<h2>Exponential functions</h2>
+<p>[[$f(x)=a^x$ with $a\gt0$, $a\ne1$. The domain is all real numbers, the range only positive numbers, and the graph passes through $(0,1)$. It grows when $a\gt1$ and decays when $a\lt1$. It never touches the x-axis. ~~ $f(x)=a^x$, jahan $a\gt0$, $a\ne1$. Domain saare real, range sirf positive, aur graph $(0,1)$ se guzarta hai. $a\gt1$ par badhta, $a\lt1$ par ghatta. x-axis ko kabhi nahi chhoota.]]</p>
+<div class="key">$$a^{m}a^{n}=a^{m+n},\qquad (a^m)^n=a^{mn},\qquad N(t)=N_0\,b^{t}$$</div>
+<p>[[An equation such as $e^{2x}-5e^x+6=0$ is a quadratic in $u=e^x$: $(u-2)(u-3)=0$, so $x=\ln2$ or $\ln3$. A negative $u$ gives no solution. ~~ $e^{2x}-5e^x+6=0$ jaisi equation $u=e^x$ mein quadratic hai: $(u-2)(u-3)=0$, to $x=\ln2$ ya $\ln3$. Negative $u$ se koi solution nahi.]]</p>
+{{Q:expo}}
+{{M:expo}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[composite functions and their domains; then inverse functions; exponential growth appears now and then. ~~ composite functions aur unke domain; phir inverse functions; exponential growth kabhi-kabhi.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

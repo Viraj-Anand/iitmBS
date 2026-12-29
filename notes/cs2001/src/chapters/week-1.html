@@ -1,0 +1,49 @@
+<section id="why">
+<h2>[[Why a database system ~~ Database system kyun]]</h2>
+<p>[[A database is a collection of related data. A database management system, DBMS, is the software that stores it, answers questions about it and keeps it safe when many people use it at once. ~~ Database matlab juda hua data. DBMS wo software hai jo use store karta hai, sawaalon ke jawab deta hai aur kai logon ke ek saath use karne par bhi safe rakhta hai.]]</p>
+<div class="ex ana"><h4>[[Comparison: a school office ~~ Misaal: school ka office]]</h4><p>[[If every teacher keeps a private register, one student appears five times with three different phone numbers. One office with one register, and rules about who may write in it, is what a DBMS gives. ~~ Har teacher apna register rakhe to ek student paanch jagah, teen alag phone number ke saath milega. Ek office, ek register aur likhne ke niyam: DBMS yahi deta hai.]]</p></div>
+<h3 id="files">[[Trouble with plain files ~~ Sirf files se dikkat]]</h3>
+<ul>
+<li>[[Redundancy and inconsistency: one fact is stored twice and the copies drift apart. ~~ Redundancy aur inconsistency: ek baat do jagah, aur dono alag ho jaati hain.]]</li>
+<li>[[Every new question needs a new program. ~~ Har naye sawaal ke liye naya program.]]</li>
+<li>[[A crash in the middle of an update leaves half the work done: no atomicity. ~~ Update ke beech crash ho to aadha kaam reh jaata hai: atomicity nahi.]]</li>
+<li>[[Users writing together overwrite each other, and access control is hard. ~~ Ek saath likhne wale ek doosre ko mita dete hain, aur access control mushkil.]]</li>
+</ul>
+<div class="demo" id="d-why"><h4>[[Which problem is it? ~~ Ye kaunsi dikkat hai?]]</h4><div class="body"></div></div>
+</section>
+
+<section id="levels">
+<h2>[[Levels of abstraction ~~ Abstraction ke levels]]</h2>
+<div class="scroll"><table><thead><tr><th>Level</th><th>[[What it describes ~~ Kya batata hai]]</th></tr></thead><tbody>
+<tr><td>Physical</td><td>[[how bytes are stored: files, blocks, indexes ~~ bytes kaise store hote hain: files, blocks, indexes]]</td></tr>
+<tr><td>Logical</td><td>[[which data there is and how it is related: tables and columns ~~ kaunsa data hai aur kaise juda hai: tables aur columns]]</td></tr>
+<tr><td>View</td><td>[[the part one kind of user sees ~~ ek tarah ke user ko dikhne wala hissa]]</td></tr>
+</tbody></table></div>
+<p>[[The <b>schema</b> is the design, such as the columns of a table. An <b>instance</b> is the data in it at one moment. The schema changes rarely, the instance all the time. ~~ <b>Schema</b> design hai, jaise table ke columns. <b>Instance</b> kisi ek pal ka data. Schema kabhi-kabhi badalta hai, instance har waqt.]]</p>
+<p>[[<b>Physical data independence</b>: the physical schema can change without changing the logical schema. <b>Logical data independence</b>: the logical schema can change without changing the views and programs above it. The second is harder. ~~ <b>Physical data independence</b>: physical schema badle to logical schema na badalna pade. <b>Logical data independence</b>: logical schema badle to upar ke views aur programs na badalne padein. Doosra zyada mushkil hai.]]</p>
+<div class="demo" id="d-indep"><h4>[[Which level changed? ~~ Kaunsa level badla?]]</h4><div class="body"></div></div>
+{{M:levels}}
+{{Q:indep}}
+</section>
+
+<section id="languages">
+<h2>[[Data models and languages ~~ Data models aur languages]]</h2>
+<p>[[A data model is the set of ideas used to describe data. The relational model uses tables. The entity relationship model is used while designing. ~~ Data model data ko describe karne ke ideas hain. Relational model tables use karta hai. Entity relationship model design ke waqt kaam aata hai.]]</p>
+<p>[[<b>DDL</b>, data definition language, creates and changes structures. <b>DML</b>, data manipulation language, reads and changes rows. SQL has both. A query says <i>what</i> you want and the DBMS decides <i>how</i> to get it. ~~ <b>DDL</b> structure banata aur badalta hai. <b>DML</b> rows padhta aur badalta hai. SQL mein dono hain. Query batati hai <i>kya</i> chahiye, <i>kaise</i> laana hai DBMS tay karta hai.]]</p>
+{{M:ddl}}
+{{Q:ddl}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: the levels of abstraction and data independence. ~~ Aksar poocha jaata hai: abstraction ke levels aur data independence.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

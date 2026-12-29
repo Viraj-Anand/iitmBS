@@ -1,0 +1,7 @@
+panel("d-cache",[["h","cache hit rate %",0,95,5,50],["slow","time without cache (ms)",100,2000,100,800]],({h,slow})=>{const hit=20,avg=h/100*hit+(1-h/100)*slow,back=1000*(1-h/100);
+ return[[kitTable([L("measure","maap"),L("value","value")],[[L("average time ms","average time ms"),fx(avg,0)],[L("calls reaching the backend per 1000","1000 mein backend tak"),fx(back,0)]])],h===0?"No cache: every call does the full work.":`A hit takes ${hit} ms here. The misses still take the full ${slow} ms, so the slowest requests do not improve.`,h===0?"Cache nahi: har call poora kaam karta hai.":`Yahan hit ${hit} ms leta hai. Miss ab bhi ${slow} ms, isliye sabse dheemi request behtar nahi hoti.`]});
+sorter("d-secret",[["Safe","Safe"],["Unsafe","Unsafe"]],[
+ ["An API key written inside the front end JavaScript","Front end JavaScript ke andar likhi API key",1,"anyone can read browser code.","browser code koi bhi padh sakta hai."],
+ ["A key read from an environment variable on the server","Server par environment variable se padhi key",0,"it stays out of the code and the browser.","code aur browser dono se bahar."],
+ ["Building a SQL query by joining user text into the string","User ke text ko string mein jodkar SQL query banana",1,"it allows SQL injection; use parameters.","SQL injection ho sakta hai; parameter use karo."],
+ ["Asking only for read access to the calendar when you only read it","Sirf padhna ho to calendar ka sirf read access maangna",0,"least permission.","kam se kam permission."]]);

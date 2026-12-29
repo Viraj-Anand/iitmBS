@@ -1,0 +1,50 @@
+<section id="avl">
+<h2>[[Balanced search trees: AVL ~~ Balanced search tree: AVL]]</h2>
+<p>[[A search tree is fast only if it is short. An <b>AVL tree</b> demands that at every node the <b>slope</b>, height of left minus height of right, is $-1$, $0$ or $+1$. That keeps the height $O(\log n)$. ~~ Search tree tabhi tez jab chhota ho. <b>AVL tree</b> mein har node ka <b>slope</b> (left height minus right height) $-1$, $0$ ya $+1$ hona chahiye. Isse height $O(\log n)$ rehti hai.]]</p>
+<p>[[After an insert or delete, a node with slope $+2$ or $-2$ is fixed by a <b>rotation</b>, like lifting the middle of a hanging chain. Left heavy with a left heavy child: one right rotation. Left heavy with a right heavy child: first rotate the child left, then the node right. The right side is the mirror image. ~~ Insert ya delete ke baad slope $+2$ ya $-2$ wala node <b>rotation</b> se theek hota hai, latakti chain ko beech se uthane jaisa. Left bhaari aur child bhi left bhaari: ek right rotation. Left bhaari par child right bhaari: pehle child ko left, phir node ko right. Right side ulta.]]</p>
+<div class="demo" id="d-avl"><h4>[[Grow an AVL tree ~~ AVL tree badhao]]</h4><div class="body"></div></div>
+<p>[[The fewest nodes in an AVL tree of height h satisfies $S(h)=S(h-1)+S(h-2)+1$ with $S(1)=1$, $S(2)=2$: 1, 2, 4, 7, 12, 20. ~~ Height h wale AVL tree ke kam se kam nodes: $S(h)=S(h-1)+S(h-2)+1$, $S(1)=1$, $S(2)=2$: 1, 2, 4, 7, 12, 20.]]</p>
+{{M:avl}}
+{{Q:avlq}}
+</section>
+
+<section id="interval">
+<h2>[[Greedy: interval scheduling ~~ Greedy: interval scheduling]]</h2>
+<p>[[A <b>greedy</b> method takes the choice that looks best now and never goes back. It must be proved, not assumed. One room, many booking requests: fit as many as possible. Choosing the earliest start or the shortest request can fail. The right rule is <b>earliest finish time</b>: it leaves the most room for the rest. ~~ <b>Greedy</b> abhi ka best chunta hai aur wapas nahi jaata. Ise saabit karna padta hai. Ek room, kai booking: zyada se zyada fit karo. Sabse pehle shuru ya sabse chhoti booking fail ho sakti hai. Sahi niyam: <b>earliest finish time</b>, jo baaki ke liye sabse zyada jagah chhodta hai.]]</p>
+<div class="demo" id="d-greedy"><h4>[[Which greedy rule works? ~~ Kaunsa greedy niyam chalta hai?]]</h4><div class="body"></div></div>
+<p>[[Sort by finish time, then scan once: $O(n\log n)$. The proof shows greedy "stays ahead" of any other solution. ~~ Finish time se sort karo, ek scan: $O(n\log n)$. Proof dikhata hai ki greedy har doosre solution se "aage rehta" hai.]]</p>
+{{M:int}}
+{{Q:intq}}
+</section>
+
+<section id="lateness">
+<h2>[[Greedy: minimising the maximum lateness ~~ Greedy: maximum lateness kam karna]]</h2>
+<p>[[One machine, jobs with lengths and deadlines. All must be done; make the <b>worst</b> delay as small as possible. Run them in order of <b>earliest deadline</b>, ignoring the lengths. No gaps. The proof is an exchange argument: swapping two adjacent jobs that are out of deadline order never makes the worst delay larger. ~~ Ek machine, jobs ki length aur deadline. Sab karne hain; <b>sabse bura</b> late kam se kam ho. <b>Earliest deadline</b> ke kram mein chalao, length ignore karo, beech mein gap nahi. Proof exchange argument hai: deadline ke ulte padosi jobs ko swap karne se maximum late kabhi nahi badhta.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Example]]</h4><p>[[Jobs (length, deadline): A (3, 6), B (2, 4), C (4, 12). Order B, A, C ends at 2, 5, 9. Nothing is late, so the maximum lateness is 0. ~~ Jobs (length, deadline): A (3, 6), B (2, 4), C (4, 12). Kram B, A, C khatam 2, 5, 9 par. Koi late nahi, maximum lateness 0.]]</p></div>
+{{M:late}}
+{{Q:lateq}}
+</section>
+
+<section id="huffman">
+<h2>[[Huffman coding ~~ Huffman coding]]</h2>
+<p>[[Send frequent letters as short bit strings and rare ones as long ones, as Morse code does with E. A <b>prefix code</b>, where no codeword starts another, can be read without separators, and is a binary tree with letters at the leaves. ~~ Aam akshar chhote bit mein, durlabh lambe mein, jaise Morse mein E. <b>Prefix code</b> mein koi codeword doosre ki shuruaat nahi, isliye bina separator padha ja sakta hai; ye binary tree hai jiske patton par akshar.]]</p>
+<p>[[<b>Huffman</b>: repeatedly merge the two smallest frequencies into one node. The average bits per letter is $\sum f(x)\,\mathrm{depth}(x)$. With a heap it is $O(k\log k)$ for k letters. In an optimal tree the two rarest letters are siblings at the deepest level. ~~ <b>Huffman</b>: do sabse chhoti frequency baar baar merge karo. Har akshar ke average bits $\sum f(x)\,\mathrm{depth}(x)$. Heap ke saath k akshar par $O(k\log k)$. Optimal tree mein do sabse durlabh akshar sabse gehre level par bhai hote hain.]]</p>
+<div class="demo" id="d-huff"><h4>[[Build a Huffman code ~~ Huffman code banao]]</h4><div class="body"></div></div>
+{{M:huff}}
+{{Q:huffq}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: Huffman coding, AVL trees and rotations, then interval scheduling and lateness. ~~ Aksar: Huffman coding, AVL tree aur rotations, phir interval scheduling aur lateness.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+<p class="pyq"><a href="../../../practice/session/?paper=week-cs2002-7">[[Practise the past questions of week 7 ~~ Week 7 ke past questions karo]]</a></p>
+</section>

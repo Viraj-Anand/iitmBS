@@ -1,0 +1,52 @@
+<section id="rnn">
+<h2>Recurrent networks</h2>
+<div class="key">$$h_t=\tanh(Ux_t+Wh_{t-1}+b),\qquad y_t=Vh_t+c$$</div>
+<p>[[The same weights are used at every step, so the parameter count does not depend on sentence length. With input size d, hidden size h and output size k: U is h by d, W is h by h (square), V is k by h, plus bias vectors. Types by shape: many to one (sentiment), one to many (captioning), many to many (tagging, translation). ~~ Har step par wahi weights, to parameters vaakya ki lambai par nirbhar nahi. Input d, hidden h, output k: U h x d, W h x h (square), V k x h, aur bias vectors. Shakl se prakaar: many to one (sentiment), one to many (caption), many to many (tagging, translation).]]</p>
+<div class="demo" id="d-param"><h4>[[Count the parameters ~~ Parameters gino]]</h4><div class="body"></div></div>
+{{M:rnn}}
+{{Q:rnn}}
+</section>
+
+<section id="grad">
+<h2>Vanishing and exploding gradients</h2>
+<p>[[Training unrolls the network through time and multiplies many factors. If they are below 1 the gradient fades, so early words are not learned; above 1 it explodes. Gradient clipping limits explosion. It does not cure vanishing: gated cells do that. ~~ Training network ko time mein kholkar kai factors guna karti hai. 1 se chhote hon to gradient gayab, shuru ke shabd nahi seekhe jaate; 1 se bade hon to phat jaata. Gradient clipping phatna rokti hai. Gayab hone ka ilaaj nahi: wo gated cells karte hain.]]</p>
+<div class="demo" id="d-vanish"><h4>[[A gradient that fades ~~ Fade hota gradient]]</h4><div class="body"></div></div>
+{{M:grad}}
+</section>
+
+<section id="lstm">
+<h2>LSTM</h2>
+<p>[[An LSTM keeps a cell state that is changed by addition. The forget gate decides what to erase, the input gate what to write, the output gate what part of the state to show as h. It has four weight sets, so about four times the parameters of a plain RNN: $4(h^2+hd+h)$. ~~ LSTM ek cell state rakhta hai jo jodkar badalti hai. Forget gate kya mitana, input gate kya likhna, output gate state ka kaunsa hissa h mein dikhana. Chaar weight sets, to saade RNN se lagbhag chaar guna parameters: $4(h^2+hd+h)$.]]</p>
+<div class="ex ana"><h4>[[Comparison: a notebook ~~ Misaal: notebook]]</h4><p>[[You cross out old points, add new ones, and read out only what the question needs. ~~ Purane points kaatte ho, naye jodte ho, aur sawaal ke kaam ka hi padhte ho.]]</p></div>
+{{M:lstm}}
+{{Q:lstm}}
+</section>
+
+<section id="seq">
+<h2>Encoder and decoder</h2>
+<p>[[The encoder reads the source and the decoder writes the target, starting from the encoder's final state and feeding back the previous word. During training the true previous word is fed (teacher forcing). Squeezing a long sentence into one vector loses detail. An autoregressive task predicts the next item from earlier ones; a bidirectional model is not autoregressive. ~~ Encoder source padhta hai, decoder target likhta hai, encoder ki aakhri state se shuru karke pichhla shabd wapas leta hai. Training mein asli pichhla shabd dete hain (teacher forcing). Lambe vaakya ko ek vector mein thoonsne se detail khoti hai. Autoregressive kaam pehle walon se agla predict karta hai; bidirectional model autoregressive nahi.]]</p>
+{{M:seq}}
+</section>
+
+<section id="attn">
+<h2>Attention</h2>
+<div class="key">$$c_t=\sum_i\alpha_{ti}h_i,\qquad\alpha_{ti}=\text{softmax}_i\big(\text{score}(s_{t-1},h_i)\big)$$</div>
+<p>[[The context vector is a weighted sum of all encoder states, recomputed for every output word, so the decoder looks back at the relevant words. ~~ Context vector saare encoder states ka weighted sum hai, har output shabd ke liye dobara, to decoder zaroori shabdon par laut kar dekhta hai.]]</p>
+{{M:attn}}
+{{Q:attn}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[parameter counts of an RNN and LSTM, the shapes of weight matrices, the job of each gate, gradient problems and the context vector ~~ RNN aur LSTM ke parameters, weight matrices ke shape, har gate ka kaam, gradient ki dikkat aur context vector]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

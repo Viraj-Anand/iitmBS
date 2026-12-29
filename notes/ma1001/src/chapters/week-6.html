@@ -1,0 +1,45 @@
+<section id="meaning">
+<h2>What a logarithm means</h2>
+<p>[[$\log_b x=y$ says the same as $b^y=x$. The base $b$ is positive and not 1, and $x$ must be positive. So the logarithm is the inverse of the exponential. $\ln$ means base $e$. ~~ $\log_b x=y$ aur $b^y=x$ ek hi baat hai. Base $b$ positive aur 1 ke alawa, aur $x$ positive hona chahiye. Yaani logarithm, exponential ka inverse hai. $\ln$ matlab base $e$.]]</p>
+<div class="ex ana"><h4>[[Comparison: counting doublings ~~ Misaal: doubling ginna]]</h4><p>[[Starting from 1, how many doublings reach 1024? Ten. That count is $\log_2 1024$. ~~ 1 se shuru karke kitni baar double karein ki 1024 aaye? Das. Wahi ginti $\log_2 1024$ hai.]]</p></div>
+{{M:meaning}}
+</section>
+<section id="laws">
+<h2>Laws of logarithms</h2>
+<div class="key">$$\log_b(xy)=\log_b x+\log_b y,\qquad \log_b\frac{x}{y}=\log_b x-\log_b y$$</div>
+<div class="key">$$\log_b x^k=k\log_b x,\qquad \log_b x=\frac{\log_c x}{\log_c b}$$</div>
+<p>[[Also $\log_b b=1$, $\log_b 1=0$ and $b^{\log_b x}=x$. There is no law for $\log(x+y)$. Watch domains: $\log x^2$ allows negative $x$, but $2\log x$ does not. ~~ Aur $\log_b b=1$, $\log_b 1=0$, $b^{\log_b x}=x$. $\log(x+y)$ ka koi law nahi. Domain dhyaan se: $\log x^2$ mein negative $x$ chalta hai, $2\log x$ mein nahi.]]</p>
+{{Q:law}}
+{{M:laws}}
+</section>
+<section id="graph">
+<h2>Graphs and domains</h2>
+<p>[[$y=\log_b x$ passes through $(1,0)$ and has the y-axis as a vertical asymptote. It rises when $b\gt1$ and falls when $0\lt b\lt1$. It grows very slowly. It is the mirror image of $b^x$ in $y=x$. ~~ $y=\log_b x$, $(1,0)$ se guzarta hai aur y-axis iska vertical asymptote hai. $b\gt1$ par chadhta, $0\lt b\lt1$ par girta. Bahut dheere badhta hai. Ye $b^x$ ki $y=x$ mein parchhaayi hai.]]</p>
+<p>[[For a domain, require every argument of a log to be strictly positive, working from the innermost outwards. ~~ Domain ke liye har log ka argument strictly positive chahiye, andar se bahar ki taraf.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[$\log_2(\log_3 x)$ needs $\log_3 x\gt0$, so $x\gt1$, not only $x\gt0$. ~~ $\log_2(\log_3 x)$ ke liye $\log_3 x\gt0$, yaani $x\gt1$, sirf $x\gt0$ kaafi nahi.]]</p></div>
+<div class="demo" id="d-log"><h4>[[Base and graph ~~ Base aur graph]]</h4><p class="hint">[[Change the base across 1 and watch the curve flip. ~~ Base ko 1 ke aar-paar badlo aur curve palatta dekho.]]</p><div class="body"></div></div>
+{{Q:dom}}
+{{M:graph}}
+</section>
+<section id="equations">
+<h2>Logarithmic and exponential equations</h2>
+<p>[[The usual road: combine the logs into one, remove the log by writing the exponential form, solve, then <b>check every root in the original equation</b>. A root that makes any argument or base illegal must be thrown away. ~~ Aam raasta: logs ko jodkar ek banao, exponential form likhkar log hatao, solve karo, phir <b>har root ko asli equation mein check karo</b>. Jo root kisi argument ya base ko galat banaye use phenk do.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[$\log_2 x+\log_2(x-2)=3$. Combine: $x(x-2)=8$, so $x=4$ or $x=-2$. Only $x=4$ keeps both arguments positive. ~~ $\log_2 x+\log_2(x-2)=3$. Jodo: $x(x-2)=8$, to $x=4$ ya $x=-2$. Dono argument positive sirf $x=4$ par.]]</p></div>
+<p>[[For an exponential equation with different bases, take logs of both sides: $2^x=5$ gives $x=\ln5/\ln2$. ~~ Alag bases wali exponential equation mein dono taraf log lo: $2^x=5$ se $x=\ln5/\ln2$.]]</p>
+<div class="demo" id="d-check"><h4>[[Which roots survive? ~~ Kaunse roots bachte hain?]]</h4><p class="hint">[[The algebra gives two candidates. Decide which are real solutions. ~~ Algebra do candidates deta hai. Batao kaunse asli solution hain.]]</p><div class="body"></div></div>
+{{Q:eq}}
+{{M:equations}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[solving logarithmic equations, far the most; then domains, graphs and properties. ~~ sabse zyada logarithmic equations solve karna; phir domain, graph aur properties.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

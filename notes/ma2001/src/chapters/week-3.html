@@ -1,0 +1,44 @@
+<section id="divide">
+<h2>Divisibility</h2>
+<p>[[$a\mid b$ means $b=ak$ for some integer k. If d divides a and b, it divides every combination $ax+by$. The division algorithm: for $b\gt0$ there are unique q and r with $a=bq+r$ and $0\le r\lt b$. ~~ $a\mid b$ matlab kisi integer k ke liye $b=ak$. d agar a aur b ko kaate to har combination $ax+by$ ko bhi. Division algorithm: $b\gt0$ ke liye unique q, r jahan $a=bq+r$, $0\le r\lt b$.]]</p>
+<div class="ex ana"><h4>[[Comparison: tiling a floor ~~ Misaal: tiles]]</h4><p>[[The gcd is the largest square tile that covers an a by b floor with no cutting. ~~ gcd wo sabse bada square tile hai jo a x b farsh bina kaate bhar de.]]</p></div>
+{{M:divide}}
+{{Q:divide}}
+</section>
+
+<section id="gcd">
+<h2>Greatest common divisor</h2>
+<div class="key">$$\gcd(a,b)=ax+by\ \text{for some integers }x,y\quad(\text{Bezout})$$</div>
+<p>[[The gcd is the smallest positive integer of the form $ax+by$. So $ax+by=c$ has integer solutions exactly when $\gcd(a,b)$ divides c. If $\gcd(a,b)=1$ and a divides bc, then a divides c. Also $\gcd(a,b)\cdot\text{lcm}(a,b)=ab$ for positive a, b. ~~ gcd, $ax+by$ roop ka sabse chhota positive integer. To $ax+by=c$ ke integer hal tabhi jab $\gcd(a,b)$, c ko kaate. $\gcd(a,b)=1$ aur a, bc ko kaate to a, c ko kaatta. Positive a, b ke liye $\gcd(a,b)\cdot\text{lcm}(a,b)=ab$.]]</p>
+{{M:gcd}}
+{{Q:gcd}}
+</section>
+
+<section id="euclid">
+<h2>The Euclidean algorithm</h2>
+<p>[[Replace (a, b) by (b, a mod b) until the remainder is 0; the last non zero number is the gcd. It works because $a=bq+r$ means a, b and b, r have exactly the same common divisors. It stops because the remainders strictly fall. Running the steps backwards gives x and y. ~~ (a, b) ko (b, a mod b) se badlo jab tak remainder 0; aakhri non zero number gcd. Sahi isliye ki $a=bq+r$ se a, b aur b, r ke common divisors ek hi. Rukta isliye ki remainders lagataar ghatte. Steps ulta chalane par x, y milte hain.]]</p>
+<div class="demo" id="d-gcd"><h4>[[Run the Euclidean algorithm ~~ Euclidean algorithm chalao]]</h4><div class="body"></div></div>
+{{M:euclid}}
+</section>
+
+<section id="tests">
+<h2>Divisibility tests</h2>
+<p>[[Since $10\equiv1$ modulo 9 (and 3), a number leaves the same remainder as its digit sum. Since $10\equiv-1$ modulo 11, use the alternating sum from the right. For 2, 5 look at the last digit; for 4 the last two. ~~ $10\equiv1$ (mod 9 aur 3), to number aur digit sum ka remainder ek. $10\equiv-1$ (mod 11), to daayein se alternating sum. 2, 5 ko aakhri digit; 4 ko aakhri do.]]</p>
+<div class="demo" id="d-test"><h4>[[Divisibility by 9 and 11 ~~ 9 aur 11 se divisibility]]</h4><div class="body"></div></div>
+{{M:tests}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[proving a divisibility statement and running the Euclidean algorithm with every step written ~~ divisibility kathan saabit karna aur Euclidean algorithm har step ke saath likhna]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

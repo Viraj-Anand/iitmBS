@@ -1,0 +1,53 @@
+<section id="algebra">
+<h2>SQL and relational algebra</h2>
+<p>[[A query is turned into operators: selection keeps rows, projection keeps columns, join combines tables, aggregation summarises. Doing selection and projection early makes everything later smaller. ~~ Query operators mein badalti hai: selection rows chunta hai, projection columns, join tables jodta hai, aggregation saar nikalta hai. Selection aur projection jaldi karo to aage sab chhota ho jaata hai.]]</p>
+<div class="demo" id="d-push"><h4>[[Filter early or late? ~~ Pehle filter ya baad mein?]]</h4><div class="body"></div></div>
+</section>
+
+<section id="optimizer">
+<h2>Query plans, statistics and the optimizer</h2>
+<p>[[EXPLAIN shows the plan Spark will run. A cost based optimizer picks join order and join type from estimates, and the estimates come from table statistics. If the plan is poor: register data as catalog tables, switch the cost based optimizer on, and run ANALYZE TABLE so that row counts and column statistics exist. ~~ EXPLAIN Spark ka plan dikhata hai. Cost based optimizer andaazon se join ka kram aur type chunta hai, aur andaaze table statistics se aate hain. Plan kharab ho to: data ko catalog tables banao, cost based optimizer on karo, aur ANALYZE TABLE chalao taaki row counts aur column statistics hon.]]</p>
+<pre>SET spark.sql.cbo.enabled = true;
+ANALYZE TABLE sales COMPUTE STATISTICS FOR ALL COLUMNS;
+EXPLAIN COST SELECT ... ;</pre>
+<p>[[If an expensive intermediate result is used by the slow query, cache it and run an action on it first, so that it is computed once. ~~ Agar mehnga beech ka result dheemi query use karti hai to use cache karke pehle ek action chalao, taaki ek hi baar bane.]]</p>
+<div class="ex ana"><h4>[[Comparison: planning a route ~~ Misaal: raasta chunna]]</h4><p>[[A map app without traffic data may send you through a jam. With fresh data it picks the better road. Statistics are the traffic data of the optimizer. ~~ Traffic data ke bina map jam wale raaste bhej sakta hai. Taaza data ho to behtar sadak chunta hai. Statistics optimizer ka traffic data hai.]]</p></div>
+{{M:optimizer}}
+{{Q:optimizer}}
+</section>
+
+<section id="joins">
+<h2>Join algorithms</h2>
+<p>[[Nested loop compares every pair. Sort-merge sorts both sides on the key and walks them together. Hash join builds a hash table on the smaller side and probes it with the larger. A broadcast hash join sends a small table to every executor and avoids shuffling the large one. ~~ Nested loop har jodi compare karta hai. Sort-merge dono taraf key par sort karke saath chalta hai. Hash join chhoti side ka hash table banakar badi se poochta hai. Broadcast hash join chhoti table har executor ko bhejta hai, badi ko shuffle nahi karna padta.]]</p>
+<div class="key">$$\text{nested loop}\approx m\,n,\qquad \text{sort-merge}\approx m\log m+n\log n,\qquad \text{hash}\approx m+n$$</div>
+<div class="demo" id="d-join"><h4>[[Cost of three joins ~~ Teen joins ka kharcha]]</h4><div class="body"></div></div>
+{{M:joins}}
+</section>
+
+<section id="backlog">
+<h2>When a streaming job falls behind</h2>
+<p>[[If a job fires every minute and each run takes ten minutes, work piles up for ever. Either make each run faster (better plan, more resources, more partitions, less shuffle) or process less per run. Changing only the trigger does not cure a system that is slower than its input. ~~ Job har minute chale aur har run das minute le to kaam hamesha jama hota rahega. Ya har run tez karo (behtar plan, zyada resources, zyada partitions, kam shuffle) ya har run mein kam lo. Input se dheema system sirf trigger badalne se theek nahi hota.]]</p>
+<div class="key">$$\text{stable only if}\quad \text{processing time per batch}\le \text{batch interval}$$</div>
+{{M:backlog}}
+{{Q:backlog}}
+</section>
+
+<section id="nosql">
+<h2>NoSQL databases</h2>
+<p>[[Key-value stores look up by key. Document stores keep nested records. Wide column stores such as HBase handle huge sparse tables with fast key access. They favour scale over rich joins. ~~ Key-value store key se dhoondta hai. Document store nested records rakhta hai. HBase jaise wide column store badi sparse tables aur tez key access sambhalte hain. Ye rich joins se zyada scale ko mahatva dete hain.]]</p>
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[making a slow Spark SQL query faster (statistics, cost based optimizer, caching) and curing a streaming job that keeps falling behind ~~ dheemi Spark SQL query tez karna (statistics, cost based optimizer, cache) aur peeche reh jaane wala streaming job theek karna]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

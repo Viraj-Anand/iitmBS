@@ -1,0 +1,57 @@
+<section id="asr">
+<h2>Speech to text</h2>
+<p>[[ASR turns audio into text. The audio has many more frames than the text has characters, and we do not know which frame belongs to which letter. Two answers: CTC, and encoder decoder models. ~~ ASR audio ko text banata hai. Audio ke frames text ke characters se bahut zyada, aur pata nahi kaunsa frame kis akshar ka. Do hal: CTC aur encoder decoder models.]]</p>
+</section>
+
+<section id="ctc">
+<h2>CTC</h2>
+<p>[[The model outputs scores (logits) over characters plus a blank at every frame. To decode: take the best token per frame, merge repeats, then remove blanks. A blank between two equal letters keeps both. ~~ Model har frame par characters aur ek blank par scores (logits) deta hai. Decode: har frame ka best token, repeats milao, phir blank hatao. Do same akshar ke beech blank dono ko bachata hai.]]</p>
+<div class="demo" id="d-ctc"><h4>[[Collapse a CTC output ~~ CTC output ko collapse karo]]</h4><div class="body"></div></div>
+{{M:ctc}}
+{{Q:ctc}}
+</section>
+
+<section id="wav2vec">
+<h2>Wav2Vec2</h2>
+<p>[[Wav2Vec2 learns from raw waveforms. A stack of convolutions downsamples by 320, so 16000 samples (one second at 16 kHz) become 49 time steps; a transformer encoder follows. The processor combines a feature extractor (normalises the waveform) and a CTC tokenizer with a character vocabulary. The final logits are raw unnormalised scores of shape [batch, time, vocabulary]. ~~ Wav2Vec2 kachchi waveform se seekhta hai. Convolutions ka stack 320 guna downsample karta hai, to 16000 samples (16 kHz ka ek second) 49 time steps; phir transformer encoder. Processor feature extractor (waveform normalise) aur character vocabulary wala CTC tokenizer jodta hai. Aakhri logits bina normalise scores, shape [batch, time, vocabulary].]]</p>
+<pre>inputs = processor(audio_array, sampling_rate=16000, return_tensors="pt")
+with torch.no_grad():
+    logits = model(inputs.input_values).logits
+text = processor.batch_decode(logits.argmax(-1))</pre>
+<p>[[The processor needs an array of samples, not a file path: load the file first. ~~ Processor ko samples ka array chahiye, file path nahi: pehle file load karo.]]</p>
+{{M:wav2vec}}
+{{Q:wav2vec}}
+</section>
+
+<section id="whisper">
+<h2>Whisper</h2>
+<p>[[Whisper is a sequence to sequence transformer: the encoder reads a log mel spectrogram of 30 seconds, the decoder writes text token by token. It handles many languages and translation. Long audio is split into chunks. Fine tune with Seq2SeqTrainer. To save memory load it in 8 bits with a BitsAndBytesConfig. ~~ Whisper sequence to sequence transformer hai: encoder 30 second ka log mel spectrogram padhta, decoder token-token text likhta. Kai bhashayein aur translation. Lamba audio chunks mein. Fine tune Seq2SeqTrainer se. Memory bachane ko BitsAndBytesConfig se 8 bit load.]]</p>
+<pre>cfg = BitsAndBytesConfig(load_in_8bit=True)
+model = WhisperForConditionalGeneration.from_pretrained(name, quantization_config=cfg)</pre>
+<div class="ex ana"><h4>[[Comparison: two typists ~~ Misaal: do typists]]</h4><p>[[One writes a symbol for every moment and cleans up later; the other listens to the whole clip and then composes sentences. ~~ Ek har pal ka nishaan likhkar baad mein saaf karta; doosra poora sunkar vaakya likhta.]]</p></div>
+{{M:whisper}}
+</section>
+
+<section id="wer">
+<h2>Word error rate</h2>
+<div class="key">$$WER=\frac{S+D+I}{N}$$</div>
+<p>[[S substitutions, D deletions, I insertions from the best alignment, N words in the reference. It can exceed 1. Lower is better. ~~ Best alignment se S substitutions, D deletions, I insertions; N reference ke shabd. 1 se upar ja sakta hai. Kam behtar.]]</p>
+<div class="demo" id="d-wer"><h4>[[Word error rate ~~ Word error rate]]</h4><div class="body"></div></div>
+{{M:wer}}
+{{Q:wer}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[word error rate, the Wav2Vec2 processor and output shapes, what logits are, which model is sequence to sequence and quantised loading ~~ word error rate, Wav2Vec2 processor aur output shapes, logits kya hain, kaunsa model sequence to sequence aur quantised loading]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

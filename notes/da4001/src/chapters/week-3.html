@@ -1,0 +1,102 @@
+<section id="module">
+<h2>Layers and nn.Module</h2>
+<p>[[A PyTorch model is a class that inherits from nn.Module. __init__ creates the layers and forward says how the input passes through them. ~~ PyTorch model nn.Module se inherit karne wali class hai. __init__ layers banata hai aur forward batata hai ki input unse kaise guzarta hai.]]</p>
+<pre>class Net(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.fc1 = nn.Linear(4, 8)
+        self.fc2 = nn.Linear(8, 3)
+    def forward(self, x):
+        return self.fc2(torch.relu(self.fc1(x)))   # raw logits</pre>
+<p>[[You must write forward. You call model(x), not model.forward(x), so that PyTorch can run its hooks. ~~ forward likhna zaroori hai. Call model(x) karo, model.forward(x) nahi, taaki PyTorch ke hooks chalein.]]</p>
+{{Q:forward}}
+</section>
+
+<section id="data">
+<h2>Dataset and DataLoader</h2>
+<p>[[A custom dataset inherits from torch.utils.data.Dataset and provides __len__ (how many samples) and __getitem__ (the sample at an index). The DataLoader then makes shuffled batches. ~~ Custom dataset torch.utils.data.Dataset se banta hai aur __len__ (kitne samples) aur __getitem__ (index par sample) deta hai. DataLoader usse shuffled batches banata hai.]]</p>
+<pre>class Rows(Dataset):
+    def __init__(self, X, y): self.X, self.y = X, y
+    def __len__(self): return len(self.X)
+    def __getitem__(self, i): return self.X[i], self.y[i]
+
+loader = DataLoader(Rows(X, y), batch_size=32, shuffle=True)</pre>
+{{Q:dataset}}
+</section>
+
+<section id="loop">
+<h2>The training loop</h2>
+<p>[[Each batch goes through five steps. ~~ Har batch paanch steps se guzarta hai.]]</p>
+<pre>for xb, yb in loader:
+    optimizer.zero_grad()      # 1 clear old gradients
+    out = model(xb)            # 2 forward
+    loss = criterion(out, yb)  # 3 loss
+    loss.backward()            # 4 gradients
+    optimizer.step()           # 5 update weights</pre>
+<div class="ex ana"><h4>[[Comparison: marking with a pencil ~~ Misaal: pencil se marking]]</h4><p>[[backward writes corrections on a slate and adds to whatever is already there. zero_grad wipes the slate. step acts on what is written. ~~ backward slate par corrections likhta hai aur pehle se likhe mein jodta hai. zero_grad slate saaf karta hai. step likhe hue par amal karta hai.]]</p></div>
+<h3 id="accum">[[Gradient accumulation ~~ Gradient accumulation]]</h3>
+<p>[[Because backward adds, you can run several small batches before one step. This imitates a large batch when GPU memory is small. Divide the loss by the number of accumulation steps to keep an average. ~~ backward jodta hai, isliye ek step se pehle kai chhote batches chala sakte ho. GPU memory kam ho to ye bade batch jaisa kaam karta hai. Average ke liye loss ko accumulation steps se bhaag do.]]</p>
+<pre>loss = criterion(model(xb), yb) / K
+loss.backward()
+if (i + 1) % K == 0:
+    optimizer.step()
+    optimizer.zero_grad()</pre>
+<div class="demo" id="d-loop"><h4>[[Put the training loop in order ~~ Training loop ko kram mein lagao]]</h4><p class="hint">[[Click the lines in the order they should run. ~~ Lines ko chalne ke kram mein click karo.]]</p><div class="body"></div></div>
+{{M:loop}}
+{{Q:loop}}
+</section>
+
+<section id="loss">
+<h2>Loss functions and their inputs</h2>
+<p>[[nn.CrossEntropyLoss expects raw logits and integer class labels. It applies log softmax inside, so do not add a softmax layer before it. ~~ nn.CrossEntropyLoss ko raw logits aur integer class labels chahiye. Andar log softmax khud lagata hai, isliye pehle softmax layer mat lagao.]]</p>
+<div class="scroll"><table><thead><tr><th>Loss</th><th>[[Model output ~~ Model output]]</th><th>[[Target ~~ Target]]</th></tr></thead><tbody>
+<tr><td>CrossEntropyLoss</td><td>[[logits, one per class ~~ logits, har class ka ek]]</td><td>[[class index ~~ class index]]</td></tr>
+<tr><td>BCEWithLogitsLoss</td><td>[[one logit ~~ ek logit]]</td><td>[[0 or 1 as float ~~ 0 ya 1 float]]</td></tr>
+<tr><td>BCELoss</td><td>[[a probability after sigmoid ~~ sigmoid ke baad probability]]</td><td>[[0 or 1 as float ~~ 0 ya 1 float]]</td></tr>
+<tr><td>MSELoss</td><td>[[a number ~~ ek number]]</td><td>[[a number ~~ ek number]]</td></tr></tbody></table></div>
+<p>[[To compute cross-entropy by hand: softmax the logits of each row, take minus ln of the true class, then average over the rows. ~~ Haath se cross-entropy: har row ke logits ka softmax, sahi class ka minus ln, phir rows ka average.]]</p>
+<div class="demo" id="d-logit"><h4>[[Logits to cross-entropy ~~ Logits se cross-entropy]]</h4><p class="hint">[[Move the three logits. The true class is class 0. ~~ Teeno logits hilao. Sahi class 0 hai.]]</p><div class="body"></div></div>
+{{M:logits}}
+</section>
+
+<section id="modes">
+<h2>train, eval and no_grad</h2>
+<p>[[model.eval() switches layers such as dropout and batch normalisation to their evaluation behaviour. It does not stop gradient tracking. torch.no_grad() stops the tracking, which saves memory. model.train() switches back. ~~ model.eval() dropout aur batch normalisation jaise layers ko evaluation mode mein daalta hai. Gradient tracking band nahi karta. torch.no_grad() tracking band karta hai aur memory bachata hai. model.train() wapas le aata hai.]]</p>
+<pre>model.eval()
+with torch.no_grad():
+    preds = model(X_val).argmax(dim=1)</pre>
+<p>[[Setting requires_grad=False on parameters also stops their gradients, which is how layers are frozen. ~~ Parameters par requires_grad=False unke gradients bhi rok deta hai, layers freeze aise hote hain.]]</p>
+{{Q:modes}}
+</section>
+
+<section id="gpu">
+<h2>Using the GPU</h2>
+<p>[[The model and the data must be on the same device. x.to("cuda") returns a copy on the GPU, so assign it back. ~~ Model aur data ek hi device par hone chahiye. x.to("cuda") GPU par copy lautata hai, isliye wapas assign karo.]]</p>
+<pre>device = "cuda" if torch.cuda.is_available() else "cpu"
+model.to(device)
+xb, yb = xb.to(device), yb.to(device)</pre>
+</section>
+
+<section id="save">
+<h2>Saving and loading</h2>
+<p>[[Save the state dictionary, which holds the weights, not the whole object. To load, build the same class first. TensorFlow users do the same job with model.save and load_model. ~~ Poora object nahi, state dictionary (weights) save karo. Load karne ke liye pehle wahi class banao. TensorFlow mein yahi kaam model.save aur load_model se hota hai.]]</p>
+<pre>torch.save(model.state_dict(), "net.pt")
+model = Net()
+model.load_state_dict(torch.load("net.pt", map_location="cpu"))
+model.eval()</pre>
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[the order of the training loop and gradient accumulation, what CrossEntropyLoss expects, forward and Dataset methods, eval and no_grad ~~ training loop ka kram aur gradient accumulation, CrossEntropyLoss ko kya chahiye, forward aur Dataset methods, eval aur no_grad]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

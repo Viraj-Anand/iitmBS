@@ -1,0 +1,53 @@
+<section id="why">
+<h2>Why subwords</h2>
+<p>[[A word level vocabulary cannot handle unseen words; a character level one makes very long sequences. Subword tokenizers sit in between: common words stay whole and rare words split into known pieces. A smaller vocabulary means more splitting, so the same text gives more tokens. ~~ Word level vocabulary naye shabd nahi sambhaalti; character level bahut lambi sequence banati hai. Subword tokenizer beech mein: aam shabd poore, durlabh shabd jaane tukdon mein. Chhoti vocabulary matlab zyada todna, to wahi text zyada tokens.]]</p>
+<div class="ex ana"><h4>[[Comparison: building blocks ~~ Misaal: blocks]]</h4><p>[[With a few hundred block shapes you can build things nobody designed a block for. ~~ Kuch sau shape ke blocks se wo cheezein bhi ban jaati hain jinke liye block bana hi nahi.]]</p></div>
+</section>
+
+<section id="pipeline">
+<h2>The pipeline</h2>
+<p>[[Four stages: normalizer (lower case, strip accents), pre-tokenizer (split on spaces and punctuation), model (BPE, WordPiece or Unigram), post processor (add special tokens such as [CLS] and [SEP]). A decoder turns ids back into text. ~~ Chaar stage: normalizer (lower case, accents hataana), pre-tokenizer (space aur punctuation par todna), model (BPE, WordPiece ya Unigram), post processor ([CLS], [SEP] jaise special tokens). Decoder ids ko wapas text banata hai.]]</p>
+<div class="demo" id="d-pipe"><h4>[[Follow a sentence through ~~ Vaakya ko stage se guzaaro]]</h4><div class="body"></div></div>
+{{M:pipeline}}
+{{Q:pipeline}}
+</section>
+
+<section id="algorithms">
+<h2>The algorithms</h2>
+<p>[[BPE merges the most frequent pair. WordPiece merges the pair that most improves the likelihood and marks continuation pieces with ##. Unigram starts large and removes pieces. SentencePiece is a toolkit that works on the raw text stream, treats the space as a symbol, and so is language independent, useful for languages without spaces between words. ~~ BPE sabse aam jodi jodta hai. WordPiece wo jodi jodta hai jo likelihood sabse badhaaye aur aage wale tukdon par ## lagata hai. Unigram bade se shuru karke tukde hataata hai. SentencePiece kachche text par chalta hai, space ko symbol maanta hai, isliye bhasha se azaad, bina space wali bhashaon mein kaam ka.]]</p>
+{{M:algorithms}}
+{{Q:algorithms}}
+</section>
+
+<section id="train">
+<h2>Training your own</h2>
+<pre>from tokenizers import Tokenizer, models, trainers, pre_tokenizers
+tok = Tokenizer(models.BPE(unk_token="[UNK]"))
+tok.pre_tokenizer = pre_tokenizers.Whitespace()
+trainer = trainers.BpeTrainer(vocab_size=30000, special_tokens=["[UNK]","[PAD]"])
+tok.train_from_iterator(corpus_batches, trainer)</pre>
+<p>[[The tokenizers library trains from scratch. Special tokens listed first take the lowest ids. For a low resource language, a subword tokenizer trained on that language's text is the sensible choice. ~~ tokenizers library shuru se train karti hai. Pehle likhe special tokens ko sabse chhoti ids. Kam data wali bhasha ke liye usi bhasha ke text par subword tokenizer theek.]]</p>
+{{M:train}}
+</section>
+
+<section id="use">
+<h2>Using a tokenizer</h2>
+<p>[[An encoding holds ids, tokens, offsets (where each token sits in the text), attention_mask, special_tokens_mask and type_ids. In a batch, padding adds [PAD] with attention 0, and truncation cuts to max_length. ~~ Encoding mein ids, tokens, offsets (text mein jagah), attention_mask, special_tokens_mask aur type_ids. Batch mein padding [PAD] jodti hai jiska attention 0, truncation max_length par kaatti hai.]]</p>
+<div class="demo" id="d-pad"><h4>[[Pad and truncate a batch ~~ Batch ko pad aur truncate]]</h4><div class="body"></div></div>
+{{M:use}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[the pipeline stage that does a job, which library trains a tokenizer, vocabulary size effects and the fields of an encoding ~~ kaunsa stage kya karta hai, tokenizer kaunsi library train karti hai, vocabulary size ka asar aur encoding ke fields]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

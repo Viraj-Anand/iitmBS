@@ -1,0 +1,50 @@
+<section id="tables">
+<h2>Contingency tables</h2>
+<p>[[A contingency table counts cases for two categorical variables at once: one in rows, one in columns. The row and column totals are the <b>marginal</b> counts. ~~ Contingency table do categorical variables ko ek saath ginta hai: ek rows mein, ek columns mein. Row aur column totals <b>marginal</b> counts hain.]]</p>
+<div class="scroll"><table><thead><tr><th></th><th>[[Tea ~~ Chai]]</th><th>[[Coffee ~~ Coffee]]</th><th>[[Total ~~ Total]]</th></tr></thead><tbody>
+<tr><td>[[Hostel ~~ Hostel]]</td><td>30</td><td>10</td><td>40</td></tr>
+<tr><td>[[Day scholar ~~ Day scholar]]</td><td>20</td><td>40</td><td>60</td></tr>
+<tr><td>[[Total ~~ Total]]</td><td>50</td><td>50</td><td>100</td></tr></tbody></table></div>
+{{Q:cell}}
+{{M:tables}}
+</section>
+<section id="relative">
+<h2>Row, column and total relative frequency</h2>
+<p>[[Divide a cell by the grand total for the share of everyone. Divide by its row total to compare rows, or by its column total to compare columns. The wording decides: "of the hostel students" means the hostel row is the whole. ~~ Cell ko grand total se bhaag do to sab mein hissa. Row total se bhaag do to rows milao, column total se to columns. Shabd tay karte hain: "hostel students mein se" matlab hostel row hi poora hai.]]</p>
+<p>[[If the row relative frequencies are the same in every row, the variables are <b>not associated</b>. If they differ clearly, they are associated. A stacked 100% bar chart shows this. ~~ Har row ki relative frequencies same hon to variables <b>associated nahi</b>. Saaf alag hon to associated. 100% stacked bar chart ye dikhata hai.]]</p>
+<div class="demo" id="d-table"><h4>[[Read a table three ways ~~ Table teen tarah padho]]</h4><p class="hint">[[Choose what counts as the whole. ~~ Chuno ki "poora" kise maanein.]]</p><div class="body"></div></div>
+{{Q:whole}}
+{{M:relative}}
+</section>
+<section id="scatter">
+<h2>Scatter plots and covariance</h2>
+<p>[[For two numerical variables, plot each case as a point. Look for direction (up or down), form (line or curve), strength and outliers. <b>Covariance</b> averages the product of the deviations: positive when both tend to be above or below their means together. ~~ Do numerical variables ke liye har case ek point. Disha (upar ya neeche), roop (line ya curve), taakat aur outliers dekho. <b>Covariance</b> deviations ke product ka average hai: positive jab dono saath mein mean se upar ya neeche hon.]]</p>
+<div class="key">$$s_{xy}=\frac{\sum (x_i-\bar x)(y_i-\bar y)}{n-1}$$</div>
+<p>[[Its size depends on units: change metres to centimetres and it becomes 100 times larger. ~~ Iska size units par nirbhar: metre ko centimetre karo to 100 guna.]]</p>
+{{M:scatter}}
+</section>
+<section id="correlation">
+<h2>Correlation</h2>
+<div class="key">$$r=\frac{s_{xy}}{s_x\,s_y},\qquad -1\le r\le 1$$</div>
+<p>[[$r$ has no units. $r=\pm1$ means all points on a straight line; $r$ near 0 means no straight-line pattern, though a curve may still exist. Adding constants or multiplying by positive numbers leaves $r$ unchanged; a negative multiplier flips its sign. Correlation does not prove cause. ~~ $r$ ki koi unit nahi. $r=\pm1$ matlab saare points ek seedhi line par; $r$ 0 ke paas matlab seedhi line wala pattern nahi, curve phir bhi ho sakta hai. Constant jodne ya positive number se guna se $r$ nahi badalta; negative multiplier sign ulta karta hai. Correlation kaaran saabit nahi karta.]]</p>
+<div class="ex ana"><h4>[[Comparison: ice cream and drowning ~~ Misaal: ice cream aur doobna]]</h4><p>[[Both rise in summer. Ice cream does not cause drowning; the heat drives both. ~~ Dono garmi mein badhte hain. Ice cream se koi nahi doobta; garmi dono ko chalati hai.]]</p></div>
+<p>[[The <b>point-biserial</b> correlation links a two-group variable (coded 0 and 1) with a numerical one: ~~ <b>Point-biserial</b> correlation do-group wale variable (0 aur 1) ko numerical variable se jodta hai:]]</p>
+<div class="key">$$r_{pb}=\frac{\bar Y_1-\bar Y_0}{s_Y}\sqrt{p_0p_1}$$</div>
+<p>[[Here $p_0,p_1$ are the group shares and $s_Y$ is the standard deviation of all values with divisor $n$. ~~ Yahan $p_0,p_1$ groups ke hisse aur $s_Y$ saari values ka standard deviation ($n$ se bhaag).]]</p>
+<div class="demo" id="d-corr"><h4>[[Make a correlation ~~ Correlation banao]]</h4><p class="hint">[[Change the slope and the noise and read r. ~~ Slope aur shor badlo, r padho.]]</p><div class="body"></div></div>
+{{Q:units}}
+{{M:correlation}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[reading contingency tables and relative frequencies, far the most; then covariance and correlation and how they change with units. ~~ sabse zyada contingency table aur relative frequency padhna; phir covariance, correlation aur units badalne ka asar.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

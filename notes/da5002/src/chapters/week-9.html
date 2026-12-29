@@ -1,0 +1,49 @@
+<section id="score">
+<h2>The score view</h2>
+<p>[[The score is the gradient of the log density with respect to the data, $\nabla_x\ln p(x)$. It points towards more likely places. The DDPM noise predictor approximates it up to a scale. ~~ Score log density ka data ke respect mein gradient hai, $\nabla_x\ln p(x)$. Ye zyada sambhav jagah ki taraf ishaara karta hai. DDPM noise predictor scale tak ise hi approximate karta hai.]]</p>
+<div class="key">$$\nabla_{x_t}\ln q(x_t)\approx-\frac{\epsilon_\theta(x_t,t)}{\sqrt{1-\bar\alpha_t}}$$</div>
+<p>[[So predicting noise and estimating the score are the same job. The minus sign says: to become more likely, move against the noise. ~~ To noise predict karna aur score estimate karna ek hi kaam. Minus sign: zyada sambhav banne ko noise ke ulte chalo.]]</p>
+{{M:score}}
+{{Q:score}}
+</section>
+
+<section id="cfg">
+<h2>Guidance</h2>
+<p>[[Classifier guidance adds the gradient of a separately trained classifier. Classifier-free guidance drops that classifier: one U-Net is trained with and without the condition, and at each step it is run twice. ~~ Classifier guidance alag train kiye classifier ka gradient jodta hai. Classifier-free guidance use hata deta hai: ek U-Net condition ke saath aur bina train hota hai, aur har step par do baar chalta hai.]]</p>
+<div class="key">$$\tilde\epsilon=\epsilon_u+w\,(\epsilon_c-\epsilon_u)$$</div>
+<p>[[With w = 0 the output is unconditional, with w = 1 it is the plain conditional one, and w above 1 pushes harder towards the condition, with less variety. Some books write $(1+w)\epsilon_c-w\,\epsilon_u$, where w = 0 already means conditional. Always read which form a question uses. ~~ w = 0 par unconditional, w = 1 par saada conditional, w 1 se upar condition ki taraf zyada zor, variety kam. Kuch kitaabein $(1+w)\epsilon_c-w\,\epsilon_u$ likhti hain, jahan w = 0 hi conditional hai. Sawaal ka roop hamesha dekho.]]</p>
+<div class="ex ana"><h4>[[Comparison: seasoning ~~ Misaal: tadka]]</h4><p>[[The difference between the plain dish and the flavoured dish is the flavour. Guidance says how many spoons of that difference to add. ~~ Saadi aur masale wali dish ka farak flavour hai. Guidance batata hai us farak ke kitne chammach daalne.]]</p></div>
+<div class="demo" id="d-cfg"><h4>[[Turn the guidance up ~~ Guidance badhao]]</h4><div class="body"></div></div>
+{{M:cfg}}
+{{Q:cfg}}
+</section>
+
+<section id="latent">
+<h2>Latent diffusion</h2>
+<p>[[Run the diffusion in the small latent space of an autoencoder instead of on pixels, then decode once at the end. Each step is far cheaper. ~~ Pixels ke bajaye autoencoder ke chhote latent space mein diffusion chalao, aakhir mein ek baar decode karo. Har step kaafi sasta.]]</p>
+</section>
+
+<section id="ddim">
+<h2>DDIM</h2>
+<p>[[DDIM uses the same training and the same network as DDPM, but defines a non-Markovian forward process with the same marginals. Its reverse step can be deterministic (noise scale $\sigma_t=0$) and can skip steps, so far fewer network calls are needed. ~~ DDIM, DDPM jaisi hi training aur network use karta hai, par same marginals wala non-Markovian forward process banata hai. Reverse step deterministic ($\sigma_t=0$) ho sakta hai aur steps chhod sakta hai, to network calls bahut kam.]]</p>
+<div class="key">$$x_{s}=\sqrt{\bar\alpha_{s}}\,\hat x_0+\sqrt{1-\bar\alpha_{s}}\,\epsilon_\theta(x_t,t),\qquad \hat x_0=\frac{x_t-\sqrt{1-\bar\alpha_t}\,\epsilon_\theta}{\sqrt{\bar\alpha_t}}$$</div>
+<p>[[Here s is the earlier step you jump to. With 1000 training steps and a sub-sequence of length 50, each sampling step jumps 20 and only 50 calls are made. ~~ Yahan s wo pehle wala step hai jahan kood rahe ho. 1000 training steps aur 50 lambai ki sub-sequence mein har step 20 koodta hai aur sirf 50 calls.]]</p>
+<div class="demo" id="d-ddim"><h4>[[Skip steps with DDIM ~~ DDIM se steps chhodo]]</h4><div class="body"></div></div>
+{{M:ddim}}
+{{Q:ddim}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[why DDIM is faster and what it shares with DDPM, classifier-free guidance values, the score link and x0 estimates ~~ DDIM tez kyun aur DDPM se kya saanjha, classifier-free guidance ke values, score ka rishta aur x0 andaaza]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

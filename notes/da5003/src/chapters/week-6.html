@@ -1,0 +1,39 @@
+<section id="cost">
+<h2>Why scaling is needed</h2>
+<p>[[A similarity graph on n points can have about $n^2/2$ edges. Storing W takes $n^2$ memory and a dense eigen decomposition about $n^3$ time. So we make W sparse (keep only nearest neighbours), use iterative eigen solvers that only need matrix vector products, or sample landmarks. ~~ n points ke similarity graph mein lagbhag $n^2/2$ edges. W rakhne ko $n^2$ memory, dense eigen decomposition $n^3$ time. Isliye W ko sparse karo (sirf nearest neighbours), sirf matrix vector product wale iterative solvers lo, ya landmarks sample karo.]]</p>
+<div class="demo" id="d-cost"><h4>[[Why eigenvectors get costly ~~ Eigenvectors mehnge kyun]]</h4><div class="body"></div></div>
+{{M:cost}}
+</section>
+
+<section id="sparsifier">
+<h2>Spectral sparsifiers</h2>
+<p>[[A graph H on the same vertices is an $\epsilon$ spectral sparsifier of G if, for every vector x: ~~ Same vertices wala graph H, G ka $\epsilon$ spectral sparsifier hai agar har vector x ke liye:]]</p>
+<div class="key">$$(1-\epsilon)\,x^TL_Gx\le x^TL_Hx\le(1+\epsilon)\,x^TL_Gx$$</div>
+<p>[[Taking x as an indicator of a set shows every cut is preserved within $1\pm\epsilon$, and the eigenvalues too. H keeps the same vertex set, has fewer edges, with changed weights. Sparsifiers with about $n\log n/\epsilon^2$ edges always exist. ~~ x ko set ka indicator lo to har cut $1\pm\epsilon$ ke andar bachta hai, eigenvalues bhi. H ka vertex set wahi, edges kam, weights badle. Lagbhag $n\log n/\epsilon^2$ edges wale sparsifiers hamesha hote hain.]]</p>
+{{M:sparsifier}}
+{{Q:sparsifier}}
+</section>
+
+<section id="sampling">
+<h2>Sampling edges</h2>
+<p>[[Keep edge e with probability $p_e$ and, if kept, give it weight $w_e/p_e$. The expected weight is then unchanged, so $E[L_H]=L_G$. Important edges need large $p_e$: the right choice is in proportion to effective resistance, which is 1 for a bridge and small inside a dense part. ~~ Edge e ko probability $p_e$ se rakho aur rakho to weight $w_e/p_e$. Expected weight wahi, to $E[L_H]=L_G$. Zaroori edges ko bada $p_e$: sahi chunaav effective resistance ke anupaat mein, jo bridge ke liye 1 aur ghane hisse mein chhota.]]</p>
+<div class="ex ana"><h4>[[Comparison: closing roads ~~ Misaal: sadak band karna]]</h4><p>[[You may close many parallel lanes in a city, never the only bridge over the river. ~~ Sheher ki kai samaantar galiyan band kar sakte ho, nadi ka akela pul kabhi nahi.]]</p></div>
+<div class="demo" id="d-sparse"><h4>[[Sample the edges ~~ Edges sample karo]]</h4><p class="hint">[[Complete graph on 12 vertices. The cut separates 6 from 6. ~~ 12 vertices ka complete graph. Cut 6 aur 6 alag karta hai.]]</p><div class="body"></div></div>
+{{M:sampling}}
+{{Q:sampling}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[the definition of a spectral sparsifier and the weight given to a sampled edge ~~ spectral sparsifier ki definition aur sample hue edge ka weight]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

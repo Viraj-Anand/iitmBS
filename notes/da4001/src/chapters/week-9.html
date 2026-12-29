@@ -1,0 +1,58 @@
+<section id="pick">
+<h2>Choosing a chart</h2>
+<div class="scroll"><table><thead><tr><th>[[Question ~~ Sawaal]]</th><th>Chart</th></tr></thead><tbody>
+<tr><td>[[change over time ~~ waqt ke saath badlaav]]</td><td>line</td></tr>
+<tr><td>[[compare categories ~~ categories ki tulna]]</td><td>bar</td></tr>
+<tr><td>[[spread of one number ~~ ek number ka phailaav]]</td><td>histogram, box plot</td></tr>
+<tr><td>[[link between two numbers ~~ do numbers ka rishta]]</td><td>scatter</td></tr>
+<tr><td>[[share of a whole with few parts ~~ kuch hisson ka share]]</td><td>[[stacked bar or pie ~~ stacked bar ya pie]]</td></tr></tbody></table></div>
+<p>[[Position and length are read far more accurately than angle, area or colour shade, so bars usually beat pies. ~~ Aankh position aur lambai ko angle, area ya rang ki gehrai se zyada sahi padhti hai, isliye bars aam taur par pie se behtar.]]</p>
+<div class="demo" id="d-chart"><h4>[[Pick the right chart ~~ Sahi chart chuno]]</h4><div class="body"></div></div>
+{{Q:chart}}
+{{M:chart}}
+</section>
+
+<section id="story">
+<h2>Telling a story with data</h2>
+<p>[[Start with the one thing the reader should do or know. Put it in the title, show only what supports it, and highlight with one colour. Say the unit and the source. ~~ Pehle tay karo reader ko ek kya baat samajhni ya karni hai. Wahi title mein likho, sirf use support karne wala dikhao, ek rang se highlight karo. Unit aur source batao.]]</p>
+<p>[[A bar chart must start at zero, because the length is the value. A cut axis makes a small difference look huge. ~~ Bar chart zero se shuru hona chahiye, kyunki lambai hi value hai. Kata axis chhota farak bahut bada dikhata hai.]]</p>
+<div class="demo" id="d-axisy"><h4>[[A cut axis changes the story ~~ Kata axis kahani badal deta hai]]</h4><p class="hint">[[Two shops sold 100 and 110 units. Move where the axis starts. ~~ Do dukaano ne 100 aur 110 units beche. Axis kahan se shuru ho, hilao.]]</p><div class="body"></div></div>
+{{M:axis0}}
+{{Q:axis0}}
+</section>
+
+<section id="streamlit">
+<h2>Streamlit and Plotly</h2>
+<p>[[Streamlit turns a Python script into a web page. The whole script runs again from top to bottom after every interaction, so cache slow loading with st.cache_data. Plotly makes charts you can zoom and hover. ~~ Streamlit Python script ko web page bana deta hai. Har interaction ke baad poori script upar se dobara chalti hai, isliye dheemi loading ko st.cache_data se cache karo. Plotly zoom aur hover wale charts banata hai.]]</p>
+<pre>import streamlit as st, plotly.express as px
+
+@st.cache_data
+def load(): return pd.read_csv("sales.csv")
+
+df = load()
+city = st.selectbox("City", df.city.unique())
+st.plotly_chart(px.line(df[df.city == city], x="month", y="sales"))</pre>
+{{Q:rerun}}
+{{M:rerun}}
+</section>
+
+<section id="bi">
+<h2>Power BI and Tableau</h2>
+<p>[[Both are drag and drop tools for dashboards, used when business users explore data without code. A dashboard should answer a few questions at a glance, with filters for detail. ~~ Dono drag and drop dashboard tools hain, jab business users bina code data dekhte hain. Dashboard kuch sawaalon ka jawab ek nazar mein de, detail ke liye filters.]]</p>
+<div class="ex ana"><h4>[[Comparison: a car dashboard ~~ Misaal: car ka dashboard]]</h4><p>[[Speed, fuel and warnings are visible at once. The engine manual is not on the screen. ~~ Speed, fuel aur warnings turant dikhte hain. Engine ki poori kitaab screen par nahi hoti.]]</p></div>
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[no past questions yet for this week; revise chart choice, the zero baseline and how Streamlit reruns ~~ is week ke past sawaal abhi nahi; chart choice, zero baseline aur Streamlit rerun dohrao]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

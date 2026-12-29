@@ -1,0 +1,54 @@
+<!-- Own text and examples. -->
+<section id="slackness">
+<h2>[[Soft margin dual and slackness ~~ Soft margin dual aur slackness]]</h2>
+<p>[[The soft margin dual is the hard margin dual with one change: each price is capped at $C$. ~~ Soft margin dual, hard margin dual hi hai, ek badlaav ke saath: har keemat ki seema $C$.]]</p>
+<div class="key">$$0\le\alpha_i\le C,\qquad\beta_i=C-\alpha_i,\qquad\alpha_i(1-y_iw^Tx_i-\xi_i)=0,\qquad\beta_i\xi_i=0$$</div>
+<div class="scroll"><table><thead><tr><th>[[Value of $\alpha_i$ ~~ $\alpha_i$ ki value]]</th><th>[[Where the point lies ~~ Point kahan hai]]</th></tr></thead><tbody>
+<tr><td>$\alpha_i=0$</td><td>[[$y_iw^Tx_i\ge1$, outside or on the margin ~~ bahar ya margin par]]</td></tr>
+<tr><td>$0\lt\alpha_i\lt C$</td><td>[[$y_iw^Tx_i=1$, on the margin ~~ theek margin par]]</td></tr>
+<tr><td>$\alpha_i=C$</td><td>[[$y_iw^Tx_i\le1$, on, inside or wrong side ~~ par, andar ya galat taraf]]</td></tr>
+</tbody></table></div>
+<p>[[Read the other way too: if $y_iw^Tx_i\lt1$ then $\alpha_i=C$; if $y_iw^Tx_i\gt1$ then $\alpha_i=0$. ~~ Ulta bhi padho: $y_iw^Tx_i\lt1$ ho to $\alpha_i=C$; $y_iw^Tx_i\gt1$ ho to $\alpha_i=0$.]]</p>
+<div class="demo" id="d-alpha"><h4>[[What does alpha say? ~~ Alpha kya kehta hai?]]</h4><p class="hint">[[Pick a value of alpha with C = 5. ~~ C = 5 ke saath alpha chuno.]]</p><div class="body"></div></div>
+{{Q:alpha}}
+{{M:alpha}}
+</section>
+
+<section id="fit">
+<h2>[[Underfitting and overfitting ~~ Underfitting aur overfitting]]</h2>
+<p>[[A model that is too simple has high bias and errs even on training data. A model that is too flexible has high variance: tiny training error, large test error. ~~ Bahut saral model ka bias zyada, training data par bhi galti. Bahut lacheela model ka variance zyada: training error chhota, test error bada.]]</p>
+{{M:fit}}
+</section>
+
+<section id="bagging">
+<h2>[[Bagging and random forests ~~ Bagging aur random forests]]</h2>
+<p>[[Bagging cuts variance. Draw many samples of size $n$ with replacement, train one model on each, and take the vote or average. A given point is left out of a bag with probability $(1-1/n)^n$, about 37 percent. ~~ Bagging variance ghatati hai. $n$ size ke kai samples replacement ke saath lo, har par ek model, phir vote ya average. Koi point bag se bahar rehne ki probability $(1-1/n)^n$, lagbhag 37 percent.]]</p>
+<p>[[A random forest bags deep trees and also lets each split look at only a random subset of features, so the trees differ more. ~~ Random forest gehre trees ki bagging hai, aur har split sirf kuch random features dekhta hai, taaki trees alag hon.]]</p>
+{{Q:bag}}
+{{M:bag}}
+</section>
+
+<section id="boosting">
+<h2>[[Boosting and AdaBoost ~~ Boosting aur AdaBoost]]</h2>
+<p>[[Boosting cuts bias. It trains weak learners one after another, each paying more attention to the points the earlier ones got wrong. ~~ Boosting bias ghatati hai. Kamzor learners ek ke baad ek, har agla pehle galat hue points par zyada dhyaan.]]</p>
+<div class="key">$$\alpha_t=\ln\sqrt{\frac{1-\varepsilon_t}{\varepsilon_t}}$$</div>
+<p>[[Here $\varepsilon_t$ is the weighted error. Wrong points are multiplied by $e^{\alpha_t}$, correct ones by $e^{-\alpha_t}$, then the weights are rescaled to add to 1. The final answer is $\operatorname{sign}\big(\sum_t\alpha_th_t(x)\big)$. ~~ Yahan $\varepsilon_t$ weighted error hai. Galat points $e^{\alpha_t}$ se aur sahi $e^{-\alpha_t}$ se guna, phir weights ka jod 1. Aakhri jawab $\operatorname{sign}\big(\sum_t\alpha_th_t(x)\big)$.]]</p>
+<div class="demo" id="d-ada"><h4>[[One round of AdaBoost ~~ AdaBoost ka ek round]]</h4><p class="hint">[[Choose how many of 10 points the stump gets wrong. ~~ Chuno ki stump 10 mein se kitne galat karta hai.]]</p><div class="body"></div></div>
+{{Q:boost}}
+{{M:boost}}
+</section>
+
+<section id="cheat">
+<h2>[[Cheat sheet ~~ Cheat sheet]]</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>[[Self-check ~~ Khud ko parkho]]</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[the soft margin dual and complementary slackness, then bagging and boosting. ~~ soft margin dual aur complementary slackness, phir bagging aur boosting.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">[[Start again with new numbers ~~ Naye numbers se phir shuru]]</button></div>
+</div>
+</section>

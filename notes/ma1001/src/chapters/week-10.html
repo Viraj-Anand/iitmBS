@@ -1,0 +1,51 @@
+<section id="graphs">
+<h2>The language of graphs</h2>
+<p>[[A graph $G=(V,E)$ has vertices and edges. In an undirected graph an edge joins two vertices both ways; in a directed graph it has a direction. The degree of a vertex is the number of edges at it. ~~ Graph $G=(V,E)$ mein vertices aur edges hote hain. Undirected graph mein edge dono taraf chalta hai; directed mein uski disha hoti hai. Vertex ki degree uspar lage edges ki ginti hai.]]</p>
+<div class="key">$$\sum_{v\in V}\deg(v)=2|E|$$</div>
+<p>[[So the number of vertices with odd degree is always even. A simple graph on $n$ vertices has at most $n(n-1)/2$ edges. A path visits vertices along edges without repeating; a cycle returns to the start. A connected graph has a path between every pair; a tree is connected with no cycle and has $n-1$ edges. ~~ Isliye odd degree wale vertices hamesha even ginti mein hote hain. $n$ vertices ke simple graph mein zyada se zyada $n(n-1)/2$ edges. Path edges par bina dohraye chalta hai; cycle wapas shuru par aata hai. Connected graph mein har do ke beech path hai; tree connected aur bina cycle hota hai, $n-1$ edges ke saath.]]</p>
+<div class="ex ana"><h4>[[Comparison: handshakes ~~ Misaal: haath milana]]</h4><p>[[Every handshake is felt by two people. Add up what everyone felt and you get twice the number of handshakes. ~~ Har handshake do logon ko hota hai. Sabki ginti jodo to handshakes ka do guna milta hai.]]</p></div>
+{{Q:degree}}
+{{M:graphs}}
+</section>
+<section id="matrix">
+<h2>Representing a graph</h2>
+<p>[[The adjacency matrix $A$ has $A_{ij}=1$ when there is an edge from $i$ to $j$. For an undirected graph it is symmetric, and each row adds to the degree. An adjacency list stores only the neighbours, which saves space when edges are few. ~~ Adjacency matrix $A$ mein $i$ se $j$ edge ho to $A_{ij}=1$. Undirected graph mein ye symmetric hai aur har row ka jod degree. Adjacency list sirf padosi rakhti hai, edges kam hon to jagah bachti hai.]]</p>
+<p>[[The entry $(i,j)$ of $A^k$ counts walks of length $k$ from $i$ to $j$. ~~ $A^k$ ki entry $(i,j)$, $i$ se $j$ tak length $k$ ke walks ginti hai.]]</p>
+{{Q:matrix}}
+{{M:matrix}}
+</section>
+<section id="search">
+<h2>Breadth-first and depth-first search</h2>
+<p>[[BFS explores in rings: all neighbours first, then their neighbours. It uses a queue, and in an unweighted graph it finds the fewest-edge distance from the start. DFS goes as deep as it can before backing up, using a stack or recursion. ~~ BFS ghere banakar chalta hai: pehle saare padosi, phir unke padosi. Ye queue use karta hai, aur unweighted graph mein start se sabse kam edges wali doori deta hai. DFS jitna gehra ja sake jaata hai phir lautta hai, stack ya recursion se.]]</p>
+<p>[[In a BFS tree of an undirected graph, a non-tree edge can only join vertices whose levels differ by at most 1. Both searches take $O(n+m)$ with lists and $O(n^2)$ with a matrix. ~~ Undirected graph ke BFS tree mein non-tree edge sirf un vertices ko jod sakta hai jinke level mein zyada se zyada 1 ka farak ho. Dono search list par $O(n+m)$, matrix par $O(n^2)$ lete hain.]]</p>
+<div class="demo" id="d-search"><h4>[[BFS and DFS step by step ~~ BFS aur DFS kadam kadam]]</h4><p class="hint">[[Pick a search and step. Neighbours are taken in alphabetical order. ~~ Search chuno aur step lo. Padosi ABC kram mein liye jaate hain.]]</p><div class="body"></div></div>
+{{Q:bfs}}
+{{M:search}}
+</section>
+<section id="sets">
+<h2>Independent sets, vertex cover and colouring</h2>
+<p>[[An independent set has no edge inside it. A vertex cover touches every edge. A set is independent exactly when the rest is a vertex cover, so largest independent set plus smallest cover equals $n$. ~~ Independent set ke andar koi edge nahi. Vertex cover har edge ko chhoota hai. Set independent tabhi hai jab baaki vertex cover ho, isliye sabse bada independent set plus sabse chhota cover $=n$.]]</p>
+<p>[[A colouring gives neighbours different colours; the fewest needed is the chromatic number. A graph with an edge needs 2 exactly when it has no odd cycle. A triangle forces 3, and $K_n$ needs $n$. Scheduling exams with no clash is colouring. ~~ Colouring padosiyon ko alag rang deti hai; kam se kam rang chromatic number hai. Edge wale graph ko theek 2 tab chahiye jab koi odd cycle na ho. Triangle 3 maangta hai, aur $K_n$ ko $n$. Bina takraav exam schedule banana colouring hai.]]</p>
+{{Q:cover}}
+{{M:sets}}
+</section>
+<section id="dag">
+<h2>DAGs and topological order</h2>
+<p>[[A DAG is a directed graph with no directed cycle. A topological order lists the vertices so that every edge points forward. It exists exactly for DAGs. Build it by repeatedly removing a vertex with indegree 0. ~~ DAG ek directed graph hai jisme koi directed cycle nahi. Topological order vertices ko aise rakhta hai ki har edge aage ki taraf ho. Ye sirf DAG mein hota hai. Indegree 0 wale vertex ko baar-baar hatao.]]</p>
+<div class="demo" id="d-topo"><h4>[[Order the tasks ~~ Kaam ko kram do]]</h4><p class="hint">[[Tap a task only when all the tasks before it are done. ~~ Task tabhi tap karo jab uske pehle wale ho chuke hon.]]</p><div class="body"></div></div>
+{{Q:topo}}
+{{M:dag}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[BFS and DFS trees and orders; independent sets, vertex cover and colouring; degrees and paths; adjacency matrices; topological orders. ~~ BFS aur DFS ke tree aur order; independent set, vertex cover aur colouring; degree aur path; adjacency matrix; topological order.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

@@ -1,0 +1,44 @@
+<section id="erm">
+<h2>Empirical risk minimisation</h2>
+<p>[[ERM returns the classifier in H with the smallest training error, which is the same as the highest training accuracy. It is as good as uniform convergence allows, and it overfits when H is too rich for the data. ~~ ERM H ka sabse kam training error wala classifier deta hai, yaani sabse zyada training accuracy. Uniform convergence jitna accha, aur H data ke liye bahut bhari ho to overfit.]]</p>
+{{M:erm}}
+{{Q:erm}}
+</section>
+
+<section id="tradeoff">
+<h2>Estimation against approximation</h2>
+<p>[[Take nested classes $H_1\subset H_2\subset\dots$. Going up, the approximation error falls or stays, while the estimation error grows. The total is usually smallest somewhere in the middle. More data moves that point towards richer classes. ~~ Nested classes $H_1\subset H_2\subset\dots$ lo. Upar jaate approximation error ghatta ya wahi, estimation error badhta. Kul aam taur par beech mein sabse kam. Zyada data wo point bhari classes ki taraf le jaata hai.]]</p>
+<div class="ex ana"><h4>[[Comparison: choosing a bag ~~ Misaal: bag chunna]]</h4><p>[[Too small and you cannot fit what you need; too large and you carry junk. ~~ Bahut chhota to zaroorat ka saamaan na aaye; bahut bada to kachra dhoyo.]]</p></div>
+</section>
+
+<section id="srm">
+<h2>Structural risk minimisation</h2>
+<p>[[SRM picks the class and classifier together by adding a penalty for richness to the training error: ~~ SRM training error mein class ke bhaaripan ka penalty jodkar class aur classifier saath chunta hai:]]</p>
+<div class="key">$$\hat h=\arg\min_{k,\;h\in H_k}\ \hat R(h)+\sqrt{\frac{\ln(2|H_k|/\delta_k)}{2n}}$$</div>
+<p>[[Regularisation in machine learning is the same idea in another form. ~~ Machine learning ka regularisation isi vichaar ka doosra roop hai.]]</p>
+<div class="demo" id="d-srm"><h4>[[Pick the model size ~~ Model size chuno]]</h4><p class="hint">[[Class k has 2 to the power 4k members. Training errors: 0.30, 0.18, 0.12, 0.10, 0.09. ~~ Class k mein 2 ki power 4k sadasya. Training errors: 0.30, 0.18, 0.12, 0.10, 0.09.]]</p><div class="body"></div></div>
+{{M:srm}}
+{{Q:srm}}
+</section>
+
+<section id="compression">
+<h2>Sample compression</h2>
+<p>[[If the learned classifier can be rebuilt from only k of the n training examples, and it is right on all the rest, it generalises, with error of order $k\ln n/n$. Intervals need 2 examples (the leftmost and rightmost positive), a threshold needs 1, and a maximum margin separator needs its support vectors. ~~ Seekha classifier n mein se sirf k examples se dobara ban sake aur baaki sab par sahi ho, to generalise karta hai, error order $k\ln n/n$. Interval ko 2 examples (sabse baayein aur daayein positive), threshold ko 1, aur maximum margin separator ko support vectors.]]</p>
+<div class="demo" id="d-comp2"><h4>[[Compress an interval learner ~~ Interval learner compress karo]]</h4><div class="body"></div></div>
+{{M:compression}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[matching the error names, what ERM optimises, and simple compression schemes ~~ error ke naam milana, ERM kya optimise karta hai, aur saade compression schemes]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

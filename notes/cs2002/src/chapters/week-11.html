@@ -1,0 +1,47 @@
+<section id="lp">
+<h2>Linear programming</h2>
+<p>[[Maximise or minimise a <b>linear objective</b> under <b>linear constraints</b>. A sweet shop makes barfi and halwa with limited milk and sugar; how many of each for the most profit? The allowed points form the <b>feasible region</b>, a convex polygon. If a best value exists, it is reached at a <b>corner</b>. The region may be empty (infeasible) or the objective unbounded. ~~ <b>Linear constraints</b> ke andar <b>linear objective</b> ko maximum ya minimum karo. Mithai dukaan barfi aur halwa banati hai, doodh aur cheeni seemit; zyada munafe ke liye kitne? Allowed points <b>feasible region</b> banate hain, ek convex polygon. Best value ho to kisi <b>corner</b> par milti hai. Region khaali (infeasible) ya objective unbounded ho sakta hai.]]</p>
+<div class="demo" id="d-lp"><h4>[[Move the objective ~~ Objective badlo]]</h4><div class="body"></div></div>
+<p>[[The <b>simplex</b> method walks from corner to corner while the value improves. Every linear program has a <b>dual</b>: a combination of the constraints that bounds the objective, and at the optimum the two values meet. ~~ <b>Simplex</b> method value badhne tak corner se corner chalta hai. Har linear program ka ek <b>dual</b> hota hai: constraints ka aisa jod jo objective ko bound kare, aur optimum par dono values milti hain.]]</p>
+{{M:lp}}
+{{Q:lpq}}
+</section>
+
+<section id="flows">
+<h2>[[Network flows ~~ Network flows]]</h2>
+<p>[[Send as much as possible from source s to sink t through pipes with <b>capacities</b>. Flow on an edge is at most its capacity, and at every other vertex inflow equals outflow. <b>Ford-Fulkerson</b>: find a path with spare capacity in the <b>residual graph</b> and push flow along it. The residual graph also has reverse edges, so an earlier choice can be undone. ~~ Source s se sink t tak <b>capacity</b> wale pipes se zyada se zyada bhejo. Edge par flow capacity se zyada nahi, aur baaki har vertex par aane wala = jaane wala. <b>Ford-Fulkerson</b>: <b>residual graph</b> mein bachi capacity wala path dhoondo aur flow bhejo. Residual graph mein ulte edges bhi hain, to purana faisla wapas ho sakta hai.]]</p>
+<div class="demo" id="d-flow"><h4>[[Push flow to the sink ~~ Flow sink tak bhejo]]</h4><div class="body"></div></div>
+<p>[[<b>Max flow = min cut</b>: a cut separates s from t, and its capacity is the sum of edges going from the s side to the t side. Choosing shortest augmenting paths by BFS keeps the number of rounds polynomial. Bipartite matching is a flow problem with capacity 1. ~~ <b>Max flow = min cut</b>: cut s ko t se alag karta hai, capacity = s side se t side jaane wale edges ka jod. BFS se sabse chhote path lene par rounds polynomial rehte hain. Bipartite matching capacity 1 wala flow problem hai.]]</p>
+{{M:flow}}
+{{Q:flowq}}
+</section>
+
+<section id="reductions">
+<h2>Reductions</h2>
+<p>[[A <b>reduction</b> turns every instance of problem A into an instance of problem B and turns B’s answer back. If the translation is cheap (polynomial), then: a fast method for B gives a fast method for A; and if A is hard, B is hard too. Direction matters. Bipartite matching reduces to max flow. ~~ <b>Reduction</b> problem A ke har instance ko problem B ke instance mein badalta hai aur B ka jawab wapas laata hai. Translation sasta (polynomial) ho to: B ka tez tareeka A ka tez tareeka deta hai; aur A mushkil ho to B bhi. Disha maayne rakhti hai. Bipartite matching, max flow mein reduce hoti hai.]]</p>
+<p>[[Examples: in a graph, U is an <b>independent set</b> exactly when the remaining vertices form a <b>vertex cover</b>. So an independent set of size at least k exists exactly when a vertex cover of size at most n − k exists. ~~ Misaal: graph mein U <b>independent set</b> hai theek tab jab baaki vertices <b>vertex cover</b> hain. Isliye kam se kam k size ka independent set tabhi jab zyada se zyada n − k size ka vertex cover.]]</p>
+{{M:red}}
+{{Q:redq}}
+</section>
+
+<section id="np">
+<h2>[[P, NP and hard problems ~~ P, NP aur mushkil problems]]</h2>
+<p>[[<b>P</b>: problems solvable in polynomial time. <b>NP</b>: problems whose proposed answer can be <b>checked</b> in polynomial time, like a filled Sudoku. P is inside NP. An <b>NP-complete</b> problem is in NP and every NP problem reduces to it: SAT, 3-SAT, independent set, vertex cover, travelling salesman (decision form), Hamiltonian cycle. A fast method for one would give P = NP, which nobody knows. ~~ <b>P</b>: polynomial time mein hal hone wali problems. <b>NP</b>: jinke jawab polynomial time mein <b>check</b> ho sakein, bhare Sudoku jaisa. P, NP ke andar hai. <b>NP-complete</b> problem NP mein hai aur har NP problem us mein reduce hoti hai: SAT, 3-SAT, independent set, vertex cover, travelling salesman (decision form), Hamiltonian cycle. Ek ka bhi tez tareeka P = NP de dega, jo kisi ko pata nahi.]]</p>
+{{M:np}}
+{{Q:npq}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: linear programming, network flows and cuts, reductions and NP. ~~ Aksar: linear programming, network flow aur cut, reductions aur NP.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+<p class="pyq"><a href="../../../practice/session/?paper=week-cs2002-11">[[Practise the past questions of week 11 ~~ Week 11 ke past questions karo]]</a></p>
+</section>

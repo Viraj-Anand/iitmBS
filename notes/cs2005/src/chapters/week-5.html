@@ -1,0 +1,54 @@
+<section id="why">
+<h2>[[Why generics ~~ Generics kyun]]</h2>
+<p>[[A list of Object accepts anything, so every read needs a cast that may fail while the program runs. A <b>type variable</b> says "some type, the same one everywhere". <code>Box&lt;String&gt;</code> accepts only strings and gives back strings, checked by the compiler. Like a labelled jar: you know what you will take out. ~~ Object ki list kuch bhi le leti hai, to har read par cast chahiye jo chalte waqt fail ho sakta hai. <b>Type variable</b> kehta hai "koi ek type, har jagah wahi". <code>Box&lt;String&gt;</code> sirf strings leta aur deta hai, compiler jaanch karta hai. Jaise label wala dabba.]]</p>
+<pre><code>class Box&lt;T&gt; { private T item;
+  void put(T x) { item = x; }
+  T get() { return item; } }
+static &lt;T&gt; void swap(T[] a, int i, int j) { T t = a[i]; a[i] = a[j]; a[j] = t; }</code></pre>
+<p>[[A generic method writes <code>&lt;T&gt;</code> before the return type. T can only be a reference type: <code>Box&lt;Integer&gt;</code>, not <code>Box&lt;int&gt;</code>. ~~ Generic method return type se pehle <code>&lt;T&gt;</code> likhta hai. T sirf reference type: <code>Box&lt;Integer&gt;</code>, <code>Box&lt;int&gt;</code> nahi.]]</p>
+{{M:why}}
+{{Q:why}}
+</section>
+
+<section id="bounds">
+<h2>[[Bounded type variables ~~ Bounded type variables]]</h2>
+<p>[[With a plain T you may only use what every Object has. A bound opens more: <code>&lt;T extends Number&gt;</code> allows doubleValue, and <code>&lt;T extends Comparable&lt;T&gt;&gt;</code> allows compareTo. The keyword is <b>extends</b> even for interfaces, and several bounds are joined with &amp;. Two type variables such as <code>&lt;S extends T, T&gt;</code> can tie two parameters together. ~~ Saade T par sirf Object wali cheezein chalti hain. Bound se aur khulta hai: <code>&lt;T extends Number&gt;</code> se doubleValue, <code>&lt;T extends Comparable&lt;T&gt;&gt;</code> se compareTo. Interface ke liye bhi <b>extends</b>, kai bounds &amp; se. <code>&lt;S extends T, T&gt;</code> do parameters ko jodta hai.]]</p>
+<div class="ex"><h4>[[Worked example: largest element ~~ Example: sabse bada element]]</h4><pre><code>static &lt;T extends Comparable&lt;T&gt;&gt; T max(T[] a) {
+  T best = a[0];
+  for (T x : a) if (x.compareTo(best) &gt; 0) best = x;
+  return best; }</code></pre></div>
+{{M:bounds}}
+{{Q:bound}}
+</section>
+
+<section id="wildcards">
+<h2>[[Generics, subtyping and wildcards ~~ Generics, subtyping aur wildcards]]</h2>
+<p>[[<code>List&lt;Integer&gt;</code> is <b>not</b> a subtype of <code>List&lt;Number&gt;</code>. If it were, you could add a Double to a list of integers through the second name. Wildcards recover flexibility: <code>List&lt;?&gt;</code> any list, <code>List&lt;? extends Number&gt;</code> a list of Number or a subtype (safe to <b>read</b> as Number), <code>List&lt;? super Integer&gt;</code> a list of Integer or a supertype (safe to <b>add</b> Integers). ~~ <code>List&lt;Integer&gt;</code>, <code>List&lt;Number&gt;</code> ka subtype <b>nahi</b> hai. Hota to doosre naam se integers ki list mein Double daal dete. Wildcards lachak dete hain: <code>List&lt;?&gt;</code> koi bhi list, <code>? extends Number</code> Number ya subtype (Number ki tarah <b>padhna</b> safe), <code>? super Integer</code> Integer ya supertype (Integer <b>daalna</b> safe).]]</p>
+<div class="demo" id="d-wild"><h4>[[What may go in? ~~ Kya andar jaa sakta hai?]]</h4><div class="body"></div></div>
+{{M:wildcards}}
+{{Q:sub}}
+{{Q:pecs}}
+</section>
+
+<section id="erasure">
+<h2>[[Type erasure and run time ~~ Type erasure aur run time]]</h2>
+<p>[[Generic types are checked by the compiler and then <b>erased</b>: T becomes its first bound, or Object. So at run time a <code>List&lt;String&gt;</code> and a <code>List&lt;Date&gt;</code> are the same class. Consequences: no <code>new T()</code>, no <code>new T[n]</code>, no <code>instanceof List&lt;String&gt;</code>, no static field of type T, and two methods that differ only in type arguments clash. ~~ Generic types compiler jaanchta hai, phir <b>mita deta hai</b>: T apna pehla bound ya Object ban jaata hai. To run time par <code>List&lt;String&gt;</code> aur <code>List&lt;Date&gt;</code> ek hi class. Nateeje: <code>new T()</code> nahi, <code>new T[n]</code> nahi, <code>instanceof List&lt;String&gt;</code> nahi, T type ka static field nahi, aur sirf type argument se alag do methods takraate hain.]]</p>
+<div class="demo" id="d-erase"><h4>[[Erase the types ~~ Types mitao]]</h4><div class="body"></div></div>
+{{M:erasure}}
+{{Q:erase}}
+{{Q:clash}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: the right method header with a bound or wildcard, then what remains after type erasure. ~~ Aksar poocha jaata hai: bound ya wildcard wala sahi method header, phir erasure ke baad kya bachta hai.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

@@ -1,0 +1,4 @@
+(()=>{
+  calc('d-loss',[['true noise 1',-2,2,.1,1,1],['true noise 2',-2,2,.1,-.5,1],['predicted 1',-2,2,.1,.8,1],['predicted 2',-2,2,.1,-.2,1]],([a,b,c,d])=>{const s=(a-c)**2+(b-d)**2;return{head:['quantity','value'],rows:[['sum of squares',fx(s,3)],['mean of squares',fx(s/2,3)]],note:L('Check whether a question asks for the sum or the mean.','Sawaal sum maang raha hai ya mean, dekho.')}});
+  calc('d-mean',[['x_t',-3,3,.1,1,1],['predicted noise',-2,2,.1,.5,1],['beta_t',.01,.5,.01,.1,2],['alpha bar_t',.05,.95,.05,.5,2]],([x,e,b,a])=>{const m=(x-b/Math.sqrt(1-a)*e)/Math.sqrt(1-b),x0=(x-Math.sqrt(1-a)*e)/Math.sqrt(a);return{head:['quantity','value'],rows:[['reverse mean',fx(m,3)],['estimate of x0',fx(x0,3)]],note:L('The mean moves only a little; the x0 estimate jumps all the way.','Mean thoda hi khisakta hai; x0 andaaza poori chhalaang.')}});
+})();

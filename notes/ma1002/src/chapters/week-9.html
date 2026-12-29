@@ -1,0 +1,38 @@
+<section id="variable">
+<h2>Random variables</h2>
+<p>[[A <b>random variable</b> $X$ gives a number to each outcome of a random experiment, such as the number of heads in three tosses. It is <b>discrete</b> if its values can be listed, and <b>continuous</b> if it can take any value in an interval. ~~ <b>Random variable</b> $X$ random experiment ke har natije ko ek number deta hai, jaise teen uchhaal mein heads ki ginti. <b>Discrete</b> jab values ki list ban sake, <b>continuous</b> jab interval mein koi bhi value le sake.]]</p>
+<div class="ex ana"><h4>[[Comparison: a scoreboard ~~ Misaal: scoreboard]]</h4><p>[[A match has countless ways to unfold, but the board keeps only the runs. A random variable is such a board. ~~ Match anginat tareeke se chal sakta hai, par board sirf runs rakhta hai. Random variable aisa hi board hai.]]</p></div>
+{{Q:kind}}
+{{M:variable}}
+</section>
+<section id="pmf">
+<h2>Probability mass function</h2>
+<p>[[For a discrete $X$, the PMF is $p(x)=P(X=x)$. Every value is between 0 and 1, and they add to 1. That second fact finds unknown constants. ~~ Discrete $X$ ke liye PMF $p(x)=P(X=x)$ hai. Har value 0 se 1 ke beech, aur sab ka jod 1. Doosri baat se unknown constant milta hai.]]</p>
+<div class="key">$$p(x)\ge0,\qquad \sum_x p(x)=1$$</div>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[$p(x)=kx$ for $x=1,2,3,4$. Then $10k=1$, so $k=0.1$ and $P(X\ge3)=0.3+0.4=0.7$. ~~ $x=1,2,3,4$ par $p(x)=kx$. $10k=1$, to $k=0.1$ aur $P(X\ge3)=0.3+0.4=0.7$.]]</p></div>
+<div class="demo" id="d-pmf"><h4>[[Heads in three tosses ~~ Teen uchhaal mein heads]]</h4><p class="hint">[[Change the chance of a head and watch the PMF. ~~ Head ka chance badlo aur PMF dekho.]]</p><div class="body"></div></div>
+{{Q:const}}
+{{M:pmf}}
+</section>
+<section id="cdf">
+<h2>Cumulative distribution function</h2>
+<p>[[The CDF is $F(x)=P(X\le x)$. It is defined for every real $x$, never decreases, goes from 0 to 1, and for a discrete variable is a staircase: flat between values, jumping by $p(x)$ at each value. ~~ CDF $F(x)=P(X\le x)$ hai. Har real $x$ par defined, kabhi ghatta nahi, 0 se 1 tak, aur discrete variable mein seedhi (staircase): values ke beech flat, har value par $p(x)$ ka jump.]]</p>
+<div class="key">$$P(a\lt X\le b)=F(b)-F(a)$$</div>
+<p>[[Watch the ends: $\lt$ and $\le$ give different answers for discrete variables. To get the PMF back, take the size of each jump. ~~ Siron par dhyaan do: discrete variable mein $\lt$ aur $\le$ alag jawab dete hain. PMF wapas paane ke liye har jump ka size lo.]]</p>
+<div class="demo" id="d-cdf"><h4>[[Climb the steps ~~ Seedhiyan chadho]]</h4><p class="hint">[[Move x and read F(x). ~~ x hilao aur F(x) padho.]]</p><div class="body"></div></div>
+{{Q:step}}
+{{M:cdf}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[finding a missing constant in a PMF and then a probability; reading probabilities from a CDF. ~~ PMF mein gayab constant nikaal kar probability; CDF se probability padhna.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

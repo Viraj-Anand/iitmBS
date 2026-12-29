@@ -1,0 +1,39 @@
+<section id="nested">
+<h2>Nested iteration</h2>
+<p>[[Questions about <b>pairs</b>, such as two students born in the same month, need a loop inside a loop. The outer loop picks a card X, moves it to the seen pile, and the inner loop compares X with every card still unseen. So each pair is compared exactly once. ~~ <b>Pairs</b> wale sawaal, jaise ek hi mahine mein paida hue do students, mein loop ke andar loop chahiye. Bahar wala loop card X uthakar dekhe hue dher mein rakhta hai, aur andar wala loop X ko har bache hue card se milata hai. Har jodi theek ek baar milti hai.]]</p>
+<div class="ex ana"><h4>[[Comparison: handshakes ~~ Misaal: haath milana]]</h4><p>[[Each person shakes hands with everyone who has not yet gone round, then steps out. ~~ Har aadmi un sab se haath milata hai jo abhi ghoome nahi, phir bahar ho jaata hai.]]</p></div>
+<p>[[Reset the inner loop's cards after each outer turn, or the inner loop finds nothing the second time. ~~ Har bahari chakkar ke baad andar wale loop ke cards wapas lao, warna doosri baar kuch nahi milega.]]</p>
+<div class="demo" id="d-pairs"><h4>[[Trace a nested loop ~~ Nested loop trace karo]]</h4><p class="hint">[[Watch which pairs are compared. ~~ Dekho kaunsi jodiyan milti hain.]]</p><div class="body"></div></div>
+{{Q:pair}}
+{{M:nested}}
+</section>
+<section id="count">
+<h2>Counting comparisons</h2>
+<p>[[With $n$ cards, the first is compared with $n-1$, the next with $n-2$ and so on. ~~ $n$ cards mein pehla $n-1$ se, agla $n-2$ se, aur aage aise hi.]]</p>
+<div class="key">$$(n-1)+(n-2)+\cdots+1=\frac{n(n-1)}2$$</div>
+<p>[[Comparing every card with every other in both orders, skipping itself, costs $n(n-1)$. Doubling the cards roughly multiplies the work by four. ~~ Dono taraf se milao (khud ko chhod kar) to $n(n-1)$. Cards dugne to kaam lagbhag chaar guna.]]</p>
+{{Q:grow}}
+{{M:count}}
+</section>
+<section id="binning">
+<h2>Binning</h2>
+<p>[[If only cards of the same group can match, first split the cards into <b>bins</b> by that field, then compare only within a bin. For a birthday pair, bin by month: 12 small jobs instead of one huge one. ~~ Agar sirf ek hi group ke cards match ho sakte hain, to pehle us field se cards ko <b>bins</b> mein baanto, phir sirf bin ke andar milao. Birthday jodi ke liye month se bin: ek bade kaam ki jagah 12 chhote.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[30 cards: all pairs cost 435. In 3 bins of 10: $3\times45=135$, about 3 times cheaper. ~~ 30 cards: saari jodiyan 435. 10-10 ke 3 bin: $3\times45=135$, lagbhag 3 guna sasta.]]</p></div>
+<div class="demo" id="d-bin"><h4>[[Count the comparisons ~~ Comparisons gino]]</h4><p class="hint">[[Change the number of cards and bins. ~~ Cards aur bins badlo.]]</p><div class="body"></div></div>
+<p>[[Binning is only valid when a match can never cross bins. ~~ Binning tabhi sahi hai jab match kabhi do bins ke paar na ho.]]</p>
+{{Q:valid}}
+{{M:binning}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[what a nested loop computes over pairs of records, and how many comparisons it makes. ~~ records ki jodiyon par nested loop kya nikaalta hai, aur kitne comparison karta hai.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

@@ -1,0 +1,72 @@
+<section id="make">
+<h2>[[Build tools: make ~~ Build tools: make]]</h2>
+<pre><code>app: main.o util.o            # target: prerequisites
+	gcc -o &#36;@ &#36;^             # [[this line starts with a TAB ~~ ye line TAB se shuru]]
+%.o: %.c
+	gcc -c &#36;&lt;
+.PHONY: clean
+clean:
+	rm -f *.o app</code></pre>
+<p>[[make rebuilds a target only if it is missing or a prerequisite is <b>newer</b>. <code>&#36;@</code> is the target, <code>&#36;&lt;</code> the first prerequisite, <code>&#36;^</code> all of them. Plain <code>make</code> builds the first target. A .PHONY target is a name, not a file. <code>make -n</code> only shows the commands. ~~ make target tabhi banata hai jab wo na ho ya koi prerequisite <b>naya</b> ho. <code>&#36;@</code> target, <code>&#36;&lt;</code> pehli prerequisite, <code>&#36;^</code> saari. Sirf <code>make</code> pehla target. .PHONY target naam hai, file nahi. <code>make -n</code> sirf commands dikhata hai.]]</p>
+<div class="demo" id="d-make"><h4>[[What will make rebuild? ~~ make kya dobara banayega?]]</h4><div class="body"></div></div>
+{{M:make}}
+{{Q:make}}
+</section>
+<section id="compress">
+<h2>[[Archives and compression ~~ Archive aur compression]]</h2>
+<p>[[<code>tar</code> packs many files into one archive. <code>gzip</code>, <code>bzip2</code> and <code>xz</code> compress one file (xz usually smallest and slowest to compress). <code>zip</code> does both. ~~ <code>tar</code> kai files ko ek archive mein bandhta hai. <code>gzip</code>, <code>bzip2</code>, <code>xz</code> ek file compress karte hain (xz aam taur par sabse chhota, compress mein dheema). <code>zip</code> dono karta hai.]]</p>
+<pre><code>tar -czvf a.tgz dir/        # c create, z gzip, v verbose, f file
+tar -tzf a.tgz              # [[list ~~ list]]
+tar -xzf a.tgz -C /tmp      # [[extract into /tmp ~~ /tmp mein nikalo]]
+tar --exclude='*.log' -czf b.tgz dir
+gzip f      # f.gz, f [[is replaced ~~ hat jaati hai]]
+gunzip f.gz ;  zcat f.gz</code></pre>
+<p>[[-j means bzip2 and -J means xz. The name after -f is the archive. ~~ -j yaani bzip2, -J yaani xz. -f ke baad wala naam archive ka hai.]]</p>
+{{M:tar}}
+{{Q:tar}}
+</section>
+<section id="network">
+<h2>[[IP addresses, ports and DNS ~~ IP address, port aur DNS]]</h2>
+<p>[[An <b>IP address</b> names a machine (IPv4: four numbers 0 to 255; IPv6 is longer). A <b>port</b> names a service on it: 22 SSH, 53 DNS, 80 HTTP, 443 HTTPS, 25 mail. <b>DNS</b> turns names into addresses. 127.0.0.1 (localhost) is your own machine. 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16 are private. /24 means the first 24 bits name the network, leaving 256 addresses. ~~ <b>IP address</b> machine ka pata (IPv4: 0 se 255 ke chaar number; IPv6 lamba). <b>Port</b> us par service: 22 SSH, 53 DNS, 80 HTTP, 443 HTTPS, 25 mail. <b>DNS</b> naam ko address banata hai. 127.0.0.1 (localhost) aapki apni machine. 10.0.0.0/8, 172.16.0.0/12 aur 192.168.0.0/16 private. /24 matlab pehle 24 bit network, 256 address bachte hain.]]</p>
+<div class="ex ana"><h4>[[Comparison: a building ~~ Misaal: building]]</h4><p>[[The IP address is the street address, the port is the flat number, DNS is the phone book. ~~ IP address gali ka pata, port flat number, DNS phone book.]]</p></div>
+<p><code>ip addr</code> (<code>ifconfig</code>), <code>ping host</code>, <code>dig name</code> / <code>nslookup</code>, <code>traceroute</code>, <code>ss -tulpn</code> (<code>netstat</code>), <code>curl URL</code>, <code>wget URL</code></p>
+<div class="demo" id="d-net"><h4>[[Which tool answers it? ~~ Kaunsa tool jawab dega?]]</h4><div class="body"></div></div>
+{{M:net}}
+{{Q:net}}
+</section>
+<section id="ssh">
+<h2>[[SSH: a secure remote shell ~~ SSH: surakshit remote shell]]</h2>
+<p>[[<code>ssh user@host</code> logs in over port 22 (<code>-p</code> changes it). <code>ssh user@host 'df -h'</code> runs one command. <code>scp</code> and <code>rsync</code> copy files. Keys: <code>ssh-keygen</code> makes a private and a public key; <code>ssh-copy-id</code> puts the <b>public</b> one in the server's <code>~/.ssh/authorized_keys</code>. The private key never leaves your machine and needs mode 600. ~~ <code>ssh user@host</code> port 22 par login (<code>-p</code> se badlo). <code>ssh user@host 'df -h'</code> ek command. <code>scp</code>, <code>rsync</code> files copy. Keys: <code>ssh-keygen</code> private aur public key banata hai; <code>ssh-copy-id</code> <b>public</b> wali server ke <code>~/.ssh/authorized_keys</code> mein rakhta hai. Private key aapki machine se bahar nahi jaati, mode 600.]]</p>
+{{M:ssh}}
+{{Q:ssh}}
+</section>
+<section id="diag">
+<h2>[[Diagnostics and hardware ~~ Jaanch aur hardware]]</h2>
+<p><code>uptime</code> (load), <code>top</code>, <code>free -h</code> (memory), <code>df -h</code> ([[space on each file system ~~ har file system ki jagah]]), <code>du -sh dir</code> ([[size of one folder ~~ ek folder ka size]]), <code>lscpu</code>, <code>lsblk</code>, <code>lspci</code>, <code>lsusb</code>, <code>mount</code>, <code>/proc/cpuinfo</code>, <code>/proc/meminfo</code></p>
+{{M:diag}}
+{{Q:diag}}
+</section>
+<section id="logs">
+<h2>[[Log analysis ~~ Log analysis]]</h2>
+<p>[[Logs are text in <code>/var/log</code> (syslog, auth.log, kern.log, nginx/access.log). <code>dmesg</code> shows kernel messages, <code>journalctl</code> reads the systemd journal, <code>tail -f</code> follows a file as it grows. The usual recipe is filter, cut a field, sort, count. ~~ Logs <code>/var/log</code> mein text files hain (syslog, auth.log, kern.log, nginx/access.log). <code>dmesg</code> kernel messages, <code>journalctl</code> systemd journal, <code>tail -f</code> badhti file dekhta hai. Aam tareeka: chhano, field kaato, sort, gino.]]</p>
+<pre><code># [[top 3 client addresses ~~ sabse zyada aane wale 3 address]]
+awk '{print &#36;1}' access.log | sort | uniq -c | sort -rn | head -3
+# [[count 404 replies ~~ 404 jawab gino]]
+awk '&#36;9==404' access.log | wc -l</code></pre>
+{{M:log}}
+{{Q:log}}
+<p class="pyq"><a href="../../../practice/session/?paper=week-se2001-2">[[Practise past questions on networking and SSH ~~ Networking aur SSH ke past questions]]</a></p>
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: log analysis pipelines, ssh and network tools, and tar options. ~~ Aksar poocha jaata hai: log analysis pipeline, ssh aur network tools, aur tar options.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

@@ -1,0 +1,51 @@
+<section id="tokens">
+<h2>Tokenisation and normalisation</h2>
+<p>[[Tokenisation splits text into units: words, subwords or characters. Normalisation makes forms consistent, for example lower casing or removing extra spaces. Decide with the task in mind: lower casing hides the difference between "US" and "us". ~~ Tokenisation text ko units mein todti hai: shabd, subword ya character. Normalisation roop ek sa karti hai, jaise lower case ya extra space hataana. Kaam dekh kar faisla karo: lower case se "US" aur "us" ka farak chhup jaata hai.]]</p>
+</section>
+
+<section id="stem">
+<h2>Stemming and lemmatisation</h2>
+<p>[[A stemmer chops endings by rules. It is fast, needs no dictionary, and may produce non words ("studi"). A lemmatiser returns the dictionary form using a lexicon and often the part of speech ("better" to "good"). Over-stemming merges unrelated words ("universe" and "university"); under-stemming keeps related words apart. ~~ Stemmer niyamon se ending kaatta hai. Tez, dictionary nahi chahiye, aur bemaane shabd ("studi") bana sakta hai. Lemmatiser lexicon aur aksar POS se dictionary roop deta hai ("better" se "good"). Over-stemming alag shabdon ko ek kar deti hai ("universe", "university"); under-stemming jude shabdon ko alag rakhti hai.]]</p>
+<p>[[For millions of search queries choose stemming for speed; for building a dictionary lookup choose lemmatisation. ~~ Lakhon search queries ke liye speed ko stemming; dictionary lookup ke liye lemmatisation.]]</p>
+<div class="ex ana"><h4>[[Comparison: scissors and a librarian ~~ Misaal: kainchi aur librarian]]</h4><p>[[Scissors cut every tail the same way. A librarian looks the word up. ~~ Kainchi har poonchh ek jaisi kaatti hai. Librarian shabd dhoondta hai.]]</p></div>
+{{M:stem}}
+{{Q:stem}}
+</section>
+
+<section id="morph">
+<h2>Morphemes</h2>
+<p>[[A morpheme is the smallest meaningful unit. A free morpheme stands alone ("book", "sleep"); a bound one must attach ("-ed", "un-"). Inflection keeps the word class ("walk", "walked"); derivation can change it ("happy", "happiness"). Item and arrangement treats a word as morphemes placed in order; item and process treats forms as made by rules that change a base, which handles allomorphs. ~~ Morpheme sabse chhoti arth wali ikaai. Free akela khada ho sakta hai ("book", "sleep"); bound ko judna padta hai ("-ed", "un-"). Inflection word class wahi rakhta hai; derivation badal sakta hai. Item and arrangement shabd ko kram mein rakhe morphemes maanta hai; item and process base ko badalne wale niyam, jo allomorphs sambhalta hai.]]</p>
+<p>[[Morphological analysis can give several analyses of a word without looking at the sentence; POS tagging picks one using context. ~~ Morphological analysis vaakya dekhe bina shabd ke kai vishleshan de sakta hai; POS tagging context se ek chunta hai.]]</p>
+{{M:morph}}
+{{Q:morph}}
+</section>
+
+<section id="fsm">
+<h2>Finite state machines</h2>
+<p>[[A finite state automaton reads symbols and ends in an accepting state or not: it only recognises. A transducer (FST) reads one string and writes another, so it can map "cats" to "cat + N + PL" and back. ~~ Finite state automaton symbols padhkar accept state mein khatam hota hai ya nahi: sirf pehchaanta hai. Transducer (FST) ek string padhkar doosri likhta hai, to "cats" ko "cat + N + PL" aur ulta bana sakta hai.]]</p>
+<div class="demo" id="d-fsm"><h4>[[Run a small machine ~~ Chhoti machine chalao]]</h4><p class="hint">[[It accepts an optional "un", then "happy" or "kind", then an optional "ness". ~~ Optional "un", phir "happy" ya "kind", phir optional "ness" leti hai.]]</p><div class="body"></div></div>
+{{M:fsm}}
+</section>
+
+<section id="bpe">
+<h2>Byte pair encoding</h2>
+<p>[[Start with characters. Count every adjacent pair over the corpus, weighted by word frequency. Merge the most frequent pair into a new symbol. Repeat for a chosen number of merges. New words are split using the learned merges, so rare words become known pieces. ~~ Characters se shuru. Corpus mein har padosi jodi gino, shabd frequency se weight karke. Sabse zyada wali jodi ko naye symbol mein jodo. Tay merges tak dohrao. Naye shabd seekhe merges se tootte hain, to durlabh shabd jaane-pehchaane tukde ban jaate hain.]]</p>
+<div class="demo" id="d-bpe"><h4>[[Learn subword merges ~~ Subword merge seekho]]</h4><p class="hint">[[Corpus: low 5, lower 2, newest 6, widest 3. ~~ Corpus: low 5, lower 2, newest 6, widest 3.]]</p><div class="body"></div></div>
+{{M:bpe}}
+{{Q:bpe}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[stemming against lemmatisation, free and bound morphemes, FSA against FST and BPE merges ~~ stemming banaam lemmatisation, free aur bound morpheme, FSA banaam FST aur BPE merge]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

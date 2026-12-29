@@ -1,0 +1,50 @@
+<!-- Own text and examples. -->
+<section id="pointers">
+<h2>[[What a pointer is ~~ Pointer kya hai]]</h2>
+<p>[[This is the most asked topic of the week. Every byte of memory has an <b>address</b>. A <b>pointer</b> is a variable that holds an address. <code>&amp;x</code> means "address of x", and <code>*p</code> means "the object that p points to". <code>int *p = &amp;x;</code> declares p and makes it point at x. ~~ Ye is week ka sabse zyada poochha jaane wala topic hai. Memory ke har byte ka ek <b>address</b> hai. <b>Pointer</b> wo variable hai jo address rakhta hai. <code>&amp;x</code> matlab "x ka address", aur <code>*p</code> matlab "p jis cheez par point karta hai". <code>int *p = &amp;x;</code> p banata hai aur use x par lagata hai.]]</p>
+<p>[[<code>*p = 9;</code> writes into x. <code>p = &amp;y;</code> moves the pointer to y and changes no number. <code>(*p)++</code> adds 1 to the object. <code>NULL</code> marks a pointer that points nowhere, and using <code>*</code> on it crashes. ~~ <code>*p = 9;</code> x mein likhta hai. <code>p = &amp;y;</code> pointer ko y par le jaata hai, koi number nahi badalta. <code>(*p)++</code> object mein 1 jodta hai. <code>NULL</code> wala pointer kahin nahi point karta, aur us par <code>*</code> lagana crash karata hai.]]</p>
+<p>[[A pointer to a pointer, <code>int **pp = &amp;p;</code>, needs two stars to reach the int: <code>**pp</code>. ~~ Pointer ka pointer, <code>int **pp = &amp;p;</code>, int tak pahunchne ke liye do star maangta hai: <code>**pp</code>.]]</p>
+<div class="ex ana"><h4>[[An address on a slip ~~ Parchi par pata]]</h4><p>[[The house is the variable and the slip with its address is the pointer. Copying the slip does not build a second house. ~~ Ghar variable hai aur pate wali parchi pointer. Parchi copy karne se doosra ghar nahi ban jaata.]]</p></div>
+<div class="demo" id="d-ptr"><h4>[[Follow the arrows ~~ Arrows follow karo]]</h4><p class="hint">[[Watch whether a line changes a value or only a pointer. ~~ Dekho line value badalti hai ya sirf pointer.]]</p><div class="body"></div></div>
+{{Q:star}}
+{{M:ptr}}
+</section>
+
+<section id="params">
+<h2>[[Pointers as parameters ~~ Parameters mein pointers]]</h2>
+<p>[[C passes copies, but a <b>copy of an address</b> still leads to the same variable. So a function that receives <code>int *</code> can change the caller's int by writing to <code>*x</code>. Assigning to the pointer parameter itself, <code>x = &amp;something;</code>, changes only the local copy. ~~ C copy pass karta hai, par <b>address ki copy</b> bhi usi variable tak le jaati hai. Isliye <code>int *</code> lene wala function <code>*x</code> mein likhkar caller ka int badal sakta hai. Parameter pointer ko hi badalna, <code>x = &amp;kuch;</code>, sirf local copy badalta hai.]]</p>
+<pre class="c"><code>void swap(int *x, int *y) {
+    int t = *x;  *x = *y;  *y = t;
+}
+swap(&amp;a, &amp;b);      // a and b really change</code></pre>
+{{Q:real}}
+{{M:param}}
+</section>
+
+<section id="endian">
+<h2>[[Endianness ~~ Endianness]]</h2>
+<p>[[A 4-byte int occupies 4 addresses. <b>Little-endian</b> machines (such as x86) store the least significant byte at the lowest address. <b>Big-endian</b> machines store the most significant byte first. ~~ 4-byte int 4 address gherta hai. <b>Little-endian</b> machine (jaise x86) sabse kam mahatva wala byte sabse chhote address par rakhti hai. <b>Big-endian</b> sabse zyada mahatva wala byte pehle.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua sawaal]]</h4><p>[[<code>0x11223344</code> stored at address 2000. Little-endian: 2000 holds 44, 2001 holds 33, 2002 holds 22, 2003 holds 11. Big-endian: 11, 22, 33, 44. ~~ <code>0x11223344</code> address 2000 par. Little-endian: 2000 mein 44, 2001 mein 33, 2002 mein 22, 2003 mein 11. Big-endian: 11, 22, 33, 44.]]</p></div>
+<div class="demo" id="d-end"><h4>[[Lay out the bytes ~~ Bytes bichhao]]</h4><p class="hint">[[Switch the byte order. ~~ Byte order badlo.]]</p><div class="body"></div></div>
+{{M:endian}}
+</section>
+
+<section id="align">
+<h2>[[Alignment and compiler optimisation ~~ Alignment aur compiler optimisation]]</h2>
+<p>[[Processors read fastest when an object starts at an address that is a multiple of its size, for example a 4-byte int at 1000 or 1004. This is <b>alignment</b>, and compilers add padding to keep it. A compiler may also reorder work, keep a variable in a register or remove a useless step, as long as the visible behaviour of a correct program stays the same. <code>volatile</code> tells it to read the variable from memory every time. ~~ Processor tab sabse tez padhta hai jab object apne size ke multiple wale address se shuru ho, jaise 4-byte int 1000 ya 1004 par. Ise <b>alignment</b> kehte hain, aur compiler iske liye padding jodta hai. Compiler kaam ka kram badal sakta hai, variable ko register mein rakh sakta hai ya bekaar step hata sakta hai, bas sahi program ka dikhne wala vyavhaar wahi rahe. <code>volatile</code> use har baar memory se padhne ko kehta hai.]]</p>
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[what the star and ampersand do in a given program, functions that receive pointers such as swap, and the byte order of an integer. ~~ diye program mein star aur ampersand kya karte hain, pointer lene wale functions jaise swap, aur integer ka byte order.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

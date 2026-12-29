@@ -1,0 +1,3 @@
+(()=>{const P=[['cat','cut'],['sun','snow'],['flaw','lawn']];let k=0;const o=el('pre',{class:'c'}),m=say();
+  const draw=()=>{const[a,b]=P[k],D=[...Array(a.length+1)].map((_,i)=>[...Array(b.length+1)].map((_,j)=>i&&j?0:i+j));for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)D[i][j]=Math.min(D[i-1][j]+1,D[i][j-1]+1,D[i-1][j-1]+(a[i-1]!==b[j-1]?1:0));o.textContent='     '+[...b].join(' ')+'\n'+D.map((r,i)=>(i?a[i-1]:' ')+'  '+r.join(' ')).join('\n');m.textContent=L('Edit distance = ','Edit distance = ')+D[a.length][b.length]};
+  body('d-edit').append(row(choice('words',P.map((p,i)=>[p.join(' / '),i]),k,v=>{k=v;draw()})),o,m);onLang(draw)})();

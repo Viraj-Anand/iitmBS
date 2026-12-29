@@ -1,0 +1,59 @@
+<section id="styles">
+<h2>[[Programming styles ~~ Programming ke andaaz]]</h2>
+<p>[[<b>Imperative</b> code says how: change variables step by step. <b>Declarative</b> code says what you want and leaves the how to the system. Asking for a dish by name is declarative; reading out the recipe is imperative. ~~ <b>Imperative</b> code batata hai kaise: variables ko kadam-kadam badlo. <b>Declarative</b> code batata hai kya chahiye. Dish ka naam lena declarative hai, poori recipe sunana imperative.]]</p>
+<div class="ex"><h4>[[Sum of the even numbers, two ways ~~ Even numbers ka sum, do tarike]]</h4><pre><code>int sum = 0;                      // imperative
+for (int x : a) if (x % 2 == 0) sum += x;
+
+IntStream.of(a).filter(x -&gt; x % 2 == 0).sum();  // declarative</code></pre></div>
+<p>[[<b>Top-down</b> design splits a task into smaller tasks, again and again. <b>Object oriented</b> design first finds the things (objects) in the problem and then what each can do. Java is mainly object oriented, with some functional style added later. ~~ <b>Top-down</b> design kaam ko baar-baar chhote kaamon mein todta hai. <b>Object oriented</b> design pehle problem ki cheezein (objects) dhoondta hai, phir unke kaam. Java mukhya roop se object oriented hai, functional andaaz baad mein juda.]]</p>
+{{Q:style}}
+</section>
+
+<section id="types">
+<h2>[[What types are for ~~ Types kis kaam ke]]</h2>
+<p>[[A type tells what a value means and which operations are allowed on it. With <b>static typing</b> each variable has a type fixed before the program runs, so many mistakes are caught by the compiler. With <b>dynamic typing</b> the type belongs to the value and errors appear only when the line runs. Java is statically typed. ~~ Type batata hai ki value ka matlab kya hai aur us par kya kar sakte hain. <b>Static typing</b> mein variable ka type chalne se pehle tay, to compiler kai galtiyan pakad leta hai. <b>Dynamic typing</b> mein type value ka hota hai aur error tabhi dikhta hai jab line chale. Java statically typed hai.]]</p>
+<p>[[Java source is compiled to <b>bytecode</b>, which the <b>Java Virtual Machine</b> runs. The same class file runs on any machine that has a JVM, like one film file played by many players. ~~ Java source <b>bytecode</b> banta hai, jise <b>JVM</b> chalati hai. Wahi class file har JVM wali machine par chalti hai, jaise ek film file kai players par.]]</p>
+{{M:types}}
+{{Q:static}}
+</section>
+
+<section id="memory">
+<h2>[[Scope, lifetime, stack and heap ~~ Scope, lifetime, stack aur heap]]</h2>
+<p>[[<b>Scope</b> is the part of the program text where a name can be used. <b>Lifetime</b> is how long the storage exists while the program runs. A local variable of a method can be alive but out of scope while that method is calling another one. ~~ <b>Scope</b> program text ka wo hissa hai jahan naam chalta hai. <b>Lifetime</b> run ke dauran storage kab tak rehti hai. Method jab doosre method ko call karta hai, uska local variable zinda hota hai par scope mein nahi.]]</p>
+<p>[[Every method call pushes an <b>activation record</b> on the <b>stack</b>: its parameters, locals and where to return. Returning pops it. Objects made with <code>new</code> live on the <b>heap</b> and stay as long as some reference can reach them; after that the <b>garbage collector</b> may reclaim them. ~~ Har method call <b>stack</b> par ek <b>activation record</b> daalta hai: parameters, locals aur wapas kahan jaana. Return par wo hat jaata hai. <code>new</code> se bane objects <b>heap</b> par rehte hain jab tak koi reference pahunch sake; uske baad <b>garbage collector</b> unhe hata sakta hai.]]</p>
+<div class="demo" id="d-stack"><h4>[[Watch the call stack ~~ Call stack dekho]]</h4><div class="body"></div></div>
+{{M:memory}}
+{{Q:alive}}
+</section>
+
+<section id="params">
+<h2>[[Passing values to methods ~~ Methods ko value dena]]</h2>
+<p>[[Java passes <b>everything by value</b>. For a primitive the value is the number itself. For an object the value is the reference, so the method and the caller look at the same object. Changing a field is visible outside; pointing the parameter to a new object is not. It is like giving a friend a copy of your house address: they can repaint the house, but writing another address on their paper does not move you. ~~ Java <b>sab kuch by value</b> bhejta hai. Primitive mein value number hai. Object mein value reference hai, to method aur caller ek hi object dekhte hain. Field badlo to bahar dikhega; parameter ko naye object par ghumao to nahi. Jaise dost ko apne ghar ke pate ki copy di: wo ghar rang sakta hai, par apne kaagaz par naya pata likhne se tum shift nahi hote.]]</p>
+<pre><code>static void f(int n, int[] a) { n = 9; a[0] = 9; a = new int[]{7}; }
+// int x = 1; int[] y = {1};  f(x, y);
+// x is still 1, y[0] is 9</code></pre>
+{{M:params}}
+{{Q:swap}}
+</section>
+
+<section id="oop">
+<h2>[[The ideas behind objects ~~ Objects ke peeche ke ideas]]</h2>
+<p>[[An <b>object</b> has state (instance variables), behaviour (methods) and its own identity. A <b>class</b> is the template for objects. Four ideas come up all term: <b>abstraction</b> (show what it does, not how), <b>encapsulation</b> (keep data private and change it only through methods), <b>inheritance</b> (reuse an existing class) and <b>dynamic lookup</b> (the method that runs is chosen at run time). <b>Subtyping</b> means one kind of object can be used where another is expected. ~~ <b>Object</b> mein state (instance variables), behaviour (methods) aur apni pehchaan hoti hai. <b>Class</b> uska saancha hai. Chaar ideas poore term aayenge: <b>abstraction</b> (kya karta hai dikhao, kaise nahi), <b>encapsulation</b> (data private, badlaav sirf methods se), <b>inheritance</b> (purani class dobara use) aur <b>dynamic lookup</b> (kaunsa method chalega, run time par tay). <b>Subtyping</b> matlab ek tarah ka object doosre ki jagah chal jaaye.]]</p>
+<div class="demo" id="d-sort"><h4>[[Which idea is it? ~~ Ye kaunsa idea hai?]]</h4><div class="body"></div></div>
+{{M:oop}}
+{{Q:subtype}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: scope against lifetime, what is on the stack or heap at a line, and garbage collection. ~~ Aksar poocha jaata hai: scope banaam lifetime, kisi line par stack ya heap mein kya hai, aur garbage collection.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

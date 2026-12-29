@@ -1,0 +1,5 @@
+const mem={fsm:"[[Moore: state. Mealy: state and input. ~~ Moore: state. Mealy: state aur input.]]",
+constructs:"[[Loops copy hardware. ~~ Loop hardware ki copy.]]",
+timing:"[[Setup uses longest path, hold the shortest. ~~ Setup lambe path se, hold chhote se.]]",
+pipe:"[[Shorter paths, faster clock. ~~ Chhote path, tez clock.]]"};
+module.exports={mem,sheet:[["FSM and timing",[["Moore and Mealy", "[[outputs ~~ output]]", "=[[state, or state plus input ~~ state, ya state + input]]", "fsm", "fsm"], ["Parameter", "[[reuse ~~ reuse]]", "=[[width set at instantiation ~~ instance par width]]", "constructs", "constructs"], ["Setup", "[[period]]", "T\\ge t_{cq}+t_{max}+t_{su}", "timing", "timing"], ["Hold", "[[check]]", "t_{cq}+t_{min}\\ge t_h", "timing", "timing"], ["Pipeline", "[[speed ~~ speed]]", "=[[register splits the path ~~ register path baant-ta]]", "pipe", "pipe"]]]],mistakes:["[[Slowing the clock to fix a hold violation. ~~ Hold violation ke liye clock dheema karna.]]", "[[Forgetting a default next state. ~~ Default next state bhoolna.]]"]};

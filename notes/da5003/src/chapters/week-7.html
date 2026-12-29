@@ -1,0 +1,46 @@
+<section id="setup">
+<h2>The learning setup</h2>
+<p>[[Pairs (x, y) come from an unknown distribution D. A classifier h maps x to a label. Its true risk is $R(h)=P_D(h(x)\ne y)$; its empirical risk is the fraction of training examples it gets wrong. We can compute the second and care about the first. ~~ Jodiyan (x, y) anjaan distribution D se aati hain. Classifier h, x ko label deta hai. True risk $R(h)=P_D(h(x)\ne y)$; empirical risk training examples par galtiyon ka fraction. Doosra nikaal sakte hain, fikar pehle ki hai.]]</p>
+</section>
+
+<section id="bayes">
+<h2>The Bayes classifier</h2>
+<p>[[Let $\eta(x)=P(y=1|x)$. No classifier beats the rule that picks the more likely label at every x. ~~ $\eta(x)=P(y=1|x)$. Har x par zyada sambhav label chunne wale niyam ko koi classifier nahi hara sakta.]]</p>
+<div class="key">$$h^*(x)=\mathbb 1\big[\eta(x)\gt\tfrac12\big],\qquad R^*=E_x\big[\min(\eta(x),1-\eta(x))\big]$$</div>
+<div class="ex ana"><h4>[[Comparison: weather bet ~~ Misaal: mausam ki shart]]</h4><p>[[If the chance of rain on such days is 30 percent, betting no rain is best, and you still lose 3 times in 10. ~~ Aise din par baarish 30 percent ho to na baarish ka daav sabse accha, phir bhi 10 mein 3 baar haaroge.]]</p></div>
+{{M:bayes}}
+{{Q:bayes}}
+</section>
+
+<section id="error">
+<h2>Bayes error</h2>
+<p>[[The Bayes error is never negative and at most one half. It is 0 only when the label is fully determined by x. With a table of $P(x)$ and $\eta(x)$, take the smaller of $\eta$ and $1-\eta$ at each x and average with weights $P(x)$. ~~ Bayes error kabhi negative nahi aur zyada se zyada aadha. 0 tabhi jab x se label poora tay. $P(x)$ aur $\eta(x)$ ki table ho to har x par $\eta$ aur $1-\eta$ mein chhota lo aur $P(x)$ se weighted average.]]</p>
+<div class="demo" id="d-bayes"><h4>[[Find the Bayes error ~~ Bayes error nikaalo]]</h4><p class="hint">[[x takes two values. ~~ x ke do values.]]</p><div class="body"></div></div>
+{{M:error}}
+{{Q:error}}
+</section>
+
+<section id="decomposition">
+<h2>Error decomposition</h2>
+<p>[[Learning picks $\hat h$ inside a class H. Let $h_H$ be the best member of H. ~~ Learning class H ke andar $\hat h$ chunta hai. $h_H$ H ka sabse accha sadasya.]]</p>
+<div class="key">$$R(\hat h)-R^*=\underbrace{R(\hat h)-R(h_H)}_{\text{estimation error}}+\underbrace{R(h_H)-R^*}_{\text{approximation error}}$$</div>
+<p>[[Approximation error comes from the class being too small; it is 0 if H contains the Bayes classifier. Estimation error comes from having finite data; it tends to grow with a bigger class and shrink with more data. ~~ Approximation error class ke chhote hone se; H mein Bayes classifier ho to 0. Estimation error kam data se; badi class se badhta, zyada data se ghatta hai.]]</p>
+<div class="demo" id="d-split"><h4>[[Split the error ~~ Error baanto]]</h4><div class="body"></div></div>
+{{M:decomposition}}
+{{Q:decomposition}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[the Bayes classifier and Bayes error from a distribution table, and estimation versus approximation error ~~ distribution table se Bayes classifier aur error, aur estimation banaam approximation error]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

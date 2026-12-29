@@ -1,0 +1,62 @@
+<section id="index">
+<h2>[[What an index is ~~ Index kya hai]]</h2>
+<p>[[An index is a separate sorted or hashed structure from a search key to where the record lies, like the index at the back of a book. It makes reading faster and writing slower, and takes space. ~~ Index ek alag sorted ya hashed structure hai jo search key se record ki jagah batata hai, kitaab ke peeche wale index jaisa. Padhna tez, likhna dheema, aur jagah lagti hai.]]</p>
+<ul>
+<li>[[<b>Primary (clustering)</b> index: on the key that orders the file. <b>Secondary</b>: on another key, so it must be dense. ~~ <b>Primary (clustering)</b> index: us key par jisse file sorted hai. <b>Secondary</b>: kisi aur key par, isliye dense hona zaroori.]]</li>
+<li>[[<b>Dense</b>: an entry for every key value. <b>Sparse</b>: one per block, only possible on a sorted file. ~~ <b>Dense</b>: har key value ki entry. <b>Sparse</b>: har block ki ek, sirf sorted file par.]]</li>
+<li>[[<b>Multilevel</b>: an index on the index, until the top fits in one block. ~~ <b>Multilevel</b>: index ka index, jab tak top ek block mein na aa jaaye.]]</li>
+</ul>
+<pre><code>CREATE INDEX idx_city ON customer(city);</code></pre>
+<p>[[Index the columns used in WHERE and joins. Do not index a tiny table or a column that changes constantly. ~~ WHERE aur join wale columns par index lagao. Chhoti table ya baar-baar badalne wale column par nahi.]]</p>
+{{M:dense}}
+{{Q:dense}}
+</section>
+
+<section id="blocks">
+<h2>[[Counting index blocks ~~ Index blocks ginna]]</h2>
+<p>[[The <b>blocking factor</b> is how many entries fit in one block: block size divided by entry size, rounded down. An index of n entries needs n divided by the blocking factor blocks, rounded up. The next level indexes those blocks. ~~ <b>Blocking factor</b> ek block mein kitni entries: block size bhaag entry size, neeche round. n entries ke liye n bhaag blocking factor blocks, upar round. Agla level unhi blocks ka index hai.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Example]]</h4><p>[[30000 records, sparse first level over 3000 data blocks, 100 entries per index block: level 1 has 30 blocks, level 2 has 1 block. Two levels, so 3 block reads find a record. ~~ 3000 data blocks par sparse pehla level, har index block mein 100 entries: level 1 mein 30 blocks, level 2 mein 1. Do levels, to record ke liye 3 block reads.]]</p></div>
+{{M:blocks}}
+{{Q:levels}}
+</section>
+
+<section id="bptree">
+<h2>B+ trees</h2>
+<p>[[A B+ tree of order n: an inner node has at most n children and at least n/2 rounded up (the root may have 2). All leaves are at the same depth, hold the keys in order and are linked. Inner keys only guide the search. ~~ Order n ka B+ tree: inner node ke zyada se zyada n bachche, kam se kam n/2 (upar round); root ke 2 ho sakte hain. Saari leaves ek depth par, keys sorted aur linked. Inner keys sirf raasta dikhati hain.]]</p>
+<p>[[Insert into the leaf. When a leaf overflows, split it and <b>copy</b> the first key of the right half up. When an inner node overflows, split and <b>move</b> the middle key up. A <b>B tree</b> stores each key once, also in inner nodes. ~~ Leaf mein daalo. Leaf bhar jaaye to todo aur daayein hisse ki pehli key upar <b>copy</b> karo. Inner node bhare to todo aur beech ki key upar <b>move</b> karo. <b>B tree</b> har key ek hi baar rakhta hai, inner nodes mein bhi.]]</p>
+<div class="demo" id="d-bpt"><h4>[[Grow a B+ tree ~~ B+ tree badhao]]</h4><div class="body"></div></div>
+{{M:bptree}}
+{{Q:split}}
+</section>
+
+<section id="hash">
+<h2>Hashing</h2>
+<p>[[A hash function sends a key to a bucket. Equality search costs about one bucket read, but hashing cannot answer a range. Too many keys in one bucket makes overflow chains. A good function spreads keys evenly. ~~ Hash function key ko bucket mein bhejta hai. Equality search lagbhag ek bucket read, par range nahi de sakta. Ek bucket mein zyada keys ho to overflow chain. Accha function keys barabar baant-ta hai.]]</p>
+<p>[[<b>Static</b> hashing has a fixed number of buckets. <b>Extendible</b> (dynamic) hashing uses a directory indexed by some bits of the hash, and splits only the bucket that overflows, doubling the directory when needed. ~~ <b>Static</b> hashing mein buckets fix. <b>Extendible</b> hashing mein hash ke kuch bits wali directory, sirf bhara bucket toot-ta hai, zaroorat par directory double.]]</p>
+<div class="demo" id="d-hash"><h4>[[Fill the buckets ~~ Buckets bharo]]</h4><div class="body"></div></div>
+{{M:hash}}
+{{Q:hash}}
+</section>
+
+<section id="bitmap">
+<h2>[[Bitmap indexes and choosing ~~ Bitmap index aur chunna]]</h2>
+<p>[[A bitmap index keeps one bit string per value of a column: bit i is 1 when row i has that value. Conditions become AND, OR and NOT of bit strings. It suits columns with few distinct values, such as gender or grade, in tables that are mostly read. ~~ Bitmap index har value ki ek bit string rakhta hai: row i mein wo value ho to bit 1. Conditions bit strings ke AND, OR, NOT ban jaati hain. Kam alag values wale columns aur zyada padhi jaane wali tables ke liye.]]</p>
+<div class="demo" id="d-bitmap"><h4>[[AND two bitmaps ~~ Do bitmaps ka AND]]</h4><div class="body"></div></div>
+{{M:bitmap}}
+{{Q:bitmap}}
+<p class="pyq"><a href="../../../practice/session/?paper=week-cs2001-9">[[Practise the past questions of week 9 ~~ Week 9 ke past questions karo]]</a></p>
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: inserting keys into B and B+ trees, and choosing the right kind of index, such as bitmap. ~~ Aksar poocha jaata hai: B aur B+ tree mein keys daalna, aur sahi index chunna, jaise bitmap.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

@@ -1,0 +1,5 @@
+const mem={cycle:"[[Fetch, decode, execute, write back. ~~ Fetch, decode, execute, write back.]]",
+datapath:"[[Two reads, one write, write on the edge. ~~ Do read, ek write, edge par.]]",
+control:"[[Opcode in, control signals out. ~~ Opcode andar, signals bahar.]]",
+verify:"[[Unit test first, then programs. ~~ Pehle unit test, phir programs.]]"};
+module.exports={mem,sheet:[["CPU",[["Instruction cycle", "[[steps ~~ steps]]", "=[[fetch, decode, execute, write ~~ fetch, decode, execute, write]]", "cycle", "cycle"], ["Register address", "[[bits]]", "\\log_2 N", "datapath", "datapath"], ["Run time", "[[performance ~~ performance]]", "N\\cdot CPI\\cdot T", "cycle", "cycle"], ["Control", "[[single or multi ~~ single ya multi]]", "=[[case statement or FSM ~~ case ya FSM]]", "control", "control"], ["Test", "[[order ~~ order]]", "=[[blocks then programs ~~ blocks phir programs]]", "verify", "verify"]]]],mistakes:["[[Writing to register 0 when the design treats it as always zero. ~~ Register 0 (hamesha zero) par likhna.]]", "[[Forgetting a default in the ALU case and getting a latch. ~~ ALU case mein default bhoolna, latch banna.]]"]};

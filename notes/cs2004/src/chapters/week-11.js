@@ -1,0 +1,7 @@
+panel("d-area",[["k","distribution",[["Uniform(0,4)",0],["Exponential(1)",1],["Normal(0,1)",2]],0],["a","from a",-3,4,.5,0],["w","width",0,4,.5,1]],({k,a,w})=>{const f=[x=>x>=0&&x<=4?.25:0,x=>x>=0?Math.exp(-x):0,x=>Math.exp(-x*x/2)/Math.sqrt(2*Math.PI)][k],b=a+w;let p=0;const lines=[];
+ const n=800,h=w/n;for(let i=0;i<n;i++)p+=f(a+(i+.5)*h)*h;for(let i=0;i<=24;i++){const x=a+w*i/24;lines.push([x,0,x,f(x),"--o"])}
+ return[[plot({x:[-3.5,8],y:[-.1,1.1],curves:[[f,"--b"]],lines}),kitTable(["a","b","P(a ≤ X ≤ b)"],[[a,b,fx(p,3)]])],w===0?"Zero width, zero area: one exact value has probability 0.":"The shaded area is the probability.",w===0?"Width zero, area zero: ek exact value ki probability 0.":"Rang wala area hi probability hai."]});
+panel("d-shift",[["a","a",-3,3,.5,2],["b","b",-2,2,.5,1]],({a,b})=>{const lo=Math.min(b,a+b),hi=Math.max(b,a+b),H=a?1/Math.abs(a):0;
+ const lines=a?[[lo,H,hi,H,"--a"],[lo,0,lo,H,"--a"],[hi,0,hi,H,"--a"]]:[[b,0,b,3,"--a"]];
+ return[[plot({x:[-5.5,5.5],y:[-.2,2.5],lines:[[0,1,1,1,"--b"],[0,0,0,1,"--b"],[1,0,1,1,"--b"],...lines]}),kitTable(["Y = aX + b","E[Y]","Var(Y)"],[[`${a}X + (${b})`,fx(a/2+b),fx(a*a/12,3)]])],
+ a===0?"With a = 0, Y is a constant: no density, variance 0.":`Width becomes ${fx(Math.abs(a),1)}, so height becomes ${fx(H)} and the area stays 1.`,a===0?"a = 0 to Y constant hai: density nahi, variance 0.":`Chaudai ${fx(Math.abs(a),1)} ho gayi, to height ${fx(H)}, aur area 1 hi raha.`]});

@@ -1,0 +1,34 @@
+<!-- Own text and examples. -->
+<section id="rc">
+<h2>[[RISC and CISC ~~ RISC aur CISC]]</h2>
+<p>[[CISC (like x86) has many, variable length instructions, some that work directly on memory. RISC (like RISC-V) has simple fixed length instructions and only loads and stores touch memory, which makes pipelining easier. ~~ CISC (x86) mein bahut, alag lambai wale instruction, kuch seedhe memory par. RISC (RISC-V) mein saade, ek lambai ke, sirf load/store memory chhute, pipelining aasaan.]]</p>
+<div class="ex ana"><h4>[[Comparison: Toolbox ~~ Misaal: Toolbox]]</h4><p>[[One fancy multi-tool against a few plain tools you combine. ~~ Ek fancy multi tool ya kuch saade tools jodkar.]]</p></div>
+<div class="demo" id="d-rc"><h4>[[RISC or CISC? ~~ RISC ya CISC?]]</h4><p class="hint">[[Sort the features. ~~ Features chaanto.]]</p><div class="body"></div></div>
+{{Q:rc}}
+{{M:rc}}
+</section>
+<section id="formats">
+<h2>[[RISC-V instruction formats ~~ Instruction format]]</h2>
+<p>[[RV32 has 32 registers, so each register field is 5 bits; x0 is always zero. R type: funct7 (7), rs2 (5), rs1 (5), funct3 (3), rd (5), opcode (7). I type has a 12 bit immediate; S and B split their immediates; U and J carry 20 bits. ~~ RV32 mein 32 register, har field 5 bit; x0 hamesha zero. R type: funct7, rs2, rs1, funct3, rd, opcode. I type 12 bit immediate; S, B immediate baant-te; U, J 20 bit.]]</p>
+{{Q:imm}}
+{{M:formats}}
+</section>
+<section id="encode">
+<h2>[[Reading machine code ~~ Machine code padhna]]</h2>
+<p>[[For add rd, rs1, rs2: opcode 0110011, funct3 000, funct7 0000000. sub differs only in funct7 = 0100000. Decode from the opcode first: it tells the format. ~~ add rd, rs1, rs2: opcode 0110011, funct3 000, funct7 0000000. sub mein sirf funct7 0100000. Pehle opcode dekho, wahi format batata.]]</p>
+<div class="demo" id="d-enc"><h4>[[Encode add and sub ~~ add, sub encode karo]]</h4><p class="hint">[[Choose the registers. ~~ Register chuno.]]</p><div class="body"></div></div>
+{{M:encode}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[No past papers; the questions follow the syllabus: field widths, immediate ranges and encoding. ~~ Purane paper nahi; field width, immediate range, encoding par sawaal.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

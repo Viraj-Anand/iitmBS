@@ -1,0 +1,29 @@
+<!-- Own text and examples. -->
+<section id="flow">
+<h2>[[One request end to end ~~ Ek request shuru se ant]]</h2>
+<p>[[In a full stack app the React component calls the API, Express middleware parses and authenticates, the handler validates input and uses the ORM, PostgreSQL stores the row, and the response updates state so the screen re renders. Validate on the server even if the form already checks, and never trust the client's user id: take it from the verified token. ~~ React component API bulata, Express middleware parse aur auth karta, handler input jaanch kar ORM use karta, PostgreSQL row rakhta, jawab state badalta aur screen re-render. Form jaanche tab bhi server par jaanch; client ki user id par bharosa mat karo, verified token se lo.]]</p>
+<div class="demo" id="d-flow"><h4>[[Order the trip ~~ Safar ka kram]]</h4><p class="hint">[[Step through a create request. ~~ Create request ko kadam se dekho.]]</p><div class="body"></div></div>
+{{Q:trust}}
+{{M:flow}}
+</section>
+
+<section id="deploy">
+<h2>[[Deployment ~~ Deployment]]</h2>
+<p>[[Build the front end (<code>npm run build</code>) into static files; compile the server. Keep configuration and secrets in <b>environment variables</b>, not in Git. Use a managed database, run <b>migrations</b>, serve over HTTPS, limit CORS to your origin, log errors and add a health route. Any secret placed in front end code is public. ~~ Frontend build karke static files; server compile. Config aur secrets <b>environment variables</b> mein, Git mein nahi. Managed database, <b>migrations</b>, HTTPS, CORS sirf apne origin, error log, health route. Frontend code mein rakha secret sabko dikhta.]]</p>
+{{M:deploy}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[no past questions yet; be able to trace a request and name where each concern lives. ~~ abhi past sawaal nahi; request trace karna aur har zimmedari kahan hai ye aana chahiye.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

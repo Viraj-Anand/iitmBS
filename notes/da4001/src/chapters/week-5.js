@@ -1,0 +1,10 @@
+(()=>{
+  pickshow('d-pick',[['map',0],['select',1],['concatenate',2],['pipeline',3]],v=>[
+    {pre:'ds = Dataset.from_dict({"text": ["ab", "abcd"]})\nds.map(lambda e: {"n": len(e["text"])})\n\nfeatures: [text, n]   rows: 2\nds itself still has only [text]',note:L('map returns a new dataset with the new column.','map naye column wala naya dataset lautata hai.')},
+    {pre:'len(ds)  ->  1000\nds.select(range(0, 100, 20))\n\nrows 0, 20, 40, 60, 80  (5 rows)',note:L('select picks rows by index. The stop value is not included.','select index se rows chunta hai. Stop value shamil nahi.')},
+    {pre:'a: [text, label]   2 rows\nb: [text, label]   3 rows\nconcatenate_datasets([a, b])  ->  5 rows',note:L('Rows are stacked, so the column names and types must match.','Rows upar-neeche judti hain, column naam aur type same hone chahiye.')},
+    {pre:'clf(["good", "bad"])\n\n[{"label": "POSITIVE", "score": 0.99},\n {"label": "NEGATIVE", "score": 0.99}]',note:L('A list, one dictionary per input. Scores here are only an illustration.','Ek list, har input ki ek dictionary. Scores sirf udaharan hain.')}][v]);
+  calc('d-steps',[['samples',160,4000,160,960],['batch per GPU',8,64,8,16],['GPUs',1,4,1,1],['accumulation',1,8,1,1],['epochs',1,10,1,3]],([n,b,g,a,e])=>{const batches=Math.ceil(n/(b*g)),up=Math.max(1,Math.floor(batches/a));return{head:['quantity','value'],rows:[['batches per epoch',batches],['updates per epoch',up],['total updates',up*e]],note:L(`${up} updates in each of ${e} epochs.`,`${e} epochs mein har ek ke ${up} updates.`)}});
+  calc('d-temp',[['temperature',.1,3,.1,1,1]],([T])=>{const z=[3,2,0],e=z.map(x=>Math.exp(x/T)),s=e[0]+e[1]+e[2];return{head:['word','logit','probability'],rows:['tea','coffee','sand'].map((w,i)=>[w,z[i],fx(e[i]/s,3)]),
+    note:T<1?L('Below 1: the top word takes more of the probability.','1 se kam: top word ko zyada probability.'):T>1?L('Above 1: the probabilities move closer together.','1 se upar: probabilities paas-paas aati hain.'):L('At 1 this is plain softmax.','1 par ye saada softmax hai.')}});
+})();

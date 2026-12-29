@@ -1,0 +1,35 @@
+<section id="matrix">
+<h2>Adjacency matrix</h2>
+<p>[[Number the nodes 0 to $n-1$. The <b>adjacency matrix</b> is an $n\times n$ table with $A[i][j]=1$ if there is an edge from $i$ to $j$, else 0. In code it can be a dictionary of dictionaries or a list of lists. ~~ Nodes ko 0 se $n-1$ number do. <b>Adjacency matrix</b> $n\times n$ table hai jahan $i$ se $j$ edge ho to $A[i][j]=1$, warna 0. Code mein dictionary ke andar dictionary ya list ke andar list.]]</p>
+<p>[[For an undirected graph the matrix is symmetric. A row sum is the out-degree, a column sum is the in-degree. With no self loops the diagonal is all 0. ~~ Undirected graph ki matrix symmetric hoti hai. Row ka jod out-degree, column ka jod in-degree. Self loop na ho to diagonal poora 0.]]</p>
+<div class="demo" id="d-matrix"><h4>[[Graph and matrix ~~ Graph aur matrix]]</h4><p class="hint">[[Click a cell to add or remove a directed edge. ~~ Cell dabakar directed edge jodo ya hatao.]]</p><div class="body"></div></div>
+{{Q:sym}}
+{{M:matrix}}
+</section>
+<section id="adjlist">
+<h2>Adjacency list</h2>
+<p>[[Store for every node the list of its neighbours, for example <code>{0: [1, 2], 1: [0], 2: [0]}</code>. It saves space when there are few edges, and visiting the neighbours of a node is direct. A matrix answers "is there an edge from i to j?" at once. ~~ Har node ke padosiyon ki list rakho, jaise <code>{0: [1, 2], 1: [0], 2: [0]}</code>. Edges kam hon to jagah bachti hai, aur padosiyon par ghoomna seedha hai. Matrix turant batati hai ki i se j edge hai ya nahi.]]</p>
+{{Q:store}}
+{{M:adjlist}}
+</section>
+<section id="paths">
+<h2>Paths and reachability</h2>
+<p>[[A <b>path</b> is a chain of edges. To find everything reachable from a start node, begin with it, then repeatedly add unvisited neighbours of visited nodes until nothing new appears. This gives the number of steps too, when you expand one layer at a time. ~~ <b>Path</b> edges ki chain hai. Start node se kahan tak pahunch sakte hain: pehle use lo, phir dekhe hue nodes ke naye padosi jodte raho jab tak kuch naya na aaye. Ek ek parat badhao to steps ki ginti bhi milti hai.]]</p>
+<p>[[In matrix terms, a two step path from $i$ to $j$ exists when some $k$ has $A[i][k]=1$ and $A[k][j]=1$. ~~ Matrix mein, $i$ se $j$ do step ka raasta tab hai jab kisi $k$ ke liye $A[i][k]=1$ aur $A[k][j]=1$.]]</p>
+<div class="demo" id="d-reach"><h4>[[Spread the reach ~~ Pahunch badhao]]</h4><p class="hint">[[Expand one layer at a time from node A. ~~ Node A se ek ek parat badhao.]]</p><div class="body"></div></div>
+{{Q:reach}}
+{{M:paths}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[what a procedure computes from an adjacency matrix: degrees, common neighbours, two step connections. ~~ adjacency matrix par procedure kya nikaalti hai: degree, common padosi, do step ke jod.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

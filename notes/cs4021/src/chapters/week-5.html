@@ -1,0 +1,37 @@
+<!-- Own text and examples. -->
+<section id="project">
+<h2>[[Project selection ~~ Project selection]]</h2>
+<p>[[Each project has a profit (positive or negative) and some require others. Choose a <b>closed</b> set (every prerequisite included) of maximum total. Build a network: s to each positive project with capacity equal to the profit, each negative project to t with capacity equal to the cost, and an <b>infinite</b> edge from a project to each prerequisite. Answer = (sum of positive profits) minus min cut; the source side of the cut is the chosen set. ~~ Har project ka profit (+ ya -) aur kuch ko doosre chahiye. <b>Closed</b> set (har prerequisite shamil) ka maximum total. Network: s se positive project (capacity profit), negative se t (capacity cost), project se prerequisite par <b>infinite</b> edge. Jawab = positive profits ka jod - min cut; source side chuna set.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Solved example]]</h4><p>[[X has profit 10 and needs Y, which costs 4. Cut choices: drop X (pay 10) or pay for Y (4). Min cut 4, answer 10 - 4 = 6. If Y cost 15, cut 10 and answer 0. ~~ X profit 10, Y (cost 4) chahiye. Min cut 4, jawab 6. Y 15 ka ho to jawab 0.]]</p></div>
+<div class="demo" id="d-proj"><h4>[[Is it worth it? ~~ Karna faydemand?]]</h4><p class="hint">[[Change the profit and the cost. ~~ Profit aur cost badlo.]]</p><div class="body"></div></div>
+{{Q:pq}}
+{{M:project}}
+</section>
+
+<section id="sched">
+<h2>[[Scheduling with flows ~~ Flow se scheduling]]</h2>
+<p>[[To assign people to shifts: s to each person (capacity = most shifts), person to each shift they can do (capacity 1), shift to t (capacity = people needed). The demands can be met iff the max flow equals the total demand. ~~ Logon ko shifts: s se vyakti (capacity = max shifts), vyakti se har possible shift (1), shift se t (kitne chahiye). Demand poori tab jab max flow = kul demand.]]</p>
+{{M:sched}}
+</section>
+
+<section id="elim">
+<h2>[[Elimination problems ~~ Elimination problems]]</h2>
+<p>[[Can team x still finish first? Give x all its remaining wins W. Make a node for each pair of other teams with remaining games: s to pair (capacity = games), pair to both teams (infinite), team i to t (capacity W minus its current wins). x is alive iff every source edge can be saturated. If some W minus wins is negative, x is already out. ~~ Kya team x abhi bhi pehli aa sakti? x ko saari bachi jeet W do. Baaki teams ke har jode ka node: s se jode (bache games), jode se dono teams (infinite), team i se t (W - abhi ki jeet). x zinda tab jab saare source edge bhar jaayein. Koi W - wins negative ho to x bahar.]]</p>
+<p>[[The "Marbles Elimination" style questions ask whether a game on a graph can be cleared; look for a flow or parity invariant. ~~ "Marbles Elimination" jaise sawaal graph par game saaf ho sakta poochte; flow ya parity invariant dhoondo.]]</p>
+{{M:elim}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[few questions are tagged here: the project selection cut with a gain and a cost, and elimination style games. ~~ yahan kam sawaal tagged hain: gain aur cost wala project selection cut aur elimination games.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

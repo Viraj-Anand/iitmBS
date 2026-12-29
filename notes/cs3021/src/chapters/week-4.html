@@ -1,0 +1,43 @@
+<!-- Own text and examples. -->
+<section id="generate">
+<h2>[[What a grammar generates ~~ Grammar kya banata hai]]</h2>
+<p>[[A <b>context-free grammar (CFG)</b> has variables, terminals, productions $A \to \alpha$ and a start variable $S$. A <b>derivation</b> replaces one variable at a time until only terminals remain. The strings so obtained form a <b>context-free language (CFL)</b>. ~~ <b>Context-free grammar (CFG)</b> mein variables, terminals, productions $A \to \alpha$ aur start variable $S$ hote hain. <b>Derivation</b> ek-ek variable ko badalta hai jab tak sirf terminals bachein. Aisi saari strings <b>context-free language (CFL)</b> banati hain.]]</p>
+<p>[[To describe the language, first find what each smaller variable produces, then put them together. $S \to aSb \mid \varepsilon$ gives $a^{n}b^{n}$: every step adds one a on the left and one b on the right. ~~ Language batane ke liye pehle chhote variables ki language dhoondo, phir jodo. $S \to aSb \mid \varepsilon$ se $a^{n}b^{n}$: har step baayein ek a aur daayein ek b jodta hai.]]</p>
+<p>[[A variable is <b>useless</b> if it cannot produce any terminal string or cannot be reached from $S$. Remove the non-producing ones first, then the unreachable ones. ~~ Variable <b>useless</b> hai agar wo koi terminal string na bana sake ya $S$ se na pahunche. Pehle na banane wale hatao, phir na pahunchne wale.]]</p>
+<div class="demo" id="d-der"><h4>[[Derive a string ~~ String derive karo]]</h4><p class="hint">[[Press the productions and grow a string from S. ~~ Productions dabao aur S se string ugaao.]]</p><div class="body"></div></div>
+{{Q:lang}}
+{{M:gen}}
+</section>
+
+<section id="ambig">
+<h2>[[Parse trees and ambiguity ~~ Parse tree aur ambiguity]]</h2>
+<p>[[A <b>parse tree</b> shows a derivation as a tree: the root is $S$, each inner node has the right side of one production as its children, and the leaves read left to right give the string. A grammar is <b>ambiguous</b> if some string has two different parse trees (equivalently, two different leftmost derivations). Rules such as $S \to SS$ or $E \to E+E \mid E*E$ are ambiguous. ~~ <b>Parse tree</b> derivation ko ped ki tarah dikhata hai: root $S$, har andar wale node ke bachche ek production ka daayan hissa, aur patte baayein se daayein padho to string. Grammar <b>ambiguous</b> hai agar kisi string ke do alag parse trees (yaani do alag leftmost derivations) hon. $S \to SS$ ya $E \to E+E \mid E*E$ jaise rules ambiguous hain.]]</p>
+<div class="ex ana"><h4>[[One sentence, two meanings ~~ Ek vaakya, do matlab]]</h4><p>[["I saw the man with the telescope" can mean that you used the telescope or that the man carried it. Same words, two trees. ~~ "Maine doorbeen wale aadmi ko dekha" ke do matlab ho sakte hain: doorbeen tumhare paas thi ya uske. Shabd wahi, ped do.]]</p></div>
+<p>[[Precedence and associativity are built in with layers: $E \to E+T \mid T$, $T \to T*F \mid F$, $F \to (E) \mid a$. Some languages are <b>inherently ambiguous</b>: every grammar for them is ambiguous. ~~ Precedence aur associativity layers se aati hai: $E \to E+T \mid T$, $T \to T*F \mid F$, $F \to (E) \mid a$. Kuch languages <b>inherently ambiguous</b> hain: unka har grammar ambiguous hai.]]</p>
+<div class="demo" id="d-amb"><h4>[[Two trees for one string ~~ Ek string ke do ped]]</h4><p class="hint">[[Compare the groupings of a + a * a. ~~ a + a * a ke do group dekho.]]</p><div class="body"></div></div>
+{{Q:trees}}
+{{M:ambig}}
+</section>
+
+<section id="normal">
+<h2>[[Normal forms ~~ Normal forms]]</h2>
+<p>[[<b>Chomsky normal form (CNF)</b>: every production is $A \to BC$ or $A \to a$ (with $S \to \varepsilon$ allowed if $S$ is on no right side). A string of length $n \ge 1$ then needs exactly $2n-1$ steps. <b>Greibach normal form (GNF)</b>: every production is $A \to a\alpha$, one terminal followed by variables, so each step produces one terminal. ~~ <b>Chomsky normal form (CNF)</b>: har production $A \to BC$ ya $A \to a$ ($S$ kisi daayein hisse mein na ho to $S \to \varepsilon$ chalta hai). Length $n \ge 1$ ki string ko theek $2n-1$ steps. <b>Greibach normal form (GNF)</b>: har production $A \to a\alpha$, ek terminal phir variables, to har step ek terminal deta hai.]]</p>
+<p>[[To reach CNF: remove $\varepsilon$ productions, remove unit productions $A \to B$, remove useless symbols, then break long right sides into pairs. ~~ CNF tak: $\varepsilon$ productions hatao, unit productions $A \to B$ hatao, useless symbols hatao, phir lambe daayein hisson ko jodon mein todo.]]</p>
+<div class="demo" id="d-cnf"><h4>[[Which form is it? ~~ Ye kaunsa form hai?]]</h4><p class="hint">[[Sort each production. ~~ Har production chhaanto.]]</p><div class="body"></div></div>
+{{M:normal}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[which strings or language a grammar generates, spotting ambiguity and counting parse trees, and the shapes allowed in CNF and GNF. ~~ grammar kaunsi strings ya language banata hai, ambiguity pehchanna aur parse trees ginna, aur CNF, GNF ke allowed roop.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

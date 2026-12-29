@@ -1,0 +1,70 @@
+<section id="cluster">
+<h2>Spark architecture</h2>
+<p>[[The driver runs your main program, builds the plan and hands out tasks. Executors are processes on worker nodes that run tasks and keep cached data. A cluster manager (YARN, Kubernetes or Spark standalone) gives out the machines. ~~ Driver tumhara main program chalata hai, plan banata hai aur tasks baantta hai. Executors worker nodes par processes hain jo tasks chalate aur cached data rakhte hain. Cluster manager (YARN, Kubernetes ya standalone) machines deta hai.]]</p>
+<div class="key">$$\text{action}\to\text{job}\to\text{stages (cut at shuffles)}\to\text{tasks (one per partition)}$$</div>
+<div class="ex ana"><h4>[[Comparison: a building site ~~ Misaal: construction site]]</h4><p>[[The engineer (driver) reads the drawing and assigns work. Labourers (executors) lay bricks. The contractor (cluster manager) supplies the labourers. ~~ Engineer (driver) drawing padhkar kaam baantta hai. Mazdoor (executors) eent lagate hain. Thekedaar (cluster manager) mazdoor deta hai.]]</p></div>
+<div class="demo" id="d-stages"><h4>[[Jobs, stages and tasks ~~ Jobs, stages aur tasks]]</h4><div class="body"></div></div>
+{{M:cluster}}
+{{Q:cluster}}
+</section>
+
+<section id="yarn">
+<h2>YARN</h2>
+<p>[[YARN is often called the operating system of a cluster: it manages memory and cores of all machines and gives containers to frameworks. Spark and MapReduce both run on it. Linux manages one machine, YARN manages many. ~~ YARN ko cluster ka operating system kehte hain: saari machines ki memory aur cores sambhalta hai aur frameworks ko containers deta hai. Spark aur MapReduce dono is par chalte hain. Linux ek machine sambhalta hai, YARN kai.]]</p>
+{{Q:yarn}}
+</section>
+
+<section id="lazy">
+<h2>Transformations and actions</h2>
+<p>[[map, filter, flatMap and reduceByKey are transformations: they only describe a new RDD. count, collect, take, reduce and saveAsTextFile are actions: they run the plan. A program with only transformations computes nothing. ~~ map, filter, flatMap, reduceByKey transformations hain: sirf naya RDD batate hain. count, collect, take, reduce, saveAsTextFile actions hain: plan chalate hain. Sirf transformations wala program kuch compute nahi karta.]]</p>
+<pre>rdd = sc.parallelize([1, 2, 3, 4])
+odd = rdd.filter(lambda x: x % 2 == 1)   # nothing runs
+sq = odd.map(lambda x: x * x)            # nothing runs
+sq.collect()                             # [1, 9] now it runs</pre>
+{{M:lazy}}
+</section>
+
+<section id="rdd">
+<h2>Reading RDD code</h2>
+<p>[[map gives one output per input. flatMap gives any number and flattens the lists. reduceByKey combines values with the same key. To predict the output, write the data after every line. ~~ map har input ka ek output. flatMap kitne bhi output aur lists ko flat karta hai. reduceByKey same key ki values jodta hai. Output nikalne ke liye har line ke baad data likho.]]</p>
+<pre>lines = sc.parallelize(["a b a", "b c"])
+words = lines.flatMap(lambda s: s.split())     # a b a b c
+pairs = words.map(lambda w: (w, 1))
+pairs.reduceByKey(lambda x, y: x + y).collect()
+# [('a', 2), ('b', 2), ('c', 1)] in some order</pre>
+<div class="demo" id="d-rdd"><h4>[[What does the code print? ~~ Code kya print karega?]]</h4><div class="body"></div></div>
+{{M:rdd}}
+{{Q:rdd}}
+</section>
+
+<section id="shared">
+<h2>Broadcast variables and cache</h2>
+<p>[[The function you pass to map runs on executors. It can capture ordinary values from the driver, which are copied with each task. For a larger read only value use a broadcast variable, sent once to each executor. An RDD operation cannot be started from inside another RDD operation, because executors do not have the SparkContext. ~~ map ko diya function executors par chalta hai. Wo driver ki saadharan values pakad sakta hai jo har task ke saath copy hoti hain. Badi read only value ke liye broadcast variable lo, jo har executor ko ek baar jaati hai. Ek RDD operation ke andar doosra RDD operation shuru nahi kar sakte, kyunki executors ke paas SparkContext nahi.]]</p>
+<pre>limit = sc.broadcast(50000)
+bad = txns.filter(lambda t: t.amount &gt; limit.value)</pre>
+<p>[[cache keeps an RDD in memory after it is first computed, so later actions reuse it instead of recomputing from the source. ~~ cache RDD ko pehli baar compute hone ke baad memory mein rakhta hai, baad ke actions use dobara use karte hain.]]</p>
+{{M:shared}}
+{{Q:shared}}
+</section>
+
+<section id="sql">
+<h2>Spark SQL and DataFrames</h2>
+<p>[[A DataFrame has named columns, so Spark can optimise the query. For a question such as average hits per customer, group by the customer id, count, and then average the counts. Spark does this across the cluster even for a billion rows. ~~ DataFrame mein naam wale columns hote hain, isliye Spark query optimise kar sakta hai. Har customer ke average hits ke liye: customer id par groupBy, count, phir counts ka average. Spark billion rows par bhi cluster mein kar leta hai.]]</p>
+<pre>per_ip = df.groupBy("ip").count()
+per_ip.agg(avg("count")).show()</pre>
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[what Spark code prints and when it runs (transformations against actions), broadcast variables, jobs, stages and tasks, and the role of YARN ~~ Spark code kya print karta hai aur kab chalta hai (transformation banaam action), broadcast variables, jobs stages tasks, aur YARN ka kaam]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

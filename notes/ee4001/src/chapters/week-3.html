@@ -1,0 +1,41 @@
+<!-- Own text and examples. -->
+<section id="gaussian">
+<h2>[[The Gaussian and classification ~~ Gaussian aur classification]]</h2>
+<p>[[A univariate Gaussian is fully fixed by its mean and variance. The maximum likelihood estimates are the sample mean and the average squared distance from it. ~~ Univariate Gaussian mean aur variance se poori tarah tay hota hai. Maximum likelihood estimate sample mean aur usse ausat squared doori hain.]]</p>
+<div class="key">$$N(x;\mu,\sigma^2)=\frac{1}{\sqrt{2\pi\sigma^2}}\exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right),\qquad \hat\mu=\frac1N\sum x_i,\;\hat\sigma^2=\frac1N\sum (x_i-\hat\mu)^2$$</div>
+<p>[[To classify x between two classes, compare prior times likelihood (Bayes rule) and pick the larger. With equal priors and equal variances the boundary is the midpoint of the means. The error is the area of the overlapping tails; moving the boundary trades one kind of error for the other. ~~ Do class mein x ko baantne ke liye prior guna likelihood (Bayes rule) compare karo aur bada chuno. Barabar prior aur variance par boundary means ke beech mein. Error overlap wali poonchh ka area hai; boundary khiskane se ek galti ghat ti, doosri badhti.]]</p>
+<div class="ex ana"><h4>[[Comparison: two bus routes ~~ Misaal: do bus route]]</h4><p>[[One bus usually takes 20 minutes, another 40, both with some spread. Told only the time taken, you guess the route whose usual time explains it better. ~~ Ek bus aam taur par 20 minute, doosri 40, dono mein thoda utaar chadhav. Sirf samay sunkar tum woh route bataoge jo use behtar samjhata hai.]]</p></div>
+<p>[[A bivariate Gaussian uses a mean vector and a covariance matrix. A diagonal matrix gives axis aligned ellipses; off diagonal terms tilt them. ~~ Bivariate Gaussian mean vector aur covariance matrix leta hai. Diagonal matrix se seedhe ellipse; off diagonal terms unhe tirchha karte hain.]]</p>
+<div class="demo" id="d-two"><h4>[[Move the boundary ~~ Boundary khiskao]]</h4><p class="hint">[[Two classes with means 0 and 4, standard deviation 1. ~~ Do class, mean 0 aur 4, standard deviation 1.]]</p><div class="body"></div></div>
+{{M:gauss}}
+</section>
+<section id="gmm">
+<h2>[[Mixture of Gaussians ~~ Gaussians ka mixture]]</h2>
+<p>[[One bell cannot describe a sound spoken by many people. A Gaussian mixture model (GMM) adds several, with weights that are not negative and add to one. ~~ Ek bell kai logon ki awaaz nahi samjha sakti. Gaussian mixture model (GMM) kai bell jodta hai, weights negative nahi aur kul ek.]]</p>
+<div class="key">$$p(x)=\sum_{k=1}^{K}w_k\,N(x;\mu_k,\sigma_k^2),\qquad \log L=\sum_{n=1}^{N}\log\sum_{k=1}^{K}w_k\,N(x_n;\mu_k,\sigma_k^2)$$</div>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya udaharan]]</h4><p>[[x = 1, two parts with weight 0.5 each, means 0 and 2, variance 1. Each part has density 0.242 at x = 1, so p(x) = 0.5 × 0.242 + 0.5 × 0.242 = 0.242. ~~ x = 1, dono ka weight 0.5, mean 0 aur 2, variance 1. x = 1 par har ek ki density 0.242, to p(x) = 0.242.]]</p></div>
+<p>[[Note the order in the log likelihood: a sum over components inside the log, a sum over data points outside. ~~ Log likelihood mein kram dekho: components ka jod log ke andar, data points ka jod bahar.]]</p>
+{{Q:order}}
+{{M:gmm}}
+</section>
+<section id="em">
+<h2>[[Estimating a GMM with EM ~~ EM se GMM estimate]]</h2>
+<p>[[We do not know which component made each point. EM alternates. E step: give each point a responsibility for each component. M step: recompute each weight, mean and variance as averages weighted by responsibility. The likelihood never decreases, but EM can stop at a local maximum. ~~ Pata nahi kaunsa point kis component ne banaya. EM baari baari karta hai. E step: har point ko har component ki responsibility do. M step: responsibility se weighted average lekar weight, mean, variance nikalo. Likelihood kabhi nahi ghat ti, par EM local maximum par ruk sakta hai.]]</p>
+<div class="key">$$\gamma_{nk}=\frac{w_kN_k(x_n)}{\sum_j w_jN_j(x_n)},\quad N_k=\sum_n\gamma_{nk},\quad \mu_k=\frac{\sum_n\gamma_{nk}x_n}{N_k},\quad w_k=\frac{N_k}{N}$$</div>
+<p>[[So each mean moves towards the points it is responsible for, and a component's weight grows if it claims more than its current share. ~~ Har mean un points ki taraf jaata hai jinki zimmedari uski hai, aur jo apne hisse se zyada le uska weight badhta hai.]]</p>
+<div class="demo" id="d-em"><h4>[[Step through EM ~~ EM kadam kadam]]</h4><p class="hint">[[Watch two means walk to two clusters. ~~ Do means ko do cluster tak jaate dekho.]]</p><div class="body"></div></div>
+{{M:em}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: what fixes a Gaussian, the GMM log likelihood formula, the likelihood of a point under a mixture, where means and weights move in the next M step. ~~ Zyada poocha jata hai: Gaussian kisse tay, GMM log likelihood, mixture mein point ki likelihood, agle M step mein mean aur weight kahan jayenge.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

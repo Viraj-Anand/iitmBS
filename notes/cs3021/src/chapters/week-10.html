@@ -1,0 +1,41 @@
+<!-- Own text and examples. -->
+<section id="time">
+<h2>[[Time and space ~~ Time aur space]]</h2>
+<p>[[The <b>time</b> of a TM is the largest number of steps it takes on inputs of length $n$; its <b>space</b> is the number of tape cells used. We keep only the growth rate: $O(n^{2})$ means at most a constant times $n^{2}$ for large $n$. ~~ TM ka <b>time</b> length $n$ ke inputs par steps ki sabse badi ginti hai; <b>space</b> istemaal hue tape cells. Hum sirf growth rate rakhte hain: $O(n^{2})$ matlab bade $n$ par $n^{2}$ ke constant guna se zyada nahi.]]</p>
+<p>[[A polynomial such as $n^{3}$ stays usable as $n$ grows; $2^{n}$ does not. A machine that runs in time $t$ can touch at most about $t$ cells, so space is never much more than time. ~~ $n^{3}$ jaisa polynomial $n$ badhne par bhi kaam ka rehta hai; $2^{n}$ nahi. Time $t$ mein chalne wali machine lagbhag $t$ cells hi chhoo sakti hai, isliye space time se bahut zyada nahi hota.]]</p>
+<div class="demo" id="d-grow"><h4>[[Race the growth rates ~~ Growth rates ki daud]]</h4><p class="hint">[[Move n and compare. ~~ n badlo aur compare karo.]]</p><div class="body"></div></div>
+{{Q:order}}
+{{M:growth}}
+</section>
+
+<section id="classes">
+<h2>[[The classes P, NP, PSPACE and more ~~ P, NP, PSPACE aur aage]]</h2>
+<p>[[<b>P</b>: decidable in polynomial time by a deterministic TM. <b>NP</b>: decidable in polynomial time by a nondeterministic TM, or equivalently, a yes answer has a <b>certificate</b> that can be checked in polynomial time. <b>PSPACE</b>: polynomial space. <b>EXPTIME</b>: exponential time. ~~ <b>P</b>: deterministic TM se polynomial time mein decide. <b>NP</b>: nondeterministic TM se polynomial time, yaani "haan" ka ek <b>certificate</b> jo polynomial time mein check ho. <b>PSPACE</b>: polynomial space. <b>EXPTIME</b>: exponential time.]]</p>
+<p>$$P \subseteq NP \subseteq PSPACE \subseteq EXPTIME$$</p>
+<p>[[We know $P \ne EXPTIME$, but not whether $P = NP$. Savitch's theorem gives $PSPACE = NPSPACE$: nondeterminism costs only a square in space. Space can be reused, time cannot. ~~ Hume pata hai $P \ne EXPTIME$, par $P = NP$ hai ya nahi, ye nahi. Savitch ke theorem se $PSPACE = NPSPACE$: space mein nondeterminism ki keemat sirf square. Space dobara use hota hai, time nahi.]]</p>
+<div class="ex ana"><h4>[[Sudoku ~~ Sudoku]]</h4><p>[[Checking a filled grid is quick. Finding the filling may take a long search. That gap is the question of P against NP. ~~ Bhara hua grid check karna jaldi hota hai. Use bharna lambi khoj ho sakti hai. P banaam NP isi faasle ka sawaal hai.]]</p></div>
+<div class="demo" id="d-cert"><h4>[[Check or search? ~~ Check ya khoj?]]</h4><p class="hint">[[Pick numbers that add up to the target. Checking is one addition; searching tries subsets. ~~ Aise numbers chuno jinka jod target ho. Check karna ek jod hai; khojna subsets try karna.]]</p><div class="body"></div></div>
+{{Q:npdef}}
+{{M:classes}}
+</section>
+
+<section id="coclass">
+<h2>[[Complements ~~ Complements]]</h2>
+<p>[[<b>coNP</b> holds the complements of NP problems: a <b>no</b> answer has a short certificate. Tautology is in coNP. $P$ is closed under complement, so $P = NP$ would force $NP = coNP$. ~~ <b>coNP</b> mein NP problems ke complements hain: "nahi" jawab ka chhota certificate. Tautology coNP mein hai. $P$ complement ke under closed hai, isliye $P = NP$ se $NP = coNP$ zaroor.]]</p>
+{{M:co}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[no past questions are available for this week, so it follows the syllabus: growth rates, what P and NP mean, and how the classes contain each other. ~~ is week ke past questions nahi hain, isliye syllabus ke hisaab se: growth rates, P aur NP ka matlab, aur classes ka andar-bahar.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

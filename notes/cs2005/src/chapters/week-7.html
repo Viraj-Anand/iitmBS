@@ -1,0 +1,69 @@
+<section id="exceptions">
+<h2>[[Checked and unchecked exceptions ~~ Checked aur unchecked exceptions]]</h2>
+<p>[[An <b>exception</b> is an object that reports a problem and leaves the normal path. The root is <code>Throwable</code>, with <code>Error</code> (the JVM is in trouble, do not catch) and <code>Exception</code>. Subclasses of <code>RuntimeException</code> are <b>unchecked</b>: usually your bug, such as a null reference or a bad index. All other exceptions are <b>checked</b>: the compiler insists that you catch them or declare them with <code>throws</code>. ~~ <b>Exception</b> ek object hai jo gadbad batata hai aur normal raasta chhod deta hai. Jad <code>Throwable</code>, uske neeche <code>Error</code> (JVM mushkil mein, catch mat karo) aur <code>Exception</code>. <code>RuntimeException</code> ke subclass <b>unchecked</b>: aam taur par aapka bug, jaise null ya galat index. Baaki sab <b>checked</b>: compiler zid karta hai ki catch karo ya <code>throws</code> mein likho.]]</p>
+<div class="scroll"><table><thead><tr><th>Checked</th><th>Unchecked</th></tr></thead><tbody>
+<tr><td>IOException, FileNotFoundException</td><td>NullPointerException</td></tr>
+<tr><td>ClassNotFoundException</td><td>ArrayIndexOutOfBoundsException</td></tr>
+<tr><td>CloneNotSupportedException, InterruptedException</td><td>ArithmeticException, ClassCastException</td></tr>
+</tbody></table></div>
+<p>[[An overriding method may not throw more checked exceptions than the method it replaces; it may throw fewer or narrower ones. ~~ Override karne wala method purane se zyada checked exceptions nahi phenk sakta; kam ya chhote phenk sakta hai.]]</p>
+{{M:exceptions}}
+{{Q:checked}}
+</section>
+
+<section id="flow">
+<h2>[[try, catch and finally ~~ try, catch aur finally]]</h2>
+<p>[[When a line inside <code>try</code> throws, the rest of the block is skipped and the <b>first matching</b> catch runs. So the subclass catch must come before the superclass one, or it does not compile. <code>finally</code> runs in every case, even after a return. An exception that no catch matches goes up the call stack. ~~ <code>try</code> ki koi line throw kare to baaki block chhoot jaata hai aur <b>pehla matching</b> catch chalta hai. Isliye subclass wala catch pehle likho, warna compile nahi hoga. <code>finally</code> har haal mein chalta hai, return ke baad bhi. Jo kisi catch se na mile wo call stack mein upar jaata hai.]]</p>
+<p>[[<code>try (Scanner in = …) { }</code> closes the resource by itself. ~~ <code>try (Scanner in = …) { }</code> resource khud band karta hai.]]</p>
+<div class="demo" id="d-flow"><h4>[[Follow the exception ~~ Exception ka raasta]]</h4><div class="body"></div></div>
+{{M:flow}}
+{{Q:order}}
+{{Q:finally}}
+</section>
+
+<section id="custom">
+<h2>[[Your own exceptions and chaining ~~ Apne exceptions aur chaining]]</h2>
+<p>[[Extend <code>Exception</code> for a checked type or <code>RuntimeException</code> for an unchecked one, pass a message to super, and use <code>throw</code> to raise it. Do not confuse it with <code>throws</code> in the header. To keep the original reason, <b>chain</b> it: <code>new BankException("failed", e)</code> or <code>x.initCause(e)</code>, and read it back with <code>getCause()</code>. ~~ Checked ke liye <code>Exception</code>, unchecked ke liye <code>RuntimeException</code> extend karo, message super ko do, <code>throw</code> se phenko. Header wale <code>throws</code> se mat milao. Asli wajah bachane ko <b>chain</b> karo: <code>new BankException("failed", e)</code> ya <code>x.initCause(e)</code>, aur <code>getCause()</code> se padho.]]</p>
+<pre><code>class LowBalance extends Exception {
+  LowBalance(String msg) { super(msg); } }
+void pay(int x) throws LowBalance {
+  if (x &gt; bal) throw new LowBalance("only " + bal); }</code></pre>
+{{M:custom}}
+{{Q:throws}}
+</section>
+
+<section id="assert">
+<h2>Assertions</h2>
+<p>[[<code>assert condition : message;</code> states something that must be true. If it is false, an <b>AssertionError</b> is thrown. Assertions are <b>off by default</b> and run only with <code>java -ea</code>. Use them to catch your own mistakes, not to validate user input, and never put needed work inside one. ~~ <code>assert condition : message;</code> wo baat likhta hai jo sach honi hi chahiye. Jhooth ho to <b>AssertionError</b>. Assertions <b>default se band</b> hain, sirf <code>java -ea</code> par chalte hain. Apni galtiyan pakadne ke liye, user input jaanchne ke liye nahi, aur zaroori kaam andar mat rakho.]]</p>
+{{M:assert}}
+{{Q:assert}}
+</section>
+
+<section id="packages">
+<h2>Packages</h2>
+<p>[[A <b>package</b> groups classes and prevents name clashes. The file starts with <code>package com.shop.billing;</code> and sits in the folder com/shop/billing. Another package uses the full name or an <code>import</code>. <code>import java.util.*;</code> does not include subpackages. <code>java.lang</code> is imported for you. Members with no modifier are visible only inside the same package; protected also reaches subclasses outside, through their own inherited members. ~~ <b>Package</b> classes ko samoohon mein rakhta aur naam ka takraav rokta hai. File <code>package com.shop.billing;</code> se shuru aur com/shop/billing folder mein. Doosre package se poora naam ya <code>import</code>. <code>import java.util.*;</code> subpackages nahi laata. <code>java.lang</code> apne aap. Bina modifier members sirf usi package mein; protected bahar ki subclass tak, unke virasat wale members se.]]</p>
+{{M:packages}}
+{{Q:pack}}
+</section>
+
+<section id="logging">
+<h2>Logging</h2>
+<p>[[Print statements must be deleted later; a <b>logger</b> can be switched off. Levels from most to least serious: SEVERE, WARNING, INFO, CONFIG, FINE, FINER, FINEST. A logger passes on messages at its level or more serious, and the default level is INFO. <code>Logger.getGlobal().info("start");</code> Handlers, filters and formatters decide where a record goes and how it looks. ~~ Print statements baad mein hatane padte hain; <b>logger</b> band kiya ja sakta hai. Gambheer se halke: SEVERE, WARNING, INFO, CONFIG, FINE, FINER, FINEST. Logger apne level ya usse gambheer messages aage deta hai, default INFO. Handlers, filters, formatters tay karte hain record kahan aur kaise jaaye.]]</p>
+<div class="demo" id="d-log"><h4>[[Which messages get out? ~~ Kaunse message bahar aayenge?]]</h4><div class="body"></div></div>
+{{M:logging}}
+{{Q:level}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: the path through try, catch and finally with checked and unchecked exceptions, then access across packages. ~~ Aksar poocha jaata hai: checked aur unchecked ke saath try, catch, finally ka raasta, phir packages ke paar access.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

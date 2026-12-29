@@ -1,0 +1,49 @@
+<section id="derive">
+<h2>From the ELBO to noise prediction</h2>
+<p>[[The ELBO of a diffusion model splits into one KL per step, between the true reverse step $q(x_{t-1}|x_t,x_0)$, which is a Gaussian we can write down, and the model step. With the variance fixed, each KL becomes a squared distance between two means, and rewriting the mean in terms of noise leaves a simple regression. ~~ Diffusion model ka ELBO har step ke ek KL mein bat jaata hai: asli reverse step $q(x_{t-1}|x_t,x_0)$, jo likha ja sakne wala Gaussian hai, aur model step ke beech. Variance fixed ho to har KL do means ke beech squared doori, aur mean ko noise ke roop mein likhne par saada regression bachta hai.]]</p>
+</section>
+
+<section id="loss">
+<h2>The simplified loss</h2>
+<div class="key">$$L=\mathbb E_{x_0,\epsilon,t}\,\big\|\epsilon-\epsilon_\theta\big(\sqrt{\bar\alpha_t}x_0+\sqrt{1-\bar\alpha_t}\epsilon,\ t\big)\big\|^2$$</div>
+<p>[[Training: take a data point, pick a random t, draw noise, build $x_t$, predict the noise, take a gradient step. Some code averages over the dimensions, some sums; read which. ~~ Training: data point lo, random t chuno, noise lo, $x_t$ banao, noise predict karo, gradient step. Kuch code dimensions par average karta hai, kuch jod; dhyan se padho.]]</p>
+<div class="demo" id="d-loss"><h4>[[Noise prediction loss ~~ Noise prediction loss]]</h4><div class="body"></div></div>
+{{M:loss}}
+{{Q:loss}}
+</section>
+
+<section id="mean">
+<h2>The reverse step</h2>
+<div class="key">$$\mu_\theta(x_t,t)=\frac{1}{\sqrt{\alpha_t}}\left(x_t-\frac{\beta_t}{\sqrt{1-\bar\alpha_t}}\,\epsilon_\theta(x_t,t)\right),\qquad x_{t-1}=\mu_\theta+\sigma_t z$$</div>
+<p>[[The clean estimate from the predicted noise is $\hat x_0=(x_t-\sqrt{1-\bar\alpha_t}\,\epsilon_\theta)/\sqrt{\bar\alpha_t}$. No new noise z is added at the last step. ~~ Predicted noise se saaf andaaza $\hat x_0=(x_t-\sqrt{1-\bar\alpha_t}\,\epsilon_\theta)/\sqrt{\bar\alpha_t}$. Aakhri step par naya noise z nahi jodte.]]</p>
+<div class="demo" id="d-mean"><h4>[[One reverse step ~~ Ek reverse step]]</h4><div class="body"></div></div>
+{{M:mean}}
+{{Q:mean}}
+</section>
+
+<section id="loop">
+<h2>The sampling loop in code</h2>
+<pre>x = torch.randn(shape)
+for t in reversed(range(T)):
+    tt = torch.full((x.size(0),), t)     # one time index per sample
+    eps = model(x, tt)
+    mean = (x - beta[t] / (1 - abar[t]).sqrt() * eps) / alpha[t].sqrt()
+    x = mean + (sigma[t] * torch.randn_like(x) if t &gt; 0 else 0)</pre>
+<p>[[Sampling walks from t = T - 1 down to 0, starting from noise. ~~ Sampling noise se shuru hokar t = T - 1 se 0 tak chalti hai.]]</p>
+{{M:loop}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[the reverse mean and the noise prediction loss by hand, the estimate of x0, and how inference iterates ~~ haath se reverse mean aur noise loss, x0 ka andaaza, aur inference kaise chalti hai]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

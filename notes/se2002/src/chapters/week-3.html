@@ -1,0 +1,61 @@
+<!-- Own text and examples. -->
+<section id="http">
+<h2>[[APIs and HTTP ~~ API aur HTTP]]</h2>
+<p>[[A client sends a request with a method, a URL, headers and sometimes a body; the server replies with a status code, headers and usually JSON. Query parameters come after ? and are joined with &amp;. ~~ Client method, URL, header aur kabhi body ke saath request bhejta hai; server status code, header aur aam taur par JSON lautata hai. Query parameter ? ke baad aate hain aur &amp; se judte hain.]]</p>
+<div class="scroll"><table><thead><tr><th>Code</th><th>[[Meaning ~~ Matlab]]</th></tr></thead><tbody>
+<tr><td>200, 201</td><td>[[success, created ~~ safal, ban gaya]]</td></tr>
+<tr><td>301, 302</td><td>[[moved ~~ jagah badli]]</td></tr>
+<tr><td>400</td><td>[[your request is malformed ~~ aapki request galat bani]]</td></tr>
+<tr><td>401, 403</td><td>[[not signed in, not allowed ~~ sign in nahi, ijazat nahi]]</td></tr>
+<tr><td>404</td><td>[[not found ~~ mila nahi]]</td></tr>
+<tr><td>429</td><td>[[too many requests ~~ bahut zyada request]]</td></tr>
+<tr><td>500, 503</td><td>[[server failed, unavailable ~~ server fail, uplabdh nahi]]</td></tr>
+</tbody></table></div>
+<p>[[Large results come in pages: follow the page number or cursor until none is left. Retry 429 and 5xx after a growing wait, and do not retry a 400 unchanged. Nominatim is a geocoding API: it turns a place name into coordinates and can report the type of place. ~~ Bade natije pages mein aate hain: page number ya cursor ko khatam hone tak follow karo. 429 aur 5xx ko badhte intezaar ke baad dobara bhejo, 400 ko bina badle nahi. Nominatim geocoding API hai: jagah ke naam se coordinates aur jagah ka prakaar deta hai.]]</p>
+<div class="demo" id="d-status"><h4>[[Read the status code ~~ Status code padho]]</h4><p class="hint">[[Decide what to do next. ~~ Aage kya karna hai tay karo.]]</p><div class="body"></div></div>
+{{Q:status}}
+{{M:http}}
+</section>
+
+<section id="scraping">
+<h2>[[Web scraping ~~ Web scraping]]</h2>
+<p>[[Scraping reads the HTML of a page and pulls out the parts you need. Beautiful Soup parses it: find returns the first match, find_all every match, select takes a CSS selector, and get_text returns the text. Pages drawn by JavaScript need a browser tool such as Playwright or Selenium, or the underlying API. ~~ Scraping page ka HTML padhkar zaroori hissa nikaalta hai. Beautiful Soup parse karta hai: find pehla match, find_all saare, select CSS selector leta hai, aur get_text text deta hai. JavaScript se bane page ko Playwright ya Selenium jaisa browser tool, ya peechhe ki API chahiye.]]</p>
+<div class="scroll"><table><thead><tr><th>Selector</th><th>[[Picks ~~ Chunta hai]]</th></tr></thead><tbody>
+<tr><td>td</td><td>[[every table cell ~~ har table cell]]</td></tr>
+<tr><td>.price</td><td>[[elements with class price ~~ class price wale]]</td></tr>
+<tr><td>#main</td><td>[[the element with id main ~~ id main wala]]</td></tr>
+<tr><td>ul li a</td><td>[[links inside list items of a list ~~ list item ke andar link]]</td></tr>
+</tbody></table></div>
+<p>[[Check the site’s terms and robots.txt, request slowly, and do not collect personal data you have no right to. ~~ Site ki shartein aur robots.txt dekho, dheere request karo, aur bina hak ke personal data mat jodo.]]</p>
+<div class="demo" id="d-select"><h4>[[Pick the selector ~~ Selector chuno]]</h4><p class="hint">[[See what each selector returns. ~~ Dekho har selector kya lautata hai.]]</p><div class="body"></div></div>
+{{Q:soup}}
+{{M:scrape}}
+</section>
+
+<section id="sql">
+<h2>[[Databases and SQL ~~ Database aur SQL]]</h2>
+<p>[[SQL asks a database for rows. SELECT chooses columns, WHERE filters rows, GROUP BY summarises, HAVING filters groups, ORDER BY sorts, and JOIN combines tables on a key. ~~ SQL database se rows maangta hai. SELECT column chunta hai, WHERE rows filter, GROUP BY saar, HAVING group filter, ORDER BY sort, aur JOIN key par tables jodta hai.]]</p>
+<div class="ex"><h4>[[Count per city ~~ Har shehar ki ginti]]</h4><p>[[<code>SELECT city, COUNT(*) FROM orders WHERE total &gt; 500 GROUP BY city HAVING COUNT(*) &gt; 10</code> keeps cities with more than ten large orders. ~~ <code>SELECT city, COUNT(*) FROM orders WHERE total &gt; 500 GROUP BY city HAVING COUNT(*) &gt; 10</code> dus se zyada bade order wale shehar rakhta hai.]]</p></div>
+{{Q:having}}
+</section>
+
+<section id="files">
+<h2>[[Files and documents ~~ File aur document]]</h2>
+<p>[[Data also sits in CSV, JSON, XML, spreadsheets and PDF files. Text in a PDF can often be extracted directly; a scanned page needs OCR. A language model can pull fields out of free text, but check its output against the source. ~~ Data CSV, JSON, XML, spreadsheet aur PDF mein bhi hota hai. PDF ka text aksar seedha nikal jaata hai; scan page ko OCR chahiye. Language model khule text se field nikaal sakta hai, par uska jawab srot se milao.]]</p>
+{{Q:json}}
+</section>
+
+<section id="cheat">
+<h2>[[Cheat sheet ~~ Cheat sheet]]</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>[[Self-check ~~ Khud ko parkho]]</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[calling APIs and reading status codes and JSON, then scraping pages with Beautiful Soup ~~ API call karna, status code aur JSON padhna, phir Beautiful Soup se page scrape karna]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">[[Start again with new numbers ~~ Naye numbers se phir shuru]]</button></div>
+</div>
+</section>

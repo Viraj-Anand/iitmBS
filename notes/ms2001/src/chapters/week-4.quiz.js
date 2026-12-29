@@ -1,0 +1,17 @@
+module.exports=({group,num,mcq,mc,r})=>{
+mc("pivot","[[In a pivot, Region is in Rows, Year in Columns and Sales in Values. A cell shows ~~ Pivot mein Region Rows, Year Columns, Sales Values. Ek cell dikhata hai]]",[
+ ["[[total sales of that region in that year ~~ us region ki us saal ki kul sales]]",1,"[[Right. ~~ Sahi.]]"],["[[sales of all regions that year ~~ us saal sab region ki sales]]",0,"[[That is the column total. ~~ Wo column total hai.]]"],["[[one single invoice ~~ ek akela invoice]]",0,"[[Pivot cells summarise. ~~ Pivot cell saar hota hai.]]"]],"[[Intersection of row and column. ~~ Row aur column ka milan.]]","[[Sum for the pair. ~~ Us jode ka sum.]]");
+mc("hist","[[To show how a variable is distributed by dividing it into bins, use ~~ Variable ko bins mein baant kar distribution dikhane ke liye]]",[
+ ["[[a histogram ~~ histogram]]",1,"[[Right. ~~ Sahi.]]"],["[[a pie chart ~~ pie chart]]",0,"[[Pie shows parts of a whole. ~~ Pie hisse dikhata hai.]]"],["[[a scatter plot ~~ scatter plot]]",0,"[[Scatter needs two variables. ~~ Scatter ko do variable chahiye.]]"]],"[[The word bins. ~~ Bins shabd.]]","[[Histogram. ~~ Histogram.]]");
+mc("share","[[Two markets have CR4 = 80. Market P shares are 20 each for four firms, market Q has 65, 5, 5, 5. Higher HHI ~~ Do market ka CR4 = 80. P mein chaaron 20, Q mein 65, 5, 5, 5. Zyada HHI]]",[
+ ["Q",1,"[[Right, one giant squares to a large value. ~~ Sahi, ek badi firm ka square bada.]]"],["P",0,"[[Equal shares give a smaller sum of squares. ~~ Barabar share se square ka jod chhota.]]"],["[[same, because CR4 is equal ~~ barabar, kyunki CR4 barabar]]",0,"[[CR4 hides how the 80 is split. ~~ CR4 batwara chhupata hai.]]"]],"[[Square them. ~~ Square karo.]]","Q: 4225 + 75. P: 1600.");
+group("[[Market share ~~ Market share]]");
+num("Concentration ratio","share",[[120,90,60,30,50,50],[300,200,150,100,150,100],[45,30,15,12,10,8]],(a,b,c,d,e,f)=>{const T=a+b+c+d+e+f;return{
+ q:`<p>[[Six firms sell ${a}, ${b}, ${c}, ${d}, ${e} and ${f} crore. CR4 of the four largest, in percent, rounded to a whole number? ~~ Chhe firms: ${a}, ${b}, ${c}, ${d}, ${e}, ${f} crore. Sabse badi chaar ka CR4 percent, poora number?]]</p>`,a:Math.round([a,b,c,d,e,f].sort((x,y)=>y-x).slice(0,4).reduce((t,x)=>t+x,0)/T*100),tol:.4,
+ w:[[Math.round((a+b+c+d)/T*100),"[[Take the four largest, not the first four listed. ~~ Sabse badi chaar lo, pehli chaar nahi.]]"]],h:"[[Sort first. ~~ Pehle sort karo.]]",s:`<p>[[Sort, add four, divide by ${T}. ~~ Sort, chaar jodo, ${T} se bhaag.]]</p>`}});
+num("HHI","share",[[50,30,20],[40,40,20],[70,20,10]],(a,b,c)=>({q:`<p>[[Three firms have shares ${a}, ${b} and ${c} percent. HHI? ~~ Teen firms ke share ${a}, ${b}, ${c} percent. HHI?]]</p>`,a:a*a+b*b+c*c,
+ w:[[a+b+c,"[[Square each share first. ~~ Pehle har share ka square.]]"]],h:"[[Sum of squares. ~~ Square ka jod.]]",s:`<p>${a*a} + ${b*b} + ${c*c} = ${a*a+b*b+c*c}.</p>`}));
+group("[[Pivots ~~ Pivot]]");
+mcq("Values field","pivot","[[You drag a text column such as customer name into Values. By default the pivot shows ~~ Customer name jaisa text column Values mein daala. Default mein pivot dikhata hai]]",[
+ ["[[a count ~~ count]]",1,"[[Right, text cannot be summed. ~~ Sahi, text jud nahi sakta.]]"],["[[a sum ~~ sum]]",0,"[[There is nothing numeric to add. ~~ Jodne ko number nahi.]]"],["[[an average ~~ average]]",0,"[[Average needs numbers too. ~~ Average ko bhi number chahiye.]]"]],"[[What can be done with words? ~~ Shabdon ke saath kya ho sakta?]]","[[Count. ~~ Count.]]");
+};

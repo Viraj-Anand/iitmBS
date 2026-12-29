@@ -1,0 +1,42 @@
+<!-- Own text and examples. -->
+<section id="feat">
+<h2>[[Features for detection ~~ Detection ke features]]</h2>
+<p>[[Detectors use two groups of signals. <b>Content</b> features come from the item itself: physical (words, syntax, images) and non physical (purpose, sentiment, topic). <b>Social context</b> features come from users (profile, followers), posts (reactions, stance) and the propagation network (retweet tree depth, who shares with whom: user network analysis). ~~ Detector do tarah ke sanket lete hain. <b>Content</b> features cheez se: physical (shabd, syntax, images) aur non-physical (maksad, sentiment, topic). <b>Social context</b> users (profile, followers), posts (reactions, stance) aur propagation network (retweet tree ki gehrai, kaun kisse share karta) se.]]</p>
+<p>[[<b>Latent</b> text features are learnt vectors, such as word2vec or BERT embeddings; hand made ones like syntax rules or sentiment scores are explicit. Information credibility work on Twitter groups features as <b>message based</b> (length, links), <b>user based</b> (followers, account age), <b>topic based</b> (share of tweets with URLs) and <b>propagation based</b> (tree depth, number of initial tweets). ~~ <b>Latent</b> features seekhe hue vectors (word2vec, BERT); syntax rules ya sentiment score explicit hain. Twitter credibility features: <b>message based</b> (length, links), <b>user based</b> (followers, account age), <b>topic based</b> (URL wale tweets ka hissa) aur <b>propagation based</b> (ped ki gehrai, shuruaati tweets).]]</p>
+<div class="demo" id="d-feat"><h4>[[Which feature family? ~~ Kaunsa feature parivaar?]]</h4><p class="hint">[[Sort each signal. ~~ Har sanket chhaanto.]]</p><div class="body"></div></div>
+{{M:feat}}
+</section>
+
+<section id="models">
+<h2>[[Models and systems ~~ Models aur systems]]</h2>
+<ul>
+<li>[[<b>SpotFake</b>: multimodal, combines BERT text features with VGG image features. ~~ <b>SpotFake</b>: multimodal, BERT text aur VGG image features.]]</li>
+<li>[[<b>MVAE</b>: a multimodal variational autoencoder that learns a shared text and image representation, plus a classifier. ~~ <b>MVAE</b>: multimodal variational autoencoder, text aur image ka saajha representation, upar classifier.]]</li>
+<li>[[<b>EANN</b>: event adversarial neural network. Its <b>event discriminator</b> pushes the model to drop event specific cues so that it generalises to new events. ~~ <b>EANN</b>: event adversarial network. <b>Event discriminator</b> event-khaas sanket hatwata hai taaki naye events par chale.]]</li>
+<li>[[<b>TweetCred</b> (built at IIIT Delhi) scores tweet credibility and learns from user feedback. <b>CredEye</b> checks a claim by gathering articles and judging their stance and source. ~~ <b>TweetCred</b> (IIIT Delhi) tweet ki credibility score karta aur user feedback se seekhta. <b>CredEye</b> daave ke liye articles juta kar stance aur source parakhta hai.]]</li>
+</ul>
+<p>[[Classical learners such as Naive Bayes, SVM and decision trees as well as neural networks are used. Text only methods miss fake images, image only miss context, multimodal methods combine both. ~~ Naive Bayes, SVM, decision tree aur neural networks sab use hote hain. Sirf text image ka dhokha chhod deta, sirf image context; multimodal dono jodta.]]</p>
+{{Q:eann}}
+</section>
+
+<section id="data">
+<h2>[[Datasets and mitigation ~~ Datasets aur roktham]]</h2>
+<p>[[Datasets named in the course include <b>LIAR</b> (short fact checked statements), <b>FakeNewsNet</b> (news with social context), <b>NELA-GT</b> (news articles with source labels), <b>FactDrill</b> (fact checked social media content in many Indian languages) and the <b>MediaEval</b> image verification set (tweets with images and videos). On encrypted apps like WhatsApp the platform cannot read messages, so researchers rely on public groups and <b>tiplines</b> where users forward suspicious items to fact checkers. Mitigation also uses labels, lower ranking, and media literacy. ~~ Datasets: <b>LIAR</b> (chhote fact checked bayaan), <b>FakeNewsNet</b> (news ke saath social context), <b>NELA-GT</b> (source label wale articles), <b>FactDrill</b> (kai Indian bhashaon ka fact checked content), <b>MediaEval</b> (images wale tweets). WhatsApp jaise encrypted apps par platform padh nahi sakta, isliye public groups aur <b>tiplines</b>. Roktham: labels, ranking ghatana, media literacy.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Solved example]]</h4><p>[[A detector flags 80 of 100 fake items and also flags 20 of 900 real ones. Precision = 80/(80+20) = 0.8. Recall = 80/100 = 0.8. F1 = 0.8. Accuracy = (80+880)/1000 = 0.96, which looks better because real items dominate. ~~ Precision = 80/(80+20) = 0.8, recall = 80/100 = 0.8, F1 = 0.8, accuracy = 0.96, jo real items ki bharmaar se achha dikhta hai.]]</p></div>
+{{M:data}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[datasets (name two), SpotFake, MVAE, EANN, CredEye and TweetCred, latent and propagation features, tiplines. ~~ datasets (do naam), SpotFake, MVAE, EANN, CredEye, TweetCred, latent aur propagation features, tiplines.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

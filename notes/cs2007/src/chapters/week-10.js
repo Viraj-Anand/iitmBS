@@ -1,0 +1,6 @@
+panel("d-marg",[["a","w1",.25,3,.25,1],["b","w2",-3,3,.25,0]],({a,b})=>{const n=Math.hypot(a,b),ln=(c,col)=>b?[-6,(c+6*a)/b,6,(c-6*a)/b,col]:[c/a,-5,c/a,5,col];
+ return[[plot({x:[-5,5],y:[-4,4],lines:[ln(0,"--a"),ln(1,"--o"),ln(-1,"--o")]}),kitTable(["‖w‖",L("width","chaudai")+" 2/‖w‖"],[[fx(n,3),fx(2/n,3)]])],"A shorter w gives a wider strip. SVM looks for the shortest w that still keeps every point outside.","Chhota w chaudi patti deta hai. SVM wo sabse chhota w dhoondta hai jo har point ko bahar rakhe."]});
+panel("d-slack",[["x","point position wᵀx",-3,3,.25,.5],["y","label",[["+1",1],["−1",-1]],1]],({x,y})=>{const z=y*x,xi=Math.max(0,1-z);
+ const en=z>1?"Outside the margin on the right side: no slack, alpha is 0.":z===1?"Exactly on the margin: no slack, it may be a support vector.":z>0?"Inside the margin but still correct.":z===0?"On the boundary itself.":"On the wrong side: slack is more than 1.";
+ const hi=z>1?"Margin ke bahar sahi taraf: slack nahi, alpha 0.":z===1?"Theek margin par: slack nahi, support vector ho sakta hai.":z>0?"Margin ke andar par abhi sahi.":z===0?"Seema par hi.":"Galat taraf: slack 1 se zyada.";
+ return[[plot({x:[-3.5,3.5],y:[-1.5,1.5],lines:[[0,-1.5,0,1.5,"--a"],[1,-1.5,1,1.5,"--o"],[-1,-1.5,-1,1.5,"--o"]],dots:[[x,0,y>0?"--b":"--o"]]}),kitTable(["y · wᵀx","ξ"],[[fx(z),fx(xi)]])],en,hi]});

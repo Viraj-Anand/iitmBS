@@ -1,0 +1,45 @@
+<section id="why">
+<h2>Why explain</h2>
+<p>[[An explanation says which parts of the input drove the output. It helps find errors, hidden bias and unsafe shortcuts. A method can explain one prediction (local) or the model as a whole (global). ~~ Explanation batata hai input ke kis hisse ne output chalaya. Galti, chhupa bias aur khatarnaak shortcut pakadne mein madad. Ek prediction (local) ya poore model (global) ko samjha sakta hai.]]</p>
+</section>
+
+<section id="attention">
+<h2>Attention maps, rollout and flow</h2>
+<p>[[One attention matrix shows one layer only. Information passes through many layers, so attention rollout multiplies the matrices, usually after mixing in the identity for the residual path: $\hat A=0.5A+0.5I$, then $R=\hat A_2\hat A_1$. Attention flow treats the layers as a network and computes the maximum flow from input to output. High attention is a hint, not proof of importance. ~~ Ek attention matrix sirf ek layer dikhati hai. Information kai layers se guzarti hai, to attention rollout matrices guna karta hai, aam taur par residual ke liye identity milakar: $\hat A=0.5A+0.5I$, phir $R=\hat A_2\hat A_1$. Attention flow layers ko network maan kar input se output tak max flow nikalta hai. Zyada attention ishaara hai, mahatva ka saboot nahi.]]</p>
+<div class="demo" id="d-roll"><h4>[[Combine two attention layers ~~ Do attention layers jodo]]</h4><div class="body"></div></div>
+{{M:attention}}
+{{Q:attention}}
+</section>
+
+<section id="ig">
+<h2>Integrated gradients</h2>
+<div class="key">$$IG_i=(x_i-x'_i)\int_0^1\frac{\partial F\big(x'+\alpha(x-x')\big)}{\partial x_i}\,d\alpha$$</div>
+<p>[[Walk from a baseline x prime (for text, often empty or padding embeddings) to the input and add up the gradients along the way. The attributions add up to $F(x)-F(x')$. For a linear model $F=\sum w_ix_i$ with baseline 0, $IG_i=w_ix_i$. ~~ Baseline x prime (text mein aksar khaali ya padding embeddings) se input tak chalo aur raaste ke gradients jodo. Attributions ka jod $F(x)-F(x')$. Linear model $F=\sum w_ix_i$, baseline 0 par $IG_i=w_ix_i$.]]</p>
+{{M:ig}}
+</section>
+
+<section id="shapley">
+<h2>Shapley values</h2>
+<p>[[Treat features as players sharing a payout. A feature's Shapley value is its average extra contribution over all orders in which features can be added. ~~ Features ko inaam baantne wale khiladi maano. Kisi feature ki Shapley value saare kram mein judne par uska average extra yogdaan hai.]]</p>
+<div class="key">$$\phi_i=\sum_{S\subseteq N\setminus\{i\}}\frac{|S|!\,(n-|S|-1)!}{n!}\big[v(S\cup\{i\})-v(S)\big]$$</div>
+<p>[[The values add up to the total output minus the baseline. With n features there are $2^n$ subsets, which is why exact computation is costly and is usually approximated by sampling (SHAP). ~~ Values ka jod kul output minus baseline. n features par $2^n$ subsets, isliye exact nikaalna mehnga aur aam taur par sampling se anumaan (SHAP).]]</p>
+<div class="ex ana"><h4>[[Comparison: splitting a taxi fare ~~ Misaal: taxi kiraaya baantna]]</h4><p>[[Ask how much the fare rises when each friend joins, in every order of joining, and average. ~~ Har dost ke judne par kiraaya kitna badha, har kram mein, uska average.]]</p></div>
+<div class="demo" id="d-shap"><h4>[[Share the credit ~~ Shrey baanto]]</h4><div class="body"></div></div>
+{{M:shapley}}
+{{Q:shapley}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[Shapley values and why they are costly, combining attention layers, and attributions of a linear model ~~ Shapley values aur wo mehngi kyun, attention layers jodna aur linear model ke attributions]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

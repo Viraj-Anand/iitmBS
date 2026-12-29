@@ -1,0 +1,5 @@
+panel("d-oee",[["down","downtime (min of 480)",0,160,8,48],["sp","speed, % of design",50,100,5,80],["bad","rejects %",0,20,1,3]],({down,sp,bad})=>{const A=(480-down)/480,P=sp/100,Q=1-bad/100,o=A*P*Q;
+ const low=Math.min(A,P,Q),who=low===A?L("availability","availability"):low===P?L("performance","performance"):L("quality","quality");
+ return[[kitTable([L("factor","factor"),L("value","value")],[["A",fx(A,3)],["P",fx(P,3)],["Q",fx(Q,3)],["OEE",fx(o,3)]])],`The biggest loss right now is ${who}.`,`Abhi sabse bada nuksaan ${who} se hai.`]});
+panel("d-reorder",[["d","units used per day",10,60,5,30],["l","lead time (days)",1,14,1,5],["ss","safety stock",0,200,20,60]],({d,l,ss})=>{const rop=d*l+ss;
+ return[[plot({x:[0,20],y:[0,1000],lines:[[0,rop,20,rop,"--o"],[0,ss,20,ss,"--mut"],[0,rop,l,ss,"--a"]]})],`Reorder at ${rop} units. If demand and delivery are as planned, stock just reaches the safety level of ${ss} when the order arrives.`,`${rop} unit par reorder karo. Sab plan ke mutabik ho to order aane tak stock bas safety level ${ss} par pahunchta hai.`]});

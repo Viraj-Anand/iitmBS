@@ -1,0 +1,78 @@
+<section id="program">
+<h2>[[A first program ~~ Pehla program]]</h2>
+<p>[[All code lives in a class. Running starts at <code>public static void main(String[] args)</code>: <b>public</b> so the JVM can reach it, <b>static</b> so no object is needed first, <b>void</b> because it returns nothing. A public class Test must be in Test.java. <code>javac Test.java</code> makes Test.class and <code>java Test</code> runs it. ~~ Saara code class mein hota hai. Chalna <code>public static void main(String[] args)</code> se shuru: <b>public</b> taaki JVM pahunche, <b>static</b> taaki pehle object na chahiye, <b>void</b> kyunki kuch lautata nahi. Public class Test, Test.java mein honi chahiye. <code>javac Test.java</code> Test.class banata hai, <code>java Test</code> chalata hai.]]</p>
+<pre><code>public class Test {
+  public static void main(String[] args) {
+    System.out.println("Hello");
+  }
+}</code></pre>
+{{M:program}}
+{{Q:main}}
+</section>
+
+<section id="primitive">
+<h2>[[Primitive types and conversions ~~ Primitive types aur conversions]]</h2>
+<div class="scroll"><table><thead><tr><th>Type</th><th>[[Bytes ~~ Bytes]]</th><th>[[Note ~~ Dhyaan]]</th></tr></thead><tbody>
+<tr><td>byte, short, int, long</td><td>1, 2, 4, 8</td><td>[[whole numbers, signed ~~ poore ank, signed]]</td></tr>
+<tr><td>float, double</td><td>4, 8</td><td>[[a float literal needs f ~~ float literal ko f chahiye]]</td></tr>
+<tr><td>char</td><td>2</td><td>[[one Unicode code unit ~~ ek Unicode code unit]]</td></tr>
+<tr><td>boolean</td><td>JVM</td><td>[[true or false only, not 0 or 1 ~~ sirf true ya false]]</td></tr>
+</tbody></table></div>
+<p>[[Widening (int to long or double) happens by itself. Narrowing needs a <b>cast</b> and may lose information: a whole number that does not fit wraps around, and a fraction is cut off toward zero. Two ints give an int, so 7 / 2 is 3. ~~ Widening (int se long ya double) apne aap hota hai. Narrowing ko <b>cast</b> chahiye aur jaankari kho sakti hai: jo number fit nahi hota wo ghoom jaata hai, aur fraction zero ki taraf kat jaata hai. Do int se int, isliye 7 / 2 = 3.]]</p>
+<div class="demo" id="d-cast"><h4>[[Squeeze a number into a type ~~ Number ko type mein thoonso]]</h4><div class="body"></div></div>
+{{M:primitive}}
+{{Q:float}}
+</section>
+
+<section id="strings">
+<h2>[[Strings and arrays ~~ Strings aur arrays]]</h2>
+<p>[[A <b>String</b> is an object and is <b>immutable</b>: methods such as toUpperCase or replace return a new String. <code>==</code> asks whether two references are the same object; <code>equals</code> asks whether the text is the same. For many changes use a <b>StringBuilder</b>, which is edited in place. ~~ <b>String</b> object hai aur <b>immutable</b>: toUpperCase, replace naya String dete hain. <code>==</code> poochta hai kya dono reference ek hi object hain; <code>equals</code> poochta hai text same hai kya. Baar-baar badalna ho to <b>StringBuilder</b>.]]</p>
+<p>[[An <b>array</b> has a fixed length (<code>a.length</code>, no brackets), starts at index 0 and fills new cells with 0, false or null. A wrong index throws ArrayIndexOutOfBoundsException. A String has <code>s.length()</code> and <code>s.charAt(i)</code>. ~~ <b>Array</b> ki length tay hoti hai (<code>a.length</code>, bina bracket), index 0 se, naye cells 0, false ya null. Galat index par ArrayIndexOutOfBoundsException. String mein <code>s.length()</code> aur <code>s.charAt(i)</code>.]]</p>
+<div class="ex"><h4>[[Worked example: why printing an object looks odd ~~ Example: object print karne par ajeeb kyun]]</h4><pre><code>class Pen { String ink = "blue";
+  public String toString() { return "Pen " + ink; } }
+System.out.println(new Pen());   // Pen blue</code></pre><p>[[println calls toString. Without your own, you get the class name, an @ and a hash code. ~~ println toString call karta hai. Apna na ho to class ka naam, @ aur hash code milta hai.]]</p></div>
+{{M:strings}}
+{{Q:equals}}
+</section>
+
+<section id="flow">
+<h2>Control flow</h2>
+<p>[[if, while, do while and for work as in most languages. A do while body runs at least once. The for-each loop <code>for (int x : a)</code> visits every element but cannot assign into the array. A classic <b>switch</b> falls through to the next case unless you write break. ~~ if, while, do while, for aam bhashaon jaise. do while ka body kam se kam ek baar chalta hai. <code>for (int x : a)</code> har element dekhta hai par array mein likh nahi sakta. Purana <b>switch</b> break na ho to agle case mein gir jaata hai.]]</p>
+<pre><code>switch (day) {
+  case 1: n += 1;          // falls through
+  case 2: n += 2; break;
+  default: n += 10;
+}</code></pre>
+{{M:flow}}
+{{Q:loop}}
+</section>
+
+<section id="classes">
+<h2>[[Classes, objects and constructors ~~ Classes, objects aur constructors]]</h2>
+<p>[[A <b>constructor</b> has the class name and no return type. It initialises a new object. If you write none, Java supplies an empty one with no arguments; once you write any, that free one is gone. <code>this</code> names the current object, and <code>this(…)</code> calls another constructor of the same class. ~~ <b>Constructor</b> ka naam class jaisa, return type nahi. Naya object taiyaar karta hai. Na likho to Java bina argument wala khaali constructor deta hai; koi bhi likha to muft wala gaya. <code>this</code> current object hai, <code>this(…)</code> usi class ka doosra constructor bulata hai.]]</p>
+<p>[[Assigning an object variable copies the <b>reference</b>, not the object. Two names, one object: like two TV remotes for the same set. A <b>static</b> field belongs to the class and is shared by all objects. ~~ Object variable assign karne se <b>reference</b> copy hota hai, object nahi. Do naam, ek object: ek TV ke do remote. <b>static</b> field class ka hota hai, sab objects mein saanjha.]]</p>
+<div class="demo" id="d-ref"><h4>[[Copy or share? ~~ Copy ya share?]]</h4><div class="body"></div></div>
+{{M:classes}}
+{{Q:ctor}}
+</section>
+
+<section id="io">
+<h2>[[Input and output ~~ Input aur output]]</h2>
+<p>[[<code>Scanner in = new Scanner(System.in);</code> then <code>in.nextInt()</code> reads a number, <code>in.next()</code> one word and <code>in.nextLine()</code> the rest of the line. <code>hasNextInt()</code> looks before reading. Output: print, println (adds a new line) and printf with %d, %s and %.2f. ~~ <code>Scanner in = new Scanner(System.in);</code> phir <code>in.nextInt()</code> number, <code>in.next()</code> ek shabd, <code>in.nextLine()</code> line ka bacha hissa. <code>hasNextInt()</code> padhne se pehle dekhta hai. Output: print, println (nayi line), printf mein %d, %s, %.2f.]]</p>
+{{M:io}}
+{{Q:scan}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: loops over strings and arrays, printing objects with toString, and counting problems written as code. ~~ Aksar poocha jaata hai: strings aur arrays par loops, toString se object print, aur ginti wale code.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

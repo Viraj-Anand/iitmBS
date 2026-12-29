@@ -1,0 +1,57 @@
+<section id="streams">
+<h2>[[Stream pipelines ~~ Stream pipelines]]</h2>
+<p>[[A <b>stream</b> passes values through a pipeline: a source (<code>list.stream()</code>, <code>Stream.of</code>, <code>Stream.iterate</code>, <code>Stream.generate</code>), some <b>intermediate</b> steps (filter, map, flatMap, sorted, distinct, limit, skip) and one <b>terminal</b> operation (forEach, count, reduce, collect, findFirst). Nothing runs until the terminal operation asks, like a kitchen that cooks only when an order comes. A stream does not change its source and can be used only once. ~~ <b>Stream</b> values ko pipeline se guzaarta hai: source, kuch <b>intermediate</b> kadam (filter, map, flatMap, sorted, distinct, limit, skip) aur ek <b>terminal</b> operation (forEach, count, reduce, collect, findFirst). Terminal ke maange bina kuch nahi chalta, jaise order aane par hi khana bane. Stream source nahi badalta aur ek hi baar use hota hai.]]</p>
+<div class="ex"><h4>[[Worked example: an endless source, cut short ~~ Example: anant source, chhota kiya]]</h4><pre><code>Stream.iterate(10, n -&gt; n - 3)   // 10, 7, 4, 1, ...
+      .limit(4)
+      .forEach(n -&gt; System.out.print(n + " "));  // 10 7 4 1</code></pre></div>
+<p>[[<code>reduce(0, Integer::sum)</code> folds all values into one, starting from the identity 0. ~~ <code>reduce(0, Integer::sum)</code> saari values ko ek banata hai, identity 0 se shuru.]]</p>
+<div class="demo" id="d-pipe"><h4>[[Build a pipeline ~~ Pipeline banao]]</h4><div class="body"></div></div>
+{{M:streams}}
+{{Q:lazy}}
+</section>
+
+<section id="optional">
+<h2>Optional</h2>
+<p>[[<b>Optional&lt;T&gt;</b> is a box that holds a value or is empty, used instead of null, for example by findFirst and max. Make one with <code>Optional.of(x)</code> (x must not be null), <code>Optional.ofNullable(x)</code> or <code>Optional.empty()</code>. Use <code>orElse(d)</code>, <code>orElseGet(supplier)</code>, <code>ifPresent(consumer)</code>, <code>map</code> and <code>filter</code>. <code>get()</code> on an empty one throws NoSuchElementException. ~~ <b>Optional&lt;T&gt;</b> ek dabba hai: value hai ya khaali, null ki jagah, jaise findFirst aur max dete hain. <code>Optional.of(x)</code> (x null na ho), <code>ofNullable(x)</code>, <code>empty()</code>. <code>orElse</code>, <code>orElseGet</code>, <code>ifPresent</code>, <code>map</code>, <code>filter</code>. Khaali par <code>get()</code> NoSuchElementException.]]</p>
+{{M:optional}}
+{{Q:ofnull}}
+{{Q:orelse}}
+</section>
+
+<section id="collect">
+<h2>[[Collecting results ~~ Result ikattha karna]]</h2>
+<p>[[<code>collect</code> gathers a stream: <code>Collectors.toList()</code>, <code>toSet()</code>, <code>joining(", ")</code>, <code>toMap(keyFn, valueFn)</code> (a repeated key throws unless you give a merge function), <code>groupingBy(fn)</code> (a map from each key to the list of its elements, or to a count with <code>counting()</code>), <code>partitioningBy(predicate)</code> (always both true and false) and <code>summarizingInt</code> (count, min, max, sum, average). ~~ <code>collect</code> stream ko sametta hai: <code>toList</code>, <code>toSet</code>, <code>joining</code>, <code>toMap</code> (key dohraaye to merge function ke bina exception), <code>groupingBy</code> (har key par list, ya <code>counting()</code> se ginti), <code>partitioningBy</code> (true aur false dono hamesha), <code>summarizingInt</code> (count, min, max, sum, average).]]</p>
+<pre><code>Map&lt;String, Long&gt; n = students.stream()
+    .collect(Collectors.groupingBy(Student::dept, Collectors.counting()));</code></pre>
+{{M:collect}}
+{{Q:group}}
+</section>
+
+<section id="io">
+<h2>[[Input and output streams ~~ Input aur output streams]]</h2>
+<p>[[These streams are different: they move data in and out of files. <code>InputStream</code> and <code>OutputStream</code> move <b>bytes</b>; <code>Reader</code> and <code>Writer</code> move <b>characters</b>. Classes are wrapped like pipes: <code>new Scanner(new FileInputStream("a.txt"))</code>, <code>new PrintWriter(new FileOutputStream("b.txt"))</code>, <code>DataOutputStream</code> for typed values. <code>new FileOutputStream(name)</code> erases the old file; a second argument <code>true</code> appends. Close (or use try with resources) so buffered data is written. A missing input file throws FileNotFoundException. ~~ Ye alag streams hain: files se data laate le jaate hain. <code>InputStream</code>, <code>OutputStream</code> <b>bytes</b>; <code>Reader</code>, <code>Writer</code> <b>characters</b>. Classes pipe ki tarah lipatti hain. <code>new FileOutputStream(name)</code> purani file mita deta hai; doosra argument <code>true</code> ho to jodta hai. Band karo (ya try with resources) taaki buffer likha jaaye. Input file na ho to FileNotFoundException.]]</p>
+{{M:io}}
+{{Q:append}}
+</section>
+
+<section id="serial">
+<h2>Serialization</h2>
+<p>[[<b>Serialization</b> turns an object, with everything it refers to, into bytes: <code>out.writeObject(x)</code> on an ObjectOutputStream, and <code>readObject()</code> (with a cast) to get it back. The class must implement the marker <b>Serializable</b>, and so must the objects it holds, else NotSerializableException. <code>transient</code> fields are skipped and come back as 0, false or null. static fields belong to the class and are not saved. A class may add private <code>writeObject</code> and <code>readObject</code> methods to save extra data its own way. ~~ <b>Serialization</b> object ko, uske saare references samet, bytes banata hai: ObjectOutputStream par <code>writeObject(x)</code>, wapas <code>readObject()</code> (cast ke saath). Class <b>Serializable</b> marker implement kare, andar ke objects bhi, warna NotSerializableException. <code>transient</code> fields chhoot jaate hain aur 0, false, null banke lautte hain. static fields save nahi hote. Private <code>writeObject</code>, <code>readObject</code> se apna tarika jod sakte ho.]]</p>
+<div class="demo" id="d-ser"><h4>[[What survives saving? ~~ Save ke baad kya bachta hai?]]</h4><div class="body"></div></div>
+{{M:serial}}
+{{Q:transient}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: Optional, stream pipelines, what transient does in serialization, and collectors. ~~ Aksar poocha jaata hai: Optional, stream pipelines, serialization mein transient, aur collectors.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

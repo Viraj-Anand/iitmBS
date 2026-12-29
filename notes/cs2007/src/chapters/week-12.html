@@ -1,0 +1,51 @@
+<!-- Own text and examples. -->
+<section id="loss">
+<h2>[[Surrogate losses ~~ Surrogate losses]]</h2>
+<p>[[With labels $\pm1$, write $z=y\,w^Tx$. A point is wrong when $z\lt0$. The 0-1 loss counts that, but it is flat and not convex, so we minimise a convex stand in. ~~ Labels $\pm1$ ke saath $z=y\,w^Tx$ likho. $z\lt0$ ho to point galat. 0-1 loss yahi ginta hai, par flat aur non convex hai, to convex vikalp minimise karte hain.]]</p>
+<div class="scroll"><table><thead><tr><th>Method</th><th>[[Loss in z ~~ z mein loss]]</th></tr></thead><tbody>
+<tr><td>[[perceptron ~~ perceptron]]</td><td>$\max(0,-z)$</td></tr>
+<tr><td>[[SVM (hinge) ~~ SVM (hinge)]]</td><td>$\max(0,1-z)$</td></tr>
+<tr><td>[[logistic ~~ logistic]]</td><td>$\ln(1+e^{-z})$</td></tr>
+<tr><td>[[boosting (exponential) ~~ boosting (exponential)]]</td><td>$e^{-z}$</td></tr>
+<tr><td>[[least squares ~~ least squares]]</td><td>$(1-z)^2$</td></tr>
+</tbody></table></div>
+<p>[[Squared loss also punishes points that are very right, which is why it is poor for classification. ~~ Squared loss bahut sahi points ko bhi saza deta hai, isliye classification mein kharab.]]</p>
+<div class="demo" id="d-loss"><h4>[[Compare the loss functions ~~ Loss functions compare karo]]</h4><p class="hint">[[Move z and read every loss. ~~ z hilao aur har loss padho.]]</p><div class="body"></div></div>
+{{Q:loss}}
+{{M:loss}}
+</section>
+
+<section id="neural">
+<h2>[[Neural networks ~~ Neural networks]]</h2>
+<p>[[One linear unit can only draw a straight boundary. Stack units with a nonlinear activation between layers and curved boundaries become possible. Without the nonlinearity, many layers collapse into one linear map. ~~ Ek linear unit sirf seedhi seema kheenchta hai. Layers ke beech nonlinear activation ho to mudi seema ban sakti hai. Nonlinearity bina kai layers ek linear map ban jaati hain.]]</p>
+<div class="key">$$h=g(W_1x+b_1),\qquad\hat y=W_2h+b_2$$</div>
+<div class="scroll"><table><thead><tr><th>Activation</th><th>Formula</th></tr></thead><tbody>
+<tr><td>ReLU</td><td>$\max(0,a)$</td></tr>
+<tr><td>sigmoid</td><td>$1/(1+e^{-a})$</td></tr>
+</tbody></table></div>
+<p>[[A layer from $m$ units to $k$ units has $mk$ weights and $k$ biases. Weights are learnt by gradient descent, with gradients computed by backpropagation, which is the chain rule. ~~ $m$ se $k$ units wali layer mein $mk$ weights aur $k$ biases. Weights gradient descent se, aur gradients backpropagation yaani chain rule se.]]</p>
+<div class="demo" id="d-net"><h4>[[A tiny network ~~ Ek chhota network]]</h4><p class="hint">[[Two ReLU units build a shape no single line can. ~~ Do ReLU units wo shape banate hain jo ek line nahi.]]</p><div class="body"></div></div>
+{{Q:net}}
+{{M:net}}
+</section>
+
+<section id="summary">
+<h2>[[Putting the course together ~~ Poore course ko jodna]]</h2>
+<p>[[Unsupervised: PCA, K-means, GMM. Regression: least squares, ridge, lasso. Classification: K-NN, trees, naive Bayes, perceptron, logistic, SVM, ensembles. Many of them are a loss plus a penalty, minimised. ~~ Unsupervised: PCA, K-means, GMM. Regression: least squares, ridge, lasso. Classification: K-NN, trees, naive Bayes, perceptron, logistic, SVM, ensembles. Inme se kai ek loss plus penalty ko minimise karna hai.]]</p>
+{{M:summary}}
+</section>
+
+<section id="cheat">
+<h2>[[Cheat sheet ~~ Cheat sheet]]</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>[[Self-check ~~ Khud ko parkho]]</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[loss functions that stand in for the 0-1 loss, then neural network forward computations. ~~ 0-1 loss ki jagah lene wale loss functions, phir neural network ke forward computations.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">[[Start again with new numbers ~~ Naye numbers se phir shuru]]</button></div>
+</div>
+</section>

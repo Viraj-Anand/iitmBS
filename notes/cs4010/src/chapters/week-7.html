@@ -1,0 +1,42 @@
+<!-- Own text and examples. -->
+<section id="orm">
+<h2>[[ORMs and entities ~~ ORM aur entities]]</h2>
+<p>[[An <b>ORM</b> maps tables to classes so you work with objects. The course shows <b>TypeORM</b> (Prisma is the other common one). An <b>entity</b> class marked <code>@Entity()</code> is a table; decorators describe columns: <code>@PrimaryGeneratedColumn()</code>, <code>@Column()</code>, <code>@Column({ unique: true, nullable: true, default: 'x' })</code>, <code>@CreateDateColumn()</code>, and relations <code>@ManyToOne</code>, <code>@OneToMany</code>, <code>@OneToOne</code>, <code>@ManyToMany</code>. A column is NOT NULL unless <code>nullable: true</code>, so saving without a required field fails. ~~ <b>ORM</b> tables ko classes se jodta. Course mein <b>TypeORM</b> (Prisma bhi aam). <code>@Entity()</code> wali class table hai; decorators: <code>@PrimaryGeneratedColumn()</code>, <code>@Column()</code>, <code>@Column({ unique: true, nullable: true, default: 'x' })</code>, <code>@CreateDateColumn()</code>, rishte <code>@ManyToOne</code>, <code>@OneToMany</code>, <code>@OneToOne</code>, <code>@ManyToMany</code>. <code>nullable: true</code> na ho to column NOT NULL; zaroori field bina save fail.]]</p>
+<pre class="c"><code>@Entity()
+export class User {
+  @PrimaryGeneratedColumn() id: number;
+  @Column({ unique: true }) email: string;
+  @Column({ nullable: true }) phone?: string;
+}</code></pre>
+<p>[[TypeORM decorators need <code>experimentalDecorators</code> and <code>emitDecoratorMetadata</code> in tsconfig. ~~ Decorators ke liye tsconfig mein <code>experimentalDecorators</code> aur <code>emitDecoratorMetadata</code>.]]</p>
+{{Q:req}}
+{{M:orm}}
+</section>
+
+<section id="repo">
+<h2>[[DataSource and repositories ~~ DataSource aur repository]]</h2>
+<p>[[First configure and <b>initialize</b> a <code>DataSource</code> (<code>await AppDataSource.initialize()</code>); only then can you call <code>getRepository(User)</code>. Repository methods: <code>create</code> builds an object in memory and does <b>not</b> touch the database; <code>save</code> inserts or updates; <code>find</code>, <code>findOne</code>, <code>findOneBy</code>, <code>findBy</code> read; <code>update</code> and <code>delete</code> act by criteria. ~~ Pehle <code>DataSource</code> banao aur <b>initialize</b> karo (<code>await AppDataSource.initialize()</code>), tab <code>getRepository(User)</code>. <code>create</code> sirf memory mein object, database <b>nahi</b> chhuta; <code>save</code> insert ya update; <code>find</code>, <code>findOne</code>, <code>findOneBy</code>, <code>findBy</code> padhte; <code>update</code>, <code>delete</code> shart se.]]</p>
+<div class="demo" id="d-repo"><h4>[[create then save ~~ create phir save]]</h4><p class="hint">[[Watch the object and the table. ~~ Object aur table dekho.]]</p><div class="body"></div></div>
+{{M:repo}}
+</section>
+
+<section id="query">
+<h2>[[Queries and pitfalls ~~ Queries aur galtiyan]]</h2>
+<p>[[<code>find({ where: { age: MoreThan(18) }, order: { name: 'ASC' }, take: 10, skip: 20 })</code> filters, sorts and pages; <code>relations: ['posts']</code> loads related rows. Loading a relation in a loop causes the <b>N+1 problem</b>: one query for the list and one more per item. Checking then inserting is a race, so keep a unique constraint too. Turn <code>synchronize</code> off in production and use <b>migrations</b>. ~~ <code>find({ where, order, take, skip })</code> filter, sort, page; <code>relations</code> se jude rows. Loop mein relation laana <b>N+1</b>: list ki ek query aur har item ki ek. Check-phir-insert mein race, isliye unique constraint. Production mein <code>synchronize</code> band, <b>migrations</b> use karo.]]</p>
+{{M:query}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[what create() does, what a typeORM query fetches, which save succeeds, valid decorators and the step before using repositories. This is one of the most asked weeks. ~~ create() kya karta, query kya laati, kaun sa save safal, sahi decorators, aur repository se pehle ka step. Ye sabse zyada poochhe jaane wale weeks mein.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

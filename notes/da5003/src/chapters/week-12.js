@@ -1,0 +1,4 @@
+(()=>{
+  calc('d-exp',[['epsilon',0,2,.05,.5,2]],([e])=>{const u=[30,27,10],w=u.map(v=>Math.exp(e*(v-30)/2)),t=w.reduce((a,b)=>a+b);return{head:['option','votes','probability'],rows:['A','B','C'].map((n,i)=>[n,u[i],fx(w[i]/t,4)]),note:e===0?L('epsilon 0: uniform choice, perfectly private, useless.','epsilon 0: barabar chunaav, poori privacy, bekaar.'):L('Larger epsilon concentrates on the winner.','Bada epsilon jeetne wale par simatta hai.')}});
+  calc('d-compose',[['releases k',1,200,1,20],['epsilon each',.01,.5,.01,.1,2]],([k,e])=>({head:['rule','total epsilon'],rows:[['basic',fx(k*e)],['advanced (delta 1e-5)',fx(Math.sqrt(2*k*Math.log(1e5))*e+k*e*(Math.exp(e)-1))]],note:L('Advanced composition helps only when k is large and each epsilon small.','Advanced composition tabhi faayda jab k bada aur har epsilon chhota.')}));
+})();

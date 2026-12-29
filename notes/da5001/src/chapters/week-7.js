@@ -1,0 +1,4 @@
+(()=>{
+  calc('d-pubsub',[['messages published',6,60,6,12],['subscriptions on the topic',1,4,1,2],['subscribers sharing each subscription',1,6,1,3]],([m,s,w])=>({head:['quantity','value'],rows:[['copies of each message',s],['messages delivered in total',m*s],['per subscription',m],['per subscriber, if shared evenly',m/w]],note:L('Every subscription gets all messages. Inside one subscription the subscribers split them.','Har subscription ko saare messages. Ek subscription ke andar subscribers baant lete hain.')}));
+  calc('d-window',[['window length in seconds',5,30,5,10]],([w])=>{const T=[1,4,9,12,13,22,27,31,38,44],C={};T.forEach(t=>{const a=Math.floor(t/w)*w;C[a]=(C[a]||0)+1});return{head:['window','events'],rows:Object.keys(C).map(a=>[a+' to '+(+a+w),C[a]]),note:L(`Events at seconds ${T.join(', ')}. These are tumbling windows: they do not overlap.`,`Events in seconds par: ${T.join(', ')}. Ye tumbling windows hain: overlap nahi.`)}});
+})();

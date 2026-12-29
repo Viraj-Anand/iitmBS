@@ -1,0 +1,37 @@
+<!-- Own text and examples. -->
+<section id="flow">
+<h2>[[Flow networks ~~ Flow network]]</h2>
+<p>[[A directed graph with a source s, a sink t and edge <b>capacities</b>. A <b>flow</b> obeys capacity (0 to c on each edge) and conservation (into = out of every other vertex). Its <b>value</b> is the net amount leaving s. An <b>s-t cut</b> splits the vertices with s on one side and t on the other; its capacity adds the edges from the s side to the t side only. ~~ Directed graph, source s, sink t, edges par <b>capacity</b>. <b>Flow</b>: har edge 0 se c, baaki har vertex par andar = bahar. <b>Value</b> s se nikli net matra. <b>s-t cut</b> vertices ko do hisson mein; capacity sirf s side se t side wale edges ki.]]</p>
+<p>[[<b>Max flow = min cut</b>. Every flow value is at most every cut capacity. ~~ <b>Max flow = min cut</b>. Har flow har cut se kam ya barabar.]]</p>
+{{Q:cut}}
+{{M:flow}}
+</section>
+
+<section id="aug">
+<h2>[[Augmenting paths ~~ Augmenting paths]]</h2>
+<p>[[The <b>residual graph</b> has a forward edge with the unused capacity and a backward edge with the flow already sent (to undo it). <b>Ford Fulkerson</b> pushes the bottleneck along any s-t path in the residual graph until none exists. With integer capacities the max flow is integral. <b>Edmonds Karp</b> picks shortest paths by BFS: O(V E^2). When finished, vertices reachable from s in the residual graph give a min cut. ~~ <b>Residual graph</b> mein aage wala edge bachi capacity, peeche wala bheja flow (wapas lene ko). <b>Ford Fulkerson</b> residual mein s-t path par bottleneck bhejta jab tak path ho. Integer capacity to flow integer. <b>Edmonds Karp</b> BFS se sabse chhota path: O(V E^2). Ant mein s se pahunchne wale vertices min cut dete.]]</p>
+<div class="demo" id="d-ff"><h4>[[Augment step by step ~~ Kadam se augment]]</h4><p class="hint">[[Watch the flow reach the maximum. ~~ Flow ko maximum tak pahunchte dekho.]]</p><div class="body"></div></div>
+{{M:aug}}
+</section>
+
+<section id="match">
+<h2>[[Bipartite matching ~~ Bipartite matching]]</h2>
+<p>[[Connect s to every left vertex, orient edges left to right, connect right vertices to t, all capacities 1. Max flow = <b>maximum matching</b>. <b>König</b>: in bipartite graphs, maximum matching = minimum vertex cover. <b>Hall</b>: a matching covering the left side exists iff every set S of left vertices has at least |S| neighbours. ~~ s ko left vertices, left se right, right se t, sab capacity 1. Max flow = <b>maximum matching</b>. <b>König</b>: bipartite mein maximum matching = minimum vertex cover. <b>Hall</b>: left ko poora cover tab jab har set S ke kam se kam |S| padosi.]]</p>
+<div class="ex"><h4>[[Rooks ~~ Rooks]]</h4><p>[[Non attacking rooks on a board with removed squares: rows are one side, columns the other, an edge for each usable square. The most rooks is the maximum matching. ~~ Kate squares wale board par rooks: rows ek taraf, columns doosri, har usable square ek edge. Zyada rooks = maximum matching.]]</p></div>
+{{M:match}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[cut capacities and max flow reasoning, modelling with infinite capacity edges, and matching models such as rooks on a board or mice and holes. ~~ cut capacity aur max flow, infinite capacity wale model, aur rooks ya mice-holes jaise matching model.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

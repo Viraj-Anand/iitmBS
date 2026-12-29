@@ -1,0 +1,55 @@
+<section id="fd">
+<h2>[[Functional dependencies ~~ Functional dependencies]]</h2>
+<p>[[X → Y means: two rows that agree on X must also agree on Y. It is a rule about the real world, such as roll → name. A table can disprove a dependency, but cannot prove it. ~~ X → Y yaani: X par same do rows Y par bhi same hongi. Ye asli duniya ka niyam hai, jaise roll → name. Table dependency ko galat sabit kar sakti hai, sahi nahi.]]</p>
+<p>[[A dependency is <b>trivial</b> when Y is inside X. Armstrong's axioms give every implied dependency: reflexivity (Y ⊆ X gives X → Y), augmentation (X → Y gives XZ → YZ) and transitivity (X → Y, Y → Z give X → Z). From them follow union, decomposition and pseudotransitivity. ~~ Y, X ke andar ho to dependency <b>trivial</b> hai. Armstrong ke axioms har implied dependency dete hain: reflexivity, augmentation, transitivity. Inse union, decomposition aur pseudotransitivity nikalte hain.]]</p>
+<div class="ex ana"><h4>[[Comparison: PIN code ~~ Misaal: PIN code]]</h4><p>[[PIN → district and district → state, so PIN → state. But state does not give you the PIN: dependencies are one way. ~~ PIN → district aur district → state, to PIN → state. Par state se PIN nahi milta: dependency ek hi taraf chalti hai.]]</p></div>
+{{M:armstrong}}
+{{Q:armstrong}}
+</section>
+
+<section id="closure">
+<h2>[[Closure and keys ~~ Closure aur keys]]</h2>
+<p>[[The closure X⁺ is everything X determines. Start with X, and while some rule has its whole left side inside the set, add its right side. ~~ Closure X⁺ yaani X se jo kuch tay hota hai. X se shuru karo, aur jab tak kisi rule ka poora left side set mein hai, uska right side jodte raho.]]</p>
+<ul>
+<li>[[X is a superkey when X⁺ is the whole relation. It is a candidate key when no smaller part of X is. ~~ X⁺ poori relation ho to X superkey. X ka koi chhota hissa superkey na ho to candidate key.]]</li>
+<li>[[An attribute that appears on no right side must be in every key. Start your search there. ~~ Jo attribute kisi right side mein nahi, wo har key mein hoga. Wahin se shuru karo.]]</li>
+<li>[[An attribute that is in some candidate key is <b>prime</b>. ~~ Kisi candidate key ka attribute <b>prime</b> kehlata hai.]]</li>
+<li>[[With n attributes and one key of size k, the number of superkeys is 2 to the power n − k. ~~ n attributes aur k size ki ek hi key ho to superkeys 2 ki power n − k.]]</li>
+</ul>
+<div class="demo" id="d-closure"><h4>[[Walk a closure ~~ Closure nikalo]]</h4><p class="hint">[[Choose a rule set and press attributes. ~~ Rule set chuno aur attributes dabao.]]</p><div class="body"></div></div>
+{{M:closure}}
+{{Q:superkeys}}
+</section>
+
+<section id="cover">
+<h2>[[Canonical cover and equivalence ~~ Canonical cover aur equivalence]]</h2>
+<p>[[F <b>covers</b> G when every rule of G follows from F: check that for each X → Y in G, Y is inside X⁺ computed with F. Two sets are equivalent when each covers the other. ~~ F, G ko <b>cover</b> karta hai jab G ka har rule F se nikle: G ke har X → Y ke liye F se X⁺ nikaalo aur dekho Y usme hai. Dono ek doosre ko cover karein to equivalent.]]</p>
+<p>[[A <b>canonical cover</b> is a smallest equivalent set: first make each right side a single attribute, then delete extraneous attributes on the left (those not needed to derive the right side), then delete redundant rules, and finally join rules with the same left side. ~~ <b>Canonical cover</b> sabse chhota equivalent set hai: pehle har right side ko ek attribute karo, phir left ke fuzool (extraneous) attributes hatao, phir redundant rules hatao, aakhir mein same left side wale rules jodo.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Example]]</h4><p>[[F = { A → BC, B → C, A → B, AB → C }. A → C follows from A → B and B → C, and AB → C already follows from B → C. The cover is { A → B, B → C }. ~~ F = { A → BC, B → C, A → B, AB → C }. A → C, A → B aur B → C se milta hai, aur AB → C, B → C se. Cover: { A → B, B → C }.]]</p></div>
+{{M:cover}}
+{{Q:cover}}
+</section>
+
+<section id="decomp">
+<h2>[[Lossless join and dependency preservation ~~ Lossless join aur dependency preservation]]</h2>
+<p>[[Splitting R into R1 and R2 is <b>lossless</b> when joining them gives back exactly R. Test: the common attributes R1 ∩ R2 must be a superkey of R1 or of R2. A lossy split gives <i>extra</i> false rows, not fewer. ~~ R ko R1 aur R2 mein todna <b>lossless</b> tab hai jab join karne par theek R wapas mile. Test: common attributes R1 ∩ R2, R1 ya R2 ki superkey hone chahiye. Lossy split mein <i>zyada</i> galat rows aati hain, kam nahi.]]</p>
+<p>[[It <b>preserves dependencies</b> when every rule of F still follows from the rules that can be checked inside one of the parts, without a join. ~~ <b>Dependency preserving</b> tab jab F ka har rule un rules se nikle jo kisi ek hisse ke andar hi check ho sakte hain, bina join.]]</p>
+<div class="demo" id="d-split"><h4>[[Split and test ~~ Todo aur parkho]]</h4><div class="body"></div></div>
+{{M:lossless}}
+{{Q:lossless}}
+<p class="pyq"><a href="../../../practice/session/?paper=week-cs2001-5">[[Practise the past questions of week 5 ~~ Week 5 ke past questions karo]]</a></p>
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: whether a decomposition is lossless and preserves dependencies, finding candidate keys by closure, and which dependencies follow. ~~ Aksar poocha jaata hai: decomposition lossless aur dependency preserving hai ya nahi, closure se candidate keys, aur kaunsi dependencies nikalti hain.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

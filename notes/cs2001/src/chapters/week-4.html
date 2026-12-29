@@ -1,0 +1,71 @@
+<section id="er">
+<h2>[[Entity relationship diagrams ~~ Entity relationship diagrams]]</h2>
+<p>[[Before making tables, draw what exists. An <b>entity set</b> (rectangle) is a kind of thing, such as student. A <b>relationship set</b> (diamond) links entity sets, such as takes. <b>Attributes</b> describe them, and the key is underlined. ~~ Table banane se pehle socho kya-kya hai. <b>Entity set</b> (rectangle) cheez ka type, jaise student. <b>Relationship set</b> (diamond) unhe jodta hai, jaise takes. <b>Attributes</b> varnan karte hain, key underline hoti hai.]]</p>
+<div class="scroll"><table><thead><tr><th>[[Symbol or idea ~~ Nishaan]]</th><th>[[Meaning ~~ Matlab]]</th></tr></thead><tbody>
+<tr><td>Composite</td><td>[[made of parts: address = street, city ~~ hisson se bana: address = street, city]]</td></tr>
+<tr><td>{ phone }</td><td>[[multivalued: several values ~~ multivalued: kai values]]</td></tr>
+<tr><td>age ( )</td><td>[[derived from another attribute ~~ doosre attribute se nikalta hai]]</td></tr>
+<tr><td>[[arrow into an entity ~~ entity ki taraf teer]]</td><td>[[the one side ~~ "one" wali taraf]]</td></tr>
+<tr><td>[[double line ~~ double line]]</td><td>[[total participation: every entity takes part ~~ total participation: har entity hissa leti hai]]</td></tr>
+<tr><td>[[double rectangle ~~ double rectangle]]</td><td>[[weak entity: no key of its own ~~ weak entity: apni key nahi]]</td></tr>
+<tr><td>ISA</td><td>[[specialisation: overlapping or disjoint, total or partial ~~ specialisation: overlapping ya disjoint, total ya partial]]</td></tr>
+<tr><td>Aggregation</td><td>[[a relationship treated as an entity so another can link to it ~~ relationship ko entity maan kar aage jodna]]</td></tr>
+</tbody></table></div>
+<div class="demo" id="d-er"><h4>[[Read the cardinality ~~ Cardinality padho]]</h4><div class="body"></div></div>
+{{M:er}}
+{{Q:weak}}
+</section>
+
+<section id="schema">
+<h2>[[From diagram to tables ~~ Diagram se tables]]</h2>
+<ul>
+<li>[[Strong entity: one table with its key as primary key. Composite parts become columns, a multivalued attribute gets its own table, derived attributes are not stored. ~~ Strong entity: ek table. Composite ke hisse columns, multivalued ki alag table, derived store nahi.]]</li>
+<li>[[Many to many: a table with both keys, together the primary key. ~~ Many to many: dono keys wali table, dono milkar primary key.]]</li>
+<li>[[Many to one: put the key of the one side into the many side, or make a table whose primary key is the key of the many side. ~~ Many to one: one side ki key many side mein daalo, ya table jiski primary key many side ki key ho.]]</li>
+<li>[[One to one: either side's key can be the primary key. ~~ One to one: kisi bhi taraf ki key primary key ho sakti hai.]]</li>
+<li>[[Weak entity: the owner's key plus its own partial key form the primary key. ~~ Weak entity: owner ki key aur apni partial key milkar primary key.]]</li>
+</ul>
+<div class="demo" id="d-map"><h4>[[Build the tables ~~ Tables banao]]</h4><div class="body"></div></div>
+{{M:map}}
+{{Q:mm}}
+</section>
+
+<section id="algebra">
+<h2>Relational algebra</h2>
+<div class="scroll"><table><thead><tr><th>Operator</th><th>[[Does ~~ Kaam]]</th></tr></thead><tbody>
+<tr><td>σ (select)</td><td>[[keeps rows that pass a condition ~~ shart pass karne wali rows]]</td></tr>
+<tr><td>π (project)</td><td>[[keeps columns and removes duplicates ~~ columns rakhta hai, duplicates hatata hai]]</td></tr>
+<tr><td>∪, −, ∩</td><td>[[set operations on compatible relations ~~ compatible relations par set operations]]</td></tr>
+<tr><td>×</td><td>[[every pair of rows ~~ rows ki har jodi]]</td></tr>
+<tr><td>⋈</td><td>[[natural join: product, then equal common columns ~~ natural join: product, phir common columns barabar]]</td></tr>
+<tr><td>÷</td><td>[[values related to <i>all</i> rows of the divisor ~~ wo values jo divisor ki <i>saari</i> rows se judi hain]]</td></tr>
+<tr><td>ρ</td><td>[[rename ~~ naam badalna]]</td></tr>
+</tbody></table></div>
+<p>[[Division answers "who has all of these?". Students who took every course in C: takes ÷ C. ~~ Division "kiske paas ye sab hai?" ka jawab deta hai. C ke har course wale students: takes ÷ C.]]</p>
+<div class="demo" id="d-ra"><h4>[[Apply operators ~~ Operators lagao]]</h4><div class="body"></div></div>
+{{M:ra}}
+{{Q:proj}}
+</section>
+
+<section id="calculus">
+<h2>Relational calculus</h2>
+<p>[[Algebra says how to build the answer. Calculus only describes it. Tuple calculus uses a tuple variable: { t | instructor(t) ∧ t[salary] &gt; 80000 }. Domain calculus uses one variable per value: { ⟨n⟩ | ∃ s (instructor(n, s) ∧ s &gt; 80000) }. ~~ Algebra batata hai jawab kaise banayein. Calculus sirf batata hai jawab kaisa ho. Tuple calculus mein tuple variable, domain calculus mein har value ka variable.]]</p>
+<p>[[∃ means there exists, ∀ means for all, and ∀x P(x) equals not ∃x not P(x). A query is <b>safe</b> when its answer is finite. Safe calculus and basic algebra can express the same queries. ~~ ∃ yaani maujood hai, ∀ yaani sabke liye, aur ∀x P(x) = not ∃x not P(x). Query <b>safe</b> tab jab jawab finite ho. Safe calculus aur basic algebra barabar taaqat ke hain.]]</p>
+{{M:calc}}
+{{Q:exists}}
+<p class="pyq"><a href="../../../practice/session/?paper=week-cs2001-4">[[Practise the past questions of week 4 ~~ Week 4 ke past questions karo]]</a></p>
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: reading ER diagrams and the tables they give, and relational algebra expressions. ~~ Aksar poocha jaata hai: ER diagrams aur unse banne wali tables, aur relational algebra expressions.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

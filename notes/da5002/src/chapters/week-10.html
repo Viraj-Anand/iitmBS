@@ -1,0 +1,66 @@
+<section id="ar">
+<h2>Autoregressive models</h2>
+<p>[[Write the probability of a sequence as a product of next token probabilities, each depending only on the earlier tokens. Training compares each prediction with the real next token; generation feeds its own output back. ~~ Sequence ki probability ko agle token ki probabilities ke guna mein likho, har ek sirf pehle wale tokens par nirbhar. Training har prediction ko asli agle token se milati hai; generation apna output wapas deta hai.]]</p>
+<div class="key">$$p(x_1,\dots,x_n)=\prod_{t=1}^{n}p(x_t\,|\,x_1,\dots,x_{t-1})$$</div>
+</section>
+
+<section id="attention">
+<h2>Self-attention by hand</h2>
+<div class="key">$$\text{Attention}(Q,K,V)=\text{softmax}\!\left(\frac{QK^T}{\sqrt{d_k}}\right)V$$</div>
+<p>[[Do it in four steps for one query: dot the query with every key, divide by $\sqrt{d_k}$, apply softmax over those scores, then add up the values with these weights. Dividing by $\sqrt{d_k}$ stops large dot products from making softmax nearly one-hot. ~~ Ek query ke liye chaar steps: query ko har key se dot karo, $\sqrt{d_k}$ se bhaag do, in scores par softmax, phir values ko in weights se jodo. $\sqrt{d_k}$ se bhaag bade dot products ko softmax ko lagbhag one-hot banane se rokta hai.]]</p>
+<div class="ex ana"><h4>[[Comparison: asking the class ~~ Misaal: class se poochna]]</h4><p>[[Your question is the query, each classmate's heading is a key, their notes are values. You mix the notes in proportion to how well the heading matches. ~~ Tumhara sawaal query, har classmate ka heading key, notes values. Heading jitna mile utne hisaab se notes milao.]]</p></div>
+<p>[[For n tokens there are $n\times n$ attention weights per head. ~~ n tokens ke liye har head mein $n\times n$ attention weights.]]</p>
+{{M:attention}}
+{{Q:attention}}
+</section>
+
+<section id="mask">
+<h2>Causal masking</h2>
+<p>[[A decoder must not see the future. Before softmax, set the score of every later position to $-\infty$, so its weight becomes 0. The softmax then runs only over positions up to the current one. ~~ Decoder ko future nahi dekhna. Softmax se pehle har baad wali position ka score $-\infty$ kar do, uska weight 0. Softmax sirf abhi tak ki positions par chalta hai.]]</p>
+<div class="demo" id="d-attn"><h4>[[Attention with a causal mask ~~ Causal mask ke saath attention]]</h4><p class="hint">[[Set the three raw scores of the third token. ~~ Teesre token ke teen raw scores set karo.]]</p><div class="body"></div></div>
+{{M:mask}}
+{{Q:mask}}
+</section>
+
+<section id="heads">
+<h2>Multi-head attention and parameters</h2>
+<p>[[Split the model width d into h heads of width $d_k=d/h$. Each head has its own projections, their outputs are concatenated and projected by $W_O$. The total number of query, key and value parameters is the same as one head of full width. ~~ Model width d ko h heads mein baanto, har ek $d_k=d/h$. Har head ke apne projections, outputs jodkar $W_O$ se project. Query, key, value ke kul parameters poori width wale ek head ke barabar.]]</p>
+<div class="key">$$\text{without bias: } 3d^2\ \text{for } W_Q,W_K,W_V\ \text{and } d^2\ \text{for } W_O$$</div>
+<div class="demo" id="d-param"><h4>[[Count the parameters ~~ Parameters gino]]</h4><div class="body"></div></div>
+{{M:heads}}
+{{Q:heads}}
+</section>
+
+<section id="position">
+<h2>Positional encoding</h2>
+<p>[[Attention alone does not know the order, so position information is added to the token embedding, keeping the same dimension. ~~ Sirf attention ko kram pata nahi, isliye token embedding mein position jaankari jodte hain, dimension wahi.]]</p>
+<div class="key">$$PE(pos,2i)=\sin\frac{pos}{10000^{2i/d}},\qquad PE(pos,2i+1)=\cos\frac{pos}{10000^{2i/d}}$$</div>
+<p>[[Sinusoids need no training and can be computed for longer positions than seen in training. ~~ Sinusoids ko training nahi chahiye aur training se lambi positions ke liye bhi nikal sakte hain.]]</p>
+</section>
+
+<section id="block">
+<h2>Residuals and layer normalisation</h2>
+<p>[[A block computes $y=x+F(x)$. The skip path lets gradients pass even when F is small. If at the start F(x) is about equal to x, the output doubles, which layer normalisation brings back to a stable scale. Layer norm normalises the features of each token on its own. ~~ Block $y=x+F(x)$ nikalta hai. F chhota ho tab bhi skip path se gradient guzarta hai. Shuru mein F(x) lagbhag x ho to output dugna, jise layer normalisation stable scale par laata hai. Layer norm har token ke features ko alag normalise karta hai.]]</p>
+</section>
+
+<section id="decode">
+<h2>Beam search</h2>
+<p>[[Beam search of width k keeps the k best partial sequences. At each step extend every beam by every token, add log probabilities, and keep the best k of all candidates, even if both come from the same beam. ~~ Width k ka beam search k sabse acche adhoore sequences rakhta hai. Har step har beam ko har token se badhao, log probabilities jodo, aur saare candidates mein se best k rakho, chahe dono ek hi beam se hon.]]</p>
+{{M:decode}}
+{{Q:decode}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[attention weights and outputs by hand, causal masking, parameter counts for heads, positional encodings, residual blocks and beam search. This is the most asked week of the course ~~ haath se attention weights aur output, causal masking, heads ke parameters, positional encoding, residual blocks aur beam search. Course ka sabse zyada poocha jaane wala week]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

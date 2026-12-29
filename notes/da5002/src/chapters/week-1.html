@@ -1,0 +1,61 @@
+<section id="generative">
+<h2>What a generative model does</h2>
+<p>[[We have samples from an unknown distribution $p_x$. We build a model $p_\theta$, usually a network that turns noise into data, and choose $\theta$ so that the two distributions are close. Then new samples can be drawn. ~~ Hamare paas anjaan distribution $p_x$ ke samples hain. Hum model $p_\theta$ banate hain, aam taur par network jo noise ko data mein badalta hai, aur $\theta$ aise chunte hain ki dono distributions paas hon. Phir naye samples le sakte hain.]]</p>
+<div class="ex ana"><h4>[[Comparison: copying a cook ~~ Misaal: rasoiye ki nakal]]</h4><p>[[You cannot read the recipe, you can only taste dishes. You keep changing your cooking until nobody can tell your plates from the original. ~~ Recipe padh nahi sakte, sirf dishes chakh sakte ho. Tab tak pakana badalte ho jab tak koi fark na bata paaye.]]</p></div>
+</section>
+
+<section id="kl">
+<h2>KL divergence</h2>
+<div class="key">$$D_{KL}(P\|Q)=\sum_x p(x)\ln\frac{p(x)}{q(x)}$$</div>
+<p>[[KL is never negative, and it is 0 only when the two distributions are the same. It is not symmetric: swapping P and Q usually changes it. If q is 0 where p is positive, it is infinite. ~~ KL kabhi negative nahi, aur 0 tabhi jab dono distributions same hon. Symmetric nahi: P aur Q badalne par aam taur par badalta hai. Jahan p positive ho aur q 0, wahan infinite.]]</p>
+<p>[[Maximum likelihood is the same as minimising the KL from the data distribution to the model. ~~ Maximum likelihood aur data distribution se model tak KL ghatana ek hi baat hai.]]</p>
+<div class="demo" id="d-div"><h4>[[Compare two distributions ~~ Do distributions ki tulna]]</h4><p class="hint">[[Both have two outcomes. Set the probability of the first. ~~ Dono mein do outcomes. Pehle ki probability set karo.]]</p><div class="body"></div></div>
+{{M:kl}}
+{{Q:kl}}
+</section>
+
+<section id="fdiv">
+<h2>f-divergences</h2>
+<p>[[Pick a convex function f with f(1) = 0. The f-divergence is the average of f of the density ratio. ~~ Convex function f lo jisme f(1) = 0. f-divergence density ratio par f ka average hai.]]</p>
+<div class="key">$$D_f(P\|Q)=\sum_x q(x)\,f\!\left(\frac{p(x)}{q(x)}\right)$$</div>
+<div class="scroll"><table><thead><tr><th>f(u)</th><th>Divergence</th></tr></thead><tbody>
+<tr><td>$u\ln u$</td><td>[[forward KL ~~ forward KL]]</td></tr>
+<tr><td>$-\ln u$</td><td>[[reverse KL ~~ reverse KL]]</td></tr>
+<tr><td>$\tfrac12|u-1|$</td><td>[[total variation ~~ total variation]]</td></tr>
+<tr><td>$(u-1)^2$</td><td>Pearson $\chi^2$</td></tr></tbody></table></div>
+<p>[[To test a candidate f, check two things: it is convex, and f(1) = 0. The Wasserstein distance is not an f-divergence, because it depends on how far apart the outcomes are and not only on the ratio. ~~ Koi f chalega ya nahi, do cheezein dekho: convex hai, aur f(1) = 0. Wasserstein distance f-divergence nahi, kyunki wo outcomes ke beech doori par nirbhar hai, sirf ratio par nahi.]]</p>
+{{M:fdiv}}
+{{Q:fdiv}}
+</section>
+
+<section id="conjugate">
+<h2>Fenchel conjugate</h2>
+<div class="key">$$f^*(t)=\sup_u\,\big(ut-f(u)\big),\qquad f(u)=\sup_t\,\big(ut-f^*(t)\big)$$</div>
+<p>[[For each slope t, find the point u where the line u t lies highest above f. Differentiate, set to zero, put u back. For $f(u)=u\ln u$ the derivative gives $t=\ln u+1$, so $u=e^{t-1}$ and $f^*(t)=e^{t-1}$. ~~ Har slope t ke liye wo u dhoondo jahan line u t, f se sabse upar ho. Derivative lo, zero rakho, u wapas daalo. $f(u)=u\ln u$ ke liye $t=\ln u+1$, to $u=e^{t-1}$ aur $f^*(t)=e^{t-1}$.]]</p>
+<p>[[For total variation $\tfrac12|u-1|$, the conjugate is $f^*(t)=t$ for $|t|\le\tfrac12$. If $f\le g$ everywhere, then $f^*\ge g^*$. ~~ Total variation $\tfrac12|u-1|$ ke liye $|t|\le\tfrac12$ par $f^*(t)=t$. Agar har jagah $f\le g$ ho to $f^*\ge g^*$.]]</p>
+<div class="demo" id="d-conj"><h4>[[Find a conjugate by search ~~ Search se conjugate dhoondo]]</h4><p class="hint">$f(u)=u\ln u$</p><div class="body"></div></div>
+{{M:conjugate}}
+{{Q:conjugate}}
+</section>
+
+<section id="bound">
+<h2>The variational lower bound</h2>
+<p>[[We cannot evaluate the densities, only sample from them. Replacing f by its conjugate form gives a bound that needs only averages over samples. ~~ Densities evaluate nahi kar sakte, sirf samples le sakte hain. f ko conjugate roop se badalne par aisa bound milta hai jise sirf samples ke average chahiye.]]</p>
+<div class="key">$$D_f(P\|Q)\ge\sup_{T}\ \mathbb E_{x\sim P}[T(x)]-\mathbb E_{x\sim Q}[f^*(T(x))]$$</div>
+<p>[[T is a neural network. Its raw output can be any real number, but $f^*$ accepts only its own domain, so an output activation maps the number into that domain. The generator then minimises this bound while T maximises it. ~~ T ek neural network hai. Uska raw output koi bhi real number ho sakta hai, par $f^*$ sirf apne domain ko leta hai, isliye output activation number ko domain mein laata hai. Generator is bound ko ghatata hai, T badhata hai.]]</p>
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[which f gives which divergence, the Fenchel conjugate, KL facts and small divergence numericals ~~ kaunsa f kaunsa divergence deta hai, Fenchel conjugate, KL ke facts aur chhote numericals]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

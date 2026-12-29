@@ -1,0 +1,2 @@
+tracer('d-buss',[['k = 2',['edges: ab ac ad ae fg','a has degree 4 > k: take a','delete isolated vertices','check edges <= k^2','branch on what is left'],
+[[0,{k:2,edges:5,cover:'-'},'Start.','Shuru.'],[1,{k:1,edges:1,cover:'a'},'a is forced.','a majboori.'],[2,{k:1,edges:1,cover:'a'},'b, c, d, e vanish.','b, c, d, e gayab.'],[3,{k:1,edges:1,cover:'a'},'1 edge is at most 1.','1 edge, k^2 = 1 ke andar.'],[4,{k:0,edges:0,cover:'a f'},'Take f: a yes instance.','f lo: yes.']]]]);

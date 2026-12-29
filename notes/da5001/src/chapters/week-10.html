@@ -1,0 +1,56 @@
+<section id="udf">
+<h2>UDFs for model inference</h2>
+<p>[[A plain Python UDF is called on one row at a time. A pandas UDF receives a whole batch as a Series. An iterator of Series pandas UDF receives a stream of batches, so work such as loading a model can be done once before the loop and reused for every batch. ~~ Saada Python UDF ek row par ek baar chalta hai. pandas UDF poora batch Series ki tarah leta hai. Iterator of Series wala pandas UDF batches ki stream leta hai, isliye model load jaisa kaam loop se pehle ek baar karke har batch mein use hota hai.]]</p>
+<pre>@pandas_udf(FloatType())
+def predict(batches: Iterator[pd.Series]) -&gt; Iterator[pd.Series]:
+    model = load_model()                # once
+    for paths in batches:
+        yield pd.Series(model(preprocess(paths)))</pre>
+<p>[[A scalar UDF returns one value for each input row immediately. A function whose output depends on several rows together needs an aggregate or grouped function, not a scalar UDF. The return type must match the declared type, and the input of a pandas UDF is a Series, not a single value. ~~ Scalar UDF har input row ke liye turant ek value lautata hai. Jiska output kai rows par nirbhar ho use aggregate ya grouped function chahiye, scalar UDF nahi. Return type ghoshit type se mile, aur pandas UDF ka input ek value nahi, Series hota hai.]]</p>
+{{M:udf}}
+{{Q:udf}}
+</section>
+
+<section id="load">
+<h2>Load the model once</h2>
+<p>[[Deep models are large. Loading one inside the per image loop repeats the same slow work for every image. Lines that load the model before the loop exist to remove that repetition. ~~ Deep models bade hote hain. Har image ke loop ke andar load karna har image par wahi dheema kaam dohraana hai. Loop se pehle model load karne wali lines isi dohraav ko hataane ke liye hain.]]</p>
+<div class="demo" id="d-load"><h4>[[Load the model how often? ~~ Model kitni baar load?]]</h4><div class="body"></div></div>
+{{M:load}}
+{{Q:load}}
+</section>
+
+<section id="latency">
+<h2>Latency against recall</h2>
+<p>[[A live pipeline has a time budget per record. If the most accurate model is too slow, a small model that misses the target recall is not enough either. Start from the model with the best recall and compress it (pruning, quantisation, distillation) only as much as needed to fit the budget. ~~ Live pipeline mein har record ka time budget hota hai. Sabse sahi model dheema ho to target recall na dene wala chhota model bhi kaafi nahi. Sabse acche recall wale model se shuru karo aur use (pruning, quantisation, distillation) bas utna compress karo jitna budget ke liye zaroori ho.]]</p>
+<div class="ex ana"><h4>[[Comparison: packing a bag ~~ Misaal: bag packing]]</h4><p>[[The airline has a weight limit. You do not leave with an empty small bag; you remove just enough from the bag that has what you need. ~~ Airline ki weight limit hai. Khaali chhota bag lekar nahi jaate; zaroorat wale bag se bas utna nikaalte ho.]]</p></div>
+<div class="demo" id="d-latency"><h4>[[Fit a model into a latency budget ~~ Model ko latency budget mein bitho]]</h4><div class="body"></div></div>
+{{M:latency}}
+{{Q:latency}}
+</section>
+
+<section id="edge">
+<h2>Inference at the edge</h2>
+<p>[[When sensors produce data that must be answered in milliseconds and the network is slow or unreliable, run a compressed model on the device that collects the data, and send only results or samples to the cloud. ~~ Jab sensor data ka jawab milliseconds mein chahiye aur network dheema ya bharose layak nahi, to compressed model data lene wale device par hi chalao aur cloud ko sirf results ya samples bhejo.]]</p>
+{{M:edge}}
+{{Q:edge}}
+</section>
+
+<section id="vision">
+<h2>Vision models that appear in the papers</h2>
+<p>[[A ResNet block adds its input to its output (skip connection), so gradients flow. A depthwise separable convolution filters each channel on its own and then mixes channels with 1 by 1 convolutions, using far fewer parameters. A U-Net shrinks the image and grows it again, copying features across. YOLO detects objects in one pass. SRGAN uses a generator to enlarge an image and a discriminator to judge whether it looks real. ~~ ResNet block input ko output mein jodta hai (skip connection), gradient behta rehta hai. Depthwise separable convolution har channel ko alag filter karke 1x1 convolution se milata hai, parameters kaafi kam. U-Net image ko chhota karke phir bada karta hai aur features paar le jaata hai. YOLO ek hi pass mein objects dhoondta hai. SRGAN mein generator image badi karta hai aur discriminator parakhta hai asli lagti hai ya nahi.]]</p>
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[scalar against iterator UDFs, why the model is loaded once, keeping recall within a latency budget, and running models on the edge ~~ scalar banaam iterator UDF, model ek hi baar load kyun, latency budget mein recall bachana, aur edge par model chalana]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

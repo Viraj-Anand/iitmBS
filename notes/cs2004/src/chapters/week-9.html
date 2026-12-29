@@ -1,0 +1,58 @@
+<!-- Own text and examples. -->
+<section id="lagrange">
+<h2>[[Lagrange multipliers ~~ Lagrange multipliers]]</h2>
+<p>[[To find the best $f(x)$ among points that satisfy $g(x)=0$: at the answer, the gradient of $f$ must point the same way as the gradient of $g$. Otherwise you could slide along the constraint and improve. ~~ $g(x)=0$ maanne wale points mein sabse achha $f(x)$ chahiye: jawab par $f$ ka gradient, $g$ ke gradient ki disha mein hona chahiye. Warna constraint par khisak kar aur sudhaar ho sakta tha.]]</p>
+<div class="key">$$\nabla f(x)=\lambda\,\nabla g(x),\qquad g(x)=0$$</div>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[Maximise $xy$ with $x+y=10$. The condition is $(y,x)=\lambda(1,1)$, so $x=y=5$ and the maximum is 25. ~~ $x+y=10$ ke saath $xy$ sabse bada karo. Shart $(y,x)=\lambda(1,1)$ hai, to $x=y=5$ aur maximum 25.]]</p></div>
+<div class="ex ana"><h4>[[Comparison: walking a trail ~~ Misaal: pagdandi]]</h4><p>[[On a fixed trail across a hill, your highest point is where the trail only touches a contour line without crossing it. Touching means the two directions match. ~~ Pahaad par tay pagdandi ka sabse ooncha point wo hai jahan pagdandi contour line ko sirf chhooti hai, kaatti nahi. Chhoona matlab dono dishaayein mil gayi.]]</p></div>
+{{Q:lag}}
+{{M:lag}}
+</section>
+
+<section id="projected">
+<h2>[[Projected gradient descent ~~ Projected gradient descent]]</h2>
+<p>[[When the answer must stay in an allowed set, take a normal gradient step and then move to the nearest allowed point. For the unit ball that means dividing by the length if it exceeds 1. ~~ Jawab allowed set mein hi rehna ho to aam gradient step lo aur phir sabse paas wale allowed point par jao. Unit ball ke liye: length 1 se zyada ho to length se bhaag do.]]</p>
+<div class="key">$$x_{t+1}=\Pi_C\big(x_t-\eta\nabla f(x_t)\big)$$</div>
+{{M:proj}}
+</section>
+
+<section id="sets">
+<h2>[[Convex sets ~~ Convex sets]]</h2>
+<p>[[A set is convex when the straight segment between any two of its points stays inside it. ~~ Set convex hai jab uske kisi bhi do points ke beech ka seedha tukda andar hi rahe.]]</p>
+<div class="key">$$\theta x+(1-\theta)y\in C\quad\text{for all }x,y\in C,\;0\le\theta\le1$$</div>
+<p>[[Discs, half planes, lines and solid boxes are convex. A ring or a crescent is not. The intersection of convex sets is convex, but their union usually is not. ~~ Disc, half plane, line aur bhara dabba convex hain. Ring ya hilaal nahi. Convex sets ka intersection convex hota hai, union aam taur par nahi.]]</p>
+<div class="demo" id="d-set"><h4>[[Convex set or not? ~~ Convex set hai ya nahi?]]</h4><p class="hint">[[Picture each set and decide. ~~ Har set ko socho aur tay karo.]]</p><div class="body"></div></div>
+{{Q:set}}
+{{M:set}}
+</section>
+
+<section id="functions">
+<h2>[[Convex functions ~~ Convex functions]]</h2>
+<p>[[A function is convex when the chord between two points of its graph never goes below the graph. ~~ Function convex hai jab graph ke do points ko jodne wali chord kabhi graph ke neeche na jaye.]]</p>
+<div class="key">$$f(\theta x+(1-\theta)y)\le\theta f(x)+(1-\theta)f(y)$$</div>
+<p>[[For smooth functions: convex exactly when $f''(x)\ge0$, or when the Hessian is positive semidefinite everywhere. Every local minimum of a convex function is a global one. ~~ Smooth functions ke liye: convex tabhi jab $f''(x)\ge0$, ya Hessian har jagah positive semidefinite. Convex function ka har local minimum global hota hai.]]</p>
+<div class="scroll"><table><thead><tr><th>Operation</th><th>[[Stays convex? ~~ Convex rahega?]]</th></tr></thead><tbody>
+<tr><td>[[sum of convex ~~ convex ka jod]]</td><td>[[yes ~~ haan]]</td></tr>
+<tr><td>[[maximum of convex ~~ convex ka maximum]]</td><td>[[yes ~~ haan]]</td></tr>
+<tr><td>convex of a linear map $f(Ax+b)$</td><td>[[yes ~~ haan]]</td></tr>
+<tr><td>[[difference or product ~~ antar ya guna]]</td><td>[[not in general ~~ zaroori nahi]]</td></tr>
+</tbody></table></div>
+<div class="demo" id="d-chord"><h4>[[The chord test ~~ Chord test]]</h4><p class="hint">[[Move the ends of the chord on each function. ~~ Har function par chord ke sire hilao.]]</p><div class="body"></div></div>
+{{Q:fun}}
+{{M:fun}}
+</section>
+
+<section id="cheat">
+<h2>[[Cheat sheet ~~ Cheat sheet]]</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>[[Self-check ~~ Khud ko parkho]]</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[Lagrange multipliers, then convex functions, then convex sets. ~~ Lagrange multipliers, phir convex functions, phir convex sets.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">[[Start again with new numbers ~~ Naye numbers se phir shuru]]</button></div>
+</div>
+</section>

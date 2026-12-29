@@ -1,0 +1,48 @@
+<section id="conditional">
+<h2>Conditional probability</h2>
+<p>[[$P(A\mid B)$ is the probability of $A$ when we know that $B$ happened. $B$ becomes the whole sample space. ~~ $P(A\mid B)$ wo probability hai jab pata ho ki $B$ ho chuka. Ab $B$ hi poora sample space hai.]]</p>
+<div class="key">$$P(A\mid B)=\frac{P(A\cap B)}{P(B)},\qquad P(A\cap B)=P(B)\,P(A\mid B)$$</div>
+<p>[[The second form is the multiplication rule. For draws without replacement, each draw changes the bag. ~~ Doosra roop multiplication rule hai. Bina wapas rakhe nikaalne mein har baar bag badal jaata hai.]]</p>
+<div class="demo" id="d-urn"><h4>[[Draw without putting back ~~ Bina wapas rakhe nikaalo]]</h4><p class="hint">[[Set the balls and read the tree of two draws. ~~ Gend set karo aur do draws ka tree padho.]]</p><div class="body"></div></div>
+{{Q:given}}
+{{M:conditional}}
+</section>
+<section id="independence">
+<h2>Independence</h2>
+<p>[[$A$ and $B$ are independent when knowing one does not change the chance of the other. ~~ $A$, $B$ independent jab ek ka pata hone se doosre ka chance nahi badalta.]]</p>
+<div class="key">$$P(A\cap B)=P(A)\,P(B)$$</div>
+<p>[[Then the complements are independent too, and $P(\text{at least one})=1-(1-p_1)(1-p_2)$. Disjoint events with non-zero probability are never independent: if one happens, the other cannot. ~~ Tab complements bhi independent, aur $P(\text{kam se kam ek})=1-(1-p_1)(1-p_2)$. Non-zero probability wale disjoint events kabhi independent nahi: ek hua to doosra ho hi nahi sakta.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[Two shooters hit with probability 0.7 and 0.6 independently. Target is hit: $1-0.3\times0.4=0.88$. ~~ Do nishanebaaz 0.7 aur 0.6 se lagate hain, independent. Target lagega: $1-0.3\times0.4=0.88$.]]</p></div>
+{{Q:indep}}
+{{M:independence}}
+</section>
+<section id="total">
+<h2>The law of total probability</h2>
+<p>[[If $B_1,\dots,B_k$ cover the sample space without overlap, split $A$ by which $B_i$ happened. ~~ Agar $B_1,\dots,B_k$ bina overlap ke poora sample space dhakte hon, to $A$ ko is hisaab se todo ki kaunsa $B_i$ hua.]]</p>
+<div class="key">$$P(A)=\sum_i P(B_i)\,P(A\mid B_i)$$</div>
+<p>[[A tree diagram does exactly this: multiply along each branch and add the branches that end in $A$. ~~ Tree diagram yahi karta hai: har branch par guna karo aur $A$ par khatam hone wali branches jodo.]]</p>
+{{Q:tree}}
+{{M:total}}
+</section>
+<section id="bayes">
+<h2>Bayes' theorem: reversing the condition</h2>
+<div class="key">$$P(B_j\mid A)=\frac{P(B_j)\,P(A\mid B_j)}{\sum_i P(B_i)\,P(A\mid B_i)}$$</div>
+<p>[[$P(B_j)$ is the prior, the belief before the evidence; $P(B_j\mid A)$ is the posterior. ~~ $P(B_j)$ prior hai, saboot se pehle ka andaaza; $P(B_j\mid A)$ posterior.]]</p>
+<div class="ex ana"><h4>[[Comparison: the fire alarm ~~ Misaal: fire alarm]]</h4><p>[[An alarm that almost always rings in a fire can still be mostly false, because fires are rare and toast is common. ~~ Aag mein lagbhag hamesha bajne wala alarm bhi aksar jhootha ho sakta hai, kyunki aag kam lagti hai aur toast roz jalta hai.]]</p></div>
+<div class="demo" id="d-bayes"><h4>[[A test and a disease ~~ Test aur bimari]]</h4><p class="hint">[[Change how common the disease is and see what a positive result means. ~~ Bimari kitni aam hai, ye badlo aur dekho positive result ka matlab.]]</p><div class="body"></div></div>
+{{Q:reverse}}
+{{M:bayes}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[conditional probability; then total probability and Bayes in two or three source problems; independence. ~~ conditional probability; phir do-teen source wale total probability aur Bayes ke sawaal; independence.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

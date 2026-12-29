@@ -1,0 +1,56 @@
+<section id="arch">
+<h2>[[Application architecture ~~ Application architecture]]</h2>
+<p>[[Users rarely type SQL. A program sits between. In a <b>two tier</b> design the program talks to the database directly. In a <b>three tier</b> design a browser talks to an application server, which talks to the database: presentation, logic and data. ~~ User aam taur par SQL nahi likhta. Beech mein program hota hai. <b>Two tier</b> mein program seedha database se baat karta hai. <b>Three tier</b> mein browser application server se, aur wo database se: presentation, logic aur data.]]</p>
+<p>[[Browsers and servers talk with HTTP, which is stateless: each request stands alone, so a login is remembered with a cookie or session. A program reaches a database through an interface such as ODBC, JDBC or Python's DB API, or with SQL embedded in the host language. ~~ Browser aur server HTTP se baat karte hain jo stateless hai: har request akeli, isliye login cookie ya session se yaad rehta hai. Program database tak ODBC, JDBC, Python DB API ya host language mein embedded SQL se pahunchta hai.]]</p>
+{{M:tiers}}
+{{Q:tiers}}
+</section>
+
+<section id="python">
+<h2>[[Python with PostgreSQL ~~ Python aur PostgreSQL]]</h2>
+<pre><code>import psycopg2
+conn = psycopg2.connect(database="uni", user="amit",
+                        password=pw, host="127.0.0.1", port="5432")
+cur = conn.cursor()
+cur.execute("SELECT name FROM student WHERE dept = %s", ("CS",))
+for row in cur.fetchall():
+    print(row[0])
+conn.commit()
+conn.close()</code></pre>
+<div class="scroll"><table><thead><tr><th>Call</th><th>[[Does ~~ Kaam]]</th></tr></thead><tbody>
+<tr><td>connect()</td><td>[[opens a connection ~~ connection kholta hai]]</td></tr>
+<tr><td>cursor()</td><td>[[an object that runs statements and walks results ~~ statements chalane aur results padhne wala object]]</td></tr>
+<tr><td>execute, executemany</td><td>[[run one statement, or one statement for many value sets ~~ ek statement, ya kai values ke liye wahi statement]]</td></tr>
+<tr><td>fetchone, fetchmany, fetchall</td><td>[[one row (None at the end), some rows, the rest ~~ ek row (khatam par None), kuch rows, baaki saari]]</td></tr>
+<tr><td>rowcount</td><td>[[rows affected by the last statement ~~ pichle statement se prabhavit rows]]</td></tr>
+<tr><td>commit, rollback</td><td>[[keep or undo the changes; without commit they are lost ~~ badlav pakke ya undo; commit na ho to kho jaate hain]]</td></tr>
+</tbody></table></div>
+<div class="demo" id="d-cursor"><h4>[[Step through a cursor ~~ Cursor ko kadam-kadam chalao]]</h4><div class="body"></div></div>
+{{M:cursor}}
+{{Q:fetch}}
+</section>
+
+<section id="inject">
+<h2>SQL injection</h2>
+<p>[[If a program glues user input into the query text, the input can become part of the query. Typing ' OR '1'='1 as a password can make the condition true for every row. ~~ Agar program user ka input query string mein chipka de, to input query ka hissa ban sakta hai. Password mein ' OR '1'='1 likhne se condition har row ke liye true ho sakti hai.]]</p>
+<div class="ex ana"><h4>[[Comparison: a form letter ~~ Misaal: form letter]]</h4><p>[[If a clerk copies whatever you write in the name box straight into an order, you can write "Ravi, and give him the keys". A parameter is a sealed box: its content is only ever a name. ~~ Clerk naam wale box ka likha seedhe order mein copy kare to tum likh sakte ho "Ravi, aur use chabi do". Parameter ek band dabba hai: andar ka sirf naam hi maana jaata hai.]]</p></div>
+<p>[[The fix is a <b>parameterised query</b> (prepared statement): the query is fixed and values are passed separately, as in the Python code above. Checking input and giving the program few privileges also help. ~~ Ilaaj <b>parameterised query</b> (prepared statement) hai: query fix, values alag se, jaise upar ke Python code mein. Input check karna aur program ko kam privileges dena bhi madad karta hai.]]</p>
+<div class="demo" id="d-inject"><h4>[[See what the database receives ~~ Database ko kya milta hai]]</h4><div class="body"></div></div>
+{{M:inject}}
+{{Q:inject}}
+<p class="pyq"><a href="../../../practice/session/?paper=week-cs2001-7">[[Practise the past questions of week 7 ~~ Week 7 ke past questions karo]]</a></p>
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[Asked often: the psycopg2 methods and what a small Python program prints or changes. ~~ Aksar poocha jaata hai: psycopg2 methods aur chhota Python program kya print ya change karta hai.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

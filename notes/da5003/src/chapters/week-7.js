@@ -1,0 +1,4 @@
+(()=>{
+  calc('d-bayes',[['P(x = a)',0,1,.05,.6,2],['eta at a',0,1,.05,.8,2],['eta at b',0,1,.05,.3,2]],([p,a,b])=>({head:['x','Bayes label','error there'],rows:[['a',a>.5?1:0,fx(Math.min(a,1-a))],['b',b>.5?1:0,fx(Math.min(b,1-b))],['overall','',fx(p*Math.min(a,1-a)+(1-p)*Math.min(b,1-b),3)]],note:L('Move an eta towards one half and the error rises.','Kisi eta ko aadhe ki taraf le jao to error badhta hai.')}));
+  calc('d-split',[['Bayes error',0,.3,.01,.1,2],['best in class risk',0,.6,.01,.18,2],['learned classifier risk',0,.8,.01,.25,2]],([b,h,l])=>b<=h&&h<=l?{head:['part','value'],rows:[['approximation',fx(h-b)],['estimation',fx(l-h)],['total above Bayes',fx(l-b)]],note:L('The two parts add up to the excess risk.','Dono hisse milkar excess risk.')}:{note:L('These are impossible: Bayes is at most the best in class, which is at most the learned one.','Ye namumkin: Bayes, class ke best se zyada nahi, aur wo seekhe hue se zyada nahi.')});
+})();

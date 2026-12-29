@@ -1,0 +1,35 @@
+<!-- Own text and examples. -->
+<section id="undecidable">
+<h2>[[Decidable, recognisable, or neither ~~ Decidable, recognisable, ya dono nahi]]</h2>
+<p>[[This is what the past questions of this week ask. A language is <b>decidable</b> if some TM halts on every input with the right answer. It is <b>recognisable</b> if a TM accepts exactly its members. $A_{TM} = \{\langle M,w\rangle : M \text{ accepts } w\}$ is recognisable (simulate $M$ on $w$) but <b>not decidable</b>. The same holds for $HALT_{TM}$. ~~ Is week ke past questions yahi poochhte hain. Language <b>decidable</b> hai agar koi TM har input par sahi jawab ke saath rukti hai. <b>Recognisable</b> hai agar TM theek uske members accept kare. $A_{TM}$ (kya $M$, $w$ accept karti hai) recognisable hai ($M$ ko $w$ par chalao) par <b>decidable nahi</b>. $HALT_{TM}$ bhi aisa hi.]]</p>
+<p>[[<b>Theorem</b>: $L$ is decidable exactly when both $L$ and its complement are recognisable (run the two recognisers in turns). So the complement of $A_{TM}$ is <b>not even recognisable</b>. $E_{TM}$ (is $L(M)$ empty?) is not recognisable, though its complement is. ~~ <b>Theorem</b>: $L$ tabhi decidable hai jab $L$ aur uska complement dono recognisable hon (dono recognisers baari-baari chalao). Isliye $A_{TM}$ ka complement <b>recognisable bhi nahi</b>. $E_{TM}$ (kya $L(M)$ khaali hai?) recognisable nahi, par uska complement hai.]]</p>
+<p>[[By contrast, the same questions about DFAs are all decidable, and membership and emptiness for CFGs are decidable. Ambiguity and "are two CFGs equivalent?" are not. ~~ DFA ke yahi sawaal saare decidable hain, aur CFG ke liye membership aur emptiness decidable. Ambiguity aur "do CFG barabar hain?" decidable nahi.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua sawaal]]</h4><p>[[Is "M accepts at least one string" recognisable? Run M on all strings in rounds: in round n, run the first n strings for n steps each. Any accepted string is found after finitely many rounds, so yes. ~~ "M kam se kam ek string accept karti hai" recognisable hai? Rounds mein chalao: round n mein pehli n strings ko n steps. Accept hone wali string finite rounds mein mil jaayegi, to haan.]]</p></div>
+<div class="demo" id="d-dec"><h4>[[Where does it belong? ~~ Ye kahan aata hai?]]</h4><p class="hint">[[Sort each problem. ~~ Har problem chhaanto.]]</p><div class="body"></div></div>
+{{Q:atm}}
+{{M:dec}}
+</section>
+
+<section id="diagonal">
+<h2>[[Why A_TM is undecidable ~~ A_TM undecidable kyun hai]]</h2>
+<p>[[Suppose $H$ decides $A_{TM}$. Build $D$ that, given a machine $M$, asks $H$ whether $M$ accepts its own description, and then does the <b>opposite</b>. Now ask what $D$ does on $\langle D\rangle$: if it accepts, it must reject, and if it rejects, it must accept. So $H$ cannot exist. This is <b>diagonalisation</b>. ~~ Maan lo $H$, $A_{TM}$ ko decide karta hai. $D$ banao jo machine $M$ lekar $H$ se poochhe ki $M$ apna description accept karti hai ya nahi, phir <b>ulta</b> kare. Ab $\langle D\rangle$ par $D$ kya karega: accept kare to reject karna padega, reject kare to accept. Isliye $H$ ho hi nahi sakta. Yahi <b>diagonalisation</b> hai.]]</p>
+<div class="ex ana"><h4>[[The barber puzzle ~~ Naai wali paheli]]</h4><p>[[A barber shaves exactly those who do not shave themselves. Does the barber shave the barber? Either answer contradicts the rule, so no such barber exists. ~~ Naai theek unki daadhi banata hai jo khud nahi banate. Naai apni banata hai? Dono jawab niyam todte hain, to aisa naai hai hi nahi.]]</p></div>
+<p>[[There are also only countably many machines but uncountably many languages, so most languages have no recogniser at all. ~~ Machines sirf countably many hain aur languages uncountably many, isliye zyadatar languages ka koi recogniser hai hi nahi.]]</p>
+<div class="demo" id="d-diag"><h4>[[Flip the diagonal ~~ Diagonal palto]]</h4><p class="hint">[[See why the flipped row is in no line of the table. ~~ Dekho palti hui line table mein kahin kyun nahi.]]</p><div class="body"></div></div>
+{{M:diag}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[which problems about Turing machines are decidable, recognisable or neither, and what follows from closure under complement. ~~ Turing machine ki kaunsi problems decidable, recognisable ya dono nahi, aur complement se kya nikalta hai.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

@@ -1,0 +1,55 @@
+<section id="models">
+<h2>IaaS, PaaS and SaaS</h2>
+<p>[[Cloud services differ in how much you manage. IaaS rents bare virtual machines and disks. PaaS gives a ready platform where you bring code and data. SaaS is a finished product you simply use. ~~ Cloud services mein farak ye hai ki tum kitna sambhalte ho. IaaS khaali virtual machines aur disks deta hai. PaaS taiyar platform deta hai jahan code aur data laate ho. SaaS bana-banaya product hai jo bas use karte ho.]]</p>
+<div class="ex ana"><h4>[[Comparison: food ~~ Misaal: khaana]]</h4><p>[[IaaS is renting a kitchen. PaaS is a cloud kitchen where the stove, gas and cleaning are handled and you only cook. SaaS is ordering the finished meal. ~~ IaaS kitchen kiraye par lena hai. PaaS cloud kitchen jahan chulha, gas, safai sambhali hui hai, tum sirf pakao. SaaS bana khaana mangwana.]]</p></div>
+<p>[[To rank services from most to least platform managed, ask who patches the operating system, who scales, and who writes the application. For the fewest administrative chores in a data pipeline, prefer a managed service on top of cloud storage over your own virtual machines. ~~ Services ko kram dene ke liye poochho: OS patch kaun karta hai, scale kaun karta hai, application kaun likhta hai. Data pipeline mein sabse kam admin kaam chahiye to apni virtual machines ke bajaye cloud storage ke upar managed service lo.]]</p>
+<div class="demo" id="d-model"><h4>IaaS, PaaS or SaaS?</h4><div class="body"></div></div>
+{{M:models}}
+{{Q:models}}
+</section>
+
+<section id="native">
+<h2>Cloud-native applications</h2>
+<p>[[A cloud-native application is scalable (add copies), resilient (survives failed machines), manageable and observable (you can see what is happening inside through logs, metrics and traces) at all times. Missing one of these means it is not fully cloud-native. ~~ Cloud-native application scalable (copies jodo), resilient (machine fail ho to bhi chale), manageable aur observable (logs, metrics, traces se andar ka haal dikhe) hoti hai, hamesha. Ek bhi na ho to poori cloud-native nahi.]]</p>
+<p>[[Containers package an application with its libraries. Kubernetes runs many containers, restarts failed ones and scales them. ~~ Container application ko libraries ke saath pack karta hai. Kubernetes kai containers chalata hai, fail hue ko restart aur scale karta hai.]]</p>
+<div class="demo" id="d-native"><h4>[[What is this application missing? ~~ Is application mein kya kami hai?]]</h4><div class="body"></div></div>
+{{M:native}}
+{{Q:native}}
+</section>
+
+<section id="serverless">
+<h2>Serverless</h2>
+<p>[[Serverless means you write code and the provider runs it on demand, scaling from zero, billing per use. It suits short, stateless, event driven work. A long session that keeps state, such as searching, choosing and paying for a ticket, fits badly, and a retried step could charge twice unless it is idempotent. ~~ Serverless mein tum code likhte ho, provider zaroorat par chalata hai, zero se scale karta hai aur use ke hisaab se paisa leta hai. Chhote, stateless, event wale kaam ke liye achha. State rakhne wala lamba session, jaise ticket search, chunna aur pay karna, theek nahi baithta, aur dobara chala step idempotent na ho to do baar paisa kat sakta hai.]]</p>
+{{Q:serverless}}
+{{M:serverless}}
+</section>
+
+<section id="functions">
+<h2>Cloud Functions</h2>
+<p>[[A function runs when an event arrives: an HTTP request, a Pub/Sub message, or a change in a storage bucket such as an object being created or deleted. Each call is independent, and more calls mean more instances. The event object tells the bucket, the file name, the creation time and the event type. ~~ Function event aane par chalta hai: HTTP request, Pub/Sub message, ya storage bucket mein badlaav jaise object bana ya delete hua. Har call alag hoti hai, zyada calls par zyada instances. Event object bucket, file naam, banne ka time aur event type batata hai.]]</p>
+<pre>def on_file(event, context):
+    print(event["bucket"], event["name"])
+    print(context.event_type)    # e.g. object finalized</pre>
+{{M:functions}}
+{{Q:functions}}
+</section>
+
+<section id="storage">
+<h2>Cloud storage and big data services</h2>
+<p>[[Object storage such as GCS keeps files cheaply and separately from compute, so a cluster can be deleted while the data stays. Managed services on GCP: Dataproc (Spark and Hadoop clusters), Dataflow (serverless pipelines), BigQuery (warehouse), Pub/Sub (messaging). ~~ GCS jaisa object storage files sasti aur compute se alag rakhta hai, cluster hata do to bhi data rehta hai. GCP ki managed services: Dataproc (Spark aur Hadoop clusters), Dataflow (serverless pipelines), BigQuery (warehouse), Pub/Sub (messaging).]]</p>
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[ranking IaaS to PaaS services, deciding whether something is cloud-native or suits serverless, and how Cloud Functions are triggered ~~ IaaS se PaaS services ka kram, cloud-native ya serverless ka faisla, aur Cloud Functions kaise trigger hote hain]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

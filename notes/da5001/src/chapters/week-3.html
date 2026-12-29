@@ -1,0 +1,51 @@
+<section id="formats">
+<h2>Data formats</h2>
+<p>[[CSV is plain text with rows and commas. The CSV standard (RFC 4180) has one record per line, the same number of fields in each, and quotes around fields that contain commas or line breaks. JSON allows nesting. Parquet and ORC store data by column with a schema and compression. ~~ CSV rows aur commas wala saada text hai. CSV standard (RFC 4180) mein har line ek record, har record mein barabar fields, aur comma ya line break wale field par quotes. JSON nesting deta hai. Parquet aur ORC data ko column ke hisaab se schema aur compression ke saath rakhte hain.]]</p>
+<p>[[A file of key and value pairs on each line is not a CSV table: the keys repeat in every record and their order may change. It can often be parsed by your own code and then written as a proper table, provided the rules of the format are consistent. ~~ Har line mein key-value pairs wali file CSV table nahi: keys har record mein dohraati hain aur kram badal sakta hai. Format ke rules pakke hon to apne code se parse karke sahi table likh sakte ho.]]</p>
+<div class="demo" id="d-csv"><h4>[[Is this file a valid CSV? ~~ Kya ye sahi CSV hai?]]</h4><div class="body"></div></div>
+{{M:formats}}
+{{Q:formats}}
+</section>
+
+<section id="stores">
+<h2>Relational, non-relational, lake and warehouse</h2>
+<p>[[A relational database has fixed tables, joins and transactions. Non-relational stores (key-value, document, wide column, graph) trade some of that for scale or flexibility. A data lake keeps raw files of any format. A warehouse keeps cleaned, modelled tables for analysis. Metadata says what each file or table is, its schema and whether it can be trusted; without it a lake becomes a swamp. ~~ Relational database mein tay tables, joins aur transactions. Non-relational stores (key-value, document, wide column, graph) scale ya lachak ke liye kuch chhodte hain. Data lake har format ki kacchi files rakhta hai. Warehouse analysis ke liye saaf, modelled tables. Metadata batata hai har file ya table kya hai, schema kya, aur bharosemand hai ya nahi; iske bina lake daldal ban jaata hai.]]</p>
+<div class="ex ana"><h4>[[Comparison: a godown and a shop shelf ~~ Misaal: godown aur dukaan ki shelf]]</h4><p>[[The godown takes every carton as it arrives (lake). The shop shelf holds sorted, labelled goods ready to sell (warehouse). The stock register is the metadata. ~~ Godown har carton jaisa aaye waisa rakhta hai (lake). Dukaan ki shelf par chhanta, label laga saamaan (warehouse). Stock register metadata hai.]]</p></div>
+</section>
+
+<section id="extract">
+<h2>Extracting without losing data</h2>
+<p>[[A job that reads once a day sees only what is there at that moment. It misses nothing if the source only appends, keeps its history, or does not change. It loses data when rows are overwritten or deleted, or when files are rotated away between runs. ~~ Din mein ek baar padhne wala job sirf us pal ka data dekhta hai. Source sirf append kare, history rakhe, ya badle hi nahi to kuch nahi chhootta. Rows overwrite ya delete hon, ya files beech mein hata di jaayein to data kho jaata hai.]]</p>
+<div class="scroll"><table><thead><tr><th>[[Source ~~ Source]]</th><th>[[Daily extract safe? ~~ Daily extract safe?]]</th></tr></thead><tbody>
+<tr><td>[[append only log that is kept ~~ sirf append hone wala log jo rakha jaata hai]]</td><td>[[yes ~~ haan]]</td></tr>
+<tr><td>[[facts table with a history of changes (SCD type 2) ~~ badlaav ki history wali table (SCD type 2)]]</td><td>[[yes ~~ haan]]</td></tr>
+<tr><td>[[table that overwrites the old value ~~ purani value overwrite karne wali table]]</td><td>[[no, in between values are lost ~~ nahi, beech ki values gayab]]</td></tr>
+<tr><td>[[fixed historical archive ~~ tay purana archive]]</td><td>[[yes ~~ haan]]</td></tr></tbody></table></div>
+<p>[[SCD type 2 adds a new row with validity dates when a value changes, instead of overwriting. ~~ SCD type 2 value badalne par overwrite ke bajaye validity dates wali nayi row jodta hai.]]</p>
+<div class="demo" id="d-extract"><h4>[[Will a daily extract miss data? ~~ Kya daily extract kuch chhodega?]]</h4><div class="body"></div></div>
+{{M:extract}}
+{{Q:extract}}
+</section>
+
+<section id="cdc">
+<h2>Change data capture</h2>
+<p>[[Change data capture (CDC) reads the database log and sends every insert, update and delete as an event. Replaying the events in order rebuilds a snapshot of the source. ~~ Change data capture (CDC) database ka log padhta hai aur har insert, update, delete ko event bhejta hai. Events ko kram mein dobara chalane se source ka snapshot ban jaata hai.]]</p>
+<p>[[A DataFrame rebuilt from its underlying RDD needs the schema as well, because the RDD holds only rows of values. ~~ DataFrame ko uske RDD se dobara banane ke liye schema bhi chahiye, kyunki RDD mein sirf values ki rows hoti hain.]]</p>
+{{M:cdc}}
+{{Q:cdc}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[which sources a daily extract can read without loss, CDC and snapshots, and how to handle a file in an unusual format ~~ daily extract bina loss ke kaunse source padh sakta hai, CDC aur snapshots, aur ajeeb format wali file]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

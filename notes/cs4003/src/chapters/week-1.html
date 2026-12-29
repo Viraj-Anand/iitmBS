@@ -1,0 +1,43 @@
+<!-- Own text and examples. -->
+<section id="net">
+<h2>[[Social networks as graphs ~~ Social network ek graph]]</h2>
+<p>[[A social network is drawn as a <b>graph</b>: people are <b>nodes</b> and relations are <b>edges</b>. A Facebook friendship is undirected, a Twitter follow is <b>directed</b> (it has a direction and need not be returned). The <b>degree</b> of a node is its number of edges; on directed graphs we split it into in-degree (followers) and out-degree (following). ~~ Social network ko <b>graph</b> banate hain: log <b>nodes</b>, rishte <b>edges</b>. Facebook friendship undirected, Twitter follow <b>directed</b> (wapas follow zaroori nahi). Node ka <b>degree</b> uske edges ki ginti; directed graph mein in-degree (followers) aur out-degree (following).]]</p>
+<ul>
+<li>[[<b>Homophily</b>: similar people connect to each other ("similarity breeds connection"). It can trap information inside like minded groups (echo chambers). ~~ <b>Homophily</b>: milte julte log judte hain. Isse jaankari ek hi soch wale group mein ghoomti rehti hai (echo chamber).]]</li>
+<li>[[<b>Weak ties</b>: acquaintances. They connect different clusters, so new information such as a job lead often travels through them (Granovetter, the strength of weak ties). ~~ <b>Weak ties</b>: jaan pehchaan wale. Ye alag clusters ko jodte hain, isliye nayi khabar (jaise job) aksar inse aati hai.]]</li>
+<li>[[<b>Six degrees of separation</b>: any two people are linked by a short chain, about six handshakes. It comes from Milgram's letter experiment. ~~ <b>Six degrees</b>: koi bhi do log chhoti chain se jude, lagbhag chhe handshake. Ye Milgram ke letter experiment se aaya.]]</li>
+<li>[[<b>Scale-free network</b>: the degree distribution follows a <b>power law</b>: a few hubs with huge degree, many nodes with small degree. Examples: the web link graph and Twitter followers. ~~ <b>Scale-free</b>: degree distribution <b>power law</b> follow karti hai: kuch hubs bahut bade, baaki chhote. Jaise web links aur Twitter followers.]]</li>
+</ul>
+{{Q:weak}}
+</section>
+
+<section id="clust">
+<h2>[[Clustering coefficient ~~ Clustering coefficient]]</h2>
+<p>[[The <b>local clustering coefficient</b> of a node asks: of all possible pairs of its neighbours, how many are themselves connected? With k neighbours there are k(k-1)/2 pairs. So C = links among neighbours divided by k(k-1)/2. ~~ Node ka <b>local clustering coefficient</b>: uske neighbours ke saare possible jodon mein se kitne aapas mein jude? k neighbours par k(k-1)/2 jode. C = neighbours ke beech links bata k(k-1)/2.]]</p>
+<p>[[A <b>triplet</b> is a path of length two centred at a node. The <b>global clustering coefficient</b> is closed triplets divided by all triplets (equivalently 3 times the number of triangles divided by all triplets). ~~ <b>Triplet</b> matlab kisi node par centred do edges. <b>Global clustering coefficient</b> = closed triplets bata saare triplets (yaani 3 guna triangles bata triplets).]]</p>
+<div class="ex"><h4>[[Worked example ~~ Solved example]]</h4><p>[[Edges AB, BC, CA, CD. Degrees: A 2, B 2, C 3, D 1. Triplets per node are k(k-1)/2: 1, 1, 3, 0, total 5. There is one triangle, giving 3 closed triplets. Global C = 3/5 = 0.6. Local C of C is 1 link (AB) out of 3 pairs = 1/3. ~~ Edges AB, BC, CA, CD. Degrees: A 2, B 2, C 3, D 1. Har node ke triplets k(k-1)/2: 1, 1, 3, 0, kul 5. Ek triangle yaani 3 closed triplets. Global C = 3/5 = 0.6. C ka local: 3 jodon mein 1 link (AB) = 1/3.]]</p></div>
+<div class="demo" id="d-clust"><h4>[[Join the friends ~~ Dosto ko jodo]]</h4><p class="hint">[[You have four friends. Toggle links among them and watch your clustering coefficient. ~~ Aapke chaar dost. Unke beech links on-off karo aur apna clustering coefficient dekho.]]</p><div class="body"></div></div>
+{{M:clust}}
+</section>
+
+<section id="impact">
+<h2>[[Why social media matters ~~ Social media kyun maayne rakhta hai]]</h2>
+<p>[[Social media is often described by the <b>4 Vs</b>: <b>volume</b> (amount), <b>velocity</b> (speed), <b>variety</b> (text, image, video, links) and <b>veracity</b> (how far the data can be trusted). A fifth V, <b>value</b>, is often added. ~~ Social media ko <b>4 V</b> se samjhaate hain: <b>volume</b> (matra), <b>velocity</b> (raftaar), <b>variety</b> (text, image, video, links), <b>veracity</b> (kitna bharosa). Paanchva V <b>value</b> aksar joda jaata hai.]]</p>
+<p>[[It has <b>offline effects</b>: organising protests and relief during disasters, but also rumours leading to violence, panic buying and influence on elections. Research projects in this area start from a question, collect data with permission, analyse it and report limits. ~~ Iske <b>offline asar</b> hain: protest aur aapda mein madad, par afwahon se hinsa, panic buying, chunaav par asar bhi. Research project sawaal se shuru hota hai, ijazat ke saath data, analysis aur seemayein batana.]]</p>
+{{M:impact}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[clustering coefficient and triplets on a small graph, weak ties, homophily, scale-free networks, six degrees and the 4 Vs. ~~ chhote graph par clustering coefficient aur triplets, weak ties, homophily, scale-free, six degrees aur 4 V.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

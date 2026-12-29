@@ -1,0 +1,47 @@
+<section id="uniform">
+<h2>Uniform continuity</h2>
+<div class="key">$$\forall\epsilon\gt0\ \exists\delta\gt0\ \forall x,y:\ |x-y|\lt\delta\Rightarrow|f(x)-f(y)|\lt\epsilon$$</div>
+<p>[[In ordinary continuity $\delta$ may depend on the point; here one $\delta$ works everywhere. $x^2$ is continuous on $\mathbb R$ but not uniformly: far out, a tiny step changes it a lot. $1/x$ on (0, 1) fails near 0. ~~ Aam continuity mein $\delta$ point par nirbhar ho sakta; yahan ek $\delta$ har jagah. $x^2$ $\mathbb R$ par continuous par uniformly nahi: door jaakar chhota kadam bada badlaav. $1/x$ (0, 1) par 0 ke paas fail.]]</p>
+<div class="ex ana"><h4>[[Comparison: one rule for all roads ~~ Misaal: har sadak ka ek niyam]]</h4><p>[[One safe following distance for every road, not a different one worked out at each bend. ~~ Har sadak ke liye ek surakshit doori, har mod par alag nahi.]]</p></div>
+<div class="demo" id="d-delta"><h4>[[How small must delta be? ~~ delta kitna chhota?]]</h4><p class="hint">$f(x)=x^2$</p><div class="body"></div></div>
+{{M:uniform}}
+{{Q:uniform}}
+</section>
+
+<section id="heine">
+<h2>Closed bounded intervals</h2>
+<p>[[A continuous function on [a, b] is uniformly continuous (Heine-Cantor). This is what makes continuous functions integrable. A bounded derivative also suffices: $|f(x)-f(y)|\le M|x-y|$, so take $\delta=\epsilon/M$. ~~ [a, b] par continuous function uniformly continuous (Heine-Cantor). Isi se continuous functions integrable. Bounded derivative bhi kaafi: $|f(x)-f(y)|\le M|x-y|$, to $\delta=\epsilon/M$.]]</p>
+{{M:heine}}
+</section>
+
+<section id="ftc1">
+<h2>Fundamental theorem, part one</h2>
+<div class="key">$$F(x)=\int_a^xf(t)\,dt\ \Rightarrow\ F'(x)=f(x)\quad(f\ \text{continuous})$$</div>
+<p>[[The rate at which area grows is the height of the curve. So every continuous function has an antiderivative. With a variable limit $g(x)$, the chain rule gives $f(g(x))g'(x)$. ~~ Area badhne ki raftaar curve ki unchai hai. To har continuous function ka antiderivative hai. Limit $g(x)$ ho to chain rule se $f(g(x))g'(x)$.]]</p>
+<div class="demo" id="d-area"><h4>[[The area function ~~ Area function]]</h4><p class="hint">$f(t)=2t+1$, $a=0$</p><div class="body"></div></div>
+{{M:ftc1}}
+{{Q:ftc1}}
+</section>
+
+<section id="ftc2">
+<h2>Fundamental theorem, part two</h2>
+<div class="key">$$\int_a^bF'(x)\,dx=F(b)-F(a)$$</div>
+<p>[[Find any antiderivative and subtract its values. The product rule becomes integration by parts, the chain rule becomes substitution. ~~ Koi bhi antiderivative lo aur values ghatao. Product rule integration by parts banta, chain rule substitution.]]</p>
+{{M:ftc2}}
+{{Q:ftc2}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[showing a function is or is not uniformly continuous and both parts of the fundamental theorem ~~ function uniformly continuous hai ya nahi aur fundamental theorem ke dono hisse]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

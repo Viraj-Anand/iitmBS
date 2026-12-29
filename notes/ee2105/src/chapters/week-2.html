@@ -1,0 +1,42 @@
+<!-- Own text and examples. -->
+<section id="stuck">
+<h2>[[Stuck-at and transition faults ~~ Stuck-at aur transition fault]]</h2>
+<p>[[A stuck-at-0 or stuck-at-1 fault fixes a line. A circuit with N lines has 2N single stuck-at faults. A transition fault is a slow-to-rise or slow-to-fall node and needs two vectors applied at speed. ~~ Stuck-at-0/1 line ko ek value par atka deta. N lines par 2N single stuck-at faults. Transition fault dheema rise/fall node hai, do vectors speed par chahiye.]]</p>
+<p>[[To detect a fault: activate it (drive the line to the opposite value) and propagate the difference to an output (set side inputs to non-controlling values: 1 for AND, 0 for OR). ~~ Fault pakadne ke liye: activate (line par ulti value) aur propagate (baaki inputs non-controlling: AND ke liye 1, OR ke liye 0).]]</p>
+<div class="ex ana"><h4>[[Comparison: A blocked pipe ~~ Misaal: Band pipe]]</h4><p>[[Pour water in (activate) and watch whether it comes out at the end (observe). ~~ Paani daalo (activate) aur doosre sire par dekho (observe).]]</p></div>
+<div class="demo" id="d-fault"><h4>[[Find a test for y = (a AND b) OR c ~~ Test vector dhoondho]]</h4><p class="hint">[[Choose a fault and try inputs. ~~ Fault chuno aur inputs aazmao.]]</p><div class="body"></div></div>
+{{Q:prop}}
+{{M:stuck}}
+</section>
+<section id="atpg">
+<h2>[[ATPG, collapsing and fault simulation ~~ ATPG aur fault simulation]]</h2>
+<p>[[Automatic test pattern generation finds vectors by algorithms such as the D algorithm and PODEM. Equivalent faults need one test only: any input of an AND stuck-at-0 behaves like the output stuck-at-0. Fault simulation then finds what each vector detects so it can be dropped from the list. Redundant faults have no test. ~~ ATPG (D algorithm, PODEM) vectors banata. Barabar faults ke liye ek test kaafi: AND ka koi input sa0, output sa0 jaisa. Fault simulation dekhta har vector kya pakadta. Redundant fault ka koi test nahi.]]</p>
+{{Q:eq}}
+{{M:atpg}}
+</section>
+<section id="scan">
+<h2>[[Sequential testing and scan ~~ Sequential test aur scan]]</h2>
+<p>[[Flip-flops make states hard to set and see. Scan joins them into a shift register in test mode: shift in a state, apply one capture clock, shift out the response while shifting in the next. ~~ Flip-flops ke state set aur dekhna mushkil. Scan unhe test mode mein shift register banata: state andar, ek capture clock, response bahar aur agla andar.]]</p>
+<div class="key">$$\text{cycles}\approx (V+1)\,L+V$$</div>
+<div class="demo" id="d-scan"><h4>[[Test time ~~ Test ka time]]</h4><p class="hint">[[V patterns through chains of length L. ~~ V patterns, L lambi chain.]]</p><div class="body"></div></div>
+{{M:scan}}
+</section>
+<section id="bist">
+<h2>[[Built-in self test ~~ Built-in self test]]</h2>
+<p>[[BIST puts a pattern generator (often an LFSR) and a response compactor (a signature register) on chip. Compaction can lose information: a faulty response may give the good signature (aliasing), rarely. ~~ BIST chip par pattern generator (LFSR) aur response compactor (signature register) rakhta. Compaction se aliasing: kharab response bhi sahi signature de, kabhi kabhi.]]</p>
+<div class="demo" id="d-lfsr"><h4>[[Run an LFSR ~~ LFSR chalao]]</h4><p class="hint">[[A 4 bit LFSR visits 15 non-zero states. ~~ 4 bit LFSR 15 non-zero states ghoomta.]]</p><div class="body"></div></div>
+{{M:bist}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[No past papers; the questions follow the syllabus: fault counts, a test vector, scan cycles and LFSR length. ~~ Purane paper nahi; fault count, test vector, scan cycles aur LFSR par sawaal.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

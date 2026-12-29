@@ -1,0 +1,64 @@
+<section id="conv">
+<h2>Output size</h2>
+<div class="key">$$O=\left\lfloor\frac{W-k+2p}{s}\right\rfloor+1$$</div>
+<p>[[Depth of the output equals the number of filters. Pooling with 2 and stride 2 halves each side. Flattened size before a linear layer is channels times height times width. ~~ Output ki depth filters ki sankhya. Pooling 2, stride 2 har side aadhi. Linear layer se pehle flatten size channels guna height guna width.]]</p>
+<div class="ex ana"><h4>[[Comparison: a stamp ~~ Misaal: thappa]]</h4><p>[[A small stamp is pressed at every position; the same stamp everywhere is weight sharing. ~~ Chhota thappa har jagah dabate hain; har jagah wahi thappa hi weight sharing.]]</p></div>
+{{M:conv}}
+{{Q:conv}}
+</section>
+
+<section id="params">
+<h2>Counting weights</h2>
+<p>[[A standard convolution has $k\times k\times C_{in}\times C_{out}$ weights plus $C_{out}$ biases. A depthwise separable one uses one filter per input channel ($k^2C_{in}$) then a 1 by 1 mix ($C_{in}C_{out}$), far fewer. Two 3 by 3 layers see the same 5 by 5 area as one 5 by 5 layer with fewer weights; three see 7 by 7. ~~ Standard convolution mein $k\times k\times C_{in}\times C_{out}$ weights aur $C_{out}$ bias. Depthwise separable har input channel ka ek filter ($k^2C_{in}$) phir 1x1 milaav ($C_{in}C_{out}$), kaafi kam. Do 3x3 layers ek 5x5 jitna ilaaka kam weights se dekhti hain; teen 7x7.]]</p>
+<div class="demo" id="d-conv"><h4>[[Count CNN weights ~~ CNN ke weights gino]]</h4><div class="body"></div></div>
+{{M:params}}
+{{Q:params}}
+</section>
+
+<section id="arch">
+<h2>Known networks</h2>
+<p>[[AlexNet (2012) showed deep CNNs win on ImageNet, with 227 by 227 input, ReLU and dropout. VGG stacks only 3 by 3 layers. ResNet adds skip connections so very deep networks train. DenseNet connects each layer to all earlier ones. Transfer learning: keep pretrained weights and replace the last layer. ~~ AlexNet (2012) ne dikhaya gehre CNN ImageNet jeetate hain: 227x227 input, ReLU, dropout. VGG sirf 3x3 layers. ResNet skip connections se bahut gehre networks train. DenseNet har layer ko saari pichhli se jodta. Transfer learning: pretrained weights rakho, aakhri layer badlo.]]</p>
+{{M:arch}}
+</section>
+
+<section id="attention">
+<h2>Channel and spatial attention</h2>
+<p>[[CBAM applies two attentions in turn. Channel attention asks which feature maps matter, using the relations between channels: pool over space, pass through a small shared network, apply a sigmoid. Spatial attention then asks where to look, pooling over channels. Each multiplies the feature map. ~~ CBAM baari se do attention lagata hai. Channel attention poochta kaunse feature maps zaroori, channels ke aapsi rishte se: space par pool, chhota saanjha network, sigmoid. Spatial attention phir poochta kahan dekhein, channels par pool karke. Dono feature map ko guna karte hain.]]</p>
+{{M:attention}}
+</section>
+
+<section id="vit">
+<h2>Vision Transformer</h2>
+<p>[[ViT cuts the image into patches, embeds each as a token, adds a class token and positions, and runs a transformer encoder. A 224 image with 16 patches gives 196 tokens. It usually needs more data or pretraining than a CNN. ~~ ViT image ko patches mein kaatta, har ek ko token banata, class token aur positions jodta aur transformer encoder chalata. 224 image, 16 patch se 196 tokens. CNN se zyada data ya pretraining chahiye.]]</p>
+{{M:vit}}
+</section>
+
+<section id="loop">
+<h2>Training loop mistakes</h2>
+<pre>model.train()
+for x, y in loader:
+    x, y = x.to(device), y.to(device)
+    opt.zero_grad()                 # missing: gradients pile up
+    loss = criterion(model(x), y)   # CrossEntropyLoss takes raw logits
+    loss.backward()
+    opt.step()
+model.eval()                        # missing: BatchNorm and Dropout stay in train mode</pre>
+<p>[[Without zero_grad the gradients of all batches add up. Without model.eval, BatchNorm keeps using batch statistics and dropout stays on. Do not apply softmax before CrossEntropyLoss. Handle uneven classes with weights or sampling, and variation with augmentation. ~~ zero_grad ke bina saare batches ke gradients judte jaate. model.eval ke bina BatchNorm batch statistics use karta rehta aur dropout on. CrossEntropyLoss se pehle softmax mat lagao. Asamaan classes ko weights ya sampling, aur variation ko augmentation.]]</p>
+<div class="demo" id="d-loop"><h4>[[Find the training bug ~~ Training bug dhoondo]]</h4><div class="body"></div></div>
+{{M:loop}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[output sizes, parameters of standard and depthwise convolutions, the compression ratio, CBAM, softmax values and training loop bugs. The most asked week ~~ output size, standard aur depthwise convolution ke parameters, compression ratio, CBAM, softmax values aur training loop ke bugs. Sabse zyada poocha jaane wala week]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

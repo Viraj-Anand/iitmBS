@@ -31,7 +31,7 @@ export function ModActions({ api, message, staff, run, onDone, open }: {
     </div>
   );
   if (open) return buttons;
-  return <details className="text-xs open:w-full"><summary className="-my-1 inline-block cursor-pointer px-1 py-1 text-muted hover:text-ink">Moderate</summary>{buttons}</details>;
+  return <details className="text-xs open:w-full"><summary className="inline-flex min-h-10 cursor-pointer items-center px-1 text-muted hover:text-ink sm:min-h-8">Moderate</summary>{buttons}</details>;
 }
 
 const ACTIONS: Record<string, string> = { hide: "hid a message", restore: "kept a message", delete: "deleted a message", resolve: "closed reports", mute: "muted", unmute: "unmuted", lock: "locked", unlock: "unlocked", "reset name": "replaced a name" };

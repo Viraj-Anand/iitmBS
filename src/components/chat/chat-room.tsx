@@ -2,15 +2,15 @@
 
 import Link from "next/link";
 import { ArrowLeft, Lock, SendHorizontal, X } from "lucide-react";
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { chatApi, ChatError, chatLinks, EDIT_MINUTES, MAX_LENGTH, openRoom, REASONS, type ChatMe, type ChatMessage, type ChatRoom, type RoomState } from "@/lib/chat";
 import { useCompanion } from "../companion-provider";
 import { ModActions } from "./chat-moderate";
 
-const small = "-my-1 rounded px-1 py-1 text-xs text-muted hover:text-ink hover:underline";
+const small = "min-h-10 rounded px-1 text-xs text-muted hover:text-ink hover:underline sm:min-h-8";
 const main = "min-h-10 rounded-full bg-accent px-4 text-sm text-on-accent disabled:opacity-50";
 const quiet = "min-h-10 rounded-full border border-line px-4 text-sm hover:bg-hover disabled:opacity-50";
-const field = "w-full rounded-xl border border-line bg-canvas px-3 py-2 text-base outline-none focus:border-accent sm:text-sm";
+const field = "w-full rounded-[20px] border border-line bg-surface/80 px-3 py-2 text-base outline-none focus:border-accent sm:text-sm";
 
 const time = (iso: string) => new Date(iso).toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" });
 const day = (iso: string) => new Date(iso).toDateString();
@@ -32,6 +32,9 @@ function Body({ text }: { text: string }) {
   );
 }
 
+/** The choices open at the foot of a message, which can be behind the message box. */
+const intoView = (panel: HTMLElement | null) => panel?.scrollIntoView({ block: "nearest" });
+
 export function ChatRoomView({ room, me, recheck, userId, onRead }: {
   room: ChatRoom; me: ChatMe; recheck: () => Promise<void>; userId: string; onRead: (room: string, message: number) => void;
 }) {
@@ -52,6 +55,12 @@ export function ChatRoomView({ room, me, recheck, userId, onRead }: {
   const atEnd = useRef(true);
   const lastId = useRef(0);
   const keep = useRef<number | null>(null);
+  const top = useRef<HTMLElement>(null);
+  const bottom = useRef<HTMLElement>(null);
+  const [space, setSpace] = useState({ top: 80, bottom: 120 });
+  /** Newest message of the first load: only later ones rise into place. */
+  const firstLoad = useRef<number | null>(null);
+  if (firstLoad.current === null && state?.loaded) firstLoad.current = state.messages.at(-1)?.id ?? 0;
 
   useEffect(() => {
     if (!client) return;
@@ -64,6 +73,16 @@ export function ChatRoomView({ room, me, recheck, userId, onRead }: {
   }, [client, room.id, recheck]);
   // "Edit" goes away once the 15 minutes are over.
   useEffect(() => { const id = window.setInterval(() => setNow(Date.now()), 30_000); return () => window.clearInterval(id); }, []);
+
+  // The header and the message box float over the list, so it keeps room for both, whatever they hold.
+  useLayoutEffect(() => {
+    const watch = new ResizeObserver(() => setSpace({ top: (top.current?.offsetHeight || 0) + 12, bottom: (bottom.current?.offsetHeight || 0) + 12 }));
+    if (top.current) watch.observe(top.current);
+    if (bottom.current) watch.observe(bottom.current);
+    if (log.current) watch.observe(log.current);
+    return () => watch.disconnect();
+  }, []);
+  useLayoutEffect(() => { if (atEnd.current && log.current) log.current.scrollTop = log.current.scrollHeight; }, [space]);
 
   const messages = useMemo(() => state?.messages || [], [state]);
   useLayoutEffect(() => {
@@ -98,8 +117,8 @@ export function ChatRoomView({ room, me, recheck, userId, onRead }: {
 
   const locked = Boolean(state?.locked);
   return (
-    <section aria-label={room.name} className="flex min-h-0 min-w-0 flex-col">
-      <header className="flex min-h-14 items-center gap-2 border-b border-line px-3 py-2 sm:px-4">
+    <section aria-label={room.name} className="relative min-h-0 min-w-0">
+      <header ref={top} className="chat-panel chat-float absolute inset-x-0 top-0 z-10 flex min-h-14 items-center gap-2 px-3 py-2 sm:px-5">
         <Link href="/chat/" scroll={false} aria-label="All rooms" className="grid size-10 shrink-0 place-items-center rounded-full hover:bg-hover lg:hidden"><ArrowLeft aria-hidden="true" className="size-5" /></Link>
         <div className="min-w-0 flex-1">
           <h2 className="truncate text-lg leading-tight">{room.name}</h2>
@@ -110,10 +129,11 @@ export function ChatRoomView({ room, me, recheck, userId, onRead }: {
         }}>{locked ? "Unlock" : "Lock"}</button>}
       </header>
 
-      <div className="relative min-h-0 flex-1">
+      <div className="h-full">
         <div ref={log} role="log" aria-label={`Messages in ${room.name}`} aria-busy={!state?.loaded || older} tabIndex={0}
           onScroll={(event) => { const view = event.currentTarget; atEnd.current = view.scrollHeight - view.scrollTop - view.clientHeight < 80; if (atEnd.current) setBelow(false); }}
-          className="h-full overflow-y-auto overscroll-contain px-3 py-3 focus-visible:-outline-offset-2 sm:px-4">
+          style={{ "--top": `${space.top}px`, "--bottom": `${space.bottom}px`, paddingTop: space.top, paddingBottom: space.bottom, scrollPaddingTop: space.top, scrollPaddingBottom: space.bottom } as CSSProperties}
+          className="chat-log h-full overflow-y-auto overscroll-contain rounded-[24px] px-1 focus-visible:-outline-offset-2 sm:px-3">
           {state?.more && <div className="pb-3 text-center"><button type="button" className={quiet} disabled={older} onClick={() => void loadOlder()}>{older ? "Loading…" : "Load older"}</button></div>}
           {error ? <p role="alert" className="text-sm text-accent">{error}</p>
             : !state?.loaded ? <p className="text-sm text-muted">{state?.offline ? "Could not load the messages. Trying again…" : "Loading messages…"}</p>
@@ -121,22 +141,25 @@ export function ChatRoomView({ room, me, recheck, userId, onRead }: {
           {messages.map((message, i) => {
             const before = messages[i - 1];
             const newDay = !before || day(before.at) !== day(message.at);
+            const joins = (a?: ChatMessage, b?: ChatMessage) => Boolean(a && b && a.name && a.name === b.name && day(a.at) === day(b.at) && Date.parse(b.at) - Date.parse(a.at) < 5 * 60_000);
+            const first = !joins(before, message) || Boolean(message.status), last = !joins(message, messages[i + 1]);
             const editable = message.mine && !message.status && now - Date.parse(message.at) < EDIT_MINUTES * 60_000;
             return (
               <div key={message.id}>
                 {newDay && <p className="py-3 text-center text-xs text-muted">{dayLabel(message.at)}</p>}
-                <article id={`m${message.id}`} aria-label={`${message.name || "A student"}, ${time(message.at)}`} className={`mb-1.5 max-w-[42rem] rounded-xl px-3 py-1.5 ${message.mine ? "bg-accent/10" : "bg-hover/60"} ${message.status ? "opacity-70" : ""}`}>
-                  <p className="flex flex-wrap items-baseline gap-x-2 text-xs text-muted">
-                    <span className="text-sm font-medium text-heading">{message.name || "A student"}</span>
+                <article id={`m${message.id}`} aria-label={`${message.name || "A student"}, ${time(message.at)}`} data-mine={message.mine || undefined} data-tail={last || undefined} data-wide={edit?.id === message.id || undefined}
+                  className={`chat-bubble px-3.5 py-2 ${last ? "mb-3" : "mb-1"} ${message.id > (firstLoad.current ?? Infinity) ? "chat-rise" : ""} ${message.status ? "border-dashed" : ""}`}>
+                  {(first || message.edited) && <p className="flex flex-wrap items-baseline gap-x-2 text-xs text-muted">
+                    {first && <><span className="text-sm font-medium text-heading">{message.name || "A student"}</span>
                     {message.mod && <span className="rounded-full border border-accent px-1.5 text-accent">Moderator</span>}
                     {message.mine && <span>You</span>}
-                    <time dateTime={message.at}>{time(message.at)}</time>
+                    <time dateTime={message.at}>{time(message.at)}</time></>}
                     {message.edited && <span>Edited</span>}
                     {message.status && <span className="text-accent">{message.status === "held" ? "Hidden after reports, waiting for a moderator" : "Hidden by a moderator"}</span>}
-                  </p>
+                  </p>}
                   {message.reply && (
                     <button type="button" onClick={() => document.getElementById(`m${message.reply!.id}`)?.scrollIntoView({ block: "center" })}
-                      className="mt-1 block w-full rounded border-l-2 border-accent/60 bg-surface/60 px-2 py-1 text-left text-xs text-muted">
+                      className="my-1 block w-full rounded-lg border-l-2 border-accent/60 chat-quote px-2 py-1 text-left text-xs text-muted">
                       {message.reply.body ? <><span className="font-medium">{message.reply.name || "A student"}</span><span className="line-clamp-2 [overflow-wrap:anywhere]">{message.reply.body}</span></> : "The message is gone"}
                     </button>
                   )}
@@ -150,7 +173,7 @@ export function ChatRoomView({ room, me, recheck, userId, onRead }: {
                     </form>
                   ) : <Body text={message.body} />}
                   {edit?.id !== message.id && (
-                    <div className="mt-1 flex flex-wrap gap-x-3">
+                    <div className="mt-0.5 flex flex-wrap gap-x-2">
                       {!message.status && !locked && !me.muted && me.name && <button type="button" className={small} onClick={() => { setReply(message); box.current?.focus(); }}>Reply</button>}
                       {editable && !locked && !me.muted && <button type="button" className={small} onClick={() => setEdit({ id: message.id, body: message.body })}>Edit</button>}
                       {message.mine && <button type="button" className={small} onClick={() => { if (window.confirm("Delete this message?")) void run(async () => { await api?.remove(message.id); live.current?.drop(message.id); }); }}>Delete</button>}
@@ -159,12 +182,12 @@ export function ChatRoomView({ room, me, recheck, userId, onRead }: {
                     </div>
                   )}
                   {reporting === message.id && (
-                    <fieldset className="mt-2 border-t border-line pt-2">
+                    <fieldset ref={intoView} className="mt-2 border-t border-line pt-2">
                       <legend className="sr-only">Report this message</legend>
                       <p className="mb-2 text-xs text-muted">What is wrong with it? Moderators see your report, the writer does not.</p>
                       <div className="flex flex-wrap gap-2">
                         {Object.entries(REASONS).map(([id, label]) => (
-                          <button key={id} type="button" className="min-h-9 rounded-full border border-line bg-surface px-3 text-xs hover:bg-hover"
+                          <button key={id} type="button" className="min-h-10 rounded-full border border-line bg-surface px-3 text-xs hover:bg-hover"
                             onClick={() => { setReporting(null); void run(async () => { await api?.report(message.id, id); await live.current?.refresh(); }, "Thank you. A moderator will look at it."); }}>{label}</button>
                         ))}
                       </div>
@@ -175,10 +198,10 @@ export function ChatRoomView({ room, me, recheck, userId, onRead }: {
             );
           })}
         </div>
-        {below && <button type="button" className={`${main} absolute bottom-3 left-1/2 -translate-x-1/2 shadow-lg`} onClick={() => { const view = log.current; if (view) view.scrollTop = view.scrollHeight; setBelow(false); }}>New messages</button>}
+        {below && <button type="button" className={`${main} absolute left-1/2 z-10 -translate-x-1/2 shadow-lg`} style={{ bottom: space.bottom }} onClick={() => { const view = log.current; if (view) view.scrollTop = view.scrollHeight; setBelow(false); }}>New messages</button>}
       </div>
 
-      <footer className="border-t border-line px-3 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-4">
+      <footer ref={bottom} className="chat-panel chat-float absolute inset-x-0 bottom-0 z-10 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 sm:px-4">
         <p role="status" className="empty:hidden mb-2 text-sm text-accent">{note || (state?.loaded && state.offline ? "You are offline. New messages will show when you are back." : "")}</p>
         {locked && !me.moderator ? <p className="flex items-center gap-2 text-sm text-muted"><Lock aria-hidden="true" className="size-4" />A moderator has locked this room. You can still read it.</p>
           : me.muted ? <p className="text-sm text-muted">A moderator has muted you{me.muted_until ? ` until ${new Date(me.muted_until).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })}` : ""}. You can still read.</p>
@@ -214,6 +237,7 @@ function Composer({ room, userId, boxRef, reply, onReply, onSend }: {
   const key = `companion-chat-draft-${userId}-${room.id}`;
   const [body, setBody] = useState(() => { try { return localStorage.getItem(key) || ""; } catch { return ""; } });
   const [busy, setBusy] = useState(false);
+  const [sent, setSent] = useState(0);
   function change(next: string) {
     setBody(next);
     try { if (next) localStorage.setItem(key, next); else localStorage.removeItem(key); } catch { /* private window */ }
@@ -228,16 +252,16 @@ function Composer({ room, userId, boxRef, reply, onReply, onSend }: {
     if (busy || !body.trim()) return;
     setBusy(true);
     // The draft stays when sending fails.
-    if (await onSend(body)) change("");
+    if (await onSend(body)) { change(""); setSent((count) => count + 1); }
     setBusy(false);
     boxRef.current?.focus();
   }
   return (
     <form onSubmit={(event) => { event.preventDefault(); void send(); }}>
       {reply && (
-        <div className="mb-2 flex items-center gap-2 rounded-lg bg-canvas px-3 py-1 text-xs text-muted">
+        <div className="mb-2 flex items-center gap-2 rounded-[14px] bg-surface/80 px-3 py-1 text-xs text-muted">
           <span className="min-w-0 flex-1 truncate">Reply to {reply.name || "a student"}: {reply.body}</span>
-          <button type="button" aria-label="Cancel reply" onClick={() => onReply(null)} className="grid size-8 place-items-center rounded-full hover:bg-hover"><X aria-hidden="true" className="size-4" /></button>
+          <button type="button" aria-label="Cancel reply" onClick={() => onReply(null)} className="grid size-10 place-items-center rounded-full hover:bg-hover"><X aria-hidden="true" className="size-4" /></button>
         </div>
       )}
       <div className="flex items-end gap-2">
@@ -250,7 +274,7 @@ function Composer({ room, userId, boxRef, reply, onReply, onSend }: {
             void send();
           }}
           className={`${field} min-h-11 resize-none`} />
-        <button aria-label="Send" disabled={busy || !body.trim()} className="grid size-11 shrink-0 place-items-center rounded-full bg-accent text-on-accent disabled:opacity-50"><SendHorizontal aria-hidden="true" className="size-5" /></button>
+        <button aria-label="Send" disabled={busy || !body.trim()} className="chat-send grid size-11 shrink-0 place-items-center text-on-accent disabled:opacity-60">{sent > 0 && <span key={sent} aria-hidden="true" className="chat-ripple" />}<SendHorizontal aria-hidden="true" className="size-5" /></button>
       </div>
       <p id="chat-rules" className="mt-2 text-xs leading-5 text-muted">
         Be kind. No answers to live exams or graded assignments, no selling, no personal details.

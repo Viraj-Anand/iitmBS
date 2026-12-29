@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Search } from "lucide-react";
 import { chatApi, ChatError, type ChatGroup, type ChatMe } from "@/lib/chat";
 import { useCompanion } from "../companion-provider";
 import { PageHeading } from "../page-heading";
 import { ChatRoomView } from "./chat-room";
+import "./chat-glass.css";
 
 const readKey = (user: string) => `companion-chat-read-${user}`;
 const main = "min-h-11 rounded-full bg-accent px-5 py-2 text-sm text-on-accent";
@@ -51,15 +52,19 @@ export function ChatPage({ groups }: { groups: ChatGroup[] }) {
   return <Chat key={user.id} groups={groups} me={me} recheck={check} userId={user.id} />;
 }
 
+/** Soft colour behind the glass. */
+const Drops = () => <div aria-hidden="true" className="chat-drops"><i /><i /><i /><i /></div>;
+
 function Notice({ title, children, action }: { title: string; children?: React.ReactNode; action?: React.ReactNode }) {
   return (
     <div>
       <PageHeading title="Student chat" />
-      <section className="panel max-w-xl p-5">
+      <div className="chat-glass grid min-h-[24rem] place-items-center rounded-[28px] p-4 sm:p-8"><Drops />
+      <section className="chat-panel w-full max-w-xl p-6">
         <h2 className="text-xl">{title}</h2>
         {children && <p className="mt-2 text-sm leading-6 text-muted [overflow-wrap:anywhere]">{children}</p>}
         {action && <div className="mt-4">{action}</div>}
-      </section>
+      </section></div>
     </div>
   );
 }
@@ -112,37 +117,62 @@ function Chat({ groups, me, recheck, userId }: { groups: ChatGroup[]; me: ChatMe
     return mine.length ? [groups[0], { title: "My courses", rooms: mine }, ...groups.slice(1)] : groups;
   }, [query, all, groups, enrollments]);
 
+  // One drop marks the open room and glides to the next one.
+  const list = useRef<HTMLDivElement>(null);
+  const drop = useRef<HTMLDivElement>(null);
+  const dropAt = useRef<{ room: string; y: number } | null>(null);
+  useLayoutEffect(() => {
+    const box = drop.current, target = list.current?.querySelector<HTMLElement>("[data-on]");
+    if (!box) return;
+    box.style.opacity = target ? "1" : "0";
+    if (!target) { dropAt.current = null; return; }
+    const y = target.offsetTop, from = dropAt.current;
+    box.style.height = `${target.offsetHeight}px`;
+    box.style.transform = `translateY(${y}px)`;
+    dropAt.current = { room: room.id, y };
+    if (!from || from.room === room.id || from.y === y || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    box.animate([
+      { transform: `translateY(${from.y}px)` },
+      { transform: `translateY(${(from.y + y) / 2}px) scale(.96, 1.25)`, offset: 0.45 },
+      { transform: `translateY(${y}px) scale(1.01, .94)`, offset: 0.8 },
+      { transform: `translateY(${y}px)` },
+    ], { duration: 380, easing: "ease-out" });
+  }, [room.id, shown]);
+
+  const height = useKeyboardHeight();
   return (
     <div className="-mx-4 -my-8 sm:mx-0 sm:-my-3">
       <h1 className="sr-only">Student chat</h1>
-      <div className="grid h-[calc(100dvh-var(--nav-h,3.5rem))] min-h-[24rem] overflow-hidden border-line bg-surface sm:h-[calc(100dvh-var(--nav-h,3.5rem)-3rem)] sm:rounded-2xl sm:border lg:grid-cols-[18rem_minmax(0,1fr)]">
-        <nav aria-label="Rooms" className={`min-h-0 flex-col border-line lg:flex lg:border-r ${found ? "hidden" : "flex"}`}>
-          <div className="border-b border-line p-3">
+      <div style={height ? { height, minHeight: 0 } : undefined} className="chat-glass grid h-[calc(100dvh-var(--nav-h,3.5rem))] min-h-[24rem] grid-rows-[minmax(0,1fr)] gap-3 p-2 sm:h-[calc(100dvh-var(--nav-h,3.5rem)-3rem)] sm:rounded-[28px] sm:p-3 lg:grid-cols-[18rem_minmax(0,1fr)]">
+        <Drops />
+        <nav aria-label="Rooms" className={`chat-panel min-h-0 flex-col overflow-hidden lg:flex ${found ? "hidden" : "flex"}`}>
+          <div className="p-4 pb-2">
             <p aria-hidden="true" className="mb-2 font-serif text-xl text-heading">Student chat</p>
             <label className="relative block">
               <span className="sr-only">Find a room</span>
               <Search aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted" />
               <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Find a course or room"
-                className="min-h-10 w-full rounded-full border border-line bg-canvas pl-9 pr-3 text-base outline-none focus:border-accent lg:text-sm" />
+                className="min-h-10 w-full rounded-full border border-line bg-surface/70 pl-9 pr-3 text-base outline-none focus:border-accent lg:text-sm" />
             </label>
           </div>
-          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pb-4">
+          <div ref={list} className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pb-4">
+            <div ref={drop} aria-hidden="true" className="chat-drop pointer-events-none absolute inset-x-2 top-0 hidden opacity-0 lg:block" />
             {shown.map((group) => (
               <section key={group.title} aria-label={group.title}>
-                <h2 className="px-2 pb-1 pt-4 font-sans text-xs font-medium text-muted">{group.title}</h2>
+                <h2 className="px-3 pb-1 pt-4 font-sans text-xs font-medium text-muted">{group.title}</h2>
                 {!group.rooms.length && <p className="px-2 text-sm text-muted">No room matches that.</p>}
                 <ul>
                   {group.rooms.map((item) => {
                     const on = item.id === room.id, unread = (latest[item.id] || 0) > (read[item.id] || 0) && !(on && found);
                     return (
                       <li key={item.id}>
-                        <Link href={`/chat/?room=${item.id}`} scroll={false} prefetch={false} aria-current={on && found ? "page" : undefined}
-                          className={`flex min-h-10 items-center gap-2 rounded-lg px-2 py-1.5 text-sm hover:bg-hover focus-visible:-outline-offset-2 text-ink ${on ? "lg:bg-accent/15 lg:font-medium" : ""}`}>
+                        <Link href={`/chat/?room=${item.id}`} scroll={false} prefetch={false} aria-current={on && found ? "page" : undefined} data-on={on || undefined}
+                          className={`flex min-h-10 items-center gap-2 relative rounded-[14px] px-3 py-1.5 text-sm text-ink focus-visible:-outline-offset-2 ${on ? "lg:font-medium" : "hover:bg-surface/60"}`}>
                           <span className="min-w-0 flex-1">
                             <span className={`block truncate ${unread ? "font-medium" : ""}`}>{item.name}</span>
                             {item.code && <span className="mono block text-[11px] text-muted">{item.code}</span>}
                           </span>
-                          {unread && <span className="size-2 shrink-0 rounded-full bg-accent"><span className="sr-only">New messages</span></span>}
+                          {unread && <span className="chat-dot size-2.5 shrink-0"><span className="sr-only">New messages</span></span>}
                         </Link>
                       </li>
                     );
@@ -158,6 +188,24 @@ function Chat({ groups, me, recheck, userId }: { groups: ChatGroup[]; me: ChatMe
       </div>
     </div>
   );
+}
+
+/** The height left above a phone keyboard, or 0 while there is none. The keyboard covers the page instead of resizing it. */
+function useKeyboardHeight() {
+  const [height, setHeight] = useState(0);
+  useEffect(() => {
+    const view = window.visualViewport;
+    if (!view || !window.matchMedia("(pointer: coarse)").matches) return;
+    const apply = () => {
+      const open = view.scale < 1.05 && window.innerHeight - view.height > 140;
+      const bar = document.querySelector("header")?.offsetHeight || 56;
+      setHeight(open ? Math.max(200, view.height - bar) : 0);
+      if (open) window.scrollTo(0, 0);
+    };
+    view.addEventListener("resize", apply);
+    return () => view.removeEventListener("resize", apply);
+  }, []);
+  return height;
 }
 
 /** On a phone nothing is loaded until a room is chosen. */

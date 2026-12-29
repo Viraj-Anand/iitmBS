@@ -273,6 +273,42 @@
         "The green point ξ3 (class y = +1) lies on the dotted hyperplane labelled wᵀx = −1, on the negative side of the decision boundary wᵀx = 0. So its score wᵀx is −1.",
         "Plugging in: ξ3 = 1 − (+1)(−1) = 1 + 1 = 2, so the slack for this point is 2. This is the only option that is consistent with the point being on the wᵀx = −1 line and misclassified with a full margin violation."
       ]
+    },
+    "cs2007-2024-t2-endterm-an-q349": {
+      "model": "claude-sonnet-5-6",
+      "value": "3",
+      "steps": [
+        "Identify each curve by its formula in terms of the margin u = (wᵀx)y.",
+        "Logistic loss is log(1 + e^(−u)): a smooth curve that is always positive and falls slowly towards zero.",
+        "That is the red curve, number 3."
+      ]
+    },
+    "cs2007-2024-t2-endterm-an-q350": {
+      "model": "claude-sonnet-5-6",
+      "value": "2",
+      "steps": [
+        "Identify each curve by its formula in terms of the margin u = (wᵀx)y.",
+        "Hinge loss is max(0, 1 − u): a straight line that equals 1 at u = 0 and becomes zero from u = 1.",
+        "That is the green curve, number 2."
+      ]
+    },
+    "cs2007-2024-t2-endterm-an-q351": {
+      "model": "claude-sonnet-5-6",
+      "value": "4",
+      "steps": [
+        "Identify each curve by its formula in terms of the margin u = (wᵀx)y.",
+        "Perceptron loss is max(0, −u): it is zero for all positive margins and rises in a straight line for negative ones.",
+        "That is the blue curve, number 4."
+      ]
+    },
+    "cs2007-2024-t2-endterm-an-q352": {
+      "model": "claude-sonnet-5-6",
+      "value": "1",
+      "steps": [
+        "Identify each curve by its formula in terms of the margin u = (wᵀx)y.",
+        "Squared loss is (1 − u)²: a parabola with its minimum at u = 1 that also penalises large positive margins.",
+        "That is the orange curve, number 1."
+      ]
     }
   }
 }

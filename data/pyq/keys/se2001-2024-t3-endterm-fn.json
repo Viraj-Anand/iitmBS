@@ -112,12 +112,13 @@
       ]
     },
     "se2001-2024-t3-endterm-fn-q320": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "HWFS",
       "steps": [
-        "The script builds a string by piping the argument through sed, tr and tr, then loops over its space-separated words and prints the first character of each word with echo -n, so the answer is the first letters of the words in the final string.",
-        "Applying the pipeline to hello-world*from_bash-scripting: sed turns the * into a space, giving hello-world from_bash-scripting; tr turns each - into a space, giving hello world from_bash scripting; tr -d _ removes the underscore, giving hello world frombash scripting; tr [a-z] [A-Z] uppercases it, giving HELLO WORLD FROMBASH SCRIPTING.",
-        "The command substitution keeps that uppercase text in string, and IFS is set to a space, so the unquoted ${string} splits it into the four words HELLO, WORLD, FROMBASH and SCRIPTING.",
-        "${i:0:1} takes the first character of each word (H, W, F, S), and echo -n prints them without newlines, so the output is HWFS."
+        "The pipeline cleans the string, and the loop then prints the first letter of each word.",
+        "Replacing * and - with spaces and deleting _ gives hello world frombash scripting, then upper case.",
+        "The words are HELLO, WORLD, FROMBASH and SCRIPTING.",
+        "echo -n joins the first letters on one line, giving HWFS."
       ]
     },
     "se2001-2024-t3-endterm-fn-q318": {

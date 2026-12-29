@@ -259,11 +259,13 @@
       ]
     },
     "da5006-2025-t3-quiz2-na-q179": {
+      "model": "claude-sonnet-5-6",
+      "value": "0.93",
       "steps": [
-        "c_21 is the first component of the context vector c_2, which is the sum of alpha_2j * h_j. So first find the three attention weights.",
-        "The vectors inside tanh are [4, 3], [2, 1] and [6, 5]. With v_a = [1, -1], the scores are 0.004, 0.202 and 0.0001.",
-        "Softmax: the exponentials 1.004, 1.224, 1.000 add up to 3.229, so the weights are 0.311, 0.379 and 0.310.",
-        "The first components of h_1, h_2, h_3 are 1, 0 and 2. So c_21 = 0.311*1 + 0.379*0 + 0.310*2 = 0.93. Note: there is no official key for this part, and the official keys of the earlier parts do not follow from the printed values."
+        "c₂₁ is the first component of the context vector at decoder step 2, so all three attention weights are needed.",
+        "The sums W₁s₂ + W₂hⱼ are [4, 3], [2, 1] and [6, 5], giving scores of about 0.004, 0.20 and 0.0001.",
+        "Softmax gives weights of about 0.311, 0.379 and 0.310.",
+        "So c₂₁ = 0.311×1 + 0.379×0 + 0.310×2 ≈ 0.93."
       ]
     },
     "da5006-2025-t3-quiz2-na-q143": {

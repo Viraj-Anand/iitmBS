@@ -2,36 +2,39 @@
   "paperId": "da5006-2025-t2-quiz1-na",
   "questions": {
     "da5006-2025-t2-quiz1-na-q185": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "high",
       "steps": [
-        "Think about what differentiation does in the frequency domain. A derivative responds strongly to rapid changes in intensity, which are the fine details and edges of the image.",
-        "Noise is made of rapid, random intensity changes, so it is concentrated in the same part of the spectrum as those rapid changes. Because the noise-to-signal ratio is larger there, taking derivatives boosts the noise more than the useful content.",
-        "So the frequencies that derivatives accentuate, and that amplify noise, are the high frequencies. Blank (a) is high."
+        "A derivative reacts to how quickly intensity changes.",
+        "Rapid changes correspond to high frequencies, so differentiation boosts them.",
+        "Blank (a) is high."
       ]
     },
     "da5006-2025-t2-quiz1-na-q186": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "high",
       "steps": [
-        "Differentiation is a high-pass operation: it boosts rapid changes in intensity, which show up as high spatial frequencies, and it also boosts noise.",
-        "Natural image signal is concentrated at low spatial frequencies, while noise is spread fairly evenly across all frequencies, so the noise-to-signal ratio is largest where the signal is weakest.",
-        "Therefore the proportion of noise to signal is larger at high frequencies, so blank (b) is high."
+        "Compare how image content and noise are spread across frequencies.",
+        "Natural images are mostly smooth, so noise makes up a larger share of the high frequencies.",
+        "Blank (b) is high."
       ]
     },
     "da5006-2025-t2-quiz1-na-q187": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "coarse",
       "steps": [
-        "The Gaussian kernel spread sigma controls how much the image is smoothed before the gradient is computed in Canny edge detection. A larger sigma blurs more, and a smaller sigma keeps finer detail.",
-        "With a large sigma, the image is heavily smoothed, so the intensity transitions spread out over a wider region and the detected edges come out broad rather than sharp. This also suppresses noise, at the cost of fine detail.",
-        "With a small sigma, the smoothing is light, so intensity changes stay localised and the detected edges are thin and precise, though more sensitive to noise.",
-        "So for blank (a), a large sigma gives thick edges. The answer is: thick"
+        "Sigma sets how much the image is blurred before edges are found.",
+        "A large sigma removes fine detail and keeps only big structures.",
+        "A large sigma leads to coarse (large-scale) edges."
       ]
     },
     "da5006-2025-t2-quiz1-na-q188": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "fine",
       "steps": [
-        "The Gaussian kernel width sigma controls how much smoothing Canny applies before computing gradients, so it decides how much fine detail and noise survive.",
-        "A small sigma applies little smoothing, so the detector keeps small intensity variations and picks up many thin, detailed edges, though it is also more sensitive to noise.",
-        "So blank (b) describes the fine, detailed edges produced by a small sigma, which is the opposite of the coarse, smoothed edges produced by a large sigma. The answer is: fine"
+        "Sigma sets how much the image is blurred before edges are found.",
+        "A small sigma blurs little, so small details survive.",
+        "A small sigma leads to fine (detailed) edges."
       ]
     },
     "da5006-2025-t2-quiz1-na-q189": {

@@ -2,11 +2,13 @@
   "paperId": "se2001-2023-t3-quiz2-an",
   "questions": {
     "se2001-2023-t3-quiz2-an-q239": {
+      "model": "claude-sonnet-5-6",
+      "value": "/home/pinky",
       "steps": [
-        "cd - swaps the current directory with the previous one. Just before the loop, current is /var and previous is /home/pinky.",
-        "The 1st cd - goes to /home/pinky, the 2nd comes back to /var, the 3rd goes to /home/pinky again, and so on.",
-        "So odd numbered turns end in /home/pinky and even numbered turns end in /var.",
-        "The loop runs 11 times, which is odd, so pwd prints /home/pinky."
+        "cd - swaps between the current directory and the previous one.",
+        "You start in /var with /home/pinky as the previous directory, so each call flips between the two.",
+        "After an odd number of flips (11) you end at the other directory.",
+        "So pwd prints /home/pinky."
       ]
     },
     "se2001-2023-t3-quiz2-an-q240": {

@@ -163,6 +163,16 @@
         "On [0,2) only the y=1 density (1/4) is nonzero, so the classifier predicts +1 there and never errs, because no y=-1 points lie in that region. On [2,4] the y=-1 density is 1/2 and the y=1 density is 1/4, so the classifier predicts -1 there.",
         "The only errors come from y=+1 points falling in [2,4]. Their probability is 0.5 × (1/4) × 2 = 0.25, so the training (Bayes) error is 0.25."
       ]
+    },
+    "cs2007-2023-t2-quiz2-na-q169": {
+      "model": "claude-sonnet-5-6",
+      "value": "-1",
+      "steps": [
+        "The Bayes classifier picks the class with the larger value of prior times class density at x.",
+        "At x = 3 the density for y = 1 (uniform on [0, 4]) is 1/4, and for y = −1 (uniform on [2, 4]) it is 1/2.",
+        "The scores are 0.4 × 1/4 = 0.1 for class 1 and 0.6 × 1/2 = 0.3 for class −1.",
+        "Class −1 has the larger score, so the prediction is -1."
+      ]
     }
   }
 }

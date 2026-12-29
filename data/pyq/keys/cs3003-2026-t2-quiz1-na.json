@@ -16,11 +16,12 @@
       ]
     },
     "cs3003-2026-t2-quiz1-na-q5": {
+      "model": "claude-sonnet-5-6",
+      "value": "C,H",
       "steps": [
-        "Start from G and apply the rule: two steps in a direction, turn 60 degrees left or right, then one step. Only the landing tile must exist.",
-        "From G, two steps north-west pass D and land on A. Turning left (south-west) for one step reaches C.",
-        "Two steps south-west pass I and land on K. Turning right (north-west) for one step reaches H.",
-        "All other knight moves from G land outside the board. In alphabetical order, MoveGen(G) is C,H."
+        "Find the tiles that are exactly one knight move from G.",
+        "A knight move joins two tile centres that are a distance of √21 apart.",
+        "Only C and H are at that distance from G, so the answer is C,H."
       ]
     },
     "cs3003-2026-t2-quiz1-na-q6": {
@@ -48,59 +49,72 @@
       ]
     },
     "cs3003-2026-t2-quiz1-na-q9": {
+      "model": "claude-sonnet-5-6",
+      "value": "F,E,A,L",
       "steps": [
-        "DFS puts new neighbours at the front of OPEN, in alphabetical order, and always inspects the front node.",
-        "Work out the moves needed: MoveGen(F) = [E,J], MoveGen(E) = [A,F], MoveGen(A) = [E,L].",
-        "Inspect F, OPEN = E,J. Inspect E: F is already seen, so OPEN = A,J. Inspect A: E is seen, so OPEN = L,J. Then L is inspected.",
-        "The first 4 inspected positions are F,E,A,L. J waits at the back because DFS goes deeper first."
+        "Depth-First Search follows the newest node first.",
+        "Using hexagon centre positions, MoveGen gives F: E,J; E: A,F; A: E,L; L: A,H; H: G,L; G: C,H; J: F,K; K: B,J; B: C,K.",
+        "F gives E and J, E gives A, and A gives L.",
+        "The first four inspected are F,E,A,L."
       ]
     },
     "cs3003-2026-t2-quiz1-na-q10": {
+      "model": "claude-sonnet-5-6",
+      "value": "F,E,A,L,H,G,C",
       "steps": [
-        "DFS follows the newest neighbour first, so it keeps going deep along one branch until the goal C appears.",
-        "Knight moves on this board: F-E, F-J, E-A, A-L, L-H, H-G, G-C, C-B, B-K, K-J. All moves are reversible, and D and I have no moves.",
-        "From F take E (before J alphabetically). Then each node has only one unseen neighbour: E to A, A to L, L to H, H to G, G to C.",
-        "C is the goal, so the path is F,E,A,L,H,G,C. The shorter route through J is never tried because J stays at the back of OPEN."
+        "Depth-First Search always expands the newest node in OPEN first.",
+        "Using hexagon centre positions, MoveGen gives F: E,J; E: A,F; A: E,L; L: A,H; H: G,L; G: C,H; J: F,K; K: B,J; B: C,K.",
+        "It inspects F, E, A, L, H, G and then reaches C.",
+        "The path is F,E,A,L,H,G,C."
       ]
     },
     "cs3003-2026-t2-quiz1-na-q11": {
+      "model": "claude-sonnet-5-6",
+      "value": "F,E,J,A",
       "steps": [
-        "BFS adds new neighbours at the end of OPEN, so nodes are inspected level by level.",
-        "MoveGen(F) = [E,J], MoveGen(E) = [A,F], MoveGen(J) = [F,K].",
-        "Inspect F, OPEN = E,J. Inspect E, OPEN = J,A. Inspect J, OPEN = A,K. Then A is inspected.",
-        "The first 4 inspected positions are F,E,J,A. Both neighbours of F come before any second level node."
+        "Breadth-First Search inspects positions level by level.",
+        "Using hexagon centre positions, MoveGen gives F: E,J; E: A,F; A: E,L; L: A,H; H: G,L; G: C,H; J: F,K; K: B,J; B: C,K.",
+        "From F it adds E and J, then E adds A and J adds K.",
+        "The first four inspected are F,E,J,A."
       ]
     },
     "cs3003-2026-t2-quiz1-na-q12": {
+      "model": "claude-sonnet-5-6",
+      "value": "F,J,K,B,C",
       "steps": [
-        "BFS finds the path with the fewest moves. Compare the routes from F to C in the knight move graph.",
-        "Knight moves on this board: F-E, F-J, E-A, A-L, L-H, H-G, G-C, C-B, B-K, K-J. All moves are reversible, and D and I have no moves.",
-        "These moves form one loop, so there are two ways round. Through E: F,E,A,L,H,G,C uses 6 moves. Through J: F,J,K,B,C uses 4 moves.",
-        "BFS reaches C first by the shorter side, with B as its parent. So the path is F,J,K,B,C."
+        "Breadth-First Search finds a path with the fewest moves.",
+        "Using hexagon centre positions, MoveGen gives F: E,J; E: A,F; A: E,L; L: A,H; H: G,L; G: C,H; J: F,K; K: B,J; B: C,K.",
+        "C is first reached through B, which is reached through K, then J, then F.",
+        "The path is F,J,K,B,C."
       ]
     },
     "cs3003-2026-t2-quiz1-na-q13": {
+      "model": "claude-sonnet-5-6",
+      "value": "F,E,A,L",
       "steps": [
-        "Best-First Search always inspects the OPEN node with the smallest straight line distance to C. Compute h as nodes appear.",
-        "Inspect F. Its neighbours have h(E) = 6.0 and h(J) = sqrt(39) = 6.24, so E is inspected next.",
-        "E adds A, with h(A) = sqrt(3) = 1.73, so A is next. A adds L with h(L) = sqrt(27) = 5.20, which is still less than J's 6.24.",
-        "So L is the 4th, and the first 4 inspected positions are F,E,A,L."
+        "Best-First Search picks the position in OPEN that is closest to C.",
+        "Using hexagon centre positions, MoveGen gives F: E,J; E: A,F; A: E,L; L: A,H; H: G,L; G: C,H; J: F,K; K: B,J; B: C,K.",
+        "After F it picks E (distance 6) over J (about 6.24), then A, the closest node in OPEN, and then L (about 5.20) over J.",
+        "The first four inspected are F,E,A,L."
       ]
     },
     "cs3003-2026-t2-quiz1-na-q14": {
+      "model": "claude-sonnet-5-6",
+      "value": "F,E,A,L,H,G,C",
       "steps": [
-        "Always pick the OPEN node with the smallest Euclidean distance to C, and trace the parents when C is reached.",
-        "From F, E (6.0) beats J (6.24). Then A (1.73) and L (5.20) are also better than J, so the search stays on this side.",
-        "L adds H (1.73), H adds G (4.58), and G adds C (0). J at 6.24 is never the smallest.",
-        "So the path is F,E,A,L,H,G,C. It is longer than the 4-move route through J, because Best-First Search looks only at h and not at path length."
+        "Best-First Search always expands the open position with the smallest distance to C, even if that moves away for a while.",
+        "Using hexagon centre positions, MoveGen gives F: E,J; E: A,F; A: E,L; L: A,H; H: G,L; G: C,H; J: F,K; K: B,J; B: C,K.",
+        "It expands F, E, A, L, H, G and then C.",
+        "The path is F,E,A,L,H,G,C."
       ]
     },
     "cs3003-2026-t2-quiz1-na-q15": {
+      "model": "claude-sonnet-5-6",
+      "value": "NIL",
       "steps": [
-        "Hill Climbing moves only if the best neighbour is strictly better (closer to C) than the current node. Compare h at the start.",
-        "h(F) = d(F,C) = sqrt(3) = 1.73, because F and C are adjacent tiles.",
-        "The knight neighbours of F are E with h = 6.0 and J with h = 6.24. Both are worse than 1.73.",
-        "F is a local optimum, so Hill Climbing stops there without reaching C. The answer is NIL."
+        "Hill Climbing moves only to a neighbour that is strictly better than the current position.",
+        "The distance from F to C is about 1.73, while the neighbours E and J are about 6 and 6.24 away.",
+        "No neighbour is better, so it stops at F and the answer is NIL."
       ]
     },
     "cs3003-2026-t2-quiz1-na-q16": {
@@ -120,19 +134,23 @@
       ]
     },
     "cs3003-2026-t2-quiz1-na-q23": {
+      "model": "claude-sonnet-5-6",
+      "value": "A,D,E,C,B",
       "steps": [
-        "From the current city always go to the nearest city not yet visited. Start with row A of the matrix.",
-        "Row A: the smallest is D (28). From D the smallest is E (22).",
-        "From E, the unvisited cities are C (32) and B (58), so go to C. Only B is left, and then the tour returns to A.",
-        "The tour is A,D,E,C,B. The last move C to B costs 82, which shows how a greedy choice can hurt at the end."
+        "Always go to the closest city that has not been visited yet.",
+        "From A the closest is D (28), and from D it is E (22).",
+        "From E the closest unvisited city is C (32), leaving B last.",
+        "The tour is A,D,E,C,B."
       ]
     },
     "cs3003-2026-t2-quiz1-na-q24": {
+      "model": "claude-sonnet-5-6",
+      "value": "A,B,D,E,C",
       "steps": [
-        "The saving for a pair X, Y with base A is d(A,X) + d(A,Y) - d(X,Y). First fill in the two missing entries.",
-        "BC: 50+36-82 = 4. BD: 50+28-36 = 42. So the order is BD 42, DE 36, CE 34, BE 22, CD 14, BC 4.",
-        "Join B-D, then D-E, then C-E. This gives the chain B-D-E-C, which already has all four cities.",
-        "Connect both ends to A: the tour is A,B,D,E,C, or in the reverse direction A,C,E,D,B."
+        "The saving for joining two cities is d(A,i) + d(A,j) − d(i,j).",
+        "The missing savings are BC = 4 and BD = 42.",
+        "Adding links in decreasing order of saving gives B-D (42), D-E (36) and E-C (34), forming the chain B,D,E,C.",
+        "Closing the chain through A gives A,B,D,E,C."
       ]
     },
     "cs3003-2026-t2-quiz1-na-q19": {
@@ -227,6 +245,18 @@
         "In the Clarke-Wright savings method for the TSP, the saving from joining two cities a and b through a fulcrum city n is the cost of visiting them separately from n minus the cost of linking them directly.",
         "Separate round trips from n to a and from n to b cost C(n,a) + C(n,b). Joining a and b directly replaces the two spokes with one edge of cost C(a,b).",
         "So S(a,b) = (C(n,a) + C(n,b)) - C(a,b). This is option d. Option b wrongly subtracts twice the direct distance, option a has the sign reversed, and option c is a ratio rather than a difference."
+      ]
+    },
+    "cs3003-2026-t2-quiz1-na-q2": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "a",
+        "d"
+      ],
+      "steps": [
+        "This is a feedback item about printed graph sheets at the exam centre. It carries zero marks and does not test any course idea.",
+        "There is no academically correct choice. You should tick only what actually happened to you at your centre.",
+        "If the sheets came on time and you used them, the matching choices are that they were provided on time and that you used them."
       ]
     }
   }

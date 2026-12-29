@@ -101,11 +101,13 @@
       ]
     },
     "se2001-2023-t3-quiz1-na-q232": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "11 22 33",
       "steps": [
-        "In bash, \"$*\" inside double quotes expands to one single word that joins all the arguments with spaces, so the first for loop runs only once. The second loop, which uses unquoted $@, splits the arguments into separate words.",
-        "For ./myscript.sh 11 22 33, the first loop runs once with arg set to the single word \"11 22 33\", so val1 becomes \"11 22 33\" and is echoed as that whole string.",
-        "The variable val1 is assigned only inside the first loop. The second loop sets val2 instead, so val1 keeps its last value of 11 22 33."
+        "Look at the quotes around $* in the first loop.",
+        "Quoted \"$*\" expands to one single word containing all arguments joined by spaces.",
+        "The loop therefore runs once, with val1 holding all three numbers.",
+        "So the last value of val1 is 11 22 33."
       ]
     },
     "se2001-2023-t3-quiz1-na-q235": {

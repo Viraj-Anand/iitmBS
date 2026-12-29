@@ -77,35 +77,43 @@
       ]
     },
     "cs3003-2023-t1-quiz2-na-q81": {
+      "model": "claude-sonnet-5-6",
+      "value": "B,D,A,C",
       "steps": [
-        "A* refines the open node with the lowest f = g + h. Take g from the edge costs in the figure and h as the Manhattan distance to G on the 1x1 grid.",
-        "The h values are A = 14, B = 20, C = 6, D = 13, E = 7, F = 7. From S: f(B) = 8+20 = 28 and f(D) = 16+13 = 29, so B is refined first.",
-        "B gives A with f = 16+14 = 30, and D through B costs 16, which is no better. So D (29) is next. It gives F with f = 32+7 = 39, and A through D costs 26, which is worse. Then A (30) is refined.",
-        "A gives E with f = 26+7 = 33 and C with f = 24+6 = 30, so C is next. The 2nd to 5th nodes are B,D,A,C."
+        "A* always refines the open node with the smallest g + h, where h is the Manhattan distance to G.",
+        "After S, B has f = 28 and D has f = 29, and A then has f = 30.",
+        "C is opened from A with f = 30 and is refined next.",
+        "The 2nd to 5th nodes are B,D,A,C."
       ]
     },
     "cs3003-2023-t1-quiz2-na-q83": {
+      "model": "claude-sonnet-5-6",
+      "value": "S,S,B,A",
       "steps": [
-        "The parent of a node changes only when a strictly cheaper path to it is found. First find the refining order, which here is B, D, A, C, and then see who gave each its best g.",
-        "S gives B with g = 8 and D with g = 16. When B is refined, D through B costs 8+8 = 16. This is equal, not better, so D keeps S as its parent.",
-        "B gives A with g = 8+8 = 16. D could give A with 16+10 = 26, which is worse, so the parent of A stays B. A then gives C with g = 16+8 = 24.",
-        "So the parents of B, D, A, C are S,S,B,A."
+        "A* keeps for each node the parent that gives the cheapest path found so far.",
+        "B and D are first reached from S, and going to D through B costs the same 16, so D keeps S.",
+        "A is reached from B and C from A.",
+        "The parents are S,S,B,A."
       ]
     },
     "cs3003-2023-t1-quiz2-na-q84": {
+      "model": "claude-sonnet-5-6",
+      "value": "S,B,A,C,G",
       "steps": [
-        "Continue A* until G itself is the best open node, then trace the parents back. Use f = g + h with Manhattan distance as h.",
-        "The refining order is S, B (28), D (29), A (30), C (30). At this point g(C) = 8+8+8 = 24 through B and A.",
-        "C gives G with g = 24+6 = 30, so f(G) = 30. The other open nodes are E with f = 33 and F with f = 39, so G is picked.",
-        "Tracing the parents G, C, A, B, S gives S,B,A,C,G with cost 30."
+        "Trace the parent links back from G.",
+        "C opens G with total cost 30, which is the smallest f left.",
+        "G comes from C, C from A, A from B and B from S.",
+        "The path is S,B,A,C,G."
       ]
     },
     "cs3003-2023-t1-quiz2-na-q85": {
+      "model": "claude-sonnet-5-6",
+      "value": "S,D,F,G",
       "steps": [
-        "Weighted A* uses f = g + w*h. With w = 2 the heuristic counts double, so the search is pulled more strongly towards nodes that look close to G.",
-        "From S: f(B) = 8 + 2*20 = 48 and f(D) = 16 + 2*13 = 42. So D is refined first, unlike in plain A*.",
-        "D gives F with f = 32 + 2*7 = 46 and A with f = 26 + 2*14 = 54. F (46) beats B (48), so F is refined and gives G with g = 40 and f = 40.",
-        "G is now the lowest, so the path is S,D,F,G with cost 40. It is costlier than the A* path of cost 30, as a weight above 1 can lose optimality."
+        "WA* refines the node with the smallest g + 2h, so it favours nodes that look close to G.",
+        "After S it prefers D to B, and D opens F.",
+        "F is refined next and opens G with cost 40.",
+        "The path is S,D,F,G."
       ]
     },
     "cs3003-2023-t1-quiz2-na-q87": {
@@ -117,51 +125,63 @@
       ]
     },
     "cs3003-2023-t1-quiz2-na-q93": {
+      "model": "claude-sonnet-5-6",
+      "value": "L",
       "steps": [
-        "Squares are MAX nodes and circles are MIN nodes. For MAX the order is W best, then D, then L. Back up the values from the bottom, and look for a shortcut at level b.",
-        "Each b node is a MIN node, so it becomes L as soon as any one of its children is L.",
-        "In level c, b1 has the child c2 = L, b2 has the child c7 = L, and b3 has the child c15 = L. So b1, b2 and b3 are all L.",
-        "The root MAX can only choose among L, L and L. So with perfect play the outcome is L, a loss for MAX."
+        "Back up the results from the bottom, with MAX at squares and MIN at circles.",
+        "The first child of the root has an L leaf as one of its choices, so MIN gets L there.",
+        "The second and third children also have an L choice for MIN.",
+        "So the outcome with perfect play is L."
       ]
     },
     "cs3003-2023-t1-quiz2-na-q94": {
+      "model": "claude-sonnet-5-6",
+      "value": "c4,W",
       "steps": [
-        "L is the worst value for MAX, so it is the best for a MIN node. In left to right order, once a MIN node at level b sees a child with value L, its remaining children are \"don't care\" nodes.",
-        "Under b1 the children are c1 = W and c2 = L. So c3, c4 and c5 do not matter. Under b2 the children are c6 = D and c7 = L, so c8, c9 and c10 do not matter. Under b3 the L is at c15, the last child, so nothing is skipped.",
-        "Now read or compute the values: c4 = W and c5 = W are given, and c9 = D and c10 = D are given. c8 = max(L,D,d8,L,L) with d8 = min(D,W,L,D,D) = L, so c8 = D.",
-        "Any one pair such as c4,W or c5,W or c8,D or c9,D or c10,D is correct. Note: the official key also lists c3,L, but c3 is a MAX node with a child d2 = W, so its actual value is W."
+        "A node is a don't care if its value cannot change the result once the earlier nodes have been seen, as in Alpha-Beta.",
+        "Under b1, c1 is W and c2 is L, and L is the lowest value MIN can get.",
+        "So c3, c4 and c5 need not be looked at, and under b2 the same happens to c8, c9 and c10.",
+        "One valid answer is c4,W."
       ]
     },
     "cs3003-2023-t1-quiz2-na-q95": {
+      "model": "claude-sonnet-5-6",
+      "value": "D,E,F",
       "steps": [
-        "The root is MAX and its five children are MIN nodes. A strategy for MAX is one root move together with all the replies of MIN, so it has three leaves here.",
-        "Compute the MIN values: min(54,90,56) = 54, min(78,58,67) = 58, min(30,24,72) = 24, min(57,94,91) = 57, min(50,47,63) = 47.",
-        "The largest is 58, from the second MIN node. So the best move for MAX goes there.",
-        "All three leaves under that node belong to the strategy, so the answer is D,E,F."
+        "A strategy for MAX picks one move at each MAX node and keeps every reply at MIN nodes.",
+        "Each MIN node takes the smallest leaf under it, and the root takes the largest of those. The values are 54, 58, 24, 57 and 47.",
+        "The best move is the second child with value 58, and MIN may reply with any of its leaves.",
+        "The horizon nodes in the best strategy are D,E,F."
       ]
     },
     "cs3003-2023-t1-quiz2-na-q96": {
+      "model": "claude-sonnet-5-6",
+      "value": "H,I,K,L,N,O",
       "steps": [
-        "Go left to right and keep alpha, the best value found so far for the root MAX. A MIN node is cut once a leaf in it is <= alpha.",
-        "The first MIN node gives 54, so alpha = 54. In the second, D = 78, E = 58 and F = 67 are all above 54, so nothing is cut and alpha becomes 58.",
-        "Third: G = 30 <= 58, so H and I are cut. Fourth: J = 57 <= 58, so K and L are cut. Fifth: M = 50 <= 58, so N and O are cut.",
-        "The pruned nodes are H,I,K,L,N,O. K = 94 and L = 91 are large, but MIN would never allow them since J = 57 is available."
+        "Alpha-beta cuts off the rest of a MIN node once its value is no better than alpha, the best MAX already has.",
+        "The first child sets alpha = 54 and the second raises it to 58.",
+        "The third child stops after G = 30, the fourth after J = 57 and the fifth after M = 50.",
+        "The pruned leaves are H,I,K,L,N,O."
       ]
     },
     "cs3003-2023-t1-quiz2-na-q97": {
+      "model": "claude-sonnet-5-6",
+      "value": "A,D,G,J,M",
       "steps": [
-        "SSS* starts by building clusters of strategies for MAX. From the root it takes all children of a MAX node, but only the leftmost child of each MIN node.",
-        "The root is MAX, so all five MIN nodes are included. Each one then adds only its first leaf.",
-        "The first leaves of the five MIN nodes are A (54), D (78), G (30), J (57) and M (50).",
-        "So the initial cluster is A,D,G,J,M. Each leaf stands for all strategies that contain it, and its value is an upper bound on them."
+        "The initial SSS* cluster takes all children at MAX nodes and only the first child at MIN nodes.",
+        "The root is MAX, so all five MIN children are included.",
+        "Each MIN child contributes only its leftmost leaf.",
+        "The cluster is A,D,G,J,M."
       ]
     },
     "cs3003-2023-t1-quiz2-na-q98": {
+      "model": "claude-sonnet-5-6",
+      "value": "A,D,E,F,G,J,M",
       "steps": [
-        "SSS* always works on the node with the highest h in its priority queue. A LIVE leaf becomes SOLVED with value min(h, its eval), and then the next sibling under the same MIN node is added.",
-        "The starting leaves A, D, G, J, M are all LIVE with h = infinity, so all of them get solved first: A = 54, D = 78, G = 30, J = 57, M = 50.",
-        "D = 78 is the highest, so its sibling E is added with bound 78 and solved as 58. This is still the highest (J has 57), so F is added with bound 58 and solved as min(58,67) = 58.",
-        "F is the last child, so that MIN node is solved with 58, and then the root is solved. The solved leaves are A,D,E,F,G,J,M, and the others are never evaluated."
+        "SSS* always takes the entry with the highest bound, and a leaf becomes SOLVED when it is evaluated.",
+        "The five cluster leaves are solved first, giving bounds A 54, D 78, G 30, J 57 and M 50.",
+        "D has the highest bound, so E and then F are solved, and that MIN node ends with value 58, which beats all remaining bounds.",
+        "The SOLVED horizon nodes are A,D,E,F,G,J,M."
       ]
     },
     "cs3003-2023-t1-quiz2-na-q100": {

@@ -10,11 +10,13 @@
       ]
     },
     "cs3003-2026-t1-endterm-fn-q4": {
+      "model": "claude-sonnet-5-6",
+      "value": "aTc,cTb,bEa",
       "steps": [
-        "First find the shortest state path from 320 to 401, then name each move. E means the source jug becomes empty, T means the target jug becomes full, ET means both.",
-        "320 to 122: a fills c with 2L and still has 1L. Only the target is full, so the move is aTc.",
-        "122 to 131: c tops up b with 1L and still has 1L, so the move is cTb.",
-        "131 to 401: b empties its 3L into a, which now has 4L out of 5L and is not full, so the move is bEa. The sequence is aTc,cTb,bEa."
+        "Search the states breadth first from 320 until 401 appears, to get the fewest moves.",
+        "Topping up c from a gives 122, and topping up b from c then gives 131.",
+        "Emptying b into a turns 131 into 401.",
+        "The shortest sequence is aTc,cTb,bEa."
       ]
     },
     "cs3003-2026-t1-endterm-fn-q8": {
@@ -42,19 +44,23 @@
       ]
     },
     "cs3003-2026-t1-endterm-fn-q11": {
+      "model": "claude-sonnet-5-6",
+      "value": "B,D",
       "steps": [
-        "Use the best assignment: the first leaf under each MIN node should be small enough (<= alpha = 2) to stop the search there.",
-        "With evals 1,3,2,4, leaf A = 1 is <= alpha, so the left MIN node stops and its second leaf B is not seen.",
-        "Alpha stays 2 at the MAX root. In the right MIN node, C = 2 <= 2, so D is not seen.",
-        "The pruned leaves are B,D. A and C are always evaluated because they are the first leaf under each MIN node."
+        "The subtree root is a MAX node with two MIN children, and it starts with alpha = 2 and beta = 4.",
+        "Cutting the whole right child needs the left child to be worth at least 4, which two different values cannot give.",
+        "So make A at most 2, which cuts B, and then make C at most 2, which cuts D, for example A = 1 and C = 2.",
+        "The pruned leaves are B,D."
       ]
     },
     "cs3003-2026-t1-endterm-fn-q12": {
+      "model": "claude-sonnet-5-6",
+      "value": "A,E,F,G",
       "steps": [
-        "Build the initial clusters: keep all children at MAX nodes and only the leftmost child at MIN nodes. This gives the first set of leaves.",
-        "In the left part only A is reached, in the middle part both E and F, and in the right part only G. They are live with h = infinity, so each gets solved: A=4, E=5, F=7, G=2.",
-        "F = 7 is the highest. It is the only child of its MIN parent, so that MIN node is solved with 7, then the MAX node above it.",
-        "That MAX node is also an only child, so the MIN node above and then the root are solved with 7. No new leaf is opened, so the solved leaves are A,E,F,G."
+        "SSS* solves the first leaf under every MIN choice and then follows the highest value.",
+        "A, E, F and G are reached first and solved with 4, 5, 7 and 2.",
+        "F is highest, and its value solves the middle branch and then the root, so no other leaf is opened.",
+        "The solved nodes are A,E,F,G."
       ]
     },
     "cs3003-2026-t1-endterm-fn-q13": {
@@ -66,11 +72,13 @@
       ]
     },
     "cs3003-2026-t1-endterm-fn-q14": {
+      "model": "claude-sonnet-5-6",
+      "value": "S,B,A,C,F",
       "steps": [
-        "AO* repeatedly follows the best marked choice from S, expands an unsolved node there, and sends the new cost up. Every edge costs 2, and an arc means AND (add all the branches).",
-        "Expand S: A = 16+2 = 18, B = 14+2 = 16, C = 18+2 = 20, so go to B. Expand B: (10+2)+(10+2)+(8+2) = 34, so B now costs 36 at S and A (18) is best.",
-        "Expand A: (14+2)+(10+2) = 28, so A costs 30 at S and C (20) is best. Expand C: (10+2)+(8+2) = 22, so C costs 24 and is still the best.",
-        "Under C, H is primitive and already solved, so expand F: 10+2 = 12. Now C = 12+14 = 26, S = 28 and it is solved. The order is S,B,A,C,F."
+        "AO* follows the cheapest marked option, expands its costliest unsolved node and revises costs, adding 2 per edge.",
+        "B is cheapest at first (16) and becomes 36, so A (18) is expanded and becomes 30.",
+        "C (20) is expanded next and stays cheapest at 24, so its unsolved child F is expanded.",
+        "S is solved through C at 28, giving the order S,B,A,C,F."
       ]
     },
     "cs3003-2026-t1-endterm-fn-q15": {
@@ -162,11 +170,13 @@
       ]
     },
     "cs3003-2026-t1-endterm-fn-q29": {
+      "model": "claude-sonnet-5-6",
+      "value": "5",
       "steps": [
-        "Before counting actions, check whether the goal on(B,C) can be reached at all. It needs Stack(B,C), whose preconditions are holding(B) and clear(C).",
-        "clear(C) is missing from the start state, and Putdown(C) or Stack(C,Y) do not add it.",
-        "The only action that adds clear(C) is Unstack(X,C), which needs a block already on C. That in turn needs Stack(X,C) and clear(C), so it can never start.",
-        "The planning graph levels off without on(B,C) ever appearing, so GraphPlan stops with no plan. The answer is NIL. A 5-step plan would work only if clear(C) were given at the start."
+        "The robot has one arm, so GraphPlan can do only one action in each layer and the plan length equals the number of actions.",
+        "The arm is holding C, so first stack C on D.",
+        "Then unstack E from B, put E down, pick up B and stack B on C.",
+        "No shorter plan exists, so the length is 5."
       ]
     },
     "cs3003-2026-t1-endterm-fn-q30": {
@@ -290,6 +300,18 @@
         "Option b: if P is in add-effects(a) and in del-effects(b), then 'a then b' adds P and then deletes it, so P is absent at the end. 'b then a' deletes P and then adds it, so P is present. The two outcomes differ, so this condition works.",
         "Option a: P is a precondition of a and Q is a delete effect of b. If P and Q are different propositions, nothing links the two actions' effects, so both orderings reach the same state. The condition does not create a difference, so it is not selected.",
         "Since option b alone produces different outcomes and option a does not, the answer is option b only, and 'none of these' is wrong."
+      ]
+    },
+    "cs3003-2026-t1-endterm-fn-q2": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "a",
+        "d"
+      ],
+      "steps": [
+        "This is a feedback item about printed graph sheets at the exam centre. It carries zero marks and does not test any course idea.",
+        "There is no academically correct choice. You should tick only what actually happened to you at your centre.",
+        "If the sheets came on time and you used them, the matching choices are that they were provided on time and that you used them."
       ]
     }
   }

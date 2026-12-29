@@ -113,11 +113,13 @@
       ]
     },
     "da5004-2024-t3-endterm-an-q187": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "la",
       "steps": [
-        "WordPiece picks the adjacent pair with the highest score = count(pair) / (count(first symbol) * count(second symbol)), not just the highest raw count. Words are split into characters with </w> appended: b l a s t </w> (x2), b i t t e r e s t </w> (x1), w e </w> (x1).",
-        "Counting symbols: l appears 2 times, a appears 2 times, and the pair (l, a) appears 2 times, giving a score of 2 / (2 * 2) = 0.5. The pair (b, l) scores 2 / (3 * 2) = 0.33, the pair (a, s) scores 2 / (2 * 3) = 0.33, and the pair (s, t) scores 3 / (3 * 5) = 0.2, so these are lower.",
-        "No other pair reaches 0.5, so there is no tie to break and the very first merge is the pair (l, a), written as la."
+        "WordPiece merges the adjacent pair with the highest count(pair) / (count(first) × count(second)).",
+        "Count characters and pairs over blast (twice), bitterest and we, each ending with </w>.",
+        "The pair l, a appears 2 times and l and a each appear 2 times, giving 2/4 = 0.5.",
+        "No other pair scores higher, so the answer is la."
       ]
     },
     "da5004-2024-t3-endterm-an-q175": {

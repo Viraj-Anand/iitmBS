@@ -2,27 +2,33 @@
   "paperId": "cs3003-2025-t3-endterm-fn",
   "questions": {
     "cs3003-2025-t3-endterm-fn-q3": {
+      "model": "claude-sonnet-5-6",
+      "value": "S,B,D,G",
       "steps": [
-        "Best First Search looks only at h, the Manhattan distance to G, and ignores edge costs. Count horizontal plus vertical tiles from each node to G.",
-        "h values: A = 4, B = 2, C = 4, D = 2, E = 2, F = 2, G = 0. From S the choices are A (4) and B (2), so B is picked even though its edge costs 4.",
-        "B adds D and E, both with h = 2. The label tie-breaker picks D, and D leads to G with h = 0.",
-        "The path is S,B,D,G. The key also accepts S,B,E,G, because D and E are tied on h."
+        "Best First Search picks the open node with the smallest Manhattan distance to G.",
+        "From S, B (distance 2) is better than A (distance 4).",
+        "B adds D and E, both at distance 2, D goes first by label, and D reaches G.",
+        "The path is S,B,D,G."
       ]
     },
     "cs3003-2025-t3-endterm-fn-q4": {
+      "model": "claude-sonnet-5-6",
+      "value": "S,A,D,G",
       "steps": [
-        "A* picks the node with the smallest f = g + h, where h is the Manhattan distance to G. Here h is A = 4, B = 2, C = 4, D = 2, E = 2, F = 2.",
-        "From S: f(A) = 1+4 = 5 and f(B) = 4+2 = 6, so A is expanded.",
-        "A gives f(C) = 2+4 = 6 and f(D) = 3+2 = 5. D is expanded next and gives f(G) = 5+0 = 5 and f(F) = 5+2 = 7.",
-        "G now has the smallest f (B and C are at 6), so the path found is S,A,D,G with cost 5."
+        "A* picks the smallest sum of path cost so far and Manhattan distance to G.",
+        "A has sum 5 and is expanded first, and it gives D a sum of 5.",
+        "Expanding D puts G in the queue with sum 5, which is lowest.",
+        "The path found is S,A,D,G."
       ]
     },
     "cs3003-2025-t3-endterm-fn-q5": {
+      "model": "claude-sonnet-5-6",
+      "value": "S,A,C,F,G",
       "steps": [
-        "Branch and Bound extends the cheapest partial path by g alone and does not use the heuristic. Track the cost from S to each node.",
-        "From S: A = 1, B = 4. Through A, C = 2 and D = 3. Through C, F = 3.",
-        "From F (cost 3), G costs 3+1 = 4. Through D, G costs 3+2 = 5.",
-        "The cheapest complete path costs 4, so the path found is S,A,C,F,G."
+        "Branch-and-Bound always extends the cheapest partial path, so it returns the shortest path.",
+        "The path through A, C and F costs 1 + 1 + 1 + 1 = 4.",
+        "The nearest alternative, S,A,D,G, costs 5.",
+        "The path is S,A,C,F,G."
       ]
     },
     "cs3003-2025-t3-endterm-fn-q6": {
@@ -42,11 +48,13 @@
       ]
     },
     "cs3003-2025-t3-endterm-fn-q10": {
+      "model": "claude-sonnet-5-6",
+      "value": "A,B,C,D",
       "steps": [
-        "In SSS* squares are MAX nodes and circles are MIN nodes. A MAX node adds all its children to the queue, while a MIN node adds only its leftmost child.",
-        "The root adds both circles, and each lower square adds both of its circles. Every bottom circle has just one leaf, so all four leaves A, B, C, D enter the queue with bound infinity.",
-        "LIVE nodes with bound infinity are picked before any solved node with a finite value. So all four leaves are evaluated: A = 11, B = 70, C = 48, D = 54.",
-        "Each becomes SOLVED with its own value, so the answer is A,B,C,D. Low values like 11 are also evaluated, because their value is not known before that."
+        "SSS* begins by opening both MIN children of the root and every child of the MAX node below each.",
+        "All four leaf nodes enter the queue with an unlimited bound before any finite value is at the top.",
+        "Because an unlimited bound has top priority, each leaf is taken in turn and marked solved.",
+        "The solved nodes are A,B,C,D."
       ]
     },
     "cs3003-2025-t3-endterm-fn-q11": {
@@ -58,11 +66,13 @@
       ]
     },
     "cs3003-2025-t3-endterm-fn-q12": {
+      "model": "claude-sonnet-5-6",
+      "value": "S,C,B,G",
       "steps": [
-        "AO* expands a node on the currently marked best option and then propagates the revised cost up. Remember to add 2 for every edge.",
-        "Expand S: through A it costs 30+2 = 32; through B and C together it costs (6+2)+(12+2) = 22. The B and C pair is marked, and C (12) goes before B (6) by the highest-cost rule.",
-        "C needs both K and L: (8+2)+(2+2) = 14, solved. Then B is expanded: F and G together cost (1+2)+(3+2) = 8, while K costs 8+2 = 10, so F and G are marked.",
-        "G (3) is expanded before F (1) and becomes (6+2)+(8+2) = 18. B then switches to the solved node K at cost 10, and S is solved, so the order is S,C,B,G."
+        "AO* follows the cheapest marked option, expands its costliest unsolved node first and revises costs, adding 2 per edge.",
+        "S chooses B and C together (22 against 32), and C is expanded first, raising the pair to 24.",
+        "B is expanded next and becomes 8, then its costlier child G is expanded, after which B is solved through K at cost 10.",
+        "S is then solved at 28, so the order is S,C,B,G."
       ]
     },
     "cs3003-2025-t3-endterm-fn-q13": {

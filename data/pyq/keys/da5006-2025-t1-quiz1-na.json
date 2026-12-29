@@ -113,31 +113,39 @@
       ]
     },
     "da5006-2025-t1-quiz1-na-q180": {
+      "model": "claude-sonnet-5-6",
+      "value": "high",
       "steps": [
-        "Think of a derivative as a filter. Does it respond more to slowly varying regions or to rapid pixel-to-pixel changes?",
-        "Differentiating sin(w*x) gives w*cos(w*x), so a component of frequency w gets multiplied by w. The larger w is, the more it is boosted.",
-        "Noise is made of rapid pixel-to-pixel changes, so it is boosted too, which is why we smooth first. Blank (a) is: high."
+        "Differentiation multiplies each frequency component by its frequency.",
+        "So fast changes in intensity are boosted much more than slow ones.",
+        "Blank (a) is high."
       ]
     },
     "da5006-2025-t1-quiz1-na-q181": {
+      "model": "claude-sonnet-5-6",
+      "value": "high",
       "steps": [
-        "Compare how the energy of a natural image and the energy of random noise are spread over frequencies.",
-        "Natural images have most of their energy in slowly varying content, and this falls off as frequency increases. White noise has roughly equal energy at all frequencies.",
-        "So the noise to signal ratio is largest where the image signal is weakest, and that is also where derivatives amplify the most. Blank (b) is: high."
+        "Compare how image content and noise are spread over frequencies.",
+        "Natural images have most energy at low frequencies, while noise is spread across all of them.",
+        "So noise relative to signal is larger at high frequencies."
       ]
     },
     "da5006-2025-t1-quiz1-na-q182": {
+      "model": "claude-sonnet-5-6",
+      "value": "large scale",
       "steps": [
-        "In Canny, sigma controls how much the image is blurred before gradients are taken. Think about what survives heavy blurring.",
-        "A large sigma averages over a wide neighbourhood. Small details and noise vanish, and intensity changes get spread over many pixels.",
-        "Only the large scale, coarse structures still give strong edges. Blank (a) is: coarse (thick or large scale are also accepted)."
+        "Sigma sets how much the image is blurred before edges are found.",
+        "A large sigma removes fine detail and leaves only broad structures.",
+        "So a large sigma leads to large scale (coarse) edges."
       ]
     },
     "da5006-2025-t1-quiz1-na-q183": {
+      "model": "claude-sonnet-5-6",
+      "value": "fine",
       "steps": [
-        "Blank (b) is the opposite case to a large sigma: the Gaussian is narrow, so very little blurring happens before gradients are computed.",
-        "With a small sigma each pixel is averaged only with its close neighbours, so small details and thin structures stay sharp. More noise also stays.",
-        "Canny therefore picks up small scale detailed edges. Blank (b) is: fine."
+        "Sigma sets how much the image is blurred before edges are found.",
+        "A small sigma blurs little, so small details survive.",
+        "So a small sigma leads to fine edges."
       ]
     },
     "da5006-2025-t1-quiz1-na-q184": {

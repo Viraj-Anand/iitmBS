@@ -1,0 +1,138 @@
+{
+  "paperId": "ma1004-2025-t3-quiz2-na",
+  "questions": {
+    "ma1004-2025-t3-quiz2-na-q227": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "This item is only a reference sheet of formulas and values, so there is nothing to calculate.",
+        "The sheet lists standard results such as distribution formulas and useful values that you can use in later questions.",
+        "Choose \"Useful Data has been mentioned above\"; the other line is only a note that the attachment is not evaluated."
+      ]
+    },
+    "ma1004-2025-t3-quiz2-na-q236": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "A valid PDF can never be negative and its total area must be 1, so test each option on 70 ≤ y ≤ 150.",
+        "Options b, c and d become negative somewhere in this range (b near y = 150, c and d near y = 70), so they cannot be densities.",
+        "For option a, the integral is (1/20)(2√5·√80 − 80/4) = (1/20)(40 − 20) = 1, and it is never negative.",
+        "So option a is the only valid PDF of Y."
+      ]
+    },
+    "ma1004-2025-t3-quiz2-na-q237": {
+      "model": "claude-sonnet-5-6",
+      "value": "0.2",
+      "steps": [
+        "All probabilities in a PMF must add up to 1.",
+        "k + 3k + 2k² + k² + 2k² = 1 gives 5k² + 4k − 1 = 0.",
+        "The roots are k = 0.2 and k = −1, and k cannot be negative, so k = 0.2."
+      ]
+    },
+    "ma1004-2025-t3-quiz2-na-q238": {
+      "model": "claude-sonnet-5-6",
+      "value": "0.6",
+      "steps": [
+        "Use conditional probability: keep only the values with X > 2 and see what share lies between 2 and 5.",
+        "P(X = 3 or 4) = 2k² + k² = 3k², and P(X > 2) = 2k² + k² + 2k² = 5k².",
+        "The ratio is 3k²/5k² = 0.6."
+      ]
+    },
+    "ma1004-2025-t3-quiz2-na-q240": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "Shifting a variable by a constant multiplies its MGF by an exponential: M of X − c is e^(−cλ) times M of X.",
+        "E[X] is the coefficient of λ in the MGF, which is 6.",
+        "So the MGF of Y is e^(−6λ) times the MGF of X, which is option d; a positive exponent would mean adding a constant."
+      ]
+    },
+    "ma1004-2025-t3-quiz2-na-q241": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "The marginal density of X is found by integrating the joint density over all y.",
+        "Integrate 3xy(1 − x) for y from 0 to 2; the integral of y is 2.",
+        "This gives 6x(1 − x) for 0 ≤ x ≤ 1, which is option a."
+      ]
+    },
+    "ma1004-2025-t3-quiz2-na-q242": {
+      "model": "claude-sonnet-5-6",
+      "value": "4",
+      "steps": [
+        "Use the marginal density of X and linearity of expectation.",
+        "With density 6x(1 − x), E(X) = 1/2 and E(X²) = 3/10.",
+        "E(10X² + 2X) = 3 + 1 = 4."
+      ]
+    },
+    "ma1004-2025-t3-quiz2-na-q243": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "Count the outcomes of the two dice whose sum is at most 5, out of 36.",
+        "Sums 2, 3, 4 and 5 can occur in 1, 2, 3 and 4 ways.",
+        "That is 10 ways, so P(Z ≤ 5) = 10/36 = 5/18, option d."
+      ]
+    },
+    "ma1004-2025-t3-quiz2-na-q244": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "a",
+        "b",
+        "c"
+      ],
+      "steps": [
+        "Read the values and probabilities of X from its MGF: each term p·e^(xλ) means P(X = x) = p.",
+        "X takes 1, 2, 3 with probabilities 1/4, 1/2, 1/4, so a is true, E[X] = 2 so b is true, and Var(X) = 4.5 − 4 = 0.5.",
+        "A sum of 100 independent copies has mean 200 and variance 50 and is approximately normal, so c is true. Option d gives the values for a single X, not the sum.",
+        "So a, b and c are correct."
+      ]
+    },
+    "ma1004-2025-t3-quiz2-na-q245": {
+      "model": "claude-sonnet-5-6",
+      "value": "0.24",
+      "steps": [
+        "Approximate the total by a normal variable using its mean and variance.",
+        "The total has mean 200 and variance 50, so z = (195 − 200)/√50 ≈ −0.71.",
+        "P(Z < −0.71) = 1 − 0.76 = 0.24."
+      ]
+    },
+    "ma1004-2025-t3-quiz2-na-q246": {
+      "model": "claude-sonnet-5-6",
+      "value": "0.5",
+      "steps": [
+        "The expected value of a sample mean equals the mean of one observation.",
+        "A Uniform[0, 1] variable has mean (0 + 1)/2.",
+        "So E[Y] = 0.5."
+      ]
+    },
+    "ma1004-2025-t3-quiz2-na-q247": {
+      "model": "claude-sonnet-5-6",
+      "value": "0.014",
+      "steps": [
+        "The variance of a sample mean is the variance of one observation divided by the sample size.",
+        "A Uniform[0, 1] variable has variance 1/12, and there are 6 observations.",
+        "Var(Y) = 1/72 ≈ 0.014."
+      ]
+    },
+    "ma1004-2025-t3-quiz2-na-q248": {
+      "model": "claude-sonnet-5-6",
+      "value": "0",
+      "steps": [
+        "Think about the possible range of an average of numbers that each lie between 0 and 1.",
+        "The sample mean Y must also lie between 0 and 1.",
+        "Y can never exceed 3, so P(Y > 3) = 0."
+      ]
+    }
+  }
+}

@@ -195,6 +195,16 @@
         "For comparison, option b (GTCCAT) gives 1/16384, option c (CCATTG) gives 1/2048 and option d (ATTGGA) gives 3/16384, all of which are greater than 0.",
         "The substring least likely to be bound is therefore option a, AGTCCA, whose probability is zero."
       ]
+    },
+    "bt4001-2025-t1-endterm-an-q103": {
+      "model": "claude-sonnet-5-6",
+      "value": "4",
+      "steps": [
+        "For 2-breaks, the minimum number of operations equals the number of synteny blocks minus the number of alternating cycles in the breakpoint graph.",
+        "Draw both genomes on the same block ends, taking the chromosomes as circular, with human order -5 -1 -2 -4 +3 and virus order -5 +4 +1 -2 -3.",
+        "All ten block ends fall into a single alternating red-blue cycle, so cycles = 1 while blocks = 5.",
+        "The distance is 5 - 1 = 4 operations, so the warlord needs 4 hours."
+      ]
     }
   }
 }

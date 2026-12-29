@@ -150,6 +150,44 @@
         "The rejection rule is Xbar < 96.71, so 100 - 1.645 * 10 / sqrt(n) = 96.71. That means 1.645 * 10 / sqrt(n) = 3.29, so sqrt(n) = 16.45 / 3.29 = 5.",
         "Squaring gives n = 25. Check: 100 - 1.645 * 10 / 5 = 96.71, which matches the stated cutoff. The other option values do not give this cutoff at alpha = 0.05."
       ]
+    },
+    "ma1004-2026-t2-endterm-an-q2": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "This item is not a real problem: it shows formula tables for distributions and hypothesis tests meant to be used in the other questions.",
+        "Nothing has to be calculated, and it carries no real evaluation, so you only need to acknowledge it.",
+        "Mark the first option, 'Useful Data has been mentioned above'."
+      ]
+    },
+    "ma1004-2026-t2-endterm-an-q7": {
+      "model": "claude-sonnet-5-6",
+      "value": "2",
+      "steps": [
+        "The likelihood is the product of the binomial probabilities of all observations.",
+        "Multiplying gives the product of the binomial coefficients, then θ to the power Σxᵢ and (1 − θ) to the power 3n − Σxᵢ.",
+        "So blank A is option 2."
+      ]
+    },
+    "ma1004-2026-t2-endterm-an-q8": {
+      "model": "claude-sonnet-5-6",
+      "value": "6",
+      "steps": [
+        "Take the log of the likelihood, which turns products into sums.",
+        "The log is Σ log C(3,xᵢ) + (Σxᵢ) log θ + (3n − Σxᵢ) log(1 − θ).",
+        "So blank B is option 6; option 4 wrongly keeps a product of logs."
+      ]
+    },
+    "ma1004-2026-t2-endterm-an-q9": {
+      "model": "claude-sonnet-5-6",
+      "value": "8",
+      "steps": [
+        "Differentiate the log-likelihood with respect to θ and set it to zero.",
+        "Σxᵢ/θ = (3n − Σxᵢ)/(1 − θ), which gives θ = Σxᵢ/(3n).",
+        "This is the sample mean divided by 3, so blank C is option 8."
+      ]
     }
   }
 }

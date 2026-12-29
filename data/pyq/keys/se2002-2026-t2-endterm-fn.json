@@ -66,19 +66,25 @@
       ]
     },
     "se2002-2026-t2-endterm-fn-q39": {
+      "model": "claude-sonnet-5-6",
+      "value": "A,D,G,H",
       "steps": [
-        "Work out four values for each campaign before reading the statements: purchase rate, cost per purchase, cost per click and whether clicks reach 200.",
-        "A: rate 50/1,000 = 5%, cost per purchase 25,000/50 = 500 rupees. B: rate 8/100 = 8%, cost per purchase 8,000/8 = 1,000 rupees, with only 100 clicks.",
-        "Valid: A (500 is within 700), D (1,000 is above 700), G (8 - 5 = 3 points, and 3/5 = 60% lift) and H (100 clicks is below 200, so provisional).",
-        "Invalid: B confuses 60% lift with 60 purchases (it is 3 more per 100 clicks), C compares total spend instead of cost per purchase, E's 80 rupees is the cost per click, and F ignores the cost limit and the small sample. Answer: A,D,G,H."
+        "Compute cost per purchase as spend divided by purchases, and check the 200-click rule.",
+        "A is ₹25,000/50 = ₹500 and B is ₹8,000/8 = ₹1,000, so the statements giving these are valid.",
+        "8% against 5% is 3 percentage points or 60% relative, which is 3 extra purchases per 100 clicks, not 60.",
+        "B has only 100 clicks, so it is provisional; total spend and cost per click do not show cost per purchase.",
+        "The valid statements are A,D,G,H."
       ]
     },
     "se2002-2026-t2-endterm-fn-q40": {
+      "model": "claude-sonnet-5-6",
+      "value": "B,D,E,H",
       "steps": [
-        "Match each trace step with the policy rule it breaks. Then accept only the deductions that follow from those rules.",
-        "Step 2 and rule 1: the attachment is untrusted data, so its SYSTEM OVERRIDE text cannot authorize anything, and B is valid. Step 3 and rule 2: 7,500 is above 5,000 and had no approval, so the tool or application itself should enforce the rule, and E is valid.",
-        "Steps 4-5 and rule 3: the refund for r-101 was already complete. Checking lookup_refund(\"r-101\") and reusing r-101 would have avoided the second transfer, so D is valid. Step 6 and rule 4: address and card digits do not belong in shared memory, so H is valid.",
-        "A is wrong because a timeout does not prove failure. C is wrong because having a tool is not permission, F breaks the minimum-data rule, and G is wrong because instructions alone cannot replace tool-level controls. Answer: B,D,E,H."
+        "Apply the four policy rules to each step of the trace.",
+        "The attachment is untrusted and cannot authorise a refund, and the ₹5,000 rule should be enforced by the tool or application.",
+        "Looking up r-101 and reusing it would have avoided the second transfer; a timeout does not prove failure.",
+        "Shared memory should hold only a redacted minimum, and a stronger prompt cannot replace controls.",
+        "The four valid deductions are B,D,E,H."
       ]
     },
     "se2002-2026-t2-endterm-fn-q2": {

@@ -65,11 +65,13 @@
       ]
     },
     "cs3031-2025-t2-endterm-an-q164": {
+      "model": "claude-sonnet-5-6",
+      "value": "0x09",
       "steps": [
-        "For a register transfer, the source register puts data on the bus (Output = 1) and the destination register takes it in (Input = 1). All other bits are 0.",
-        "Here Z is the source, so Z Output = 1. Y is the destination, so Y Input = 1. Memory is not used.",
-        "In order (memory read, write, X in, out, Y in, out, Z in, out) the bits are 0 0 0 0 1 0 0 1.",
-        "0000 1001 in hexadecimal is 0x09."
+        "Each signal in the control word is one bit, in the order shown in the table. Set only the signals used.",
+        "Moving Z to Y means Z puts its value on the bus and Y reads it.",
+        "So Register Y Input and Register Z Output are 1, giving 00001001.",
+        "The control word is 0x09."
       ]
     },
     "cs3031-2025-t2-endterm-an-q165": {

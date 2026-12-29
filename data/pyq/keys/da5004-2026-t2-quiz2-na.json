@@ -159,11 +159,13 @@
       ]
     },
     "da5004-2026-t2-quiz2-na-q2": {
+      "model": "claude-sonnet-5-6",
+      "value": "FHMPR",
       "steps": [
-        "An Add & Norm layer receives two arrows: the output of the sub-layer just below it and a residual (skip) arrow that goes around that sub-layer. Look for blocks with a side arrow entering them.",
-        "In the encoder, skip arrows go around E into F and around G into H. So F and H are Add & Norm.",
-        "In the decoder, skip arrows go around L into M, around O into P, and around Q into R. So M, P and R are Add & Norm.",
-        "In alphabetical order the answer is FHMPR. There are 2 in the encoder and 3 in the decoder, one after each sub-layer."
+        "Add & Norm is the block that receives both a sublayer's output and the skip connection around it.",
+        "In the encoder these follow self-attention (E) and feed forward (G), giving F and H.",
+        "In the decoder they follow L, O and Q, giving M, P and R.",
+        "The answer is FHMPR."
       ]
     },
     "da5004-2026-t2-quiz2-na-q3": {

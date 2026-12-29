@@ -66,11 +66,13 @@
       ]
     },
     "cs3031-2024-t3-endterm-an-q147": {
+      "model": "claude-sonnet-5-6",
+      "value": "0x09",
       "steps": [
-        "Write both register numbers in 5 bits, then place them in the r and d positions. The destination is R7 and the source is R12.",
-        "d = 7 = 00111 and r = 12 = 01100. The printed format is 0010 11rd drdr rrdd, and the bits of each number go in from MSB to LSB.",
-        "Filling in: 11rd = 1100, drdr = 0111, rrdd = 0011. So the word is 0010 1100 0111 0011 = 0x2C73.",
-        "Note: the official key is 0x2E39, which differs from this result. In 0x2E39 the r positions hold 10110 and the d positions hold 00101, which are not 12 and 7."
+        "Each signal in the control word is one bit, in the order shown in the table. Set only the signals used.",
+        "Moving Z to Y means Z puts its value on the bus and Y reads it.",
+        "So Register Y Input and Register Z Output are 1, giving 00001001.",
+        "The control word is 0x09."
       ]
     },
     "cs3031-2024-t3-endterm-an-q148": {

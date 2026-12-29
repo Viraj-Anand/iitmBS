@@ -259,32 +259,39 @@
       ]
     },
     "bt4002-2024-t1-quiz1-na-q225": {
+      "model": "claude-sonnet-5-6",
+      "value": "GTACCCGAAATCAGGA",
       "steps": [
-        "In a Sanger gel the shortest fragments run the farthest. So start at the bottom band (5' end) and read upwards, noting the lane each time.",
-        "The lanes are in the order G, A, T, C. The bands from the bottom are G, T, A, then three in the C lane, then G.",
-        "Continuing up: three in the A lane, then T, C, A, then two in the G lane, and A at the top.",
-        "The sequence is 5'-GTACCCGAAATCAGGA-3', which has 16 bases, one for each band."
+        "In a Sanger gel the shortest fragments travel farthest, so read the bands from the bottom (5' end) to the top (3' end).",
+        "For each band from bottom to top, write down the letter of the lane it sits in.",
+        "The sequence from 5' to 3' is GTACCCGAAATCAGGA."
       ]
     },
     "bt4002-2024-t1-quiz1-na-q226": {
+      "model": "claude-sonnet-5-6",
+      "value": "Manhattan plot",
       "steps": [
-        "Look at the axes: chromosomes are on the x-axis and -log10(P) is on the y-axis. Each dot is one SNP.",
-        "This plot is used in genome-wide association studies (GWAS), where a horizontal line shows the significance threshold.",
-        "The tall columns of dots look like the skyline of a city, so it is called a Manhattan plot."
+        "The plot shows -log10 of the p-value for SNPs arranged chromosome by chromosome, as used in genome-wide association studies.",
+        "Tall points standing above a dense base look like a city skyline.",
+        "It is called a Manhattan plot."
       ]
     },
     "bt4002-2024-t1-quiz1-na-q227": {
+      "model": "claude-sonnet-5-6",
+      "value": "A,B,C,D,E",
       "steps": [
-        "The horizontal line is the significance threshold. The SNPs of interest are the labelled points above this line.",
-        "The line is a little above -log10(P) = 4. Points A (about 8.8), B (about 7.3), C (about 7), D (about 7.3) and E (about 4.9) are above it.",
-        "F, G and H are below the line, although H is close to it at about 3.9. So the answer is A, B, C, D, E."
+        "SNPs whose points lie above the significance threshold line are taken as the associated (causal) ones.",
+        "H, F and G lie below the horizontal line, so they are not selected.",
+        "The SNPs above the line are A, B, C, D, E."
       ]
     },
     "bt4002-2024-t1-quiz1-na-q228": {
+      "model": "claude-sonnet-5-6",
+      "value": "A",
       "steps": [
-        "The y-axis is -log10(P). Think about whether a smaller P-value puts a point higher or lower on this axis.",
-        "A smaller P-value means stronger significance, and the minus sign makes -log10(P) larger. So the most significant SNP is the highest point.",
-        "Point A on chromosome 2 is the highest, at about 8.8, so P is about 10^-8.8. The next ones, B and D, are only near 7.3. The answer is A."
+        "The y axis is -log10(p), so a higher point means a smaller p-value and stronger significance.",
+        "The highest point is near 8.8 on chromosome 2.",
+        "That SNP is A."
       ]
     }
   }

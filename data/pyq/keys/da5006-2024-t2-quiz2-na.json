@@ -95,10 +95,12 @@
       ]
     },
     "da5006-2024-t2-quiz2-na-q139": {
+      "model": "claude-sonnet-5-6",
+      "value": "not equal",
       "steps": [
-        "A distance metric must be symmetric: the distance from P to Q must be the same as from Q to P. Check if KL divergence follows this.",
-        "KL(P||Q) = sum of P ln(P/Q), averaged using P. KL(Q||P) = sum of Q ln(Q/P), averaged using Q. These are different sums in general.",
-        "So KL(P||Q) is not equal to KL(Q||P). For Bernoulli(0.8) and Bernoulli(0.2) the two happen to match, but that is a special case because 0.8 and 0.2 are mirror values."
+        "A distance metric must be symmetric.",
+        "Swapping P and Q changes which distribution weights the log ratio.",
+        "So KL(P||Q) is in general not equal to KL(Q||P)."
       ]
     },
     "da5006-2024-t2-quiz2-na-q140": {

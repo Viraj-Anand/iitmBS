@@ -1,0 +1,262 @@
+{
+  "paperId": "da2001-2025-t3-endterm-fn",
+  "questions": {
+    "da2001-2025-t3-endterm-fn-q2": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "You need a loss that is smooth near zero but not dominated by outliers.",
+        "Squared error losses grow quadratically, so the few extreme prices would pull the model strongly.",
+        "Huber loss is quadratic for small errors and linear for large ones; cross-entropy is for classification.",
+        "So Huber loss is the right choice."
+      ]
+    },
+    "da2001-2025-t3-endterm-fn-q4": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "c",
+        "e"
+      ],
+      "steps": [
+        "Compare one-hot vectors with learned embeddings.",
+        "One-hot vectors are sparse with a single 1, so different classes have dot product 0 and distance √2, not 1.",
+        "Embeddings are dense and learned during training, so they are not manually fixed and similar items end up close.",
+        "The true statements are the zero dot product and the meaningful learned dense vectors."
+      ]
+    },
+    "da2001-2025-t3-endterm-fn-q5": {
+      "model": "claude-sonnet-5-6",
+      "value": "6",
+      "steps": [
+        "Do a forward pass, applying ReLU only at the hidden neuron.",
+        "The hidden value is ReLU(2×1) = 2.",
+        "The output is 3×2 = 6."
+      ]
+    },
+    "da2001-2025-t3-endterm-fn-q6": {
+      "model": "claude-sonnet-5-6",
+      "value": "2",
+      "steps": [
+        "Use the chain rule: the derivative for w2 is the output error times the hidden value.",
+        "The output is 6 and the target is 5, so the error is 1, and h = 2.",
+        "So the derivative is 1×2 = 2."
+      ]
+    },
+    "da2001-2025-t3-endterm-fn-q7": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "Since y depends on x, use the chain rule.",
+        "dz/dx = 2(x + y) × (1 + dy/dx).",
+        "With y = e^x, dy/dx = e^x.",
+        "The answer is 2(x + y)(1 + e^x)."
+      ]
+    },
+    "da2001-2025-t3-endterm-fn-q8": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "a",
+        "c",
+        "e"
+      ],
+      "steps": [
+        "In this update α is the weight on the old velocity and 1 - α the weight on the new gradient.",
+        "A large α such as 0.9 keeps most of the past and is smooth, while a small α such as 0.1 reacts fast and is noisy.",
+        "Raising α remembers more past gradients, and α = 0 is plain gradient descent without momentum.",
+        "So the statements about 0.9 retaining momentum, 0.1 responding rapidly and a higher α remembering more are correct."
+      ]
+    },
+    "da2001-2025-t3-endterm-fn-q9": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "The input size of a new layer must match the output size of the layer feeding it.",
+        "The classifier's linear layer receives 1280 features; 1000 was its number of output classes.",
+        "So the new layer must be nn.Linear(1280, 3); the dropout can stay and the whole block need not be replaced.",
+        "The error is the wrong in_features value."
+      ]
+    },
+    "da2001-2025-t3-endterm-fn-q11": {
+      "model": "claude-sonnet-5-6",
+      "value": "256",
+      "steps": [
+        "An Inception module joins its branch outputs along the channel dimension.",
+        "So the channel counts of the four branches are added.",
+        "64 + 128 + 32 + 32 = 256 channels."
+      ]
+    },
+    "da2001-2025-t3-endterm-fn-q12": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "Check the gradient and then how the function behaves in different directions around the point.",
+        "For f = x² - y² both partial derivatives are zero at (0,0).",
+        "It increases along the x axis and decreases along the y axis.",
+        "So (0,0) is a saddle point, not a minimum or maximum."
+      ]
+    },
+    "da2001-2025-t3-endterm-fn-q13": {
+      "model": "claude-sonnet-5-6",
+      "value": "8300",
+      "steps": [
+        "A fully connected layer without bias has inputs times outputs weights.",
+        "The layers give 100×50 = 5000, 50×50 = 2500 and 50×16 = 800.",
+        "The total is 5000 + 2500 + 800 = 8300."
+      ]
+    },
+    "da2001-2025-t3-endterm-fn-q14": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "Decide for each metric whether it measures error or distance, or measures quality.",
+        "Perplexity measures surprise and FID measures distance from real images, so both should be low.",
+        "BLEU, Inception Score and CLIP similarity reward quality and alignment, so they should be high.",
+        "The answer is Perplexity low, BLEU high, FID low, IS high, CLIP high."
+      ]
+    },
+    "da2001-2025-t3-endterm-fn-q16": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "In cross-attention one sequence asks questions and the other supplies the information.",
+        "The decoder produces the queries.",
+        "The encoder output supplies both keys and values.",
+        "So Q is from the decoder and K and V are from the encoder."
+      ]
+    },
+    "da2001-2025-t3-endterm-fn-q17": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "The cross-attention matrix is Q from the decoder times K from the encoder transposed.",
+        "The decoder Q is 6×4 and the encoder K is 6×4.",
+        "(6×4) times (4×6) gives a matrix of size 6×6."
+      ]
+    },
+    "da2001-2025-t3-endterm-fn-q18": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "An encoder-decoder only needs the encoder to pass useful information to the decoder.",
+        "They can have different hidden sizes or depths, with a projection if needed, so claim 1 is false.",
+        "They process different languages and learn separate weights, so claim 2 is also false.",
+        "Both claims are false."
+      ]
+    },
+    "da2001-2025-t3-endterm-fn-q19": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "An embedding layer is a table with one vector for each word.",
+        "The vocabulary has 200 words and each vector has 5 numbers.",
+        "The layer learns 200 × 5 = 1000 parameters."
+      ]
+    },
+    "da2001-2025-t3-endterm-fn-q23": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "The forward process is x_t = √ᾱ × x0 + √(1 - ᾱ) × noise.",
+        "With ᾱ = 0.64 the two factors are 0.8 and 0.6.",
+        "x_t = 0.8×100 + 0.6×2 = 81.2."
+      ]
+    },
+    "da2001-2025-t3-endterm-fn-q24": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "Recall the basic properties of KL divergence.",
+        "It is not symmetric, and it clearly depends on Q through the ratio P/Q.",
+        "By Gibbs' inequality it can never be negative, and it is zero only when the two distributions match.",
+        "So the true statement is that it is non-negative and zero only if P and Q are identical."
+      ]
+    },
+    "da2001-2025-t3-endterm-fn-q25": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "torch.tril keeps the lower triangular part of a matrix.",
+        "Entries above the main diagonal are set to zero and the diagonal is kept.",
+        "The rows become 1 0 0, then 4 5 0, then 7 8 9."
+      ]
+    },
+    "da2001-2025-t3-endterm-fn-q26": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "Think about what happens to a sentence that falls on a chunk boundary.",
+        "An overlap of 200 characters repeats the end of one chunk at the start of the next.",
+        "So its purpose is to keep information continuous between chunks, not to reduce their number or remove tokens."
+      ]
+    },
+    "da2001-2025-t3-endterm-fn-q27": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "The argument k in search_kwargs sets how many results a retriever returns.",
+        "The retriever ranks stored chunks by similarity to the query.",
+        "It therefore returns the top 4 most similar chunks."
+      ]
+    },
+    "da2001-2025-t3-endterm-fn-q28": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "The first argument of nn.Embedding is the number of rows and the second is the vector size.",
+        "The token table needs one row per vocabulary item and the position table one row per position.",
+        "So a, b, c are vocab_size, context_length, embedding_dimension."
+      ]
+    },
+    "da2001-2025-t3-endterm-fn-q29": {
+      "model": "claude-sonnet-5-6",
+      "value": "10",
+      "steps": [
+        "Semantic search compares the query embedding with every stored vector.",
+        "One vector is stored per chunk, whatever the number of pages or lines.",
+        "With 10 chunks there are 10 matches."
+      ]
+    },
+    "da2001-2025-t3-endterm-fn-q31": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "Look at how each of the three layers is created.",
+        "Key, query and value are three separate nn.Linear objects, so each has its own weights.",
+        "No weights are shared and none of them is dropout.",
+        "They are independent learned transformations of the input."
+      ]
+    }
+  }
+}

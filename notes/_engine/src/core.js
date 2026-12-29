@@ -39,7 +39,7 @@ const choice=(label,opts,cur,f)=>{const s=el('div',{class:'seg',role:'group','ar
 /* first-visit hint: an arrow points at the Hinglish/English button for 3 seconds */
 (()=>{const b=$('#lang');if(!b)return;
   const tip=document.createElement('div');tip.setAttribute('aria-hidden','true');
-  tip.style.cssText='position:fixed;z-index:9;pointer-events:none;text-align:center;font:600 13px/1.2 "Plex Sans","Segoe UI",system-ui,sans-serif;color:#fff;background:#d97757;padding:6px 10px;border-radius:6px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.2);transition:opacity .4s';
+  tip.style.cssText='position:fixed;z-index:9;pointer-events:none;text-align:center;font:600 13px/1.2 "Plex Sans","Segoe UI",system-ui,sans-serif;color:#fff;background:#b8441f;padding:6px 10px;border-radius:6px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.2);transition:opacity .4s';
   tip.innerHTML='Switch language here<div style="font-size:18px;line-height:1;margin-top:2px">&#8593;</div>';
   const place=()=>{const r=b.getBoundingClientRect();tip.style.top=(r.bottom+8)+'px';tip.style.left=Math.max(8,r.left+r.width/2-tip.offsetWidth/2)+'px'};
   document.body.appendChild(tip);place();addEventListener('resize',place);

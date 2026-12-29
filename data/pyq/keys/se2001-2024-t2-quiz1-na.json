@@ -25,12 +25,13 @@
       ]
     },
     "se2001-2024-t2-quiz1-na-q173": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "example.org",
       "steps": [
-        "cut -d/ -f3 keeps the third field when the line is split on '/'. For each URL, that field is the host name, for example www.example.com for the first line.",
-        "After cut, the host names are www.example.com, www.test.org, sub.domain.net, anotherexample.com, www.site.co.uk and example.org.",
-        "grep -v 'www\\.' removes every line containing the literal text www. This drops www.example.com, www.test.org and www.site.co.uk, leaving sub.domain.net, anotherexample.com and example.org.",
-        "tail -1 keeps only the last of those remaining lines, so the output is example.org."
+        "Splitting a URL on / makes the third field the host name.",
+        "The hosts are www.example.com, www.test.org, sub.domain.net, anotherexample.com, www.site.co.uk and example.org.",
+        "grep -v removes those containing www. and tail -1 keeps the last one left.",
+        "So the output is example.org."
       ]
     },
     "se2001-2024-t2-quiz1-na-q165": {

@@ -163,12 +163,13 @@
       ]
     },
     "cs4024-2026-t3-quiz1-na-q15": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "0xFC95",
       "steps": [
-        "The UDP checksum is the one's complement of the one's-complement sum of all 16-bit words, where any carry out of bit 15 is wrapped around and added back into the lowest bit.",
-        "Add the first two words: 0x1234 + 0x5678 = 0x68AC. Add the third word: 0x68AC + 0x9ABC = 0x10368. The carry 0x1 is folded back in, giving 0x0368 + 0x1 = 0x0369.",
-        "Add the last word: 0x0369 + 0x0001 = 0x036A, which has no overflow.",
-        "Take the one's complement of 0x036A by subtracting it from 0xFFFF, giving 0xFC95. This is the final checksum value."
+        "Add the words using one's-complement addition, then invert the result.",
+        "0x1234 + 0x5678 + 0x9ABC + 0x0001 = 0x10369.",
+        "Fold the carry back in: 0x0369 + 1 = 0x036A.",
+        "The one's complement of 0x036A gives the checksum 0xFC95."
       ]
     },
     "cs4024-2026-t3-quiz1-na-q13": {

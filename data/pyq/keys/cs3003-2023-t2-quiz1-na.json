@@ -57,67 +57,81 @@
       ]
     },
     "cs3003-2023-t2-quiz1-na-q23": {
+      "model": "claude-sonnet-5-6",
+      "value": "S,A,B,C",
       "steps": [
-        "DFS puts new neighbours at the front of OPEN, in alphabetical order. RemoveSeen drops nodes that are already in OPEN or CLOSED.",
-        "Inspect S: the neighbours are A and D, so OPEN = A,D. Inspect A: the new neighbours are B, C, I, so OPEN = B,C,I,D.",
-        "Inspect B: its neighbours A and C are both already seen, so nothing is added and OPEN = C,I,D.",
-        "The next node picked is C, so the first four inspected nodes are S,A,B,C."
+        "Depth First Search puts new neighbours at the front of OPEN, in alphabetical order, skipping seen nodes.",
+        "S gives A and D, so A is inspected next and adds B, C and I.",
+        "B adds nothing new, so C comes after it.",
+        "The first four are S,A,B,C."
       ]
     },
     "cs3003-2023-t2-quiz1-na-q24": {
+      "model": "claude-sonnet-5-6",
+      "value": "S,A,C,E,G",
       "steps": [
-        "The path is found from parent pointers, not from the inspection order. Note which node first added each node to OPEN.",
-        "S adds A and D. A adds B, C and I, so the parent of C is A. B adds nothing because A and C are already seen.",
-        "C is inspected next and adds E and F. E is picked first and adds G at the front of OPEN, so G is inspected next.",
-        "Going back: G from E, E from C, C from A, A from S. The path is S,A,C,E,G. B was inspected but is not on the path."
+        "Track the parent of each node when it is first added to OPEN.",
+        "A was added by S, and C was added by A.",
+        "C adds E and F, and E then adds G.",
+        "The path is S,A,C,E,G."
       ]
     },
     "cs3003-2023-t2-quiz1-na-q25": {
+      "model": "claude-sonnet-5-6",
+      "value": "S,A,D,B",
       "steps": [
-        "BFS uses OPEN as a queue: new neighbours go to the back and nodes are taken from the front.",
-        "Inspect S: add A and D, so OPEN = A,D. Inspect A: add B, C, I at the back, so OPEN = D,B,C,I.",
-        "D is inspected next. It adds E at the back, since C is already in OPEN, so OPEN = B,C,I,E.",
-        "B is now at the front, so the first four inspected nodes are S,A,D,B."
+        "Breadth First Search inspects nodes in the order they entered OPEN.",
+        "S adds A and D first.",
+        "A then adds B, C and I, and B is the first of these.",
+        "The first four are S,A,D,B."
       ]
     },
     "cs3003-2023-t2-quiz1-na-q26": {
+      "model": "claude-sonnet-5-6",
+      "value": "S,D,E,G",
       "steps": [
-        "BFS finds a path with the fewest edges. Track the parent of each node as it enters the queue.",
-        "S adds A and D. A adds B, C and I. D then adds only E, because C is already in OPEN, so the parent of E is D.",
-        "B adds nothing, C adds F, and I adds H and J. Then E is inspected and adds G, so the parent of G is E.",
-        "Tracing back gives S,D,E,G with 3 edges. S,A,C,E,G is longer, and E was reached from D before C was inspected."
+        "Breadth First Search finds a path with the fewest edges when each parent is fixed at first discovery.",
+        "S discovers D, and D discovers E.",
+        "E is the first node to discover G.",
+        "The path is S,D,E,G."
       ]
     },
     "cs3003-2023-t2-quiz1-na-q27": {
+      "model": "claude-sonnet-5-6",
+      "value": "S,A,B,I",
       "steps": [
-        "Best First Search always picks the OPEN node with the smallest Manhattan distance to G. Read the positions from the 1x1 grid.",
-        "Expand S: h(A) = 1+7 = 8 and h(D) = 9+1 = 10, so A is picked.",
-        "Expand A: h(B) = 2+4 = 6, h(C) = 6+4 = 10 and h(I) = 2+6 = 8. B is picked, but its neighbours A and C are already seen, so it adds nothing.",
-        "The remaining nodes are I = 8, C = 10, D = 10, so I is next. The first four are S,A,B,I."
+        "Best First Search always inspects the open node with the smallest Manhattan distance to G.",
+        "From S, A (h = 8) beats D (h = 10).",
+        "A adds B (6), C (10) and I (8), so B is next and then I.",
+        "The first four are S,A,B,I."
       ]
     },
     "cs3003-2023-t2-quiz1-na-q28": {
+      "model": "claude-sonnet-5-6",
+      "value": "S,A,I,H,G",
       "steps": [
-        "Follow the search by smallest Manhattan distance to G, and record the parent of every node you add.",
-        "S leads to A (h = 8, against D = 10). A adds B (6), C (10) and I (8). B is picked first but adds nothing new.",
-        "I (8) is picked next, with parent A. It adds H with h = 1+3 = 4 and J with h = 4+1 = 5.",
-        "H is picked and is connected to G, so G is reached. Tracing back gives S,A,I,H,G; B is inspected but is not on the path."
+        "Follow the parent links of the nodes picked by their heuristic value.",
+        "The search goes through A, B and then I, whose new neighbours include H with h = 4.",
+        "H leads to G.",
+        "The path is S,A,I,H,G."
       ]
     },
     "cs3003-2023-t2-quiz1-na-q29": {
+      "model": "claude-sonnet-5-6",
+      "value": "S,A,B",
       "steps": [
-        "Hill Climbing moves only to the best neighbour, and only if that neighbour has a smaller h than the current node. It keeps no other nodes to return to.",
-        "The Manhattan distances to G are S = 15, A = 8, D = 10. A is better, so move from S to A.",
-        "From A the neighbours are B = 6, C = 10, I = 8. B is the best and 6 < 8, so move to B.",
-        "B's neighbours are A = 8 and C = 10, both worse than 6. The search stops at this local minimum, so only S,A,B are inspected."
+        "Hill Climbing moves to the best neighbour only if it is better than the current node.",
+        "S has h = 15 and moves to A with h = 8, then to B with h = 6.",
+        "The neighbours of B are no better than 6, so it stops having inspected S,A,B."
       ]
     },
     "cs3003-2023-t2-quiz1-na-q30": {
+      "model": "claude-sonnet-5-6",
+      "value": "NIL",
       "steps": [
-        "Hill Climbing keeps only the current node and stops when no neighbour has a smaller h. Check whether it reaches G or gets stuck earlier.",
-        "With Manhattan distance to G, it goes from S (15) to A (8), and then to B (6), because B is A's best neighbour.",
-        "B is connected only to A (8) and C (10). Neither is better than 6, and there is no backtracking to try I.",
-        "The search ends at B without reaching G, so no path is found and the answer is NIL."
+        "Hill Climbing keeps no other options to fall back on.",
+        "It moves from S to A to B.",
+        "B is a local minimum that is not the goal, so no path is found and the answer is NIL."
       ]
     },
     "cs3003-2023-t2-quiz1-na-q31": {
@@ -137,35 +151,43 @@
       ]
     },
     "cs3003-2023-t2-quiz1-na-q34": {
+      "model": "claude-sonnet-5-6",
+      "value": "B,I,F,D,G,A,H,E,C,J",
       "steps": [
-        "In PMX, the child copies positions 4 to 7 from one parent. The other positions come from the other parent, and any repeated city is replaced using the mapping between the two segments.",
-        "The segments are C,H,E,F in P1 and D,G,A,H in P2, so the mapping is C-D, H-G, E-A, F-H.",
-        "Child 1 keeps C,H,E,F and fills the rest from P2 (C,E,F and J,B,I). C becomes D, E becomes A, and F becomes H, which is also used, so it becomes G. J,B,I stay the same.",
-        "Child 1 is D,A,G,C,H,E,F,J,B,I. The same method with P2's segment gives the other child B,I,F,D,G,A,H,E,C,J; either one is accepted."
+        "PMX copies the mapping segment from the other parent and repairs duplicates using the position mapping.",
+        "Put D,G,A,H into positions 4 to 7 of P1; the pairs are C with D, H with G, E with A and F with H.",
+        "Outside the segment, A becomes E, D becomes C, and G maps to H and then to F.",
+        "One child is B,I,F,D,G,A,H,E,C,J."
       ]
     },
     "cs3003-2023-t2-quiz1-na-q35": {
+      "model": "claude-sonnet-5-6",
+      "value": "B,D,C,A,E",
       "steps": [
-        "Nearest Neighbour starts at B and always goes to the closest city not yet visited. Read one row of the matrix at a time.",
-        "Row B: D = 50 is the smallest (C = 63, E = 87, A = 98), so go to D. Row D: C = 30 is the smallest, so go to C.",
-        "Row C: the unvisited cities are A = 55 and E = 68, so go to A. Only E is left after that.",
-        "The tour is B,D,C,A,E, which then returns to B."
+        "Nearest Neighbour always goes to the closest city not yet visited.",
+        "From B the closest is D (50), and from D the closest is C (30).",
+        "From C, A (55) is nearer than E (68), leaving E last.",
+        "The tour is B,D,C,A,E."
       ]
     },
     "cs3003-2023-t2-quiz1-na-q37": {
+      "model": "claude-sonnet-5-6",
+      "value": "B,A,E,D,C",
       "steps": [
-        "The greedy heuristic takes edges in increasing cost. Skip an edge if it gives some city three edges, or if it closes a loop before all 5 cities are included.",
-        "Take CD (30) and DE (47). Skip BD (50) because D already has two edges. Take AE (54).",
-        "Skip AC (55) because it would close the loop A-C-D-E without B. Take BC (63). CE, BE and AD are skipped because C, E and D are full, and finally AB (98) closes the tour.",
-        "The edges are CD, DE, AE, BC, AB, so from B the tour is B,C,D,E,A (or in reverse, B,A,E,D,C)."
+        "The Greedy heuristic adds the cheapest edges that do not give a city three edges or close a loop early.",
+        "CD (30), DE (47) and AE (54) are taken, while BD and AC are rejected.",
+        "BC (63) is taken next, and AB (98) is needed to close the tour.",
+        "From B the tour is B,A,E,D,C."
       ]
     },
     "cs3003-2023-t2-quiz1-na-q39": {
+      "model": "claude-sonnet-5-6",
+      "value": "B,C,A,E,D",
       "steps": [
-        "With base city B, the saving for a pair XY is d(B,X) + d(B,Y) - d(X,Y). Compute it for AC, AD and AE, then join pairs from the highest saving downward.",
-        "AC = 98+63-55 = 106. AD = 98+50-96 = 52. AE = 98+87-54 = 131.",
-        "In order: AE 131, AC 106, DE 90, CD 83, CE 82, AD 52. Take AE, then AC, then DE. These form the chain C-A-E-D, which has all four cities.",
-        "Connect both ends of the chain to B. The tour is B,C,A,E,D (or in reverse, B,D,E,A,C)."
+        "The savings for a pair x, y with base B is Bx + By − xy, and larger savings are merged first.",
+        "The missing savings are AC = 106, AD = 52 and AE = 131.",
+        "Merging AE, then AC, then DE gives the chain C, A, E, D.",
+        "Joining both ends to B gives B,C,A,E,D."
       ]
     }
   }

@@ -2,27 +2,33 @@
   "paperId": "cs3003-2026-t1-quiz2-na",
   "questions": {
     "cs3003-2026-t1-quiz2-na-q3": {
+      "model": "claude-sonnet-5-6",
+      "value": "E,F,C",
       "steps": [
-        "A* always refines the OPEN node with the smallest f = g + h. First read h as the Manhattan distance to G from the grid.",
-        "Manhattan distances to G read from the grid: S=8, A=7, B=7, C=3, D=6, E=10, F=7, G=0.",
-        "Refine S: B has f = 8+7 = 15 and E has f = 3+10 = 13, so E goes next. Refining E gives F with g = 7, f = 14, while B stays at 15.",
-        "F (14) is next; it gives C with f = 10+3 = 13 and D with f = 11+6 = 17. C is now the smallest, so the 2nd to 4th refined nodes are E,F,C."
+        "A* refines the open node with the smallest sum of path cost so far and Manhattan distance to G.",
+        "From S, E has sum 3 + 10 = 13 and B has 8 + 7 = 15, so E is refined first.",
+        "E gives F a sum of 14, and F then gives C a sum of 13.",
+        "The second to fourth nodes are E,F,C."
       ]
     },
     "cs3003-2026-t1-quiz2-na-q4": {
+      "model": "claude-sonnet-5-6",
+      "value": "S,E,F,C,G",
       "steps": [
-        "Run A* with f = g + h until G is picked from OPEN, then trace the parent pointers back to S. Manhattan distances to G read from the grid: S=8, A=7, B=7, C=3, D=6, E=10, F=7, G=0.",
-        "S gives B f=15, E f=13. E gives F f=14. F gives C f=10+3=13 and D f=17.",
-        "Refining C gives G with g = 10+4 = 14, f = 14. This is smaller than B's 15, so G is picked before B is ever refined.",
-        "Parents are G from C, C from F, F from E, E from S, so the path is S,E,F,C,G with cost 14. The cheaper route through B and A is missed because h(B) and h(A) are overestimates."
+        "Keep a parent link for each node while A* runs, then trace back from G.",
+        "The search refines S, E, F and C in turn.",
+        "C gives G a total cost of 14, with sum 14, which is below B's 15.",
+        "The path is S,E,F,C,G."
       ]
     },
     "cs3003-2026-t1-quiz2-na-q5": {
+      "model": "claude-sonnet-5-6",
+      "value": "S,B,D,C,G",
       "steps": [
-        "WA* uses f = g + 2h, so nodes that look close to G are favoured strongly. Manhattan distances to G read from the grid: S=8, A=7, B=7, C=3, D=6, E=10, F=7, G=0.",
-        "S gives B f = 8+14 = 22 and E f = 3+20 = 23, so B is refined first. B gives A f = 10+14 = 24 and D f = 10+12 = 22.",
-        "D (22) is refined: C gets g = 14, f = 14+6 = 20, and F gets f = 14+14 = 28. Then C gives G with g = 18, f = 18.",
-        "G at 18 is the smallest in OPEN, so WA* stops with S,B,D,C,G (cost 18). E and A, waiting at 23 and 24, are never refined."
+        "Weighted A* uses path cost plus 2 times the Manhattan distance, which makes it greedier.",
+        "From S, B (22) beats E (23), and B gives D a value of 22.",
+        "D gives C a value of 20, and C gives G a value of 18, the lowest.",
+        "The path is S,B,D,C,G with cost 18."
       ]
     },
     "cs3003-2026-t1-quiz2-na-q6": {
@@ -89,27 +95,31 @@
       ]
     },
     "cs3003-2026-t1-quiz2-na-q14": {
+      "model": "claude-sonnet-5-6",
+      "value": "E,F,H",
       "steps": [
-        "Find the minimax value of the root (squares are MAX, circles are MIN). Then keep one choice at each MAX node and all choices at each MIN node.",
-        "Left MIN: min(max(24,22), 14, 18) = 14. Middle MIN: min(16, max(30,28), 26) = 16. Right MIN: min(10, 20, max(36,32)) = 10.",
-        "The root MAX picks the middle branch with value 16. Under this MIN node keep all three children: E, the inner MAX node, and H.",
-        "The inner MAX node picks F (30) over G (28). So the leaves of the best strategy are E,F,H."
+        "Find the minimax value. A MAX strategy takes one move at MAX nodes and keeps all replies at MIN nodes.",
+        "The three MIN nodes are worth 14, 16 and 10, so MAX picks the middle one.",
+        "There MIN can choose E, H or the MAX node, where MAX picks F (30). The leaves are E,F,H."
       ]
     },
     "cs3003-2026-t1-quiz2-na-q15": {
+      "model": "claude-sonnet-5-6",
+      "value": "G,J,K,L",
       "steps": [
-        "Go left to right carrying alpha and beta. Cut at a MIN node when its value falls to alpha or below, and at a MAX node when its value reaches beta or above.",
-        "Left MIN node: A, B, C and D are all evaluated and its value is 14. The root now has alpha = 14.",
-        "Middle MIN node: E = 16 makes beta = 16. In the inner MAX node F = 30 >= 16, so G is cut. H = 26 is evaluated, the node returns 16, and alpha becomes 16.",
-        "Right MIN node: I = 10 <= 16, so all remaining children are cut: J, K and L. The pruned leaves are G,J,K,L."
+        "Alpha-Beta goes left to right and cuts a node once it cannot change the result above.",
+        "The left subtree gives 14, so alpha = 14. In the middle, E = 16 sets beta = 16, and F = 30 cuts G, after which H = 26 keeps the value 16.",
+        "On the right, I = 10 is below alpha = 16, so the rest is cut. The pruned leaves are G,J,K,L."
       ]
     },
     "cs3003-2026-t1-quiz2-na-q16": {
+      "model": "claude-sonnet-5-6",
+      "value": "C,F,H",
       "steps": [
-        "SSS* starts with one partial strategy per cluster: all children at a MAX node but only the first child at a MIN node. Here the initial cluster is A, B, E, I.",
-        "These leaves are solved first: A = 24, B = 22, E = 16, I = 10. The largest is A, so the first inner MAX node is solved at 24 and its sibling C is added as LIVE with 24.",
-        "C becomes SOLVED with min(24,14) = 14. Now E at 16 is the largest, so its sibling MAX node is opened, adding F and G with bound 16.",
-        "F is SOLVED with min(16,30) = 16, which solves its parent and removes G. Then H is SOLVED with min(16,26) = 16, which solves the middle MIN node and the root. So the leaves solved outside the initial cluster are C,F,H."
+        "SSS* starts with a cluster holding the first child of each MIN node and all choices at MAX nodes.",
+        "The initial cluster is A, B, E, I. Their values make the middle branch (16) and left branch (bound 24) the ones to follow.",
+        "C is solved next, lowering the left branch to 14. Then F is solved, which cuts G, and H is solved.",
+        "The solved leaves outside the initial cluster are C,F,H."
       ]
     },
     "cs3003-2026-t1-quiz2-na-q17": {
@@ -158,6 +168,18 @@
         "After the subgoals are solved one by one, the compound goal is checked against the current state. This check catches any earlier subgoal that was undone.",
         "If the check fails, the goals are pushed again and planning continues. In this problem on(A,B) is broken while achieving on(B,C), and it is simply achieved again later.",
         "So the planner does not terminate with failure when a subgoal breaks, and the statement is False."
+      ]
+    },
+    "cs3003-2026-t1-quiz2-na-q2": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "a",
+        "d"
+      ],
+      "steps": [
+        "This is a declaration about exam material, not a subject question, so there is nothing to calculate.",
+        "The image only asks registered candidates to request the printed graph sheets.",
+        "The expected response is that the sheets were provided on time and were used; in a real exam you would pick what is true for you."
       ]
     }
   }

@@ -48,11 +48,12 @@
       ]
     },
     "cs3031-2025-t3-endterm-an-q14": {
+      "model": "claude-sonnet-5-6",
+      "value": "0x06",
       "steps": [
-        "In a bus transfer, the source register has Output = 1 and the destination register has Input = 1. Everything else is 0.",
-        "The source is B, so B Output = 1. The destination is C, so C Input = 1.",
-        "In order (memory read, write, A in, out, B in, out, C in, out) the bits are 0 0 0 0 0 1 1 0.",
-        "0000 0110 in hexadecimal is 0x06."
+        "A transfer from B to C needs B to put its value on the bus and C to read the bus.",
+        "So only B Output and C Input are 1, and every other control bit, including memory read and write, is 0.",
+        "In the order given the word is 00000110, which is 0x06."
       ]
     },
     "cs3031-2025-t3-endterm-an-q15": {

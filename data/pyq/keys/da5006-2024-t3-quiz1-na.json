@@ -1,0 +1,311 @@
+{
+  "paperId": "da5006-2024-t3-quiz1-na",
+  "questions": {
+    "da5006-2024-t3-quiz1-na-q143": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "Linear contrast stretching maps the old minimum to 0 and the old maximum to 255.",
+        "Here the minimum is 30 and the maximum is 120, and the central pixel is 30.",
+        "New value = (30 - 30) × 255 / 90 = 0, so the answer is 0."
+      ]
+    },
+    "da5006-2024-t3-quiz1-na-q144": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "Recall the convolution theorem and the difference between point and local operations.",
+        "Contrast stretching works pixel by pixel, and a moving average uses a neighbourhood, so both statements are true.",
+        "Convolution in space corresponds to multiplication in frequency, not addition.",
+        "So the false statement is the one about addition in the frequency domain."
+      ]
+    },
+    "da5006-2024-t3-quiz1-na-q145": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "A separable filter can be written as a 1D column filter followed by a 1D row filter.",
+        "Gaussian and mean filters are linear and separable, and the Gaussian is a low pass filter.",
+        "The median filter is non-linear and cannot be split this way.",
+        "So the true statement is that the median filter is non-separable."
+      ]
+    },
+    "da5006-2024-t3-quiz1-na-q146": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "First compute the weighted sum plus bias, then apply each activation.",
+        "z = 0.5 + 0.6 + 2.4 - 4.8 - 0.2 = -1.5.",
+        "Sigmoid gives 0.18, linear -1.5, indicator 0, softplus 0.20, ReLU 0 and Leaky ReLU -0.015.",
+        "The values are 0.18, -1.5, 0, 0.20, 0, -0.015."
+      ]
+    },
+    "da5006-2024-t3-quiz1-na-q147": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "Canny smooths first to reduce noise and links edges last.",
+        "After smoothing, compute gradient magnitude and direction, then thin edges with non-maximum suppression.",
+        "Then threshold into strong, weak or none and connect the components.",
+        "The order is 3 → 1 → 6 → 4 → 2."
+      ]
+    },
+    "da5006-2024-t3-quiz1-na-q148": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "SIFT first finds candidate points across scales and describes them last.",
+        "After scale-space extrema detection, keypoints are localised accurately.",
+        "Then an orientation is assigned and the descriptor is built.",
+        "The order is 3 → 2 → 4 → 1."
+      ]
+    },
+    "da5006-2024-t3-quiz1-na-q149": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "Think about how a small window changes when it is shifted at each kind of pixel.",
+        "A flat region shows no change in any direction, and an edge shows no change along the edge.",
+        "A corner changes strongly in every direction.",
+        "So the matching is 1 → iii, 2 → i, 3 → ii."
+      ]
+    },
+    "da5006-2024-t3-quiz1-na-q150": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "A Bag-of-Words descriptor is a histogram over the visual words in the codebook.",
+        "Its length equals the codebook size, however many SIFT descriptors the image has.",
+        "The dimensionality is 2048."
+      ]
+    },
+    "da5006-2024-t3-quiz1-na-q151": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "Differentiate each activation function.",
+        "Leaky ReLU has slope 0.01 or 1, tanh has 1 - f(x)², ReLU has 0 or 1, and sigmoid has f(x)(1 - f(x)).",
+        "So the matching is 1 → iv, 2 → iii, 3 → ii, 4 → i."
+      ]
+    },
+    "da5006-2024-t3-quiz1-na-q152": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "The receptive field grows layer by layer, by (kernel size - 1) times the stride product before that layer.",
+        "After the 5×5 convolution with stride 1, the receptive field is 5.",
+        "The 5×5 pooling adds (5 - 1) × 1 = 4; its own stride does not affect this neuron.",
+        "The receptive field is 9 × 9."
+      ]
+    },
+    "da5006-2024-t3-quiz1-na-q153": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "c",
+        "d"
+      ],
+      "steps": [
+        "Recall which optimizer was designed to fix which problem.",
+        "Momentum can overshoot and oscillate, and SGD noise can help escape saddle points, so these are accepted as true.",
+        "RMSProp was introduced to fix Adagrad's shrinking learning rate, not the other way round.",
+        "Adam combines momentum with RMSProp, not Adagrad with RMSProp.",
+        "So the false statements are the ones about Adagrad and ADAM."
+      ]
+    },
+    "da5006-2024-t3-quiz1-na-q154": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "a",
+        "c"
+      ],
+      "steps": [
+        "Apply each filter to the 3×3 matrix and check whether the result equals the centre value 10.",
+        "The first filter sums 10+20+10+10 = 50 and divides by 5, giving 10.",
+        "The third filter sums the four corners and centre, 50, and divides by 5, giving 10.",
+        "The averaging filter gives 130/9 and the last filter gives 15.",
+        "So the first and third filters leave the centre unchanged."
+      ]
+    },
+    "da5006-2024-t3-quiz1-na-q155": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "a",
+        "d"
+      ],
+      "steps": [
+        "A kernel is separable only if it has rank 1, meaning every row is a multiple of one row.",
+        "In the first kernel the rows are multiples of [1, 2, 3].",
+        "In the last kernel the rows are multiples of [1, 0, 1], including the row with -5.",
+        "The other two have a third row that is not a multiple.",
+        "So the first and fourth kernels are separable."
+      ]
+    },
+    "da5006-2024-t3-quiz1-na-q156": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "a",
+        "d"
+      ],
+      "steps": [
+        "Check each claim using the formulas of sigmoid and tanh.",
+        "2σ(2x) - 1 simplifies to tanh(x), and sigmoid is centred at 0.5 while tanh is centred at 0.",
+        "The sigmoid derivative is symmetric about the vertical axis (an even function), not about the origin.",
+        "At saturation the sigmoid gradient vanishes rather than explodes.",
+        "So the true statements are the tanh formula and the one about centring."
+      ]
+    },
+    "da5006-2024-t3-quiz1-na-q157": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "a",
+        "b"
+      ],
+      "steps": [
+        "Check each statement about padding, backpropagation, pooling and channels.",
+        "Padding floor(k/2) keeps the size for odd k and stride 1.",
+        "The gradient with respect to the input of a convolution is a correlation of the output gradient with W.",
+        "Pooling has no learnable parameters, and the number of feature maps equals the number of filters.",
+        "So the padding and derivative statements are true."
+      ]
+    },
+    "da5006-2024-t3-quiz1-na-q158": {
+      "model": "claude-sonnet-5-6",
+      "value": "high",
+      "steps": [
+        "A derivative reacts to how quickly intensity changes.",
+        "Rapid changes correspond to high frequencies, so differentiation boosts them.",
+        "Blank (a) is high."
+      ]
+    },
+    "da5006-2024-t3-quiz1-na-q159": {
+      "model": "claude-sonnet-5-6",
+      "value": "high",
+      "steps": [
+        "Compare how image content and noise are spread across frequencies.",
+        "Natural images are mostly smooth, so noise makes up a larger share of the high frequencies.",
+        "Blank (b) is high."
+      ]
+    },
+    "da5006-2024-t3-quiz1-na-q160": {
+      "model": "claude-sonnet-5-6",
+      "value": "smoothing",
+      "steps": [
+        "Noise must be reduced before taking derivatives.",
+        "A low-pass filter such as a Gaussian removes much of the high-frequency noise.",
+        "Blank (c) is smoothing."
+      ]
+    },
+    "da5006-2024-t3-quiz1-na-q161": {
+      "model": "claude-sonnet-5-6",
+      "value": "coarse",
+      "steps": [
+        "Sigma sets how much the image is blurred before edges are found.",
+        "A large sigma removes fine detail and keeps only big structures.",
+        "Large sigma gives coarse (large-scale) edges."
+      ]
+    },
+    "da5006-2024-t3-quiz1-na-q162": {
+      "model": "claude-sonnet-5-6",
+      "value": "fine",
+      "steps": [
+        "Sigma sets how much the image is blurred before edges are found.",
+        "A small sigma blurs little, so small details survive.",
+        "Small sigma gives fine (detailed) edges."
+      ]
+    },
+    "da5006-2024-t3-quiz1-na-q163": {
+      "model": "claude-sonnet-5-6",
+      "value": "1",
+      "steps": [
+        "An x-shear keeps y fixed and moves x in proportion to y: x' = x + 0.5y and y' = y.",
+        "a11 is the coefficient of x in x'.",
+        "So a11 = 1. The 1s shown in the last column look like a misprint, since no translation appears."
+      ]
+    },
+    "da5006-2024-t3-quiz1-na-q164": {
+      "model": "claude-sonnet-5-6",
+      "value": "0.5",
+      "steps": [
+        "An x-shear keeps y fixed and moves x in proportion to y: x' = x + 0.5y and y' = y.",
+        "a12 is the coefficient of y in x'.",
+        "So a12 = 0.5."
+      ]
+    },
+    "da5006-2024-t3-quiz1-na-q165": {
+      "model": "claude-sonnet-5-6",
+      "value": "0",
+      "steps": [
+        "An x-shear keeps y fixed and moves x in proportion to y: x' = x + 0.5y and y' = y.",
+        "a21 is the coefficient of x in y'.",
+        "So a21 = 0."
+      ]
+    },
+    "da5006-2024-t3-quiz1-na-q166": {
+      "model": "claude-sonnet-5-6",
+      "value": "1",
+      "steps": [
+        "An x-shear keeps y fixed and moves x in proportion to y: x' = x + 0.5y and y' = y.",
+        "a22 is the coefficient of y in y'.",
+        "So a22 = 1."
+      ]
+    },
+    "da5006-2024-t3-quiz1-na-q167": {
+      "model": "claude-sonnet-5-6",
+      "value": "0",
+      "steps": [
+        "Check whether flatten returns a copy or a view.",
+        "flatten always returns a copy, so changing flattened_arr does not change arr.",
+        "arr[0] is still the row [0, 1], so its first value stays 0."
+      ]
+    },
+    "da5006-2024-t3-quiz1-na-q168": {
+      "model": "claude-sonnet-5-6",
+      "value": "10",
+      "steps": [
+        "Check whether ravel returns a copy or a view.",
+        "For this contiguous array ravel returns a view, so writing to it also changes arr.",
+        "arr[0] becomes the row [10, 1], so the changed value is 10."
+      ]
+    },
+    "da5006-2024-t3-quiz1-na-q169": {
+      "model": "claude-sonnet-5-6",
+      "value": "30",
+      "steps": [
+        "Without padding, output position (2,2) is the median of the window centred at input position (3,3).",
+        "That window holds 10, 40, 35, 20, 30, 25, 40, 35, 15.",
+        "Sorted: 10, 15, 20, 25, 30, 35, 35, 40, 40.",
+        "The median is 30."
+      ]
+    },
+    "da5006-2024-t3-quiz1-na-q171": {
+      "model": "claude-sonnet-5-6",
+      "value": "14",
+      "steps": [
+        "For each convolution, output size = floor((N + 2P - K)/S) + 1.",
+        "First layer: floor((64 + 2 - 6)/2) + 1 = 31.",
+        "Second layer: floor((31 + 2 - 6)/2) + 1 = 14.",
+        "So F = 14."
+      ]
+    }
+  }
+}

@@ -178,19 +178,13 @@
       ]
     },
     "cs2006-2024-t2-quiz2-na-q109": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "c"
       ],
-      "optionIds": [
-        "a"
-      ],
       "steps": [
-        "Since 5 === \"5\" is false (strict equality), the promise takes the else branch and resolves with 8. The first then logs \"Checkpoint 4\" with 8, then throws new Error(20), so the chain moves to rejection.",
-        "The rejection skips the fulfilment handler of the next then. Its second argument (the rejection handler) is the function that runs, and it logs \"Checkpoint 5\" with d.message, which is \"20\". It returns \"20\" * 2 = 40, so the chain becomes fulfilled with 40.",
-        "The .catch is skipped because the chain is no longer rejected, so 40 passes straight through. The finally callback receives no value, so it logs \"Checkpoint 1 undefined\", and its return value is ignored, so 40 is still passed on.",
-        "The last then logs \"Checkpoint 6\" with 40. Option a matches every line except the first value: the correct trace prints 8 after \"Checkpoint 4\", not 5, so none of the options is exactly right and option a is the closest match."
+        "The promise's first parameter is named error, but it works as resolve, so pass(8) rejects with 8 instead of resolving.",
+        "The first then has no rejection handler, so the rejection passes through to the second then. Its rejection handler logs Checkpoint 5 and d.message, which is undefined for the number 8, and returns NaN, so the chain is fulfilled with NaN.",
+        "The catch is skipped. The finally callback logs Checkpoint 1 undefined and its return value is ignored. The last then logs Checkpoint 6 NaN, which is option c."
       ]
     }
   }

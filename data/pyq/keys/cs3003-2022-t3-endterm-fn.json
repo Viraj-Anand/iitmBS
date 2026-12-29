@@ -127,27 +127,33 @@
       ]
     },
     "cs3003-2022-t3-endterm-fn-q46": {
+      "model": "claude-sonnet-5-6",
+      "value": "A,B,E,F",
       "steps": [
-        "Back up the leaf values: circle nodes take the minimum and square nodes take the maximum. Then trace MAX's best choices while keeping both of MIN's branches.",
-        "MIN values of the leaf pairs: AB 49, CD 21, EF 86, GH 23, IJ 14, KL 13, MN 17, OP 80.",
-        "The MAX nodes above give 49 (via AB), 86 (via EF), 14 (via IJ), 80 (via OP). The MIN nodes below the root give min(49,86) = 49 on the left and min(14,80) = 14 on the right.",
-        "The root goes left with value 49. The strategy uses AB in one branch and EF in the other, so the answer is A,B,E,F."
+        "Back up the values with MIN at circles and MAX at squares, then keep one MAX choice and all MIN replies.",
+        "The left MIN node is worth 49 and the right one 14, so MAX moves left.",
+        "Under it, one MAX node picks the node over A and B (49) and the other picks the node over E and F (86).",
+        "The horizon nodes of the best strategy are A,B,E,F."
       ]
     },
     "cs3003-2022-t3-endterm-fn-q48": {
+      "model": "claude-sonnet-5-6",
+      "value": "d,1,2,3",
       "steps": [
-        "In Forward Checking, each assignment removes the unlinked values from the future domains. An empty domain means that value fails and the next one is tried.",
-        "X1 = a leaves X2 = {d} and X4 = {4,6}. X2 = d then leaves X4 = {4} and X5 = {q}.",
-        "X3 = 1 fails, because 1 links only to 6 in X4 and X4 has only 4. X3 = 2 fails, because 2 links only to r in X5 and X5 has only q. X3 = 3 links to both 4 and q, so it works.",
-        "So the values tried after a are d,1,2,3. The key also accepts d,3,4,q, which lists only the assignments that survive (X2 = d, X3 = 3, X4 = 4, X5 = q)."
+        "After each assignment, remove the clashing values from all later variables and back up if a domain empties.",
+        "X1 = a leaves d for X2 and 4 and 6 for X4, and choosing X2 = d leaves only 4 for X4.",
+        "X3 = 1 empties X4 and X3 = 2 empties X5, so X3 = 3 is tried next.",
+        "The next four values assigned are d,1,2,3."
       ]
     },
     "cs3003-2022-t3-endterm-fn-q50": {
+      "model": "claude-sonnet-5-6",
+      "value": "S,D,E",
       "steps": [
-        "Expand S and cost each choice as child estimate plus 10 per edge. For the AND arc over A and B, add both children and both edges.",
-        "For S: AND(A,B) = 80+40+20 = 140, C = 210, D = 100+10 = 110, E = 120+10 = 130. D is cheapest, so expand D.",
-        "D is an AND node: 150 + 200 + 20 = 370, so the route through D now costs 380. The next cheapest is E at 130, so expand E.",
-        "The first three expanded are S,D,E. E then becomes 200+10 = 210 (route 220), so AO* moves to the A,B choice at 140 and expands A, then B."
+        "AO* expands along the currently cheapest marked option from S, adding 10 for every edge.",
+        "After expanding S the options cost 140 through A and B, 210 through C, 110 through D and 130 through E, so D is next.",
+        "D becomes 150 + 200 + 20 = 370, so the cheapest option is now E at 130.",
+        "The first three nodes expanded are S,D,E."
       ]
     },
     "cs3003-2022-t3-endterm-fn-q54": {
@@ -159,11 +165,13 @@
       ]
     },
     "cs3003-2022-t3-endterm-fn-q55": {
+      "model": "claude-sonnet-5-6",
+      "value": "R1,101,107",
       "steps": [
-        "Specificity picks the matched rule with the most conditions. Build the conflict set and see which rules join two WMEs.",
-        "The conflict set is R1,101,107 (machine5: diesel + crankshaft); R2,107; R6,104,105 (machine4: lines 1 + armature); R7,105; R7,106.",
-        "R2 and R7 use one WME each. R1 and R6 use two WMEs each, so they are equally the most specific.",
-        "The question allows any one of them, so R1,101,107 is correct and R6,104,105 is also accepted."
+        "List every rule instance, then pick the most specific one, using label order to break a tie.",
+        "The instances are R1 (101,107), R2 (107), R6 (104,105), R7 (105) and R7 (106).",
+        "R1 and R6 test the most conditions, and R1 comes first in label order.",
+        "The answer is R1,101,107."
       ]
     },
     "cs3003-2022-t3-endterm-fn-q57": {

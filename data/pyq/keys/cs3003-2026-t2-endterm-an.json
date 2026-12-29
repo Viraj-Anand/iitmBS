@@ -18,11 +18,13 @@
       ]
     },
     "cs3003-2026-t2-endterm-an-q5": {
+      "model": "claude-sonnet-5-6",
+      "value": "O(1)",
       "steps": [
-        "Each edge costs e^(-|h(X)-h(Y)|), where h is the squared distance to G. See how much h changes in one step towards G.",
-        "If a step reduces the distance along one axis from a to a-1, h falls by a^2 - (a-1)^2 = 2a-1. So that edge costs e^(-(2a-1)).",
-        "h drops by at least 1 each such step and the edge cost is below 1, so A* keeps moving towards G. The path uses n = (D+1)/2 steps along each axis, with a = n, ..., 2, 1.",
-        "Cost = 2(e^-1 + e^-3 + e^-5 + ...) = 2e^-1(1 - e^(-2n))/(1 - e^-2), which is always less than 0.86. It does not grow with D, so the cost is O(1)."
+        "The heuristic is huge compared with the edge costs, so A* heads almost straight for the goal; then add up the edge costs along that route.",
+        "S is about D/2 from the goal in both x and y. A step that reduces a gap from d to d − 1 lowers h by 2d − 1, so that edge costs e^-(2d−1).",
+        "The path is a staircase with two steps for each d, so its cost is 2(e^-1 + e^-3 + e^-5 + ...), a geometric series that stays below 1 however large D is.",
+        "The path cost is O(1)."
       ]
     },
     "cs3003-2026-t2-endterm-an-q6": {
@@ -42,19 +44,23 @@
       ]
     },
     "cs3003-2026-t2-endterm-an-q9": {
+      "model": "claude-sonnet-5-6",
+      "value": "B,D,E,F,G,H",
       "steps": [
-        "Squares are MAX and circles are MIN. The window starts at alpha = 30, beta = 40, so a MAX node is cut as soon as a child returns 40 or more.",
-        "First inner MAX node: A = 60 >= 40, so B is pruned. Second inner MAX node: C = 72 >= 40, so D and E are pruned.",
-        "Both children of the left MIN node are at or above 40, so it returns 40 or more to the root. The root is also a MAX node with beta = 40, so standard Alpha-Beta makes a beta cut there and never visits F, G and H.",
-        "This gives B,D,E,F,G,H as the pruned leaves. Note: the official key differs, it lists only B,D,E and leaves out F, G and H."
+        "Start with alpha = 30 and beta = 40, and cut the remaining children of a node as soon as alpha is at least beta.",
+        "In the first MAX node, A = 60 is already at least 40, so B is cut. In the second MAX node, C = 72 does the same, so D and E are cut.",
+        "The left MIN node therefore returns beta = 40 to the root. Alpha becomes 40, which equals beta, so the whole right branch is cut.",
+        "The pruned leaves are B,D,E,F,G,H."
       ]
     },
     "cs3003-2026-t2-endterm-an-q10": {
+      "model": "claude-sonnet-5-6",
+      "value": "A,B",
       "steps": [
-        "In SSS*, a solved leaf gets the value min(h, eval). Here h = 30 comes from above, so no node in this subtree can have a value more than 30.",
-        "The root is MAX, so both MIN children enter the queue with 30. By the tie rule the left one is taken first and its first child A is added.",
-        "A is SOLVED with min(30,63) = 30. It still ties at 30 with the right part, so it is taken first, and its sibling B is added with 30.",
-        "B is SOLVED with min(30,70) = 30, which solves the left MIN node and then the root at 30. The right side never needs solving, so the solved leaves are A,B."
+        "SSS* keeps a queue of nodes by their upper bound h: a MIN node adds one child at a time and a MAX node adds all children, with ties taken left to right.",
+        "Starting with h = 30, both MIN children of the root are queued at 30. The left one is handled first, and leaf A (63) is solved with min(30, 63) = 30.",
+        "Its sibling B is then queued at 30, is still leftmost, and is solved as min(30, 70) = 30. That solves the left MIN node with value 30, which equals the root's bound, so the search ends.",
+        "The leaves solved are A,B."
       ]
     },
     "cs3003-2026-t2-endterm-an-q11": {
@@ -74,35 +80,43 @@
       ]
     },
     "cs3003-2026-t2-endterm-an-q13": {
+      "model": "claude-sonnet-5-6",
+      "value": "R4,202,204",
       "steps": [
-        "Drop each WME down the network and note the alpha nodes it satisfies. A rule fires only if every input of its beta node has a WME with the same pno.",
-        "Timestamps by alpha node: 201 is at A13 and A14, 202 at A12 (HIG but no school, so not A17), 203 at A16, 204 at A8, 205 at A15 (its layout 2BHK also passes A9), 206 at A14.",
-        "B3 needs gym, layout 2BHK and MIG with bus-stop: for pno 1X these are 206, 205 and 203. B4 needs layout 3BHK and college: for pno 2Y these are 204 and 202.",
-        "B1 fails because the 3BHK is 2Y but the MIG bus-stop locality is 1X. B2 fails because no locality has a school. So the conflict set is R3,203,205,206 and R4,202,204, and either tuple is accepted."
+        "Place each WME in the alpha nodes it passes, then join at each beta node only those with the same pno.",
+        "R1 has no complete match and R2 has none, because no locality has school = YES.",
+        "Property 2Y with 3BHK (204) joins locality 2Y with college (202) for R4, and 203, 205 and 206 for pno 1X satisfy R3.",
+        "One tuple in the conflict set is R4,202,204 (the other is R3,203,205,206)."
       ]
     },
     "cs3003-2026-t2-endterm-an-q14": {
+      "model": "claude-sonnet-5-6",
+      "value": "R3,203,205,206",
       "steps": [
-        "Specificity prefers the rule with the most conditions, because it matches the situation most closely. First find which rules are in the conflict set.",
-        "The conflict set is R3 with 203, 205, 206 (all pno 1X) and R4 with 202, 204 (both pno 2Y). R1 and R2 are not fully matched.",
-        "R3 joins three patterns: amenity with parking and gym, property with 2BHK, locality with MIG and bus-stop. R4 joins only two: property with 3BHK, and locality with college.",
-        "R3 has more conditions, so the tuple that qualifies is R3,203,205,206."
+        "Specificity prefers the rule with the most conditions and tests.",
+        "The conflict set holds one R3 instance and one R4 instance.",
+        "R3 needs three patterns with parking, gym, 2BHK, MIG and bus-stop tests, while R4 needs only two patterns.",
+        "The qualifying tuple is R3,203,205,206."
       ]
     },
     "cs3003-2026-t2-endterm-an-q15": {
+      "model": "claude-sonnet-5-6",
+      "value": "R3,203,205,206",
       "steps": [
-        "Recency prefers the rule instance that uses the newest working memory elements, meaning the highest timestamps.",
-        "The conflict set is R3 with 203, 205, 206 (pno 1X) and R4 with 202, 204 (pno 2Y).",
-        "Compare the newest timestamp in each: R3 has 206 and R4 has 204.",
-        "206 is more recent, so the tuple that qualifies is R3,203,205,206."
+        "Recency prefers the instance that uses the latest timestamp.",
+        "The instances are R3 with 203, 205, 206 and R4 with 202, 204.",
+        "R3 includes 206, the newest element.",
+        "The qualifying tuple is R3,203,205,206."
       ]
     },
     "cs3003-2026-t2-endterm-an-q16": {
+      "model": "claude-sonnet-5-6",
+      "value": "holding(A)",
       "steps": [
-        "Identify the actions from their precondition sets. {holding(B), clear(C)} is for Stack(B,C), and {armEmpty, clear(B), on(B,D)} is for Unstack(B,D).",
-        "So ACTION-2 is Unstack(B,D). Its preconditions are pushed left to right, so on(B,D) is on top, then clear(B), then armEmpty.",
-        "ACTION-3 has the precondition holding(A), so it is Putdown(A), pushed to make armEmpty true. The planner reaches armEmpty only after the two goals above it are popped as true.",
-        "So clear(B) and on(B,D) must both hold in the current state. The answer is clear(B),on(B,D)."
+        "Read each precondition set on the stack to see which action it belongs to, then ask which goal was still false.",
+        "The sets show that ACTION-1 is Stack(B,C), ACTION-2 is Unstack(B,D) and ACTION-3 is Putdown(A).",
+        "Unstack(B,D) needs armEmpty, which is false because the arm is holding A.",
+        "The proposition is holding(A)."
       ]
     },
     "cs3003-2026-t2-endterm-an-q17": {
@@ -114,19 +128,23 @@
       ]
     },
     "cs3003-2026-t2-endterm-an-q18": {
+      "model": "claude-sonnet-5-6",
+      "value": "Unstack(A,B)",
       "steps": [
-        "An action can enter the next layer if all its preconditions are in Pk and no two of them are mutex. Test each operator this way.",
-        "Putdown(A) and Putdown(D) need only holding, which is present. Pickup(D) needs armEmpty, clear(D), onTable(D), all present with no mutex among them.",
-        "For Stack, Stack(A,B), Stack(A,D) and Stack(D,A) are fine. Stack(D,B) is blocked because clear(B) and holding(D) are mutex.",
-        "Unstack(A,B) is fine, but Unstack(B,C) is blocked because clear(B) and armEmpty are mutex. So the valid answers are Putdown(A), Putdown(D), Pickup(D), Stack(A,B), Stack(A,D), Stack(D,A), Unstack(A,B); any one is accepted."
+        "An action is applicable if all its preconditions are in Pk and no two of them are mutex.",
+        "For Unstack(A,B), the facts armEmpty, clear(A) and on(A,B) are all present and none of these pairs is mutex.",
+        "Unstack(B,C) fails because armEmpty and clear(B) are mutex.",
+        "One applicable action is Unstack(A,B); others include Pickup(D), Putdown(A) and Stack(A,D)."
       ]
     },
     "cs3003-2026-t2-endterm-an-q19": {
+      "model": "claude-sonnet-5-6",
+      "value": "onTable(A)",
       "steps": [
-        "New propositions are add effects of the applicable actions that are not already in Pk. So list the add effects first.",
-        "Applicable actions are Putdown(A), Putdown(D), Pickup(D), Stack(A,B), Stack(A,D), Stack(D,A) and Unstack(A,B).",
-        "Putdown(A) adds onTable(A), Stack(A,D) adds on(A,D) and Stack(D,A) adds on(D,A). None of these are in Pk.",
-        "The other add effects, such as armEmpty, onTable(D), holding(D), on(A,B), holding(A) and clear(B), are already in Pk. So the new ones are on(A,D), on(D,A), onTable(A), and any one is accepted."
+        "New propositions are add effects of applicable actions that are not already in Pk.",
+        "Putdown(A) is applicable because holding(A) is in Pk.",
+        "It adds onTable(A), which Pk does not contain.",
+        "One new proposition is onTable(A); on(A,D) and on(D,A) are also new."
       ]
     },
     "cs3003-2026-t2-endterm-an-q23": {
@@ -187,21 +205,35 @@
       ]
     },
     "cs3003-2026-t2-endterm-an-q8": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "(2^(k+1) − 1)/3",
       "steps": [
-        "Minimax backs up values from the leaves: a MAX node takes the larger value of its children and a MIN node takes the smaller. With k odd and MAX at the root, the last ply (the leaf level) is also a MAX move, so each bottom-level node takes the larger of its two leaves.",
-        "Check small cases. For k = 1 the leaves are 0 and 1, so the value is 1. For k = 3 there are 8 leaves 0 to 7: the bottom MAX nodes give 1, 3, 5, 7; the MIN nodes give 1 and 5; the root gives 5.",
-        "For k = 5 there are 32 leaves 0 to 31. Repeating the same pass gives bottom values 1, 3, ..., 31; then MIN gives 1, 5, 9, ..., 29; then MAX gives 5, 13, 21, 29; then MIN gives 5 and 21; and the root gives 21. The values 1, 5, 21 fit the pattern (2^(k+1) - 1)/3.",
-        "So for an odd k-ply tree the minimax value is (2^(k+1) - 1)/3. For example, k = 3 gives 5 and k = 5 gives 21."
+        "Work out small odd values of k and look for the pattern.",
+        "With leaves numbered from 0, k = 1 gives max(0, 1) = 1, k = 3 gives 5, and k = 5 gives 21.",
+        "Each increase of k by 2 multiplies the value by 4 and adds 1.",
+        "The minimax value is (2^(k+1) − 1)/3."
       ]
     },
     "cs3003-2026-t2-endterm-an-q20": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "2^(k^2+1) − 2 time steps",
       "steps": [
-        "The worst case is a start where the goal's bottom block sits at the bottom of a tower of all the other blocks, so every block above it must be removed before any goal stacking can begin. Each unstack needs the block below it to be clear, so these unstacks happen one after another.",
-        "With n = 2^(k^2) blocks, the n-1 blocks above the bottom block need n-1 sequential unstacks, one per time step. Putdowns of the removed blocks can share time steps with the next unstack, so no extra steps are needed, and the bottom block is clear after step n-1.",
-        "The goal tower then needs n-1 sequential stacks, each placing the next block on the one just placed. The first stack cannot happen before step n, and each later stack takes one step, so the last stack happens at step 2n-2. Pickups of the next block can overlap with the current stack, so the arms are never the bottleneck.",
-        "So the worst-case makespan is 2n-2 = 2^(k^2+1) - 2 (with n = 2^(k^2)), which is the answer, since the k^2 arms are more than enough for this schedule."
+        "Even with many arms, blocks can leave one tower or join one tower only one at a time.",
+        "With N = 2^(k^2) blocks, the worst start is a single tower with the goal's bottom block at its base and the other blocks in a bad order. Unstacking the N − 1 blocks above the base takes N − 1 sequential steps.",
+        "Building the goal tower then needs N − 1 sequential stacks. The other arms can do put downs and pick ups in parallel, so these add no extra time.",
+        "The worst case makespan is 2(N − 1) = 2^(k^2+1) − 2."
+      ]
+    },
+    "cs3003-2026-t2-endterm-an-q2": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "a",
+        "d"
+      ],
+      "steps": [
+        "This is a feedback item about printed graph sheets at the exam centre. It carries zero marks and does not test any course idea.",
+        "There is no academically correct choice. You should tick only what actually happened to you at your centre.",
+        "If the sheets came on time and you used them, the matching choices are that they were provided on time and that you used them."
       ]
     }
   }

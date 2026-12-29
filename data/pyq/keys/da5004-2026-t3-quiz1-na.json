@@ -119,11 +119,13 @@
       ]
     },
     "da5004-2026-t3-quiz1-na-q2": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "the,chat",
       "steps": [
-        "Compute the dot-product score e(t,i) = s_t transpose times h_i for every decoder step and encoder word, then apply softmax across the three encoder positions at each step to get the attention weights.",
-        "Scores: at t=1 (s1=[1,0]) the scores for the, cat, sleeps are 1, 2, 1; at t=2 (s2=[0,1]) they are 2, -1, 1; at t=3 (s3=[1,1]) they are 3, 1, 2.",
-        "The largest softmax weight is at t=2 for the encoder word 'the': exp(2)/(exp(2)+exp(-1)+exp(1)) is about 7.389/10.475 = 0.705, which beats about 0.576 at t=1 and about 0.665 at t=3. At t=2 the decoder outputs 'chat', so the pair is the encoder word 'the' with decoder word 'chat'."
+        "Take dot products of each decoder state with the three encoder states, then apply softmax in each row.",
+        "The scores are (1, 2, 1) for le, (2, -1, 1) for chat and (3, 1, 2) for dort.",
+        "The largest weights in the three rows are about 0.58, 0.71 and 0.67.",
+        "The highest is for encoder word the while decoding chat: the,chat."
       ]
     },
     "da5004-2026-t3-quiz1-na-q5": {
@@ -147,12 +149,13 @@
       ]
     },
     "da5004-2026-t3-quiz1-na-q3": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "cat,chat",
       "steps": [
-        "Attention weights come from a softmax over the dot-product scores s_t^T h_i, so the lowest weight is the one with the lowest raw score in its row, and the overall minimum weight occurs at the most negative score across all time steps.",
-        "Scores at t=1 (s1=[1,0]) are 1, 2, 1 for the, cat, sleeps. At t=2 (s2=[0,1]) they are 2, -1, 1 for the, cat, sleeps. At t=3 (s3=[1,1]) they are 3, 1, 2 for the, cat, sleeps.",
-        "The most negative score is -1 for the pair cat and step t=2, which gives weight exp(-1)/(exp(2)+exp(-1)+exp(1)) ≈ 0.035. This is smaller than every other weight, such as about 0.090 at t=3 for cat and about 0.21 at t=1 for the.",
-        "The encoder-decoder pair with the lowest attention weight is cat with chat (the decoder word at t=2), so the answer is cat,chat."
+        "Take dot products of each decoder state with the three encoder states, then apply softmax in each row.",
+        "The scores are (1, 2, 1) for le, (2, -1, 1) for chat and (3, 1, 2) for dort.",
+        "The score -1 in the chat row gives a weight of only about 0.035, far below all others.",
+        "The lowest is for encoder word cat while decoding chat: cat,chat."
       ]
     }
   }

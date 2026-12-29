@@ -163,11 +163,13 @@
       ]
     },
     "cs3003-2024-t1-quiz1-na-q36": {
+      "model": "claude-sonnet-5-6",
+      "value": "C,I,A,E,J,L,K,F,H,D,B,G",
       "steps": [
-        "PMX copies the segment at positions 5 to 8 from one parent, then fills the rest from the other parent. The mapping between the two segments removes duplicates.",
-        "The segments are H,A,C,K in P1 and J,L,K,F in P2. So the position-wise mapping is H-J, A-L, C-K, K-F.",
-        "Child 1 keeps H,A,C,K and fills the rest from P2 (E,A,D,C,...,G,I,H,B). A is already used, so it becomes L. C becomes K, which is also used, so it becomes F. H becomes J.",
-        "This gives E,L,D,F,H,A,C,K,G,I,J,B. The other child keeps J,L,K,F and fills from P1 with F to K to C, L to A and J to H, giving C,I,A,E,J,L,K,F,H,D,B,G. Either one is accepted."
+        "PMX copies the mapping segment from the other parent and repairs repeated cities using the position by position mapping of the two segments.",
+        "Positions 5 to 8 give the pairs H-J, A-L, C-K and K-F.",
+        "Putting J,L,K,F into P1, the outside F becomes C (through K), A after L becomes A in place of L, and the outside J becomes H.",
+        "One child is C,I,A,E,J,L,K,F,H,D,B,G, and the other valid child is E,L,D,F,H,A,C,K,G,I,J,B."
       ]
     },
     "cs3003-2024-t1-quiz1-na-q21": {

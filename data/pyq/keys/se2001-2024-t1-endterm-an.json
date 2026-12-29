@@ -105,11 +105,12 @@
       ]
     },
     "se2001-2024-t1-endterm-an-q406": {
+      "model": "claude-sonnet-5-6",
+      "value": "Hello",
       "steps": [
-        "Focus on ${line% *}. The % operator removes the shortest match of a pattern from the END of the value.",
-        "The pattern is a space followed by *, meaning a space and anything after it. line holds Hello World.",
-        "The matching part at the end is the space plus World, so it is removed.",
-        "The output is Hello. Using # instead of % would remove from the front."
+        "${line% *} removes the shortest ending of line that matches a space followed by anything.",
+        "The line read is Hello World.",
+        "Removing ' World' leaves the output Hello."
       ]
     },
     "se2001-2024-t1-endterm-an-q407": {

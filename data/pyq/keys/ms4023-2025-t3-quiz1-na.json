@@ -47,6 +47,97 @@
         "Player 1's payoffs: Top gives 8q + 1(1 - q) and Bottom gives 3q + 4(1 - q). So 1 + 7q = 4 - q, which gives q = 3/8.",
         "p - q = 1/2 - 3/8 = 1/8, so 1/(p - q) = 8."
       ]
+    },
+    "ms4023-2025-t3-quiz1-na-q97": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "Build each player's payoff table for bids 0, 1 and 2, giving half the surplus on a tie.",
+        "For bids 0, 1, 2 against the rival's 0, 1, 2, player 2 gets 2.5, 0, 0 from bidding 0 and 3, 3, 1.5 from bidding 2.",
+        "So bidding 0 is strictly dominated for player 2.",
+        "Player 1 has no bid that is strictly better than another against every rival bid, so the answer is Player 1."
+      ]
+    },
+    "ms4023-2025-t3-quiz1-na-q98": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "Remove strictly dominated bids one at a time and recheck the smaller game.",
+        "Player 2's bid 0 goes first, and then player 1's bid 0 is beaten by bid 2.",
+        "Player 2's bid 1 is then beaten by bid 2, and after that player 1's bid 1 is beaten by bid 2.",
+        "Only the pair (2, 2) survives."
+      ]
+    },
+    "ms4023-2025-t3-quiz1-na-q101": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "Check whether each player knows all earlier moves when choosing.",
+        "Player 2 sees that B was chosen, and player 1 sees that D was chosen.",
+        "So it is a game of perfect information."
+      ]
+    },
+    "ms4023-2025-t3-quiz1-na-q102": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "Terminal nodes are the points where the game ends.",
+        "The game ends after A, after C, after E and after F.",
+        "So there are 4 terminal nodes."
+      ]
+    },
+    "ms4023-2025-t3-quiz1-na-q103": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "Count the decision points, grouping together those a player cannot tell apart.",
+        "With perfect information each decision node is its own information set.",
+        "There are nodes for player 1 at the start, player 2, and player 1 again, so there are 3."
+      ]
+    },
+    "ms4023-2025-t3-quiz1-na-q104": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "A pure strategy states an action at every information set of the player.",
+        "Player 1 chooses A or B at the start and E or F later.",
+        "That gives 2 × 2 = 4 pure strategies; 2 is wrong because it ignores the later choice."
+      ]
+    },
+    "ms4023-2025-t3-quiz1-na-q105": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "Count the information sets and actions of player 2.",
+        "Player 2 has one decision with the actions C and D.",
+        "So player 2 has 2 pure strategies."
+      ]
+    },
+    "ms4023-2025-t3-quiz1-na-q106": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "Write the strategic form and look for cells where neither player gains by deviating.",
+        "Player 1 has AE, AF, BE and BF. Against C the best are BE and BF, and against D they are AE and AF.",
+        "The mutual best replies are (AE, D), (AF, D) and (BE, C).",
+        "So there are 3 pure strategy Nash equilibria."
+      ]
     }
   }
 }

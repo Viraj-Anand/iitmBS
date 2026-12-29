@@ -2,12 +2,13 @@
   "paperId": "cs3003-2025-t2-endterm-an",
   "questions": {
     "cs3003-2025-t2-endterm-an-q81": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "S,B,A,E,G",
       "steps": [
-        "A* orders nodes by f = g + h, where g is the cost so far from S and h is the Manhattan distance to G. Read the grid coordinates from the map to get h for each node, and add an edge cost for every move.",
-        "Expanding S gives B (g=4, f=13) and C (g=16, f=22). Expanding B then gives A (g=8, f=18), D (g=10, f=16) and a C entry with the same cost as before.",
-        "Expanding D (f=16) gives E with g=16, but A (f=18) is cheaper, so expanding A lowers E to g=12 with f=19. Expanding E (f=19) then gives G with g=20 and f=20.",
-        "G has the lowest f on the frontier (20, against 22 for C and F), so it is popped as the goal. The path is S to B to A to E to G, with cost 4+4+4+8=20. The other route through D and F costs 26, so it is not chosen."
+        "A* picks the node with the smallest sum of the path cost so far and the Manhattan distance to G.",
+        "B has sum 13, then D with 16, then A with 18, and A improves the cost of reaching E to 12.",
+        "E has sum 19 and gives G a total cost of 20, which is the lowest left.",
+        "The path is S,B,A,E,G."
       ]
     },
     "cs3003-2025-t2-endterm-an-q84": {
@@ -23,21 +24,23 @@
       ]
     },
     "cs3003-2025-t2-endterm-an-q82": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "S,B,A,E,G",
       "steps": [
-        "Branch-and-Bound expands partial paths in order of their total path cost from S (lowest first), and the cyclic-avoidance variant means a path is never extended to a node it already contains.",
-        "From S, the cheapest routes are S,B (cost 4), then S,B,A (8), then S,B,A,E (12). Every other partial path keeps a cost of 16 or more until the goal is reached.",
-        "Extending S,B,A,E to G gives S,B,A,E,G with cost 4+4+4+8 = 20. The other route to G through E, namely S,B,D,E,G, costs 4+6+6+8 = 24, and the route through F, S,B,D,F,G, costs 26, so none of the other paths to G is cheaper.",
-        "The answer is S,B,A,E,G."
+        "Branch-and-Bound extends the cheapest partial path by edge cost alone, so the first goal path it picks is the shortest.",
+        "Compare the sensible routes: S,B,D,E,G costs 24 and S,B,D,F,G costs 26.",
+        "The route through A and E costs 4 + 4 + 4 + 8 = 20.",
+        "The path is S,B,A,E,G."
       ]
     },
     "cs3003-2025-t2-endterm-an-q89": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "A,B,D,C,E",
       "steps": [
-        "In a branch and bound tree for TSP, each node's cost is a lower bound on every tour in its subtree, and a complete tour appears as a leaf whose cost is the tour's actual cost. So the optimal tour (cost 305) must lie in a subtree whose bound is at most 305.",
-        "Following the cost-305 nodes from the root gives AC included (b1) and then BD included (c1). Any tour under c1 must therefore contain AC and BD.",
-        "But both children of c1 have bounds above 305: d1 (CD included) is 382 and d2 (CD excluded) is 327. Their children are 378, 403, 500 and 516, so no subtree below c1 can contain a tour costing 305. The tree therefore does not contain a leaf that identifies the optimal tour.",
-        "The partial information (edges AC and BD) does not fix the full city sequence from A, so the tour cannot be determined from this tree. The answer is NIL."
+        "Node d5 excludes AC and includes BD and CD, and the rest of the tree shows how many cities there are.",
+        "The split on BC after AC, BD and not CD shows there are at least five cities, and five cities A to E make d5 one full tour.",
+        "B, D, C are already joined, and since A cannot touch C, E must go next to C and A next to B.",
+        "The tour from A is A,B,D,C,E (the reverse order is the same tour)."
       ]
     },
     "cs3003-2025-t2-endterm-an-q91": {
@@ -63,47 +66,52 @@
       ]
     },
     "cs3003-2025-t2-endterm-an-q92": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "A,B,E,I",
       "steps": [
-        "Alpha-Beta visits the tree left to right, and a branch can be cut off once its MIN or MAX bound makes the rest of it irrelevant to the root value.",
-        "Left branch: the first MIN node sees A = 56, so its beta becomes 56. Its MAX child then sees B = 63, which is at least 56, so the rest of that MAX node (C and D) is cut off. The root's alpha becomes 56.",
-        "Middle branch: the MIN node sees E = 49, which is at most the root's alpha of 56, so its remaining child (the subtree with F, G, H) is cut off.",
-        "Right branch: the MIN node sees I = 35, which is at most alpha 56, so the remaining subtree with J and K is cut off. The leaves actually inspected are A, B, E and I."
+        "Alpha-Beta goes left to right and cuts a branch as soon as it cannot affect the root.",
+        "A gives 56, and B at 63 is already at least 56, so C and D are cut.",
+        "The root now has at least 56, so E at 49 and I at 35 each cut off the rest of their branches.",
+        "The inspected leaves are A,B,E,I."
       ]
     },
     "cs3003-2025-t2-endterm-an-q80": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "S,C,F,G",
       "steps": [
-        "Best First Search expands the frontier node with the lowest heuristic value only, here the Manhattan distance to G, breaking ties alphabetically.",
-        "Estimate the grid positions from the figure with S at (0,0) and G at (8,0). The Manhattan heuristics are S=8, B=9, A=10, C=6, D=6, E=7, F=4, G=0.",
-        "Expand S (h=8): its neighbours B (9) and C (6) join the frontier, so C (6) is expanded next. C's neighbours D (6) and F (4) join, and B is already waiting.",
-        "The lowest frontier value is now F (4). Expanding F adds G (0), which is the lowest value in the frontier, so G is taken next and the goal is reached. The path is S, C, F, G."
+        "Best First Search always picks the open node with the smallest Manhattan distance to G and ignores edge costs.",
+        "From S, C (6) is closer than B (9), so C is expanded first.",
+        "C adds D (6) and F (4), and F is picked and reaches G.",
+        "The path is S,C,F,G."
       ]
     },
     "cs3003-2025-t2-endterm-an-q86": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "d5",
       "steps": [
-        "In branch and bound for TSP, each leaf that fixes a complete tour gives that tour's cost, and the optimal tour is the cheapest such complete tour. Branches that contradict each other (for example, containing BD and CD while excluding AC) cannot lead to any valid tour.",
-        "With four cities A, B, C, D there are only three possible tours: ABCD (uses AB, BC, CD, DA), ABDC (uses AB, BD, DC, CA) and ACBD (uses AC, CB, BD, DA). The leaf d5 (BD, CD, not AC, cost 366) is infeasible, because BD and CD force the tour ABDC, which needs AC.",
-        "The feasible complete tours in the tree are ABDC at d1 (cost 382), ACBD at e1 (edges AC, BC, BD, not CD, cost 378), and ABCD at c4 (not AC, not BD, cost 387). The e2 leaf (cost 403) is a longer alternative.",
-        "The cheapest complete tour is ACBD, reached at node e1 with cost 378, so the optimal tour is represented by e1."
+        "The search stops when the cheapest open node is already a complete tour.",
+        "After refining b2 and c3, and then c2, the cheapest open node left is the one costing 366.",
+        "No other unrefined node is cheaper, and the tree was not expanded below it.",
+        "So the optimal tour is node d5."
       ]
     },
     "cs3003-2025-t2-endterm-an-q93": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "A,B,E,I",
       "steps": [
-        "SSS* works like a best-first search: it always expands the OPEN entry with the highest bound h, and a leaf that is reached becomes SOLVED with bound min(h, leaf value). A MAX node needs only one solved child, while a MIN node needs all of its children solved.",
-        "Start with the root (MAX) at bound infinity. Its children are the three MIN nodes, and the first one (leftmost) is expanded. Its leaf A (56) is solved, so the bound is 56. The MIN node's next child, the MAX node Y1, then receives bound 56.",
-        "Expanding Y1 (MAX) gives B (63) and the MIN node Z1. The leaf B is solved with min(56, 63) = 56, which lets Y1 and then the MIN node above it be solved with bound 56, and the root is solved with 56.",
-        "The leaves solved in this process are A and B, which form the solution tree for the root value 56."
+        "SSS* first solves the first leaf under each root move and then follows the highest bound.",
+        "A, E and I are solved with 56, 49 and 35, so the branch next to A is opened with bound 56.",
+        "B is leftmost and is solved with 56, which solves that MAX node and removes C and D, and then the root.",
+        "The solved leaves are A,B,E,I."
       ]
     },
     "cs3003-2025-t2-endterm-an-q106": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "g,r,b",
       "steps": [
-        "Since all three regions are adjacent, every pair of regions must get different colours, so A, B and C need three distinct colours from their domains.",
-        "Try A=b. Then B must be r (since B cannot be b), and C cannot be b, so C must be r. But B and C would both be r, which breaks the constraint, so A=b leads to no solution.",
-        "Try A=g. Then B and C can take r and b in either order, and both assignments satisfy all constraints. Taking the first one found in domain order gives B=r and C=b, so the answer is g,r,b."
+        "All three regions touch each other, so they must all get different colours. Try A, B, C in order with backtracking.",
+        "A = b forces B = r, and then C has no colour left because r and b are both used.",
+        "So A = g, and B takes r first, leaving C = b. The solution is g,r,b."
       ]
     },
     "cs3003-2025-t2-endterm-an-q105": {
@@ -216,22 +224,23 @@
       ]
     },
     "cs3003-2025-t2-endterm-an-q94": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "S,B,A",
       "steps": [
-        "Start by expanding S. Its options are A on its own, or the AND pair B and C (the arc joins the B and C edges). Each edge costs 2, so the AND pair costs 2+20+2+10 = 34, which beats A at 2+35 = 37, so the best partial graph is {B, C}.",
-        "Both B and C are unsolved, so apply tie-breaker 2 and expand the unsolved AND branch with the higher cost, which is B (20) rather than C (10). B's children E (30) and F (10) are both primitive, so B becomes solved with cost 2+30+2+10 = 44. S via {B, C} now costs 58, while S via A still costs 37.",
-        "The cheapest partial solution is now A, with unsolved child set only A itself. Expand A; its children D (20) and E (30) are both primitive, so A becomes solved with cost 2+20+2+30 = 54, giving S via A a cost of 56.",
-        "The best solution graph is now S, A, D, E, which is fully solved, so AO* stops. C is never expanded, and primitive nodes are never expanded. The expansion order is S, B, A."
+        "AO* follows the cheapest marked option, expands a node on it and updates costs, adding 2 for each edge.",
+        "After expanding S, A costs 37 and the B and C option costs 34, so the costlier branch B is expanded and becomes 44.",
+        "The B and C option now costs 58, so A at 37 is chosen and expanded, becoming 54 and solved.",
+        "S is then solved at 56, so the expansion order is S,B,A."
       ]
     },
     "cs3003-2025-t2-endterm-an-q85": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "b1,c1,d2,b2",
       "steps": [
-        "Branch and bound refines the live node with the lowest cost value next, breaking ties with the reference number. Nodes that appear with children in the tree are the ones that were refined.",
-        "After a1 (305) is refined, its children are b1 (305) and b2 (342). b1 has the lower cost, so b1 is refined second.",
-        "b1's children are c1 (305) and c2 (350). c1 is the lowest live node, so it is refined third. Its children are d1 (382) and d2 (327).",
-        "d2 (327) is now the lowest live node, so it is refined fourth; its children are e1 (378) and e2 (403). The live nodes are then e1 378, d1 382, c2 350, b2 342 and e2 403, so b2 (342) is refined fifth.",
-        "The 2nd to 5th refined nodes are therefore b1, c1, d2 and b2."
+        "The algorithm always refines the open node with the lowest cost.",
+        "After a1, refine b1 (305) and then c1 (305), which adds d1 (382) and d2 (327).",
+        "d2 (327) is next, and after it the cheapest open node is b2 (342).",
+        "The second to fifth nodes are b1,c1,d2,b2."
       ]
     },
     "cs3003-2025-t2-endterm-an-q95": {
@@ -304,6 +313,18 @@
         "R1 (Windmill) joins A7 and A8 on the same item. WMEs 105 and 104 both have item N48, so (Windmill, 105, 104) is in the conflict set. Option c is correct.",
         "R2 (Generator) hangs directly off A8. Both 104 and 106 sit in A8, so (Generator, 104) and (Generator, 106) are both in the conflict set. Options d and e are correct.",
         "R6 (Liquid Fuel Rocket) and R8 (Solid Fuel Rocket) need a nozzle WME in A12, and R7 (Rocket) also hangs off A12. No WME has part nozzle, because 107 says CD-nozzle, so B4, B5 and R7 never fire. Options a, b and f are wrong. The conflict set therefore contains (Windmill, 105, 104), (Generator, 104) and (Generator, 106), which are options c, d and e."
+      ]
+    },
+    "cs3003-2025-t2-endterm-an-q79": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "a",
+        "d"
+      ],
+      "steps": [
+        "This is a declaration about exam material, not a subject question, so there is nothing to calculate.",
+        "The image only asks registered candidates to request the printed graph sheets.",
+        "The expected response is that the sheets were provided on time and were used; in a real exam you would pick what is true for you."
       ]
     }
   }

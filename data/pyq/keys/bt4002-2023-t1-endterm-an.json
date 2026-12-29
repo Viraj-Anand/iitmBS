@@ -426,12 +426,13 @@
       ]
     },
     "bt4002-2023-t1-endterm-an-q180": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "ATCGGTACAACTC",
       "steps": [
-        "Treat each 4-mer as an edge from its first 3 letters to its last 3 letters (a de Bruijn style graph). Assembling the sequence means finding a path that uses every edge exactly once, so each consecutive pair of k-mers must overlap by 3 letters.",
-        "Edges: ATC to TCG, TCG to CGG, CGG to GGT, GGT to GTA, GTA to TAC, TAC to ACA, ACA to CAA, CAA to AAC, AAC to ACT, ACT to CTC. Starting at ATC, this chain uses all 10 k-mers exactly once, so no k-mer is left out.",
-        "Chain the k-mers in that order: ATCG, TCGG, CGGT, GGTA, GTAC, TACA, ACAA, CAAC, AACT, ACTC. Each one shares its first 3 letters with the last 3 letters of the previous one.",
-        "Joining them gives a sequence of length 4 + 9 = 13, which is ATCGGTACAACTC."
+        "Join k-mers when the last three letters of one equal the first three letters of the next.",
+        "Only ATCG has a starting part that no other k-mer ends with, so the chain begins there.",
+        "The chain is ATCG, TCGG, CGGT, GGTA, GTAC, TACA, ACAA, CAAC, AACT, ACTC.",
+        "Adding one new letter at each step gives the sequence ATCGGTACAACTC."
       ]
     },
     "bt4002-2023-t1-endterm-an-q181": {

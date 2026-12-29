@@ -79,6 +79,81 @@
         "Step 6: R2 = 9 - 4 = 5. Step 7: 5 is not negative, so R2 stays 5.",
         "Step 8 stores 5 in M[2]. The value 13 would come only if the addition step had run."
       ]
+    },
+    "cs3005-2025-t3-quiz1-na-q117": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "Memory closer to the processor is faster and smaller.",
+        "Registers are inside the CPU, then comes cache, then RAM, then storage devices.",
+        "An SSD has no moving parts, so it is faster than a hard disk. Orders that put cache or RAM before registers are wrong.",
+        "The correct order is Registers, Cache, RAM, SSD, Hard Disk."
+      ]
+    },
+    "cs3005-2025-t3-quiz1-na-q119": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "C has a simple rule for deciding whether a number counts as true in a condition.",
+        "Only the value zero is treated as false. Every other value is treated as true, including negative numbers.",
+        "So claims that only positive values are true are wrong.",
+        "The correct statement is that 0 is false and any non-zero value is true."
+      ]
+    },
+    "cs3005-2025-t3-quiz1-na-q120": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "Divide repeatedly by 16 and read the remainders from last to first.",
+        "2748 = 10 × 256 + 11 × 16 + 12.",
+        "The digits 10, 11 and 12 are written A, B and C.",
+        "So 2748 is 0xABC."
+      ]
+    },
+    "cs3005-2025-t3-quiz1-na-q121": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "An n bit two's complement number covers -2^(n-1) to 2^(n-1) - 1.",
+        "7 bits cover only -64 to 63, which is too small.",
+        "8 bits cover -128 to 127, which includes -120 to 120.",
+        "The minimum is 8 bits."
+      ]
+    },
+    "cs3005-2025-t3-quiz1-na-q127": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "a",
+        "b",
+        "d"
+      ],
+      "steps": [
+        "The ALU is the part of the CPU that does arithmetic and logic on data.",
+        "Addition, subtraction, multiplication and division are arithmetic, and comparisons are logic.",
+        "Managing memory storage is not its job, and decoding instructions is done by the control unit.",
+        "The right choices are addition and subtraction, logical comparisons, and multiplication and division."
+      ]
+    },
+    "cs3005-2025-t3-quiz1-na-q128": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "a",
+        "b"
+      ],
+      "steps": [
+        "C stops evaluating a logical expression once the result is already known.",
+        "For &&, a false left side makes the whole result false, so the right side is skipped.",
+        "For ||, a true left side makes the whole result true, so the right side is skipped. In the other two cases the right side must still be checked.",
+        "The true statements are the && case with expr1 false and the || case with expr1 true."
+      ]
     }
   }
 }

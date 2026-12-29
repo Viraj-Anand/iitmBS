@@ -102,11 +102,15 @@
       ]
     },
     "ee4001-2026-t3-quiz2-na-q11": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "a"
+      ],
       "steps": [
-        "In RNN-T, the predictor (prediction network) is a recurrent network that behaves like a language model over the output symbols, so it only looks at what has already been emitted and never at future audio.",
-        "The predictor takes as input the previous non-blank output labels (the label history y1 to y(u-1)), and its output is combined with the encoder's acoustic output in the joint network.",
-        "So the blank is filled with the previous output labels (the history of non-blank tokens emitted so far). Options about future acoustic frames or the current audio input are wrong, since the predictor does not see the audio at all."
+        "Think about which input the RNN-T predictor network receives.",
+        "It reads only the labels already emitted, not the audio, much like a language model that conditions on previous tokens.",
+        "So the blank is: the previously emitted non-blank output labels.",
+        "The options only record how you answered, so pick that you answered it in the offline paper."
       ]
     },
     "ee4001-2026-t3-quiz2-na-q12": {
@@ -144,12 +148,26 @@
       ]
     },
     "ee4001-2026-t3-quiz2-na-q15": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "a"
+      ],
       "steps": [
-        "In an RNN-T lattice, a blank moves t to t+1 (one more frame), a symbol emission moves u to u+1 (one more target token), and the path must end at (T, U) = (3, 2) with the final move being a blank, so it uses exactly 3 blanks and 2 symbols in total.",
-        "Because the last action is the blank that reaches t = 3, the first 4 actions must contain exactly 2 blanks and 2 emissions, with A emitted before B. Choosing which 2 of the 4 positions hold the emissions gives C(4,2) = 6 alignments.",
-        "The six valid action sequences are: A B b b b; A b B b b; A b b B b; b A B b b; b A b B b; b b A B b, where b is a blank. Each one is a legal path from (0,0) to (3,2) and produces the output 'A B'.",
-        "So there are 6 valid alignments, and the answer is the list above; the alignment A b b B b, for example, emits A at frame 0 and B at frame 2 before the final blank."
+        "Each alignment is a lattice path where a blank moves one step in time and a symbol moves one step in the output.",
+        "With 3 blanks, A before B, and the last frame closed by a blank, there are C(4,2) = 6 paths, using ∅ for blank.",
+        "They are AB∅∅∅, A∅B∅∅, A∅∅B∅, ∅AB∅∅, ∅A∅B∅ and ∅∅AB∅.",
+        "The options only record how you answered, so pick that you answered it in the offline paper."
+      ]
+    },
+    "ee4001-2026-t3-quiz2-na-q2": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "This item is only an information page for the exam, not a question to be solved.",
+        "It carries no marks and only asks you to acknowledge the note shown above.",
+        "Choose the first option, which says it has been mentioned above."
       ]
     }
   }

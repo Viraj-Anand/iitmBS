@@ -285,6 +285,33 @@
         "The green point 3 (y = 1) sits on the dotted hyperplane that lies on the positive side of the decision boundary, which is the margin w^Tx = 1, so it is not inside the margin and is correctly classified.",
         "Therefore its slack is zero, and ξ3 = 0."
       ]
+    },
+    "cs2007-2024-t2-endterm-fn-q282": {
+      "model": "claude-sonnet-5-6",
+      "value": "3",
+      "steps": [
+        "Logistic loss is log(1 + e^(-z)) where z = (wᵀx)y, so it is smooth and always positive.",
+        "At z = 0 it equals ln 2, about 0.69, and it decays towards zero without touching it.",
+        "The curve with this shape is number 3."
+      ]
+    },
+    "cs2007-2024-t2-endterm-fn-q284": {
+      "model": "claude-sonnet-5-6",
+      "value": "4",
+      "steps": [
+        "Perceptron loss is max(0, -z) where z = (wᵀx)y.",
+        "It is zero for all z ≥ 0 and rises linearly for negative z, with its corner at the origin.",
+        "That is curve number 4."
+      ]
+    },
+    "cs2007-2024-t2-endterm-fn-q285": {
+      "model": "claude-sonnet-5-6",
+      "value": "1",
+      "steps": [
+        "Squared loss written in terms of the margin is (1 - z)², a parabola.",
+        "It is zero at z = 1 and grows on both sides.",
+        "That is curve number 1."
+      ]
     }
   }
 }

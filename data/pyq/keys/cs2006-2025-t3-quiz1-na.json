@@ -170,15 +170,11 @@
       ]
     },
     "cs2006-2025-t3-quiz1-na-q171": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "3",
-      "value": "4",
+      "value": "3",
       "steps": [
-        "Vue 2 makes arrays reactive by wrapping the mutation methods such as push, so calling one on a reactive array notifies Vue to update the view.",
-        "The instance mounts on #app with the three numbers 1, 2 and 3, so the template starts with three p elements.",
-        "The line app.data.numbers.push(4) adds 4 to the reactive array, and Vue queues a re-render that adds a fourth p element with the value 4 on the next update cycle.",
-        "Once that update runs, the rendered output has four p elements, so the answer is 4."
+        "In Vue 2 the data properties are reached on the instance itself (app.numbers) or through app.$data. There is no app.data property.",
+        "So app.data is undefined, and app.data.numbers.push(4) throws a TypeError before anything is added to the array.",
+        "The numbers array stays 1, 2, 3, so the page still shows three p elements and the answer is 3."
       ]
     },
     "cs2006-2025-t3-quiz1-na-q174": {

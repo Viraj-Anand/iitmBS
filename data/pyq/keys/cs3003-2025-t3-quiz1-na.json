@@ -26,91 +26,113 @@
       ]
     },
     "cs3003-2025-t3-quiz1-na-q122": {
+      "model": "claude-sonnet-5-6",
+      "value": "S,F,C,A",
       "steps": [
-        "Depth First Search treats OPEN as a stack: new neighbours go to the front in alphabetical order, and the front node is inspected next.",
-        "Inspect S: its neighbours F, H give OPEN = F, H. Inspect F: C is new (H and S are already seen), so OPEN = C, H.",
-        "Inspect C: only A is new, so OPEN = A, H. The next node is A.",
-        "The first 4 nodes inspected are S,F,C,A."
+        "Depth First Search keeps OPEN as a stack and puts new unseen neighbours at the front.",
+        "S adds F and H, then F adds only C.",
+        "C adds only A, which is inspected next.",
+        "The first four nodes are S,F,C,A."
       ]
     },
     "cs3003-2025-t3-quiz1-na-q123": {
+      "model": "claude-sonnet-5-6",
+      "value": "S,F,C,A,B,G",
       "steps": [
-        "Depth First Search puts new neighbours at the front of OPEN. Follow the front node each time and remember its parent.",
-        "S adds F, H. F adds C, then C adds A, then A adds B, D, E.",
-        "B is at the front. Its neighbours A and D are already seen, so only G is added, and G is inspected next.",
-        "Tracing the parents back from G gives B, A, C, F, S. So the path is S,F,C,A,B,G."
+        "Follow the depth first order and remember which node added each neighbour.",
+        "The search goes S, F, C, A and then A adds B, D and E.",
+        "B is inspected next and adds G, which passes the goal test.",
+        "The path is S,F,C,A,B,G."
       ]
     },
     "cs3003-2025-t3-quiz1-na-q124": {
+      "model": "claude-sonnet-5-6",
+      "value": "S,F,H,C",
       "steps": [
-        "Breadth First Search treats OPEN as a queue: new neighbours go to the end, and the front node is inspected next.",
-        "Inspect S: OPEN = F, H. Inspect F: C is new, so OPEN = H, C.",
-        "Inspect H: E is new (C and S are already seen), so OPEN = C, E. The next node is C.",
-        "The first 4 nodes inspected are S,F,H,C."
+        "Breadth First Search keeps OPEN as a queue and adds new neighbours at the back.",
+        "S adds F and H.",
+        "F then adds C and H adds E, so C comes before E.",
+        "The first four nodes are S,F,H,C."
       ]
     },
     "cs3003-2025-t3-quiz1-na-q125": {
+      "model": "claude-sonnet-5-6",
+      "value": "S,H,E,I,G",
       "steps": [
-        "Breadth First Search adds new neighbours at the end of OPEN. Note the parent of each node when it is first added.",
-        "S adds F, H. F adds C. H adds E. C adds A. E adds D and I. A adds B. D adds nothing new.",
-        "I is inspected before B, and it adds G. So the parent of G is I, the parent of I is E, the parent of E is H, and the parent of H is S.",
-        "The path is S,H,E,I,G, which has 4 edges, the fewest possible."
+        "Breadth First Search finds a path with the fewest edges, traced back through parent links.",
+        "H adds E, E adds D and I, and I is the node that later adds G.",
+        "Tracing back from G gives I, E, H and S.",
+        "The path is S,H,E,I,G."
       ]
     },
     "cs3003-2025-t3-quiz1-na-q126": {
+      "model": "claude-sonnet-5-6",
+      "value": "S,H,E,D",
       "steps": [
-        "Best First Search always inspects the node in OPEN with the smallest h(x). Use the MoveGen table and drop any neighbour already in OPEN or CLOSED. ",
-        "Inspect S: OPEN has F (14) and H (10), so H is next. H adds C (15) and E (6).",
-        "E is the smallest, so inspect E. It adds A (13), D (5) and I (7).",
-        "D with h = 5 is the smallest in OPEN, so the first 4 nodes inspected are S,H,E,D."
+        "Best First Search always inspects the open node with the smallest h value.",
+        "After S, H (10) beats F (14), and H adds C and E.",
+        "E (6) is next and adds A, D and I, where D has h = 5.",
+        "The first four nodes are S,H,E,D."
       ]
     },
     "cs3003-2025-t3-quiz1-na-q127": {
+      "model": "claude-sonnet-5-6",
+      "value": "S,H,E,D,B,G",
       "steps": [
-        "Best First Search always inspects the node in OPEN with the smallest h(x). Note the parent of each node when it is first added.",
-        "From S, H (10) beats F (14). H adds E (6), and E adds A (13), D (5) and I (7), so D is inspected.",
-        "D adds only B (6), since A and E are already seen. B (6) beats I (7), so B is inspected, and it adds G (0).",
-        "G is picked next. Tracing the parents gives the path S,H,E,D,B,G."
+        "Continue the best first order and keep the parent of each node.",
+        "D adds B with h = 6, which is now the smallest.",
+        "B adds G with h = 0, the goal.",
+        "The path is S,H,E,D,B,G."
       ]
     },
     "cs3003-2025-t3-quiz1-na-q128": {
+      "model": "claude-sonnet-5-6",
+      "value": "S,H,E,D",
       "steps": [
-        "Hill Climbing moves to the best neighbour only if its h is better (lower) than that of the current node. It keeps no OPEN list to come back to.",
-        "S (15) has neighbours F (14) and H (10), so move to H. H (10) has C (15), E (6) and S (15), so move to E.",
-        "E (6) has A (13), D (5), H (10) and I (7), so move to D, which is better than 6.",
-        "The nodes inspected are S,H,E,D. The search stops at D, because its neighbours A (13), B (6) and E (6) are all worse than 5."
+        "Hill Climbing moves to the best neighbour only if it is strictly better than the current node.",
+        "From S it moves to H (10), then to E (6), then to D (5).",
+        "The best neighbours of D have h = 6, which is worse than 5, so it stops there.",
+        "The nodes inspected are S,H,E,D."
       ]
     },
     "cs3003-2025-t3-quiz1-na-q129": {
+      "model": "claude-sonnet-5-6",
+      "value": "NIL",
       "steps": [
-        "Hill Climbing moves to the best neighbour only if its h is lower than the current h. Follow the moves and see whether the search reaches G or gets stuck.",
-        "S (15) goes to H (10), then to E (6), then to D (5), because each is the best neighbour and an improvement.",
-        "The neighbours of D are A (13), B (6) and E (6). None is lower than 5, so D is a local minimum and the search stops.",
-        "G is never reached, so the answer is NIL. Best First Search does reach G through B, because it keeps other nodes in OPEN."
+        "Hill Climbing never goes back, so it fails if it gets stuck before reaching the goal.",
+        "It climbs from S through H and E to D.",
+        "D has no neighbour with a smaller h value, so D is a local minimum and is not the goal.",
+        "No path is found, so the answer is NIL."
       ]
     },
     "cs3003-2025-t3-quiz1-na-q134": {
+      "model": "claude-sonnet-5-6",
+      "value": "A,B,E,D,C",
       "steps": [
-        "From the current city, always go to the closest city not yet visited. Start with row A of the distance matrix.",
-        "From A the distances are B 18, C 30, D 90, E 54, so go to B. From B the unvisited ones are C 48, D 84, E 36, so go to E.",
-        "From E the unvisited ones are C 72 and D 24, so go to D. Only C is left.",
-        "The tour is A,B,E,D,C, and it then returns to A."
+        "Nearest Neighbour always goes to the closest city not yet visited.",
+        "From A the closest is B (18), and from B the closest unvisited is E (36).",
+        "From E the closest is D (24), which leaves only C.",
+        "The tour is A,B,E,D,C."
       ]
     },
     "cs3003-2025-t3-quiz1-na-q135": {
+      "model": "claude-sonnet-5-6",
+      "value": "DE,120",
       "steps": [
-        "With A as base, merging two trips by edge XY saves d(A,X) + d(A,Y) - d(X,Y). The first merge uses the pair with the largest saving.",
-        "D and E are both far from A but close to each other: 90 + 54 - 24 = 120.",
-        "The other savings are smaller: CD = 30+90-60 = 60, BE = 18+54-36 = 36, BD = 18+90-84 = 24, CE = 30+54-72 = 12, BC = 18+30-48 = 0.",
-        "So the first new edge is DE with a saving of 120, entered as DE,120 (ED,120 is also accepted)."
+        "The savings of joining X and Y with base A is d(A,X) + d(A,Y) - d(X,Y).",
+        "Compute this for every pair among B, C, D and E.",
+        "The largest value belongs to D and E: 90 + 54 - 24 = 120.",
+        "The first edge added is DE with savings 120."
       ]
     },
     "cs3003-2025-t3-quiz1-na-q136": {
+      "model": "claude-sonnet-5-6",
+      "value": "A,B,E,D,C",
       "steps": [
-        "Compute the saving d(A,X) + d(A,Y) - d(X,Y) for every pair, then add edges from the largest saving down, as long as they join the ends of different trips.",
-        "The savings are DE = 120, CD = 60, BE = 36, BD = 24, CE = 12, BC = 0.",
-        "Add DE, then CD, which gives the chain C-D-E. Next BE joins B to the end E, giving C-D-E-B.",
-        "All cities are joined, so connect both ends to A. The tour is A,B,E,D,C, or in reverse A,C,D,E,B."
+        "Merge loops in decreasing order of savings, keeping every city with at most two tour edges and no early cycle.",
+        "The savings in order are DE 120, CD 60, BE 36, BD 24, CE 12 and BC 0.",
+        "Adding DE, then CD, then BE forms the chain B, E, D, C, and both ends join back to A.",
+        "The tour from A is A,B,E,D,C."
       ]
     },
     "cs3003-2025-t3-quiz1-na-q137": {

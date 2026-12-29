@@ -42,43 +42,53 @@
       ]
     },
     "cs3003-2023-t1-endterm-fn-q82": {
+      "model": "claude-sonnet-5-6",
+      "value": "S,A,C,G",
       "steps": [
-        "DFS keeps OPEN as a stack, so the newest children go to the front. Only nodes that are not already in OPEN or CLOSED are added, and each node remembers the parent that first added it.",
-        "Expand S: OPEN = A,B. Expand A: C and D are new (S is old), so OPEN = C,D,B. Expand C: A, B and S are already seen, so only G is new, with parent C.",
-        "G is now at the front of OPEN and passes the goal test. Tracing parents back gives G from C, C from A, A from S, so the DFS path is S,A,C,G.",
-        "BFS would instead reach G through B, because B is expanded before C. That is a different path, S,B,G."
+        "DFS takes the newest nodes first and adds only nodes that have not been seen before.",
+        "Expanding S gives A and B. Expanding A adds C and D in front of B.",
+        "Expanding C, the only new neighbour is G, which is picked next.",
+        "The path is S,A,C,G."
       ]
     },
     "cs3003-2023-t1-endterm-fn-q84": {
+      "model": "claude-sonnet-5-6",
+      "value": "b1,c1,d2,b2",
       "steps": [
-        "Branch and Bound always refines the unexpanded node with the lowest cost anywhere in the tree, not just below the current node. Keep a list of open nodes with their costs and use reference numbers for ties.",
-        "After a1, open nodes are b1 = 305 and b2 = 342, so b1 is refined. This adds c1 = 305 and c2 = 350, so c1 is next. That adds d1 = 382 and d2 = 327.",
-        "Now the open costs are d2 = 327, b2 = 342, c2 = 350, d1 = 382, so d2 is refined, giving e1 = 378 and e2 = 403. The cheapest open node is then b2 = 342.",
-        "The 2nd to 5th refined nodes are b1,c1,d2,b2. Note that the search jumps to the right side because e1 and e2 cost more than 342."
+        "Branch and bound always refines the unrefined node with the lowest cost.",
+        "After a1 it takes b1 and then c1, both at 305.",
+        "Next comes d2 at 327, and after that b2 at 342 is the cheapest open node.",
+        "The 2nd to 5th nodes are b1,c1,d2,b2."
       ]
     },
     "cs3003-2023-t1-endterm-fn-q85": {
+      "model": "claude-sonnet-5-6",
+      "value": "d5",
       "steps": [
-        "Branch and Bound stops when the cheapest open node is a complete tour. So compare the costs of the leaf nodes of the tree, since all internal nodes have been refined already.",
-        "The leaves are d1 = 382, e1 = 378, e2 = 403, d3 = 500, d4 = 516, d5 = 366, d6 = 382 and c4 = 387. The smallest is d5 with 366.",
-        "Check that d5 fixes a full tour: its path says no AC, use BD, use CD. D already has two edges (B and C), so A can connect only to B and E, and C must connect to E. That is a complete 5-city tour.",
-        "Every other leaf has a lower bound above 366, so none can give a cheaper tour. The optimal tour is node d5."
+        "The search ends when the cheapest open node is a complete tour.",
+        "List the leaves of the tree shown and compare their costs.",
+        "Compare the leaf costs and take the cheapest one.",
+        "The optimal tour is node d5."
       ]
     },
     "cs3003-2023-t1-endterm-fn-q87": {
+      "model": "claude-sonnet-5-6",
+      "value": "A,B,D,C,E",
       "steps": [
-        "First find the cheapest leaf of the tree, then read the edge decisions on the path from the root to it. The remaining edges are forced because every city has exactly two tour edges.",
-        "The cheapest leaf is d5 with cost 366. Its path from the root is: AC excluded, BD included, CD included.",
-        "D already has its two edges, B and C, so AD is not possible. AC is excluded, so A must connect to B and E. B now has D and A, so the last edge is C to E.",
-        "The tour is A-B-D-C-E-A, so the path representation is A,B,D,C,E. The reverse direction A,E,C,D,B is the same tour."
+        "Node d5 says which edges are in or out, and the remaining edges follow from the rules of a tour.",
+        "On the path to d5, AC is excluded while BD and CD are included, so BC is excluded as it would close a small loop.",
+        "With cities A to E, C must then use CE, and A must use both AB and AE.",
+        "Starting from A the tour is A,B,D,C,E."
       ]
     },
     "cs3003-2023-t1-endterm-fn-q88": {
+      "model": "claude-sonnet-5-6",
+      "value": "S,C,F,K,G",
       "steps": [
-        "A* picks the open node with the lowest f = g + h. Here every edge, even a diagonal, costs 15, and h is the Manhattan distance to G on a grid of 10 unit tiles.",
-        "From S: A has f = 15+50 = 65, B has 15+30 = 45, C has 15+40 = 55. B is expanded first but gives no better way to C, so C is expanded next with g = 15.",
-        "From C: D has 30+50 = 80, E has 30+40 = 70, F has 30+30 = 60. F is expanded and gives K with 45+20 = 65. A also has 65 and goes first by label, but it improves nothing. Then K is expanded.",
-        "K gives G with g = 60 and h = 0, so f = 60 is the lowest and G is picked. The path is S,C,F,K,G with cost 60."
+        "Run A* with 15 units per edge and Manhattan distance on the 10 unit grid as h.",
+        "From S the search moves through B and C, and then refines F, A and K before reaching G.",
+        "C comes from S, F from C, K from F and G from K, for a cost of 60.",
+        "The path is S,C,F,K,G."
       ]
     },
     "cs3003-2023-t1-endterm-fn-q90": {
@@ -98,35 +108,44 @@
       ]
     },
     "cs3003-2023-t1-endterm-fn-q92": {
+      "model": "claude-sonnet-5-6",
+      "value": "B,D",
       "steps": [
-        "Back up the minimax values from the leaves. The lowest squares are MAX nodes, the circles above them are MIN nodes, and the root is MAX.",
-        "The six lower MAX values are max(18,69) = 69, max(30,53) = 53, max(15,27) = 27, max(98,14) = 98, max(19,37) = 37 and max(61,68) = 68.",
-        "The MIN nodes get min(69,53) = 53, min(27,98) = 27 and min(37,68) = 37. So the root value is 53 and MAX moves to the left MIN node.",
-        "The best strategy keeps both MIN replies there with MAX's best leaf in each: B (69) and D (53). So the answer is B,D."
+        "Back up values through the MAX and MIN levels, then keep one choice for MAX and all replies for MIN.",
+        "The three MIN nodes are worth 53, 27 and 37, so MAX picks the first one.",
+        "Its two MAX children pick B (69) and D (53).",
+        "The horizon nodes are B,D."
       ]
     },
     "cs3003-2023-t1-endterm-fn-q93": {
+      "model": "claude-sonnet-5-6",
+      "value": "G,H,K,L",
       "steps": [
-        "Run left to right and carry alpha, the best value MAX already has at the root. A MIN node can be cut as soon as its value is <= alpha.",
-        "Left MIN node: max(A,B) = 69 and max(C,D) = max(30,53) = 53, so it returns 53. No leaf is cut here, and alpha at the root becomes 53.",
-        "Middle MIN node: its first child gives max(15,27) = 27, which is <= 53, so G and H are skipped. Right MIN node: its first child gives max(19,37) = 37, also <= 53, so K and L are skipped.",
-        "The pruned horizon nodes are G,H,K,L."
+        "Run Alpha-Beta from left to right and cut whenever alpha is at least beta.",
+        "The first MIN node evaluates all of A to D and gives alpha 53.",
+        "The second MIN node drops to 27 after E and F, which cuts G and H.",
+        "The third MIN node drops to 37 after I and J, which cuts K and L.",
+        "The pruned nodes are G,H,K,L."
       ]
     },
     "cs3003-2023-t1-endterm-fn-q94": {
+      "model": "claude-sonnet-5-6",
+      "value": "E,98",
       "steps": [
-        "The root value equals the largest of the three MIN values, now 53, 27 and 37. For one change to give 98, some MIN node must have its other branch already at 98 or more.",
-        "Lower MAX nodes from left to right are 69, 53, 27, 98, 37, 68. Only the middle MIN node has a branch worth 98 (from G). Its other branch is max(E,F) = max(15,27) = 27.",
-        "Raise E or F to 98. Then that branch is 98 and the middle MIN node becomes min(98,98) = 98, which beats 53 and 37 at the root.",
-        "Any smaller value would make the MIN node less than 98, so 98 is the smallest possible. Valid answers are E,98 or F,98."
+        "The root takes the largest of the three MIN values, so one MIN node has to become 98.",
+        "A MIN node is 98 only if both MAX nodes under it are at least 98.",
+        "The second MIN node already has G = 98 on one side, so raising E or F to 98 is enough.",
+        "Taking the leftmost of the two, the answer is E,98."
       ]
     },
     "cs3003-2023-t1-endterm-fn-q95": {
+      "model": "claude-sonnet-5-6",
+      "value": "S,C,B",
       "steps": [
-        "AO* follows the currently cheapest option from S. An OR choice costs child + edge, and an AND choice costs the sum of all its children and edges. Each edge is 2 units.",
-        "Expand S. Option A costs 38+2 = 40. Option B AND C costs (12+2)+(20+2) = 36, so the AND option is marked. Its costlier branch is C (20 against 12), so C is expanded second.",
-        "C has the single child F, so its revised cost is 10+2 = 12. The AND option now costs 14+14 = 28 and stays the best, but B and C are tied at 12.",
-        "If C's estimate is lowered to 12, the label tie-break picks B, giving S,C,B. If C keeps its earlier higher value of 20, the search continues below C and expands F, giving S,C,F. Note: the official key is S,C,F (S,C,F,B is also accepted), which differs from the strict tie-break result S,C,B."
+        "AO* follows the cheapest marked option from S, adding 2 per edge, and in an AND branch expands the costlier unsolved child first.",
+        "After expanding S, going through A costs 40 and the B and C pair costs 36, so C with estimate 20 is expanded next.",
+        "C drops to 12 and the pair to 28, so the search stays on the pair, where B and C now tie at 12.",
+        "B comes first alphabetically, so the first three nodes are S,C,B."
       ]
     },
     "cs3003-2023-t1-endterm-fn-q98": {
@@ -186,19 +205,23 @@
       ]
     },
     "cs3003-2023-t1-endterm-fn-q105": {
+      "model": "claude-sonnet-5-6",
+      "value": "Y3,L5,L4,T3",
       "steps": [
-        "Start with junction 4, since it is a T and every T has arrows along its bar. Also classify the rest: 1 is a Y, and 2, 3, 5, 6 are L junctions.",
-        "With its stem pointing down, the T bar has arrows from right to left. So the arrows go 5 to 4 and 4 to 3. At junction 3 an arrow comes in, so 3 can only be L4 or L5.",
-        "Take 3 as L4, so the arrow continues 3 to 2. On the right side the arrow goes 6 to 5. Then edge 1-2 is + if 2 is L5, and edge 1-6 is + if 6 is L6.",
-        "Junction 1 then has two + edges, so it must be Y3 with all three +. Edge 1-4 is + so the T is T3. All other choices fail at junction 1, so junctions 1,2,3,4 are Y3,L5,L4,T3."
+        "Treat each junction as a variable over its allowed labels and each line as one label that both its ends must agree on.",
+        "Junction 4 is a T, junction 1 is a fork (Y) and the other four corners are L shaped.",
+        "The T bar fixes the arrows along the top, and only a convex stem lets all the L corners agree.",
+        "The junction labels are Y3,L5,L4,T3."
       ]
     },
     "cs3003-2023-t1-endterm-fn-q106": {
+      "model": "claude-sonnet-5-6",
+      "value": "NIL",
       "steps": [
-        "Classify the junctions first. 2, 3 and 5 have two edges, so they are L. 1 and 4 have three edges within less than 180 degrees, so they are W, with the edge to 5 in the middle.",
-        "In W1, W2 and W3 the middle edge is always + or -, never an arrow. So both edges 1-5 and 4-5 must be labelled + or -.",
-        "Junction 5 is an L formed by exactly these two edges. Every L junction from L1 to L6 has at least one arrow edge.",
-        "So junction 5 cannot be labelled, whatever the other junctions are. The drawing is inconsistent and the answer is NIL."
+        "Treat each junction as a variable over its allowed labels and each line as one label that both its ends must agree on.",
+        "Junctions 1 and 4 are arrow (W) junctions joined by a base line, while 2, 3 and 5 are L junctions.",
+        "Checking all the choices, the lines cannot all get the same label from both ends.",
+        "The drawing is inconsistent, so the answer is NIL."
       ]
     }
   }

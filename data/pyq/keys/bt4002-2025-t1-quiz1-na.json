@@ -211,12 +211,12 @@
       ]
     },
     "bt4002-2025-t1-quiz1-na-q23": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "Ile-Asp-Pro-Asn",
       "steps": [
-        "Translation reads the mRNA in three-base codons, and the mRNA is complementary to the DNA template. Read the given strand as the template (3' to 5'), so the mRNA runs 5' to 3' as the reverse complement.",
-        "The complement of ATTGATCCTAAC is TAACTAGGATTG. Reversing it gives the mRNA GTTAGGATCAAT.",
-        "Split GTTAGGATCAAT into codons: GTT, AGG, ATC, AAT. In the chart these are Val, Arg, Ile and Asn, with no stop codon in the sequence.",
-        "The translated peptide is Val-Arg-Ile-Asn."
+        "Treat the given DNA as the coding strand: the mRNA is the same sequence with U in place of T, read three bases at a time.",
+        "The mRNA is AUUGAUCCUAAC, which splits into the codons AUU, GAU, CCU and AAC.",
+        "From the chart these codons give the protein Ile-Asp-Pro-Asn."
       ]
     },
     "bt4002-2025-t1-quiz1-na-q15": {

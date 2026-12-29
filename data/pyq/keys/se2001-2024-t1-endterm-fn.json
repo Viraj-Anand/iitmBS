@@ -81,11 +81,13 @@
       ]
     },
     "se2001-2024-t1-endterm-fn-q302": {
+      "model": "claude-sonnet-5-6",
+      "value": "World",
       "steps": [
-        "Focus on ${line#* }. The # operator removes the shortest match of a pattern from the START of the value.",
-        "The pattern is * followed by a space, meaning anything up to and including a space. line holds Hello World.",
-        "The matching part at the start is Hello plus the space, so it is removed.",
-        "The output is World. Using % with a space and * would remove from the end and leave Hello."
+        "${line#pattern} removes the shortest match of the pattern from the start of the value.",
+        "The pattern * followed by a space matches the first word and the space after it.",
+        "Removing \"Hello \" from Hello World leaves the rest.",
+        "So the output is World."
       ]
     },
     "se2001-2024-t1-endterm-fn-q303": {

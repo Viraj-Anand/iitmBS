@@ -13,11 +13,12 @@
       ]
     },
     "se2001-2023-t2-quiz1-na-q250": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "abcdabcd",
       "steps": [
-        "The option -n 4 makes read return after reading at most 4 characters from its input, rather than waiting for a full line. The input comes from <(echo abcdef), so read takes its characters from the string abcdef.",
-        "The first 4 characters are abcd, so the variable line is set to abcd. The second read-free line does not change it, and the echo command then expands $line$line by placing the value twice side by side.",
-        "The output is abcdabcd."
+        "The -n option tells read to stop after a fixed number of characters.",
+        "The process substitution feeds abcdef to read, and -n 4 stores only abcd in line.",
+        "echo $line$line prints the variable twice with no space, so the output is abcdabcd."
       ]
     },
     "se2001-2023-t2-quiz1-na-q243": {

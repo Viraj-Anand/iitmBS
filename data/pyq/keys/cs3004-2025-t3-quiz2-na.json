@@ -77,6 +77,58 @@
         "Convolution gives [[3, -1], [5, 1]], ReLU gives [[3, 0], [5, 1]], and the average is 9/4 = 2.25. So y_hat = 2.25.",
         "L = (2.25 - 0.25)^2 = 2^2 = 4."
       ]
+    },
+    "cs3004-2025-t3-quiz2-na-q77": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "a",
+        "b"
+      ],
+      "steps": [
+        "A convolution layer's parameter count depends on filter size, input depth and number of filters.",
+        "Each filter spans the full input depth, so depth changes the count, and each filter gives one output channel.",
+        "Stride and padding change only the output's spatial size, not the number of weights.",
+        "So the statements about input depth and number of filters are true."
+      ]
+    },
+    "cs3004-2025-t3-quiz2-na-q78": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "c",
+        "d"
+      ],
+      "steps": [
+        "An adaptive optimizer keeps a separate scale for each parameter, based on its past gradients.",
+        "Adagrad divides by the accumulated squared gradients, and RMSProp by their moving average.",
+        "SGD and Nesterov use one global learning rate, even though Nesterov uses momentum.",
+        "The answers are Adagrad and RMSProp."
+      ]
+    },
+    "cs3004-2025-t3-quiz2-na-q79": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "a",
+        "b",
+        "c"
+      ],
+      "steps": [
+        "Overfitting is reduced by regularisation or by having more varied data.",
+        "Data augmentation adds variety, dropout randomly removes units and L2 penalises large weights.",
+        "Changing SGD to Adam changes how training optimises, not how much the model is regularised.",
+        "So data augmentation, dropout and L2 regularisation are correct."
+      ]
+    },
+    "cs3004-2025-t3-quiz2-na-q80": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "b"
+      ],
+      "steps": [
+        "Adam keeps moving averages of gradients and squared gradients that start at zero.",
+        "Early in training these averages are therefore biased towards zero.",
+        "Dividing by 1 - β^t fixes this; it is not meant to raise momentum or keep the learning rate constant.",
+        "Bias correction fixes the underestimated first and second moments at the start."
+      ]
     }
   }
 }

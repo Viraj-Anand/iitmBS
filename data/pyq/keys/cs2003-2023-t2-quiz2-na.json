@@ -98,11 +98,13 @@
       ]
     },
     "cs2003-2023-t2-quiz2-na-q109": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "Hello Admin",
       "steps": [
-        "The URL path /user/admin matches the route '/user/<name>', so the function hello_user runs with name set to the string 'admin'. The query string ?guest=appdev1 is not a route variable and is not used by this function.",
-        "Since name equals 'admin', the if-branch runs and returns redirect(url_for('hello_admin')). url_for('hello_admin') builds the URL /admin, and the guest parameter is not passed along because hello_admin takes no arguments.",
-        "The browser follows the redirect to http://localhost:5000/admin, where hello_admin returns the text 'Hello Admin'. So the final output shown is Hello Admin."
+        "Match the URL path to a route; anything after the ? is a query string and does not choose the route.",
+        "The path /user/admin runs hello_user with name equal to admin. The query guest=appdev1 is never read.",
+        "Since name is admin, it redirects to url_for('hello_admin'), which is /admin.",
+        "The browser follows the redirect and shows Hello Admin."
       ]
     },
     "cs2003-2023-t2-quiz2-na-q108": {

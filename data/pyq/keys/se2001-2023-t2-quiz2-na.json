@@ -91,11 +91,13 @@
       ]
     },
     "se2001-2023-t2-quiz2-na-q230": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "/var",
       "steps": [
-        "The command cd - switches to the previous working directory, and each use swaps the current and previous directories, so repeated use toggles between the two.",
-        "After cd /var, the current directory is /var and the previous one is /home/pinky. The first cd - moves to /home/pinky, the second moves back to /var, and so on.",
-        "The loop runs 10 times, which is an even number, so the final switch returns to the starting directory, /var. The final pwd therefore prints /var."
+        "cd - swaps between the current directory and the previous one.",
+        "You start in /var with /home/pinky as the previous directory, so each call flips between the two.",
+        "After an even number of flips (10) you are back where you started.",
+        "So pwd prints /var."
       ]
     },
     "se2001-2023-t2-quiz2-na-q232": {

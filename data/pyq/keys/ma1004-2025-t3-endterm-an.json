@@ -160,6 +160,53 @@
         "Using the table, E(X) = 1(1/2 - theta) + 2(1/3 + theta) + 3(1/6) = 5/3 + theta. The sample mean is (1+2+2+3+2)/5 = 2, so the method of moments estimate gives 5/3 + theta = 2, i.e. theta = 1/3, which lies in [0, 1/2]. The maximum likelihood estimate (theta = 7/24) also lies in that range and gives a mean of about 1.96.",
         "Even without relying on the estimate, theta is restricted to 0 to 1/2, so E(X) = 5/3 + theta ranges from 5/3 (about 1.67) to 13/6 (about 2.17). Both values are above 1.5. So the average of 1.5 or more is met, and the requirement is satisfied (option a)."
       ]
+    },
+    "ma1004-2025-t3-endterm-an-q2": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "This item is only a reference sheet of formulas and values, so there is nothing to calculate.",
+        "The sheet lists standard results such as distribution formulas and useful values that you can use in later questions.",
+        "Choose \"Useful Data has been mentioned above\"; the other line is only a note that the attachment is not evaluated."
+      ]
+    },
+    "ma1004-2025-t3-endterm-an-q7": {
+      "model": "claude-sonnet-5-6",
+      "value": "2",
+      "steps": [
+        "Use E(X²) as the sum of x² times the probability of x.",
+        "E(X²) = 0·θ + 1·2θ + 4·(1 − 3θ) = 4 − 10θ.",
+        "So blank B is option 2."
+      ]
+    },
+    "ma1004-2025-t3-endterm-an-q8": {
+      "model": "claude-sonnet-5-6",
+      "value": "6",
+      "steps": [
+        "Use E(X) as the sum of x times the probability of x.",
+        "E(X) = 0·θ + 1·2θ + 2·(1 − 3θ) = 2 − 4θ.",
+        "So blank C is option 6."
+      ]
+    },
+    "ma1004-2025-t3-endterm-an-q9": {
+      "model": "claude-sonnet-5-6",
+      "value": "8",
+      "steps": [
+        "Put E(X²) and E(X) into the expression for E(T).",
+        "E(T) = (4 − 10θ − 5(2 − 4θ) + 16)/10 = (10 + 10θ)/10.",
+        "This equals θ + 1, so blank D is option 8."
+      ]
+    },
+    "ma1004-2025-t3-endterm-an-q10": {
+      "model": "claude-sonnet-5-6",
+      "value": "10",
+      "steps": [
+        "First find E(T) and compare it with θ to name the kind of estimator.",
+        "E(X) = 2 − 4θ and E(X²) = 4 − 10θ, so E(T) = (4 − 10θ − 10 + 20θ + 16)/10 = θ + 1.",
+        "E(T) is not equal to θ, so blank E is biased, which is option 10."
+      ]
     }
   }
 }

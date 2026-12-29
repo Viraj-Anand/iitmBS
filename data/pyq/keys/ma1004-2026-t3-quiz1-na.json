@@ -167,6 +167,60 @@
         "Here the variance is 100 x 0.8 x 0.2 = 16, so sigma is the square root of 16, which is 4. The mean mu = 100 x 0.8 = 80 is a different blank (E), so it does not affect F.",
         "The value 4 is option (18), so F corresponds to option 18."
       ]
+    },
+    "ma1004-2026-t3-quiz1-na-q16": {
+      "model": "claude-sonnet-5-6",
+      "value": "12",
+      "steps": [
+        "Each Xᵢ records only whether one passenger shows up, so it takes the values 0 or 1.",
+        "It equals 1 with probability 0.8.",
+        "So Xᵢ follows Bernoulli(0.8), which is option 12."
+      ]
+    },
+    "ma1004-2026-t3-quiz1-na-q17": {
+      "model": "claude-sonnet-5-6",
+      "value": "2",
+      "steps": [
+        "N is the total number who show up, which is the sum of the 100 indicator variables.",
+        "A sum of independent Bernoulli variables with the same p is binomial.",
+        "So N follows Binom(100, 0.8), which is option 2."
+      ]
+    },
+    "ma1004-2026-t3-quiz1-na-q18": {
+      "model": "claude-sonnet-5-6",
+      "value": "5",
+      "steps": [
+        "Think about when a passenger has to be bumped from a 90-seat aircraft.",
+        "Bumping happens only if more than 90 people show up, which means at least 91.",
+        "So blank C is P(N ≥ 91), which is option 5."
+      ]
+    },
+    "ma1004-2026-t3-quiz1-na-q19": {
+      "model": "claude-sonnet-5-6",
+      "value": "7",
+      "steps": [
+        "Recall the form of Chebyshev's inequality.",
+        "It says the chance of being at least k standard deviations from the mean is at most one over k squared.",
+        "So blank D is 1/k², which is option 7."
+      ]
+    },
+    "ma1004-2026-t3-quiz1-na-q20": {
+      "model": "claude-sonnet-5-6",
+      "value": "14",
+      "steps": [
+        "N is binomial with n = 100 and p = 0.8.",
+        "The mean of a binomial variable is n times p.",
+        "So μ = 80, which is option 14."
+      ]
+    },
+    "ma1004-2026-t3-quiz1-na-q22": {
+      "model": "claude-sonnet-5-6",
+      "value": "10",
+      "steps": [
+        "We want to express the event N ≥ 91 in the form N − μ ≥ kσ.",
+        "That event is N ≥ μ + kσ, so we choose k such that this threshold equals 91.",
+        "So blank G is μ + kσ, which is option 10."
+      ]
     }
   }
 }

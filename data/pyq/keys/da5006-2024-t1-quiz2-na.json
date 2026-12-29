@@ -92,12 +92,12 @@
       ]
     },
     "da5006-2024-t1-quiz2-na-q171": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "not equal",
       "steps": [
-        "A distance metric must be symmetric, meaning the distance from P to Q equals the distance from Q to P. The blank should describe whether KL(P||Q) has this property.",
-        "KL divergence is asymmetric in general: KL(P||Q) = sum of P(x) log(P(x)/Q(x)) swaps its terms when the roles of P and Q are exchanged, so the two values differ.",
-        "Check with P = (0.5, 0.5) and Q = (0.9, 0.1). KL(P||Q) is about 0.511, while KL(Q||P) is about 0.368, so the two are not equal.",
-        "So KL(P||Q) is not equal to KL(Q||P), which breaks the symmetry requirement and means KL divergence is not a distance metric."
+        "A distance metric must be symmetric.",
+        "Swapping P and Q changes which distribution weights the log ratio.",
+        "So KL(P||Q) is in general not equal to KL(Q||P)."
       ]
     },
     "da5006-2024-t1-quiz2-na-q172": {

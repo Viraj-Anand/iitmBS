@@ -39,11 +39,13 @@
       ]
     },
     "se2001-2024-t3-quiz1-na-q148": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "https",
       "steps": [
-        "The cut command with -d: and -f1 keeps only the text before the first colon on each line, so it is useful to check what that text is for each line.",
-        "Every line starts with https followed by a colon, so cut outputs https once per line. The three lines therefore give three copies of https.",
-        "sort puts the three identical lines together and uniq reduces them to a single https, so tail -1 prints the final line, which is https."
+        "cut with : as the delimiter and -f1 keeps only the text before the first colon on each line.",
+        "All three lines begin with https, so the later http URLs on the same lines are cut away.",
+        "sort and uniq leave the single line https, which tail -1 prints.",
+        "So the output is https."
       ]
     },
     "se2001-2024-t3-quiz1-na-q141": {

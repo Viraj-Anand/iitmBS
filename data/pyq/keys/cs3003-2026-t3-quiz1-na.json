@@ -2,11 +2,12 @@
   "paperId": "cs3003-2026-t3-quiz1-na",
   "questions": {
     "cs3003-2026-t3-quiz1-na-q21": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "Hill Climbing",
       "steps": [
-        "Pure exploitation means always choosing the option that currently looks best, with no exploration of alternatives.",
-        "In search and decision-making, the algorithm that always picks the locally best-looking choice is the one that does this, while methods like epsilon-greedy or random restarts mix in exploration.",
-        "So the answer is the greedy algorithm (greedy best-first or greedy choice), which always takes the apparently best option."
+        "Pure exploitation means always following the heuristic and never trying anything that looks worse.",
+        "Hill Climbing moves only to the best neighbour that improves the current state and keeps no other options.",
+        "The answer is Hill Climbing."
       ]
     },
     "cs3003-2026-t3-quiz1-na-q18": {
@@ -33,19 +34,22 @@
       ]
     },
     "cs3003-2026-t3-quiz1-na-q15": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "I,D,L,E,B,A,C,K,H,J,F,G",
       "steps": [
-        "In adjacency representation, the entry under each city gives the city that comes just before it in the tour. So to build the path, start at a city and find the city whose entry is the current city.",
-        "Reading A1 as A..L with entries B,E,A,I,L,J,F,K,G,H,C,D, the predecessors are A←B, B←E, C←A, D←I, E←L, F←J, G←F, H←K, I←G, J←H, K←C, L←D. This matches the given start I,D, since the city after I is D (its entry is I).",
-        "Continuing: after D comes L (entry D), after L comes E, after E comes B, after B comes A, after A comes C, after C comes K, after K comes H, after H comes J, after J comes F, after F comes G, and G leads back to I (entry G). This gives the 12 distinct cities I,D,L,E,B,A,C,K,H,J,F,G."
+        "Use the given start I,D to work out how to read the adjacency list.",
+        "The hints I,D and A,L show that the entry under a city names the city visited just before it.",
+        "So after each city, pick the city whose entry is that city.",
+        "P1 is I,D,L,E,B,A,C,K,H,J,F,G."
       ]
     },
     "cs3003-2026-t3-quiz1-na-q22": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "Random Walk",
       "steps": [
-        "Pure exploration means moving through the search space without using any information to favour promising regions, so the search never exploits what it has already learned.",
-        "An algorithm that picks its next state at random, with no guidance from heuristic values or past progress, fits this description. Greedy or hill-climbing methods do not, because they always move toward the best-looking neighbour.",
-        "A random walk is therefore the answer: it explores the space purely by random moves."
+        "Pure exploration means moving without using the heuristic at all.",
+        "A random walk picks any neighbour at random, whether it is better or worse.",
+        "The answer is Random Walk."
       ]
     },
     "cs3003-2026-t3-quiz1-na-q20": {
@@ -57,29 +61,32 @@
       ]
     },
     "cs3003-2026-t3-quiz1-na-q16": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "A,L,I,K,J,D,E,H,C,F,G,B",
       "steps": [
-        "In this adjacency representation, the i-th entry is the city that comes just before the i-th city (A to L in order). So for each city X, the city after X is found by reading off the entry for the city that X points to. Reading the list as predecessors, the tour can be rebuilt by following successors.",
-        "For A2 the list maps A to B, B to G, C to H, D to J, E to D, F to C, G to F, H to E, I to L, J to K, K to I, L to A. Taking the successor of each city gives A to L, L to I, I to K, K to J, J to D, D to E, E to H, H to C, C to F, F to G, G to B, B to A.",
-        "Starting from A and following these successors gives the path A, L, I, K, J, D, E, H, C, F, G, B, which begins with A,L as the hint requires and contains all 12 cities once each."
+        "Read A2 the same way as the given start A,L suggests.",
+        "The hints I,D and A,L show that the entry under a city names the city visited just before it.",
+        "So after each city, pick the city whose entry is that city.",
+        "P2 is A,L,I,K,J,D,E,H,C,F,G,B."
       ]
     },
     "cs3003-2026-t3-quiz1-na-q4": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "BOY,JOY,TOP",
       "steps": [
-        "Two words are adjacent when they have the same length and differ in exactly one position, so TOY's neighbours are the words that match it in two of the three letter positions.",
-        "Compare TOY with each word in the set. BOT, COB, COP and COT each differ from TOY in two positions, so they are not adjacent.",
-        "BOY differs only in the first letter, JOY differs only in the first letter, and TOP differs only in the last letter, so all three are adjacent to TOY. The matrix row for TOY confirms these three entries.",
-        "Listing the adjacent words in alphabetical order gives BOY, JOY, TOP."
+        "Adjacent words differ in exactly one position.",
+        "Compared with TOY, the words BOY, JOY and TOP each differ in one letter.",
+        "In alphabetical order the answer is BOY,JOY,TOP."
       ]
     },
     "cs3003-2026-t3-quiz1-na-q11": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "BOT,BOY,TOY,TOP",
       "steps": [
-        "Depth-First Search keeps a stack of OPEN states: the first alphabetical neighbour is expanded first, and its own neighbours are pushed on top, with RemoveSeen dropping any word already in OPEN or CLOSED.",
-        "Adjacency (differ in exactly one position): BOT is next to BOY and COT; BOY is next to BOT, JOY and TOY; JOY is next to BOY and TOY; TOY is next to BOY, JOY and TOP; TOP is next to COP, COT and TOY.",
-        "From BOT, the alphabetically first neighbour BOY is expanded, giving JOY and TOY on top of COT. JOY is expanded next; its only new neighbour TOY is already in OPEN, so nothing new is added.",
-        "TOY is expanded next and its new neighbour TOP is pushed on top. TOP is picked up and passes the goal test, so the path is BOT, BOY, TOY, TOP."
+        "Depth-First Search expands the newest words first and skips words already seen.",
+        "Words are adjacent if they differ in one letter: BOT: BOY,COT; BOY: BOT,JOY,TOY; TOY: BOY,JOY,TOP.",
+        "It inspects BOT, BOY, JOY, TOY and TOP, and TOY keeps BOY as its parent.",
+        "The path is BOT,BOY,TOY,TOP."
       ]
     },
     "cs3003-2026-t3-quiz1-na-q5": {
@@ -100,21 +107,23 @@
       ]
     },
     "cs3003-2026-t3-quiz1-na-q10": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "BOT,BOY,TOY,TOP",
       "steps": [
-        "Breadth-First Search expands states level by level from a FIFO queue, so the path found is the one whose parent was enqueued first at each level. Adjacency here means the two words differ in exactly one position.",
-        "From BOT, MoveGen gives BOY and COT, so OPEN becomes [BOY, COT]. Expanding BOY adds JOY and TOY (BOT is already seen), giving [COT, JOY, TOY].",
-        "Expanding COT adds COB and COP, giving [JOY, TOY, COB, COP]. Expanding JOY adds nothing new, and expanding TOY adds TOP with TOY as its parent, giving [COB, COP, TOP].",
-        "COP also neighbours TOP, but RemoveSeen drops it because TOP is already in OPEN with parent TOY. When TOP is picked up it is the goal, so the path is BOT, BOY, TOY, TOP."
+        "Breadth-First Search finds a path with the fewest word changes.",
+        "Words are adjacent if they differ in one letter: BOT: BOY,COT; BOY: BOT,JOY,TOY; TOY: BOY,JOY,TOP.",
+        "TOP is reached from TOY, which was first reached from BOY.",
+        "The path is BOT,BOY,TOY,TOP."
       ]
     },
     "cs3003-2026-t3-quiz1-na-q12": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "BOT,BOY,TOY,TOP",
       "steps": [
-        "Best-First Search always picks the OPEN state with the highest heuristic value, here the word distance to TOP (the count of letters shared with TOP), since a larger count means a more similar word. The goal is found when a state is picked from OPEN and passes the goal test.",
-        "From BOT (distance 2 to TOP), MoveGen gives BOY (distance 1) and COT (distance 2), so OPEN holds BOY and COT. COT has the higher value, so it is picked next and expanded.",
-        "Expanding COT gives BOT (already closed), COB (distance 1) and COP (distance 2). OPEN now holds BOY, COB and COP, and COP has the highest value, so it is picked and expanded.",
-        "Expanding COP gives COB (already in OPEN, so dropped) and TOP (distance 3). TOP is now the highest-valued state in OPEN, so it is picked and passes the goal test, giving the path BOT, COT, COP, TOP."
+        "Best-First Search picks the open word that is most similar to TOP, breaking ties alphabetically.",
+        "Words are adjacent if they differ in one letter: BOT: BOY,COT; BOY: BOT,JOY,TOY; TOY: BOY,JOY,TOP.",
+        "From BOT it picks BOY, and then TOY, which shares two letters with TOP.",
+        "The path is BOT,BOY,TOY,TOP."
       ]
     },
     "cs3003-2026-t3-quiz1-na-q8": {
@@ -142,12 +151,12 @@
       ]
     },
     "cs3003-2026-t3-quiz1-na-q13": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "NIL",
       "steps": [
-        "Hill climbing repeatedly moves from the current word to its best adjacent word, where a higher word distance to the goal TOP means a better word, and ties go to the alphabetically earlier word.",
-        "From BOT the adjacent words are BOY and COT. Each shares only one letter with TOP (the O), so both have distance 1. The alphabetically first, BOY, is chosen.",
-        "From BOY the adjacent words are BOT, JOY and TOY. TOY shares two letters with TOP (T and O), so it has distance 2 and beats BOT and JOY (distance 1 each), and it is chosen.",
-        "From TOY the adjacent word TOP is the goal, with distance 3, so the search stops. The path is BOT, BOY, TOY, TOP."
+        "Hill Climbing moves only if a neighbour is strictly more similar to TOP.",
+        "BOT shares one letter with TOP, and both neighbours BOY and COT also share only one.",
+        "There is no better neighbour, so the answer is NIL."
       ]
     },
     "cs3003-2026-t3-quiz1-na-q7": {
@@ -184,11 +193,25 @@
       ]
     },
     "cs3003-2026-t3-quiz1-na-q17": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "I,D,L,K,J,A,E,H,C,F,G,B",
       "steps": [
-        "Cycle crossover works position by position: start at the first position of P1, look up its city in P2, then go to the position of that city in P1, and repeat until the cycle closes. Copy the cycle's cities from P1 into the child and fill the remaining positions from P2.",
-        "Reading the adjacency lists as neighbour pairs gives the tours A-B-E-L-D-I-G-F-J-H-K-C-A (for A1) and A-B-G-F-C-H-E-D-J-K-I-L-A (for A2). Starting from I and from A in the directions the question specifies gives P1 = I,D,L,E,B,A,C,K,H,J,F,G and P2 = A,L,I,K,J,D,E,H,C,F,G,B.",
-        "The cycle starting at position 1 covers positions 1, 2, 3 and 6, holding cities I, D, L and A. Taking these from P1 and the other positions from P2 gives the child I,D,L,K,J,A,E,H,C,F,G,B, which contains each of the 12 cities exactly once. The other child, from the opposite choice, is A,L,I,E,B,D,C,K,H,J,F,G."
+        "Cycle crossover keeps one cycle of positions from one parent and fills the rest from the other.",
+        "Starting at position 1, the cycle between P1 and P2 covers positions 1, 2, 3 and 6.",
+        "Take those positions from P1 and all other positions from P2.",
+        "One child is I,D,L,K,J,A,E,H,C,F,G,B."
+      ]
+    },
+    "cs3003-2026-t3-quiz1-na-q2": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "a",
+        "d"
+      ],
+      "steps": [
+        "This is a feedback item about printed graph sheets at the exam centre. It carries zero marks and does not test any course idea.",
+        "There is no academically correct choice. You should tick only what actually happened to you at your centre.",
+        "If the sheets came on time and you used them, the matching choices are that they were provided on time and that you used them."
       ]
     }
   }

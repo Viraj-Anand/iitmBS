@@ -26,35 +26,43 @@
       ]
     },
     "cs3003-2023-t2-endterm-an-q49": {
+      "model": "claude-sonnet-5-6",
+      "value": "S,A,C,G",
       "steps": [
-        "DFS adds new neighbours at the front of OPEN in alphabetical order, and nodes already in OPEN or CLOSED are not added again. Edge costs do not matter here.",
-        "S adds A, B, D. A is expanded first. Its neighbours are B, C, S, but B is already in OPEN, so only C is new and goes to the front.",
-        "C adds E and G. E is tried first and adds F. The neighbours of F (D, E, G) are all seen already, so F is a dead end and the next node in OPEN is G.",
-        "G still has C as its parent, so the path is S,A,C,G."
+        "Depth first search goes deeper along the first neighbour in alphabetical order, skipping nodes already seen.",
+        "From S it takes A, which adds C.",
+        "C adds E and G, and G is reached after E and F are explored, still with C as its parent.",
+        "The path is S,A,C,G."
       ]
     },
     "cs3003-2023-t2-endterm-an-q50": {
+      "model": "claude-sonnet-5-6",
+      "value": "S,D,F,G",
       "steps": [
-        "Best First Search picks the open node with the smallest h and ignores edge costs. Here h is the Manhattan distance to G with tiles of size 10.",
-        "From the grid: h(A) = 50+40 = 90, h(B) = 50+20 = 70, h(D) = 60+0 = 60. So D is chosen after S.",
-        "D adds F with h = 30+20 = 50, since B is already in OPEN. F is the lowest, so it is expanded and adds E with h = 30 and G with h = 0.",
-        "G is picked next, so the path is S,D,F,G. Its cost is 180, which is high because the algorithm never looks at edge costs."
+        "Best first search picks the open node with the smallest Manhattan distance to G, ignoring edge costs.",
+        "From S it picks D (60), which adds F (50).",
+        "F is picked next and adds G, which has distance 0.",
+        "The path is S,D,F,G."
       ]
     },
     "cs3003-2023-t2-endterm-an-q51": {
+      "model": "claude-sonnet-5-6",
+      "value": "S,B,E,G",
       "steps": [
-        "A* picks the open node with the lowest f = g + h. Take g from the edge labels and h as the Manhattan distance to G with tiles of size 10.",
-        "From S: f(A) = 50+90 = 140, f(B) = 40+70 = 110, f(D) = 60+60 = 120. B is expanded and gives E with f = 90+30 = 120. The paths to A and D through B are not cheaper.",
-        "D and E tie at 120, and D goes first by label. It gives F with f = 120+50 = 170. Then E is expanded and gives G with g = 90+40 = 130, so f = 130.",
-        "G (130) is lower than A (140), so A* stops with S,B,E,G. The route through A costs only 100, but h(A) = 90 overestimates its true cost of 50, so A is never expanded."
+        "A* picks the open node with the smallest g + h, with h the Manhattan distance to G.",
+        "After S it refines B and D, then E, which is reached from B with cost 90.",
+        "E opens G with f = 130, which beats A at f = 140, so A* stops there even though h overestimates here.",
+        "The path is S,B,E,G."
       ]
     },
     "cs3003-2023-t2-endterm-an-q52": {
+      "model": "claude-sonnet-5-6",
+      "value": "S,A,C,G",
       "steps": [
-        "Branch-and-Bound always extends the cheapest partial path, using only the actual cost g with no heuristic. It stops when the cheapest path reaches G.",
-        "From S: SB = 40, SA = 50, SD = 60. Extending SB gives SBA = 70, SBD = 80, SBE = 90. Extending SA gives SAC = 70 and SAB = 80.",
-        "SAC (70) is extended soon and gives SACG = 70+30 = 100. Partial paths below 100, such as SBE = 90, are still extended, but SBEG costs 130.",
-        "No other partial path can reach G for less than 100, so the path found is S,A,C,G with cost 100."
+        "Branch and bound extends the cheapest partial path by edge cost alone, without any heuristic.",
+        "It keeps going until the cheapest partial path ends at G.",
+        "Compare the route through A and C with the routes through B, D and E by adding their edge costs.",
+        "The cheapest route costs 100, so the path is S,A,C,G."
       ]
     },
     "cs3003-2023-t2-endterm-an-q53": {
@@ -66,27 +74,32 @@
       ]
     },
     "cs3003-2023-t2-endterm-an-q54": {
+      "model": "claude-sonnet-5-6",
+      "value": "b1,c2,b2,c3",
       "steps": [
-        "At each step, refine the open node with the lowest cost in the whole tree. For equal costs use the reference number order.",
-        "After a1, the open nodes are b1 = 375 and b2 = 414, so refine b1. This adds c1 = 418 and c2 = 410.",
-        "Now the open costs are c1 = 418, c2 = 410 and b2 = 414, so refine c2, which adds d3 = 434 and d4 = 468. Next is b2 = 414, which adds c3 = 414 and c4 = 452.",
-        "c3 = 414 is now the lowest (c1 has 418), so it is the 5th node. The answer is b1,c2,b2,c3."
+        "Branch and Bound always refines the unrefined node with the lowest cost next.",
+        "After a1 the open nodes are b1 (375) and b2 (414), so b1 comes first and gives c1 (418) and c2 (410).",
+        "Then c2 (410) is cheaper than b2 (414), and its children d3 and d4 cost 434 and 468.",
+        "Next b2 (414) is refined, followed by its child c3 (414), so the order is b1,c2,b2,c3."
       ]
     },
     "cs3003-2023-t2-endterm-an-q55": {
+      "model": "claude-sonnet-5-6",
+      "value": "d3,434",
       "steps": [
-        "The search ends when the lowest-cost open node is a complete tour. So compare the costs of all the leaves in the tree.",
-        "The leaves are d1 = 456, d2 = 548, d3 = 434, d4 = 468, e1 = 436, e2 = 472, d6 = 572 and c4 = 452. The smallest is d3 with 434.",
-        "Check that d3 is a full tour: BD in, CD out, AB in. B is full with D and A. D cannot join A (it would close a small loop) or C, so it joins E, and the rest is forced as A-C and C-E.",
-        "All other leaves are at least 436, so none can be better. The answer is d3,434."
+        "The search ends when the cheapest open node is already a complete tour.",
+        "After c3, d5, c1 are refined, the cheapest remaining node is d3 with cost 434.",
+        "With 5 cities, d3 (BD, AB, not CD) forces AC, CE and DE, so it is a complete tour and the answer is d3,434."
       ]
     },
     "cs3003-2023-t2-endterm-an-q57": {
+      "model": "claude-sonnet-5-6",
+      "value": "A,B,D,E,C",
       "steps": [
-        "Find the cheapest leaf of the tree and read the edge decisions on its path from the root. Then complete the tour using the rule that every city has exactly two edges.",
-        "The cheapest leaf is d3 with cost 434 (e1 is close with 436). Its path says BD included, CD excluded, AB included.",
-        "B is now full with A and D. D cannot go to C (excluded) or to A (it would close the loop A-B-D), so D goes to E. The remaining edges are E-C and C-A.",
-        "The tour is A-B-D-E-C-A, so the answer is A,B,D,E,C. The reverse A,C,E,D,B is the same tour."
+        "Collect the included and excluded edges on the path to the optimal node, then fill in the forced edges.",
+        "The path to d3 includes BD and AB and excludes CD, so B is full and C must use AC and CE.",
+        "A now has AB and AC, so D must take DE as its second edge.",
+        "Starting from A the tour is A,B,D,E,C."
       ]
     },
     "cs3003-2023-t2-endterm-an-q58": {
@@ -106,27 +119,33 @@
       ]
     },
     "cs3003-2023-t2-endterm-an-q60": {
+      "model": "claude-sonnet-5-6",
+      "value": "F,G",
       "steps": [
-        "Carry alpha (best for MAX) and beta (best for MIN) from left to right. A MAX node can be cut when its value is >= beta from the MIN node above it.",
-        "The left circle is min(24,34) = 24, so alpha = 24 at the root. In the right circle C = 26, which is above 24, so there is no cut yet and beta = 26.",
-        "The inner square first evaluates the circle with D and E, which gives min(52,54) = 52. So the inner square is worth at least 52, which is >= beta = 26.",
-        "MIN will prefer C = 26 anyway, so the other circle of the inner square is skipped. The pruned nodes are F,G."
+        "Track alpha and beta and cut a branch when alpha is at least beta.",
+        "The left branch gives alpha = 24, then C gives the right MIN node beta = 26.",
+        "The first child of the lower MAX node evaluates D and E and returns 52, which is at least 26.",
+        "The other child is cut off, so F,G are pruned."
       ]
     },
     "cs3003-2023-t2-endterm-an-q61": {
+      "model": "claude-sonnet-5-6",
+      "value": "A,C,D,E",
       "steps": [
-        "SSS* keeps nodes in a priority queue by h and always takes the highest. At the start it includes all children of a MAX node but only the first child of each MIN node.",
-        "The initial leaves are A and C. They are solved as A = 24 and C = 26. C is higher, so its sibling, the inner square, is added with bound 26.",
-        "The inner square is MAX, so the first leaves of both its circles, D and F, are added with bound 26. D is leftmost and is solved as min(26,52) = 26. Then its sibling E is solved as min(26,54) = 26.",
-        "That circle is solved with 26, so the inner square and then the right circle are solved with 26, and F and G are dropped. The solved leaves are A,C,D,E."
+        "SSS* always processes the live node with the highest merit, breaking ties by depth and then left to right.",
+        "A is solved with 24 first, and then the right branch, still at infinity, solves C with 26.",
+        "Under merit 26, D and E are solved and they solve the lower MAX node, so F and G are purged.",
+        "The right branch finishes at 26 before B is looked at, so the solved leaves are A,C,D,E."
       ]
     },
     "cs3003-2023-t2-endterm-an-q62": {
+      "model": "claude-sonnet-5-6",
+      "value": "S,C,A",
       "steps": [
-        "AO* expands along the currently cheapest option and then revises the costs upward. An AND option costs the sum of all its children plus their edges, and each edge is 10 units here.",
-        "Expand S. Option A costs 50+10 = 60. Option B AND C costs (10+10)+(20+10) = 50, so it is marked. The costlier branch is C, so C is expanded second.",
-        "C has the single child F, so its cost becomes 55+10 = 65. The AND option now costs (10+10)+(65+10) = 95, which is more than 60.",
-        "The marker moves to option A, so A is expanded third. The answer is S,C,A."
+        "AO* expands along the currently marked cheapest option and then updates costs upward, adding 10 per edge.",
+        "At S the AND pair B,C costs 50 and the single child A costs 60, so the pair is marked and C (the costlier branch) is expanded.",
+        "C becomes 65, which raises the pair to 95, so the mark moves to A.",
+        "The first three expanded nodes are S,C,A."
       ]
     },
     "cs3003-2023-t2-endterm-an-q65": {
@@ -194,11 +213,13 @@
       ]
     },
     "cs3003-2023-t2-endterm-an-q73": {
+      "model": "claude-sonnet-5-6",
+      "value": "NIL",
       "steps": [
-        "Junctions 5 and 6 are T junctions, with bars along the sides of the big triangle. The arrows on a T bar have a fixed direction once you know where the stem is, so start there.",
-        "In the T figures, if the stem points down, the bar arrows go from right to left. Rotating this for junction 5 gives arrows 3 to 5 to 2. For junction 6 it gives 4 to 6 to 3.",
-        "Junction 3 is a W with side edges 3-5 and 3-6. Only W1 has arrows on its sides. Rotated so that the tip is on top, W1 needs an arrow leaving along the right side (3 to 6) and one entering along the left side (5 to 3).",
-        "The T junctions force exactly the opposite directions, so junction 3 has no valid label. The drawing is inconsistent and the answer is NIL."
+        "Propagate the junction constraints and see whether every edge can get one label at both ends.",
+        "Junction 3 and junction 1 are arrow junctions sharing edge 3-1, and points 5 and 6 are T junctions.",
+        "Each T fixes its bar as one-way arrows, and these cannot be matched with the labels allowed at junctions 2, 3 and 4.",
+        "No consistent labelling exists, so the answer is NIL."
       ]
     }
   }

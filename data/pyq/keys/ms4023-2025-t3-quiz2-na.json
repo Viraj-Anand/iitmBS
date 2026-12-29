@@ -18,35 +18,43 @@
       ]
     },
     "ms4023-2025-t3-quiz2-na-q324": {
+      "model": "claude-sonnet-5-6",
+      "value": "b",
       "steps": [
-        "Read each man's row as his ranking of the women: a prefers C, B, D, A; b prefers B, A, C, D; c prefers B, D, A, C; d prefers C, A, D, B. Each woman keeps the best proposer according to her own column.",
-        "Round 1: a and d propose to C, and b and c propose to B. C ranks d third and a fourth, so she keeps d; B ranks c first and b fourth, so she keeps c.",
-        "Round 2: the rejected men try their second choices, so a proposes to B and b proposes to A. B still prefers c and rejects a, while A has no other offer and holds b.",
-        "Round 3: a proposes to D, who is free and accepts, and the process stops. A is matched with b."
+        "Men propose in order of their preference, and each woman keeps the best proposal so far (1 is best).",
+        "a proposes to C and b to B, then c proposes to B and replaces b, and d replaces a at C.",
+        "a is then refused by B, b goes to A, and a goes to D, where everyone is now held.",
+        "So A is matched with b (lowercase)."
       ]
     },
     "ms4023-2025-t3-quiz2-na-q325": {
+      "model": "claude-sonnet-5-6",
+      "value": "c",
       "steps": [
-        "Read each man's row as his ranking of the women: a prefers C, B, D, A; b prefers B, A, C, D; c prefers B, D, A, C; d prefers C, A, D, B. Each woman keeps the best proposer according to her own column.",
-        "Round 1: both b and c propose to B. In B's column c has rank 1 and b has rank 4, so she keeps c.",
-        "Round 2: a, rejected by C, proposes to B. B ranks a second, below c, so she rejects a.",
-        "B already holds her first choice, so no later offer can change this. B is matched with c."
+        "Men propose in order of their preference, and each woman keeps the best proposal so far (1 is best).",
+        "a proposes to C and b to B, then c proposes to B and replaces b, and d replaces a at C.",
+        "a is then refused by B, b goes to A, and a goes to D, where everyone is now held.",
+        "So B is matched with c (lowercase)."
       ]
     },
     "ms4023-2025-t3-quiz2-na-q326": {
+      "model": "claude-sonnet-5-6",
+      "value": "d",
       "steps": [
-        "Read each man's row as his ranking of the women: a prefers C, B, D, A; b prefers B, A, C, D; c prefers B, D, A, C; d prefers C, A, D, B. Each woman keeps the best proposer according to her own column.",
-        "Round 1: both a and d propose to C. In C's column d has rank 3 and a has rank 4, so she keeps d and rejects a.",
-        "Later, a goes to B and then to D, while b goes to B and then to A. Nobody else proposes to C, although she would have preferred c or b.",
-        "So C stays with d till the end. C is matched with d."
+        "Men propose in order of their preference, and each woman keeps the best proposal so far (1 is best).",
+        "a proposes to C and b to B, then c proposes to B and replaces b, and d replaces a at C.",
+        "a is then refused by B, b goes to A, and a goes to D, where everyone is now held.",
+        "So C is matched with d (lowercase)."
       ]
     },
     "ms4023-2025-t3-quiz2-na-q327": {
+      "model": "claude-sonnet-5-6",
+      "value": "a",
       "steps": [
-        "Read each man's row as his ranking of the women: a prefers C, B, D, A; b prefers B, A, C, D; c prefers B, D, A, C; d prefers C, A, D, B. Each woman keeps the best proposer according to her own column.",
-        "Round 1: a and d propose to C, and b and c propose to B. C ranks d third and a fourth, so she keeps d; B ranks c first and b fourth, so she keeps c.",
-        "Round 2: b proposes to A and is held. a proposes to B, but B prefers c, so a is rejected again.",
-        "Round 3: a proposes to his third choice, D, who has no other offer and accepts. D is matched with a."
+        "Men propose in order of their preference, and each woman keeps the best proposal so far (1 is best).",
+        "a proposes to C and b to B, then c proposes to B and replaces b, and d replaces a at C.",
+        "a is then refused by B, b goes to A, and a goes to D, where everyone is now held.",
+        "So D is matched with a (lowercase)."
       ]
     },
     "ms4023-2025-t3-quiz2-na-q328": {

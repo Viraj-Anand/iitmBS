@@ -547,6 +547,25 @@
         "The weighted sum is 0.4(5) + 0.6(3) + 0.8(-1) + (-0.2)(2) = 2 + 1.8 - 0.8 - 0.4 = 2.6. Adding the bias 0.4 gives a pre-activation of 3.0.",
         "Softplus(3) = ln(1 + e^3) = ln(1 + 20.0855) = ln(21.0855), which is approximately 3.0486."
       ]
+    },
+    "da5006-2025-t2-endterm-fn-q187": {
+      "model": "claude-sonnet-5-6",
+      "value": "0.54",
+      "steps": [
+        "Use the reparameterization trick: z = μ + σ × ε, element by element.",
+        "For element 1, μ = 0.4, σ = 0.2 and ε = 0.7, so σ × ε = 0.14.",
+        "Element 1 of z is 0.4 + 0.14 = 0.54."
+      ]
+    },
+    "da5006-2025-t2-endterm-fn-q206": {
+      "model": "claude-sonnet-5-6",
+      "value": "2",
+      "steps": [
+        "BLIP uses a different start token for each of its text branches.",
+        "The unimodal text encoder starts with [CLS] and the decoder starts with [Decode].",
+        "The image-grounded text encoder, which feeds the matching head, starts with [Encode].",
+        "In the figure that input is number 2."
+      ]
     }
   }
 }

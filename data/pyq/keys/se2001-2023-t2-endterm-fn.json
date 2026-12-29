@@ -126,11 +126,12 @@
       ]
     },
     "se2001-2023-t2-endterm-fn-q232": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": ".tar",
       "steps": [
-        "In bash, a variable set to an empty string expands to nothing, so tarball_name=\"$2\" with no second argument gives tarball_name an empty value.",
-        "The tar line builds its filename as \"$tarball_name.tar\". With the variable empty, this becomes just \".tar\", and tar -cvf uses that as the archive name, while \"$directory\" is still the input to archive.",
-        "So the output tar file name is .tar (a file named with only the extension, no base name)."
+        "The script builds the file name by adding .tar to the second argument.",
+        "If the second argument is empty, tarball_name is an empty string.",
+        "\"$tarball_name.tar\" then expands to just .tar."
       ]
     },
     "se2001-2023-t2-endterm-fn-q221": {

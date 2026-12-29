@@ -18,11 +18,13 @@
       ]
     },
     "da5004-2026-t2-endterm-an-q7": {
+      "model": "claude-sonnet-5-6",
+      "value": "l,i,on",
       "steps": [
-        "The Viterbi method finds the best score for each prefix of the word, adding log-probabilities. The best path is the one with the highest (least negative) total.",
-        "Best score up to l: -0.5. Up to li: the maximum of li = -2.0 and l + i = -1.0, so -1.0.",
-        "Up to lio: the maximum of lio = -3.0 and l + io = -0.5 - 2.5 = -3.0, so -3.0. The token o alone is not in the vocabulary.",
-        "Up to lion: whole word lion = -6.0, best lio + n = -3.0 - 1.5 = -4.5, best li + on = -1.0 - 3.0 = -4.0. The highest is -4.0, so tracing back gives l,i,on."
+        "Viterbi keeps, at each character position, the split with the highest total log-probability.",
+        "Best scores are l = -0.5, li = -1.0 (l,i) and lio = -3.0 (either l,io or lio).",
+        "For the full word: l,i,on = -4.0, l,io,n = -4.5, lio,n = -4.5, li,on = -5.0, lion = -6.0.",
+        "The most likely tokenization is l,i,on."
       ]
     },
     "da5004-2026-t2-endterm-an-q8": {

@@ -216,11 +216,12 @@
       ]
     },
     "bt4002-2025-t1-endterm-an-q322": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "CCTGTATCTATTGT",
       "steps": [
-        "In a Sanger sequencing gel, the shortest fragments migrate furthest, so the bottom band is the newest synthesised base at the 3' end. Reading from the bottom band upward therefore gives the sequence in the 5' to 3' direction.",
-        "Listing the bands from bottom to top gives: C, C, T, G, T, A, T, C, T, A, T, T, G, T. Each band is read from the lane it sits in (A, G, T or C).",
-        "Reading the bottom band first and finishing at the top band gives the 5' to 3' sequence CCTGTATCTATTGT, which is the answer."
+        "The smallest fragments run farthest, so read the gel from bottom to top to get 5' to 3'.",
+        "Note the lane of each band in order from the lowest to the highest.",
+        "The sequence is CCTGTATCTATTGT."
       ]
     },
     "bt4002-2025-t1-endterm-an-q330": {
@@ -270,11 +271,13 @@
       ]
     },
     "bt4002-2025-t1-endterm-an-q321": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "Met-Asn",
       "steps": [
-        "Convert the DNA sequence to mRNA codons by reading the codon table with T replaced by U, then split it into triplets: AUG AAC UAA UAU.",
-        "Look up each codon in the chart: AUG is Met (the start codon), AAC is Asn, and UAA is a STOP codon.",
-        "Translation ends at the first stop codon, so the final codon UAU (Tyr) is never translated. The answer is Met-Asn-STOP."
+        "Replace T with U to get the mRNA, then read it in groups of three and stop at a stop codon.",
+        "The codons are AUG, AAC, UAA, UAU.",
+        "AUG gives Met, AAC gives Asn and UAA is a stop codon, so the last codon is not translated.",
+        "The answer is Met-Asn."
       ]
     },
     "bt4002-2025-t1-endterm-an-q331": {

@@ -165,55 +165,57 @@
       ]
     },
     "da5006-2025-t3-quiz1-na-q210": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "reduce",
       "steps": [
-        "In Canny edge detection, the high threshold decides which gradient pixels count as strong edges. Edge chains are then grown from these strong pixels through weak pixels that lie above the low threshold.",
-        "Raising the high threshold means fewer pixels qualify as strong, so fewer edge chains get started. Spurious edges caused by noise or small gradient fluctuations are therefore less likely to be kept.",
-        "The same stricter rule also discards some genuine but weak edges. Real edge pixels that fall below the higher threshold are missed, so false negatives go up. The false positive effect is the one that the blank (a) asks for, and it goes down.",
-        "Blank (a) is therefore: reduce."
+        "A higher high threshold makes it harder for a pixel to start an edge.",
+        "Fewer weak noise responses are accepted as strong edges.",
+        "Blank (a) is reduce (decrease)."
       ]
     },
     "da5006-2025-t3-quiz1-na-q211": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "increase",
       "steps": [
-        "In Canny edge detection, the high threshold decides which pixels count as strong edges. Edge tracking starts only from strong pixels and extends through weak pixels that are connected to them.",
-        "Raising the high threshold means fewer pixels qualify as strong. Fewer edge seeds survive, so fewer weak or noisy responses get linked into edges, which cuts false positives.",
-        "The same stricter rule also rejects some genuine but faint edges, because they fail to reach the higher strong threshold. Real edges are therefore missed more often, so false negatives go up.",
-        "Blank (b) is therefore \"increase\": a higher high threshold increases false negatives, while it reduces false positives in blank (a)."
+        "A higher high threshold makes it harder for a pixel to start an edge.",
+        "Some real but weaker edges are now missed.",
+        "Blank (b) is increase."
       ]
     },
     "da5006-2025-t3-quiz1-na-q212": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "direction",
       "steps": [
-        "Non-maximum suppression, as used in Canny edge detection, thins thick edge responses so that only one pixel wide edges remain.",
-        "It does this by comparing each pixel's gradient magnitude with its neighbours along the direction the gradient points, which is the direction perpendicular to the edge.",
-        "Blank (b) would then be filled with local maxima, since only the strongest response in that neighbourhood is kept.",
-        "So blank (a) is filled with the word: direction."
+        "Non-maximum suppression thins edges by comparing each pixel with its neighbours.",
+        "The neighbours compared are those across the edge, which is where the gradient points.",
+        "Blank (a) is direction."
       ]
     },
     "da5006-2025-t3-quiz1-na-q213": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "maxima",
       "steps": [
-        "Non-maximum suppression is the thinning step in edge detection (as in Canny). Each pixel's gradient magnitude is compared with its neighbours to decide whether it is a edge candidate worth keeping.",
-        "The comparison is made along the gradient direction (blank a), because that is the direction in which intensity changes fastest and where a true edge ridge lies.",
-        "Only pixels whose gradient magnitude is larger than both neighbours on either side of that direction survive. Everything else is suppressed, which leaves thin edges.",
-        "So blank (b) is the word that describes what is kept: the local maxima of the gradient magnitude, written as maxima."
+        "Think about what edge thinning keeps: it removes pixels that are not the strongest across an edge.",
+        "Each pixel's gradient strength is compared with its two neighbours along the gradient direction.",
+        "It is kept only if it is the largest there, so blank (b) is maxima."
       ]
     },
     "da5006-2025-t3-quiz1-na-q214": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "high",
       "steps": [
-        "The gradient is computed by taking image derivatives, and a derivative responds strongly to rapid intensity changes. Noise also consists of rapid, fine-scale intensity changes, so the question is which part of the frequency spectrum the derivative emphasises.",
-        "The passage says the proportion of noise to signal is larger at the other blank's frequencies, which is the reason derivatives amplify noise. Noise is concentrated in the fine-detail part of the spectrum, so the frequency band being accentuated is the one where noise dominates.",
-        "Taking derivatives accentuates high frequencies, so blank (a) is high."
+        "Think about what a derivative does to slowly changing and rapidly changing parts of a signal.",
+        "Differentiating multiplies each frequency component by its frequency, so fast variations grow the most.",
+        "So blank (a) is high."
       ]
     },
     "da5006-2025-t3-quiz1-na-q215": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "high",
       "steps": [
-        "Think about what noise looks like in frequency terms. Random pixel noise is spread across the spectrum, while real image structure (the signal) is concentrated at low frequencies such as smooth regions and broad shapes.",
-        "The passage says the ratio of noise to signal is larger at one end of the spectrum. Since the signal dominates at low frequencies, the noise-heavy end must be the opposite end, where the signal is weak compared with the noise.",
-        "So blank (b) is the frequency range where noise dominates the signal, which is the high-frequency end. This is also why differentiation, which boosts high frequencies, amplifies noise and smoothing is needed first. The answer for blank (b) is high."
+        "Compare how strong the real image content and the noise are at different frequencies.",
+        "Natural images have most of their energy at low frequencies, while noise is spread over all frequencies.",
+        "So noise forms a larger share at high frequencies, and blank (b) is high."
       ]
     },
     "da5006-2025-t3-quiz1-na-q183": {

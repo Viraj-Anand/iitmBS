@@ -2,12 +2,13 @@
   "paperId": "ms2001-2025-t3-endterm-fn",
   "questions": {
     "ms2001-2025-t3-endterm-fn-q20": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "Standard deviation",
       "steps": [
-        "The average tells you the typical level of sales but not how far the yearly figures spread around it. A measure of spread, such as the standard deviation, shows how much December sales usually swing above or below the mean, which is what drives over- and under-production risk.",
-        "The mean of the five values (80, 120, 60, 140, 100 thousand units) is 100 thousand, which matches the 100,000 units already reported. The deviations from the mean are -20, +20, -40, +40 and 0, and their squares add up to 4,000.",
-        "Using the sample formula, the variance is 4,000 / (5 - 1) = 1,000 (thousand units squared), so the standard deviation is the square root of 1,000, about 31.6 thousand units, or roughly 31,600 units. Dividing this by the mean gives a coefficient of variation of about 31.6%.",
-        "The metric that satisfies the production team is the standard deviation of December sales (about 31,600 units; equivalently a coefficient of variation of about 31.6%). It shows the typical year-to-year swing around the 100,000-unit average, so they can size buffer stock against over- or under-production risk."
+        "An average only gives the typical level; the production team wants to know how much sales vary around it.",
+        "The yearly values 80, 120, 60, 140 and 100 thousand differ from the mean of 100 thousand by −20, 20, −40, 40 and 0.",
+        "The sample standard deviation is √(4000/4) ≈ 31.6 thousand units, which measures this risk.",
+        "So the metric to report is the standard deviation."
       ]
     },
     "ms2001-2025-t3-endterm-fn-q7": {

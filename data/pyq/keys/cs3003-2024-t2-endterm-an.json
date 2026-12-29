@@ -2,11 +2,12 @@
   "paperId": "cs3003-2024-t2-endterm-an",
   "questions": {
     "cs3003-2024-t2-endterm-an-q75": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "e1,282",
       "steps": [
-        "In a best-first Branch-and-Bound search, a complete tour is found at a leaf, and it is optimal once no unexpanded node has a lower bound than that tour's cost.",
-        "The leaf nodes in the tree are e1 (AB, 282), e2 (not AB, 286), d3 (BD, 300), d4 (not BD, 305), c4 (not AD, 308) and d2 (not BD, 342). The cheapest of these is e1 with cost 282.",
-        "The only internal node with a bound below 282 is d1 (271), and its only child e2 has cost 286, so no unexplored branch can give a cheaper tour. Hence the tour at e1 costs 282 and is optimal, which gives the answer e1,282."
+        "The search ends when the cheapest leaf is a complete tour.",
+        "After b2 and c3 are refined, the leaf costs are 282, 286, 300, 302, 305, 308 and 342.",
+        "The cheapest is node e1 with cost 282, so the answer is e1,282."
       ]
     },
     "cs3003-2024-t2-endterm-an-q73": {
@@ -21,30 +22,31 @@
       ]
     },
     "cs3003-2024-t2-endterm-an-q74": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "b1,c2,d1,b2",
       "steps": [
-        "Branch-and-Bound refines the live node with the lowest cost value next (best-first), breaking ties by reference number. Children are only created when a node is refined.",
-        "After a1 (254) is refined, its children are b1 (254) and b2 (279). b1 has the lower cost, so it is refined second.",
-        "b1's children are c1 (302) and c2 (271). c2 is the cheapest live node, so it is refined third. Its children are d1 (271) and d2 (342), so the live nodes are now d1 (271), b2 (279), c1 (302) and d2 (342).",
-        "d1 (271) is the cheapest live node, so it is refined fourth. Its children e1 (282) and e2 (286) are now live, but b2 (279) is still cheaper than both, so b2 is refined fifth. The answer is b1,c2,d1,b2."
+        "TSP Branch and Bound always refines the cheapest unrefined leaf.",
+        "After a1, refine b1 (254), giving 302 and 271. Then refine c2 (271), giving d1 (271) and d2 (342).",
+        "Then refine d1 (271), giving 282 and 286. The cheapest leaf is now b2 (279).",
+        "The 2nd to 5th refined nodes are b1,c2,d1,b2."
       ]
     },
     "cs3003-2024-t2-endterm-an-q71": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "S,F,C,A,G",
       "steps": [
-        "Branch and Bound expands the open path with the lowest cost so far (sum of edge costs from S), and the cycle-avoiding variant never extends a path to a node already on that path. The goal is accepted when its path is popped from the queue.",
-        "From S the open paths are S-F (8), S-E (12). Expanding S-F gives S-F-B (16), S-F-C (16), S-F-D (20); expanding S-E gives S-E-D (20).",
-        "Expanding S-F-C gives S-F-C-A (20) and S-F-C-B (24). Expanding S-F-C-A gives S-F-C-A-G at cost 24, while the other routes to G (S-F-B-G at 28, S-E-D-G at 28, S-F-D-G at 28) cost more.",
-        "The path S-F-C-A-G at cost 24 is the first goal path popped from the queue, so it is the answer. The remaining cost-24 paths do not reach G more cheaply, so this result does not depend on the tie-break."
+        "Branch and Bound always extends the cheapest partial path by actual cost and avoids loops.",
+        "The path S-F costs 8, S-F-C costs 16 and S-F-C-A costs 20.",
+        "Extending A reaches G at cost 24, the cheapest of all routes. The path is S,F,C,A,G."
       ]
     },
     "cs3003-2024-t2-endterm-an-q81": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "A,D,E,G",
       "steps": [
-        "SSS* works best-first on the OPEN list: a MAX node that is LIVE is replaced by all its children (each keeping the same upper bound h), a MIN node is replaced only by its first child, and a leaf becomes SOLVED with h = min(h, leaf value). A solved child of a MIN node passes the bound to its next sibling, while a solved child of a MAX node solves the parent and removes the other children.",
-        "The root is MAX with children P1, P2, P3 (all h = infinity). P1 expands only to its first child A (value 48), which becomes SOLVED with h = 48, so the next sibling X goes LIVE with h = 48. Then P2 expands to D (value 56), which is SOLVED, so its next sibling Y goes LIVE with h = 56. Then P3 expands to G (value 20), which is SOLVED, so Z goes LIVE with h = 20.",
-        "Y now has the highest h (56), so it expands to both E and F. E (value 78) is solved with h = min(56, 78) = 56, which solves Y and then P2 (MIN, all children done) with 56. P2 then solves the root, which removes P1 and P3 and their unexplored leaves B, C, H, I, J, K and F.",
-        "The leaves that receive SOLVED status are A, D, E and G, giving the root value 56, which matches the minimax value. F was never solved because its parent was removed first."
+        "SSS* opens all MAX choices and only the first child of each MIN node, then works on the highest bound first.",
+        "This solves A = 48, D = 56 and G = 20. The best is D, so the MAX node beside it is expanded with bound 56.",
+        "E is solved with min(56, 78) = 56, which solves that MAX node without F and then solves the root. The solved leaves are A,D,E,G."
       ]
     },
     "cs3003-2024-t2-endterm-an-q72": {
@@ -74,39 +76,39 @@
       ]
     },
     "cs3003-2024-t2-endterm-an-q70": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "S,F,C,A,G",
       "steps": [
-        "A* orders nodes by f = g + h, where g is the cost so far and h is the Manhattan distance to G. Read the tile positions from the grid to get h for each node, for example S is 10, F is 11, C is 6, A is 3 and B is 8.",
-        "Start at S (f = 10) and expand it. F gets g = 8 (f = 19) and E gets g = 12 (f = 21). Expanding F then gives C with g = 16 (f = 22), B with g = 16 (f = 24) and D with g = 20 (f = 25).",
-        "Expanding C gives A with g = 20 (f = 23). Expanding A gives G with g = 24 (f = 24), which is cheaper than the route through B (S, F, B, G costs 28).",
-        "G is reached with the lowest cost, 24, via S, F, C, A, G, so this is the path A* returns. The path is S,F,C,A,G."
+        "A* expands the node with the smallest f = g + h.",
+        "F is opened with g = 8 and leads to C (g = 16), then to A (g = 20).",
+        "A reaches G with total cost 24, which beats the other routes. The path is S,F,C,A,G."
       ]
     },
     "cs3003-2024-t2-endterm-an-q69": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "S,E,D,G",
       "steps": [
-        "Best First Search expands the frontier node with the smallest heuristic value h, here the Manhattan distance to goal G, and ignores the edge costs. Ties are broken alphabetically.",
-        "Reading grid positions from the figure, the Manhattan heuristic values are S=10, E=9, F=11, D=5, A=3, C=6, B=8, G=0. Starting from S, the frontier holds E (9) and F (11), so E is expanded first.",
-        "Expanding E adds D (5) to the frontier, which is now D (5) and F (11), so D is expanded next. D's neighbours include G (0) and A (3), and G has the lowest value of all.",
-        "G is the goal and is reached through the path S, E, D, G."
+        "Best First Search expands the open node with the smallest Manhattan distance to G.",
+        "From S, E has heuristic 9 and F has 11, so E is expanded. It adds D with heuristic 5.",
+        "D is expanded next and reaches G. The path is S,E,D,G."
       ]
     },
     "cs3003-2024-t2-endterm-an-q79": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "D,E",
       "steps": [
-        "Work bottom-up with minimax: a MAX node takes the largest value among its children, and a MIN node takes the smallest. The best strategy follows the child that gives the best value at each node, so the leaves on it are the ones reached under optimal play.",
-        "The left MIN node has children A (48) and a MAX node over B (68) and C (30), which is 68, so its value is min(48, 68) = 48. The middle MIN node has children D (56) and a MAX node over E (78) and F (22), which is 78, so its value is min(56, 78) = 56. The right MIN node has G (20) and a deeper MAX node with value 88, so its value is min(20, 88) = 20.",
-        "At the root, MAX picks the largest of 48, 56 and 20, which is 56, so it moves to the middle MIN node. There MIN chooses the smaller of leaf D (56) and the MAX node worth 78, so it picks D. The leaf reached by the best strategy is therefore D alone."
+        "Find the minimax value first. A MAX strategy keeps one choice at each MAX node and all replies at each MIN node.",
+        "The three MIN nodes are worth min(48, 68) = 48, min(56, 78) = 56 and min(20, 98 or more) = 20, so MAX picks the middle one.",
+        "There MIN can reply with D, or with the MAX node where MAX picks E (78) over F. The leaves are D,E."
       ]
     },
     "cs3003-2024-t2-endterm-an-q80": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "C,F,H,I,J,K",
       "steps": [
-        "Alpha-Beta searches the tree left to right and stops exploring a node's remaining children once its value can no longer affect the root's choice. Root is MAX, the three top circles are MIN nodes.",
-        "Left MIN node: A = 48 sets its bound to 48. In the square below it, B = 68 already exceeds 48, so C = 30 is never looked at.",
-        "Middle MIN node: D = 56 sets its bound to 56. In the square below it, E = 78 exceeds 56, so F = 22 is never looked at. The root's best guaranteed value is now 56.",
-        "Right MIN node: G = 20 is below 56, so this MIN node cannot beat the root's current best and its whole remaining subtree is cut off. So H, I, J and K are all pruned.",
-        "The pruned leaf nodes are C, F, H, I, J and K."
+        "Alpha-Beta searches left to right and cuts a node as soon as it cannot change the result above it.",
+        "A = 48 and B = 68 let C be cut, so alpha becomes 48. D = 56 and E = 78 let F be cut, so alpha becomes 56.",
+        "G = 20 is already below 56, so the rest of the right subtree is skipped. The pruned leaves are C,F,H,I,J,K."
       ]
     },
     "cs3003-2024-t2-endterm-an-q84": {
@@ -120,39 +122,41 @@
       ]
     },
     "cs3003-2024-t2-endterm-an-q92": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "NIL",
       "steps": [
-        "Each edge has one label (convex +, concave -, or occluding arrow) that must agree at both of its ends. Outer silhouette edges must be occluding arrows, so only the interior edge between junctions 3 and 4 can carry a + or - label.",
-        "Junction 3 has three edges with no collinear pair, so it is a Y-type junction. Its two outline edges (to 2 and to 6) must be arrows, so the only non-arrow edge (to 4) must be concave, matching Y1 (two arrows and a minus on the lower stem).",
-        "Junction 4 has edges to 1 and 5 (both outline, so arrows) and the interior edge to 3. Its angles include one above 180 degrees, so it is a W-type junction. A W junction with exactly one non-arrow edge is W1, which needs a plus on that edge.",
-        "The edge 3-4 would need to be concave (from junction 3) and convex (from junction 4) at the same time. This is impossible, so no consistent labelling exists and the answer is NIL."
+        "Label the outer boundary with arrows and check what each junction on it then allows.",
+        "Junction 3 is a Y junction with two boundary edges, so only Y1 fits and the edge from 3 to 4 must be minus.",
+        "Junction 4 is an arrow junction with two boundary edges, so only W1 fits and the same edge must be plus.",
+        "The two ends disagree, so there is no consistent labelling and the answer is NIL."
       ]
     },
     "cs3003-2024-t2-endterm-an-q93": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "L5,L6,W1,L1",
       "steps": [
-        "Junctions 1 and 2 each have only two edges, so they are L-type junctions. Every L junction in the catalogue has at least one arrow (occluding) edge, and an L junction with no arrows does not exist.",
-        "The line 5-1-2-3 splits the triangle into two faces: a thin face bounded by 5, 1, 2, 3 and the large face on the other side. Both faces are adjacent to the interior edges 5-1, 1-2 and 2-3, so none of these edges can be an occluding arrow unless one of the faces is background.",
-        "If the thin face is background, then the outer edge 5-3 has background on both of its sides (the thin face and the outside of the triangle), which is impossible for a boundary edge. If the thin face is object material, then 5-1 and 1-2 must be non-arrow edges, so junctions 1 and 2 would have no valid L label.",
-        "Both options fail, so no consistent edge and junction labelling exists for this drawing, and the answer is NIL."
+        "Classify the junctions: 1, 2 and 4 are L junctions, while 3 and 5 are arrow (W) junctions.",
+        "The outer triangle forms the boundary, so its edges carry arrows going clockwise, which forces W1 at 3 and 5 with a plus middle edge.",
+        "The plus edge from 5 to 1 and the plus edge from 3 to 2 then fix the L junctions, and junction 4 has two boundary arrows.",
+        "The labels of junctions 1, 2, 3, 4 are L5,L6,W1,L1."
       ]
     },
     "cs3003-2024-t2-endterm-an-q77": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "A,B,D,E,C",
       "steps": [
-        "A tour with a cost bound is only useful if it is a complete tour, so the optimal tour is the complete leaf with the lowest cost that the search has found, which is the node labelled AB with cost 282 (reference e1).",
-        "That leaf sits under the node BD (d1, cost 271), which sits under the node AC (b1), so its tour contains the edges AC, BD and AB.",
-        "The only remaining edge needed to close a tour on the four cities A, B, C, D is CD, so the tour is A-B-D-C-A with cost 282.",
-        "Starting from A and moving along the edge AB first gives the path A,B,D,C. The other leaves (AD 302 and ¬AB 286) are not the optimal tour, and the tour is undirected, so the reverse A,C,D,B describes the same tour."
+        "Read the included edges on the path from the root to the optimal node.",
+        "Node e1 includes AC, BD and AB and excludes AD. This gives the chain C-A-B-D.",
+        "Since excluding AB (node e2) is still possible after excluding AD, there is a fifth city E that closes the tour between D and C. The path representation is A,B,D,E,C (the reverse direction is the same tour)."
       ]
     },
     "cs3003-2024-t2-endterm-an-q82": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "S,A,C",
       "steps": [
-        "AO* starts from S and always expands a non-primitive node of the current best partial solution graph. Each option is costed as the edge costs plus the heuristic values of the children it needs, so an AND option sums all its branches.",
-        "At the start, S's options are: A alone at 2 + 10 = 12, and the AND pair B and C at (2 + 10) + (2 + 14) = 28. The best partial solution is A, so A is expanded second. Expanding A adds the AND pair D and E at (2 + 30) + (2 + 20) = 54, so A's cost rises to 54.",
-        "Now the AND pair B and C at 28 beats A at 2 + 54 = 56, so the best partial solution is {B, C}. Both B (10) and C (14) are unsolved, and tie-breaker 2 picks the branch with the highest cost, which is C. Expanding C gives F (2 + 16 = 18) as its best option, which is primitive, so the third expansion is C.",
-        "So the first three nodes expanded are S, A, C."
+        "AO* expands a node on the currently marked cheapest choice and then revises costs upward (each edge costs 2).",
+        "Expanding S gives A = 10+2 = 12 and AND(B,C) = 12+16 = 28, so A is marked and expanded next.",
+        "A becomes (30+2)+(20+2) = 54, so S switches to AND(B,C), where C has the higher estimate. The order is S,A,C."
       ]
     },
     "cs3003-2024-t2-endterm-an-q86": {

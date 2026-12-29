@@ -97,6 +97,78 @@
         "Each head gives d_v = 768 / 8 = 96 values, and 8 heads together give 8 x 96 = 768.",
         "So WO is a 768 x 768 matrix with 768 x 768 = 589824 parameters (no bias). Batch size and sequence length do not matter."
       ]
+    },
+    "da5004-2025-t3-quiz1-na-q174": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "Sinusoidal encoding builds a whole vector for each position, so think about what varies inside that vector.",
+        "Even-numbered dimensions use sine and odd-numbered dimensions use cosine, at different frequencies.",
+        "The choice does not depend on whether the word's position is even or odd, so the third statement is true."
+      ]
+    },
+    "da5004-2025-t3-quiz1-na-q177": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "a"
+      ],
+      "steps": [
+        "Teacher forcing is about what the decoder receives as its previous token during training.",
+        "Feeding back the model's own guess is free running, not teacher forcing.",
+        "The correct target token is used as the next input regardless of the prediction, which is the first statement."
+      ]
+    },
+    "da5004-2025-t3-quiz1-na-q181": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "d"
+      ],
+      "steps": [
+        "Count how many sequences each search keeps at a given step.",
+        "Greedy keeps 1 and beam search keeps 3 at every step.",
+        "Exhaustive search keeps every sequence, 10^t after step t, so 10 at step 1 and 1000 at step 3.",
+        "The answer is Greedy 1, Beam 3, Exhaustive 10 at step 1 and 1, 3, 1000 at step 3."
+      ]
+    },
+    "da5004-2025-t3-quiz1-na-q182": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "c"
+      ],
+      "steps": [
+        "A method is non-deterministic if it samples randomly.",
+        "Greedy, beam and exhaustive search always give the same result for the same model and input.",
+        "Nucleus sampling draws randomly from the top-probability set, so only Nucleus qualifies."
+      ]
+    },
+    "da5004-2025-t3-quiz1-na-q183": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "a",
+        "c"
+      ],
+      "steps": [
+        "Each head has its own projections of size d_model divided by the number of heads.",
+        "So heads can capture different local and global relations, and more heads means fewer dimensions per head.",
+        "Splitting into heads does not cut memory compared with one head, and nothing forces heads to learn independent things.",
+        "The first and third statements are true."
+      ]
+    },
+    "da5004-2025-t3-quiz1-na-q184": {
+      "model": "claude-sonnet-5-6",
+      "optionIds": [
+        "a",
+        "d",
+        "e"
+      ],
+      "steps": [
+        "Compare what the encoder and decoder share and where masking is needed.",
+        "Both stacks need token embeddings plus positional encodings, because attention has no built-in sense of order.",
+        "Every decoder self-attention layer must be masked, or later layers could leak future tokens.",
+        "The first, fourth and fifth statements are true."
+      ]
     }
   }
 }

@@ -10,35 +10,43 @@
       ]
     },
     "cs3003-2026-t2-quiz2-na-q4": {
+      "model": "claude-sonnet-5-6",
+      "value": "S,B,D,G",
       "steps": [
-        "First read the edge costs from the tree: S-A 2, S-B 4, S-D 8, S-G 24, A-B 8, A-C 4, B-D 2, C-D 16, C-G 8, D-G 3. Then run A* with f = g + h.",
-        "From S: A f = 2+2 = 4, B f = 4+4 = 8, D f = 8+5 = 13, G f = 24. Refine A: C gets f = 6+1 = 7. Refine C: G improves to 14.",
-        "Next is B (8): D improves to g = 6, f = 11. Refine D (11): G improves to g = 9, f = 9.",
-        "G at 9 is now the smallest, so A* stops. Its parents are D, B, S, so the path is S,B,D,G with cost 9."
+        "A* picks the open node with the smallest f = g + h.",
+        "The tree gives the edge costs S-A 2, S-B 4, S-D 8, S-G 24, A-B 8, A-C 4, C-D 16, C-G 8, B-D 2 and D-G 3.",
+        "It expands S, A, C, B and D, and D lowers the cost of G to 9.",
+        "The path found is S,B,D,G."
       ]
     },
     "cs3003-2026-t2-quiz2-na-q5": {
+      "model": "claude-sonnet-5-6",
+      "value": "S,A,C,G",
       "steps": [
-        "WA* with w=2 uses f = g + 2h. Read the edge costs from the tree and run it like A*.",
-        "From S: A f = 2+4 = 6, B f = 4+8 = 12, D f = 8+10 = 18, G f = 24. Refine A: C gets f = 6+2 = 8. Refine C: G improves to g = 14, f = 14.",
-        "Next is B (12): D improves to g = 6, so its f = 6+10 = 16.",
-        "G at 14 is now smaller than D at 16, so WA* stops with S,A,C,G, cost 14. The cheaper path S,B,D,G of cost 9 is missed because h(D) = 5 is doubled."
+        "Weighted A* picks the node with the smallest f = g + 2h.",
+        "The tree gives the edge costs S-A 2, S-B 4, S-D 8, S-G 24, A-B 8, A-C 4, C-D 16, C-G 8, B-D 2 and D-G 3.",
+        "After S, A, C and B, node G has f = 14 while D has f = 16.",
+        "G is picked first, so the path is S,A,C,G."
       ]
     },
     "cs3003-2026-t2-quiz2-na-q10": {
+      "model": "claude-sonnet-5-6",
+      "value": "G,H",
       "steps": [
-        "Squares are MAX and circles are MIN. A beta cut happens below a MAX node, when its value reaches beta or more; cuts below MIN nodes are alpha cuts.",
-        "First MAX node on the left: min(A,B) = 10 gives alpha = 10. Then C = 9 <= 10 cuts D, which is an alpha cut. The node returns 10, so beta = 10 for its sibling MAX node.",
-        "In that sibling, min(E,F) = min(14,15) = 14 >= beta 10. So its second child is skipped, which removes G and H.",
-        "On the right side, J, L and then M to P are cut because values fall below alpha = 10, so these are alpha cuts. The leaves pruned by beta cuts are G,H."
+        "A beta cut happens below a MAX node when its value already reaches the limit set by the MIN node above it.",
+        "The first MAX square gets max(10, 9) = 10 from A to D, so the MIN node above it now has a limit of 10.",
+        "In the next MAX square the child over E and F returns min(14, 15) = 14, which is at least 10.",
+        "So its second child is cut off and the horizon nodes G and H are pruned."
       ]
     },
     "cs3003-2026-t2-quiz2-na-q11": {
+      "model": "claude-sonnet-5-6",
+      "value": "C,I,K",
       "steps": [
-        "SSS* prunes when a MAX node gets solved: all other descendants of that node still in the queue are removed. Track which of those were already SOLVED leaves.",
-        "The initial cluster is A, C, I, K, solved at 10, 9, 5, 4. A is the largest, so B is added and SOLVED at min(10,11) = 10, which solves the first MAX node.",
-        "Solving that MAX node removes C (SOLVED at 9) from the queue. Next E and F are solved at 10, which solves the second MAX node; G is removed, but it was only LIVE.",
-        "Now the left MIN node and then the root MAX node are solved at 10. This removes I and K, still waiting as SOLVED at 5 and 4. So the answer is C,I,K."
+        "SSS* keeps nodes marked LIVE or SOLVED in a priority queue, and solving a MAX node removes all other entries below that MAX node.",
+        "C gets SOLVED with value 9 but is still waiting when the node over A and B solves with 10, so C is purged.",
+        "I and K get SOLVED with values 5 and 4 and stay near the bottom of the queue while the left half is solved.",
+        "When the root is solved with value 10 they are removed unpopped, so the answer is C,I,K."
       ]
     },
     "cs3003-2026-t2-quiz2-na-q12": {
@@ -61,11 +69,13 @@
       ]
     },
     "cs3003-2026-t2-quiz2-na-q8": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "O(2^(N(N-1)/2))",
       "steps": [
-        "Each node of the relaxed tree branches on one edge variable XY, giving one child where that edge is included and one where it is excluded, with no pruning. So the number of leaves equals 2 raised to the number of edge variables.",
-        "A complete graph on N cities has N(N-1)/2 distinct edges, so the tree is a full binary tree of depth N(N-1)/2 with no branch cut off early.",
-        "That gives 2^(N(N-1)/2) leaf nodes exactly. Since N(N-1)/2 is at most N^2, this is of the order of O(2^(N^2)) in Big-O notation."
+        "Each level of this tree decides whether one particular edge is included or excluded.",
+        "A complete graph on N cities has N(N-1)/2 edges, so that is the depth of the tree.",
+        "A binary tree of that depth has 2 raised to N(N-1)/2 leaves.",
+        "The number of leaves is O(2^(N(N-1)/2)), of the order of 2^(N²)."
       ]
     },
     "cs3003-2026-t2-quiz2-na-q13": {
@@ -80,11 +90,13 @@
       ]
     },
     "cs3003-2026-t2-quiz2-na-q9": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "O((N-1)!)",
       "steps": [
-        "A relaxed search tree for the TSP branches on the next city to visit, so a root-to-leaf path is an ordering of cities. Pruning every node that breaks the tour condition (repeating a city or leaving one unvisited) keeps only the paths that are complete tours.",
-        "Fix the starting city. The remaining n - 1 cities can be arranged in any order, so the complete tours, which are the leaves of the pruned tree, number (n - 1)!.",
-        "Since (n - 1)! is within a factor of n of n!, the number of leaf nodes in the pruned tree is of the order of O(n!)."
+        "After pruning, each remaining leaf must correspond to a valid tour.",
+        "Count the distinct tours on N cities with symmetric distances: fix the start and ignore direction.",
+        "That gives (N-1)!/2 tours.",
+        "The number of leaves is O((N-1)!), often written loosely as O(N!)."
       ]
     },
     "cs3003-2026-t2-quiz2-na-q15": {

@@ -53,35 +53,43 @@
       ]
     },
     "cs3003-2023-t2-quiz2-na-q43": {
+      "model": "claude-sonnet-5-6",
+      "value": "B,A,C,D",
       "steps": [
-        "A* picks the node with the smallest f = g + h, where h is the Manhattan distance to G. Here h is A = 12, B = 14, C = 14, D = 7, E = 8, F = 6.",
-        "After S: f(B) = 6+14 = 20 and f(A) = 12+12 = 24, so B is second. B adds C with f = 14+14 = 28 and F with f = 24+6 = 30.",
-        "A (24) is third. Its route to F costs 26, which is worse than 24, so nothing changes. C (28) is fourth, and it adds D with f = 22+7 = 29 and E with f = 24+8 = 32.",
-        "D (29) is below F (30), so D is fifth. The answer is B,A,C,D."
+        "A* refines the open node with the smallest f = g + h.",
+        "S gives B with f = 20 and A with f = 24, so B is inspected first and then A.",
+        "C (f = 28) comes next, followed by D (f = 29).",
+        "The 2nd to 5th nodes are B,A,C,D."
       ]
     },
     "cs3003-2023-t2-quiz2-na-q45": {
+      "model": "claude-sonnet-5-6",
+      "value": "S,S,B,C",
       "steps": [
-        "First find the 2nd to 5th nodes that A* inspects, using f = g + h. The parent of a node is the neighbour that gives its lowest g.",
-        "The nodes inspected after S are B (f = 20), A (f = 24), C (f = 28) and D (f = 29).",
-        "B is reached from S with g = 6. A costs 12 directly from S but 16 through B, so its parent stays S.",
-        "C is reached from B (6+8 = 14) and D from C (14+8 = 22). The parents in order are S,S,B,C."
+        "The parent of a node is the one that gave it the cheapest known cost so far.",
+        "B and A are reached most cheaply straight from S.",
+        "C is reached through B, and D through C.",
+        "The parents are S,S,B,C."
       ]
     },
     "cs3003-2023-t2-quiz2-na-q46": {
+      "model": "claude-sonnet-5-6",
+      "value": "S,B,C,D,G",
       "steps": [
-        "Run A* until G itself is picked from OPEN, not when it is first added. Then follow the parent pointers.",
-        "The first nodes are S, B (f = 20), A (24), C (28) and D (29). Expanding D adds G with g = 22+8 = 30.",
-        "F also has f = 24+6 = 30 and comes first alphabetically. But through F, G would cost 24+12 = 36, so the value 30 through D stays.",
-        "G is then picked with cost 30. Tracing back G, D, C, B, S gives the path S,B,C,D,G."
+        "Follow the parent links back from G once A* picks it.",
+        "D is reached through C, B and S at cost 22.",
+        "D then reaches G with a total cost of 30.",
+        "The path is S,B,C,D,G."
       ]
     },
     "cs3003-2023-t2-quiz2-na-q47": {
+      "model": "claude-sonnet-5-6",
+      "value": "S,B,F,G",
       "steps": [
-        "Weighted A* uses f = g + w*h. With w = 2, the Manhattan distance counts double, so nodes close to G look much better.",
-        "After S: f(B) = 6+28 = 34 and f(A) = 12+24 = 36. Expand B: f(F) = 24+12 = 36 and f(C) = 14+28 = 42.",
-        "A and F tie at 36, so A goes first alphabetically. It does not improve F (26 against 24). Then F is expanded and adds G with g = 24+12 = 36, f = 36.",
-        "G (36) is below C (42), so the search ends with S,B,F,G. Its cost is 36, more than the best cost of 30, as the larger weight gives up the optimality guarantee."
+        "Weighted A* uses f = g + 2h, so it leans towards nodes that look close to G.",
+        "After B and A, the node F has the smallest weighted value.",
+        "F connects to G, giving a cost of 36, which is not the cheapest route.",
+        "The path is S,B,F,G."
       ]
     },
     "cs3003-2023-t2-quiz2-na-q49": {
@@ -165,43 +173,53 @@
       ]
     },
     "cs3003-2023-t2-quiz2-na-q63": {
+      "model": "claude-sonnet-5-6",
+      "value": "F,G",
       "steps": [
-        "Compute minimax values from the bottom: squares take the maximum, circles take the minimum. Then trace MAX's choices while keeping all MIN replies.",
-        "The lower squares are max(20,19) = 20, max(64,48) = 64, max(14,55) = 55 and max(98,36) = 98.",
-        "The left circle is min(20,64) = 20 and the right circle is min(55,98) = 55. The root picks 55, so MAX goes right.",
-        "MIN can move to either square on the right. MAX then picks F (55) in the first and G (98) in the second, so the best strategy is F,G."
+        "A strategy for MAX keeps one move at each MAX node and all replies at MIN nodes.",
+        "Each MAX node takes the larger child and each MIN node the smaller one. The four lower MAX values are 20, 64, 55 and 98.",
+        "The MIN nodes are 20 and 55, so MAX goes right, then picks F under one MAX node and G under the other.",
+        "The horizon nodes are F,G."
       ]
     },
     "cs3003-2023-t2-quiz2-na-q64": {
+      "model": "claude-sonnet-5-6",
+      "value": "D,H",
       "steps": [
-        "Scan left to right with alpha-beta bounds. A lower MAX square can stop once its value is at least the beta of the circle above it.",
-        "A = 20 and B = 19 give 20, so the left circle has beta = 20. In the next square C = 64 >= 20, so D is pruned.",
-        "The left circle is 20, so alpha = 20 for the right side. E = 14 and F = 55 give 55, so the right circle has beta = 55.",
-        "In the last square G = 98 >= 55, so H is pruned. The pruned nodes are D,H."
+        "Alpha-beta stops exploring a node when its value can no longer affect its parent.",
+        "On the left, the first MAX node gives 20, so after C = 64 the leaf D is cut.",
+        "On the right, E and F give 55, so after G = 98 the leaf H is cut.",
+        "The pruned leaves are D,H."
       ]
     },
     "cs3003-2023-t2-quiz2-na-q65": {
+      "model": "claude-sonnet-5-6",
+      "value": "A,B,E,F",
       "steps": [
-        "To form the initial clusters, SSS* expands all children at a MAX node (square) but only the leftmost child at a MIN node (circle).",
-        "The root is MAX, so both circles are included.",
-        "Each circle is MIN, so take only its leftmost square: the square above A,B and the square above E,F.",
-        "Those squares are MAX, so all their children are included. The initial cluster is A,B,E,F."
+        "The initial SSS* cluster takes all children at MAX nodes and only the first child at MIN nodes.",
+        "From the root both MIN nodes are taken, and each gives only its first MAX child.",
+        "Those MAX nodes include both of their leaves.",
+        "The cluster is A,B,E,F."
       ]
     },
     "cs3003-2023-t2-quiz2-na-q66": {
+      "model": "claude-sonnet-5-6",
+      "value": "A,B,E,F,G",
       "steps": [
-        "Begin with the initial cluster and always process the entry with the highest h. A leaf becomes SOLVED once it is picked and evaluated.",
-        "The initial leaves are A, B, E, F. All start LIVE with h = infinity, so all four are evaluated: 20, 19, 14 and 55.",
-        "F = 55 is the highest, so the square above E,F is solved with 55. The circle above is MIN, so its next square is opened and G and H become LIVE with h = 55.",
-        "G is picked first and becomes SOLVED with min(55,98) = 55. This solves the square, the circle and then the root before H is evaluated, so the solved leaves are A,B,E,F,G."
+        "SSS* takes the entry with the highest bound first and marks a leaf SOLVED when it is evaluated.",
+        "A, B, E and F are solved first, so the two first MAX nodes get 20 and 55.",
+        "The search moves to the sibling MAX nodes; G under the right one has the higher bound 55 and G = 98 solves that node at 55, so H is never needed and the root is solved with 55.",
+        "The SOLVED horizon nodes are A,B,E,F,G."
       ]
     },
     "cs3003-2023-t2-quiz2-na-q67": {
+      "model": "claude-sonnet-5-6",
+      "value": "D",
       "steps": [
-        "Rank the outcomes as L < D < W. Squares (MAX) take the best value and circles (MIN) take the worst, working up from level e.",
-        "Level d circles: d2 = min(D,D,W) = D, d5 = min(D,L,D) = L, d8 = min(L,D,L) = L, d11 = min(L,L,D) = L.",
-        "Level c squares: c2 = D, c5 = max(L,L,D) = D, c8 = max(L,L,D) = D, c11 = max(L,L,W) = W.",
-        "Level b circles: b1 = L, b2 = min(W,D,W) = D, b3 = L, b4 = min(D,W,D) = D. MAX's best is D, so the game is a draw."
+        "Back up values from the bottom, taking the minimum at MIN nodes and the maximum at MAX nodes.",
+        "The nodes c2, c5, c8 and c11 get D, D, D and W.",
+        "The four MIN nodes b1 to b4 get L, D, L and D.",
+        "MAX takes the best of these, so the outcome is D."
       ]
     },
     "cs3003-2023-t2-quiz2-na-q68": {
@@ -213,19 +231,23 @@
       ]
     },
     "cs3003-2023-t2-quiz2-na-q69": {
+      "model": "claude-sonnet-5-6",
+      "value": "c2,D",
       "steps": [
-        "A node is 'don't care' if its value cannot change the result, given what has already been seen from left to right.",
-        "c1 = L is already the worst for MAX, so b1 = L whatever c2 and c3 are. In the same way c7 = L fixes b3 = L, so c8 and c9 do not matter.",
-        "b2 is min(W,D,W) = D, and all its children are needed. After that MAX already has D, and c10 = D means b4 cannot be better than D, so c11 and c12 do not matter.",
-        "Their minimax values are c2,D or c3,L or c8,D or c9,L or c11,W or c12,D. Any one of these pairs is a correct answer."
+        "A node is don't care when its value cannot change the result during left to right evaluation.",
+        "Since c1 is L, b1 is already at the lowest value, so c2 and c3 need not be examined.",
+        "The value of c2 itself is the maximum of its children, which is D.",
+        "One correct answer is c2,D."
       ]
     },
     "cs3003-2023-t2-quiz2-na-q70": {
+      "model": "claude-sonnet-5-6",
+      "value": "d6,W",
       "steps": [
-        "The current outcome is D, from b2 = D and b4 = D. Look for one leaf that can lift a level b node to W; lowering the result would need changes in both b2 and b4.",
-        "b2 is the minimum of c4 = W, c5 = D and c6 = W. So only c5 is holding b2 back from W.",
-        "c5 is a MAX node over d4 = L, d5 = L and d6 = D. Changing the leaf d4 or d6 to W makes c5 = W, so b2 = W and the root becomes W.",
-        "So the answer is d4,W or d6,W. In b4, both c10 and c12 are D, so a single change there is not enough."
+        "The game is a draw now, so find one leaf whose change lets MAX force a win.",
+        "Under b2 the other replies c4 and c6 are already W, so only c5 is holding it to D.",
+        "c5 is a MAX node, so changing its leaf child d6 to W makes c5, b2 and the root W.",
+        "The answer is d6,W."
       ]
     }
   }

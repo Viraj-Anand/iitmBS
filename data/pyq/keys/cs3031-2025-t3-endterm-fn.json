@@ -55,11 +55,13 @@
       ]
     },
     "cs3031-2025-t3-endterm-fn-q15": {
+      "model": "claude-sonnet-5-6",
+      "value": "0x18",
       "steps": [
-        "In a bus transfer, the source register has Output = 1 and the destination register has Input = 1. Everything else is 0.",
-        "The source is A, so A Output = 1. The destination is B, so B Input = 1.",
-        "In order (memory read, write, A in, out, B in, out, C in, out) the bits are 0 0 0 1 1 0 0 0.",
-        "0001 1000 in hexadecimal is 0x18."
+        "Each bit of the control word switches one signal on, in the order shown in the table.",
+        "The order is memory read, memory write, then input and output for A, B and C.",
+        "Moving A to B needs only A output and B input to be 1.",
+        "The word is 00011000, which is 0x18."
       ]
     },
     "cs3031-2025-t3-endterm-fn-q16": {
@@ -70,11 +72,13 @@
       ]
     },
     "cs3031-2025-t3-endterm-fn-q17": {
+      "model": "claude-sonnet-5-6",
+      "value": "0x2F46",
       "steps": [
-        "Write both register numbers in 5 bits: destination d = 18 and source r = 25. Then fill the r and d places of 0010 11rd drdr rrdd from left to right, high bit first.",
-        "d = 18 = 10010 and r = 25 = 11001.",
-        "11rd becomes 1111, drdr becomes 0 1 0 0 = 0100, and rrdd becomes 01 10 = 0110.",
-        "The word is 0010 1111 0100 0110 = 0x2F46."
+        "Write both register numbers in 5 bits and place them into the r and d positions of the format, highest bit first.",
+        "The source R25 is r = 11001 and the destination R18 is d = 10010.",
+        "Filling 0010 11rd drdr rrdd gives 0010 1111 0100 0110.",
+        "In hexadecimal this is 0x2F46."
       ]
     },
     "cs3031-2025-t3-endterm-fn-q19": {

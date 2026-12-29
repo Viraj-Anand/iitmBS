@@ -140,12 +140,13 @@
       ]
     },
     "se2001-2023-t3-quiz2-na-q239": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "/home/pinky",
       "steps": [
-        "The command cd - switches the shell between two directories: the current one and the previous one. Each run swaps them, so repeated runs alternate between the two.",
-        "Before the loop, the current directory is /var and the previous directory is /home/pinky, since the earlier cd /var moved the shell away from /home/pinky.",
-        "The loop runs cd - eleven times. After the first run the shell is in /home/pinky, after the second it is back in /var, and so on. An odd number of swaps leaves it in the starting-previous directory, /home/pinky.",
-        "So the final pwd prints /home/pinky."
+        "cd - swaps between the current directory and the previous one.",
+        "You start in /var with /home/pinky as the previous directory, so each call flips between the two.",
+        "After an odd number of flips (11) you end at the other directory.",
+        "So pwd prints /home/pinky."
       ]
     },
     "se2001-2023-t3-quiz2-na-q254": {

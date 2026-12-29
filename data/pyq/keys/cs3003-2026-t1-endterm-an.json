@@ -10,11 +10,13 @@
       ]
     },
     "cs3003-2026-t1-endterm-an-q4": {
+      "model": "claude-sonnet-5-6",
+      "value": "cEa,bEc,aTb",
       "steps": [
-        "First find the shortest state path from 212 to 131, then name each move. E means the source jug becomes empty, T means the target jug becomes full, ET means both.",
-        "212 to 410: c pours its 2L into a. Jug c is empty and a has 4L out of 5L, so it is not full. The move is cEa.",
-        "410 to 401: b pours its 1L into c. Jug b is empty and c has 1L out of 2L, so the move is bEc.",
-        "401 to 131: a fills b with 3L and still has 1L left, so the move is aTb. The sequence is cEa,bEc,aTb."
+        "Search the states breadth first from 212 until 131 appears, to get the fewest moves.",
+        "Pouring c into a gives 410, and pouring b into c then gives 401.",
+        "Topping up b from a turns 401 into 131.",
+        "The shortest sequence is cEa,bEc,aTb."
       ]
     },
     "cs3003-2026-t1-endterm-an-q8": {
@@ -42,19 +44,23 @@
       ]
     },
     "cs3003-2026-t1-endterm-an-q11": {
+      "model": "claude-sonnet-5-6",
+      "value": "B,D",
       "steps": [
-        "Use the best assignment: the first leaf under each MAX node should be large enough (>= beta = 3) to stop the search there.",
-        "With evals 3,1,4,2, leaf A = 3 is >= beta, so the left MAX node stops and its second leaf B is not seen.",
-        "Beta stays 3 at the MIN root. In the right MAX node, C = 4 >= 3, so D is not seen.",
-        "The pruned leaves are B,D. A and C are always evaluated because they are the first leaf under each MAX node."
+        "The subtree root is a MIN node with two MAX children, and it starts with alpha = 1 and beta = 3.",
+        "Cutting the whole right child needs the left child to be worth at most 1, which two different values from 1 to 4 cannot give.",
+        "So make A at least 3, which cuts B, and then make C at least 3, which cuts D, for example A = 3 and C = 4.",
+        "The pruned leaves are B,D."
       ]
     },
     "cs3003-2026-t1-endterm-an-q12": {
+      "model": "claude-sonnet-5-6",
+      "value": "A,C,E,G,H,I,J",
       "steps": [
-        "Build the initial clusters: keep all children at MAX nodes and only the leftmost child at MIN nodes. This gives the first set of leaves.",
-        "The initial leaves are A, C, E, G, I, J. They are all live with h = infinity, so each one comes to the top and gets solved: A=5, C=4, E=3, G=6, I=2, J=1.",
-        "G = 6 is the highest. Its MIN parent has another child, so H is added as live with bound 6. H becomes solved with min(6,7) = 6.",
-        "H is on top and solves its MIN parent, and then the nodes above it up to the root with value 6. So the solved leaves are A,C,E,G,H,I,J; B, D and F are never opened."
+        "SSS* solves the first leaf under every MIN choice before following the highest value.",
+        "A, C, E, G, I and J are solved first with 5, 4, 3, 6, 2 and 1.",
+        "G is highest, so its sibling H is solved with bound 6, and this solves the middle branch and then the root; B, D and F are never opened.",
+        "The solved nodes are A,C,E,G,H,I,J."
       ]
     },
     "cs3003-2026-t1-endterm-an-q13": {
@@ -66,11 +72,13 @@
       ]
     },
     "cs3003-2026-t1-endterm-an-q14": {
+      "model": "claude-sonnet-5-6",
+      "value": "S,C,A,B,F",
       "steps": [
-        "AO* repeatedly follows the best marked choice from S, expands an unsolved node there, and sends the new cost up. Every edge costs 2, and an arc means AND (add all the branches).",
-        "Expand S: A = 16+2 = 18, B = 20+2 = 22, C = 14+2 = 16, so go to C. Expand C: (10+2)+(8+2) = 22, so C now costs 24 at S and A (18) is best.",
-        "Expand A: (14+2)+(10+2) = 28, so A costs 30 at S and B (22) is best. Expand B: (10+2)+(10+2)+(8+2) = 34, so B costs 36 and C (24) is best again.",
-        "Under C, H is primitive and already solved, so expand F: 10+2 = 12. Now C = 12+14 = 26, S = 28 and it is solved. The order is S,C,A,B,F."
+        "AO* follows the cheapest marked option, expands its costliest unsolved node and revises costs, adding 2 per edge.",
+        "C is cheapest at first (16) and becomes 24 after expansion, so A (18) is expanded and becomes 30.",
+        "Then B (22) is expanded and becomes 36, so the mark returns to C, where F is expanded.",
+        "F is solved at 12 and S is solved through C at 28, giving S,C,A,B,F."
       ]
     },
     "cs3003-2026-t1-endterm-an-q15": {

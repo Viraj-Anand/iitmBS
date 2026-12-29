@@ -122,11 +122,12 @@
       ]
     },
     "cs2001-2023-t2-quiz2-na-q69": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "conn.commit()",
       "steps": [
-        "In psycopg2, every statement runs inside a transaction, and the change is only made permanent when the connection's commit method is called.",
-        "The code calls cur.execute with the insert, but it never calls conn.commit() before conn.close() runs in the finally block. Closing the connection without a commit discards the uncommitted insert, so the row (6, Pranav, 89) never appears in the table.",
-        "The missing command is conn.commit(). It should be written in lowercase without spaces and placed after cur.execute(...), for example on the line after the #write down the code here comment."
+        "psycopg2 does not save changes automatically; a change stays in an open transaction.",
+        "The code runs the insert and closes the cursor and connection without ever confirming the transaction, so it is rolled back.",
+        "The missing command after execute is conn.commit()."
       ]
     },
     "cs2001-2023-t2-quiz2-na-q65": {

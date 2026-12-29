@@ -109,19 +109,21 @@
       ]
     },
     "da5006-2024-t1-quiz1-na-q174": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "scale",
       "steps": [
-        "Correlation-based template matching is sensitive to geometric differences, so a template that is not an exact copy of a patch in the scene can still give a meaningful match when the main geometric properties agree with the scene. The two conditions named in the passage are the geometric ones, followed by the general appearance.",
-        "The passage lists two conditions before 'general appearance is right', and these are the usual geometric factors for template matching: the template's size relative to the object in the scene, and its orientation. A mismatch in either one would stop the correlation peak from being meaningful, even when the overall look is similar.",
-        "So blank (a) is the scale (size) of the template, which should match the size of the corresponding subimage in the scene. Blank (b) would be the orientation, which should also match."
+        "Correlation compares pixels in place, so consider which geometric mismatches would ruin the match.",
+        "The template and the object must be about the same size.",
+        "Blank (a) is scale."
       ]
     },
     "da5006-2024-t1-quiz1-na-q175": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "orientation",
       "steps": [
-        "Template matching by correlation slides the template over the scene and scores each position. A low score at a single position does not rule out a match, so the question asks what makes a near-miss still meaningful.",
-        "The two conditions are: (a) the correlation score at the best position is high enough to count as a real match, and (b) the best peak clearly stands out, being distinctly larger than the other correlation values in the scene, so it is not just noise or a flat response.",
-        "So for Blank (b), the answer is that the correlation peak must be clearly distinct, i.e. significantly higher than the other correlation values across the scene."
+        "Correlation compares pixels in place, so consider which geometric mismatches would ruin the match.",
+        "Besides size, the object must be rotated in about the same way as the template.",
+        "Blank (b) is orientation."
       ]
     },
     "da5006-2024-t1-quiz1-na-q180": {

@@ -81,50 +81,57 @@
       ]
     },
     "da5006-2024-t2-endterm-an-q264": {
+      "model": "claude-sonnet-5-6",
+      "value": "Feed Forward Network",
       "steps": [
-        "Block 2 is in the left-hand stack, which is the encoder. It is the second block, sitting above the attention block 8.",
-        "Each encoder layer has two sub-layers: multi-head self-attention first, and then a small fully connected network applied to each position separately.",
-        "Only one arrow enters block 2, not three for query, key and value. So it is not attention but the fully connected sub-layer.",
-        "The answer is Encoder Feed Forward Layer."
+        "Match the position of the box with the standard encoder-decoder transformer design.",
+        "It is the second sublayer of the encoder, coming after self-attention.",
+        "Component 2 is Feed Forward Network."
       ]
     },
     "da5006-2024-t2-endterm-an-q265": {
+      "model": "claude-sonnet-5-6",
+      "value": "Output Embedding",
       "steps": [
-        "Block 3 is at the bottom of the right-hand (decoder) side, just before positional encoding is added.",
-        "The decoder receives the output tokens generated so far (shifted right). These tokens must be turned into vectors before the attention layers can use them.",
-        "That token-to-vector step is an embedding, and on the decoder side it works on output tokens.",
-        "The answer is Output Embedding. The matching block 6 on the encoder side is the input embedding."
+        "Match the position of the box with the standard encoder-decoder transformer design.",
+        "It turns the shifted output tokens into vectors before positional encoding is added on the decoder side.",
+        "Component 3 is Output Embedding."
       ]
     },
     "da5006-2024-t2-endterm-an-q266": {
+      "model": "claude-sonnet-5-6",
+      "value": "Softmax",
       "steps": [
-        "Block 4 is the very last block at the top of the decoder. Think about what form the final prediction must have.",
-        "The block just below it (block 5) gives one raw score for each word in the vocabulary.",
-        "To pick the next word, these scores must become probabilities that are positive and sum to 1.",
-        "The function that does this is Softmax, so block 4 is Softmax."
+        "Match the position of the box with the standard encoder-decoder transformer design.",
+        "It is the last layer and turns scores into word probabilities.",
+        "Component 4 is Softmax."
       ]
     },
     "da5006-2024-t2-endterm-an-q267": {
+      "model": "claude-sonnet-5-6",
+      "value": "Linear",
       "steps": [
-        "Block 5 sits between the top of the decoder stack and the final block 4, which produces probabilities.",
-        "The decoder outputs a vector of model size (for example 512), but we need one score for each vocabulary word.",
-        "A single fully connected layer with no activation maps the model size to the vocabulary size. Its scores (logits) then go to the softmax.",
-        "The answer is Linear projection."
+        "Match the position of the box with the standard encoder-decoder transformer design.",
+        "It sits between the decoder stack and softmax and maps vectors to vocabulary scores.",
+        "Component 5 is Linear."
       ]
     },
     "da5006-2024-t2-endterm-an-q268": {
+      "model": "claude-sonnet-5-6",
+      "value": "Input Embedding",
       "steps": [
-        "Block 6 is at the bottom of the left-hand (encoder) side, just before positional encoding is added.",
-        "The encoder receives the source tokens. They are only ids, so they must first be converted into dense vectors.",
-        "This token-to-vector step on the encoder side is the Input Embedding. The similar block 3 on the decoder side is the output embedding."
+        "Match the position of the box with the standard encoder-decoder transformer design.",
+        "It turns input tokens into vectors before positional encoding is added on the encoder side.",
+        "Component 6 is Input Embedding."
       ]
     },
     "da5006-2024-t2-endterm-an-q269": {
+      "model": "claude-sonnet-5-6",
+      "value": "Feed Forward Network",
       "steps": [
-        "Block 7 is in the right-hand (decoder) stack. It is the third and last sub-layer before the output goes up to block 5.",
-        "A decoder layer has three sub-layers in order: masked self-attention (block 1), attention over the encoder output (block 9), and a position-wise fully connected network.",
-        "Block 7 has a single input arrow, not separate query, key and value arrows. So it is the fully connected sub-layer.",
-        "The answer is Decoder Feed Forward Layer."
+        "Match the position of the box with the standard encoder-decoder transformer design.",
+        "It is the last sublayer of the decoder block.",
+        "Component 7 is Feed Forward Network."
       ]
     },
     "da5006-2024-t2-endterm-an-q270": {

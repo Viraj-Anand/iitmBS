@@ -32,11 +32,13 @@
       ]
     },
     "se2001-2024-t3-endterm-an-q441": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "LAA",
       "steps": [
-        "The script is a pipeline that transforms the input string, then loops over its words and prints the first letter of each word without a newline. Trace the input through each stage in order.",
-        "sed finds no asterisks, so the string is unchanged. The first tr turns each hyphen into a space, giving linux_is awesome and_powerful. The second tr deletes underscores, giving linuxis awesome andpowerful. The last tr converts it to uppercase, giving LINUXIS AWESOME ANDPOWERFUL.",
-        "The loop splits this string on spaces into three words: LINUXIS, AWESOME and ANDPOWERFUL. For each word, ${i:0:1} takes the first character, and echo -n prints it without a newline, so the letters run together. The result is LAA."
+        "The pipeline cleans the string, and the loop then prints the first letter of each word.",
+        "Turning - into spaces and deleting _ gives linuxis awesome andpowerful, then upper case.",
+        "The words are LINUXIS, AWESOME and ANDPOWERFUL.",
+        "echo -n joins the first letters on one line, giving LAA."
       ]
     },
     "se2001-2024-t3-endterm-an-q429": {

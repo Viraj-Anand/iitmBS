@@ -141,11 +141,12 @@
       ]
     },
     "da5006-2025-t2-quiz2-na-q252": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-sonnet-5-6",
+      "value": "j",
       "steps": [
-        "In the context vector formula, each term multiplies an attention weight alpha_tj by an encoder hidden state h_j, and the sum runs over the encoder positions using the index j.",
-        "The subscript on the encoder state h tells you which time step it belongs to, so the encoder state h_j is the one at encoder time step j, which is the index being summed over.",
-        "So the encoder state is at time j, since alpha_tj scores the decoder state at time t against the encoder state at time j."
+        "Look at the indices of the weight and of the encoder state in the sum.",
+        "In c_t = Σ α_tj h_j, the weight α_tj multiplies the encoder state h_j.",
+        "The encoder state is at time j."
       ]
     },
     "da5006-2025-t2-quiz2-na-q255": {

@@ -1,0 +1,39 @@
+<!-- Own text and examples. -->
+<section id="conditions">
+<h2>[[The four conditions for deadlock ~~ Deadlock ki chaar sharten]]</h2>
+<p>[[A <b>deadlock</b> is a set of processes each waiting for a resource held by another in the same set, so none of them can ever proceed. It needs all four of these at once: <b>mutual exclusion</b> (a resource can be held by only one process), <b>hold and wait</b> (a process keeps what it has while asking for more), <b>no preemption</b> (a resource cannot be forcibly taken away) and <b>circular wait</b> (a cycle of processes, each waiting on the next). Break any single one of the four and a deadlock becomes impossible. ~~ <b>Deadlock</b> ek aisa set of processes hai jahan har ek doosre ke paas rakhe resource ka intezaar kar raha hai, isliye koi bhi aage nahi badh sakta. Isko chaaron ek saath chahiye: <b>mutual exclusion</b> (resource sirf ek process ke paas ho sakta hai), <b>hold and wait</b> (process apna rakha hua chhodta nahi, naya maangta rehta hai), <b>no preemption</b> (resource zabardasti cheena nahi ja sakta) aur <b>circular wait</b> (processes ka ek chakra, har ek agle ka intezaar karta hua). In chaaron mein se koi ek tod do, deadlock namumkin ho jaata hai.]]</p>
+{{Q:conditions}}
+{{M:conditions}}
+</section>
+
+<section id="rag">
+<h2>[[Resource allocation graphs ~~ Resource allocation graphs]]</h2>
+<p>[[A <b>resource allocation graph</b> draws processes and resources as nodes. An edge from a resource to a process means that process <b>holds</b> it; an edge from a process to a resource means that process is <b>requesting</b> it. If every resource in the graph has only one instance, a <b>cycle</b> in the graph means a deadlock exists; the processes on that cycle are exactly the ones stuck waiting on each other. ~~ <b>Resource allocation graph</b> processes aur resources ko nodes ki tarah dikhata hai. Resource se process ki taraf edge matlab wo process use <b>hold</b> karta hai; process se resource ki taraf edge matlab wo process use <b>request</b> kar raha hai. Agar graph ke har resource ka ek hi instance hai, to graph mein ek <b>cycle</b> ka matlab deadlock hai; cycle par ke processes hi ek doosre ka intezaar kar rahe hain.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua sawaal]]</h4><p>[[P1 holds R1 and requests R2; P2 holds R2 and requests R1. Following the edges: P1 to R2 to P2 to R1 back to P1, a cycle. With one instance of each resource, this is a genuine deadlock: neither can ever get what it is waiting for. ~~ P1 ke paas R1 hai aur R2 maang raha hai; P2 ke paas R2 hai aur R1 maang raha hai. Edges follow karo: P1 se R2, R2 se P2, P2 se R1, wapas P1: ek cycle. Har resource ka ek instance ho to ye sachcha deadlock hai: koi bhi kabhi wo nahi paayega jiska intezaar kar raha hai.]]</p></div>
+<div class="demo" id="d-rag"><h4>[[Find the cycle ~~ Cycle dhoondo]]</h4><p class="hint">[[Given who holds and who requests what, is there a deadlock? ~~ Kisके paas kya hai aur kaun kya maang raha hai, deadlock hai ya nahi?]]</p><div class="body"></div></div>
+{{Q:rag}}
+{{M:rag}}
+</section>
+
+<section id="threads">
+<h2>[[Dining philosophers and threads ~~ Dining philosophers aur threads]]</h2>
+<p>[[The <b>dining philosophers</b> problem puts five philosophers around a table with five forks, one between each pair, and each needs both neighbouring forks to eat. If every philosopher picks up the fork on their left first and then waits for the one on their right, and all do this at once, every fork is held and every philosopher waits forever: a deadlock built entirely from the circular-wait condition. A simple fix is to make one philosopher pick up their right fork first, breaking the symmetry and the cycle. ~~ <b>Dining philosophers</b> problem mein paanch philosophers ek table ke around hain paanch forks ke saath, har jode ke beech ek, aur har philosopher ko khana khaane ke liye dono paas wale forks chahiye. Agar har philosopher pehle apne left ka fork uthaaye aur phir right ka intezaar kare, aur sab ek saath aisa karein, to har fork liya hua hai aur har philosopher hamesha intezaar karta hai: poora circular-wait se bana deadlock. Simple fix ye hai ki ek philosopher pehle apna right fork uthaaye, symmetry aur cycle tod kar.]]</p>
+<p>[[Threads inside one process share memory, so the same race conditions and deadlocks from the last two weeks apply to them directly, and a lock is just as necessary; the only difference from separate processes is that threads already share their address space for free. ~~ Ek process ke andar threads memory share karte hain, isliye pichle do hafton ki race conditions aur deadlocks unpar bhi seedhe lagu hoti hain, aur lock utna hi zaroori hai; alag processes se bas itna farak hai ki threads apna address space muft mein share karte hain.]]</p>
+<div class="demo" id="d-philosophers"><h4>[[Hand out the forks ~~ Forks baanto]]</h4><p class="hint">[[Give everyone the left fork first and see what happens. ~~ Sabko pehle left fork do aur dekho kya hota hai.]]</p><div class="body"></div></div>
+{{M:threads}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[reading a resource-allocation graph to decide whether a deadlock exists, and the number of forks needed to guarantee no deadlock among dining philosophers. ~~ resource-allocation graph padhkar deadlock hai ya nahi batana, aur dining philosophers mein deadlock na ho iske liye kitne forks chahiye.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

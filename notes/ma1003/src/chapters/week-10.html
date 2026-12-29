@@ -1,0 +1,35 @@
+<section id="steep">
+<h2>Steepest ascent and descent</h2>
+<p>[[Since $D_uf=\nabla f\cdot u=\|\nabla f\|\cos\theta$ for a unit vector u, the directional derivative is largest when u points along the gradient ($\theta=0$). So $\nabla f/\|\nabla f\|$ is the direction of steepest ascent, the maximum rate is $\|\nabla f\|$, and $-\nabla f/\|\nabla f\|$ is the direction of steepest descent. Any direction perpendicular to the gradient gives rate zero. ~~ Unit vector u ke liye $D_uf=\nabla f\cdot u=\|\nabla f\|\cos\theta$, isliye directional derivative sabse bada tab hota hai jab u gradient ki taraf ho ($\theta=0$). To $\nabla f/\|\nabla f\|$ steepest ascent ki direction hai, maximum rate $\|\nabla f\|$ hai, aur $-\nabla f/\|\nabla f\|$ steepest descent ki direction hai. Gradient ke perpendicular har direction mein rate zero hota hai.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[For $f=x^2+y^2$ at (3, 4): $\nabla f=(6,8)$ with length 10. The steepest ascent direction is (0.6, 0.8) and the maximum rate is 10. ~~ $f=x^2+y^2$ ke liye (3, 4) par: $\nabla f=(6,8)$, length 10. Steepest ascent direction (0.6, 0.8) aur maximum rate 10 hai.]]</p></div>
+<div class="demo" id="d-grad"><h4>[[Walk uphill on a surface ~~ Surface par upar chado]]</h4><p class="hint">[[The surface is f = 9 - x squared - 2y squared. Each step moves along the gradient. ~~ Surface hai f = 9 - x ka square - 2y ka square. Har step gradient ki direction mein chalta hai.]]</p><div class="body"></div></div>
+{{Q:steep}}
+{{M:steep}}
+</section>
+<section id="tangent">
+<h2>Tangent lines and tangent planes</h2>
+<p>[[For $z=f(x,y)$ the tangent plane at $(a,b)$ is $z=f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b)$. It is the best linear approximation of f near that point. For a level curve $f(x,y)=c$, the gradient is normal to the curve, so the tangent line at (a, b) is $f_x(a,b)(x-a)+f_y(a,b)(y-b)=0$. ~~ $z=f(x,y)$ ka $(a,b)$ par tangent plane $z=f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b)$ hai. Ye us point ke paas f ka sabse achha linear approximation hai. Level curve $f(x,y)=c$ ke liye gradient curve ke normal hota hai, isliye (a, b) par tangent line $f_x(a,b)(x-a)+f_y(a,b)(y-b)=0$ hai.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[For $f=x^2+y^2$ at (1, 2): $f=5$, $f_x=2$, $f_y=4$, so $z=5+2(x-1)+4(y-2)$, which is $z=2x+4y-5$. ~~ $f=x^2+y^2$ ke liye (1, 2) par: $f=5$, $f_x=2$, $f_y=4$, isliye $z=5+2(x-1)+4(y-2)$, yaani $z=2x+4y-5$.]]</p></div>
+{{Q:tangent}}
+{{M:tangent}}
+</section>
+<section id="critical">
+<h2>Critical points</h2>
+<p>[[A critical point is a point where the gradient is zero or does not exist. Every local maximum or minimum inside the domain is a critical point, but a critical point need not be either one: it can be a saddle. To find them, set all partial derivatives to zero and solve the equations together. ~~ Critical point wo point hai jahan gradient zero ho ya exist na kare. Domain ke andar har local maximum ya minimum critical point hota hai, lekin har critical point inme se ho ye zaroori nahi: wo saddle bhi ho sakta hai. Inhe dhoondne ke liye sabhi partial derivatives ko zero rakho aur equations saath solve karo.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[For $f=x^2+xy+y^2-3x$: $f_x=2x+y-3=0$ and $f_y=x+2y=0$. So $x=-2y$, giving $-3y-3=0$, so $y=-1$ and $x=2$. ~~ $f=x^2+xy+y^2-3x$ ke liye: $f_x=2x+y-3=0$ aur $f_y=x+2y=0$. To $x=-2y$, jisse $-3y-3=0$, yaani $y=-1$ aur $x=2$.]]</p></div>
+{{Q:critical}}
+{{M:critical}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[finding critical points, writing tangent planes or lines, and giving the direction of steepest ascent. ~~ critical points dhoondna, tangent plane ya line likhna, aur steepest ascent ki direction batana.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

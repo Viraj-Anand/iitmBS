@@ -1,0 +1,50 @@
+<section id="sample">
+<h2>Samples and statistics</h2>
+<p>[[A <b>sample</b> of size $n$ from a distribution $X$ is a set of i.i.d. random variables $X_1,\dots,X_n$. A <b>statistic</b> is any function of the sample, such as the mean, so it is a random variable with its own distribution. The number you compute from one data set is one value of it. ~~ Distribution $X$ se size $n$ ka <b>sample</b> matlab i.i.d. random variables $X_1,\dots,X_n$. <b>Statistic</b> sample ka koi bhi function hai, jaise mean, isliye wo khud random variable hai jiska apna distribution hai. Ek data set se nikla number uski ek value hai.]]</p>
+<div class="key">$$\bar X=\frac1n\sum X_i,\qquad S^2=\frac1{n-1}\sum (X_i-\bar X)^2$$</div>
+<p>[[$S^2$ is the <b>sample variance</b>. It divides by $n-1$ so that on average it equals the true variance $\sigma^2$. ~~ $S^2$ <b>sample variance</b> hai. $n-1$ se bhaag isliye ki average mein ye asli variance $\sigma^2$ ke barabar ho.]]</p>
+<div class="ex ana"><h4>[[Comparison: tasting a pot ~~ Misaal: daal chakhna]]</h4><p>[[One spoon from the pot is a sample. Another spoon tastes a little different. The pot's true taste is fixed, what you taste varies. ~~ Handi se ek chammach sample hai. Doosra chammach thoda alag. Handi ka asli swaad fixed hai, chakhne wala badalta hai.]]</p></div>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[Data 4, 7, 7, 10. $\bar x=7$. Squared distances 9, 0, 0, 9, total 18, so $s^2=18/3=6$. ~~ Data 4, 7, 7, 10. $\bar x=7$. Doori ke square 9, 0, 0, 9, total 18, to $s^2=18/3=6$.]]</p></div>
+{{Q:stat}}
+{{M:sample}}
+</section>
+<section id="empirical">
+<h2>Empirical distribution</h2>
+<p>[[The <b>empirical distribution</b> puts probability $1/n$ on each observed value. The fraction of observations in an event $A$ estimates $P(A)$. ~~ <b>Empirical distribution</b> har observed value par $1/n$ probability rakhta hai. Event $A$ mein aane wale observations ka fraction $P(A)$ ka andaza hai.]]</p>
+<div class="key">$$\hat P(A)=\frac{\#\{i:X_i\in A\}}{n},\qquad E[\hat P(A)]=P(A),\qquad Var(\hat P(A))=\frac{P(A)(1-P(A))}{n}$$</div>
+<p>[[Descriptive statistics such as the mean, variance, median and quartiles of the data are those of the empirical distribution (with $n$ in place of $n-1$ for its variance). As $n$ grows it settles onto the true distribution. ~~ Data ka mean, variance, median, quartile empirical distribution ke hi hain (uske variance mein $n-1$ ki jagah $n$). $n$ badhne par ye asli distribution par baith jaata hai.]]</p>
+<div class="demo" id="d-emp"><h4>[[Empirical against true ~~ Empirical banaam asli]]</h4><p class="hint">[[Roll a fair die more and more times. ~~ Fair die zyada se zyada baar phenko.]]</p><div class="body"></div></div>
+{{Q:frac}}
+{{M:empirical}}
+</section>
+<section id="meanvar">
+<h2>Sums and the sample mean</h2>
+<p>[[For i.i.d. samples with mean $\mu$ and variance $\sigma^2$, expectation adds and so does variance, because independence removes covariances. ~~ Mean $\mu$, variance $\sigma^2$ wale i.i.d. samples mein expectation judta hai aur variance bhi, kyunki independence se covariance hat jaata hai.]]</p>
+<div class="key">$$E\Big[\sum X_i\Big]=n\mu,\quad Var\Big(\sum X_i\Big)=n\sigma^2,\quad E[\bar X]=\mu,\quad Var(\bar X)=\frac{\sigma^2}{n},\quad E[S^2]=\sigma^2$$</div>
+<p>[[The standard deviation of $\bar X$ is $\sigma/\sqrt n$. To halve it you need four times the data. For two independent sample means, $Var(\bar X_1-\bar X_2)=\sigma^2/n_1+\sigma^2/n_2$. ~~ $\bar X$ ka SD $\sigma/\sqrt n$. Use aadha karne ke liye chaar guna data chahiye. Do independent sample means ke liye $Var(\bar X_1-\bar X_2)=\sigma^2/n_1+\sigma^2/n_2$.]]</p>
+<div class="demo" id="d-mean"><h4>[[Spread of the sample mean ~~ Sample mean ka failav]]</h4><p class="hint">[[Many samples are drawn from the same die. Change the size of each. ~~ Ek hi die se kai samples. Har sample ka size badlo.]]</p><div class="body"></div></div>
+{{Q:sdmean}}
+{{M:meanvar}}
+</section>
+<section id="lln">
+<h2>The weak law of large numbers</h2>
+<p>[[Apply Chebyshev to $\bar X$. The chance that the sample mean is far from $\mu$ shrinks to 0 as $n$ grows. ~~ $\bar X$ par Chebyshev lagao. $n$ badhne par sample mean ke $\mu$ se door hone ka chance 0 ki taraf.]]</p>
+<div class="key">$$P(|\bar X-\mu|\gt\delta)\le\frac{\sigma^2}{n\,\delta^2}$$</div>
+<p>[[To guarantee $P(|\bar X-\mu|\le\delta)\ge p$, it is enough that $n\ge\sigma^2/(\delta^2(1-p))$. For a proportion, $\sigma^2=p(1-p)\le1/4$. ~~ $P(|\bar X-\mu|\le\delta)\ge p$ pakka karne ko $n\ge\sigma^2/(\delta^2(1-p))$ kaafi hai. Proportion ke liye $\sigma^2=p(1-p)\le1/4$.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[$\sigma^2=4$, $\delta=0.5$, confidence 0.9: $n\ge4/(0.25\cdot0.1)=160$. ~~ $\sigma^2=4$, $\delta=0.5$, confidence 0.9: $n\ge4/(0.25\cdot0.1)=160$.]]</p></div>
+{{Q:wlln}}
+{{M:lln}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[expected value and variance of the sample mean, sample variance, fractions from data, and the sample size from the weak law. ~~ sample mean ka expected value aur variance, sample variance, data se fractions, aur weak law se sample size.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

@@ -1,0 +1,30 @@
+<section id="mledist">
+<h2>Distribution of the MLE</h2>
+<p>[[For large samples, the MLE $\hat\theta$ is approximately normal, centred at the true $\theta$, with variance given by the inverse of the Fisher information: $\hat\theta\approx N(\theta,\,I(\theta)^{-1})$. This lets confidence intervals and hypothesis tests be built from the MLE even when no exact finite-sample distribution is available, which is common outside the simplest normal-errors linear model. More Fisher information (a sharper, more curved log-likelihood near its peak) means a more precise (lower variance) estimator. ~~ Bade samples ke liye, MLE $\hat\theta$ lagbhag normal, asli $\theta$ par kendrit, variance Fisher information ke inverse se: $\hat\theta\approx N(\theta,\,I(\theta)^{-1})$. Isse MLE se confidence intervals aur hypothesis tests bante, chahe koi exact finite-sample distribution maujood na ho, jo sabse saadhe normal-errors linear model ke bahar aam hai. Zyaada Fisher information (chotti ke kareeb tez, zyaada mudi hui log-likelihood) matlab zyaada precise (kam variance) estimator.]]</p>
+<div class="demo" id="d-mlevar"><h4>[[How precise is the MLE? ~~ MLE kitna precise hai?]]</h4><div class="body"></div></div>
+{{M:mledist}}
+{{Q:mledist}}
+</section>
+
+<section id="predict">
+<h2>Prediction, estimation, and choosing a project</h2>
+<p>[[Estimating the mean response at a new $x_0$ and predicting a single new observation at $x_0$ both use $\hat y_0=x_0^T\hat\beta$ as the point estimate, but the prediction interval for a single new observation is wider than the confidence interval for the mean response, because it must also account for the error term's own variance, not just the uncertainty in $\hat\beta$. When choosing a guided project, pick a question with a clear response variable, a dataset you can actually access, and a model (or two to compare) that fits what you learned so far, rather than something needing techniques outside this course. ~~ Naye $x_0$ par mean response estimate karna aur naye observation ka prediction karna, dono $\hat y_0=x_0^T\hat\beta$ ko point estimate maante, par ek naye observation ke prediction interval, mean response ke confidence interval se zyaada chaudaa, kyunki usmein error term ka apna variance bhi shaamil karna padta, sirf $\hat\beta$ ki uncertainty nahi. Guided project chunte waqt, aisa sawaal chuno jiska response variable saaf ho, dataset milna aasaan ho, aur model (ya compare karne ko do) jo ab tak seekhe se mele, is course ke bahar ki techniques ki zaroorat na ho.]]</p>
+<div class="demo" id="d-interval"><h4>[[Prediction interval vs confidence interval ~~ Prediction interval vs confidence interval]]</h4><div class="body"></div></div>
+{{M:predict}}
+{{Q:predict}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[By syllabus, not past questions ~~ Syllabus se, past questions se nahi]]:</b> [[reading the large-sample normal approximation for the MLE, and telling a prediction interval from a confidence interval for the mean response ~~ MLE ka large-sample normal approximation padhna, aur prediction interval ko mean response ke confidence interval se alag pehchaanna]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

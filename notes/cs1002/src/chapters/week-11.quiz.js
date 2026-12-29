@@ -1,0 +1,16 @@
+module.exports=({group,num,mcq,multiq,mc})=>{
+mc('numpy','[[For <code>a = np.array([10, 20, 30, 40, 50])</code>, what does <code>a[1:4]</code> give? ~~ <code>a = np.array([10, 20, 30, 40, 50])</code> ke liye <code>a[1:4]</code> kya deta hai?]]',[
+ ['array([20, 30, 40])',1,'[[Right. Slicing a NumPy array works exactly like slicing a list: index 1 up to, not including, index 4. ~~ Sahi. NumPy array ko slice karna list jaisa hi hai: index 1 se index 4 tak, 4 ko chhod kar.]]'],
+ ['array([10, 20, 30, 40])',0,'[[Index 0 is not included when the slice starts at 1. ~~ Slice 1 se shuru ho to index 0 shaamil nahi hota.]]'],
+ ['array([20, 30, 40, 50])',0,'[[Index 4 (value 50) is excluded, since a slice stops before its end index. ~~ Index 4 (value 50) shaamil nahi, kyunki slice apne end index se pehle rukta hai.]]'],
+ ['array([10, 20, 30, 40, 50])',0,'[[This is a slice, not the whole array. ~~ Ye slice hai, poora array nahi.]]']],
+ '[[Slicing an array follows the same rule as slicing a list. ~~ Array slice karna list slice karne jaisa hi niyam follow karta hai.]]','[[Index 1, 2, 3 give the values 20, 30, 40. ~~ Index 1, 2, 3 se values 20, 30, 40 milti hain.]]');
+mc('pandas','[[For a DataFrame df with a column "age", what does <code>df[df["age"] &gt; 18]</code> give? ~~ Column "age" wale DataFrame df ke liye, <code>df[df["age"] &gt; 18]</code> kya deta hai?]]',[
+ ['[[Only the rows where age is greater than 18 ~~ Sirf wo rows jahan age 18 se zyada hai]]',1,'[[Right. The condition inside the brackets is applied row by row, and only the true rows survive. ~~ Sahi. Brackets ke andar wali condition row by row lagti hai, aur sirf sach wali rows bachti hain.]]'],
+ ['[[Only the age column ~~ Sirf age column]]',0,'[[Writing df["age"] alone would give the column; the comparison filters rows instead. ~~ Akela df["age"] likhne se column milta; yahan comparison rows filter karta hai.]]'],
+ ['[[The whole DataFrame, unchanged ~~ Poora DataFrame, bina badle]]',0,'[[The condition removes every row where age is 18 or less. ~~ Condition un saari rows ko hata deta hai jahan age 18 ya usse kam hai.]]'],
+ ['[[An error, since DataFrames cannot be compared ~~ Error, kyunki DataFrames compare nahi ho sakte]]',0,'[[Filtering a DataFrame with a condition like this is the normal way to select rows. ~~ Aisi condition se DataFrame filter karna rows chunne ka aam tareeka hai.]]']],
+ '[[The condition inside the square brackets picks which rows stay. ~~ Square brackets ke andar wali condition tay karti hai ki kaunsi rows rahengi.]]','[[Only rows with age greater than 18 pass the condition and are kept. ~~ Sirf age 18 se zyada wali rows condition pass karti hain aur bachti hain.]]');
+group('[[Arrays and tables ~~ Arrays aur tables]]');
+num('Shape of a 2D array','numpy',[[3,4],[2,5],[6,2]],(r,c)=>({q:`<p>[[A 2D NumPy array has ${r} rows and ${c} columns. What does a.shape[0] give? ~~ Ek 2D NumPy array mein ${r} rows aur ${c} columns hain. a.shape[0] kya deta hai?]]</p>`,a:r,w:[[c,'[[a.shape[0] gives the number of rows, a.shape[1] gives the number of columns. ~~ a.shape[0] rows ki ginti deta hai, a.shape[1] columns ki.]]']],h:'[[The first entry of shape is the row count. ~~ Shape ki pehli entry row count hai.]]',s:`<p>a.shape = (${r}, ${c}), so a.shape[0] = ${r}.</p>`}));
+};

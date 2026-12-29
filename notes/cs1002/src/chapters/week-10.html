@@ -1,0 +1,34 @@
+<section id="exc">
+<h2>Exception handling</h2>
+<p>[[A <code>try</code> block holds code that might fail. If it raises an error, the matching <code>except</code> block runs instead of crashing the program. <code>finally</code> runs no matter what, whether or not an error happened, often used to close a file or a connection. ~~ <code>try</code> block uska code rakhta hai jo fail ho sakta hai. Agar error aaye, to matching <code>except</code> block chalta hai, program crash hone ki jagah. <code>finally</code> har haal mein chalta hai, error aaye ya na aaye, aksar file ya connection band karne ke liye use hota hai.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[<code>try: x = int(input())</code> followed by <code>except ValueError: print("not a number")</code> catches the case where the user types text instead of a number, without the program stopping. ~~ <code>try: x = int(input())</code> ke baad <code>except ValueError: print("not a number")</code> us sthiti ko pakad leta hai jab user number ki jagah text likh de, bina program ko rukein.]]</p></div>
+<p>[[<code>raise ValueError("message")</code> lets your own code signal that something is wrong, to be caught by an except elsewhere, or to stop the program with a clear message if nothing catches it. ~~ <code>raise ValueError("message")</code> se tumhara khud ka code bata sakta hai ki kuch galat hai, jise kahin aur except pakad le, ya agar koi na pakde to program saaf message ke saath ruk jaaye.]]</p>
+<div class="demo" id="d-exc"><h4>[[Catch the exception ~~ Exception pakdo]]</h4><p class="hint">[[Change the input and see which branch runs. ~~ Input badlo aur dekho kaunsa branch chalta hai.]]</p><div class="body"></div></div>
+{{Q:exc}}
+{{M:exc}}
+</section>
+<section id="class">
+<h2>Classes and objects</h2>
+<p>[[A class is a blueprint for objects: it bundles data (attributes) with the actions that work on that data (methods). <code>class Dog: def __init__(self, name): self.name = name</code> defines a class with one attribute, name, set when an object is created: <code>d = Dog("Rex")</code>. ~~ Class objects ka blueprint hai: ye data (attributes) ko uspar kaam karne wale actions (methods) ke saath bandhta hai. <code>class Dog: def __init__(self, name): self.name = name</code> ek attribute, name, wali class banaata hai, jo object banne par set hota hai: <code>d = Dog("Rex")</code>.]]</p>
+<p>[[<code>self</code> is how a method refers to the particular object it was called on; it is always the first parameter of a method, and Python supplies it automatically when you write <code>d.bark()</code>. ~~ <code>self</code> wo tareeka hai jisse method us khaas object ko refer karta hai jis par wo call hua; ye hamesha method ka pehla parameter hota hai, aur Python ise khud bhar deta hai jab tum <code>d.bark()</code> likhte ho.]]</p>
+{{Q:class}}
+{{M:class}}
+</section>
+<section id="inherit">
+<h2>Inheritance and overriding</h2>
+<p>[[A class can inherit from another, written <code>class Puppy(Dog):</code>, gaining all of Dog's attributes and methods for free. Overriding a method means writing a new version with the same name in the child class; Python uses the child's version when it exists, falling back to the parent's otherwise. ~~ Ek class doosri se inherit kar sakti hai, <code>class Puppy(Dog):</code> likh kar, aur Dog ke saare attributes aur methods muft mein mil jaate hain. Method ko override karna matlab child class mein wahi naam ka naya version likhna; Python child ka version use karta hai agar hai, warna parent ka use karta hai.]]</p>
+{{M:inherit}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[reading a try-except block, and tracing a class with __init__ and a method. ~~ try-except block padhna, aur __init__ aur ek method wali class chalaana.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

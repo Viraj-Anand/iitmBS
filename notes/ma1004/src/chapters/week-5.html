@@ -1,0 +1,44 @@
+<section id="transform">
+<h2>The density of a function</h2>
+<p>[[Given the density of $X$ and $Y=g(X)$, what is the density of $Y$? The safe method is the <b>CDF method</b>: write $F_Y(y)=P(g(X)\le y)$, turn it into a statement about $X$, then differentiate. First find the range of $Y$. ~~ $X$ ki density aur $Y=g(X)$ diya ho to $Y$ ki density? Pakka tareeka <b>CDF method</b>: $F_Y(y)=P(g(X)\le y)$ likho, use $X$ ke baare mein statement banao, phir differentiate. Pehle $Y$ ki range nikaalo.]]</p>
+<p>[[When $g$ is strictly increasing or strictly decreasing and differentiable, a shortcut works: ~~ Jab $g$ strictly increasing ya decreasing aur differentiable ho to shortcut:]]</p>
+<div class="key">$$f_Y(y)=\frac{f_X(g^{-1}(y))}{\left|g'(g^{-1}(y))\right|}$$</div>
+<p>[[For $Y=aX+b$ this gives $f_Y(y)=\frac1{|a|}f_X\!\left(\frac{y-b}{a}\right)$. So a linear change of a uniform is uniform. If $g$ is not one-to-one, as with $X^2$ on both signs, add the contributions of every branch. ~~ $Y=aX+b$ ke liye $f_Y(y)=\frac1{|a|}f_X\!\left(\frac{y-b}{a}\right)$. Isliye uniform ka linear change uniform rehta hai. $g$ one-to-one na ho, jaise dono sign par $X^2$, to har branch ka hissa jodo.]]</p>
+<div class="ex ana"><h4>[[Comparison: stretching dough ~~ Misaal: aata khinchna]]</h4><p>[[Spread the same amount of dough over a longer stretch and it gets thinner. Where $g$ stretches, the density drops; where it squeezes, the density rises. ~~ Utna hi aata lambi jagah par failao to patla ho jaata hai. Jahan $g$ kheenchta hai density girti hai, jahan dabata hai badhti hai.]]</p></div>
+<div class="ex"><h4>[[Worked example: square root ~~ Example: square root]]</h4><p>[[$X\sim$Uniform[0,1], $Y=\sqrt X$. For $0\lt y\lt1$, $F_Y(y)=P(\sqrt X\le y)=P(X\le y^2)=y^2$, so $f_Y(y)=2y$. ~~ $X\sim$Uniform[0,1], $Y=\sqrt X$. $0\lt y\lt1$ par $F_Y(y)=P(\sqrt X\le y)=P(X\le y^2)=y^2$, to $f_Y(y)=2y$.]]</p></div>
+<div class="demo" id="d-trans"><h4>[[Reshape a density ~~ Density ka aakaar badlo]]</h4><p class="hint">[[X is Uniform[0,1]. Choose a function and compare the densities. ~~ X Uniform[0,1]. Function chuno aur densities milao.]]</p><div class="body"></div></div>
+{{Q:branch}}
+{{M:transform}}
+</section>
+<section id="expect">
+<h2>Expectation and variance of continuous variables</h2>
+<p>[[Sums become integrals, and everything from week 3 stays true: linearity, $Var(X)=E[X^2]-(E[X])^2$, Markov and Chebyshev. ~~ Sum ki jagah integral, aur week 3 ki har baat sahi: linearity, $Var(X)=E[X^2]-(E[X])^2$, Markov aur Chebyshev.]]</p>
+<div class="key">$$E[g(X)]=\int g(x)\,f_X(x)\,dx$$</div>
+<p>[[You do not need the density of $g(X)$ to find its mean. In general $E[g(X)]\ne g(E[X])$. If a density is symmetric about $c$ and the mean exists, the mean is $c$. ~~ $g(X)$ ka mean nikaalne ko uski density nahi chahiye. Aam taur par $E[g(X)]\ne g(E[X])$. Density $c$ ke aas-paas symmetric ho aur mean exist kare to mean $c$ hai.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[$f(x)=2x$ on $[0,1]$. $E[X]=\int_0^1 2x^2=2/3$, $E[X^2]=\int_0^1 2x^3=1/2$, so $Var(X)=1/2-4/9=1/18$. ~~ $f(x)=2x$, $[0,1]$ par. $E[X]=\int_0^1 2x^2=2/3$, $E[X^2]=\int_0^1 2x^3=1/2$, to $Var(X)=1/2-4/9=1/18$.]]</p></div>
+{{Q:mean}}
+{{M:expect}}
+</section>
+<section id="mixed">
+<h2>A discrete and a continuous variable together</h2>
+<p>[[Often a discrete variable picks a group and a continuous one measures inside it: healthy or patient, then an enzyme level. Describe the pair with the PMF $p_X(x)$ of the group and a conditional density $f_{Y\mid X=x}$ for each group. ~~ Aksar ek discrete variable group chunta hai aur continuous uske andar naapta hai: swasth ya mareez, phir enzyme level. Pair ko group ke PMF $p_X(x)$ aur har group ki conditional density $f_{Y\mid X=x}$ se batate hain.]]</p>
+<div class="key">$$f_Y(y)=\sum_x p_X(x)\,f_{Y\mid x}(y),\qquad P(X=x\mid Y=y)=\frac{p_X(x)\,f_{Y\mid x}(y)}{f_Y(y)}$$</div>
+<p>[[The first is a <b>mixture</b>. The second is Bayes' rule with densities: it answers which group a measurement probably came from. ~~ Pehla <b>mixture</b> hai. Doosra densities wala Bayes rule: ye batata hai ki measurement kis group se aaya hoga.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[90% are healthy. At level 50 the healthy density is 0.01 and the patient density 0.04. Then $P(\text{healthy}\mid 50)=\frac{0.9\cdot0.01}{0.9\cdot0.01+0.1\cdot0.04}=\frac{0.009}{0.013}\approx0.69$. ~~ 90% swasth. Level 50 par swasth ki density 0.01, mareez ki 0.04. Phir $P(\text{swasth}\mid 50)=\frac{0.9\cdot0.01}{0.9\cdot0.01+0.1\cdot0.04}=\frac{0.009}{0.013}\approx0.69$.]]</p></div>
+<div class="demo" id="d-kind"><h4>[[What kind of pair? ~~ Kaisi jodi?]]</h4><p class="hint">[[Say whether each pair is both discrete, both continuous, or mixed. ~~ Batao har jodi dono discrete, dono continuous ya mixed hai.]]</p><div class="body"></div></div>
+{{Q:bayes}}
+{{M:mixed}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[finding the density of a function such as a square root or a square of a uniform, and the expected value from a given density. ~~ uniform ke square root ya square jaise function ki density, aur di hui density se expected value.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

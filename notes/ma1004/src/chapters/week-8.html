@@ -1,0 +1,52 @@
+<section id="mgf">
+<h2>Moment generating functions</h2>
+<p>[[The <b>MGF</b> of $X$ is one function that carries all its moments. ~~ $X$ ka <b>MGF</b> ek aisa function hai jisme uske saare moments hain.]]</p>
+<div class="key">$$M_X(\lambda)=E[e^{\lambda X}],\qquad M_X(0)=1,\qquad M_X'(0)=E[X],\qquad M_X''(0)=E[X^2]$$</div>
+<p>[[For a discrete variable it is $\sum_x e^{\lambda x}f_X(x)$, so you can read the PMF straight off: each term $p\,e^{a\lambda}$ means $P(X=a)=p$. For a continuous variable replace the sum by an integral. ~~ Discrete ke liye ye $\sum_x e^{\lambda x}f_X(x)$ hai, to PMF seedha padh sakte ho: har term $p\,e^{a\lambda}$ matlab $P(X=a)=p$. Continuous mein sum ki jagah integral.]]</p>
+<div class="scroll"><table><thead><tr><th>$X$</th><th>$M_X(\lambda)$</th></tr></thead><tbody><tr><td>Bernoulli(p)</td><td>$1-p+pe^{\lambda}$</td></tr><tr><td>Binomial(n,p)</td><td>$(1-p+pe^{\lambda})^n$</td></tr><tr><td>Poisson($\mu$)</td><td>$e^{\mu(e^{\lambda}-1)}$</td></tr><tr><td>Exp($\beta$)</td><td>$\beta/(\beta-\lambda),\ \lambda\lt\beta$</td></tr><tr><td>Normal($\mu,\sigma^2$)</td><td>$e^{\mu\lambda+\sigma^2\lambda^2/2}$</td></tr></tbody></table></div>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[$M(\lambda)=0.3e^{\lambda}+0.7e^{4\lambda}$ means $P(X=1)=0.3$, $P(X=4)=0.7$. So $E[X]=3.1$, $E[X^2]=11.5$, $Var(X)=1.89$. ~~ $M(\lambda)=0.3e^{\lambda}+0.7e^{4\lambda}$ matlab $P(X=1)=0.3$, $P(X=4)=0.7$. To $E[X]=3.1$, $E[X^2]=11.5$, $Var(X)=1.89$.]]</p></div>
+<div class="demo" id="d-mgf"><h4>[[Moments from the MGF ~~ MGF se moments]]</h4><p class="hint">[[Pick a family and read the slope and curvature at zero. ~~ Family chuno aur zero par slope aur curvature padho.]]</p><div class="body"></div></div>
+{{Q:read}}
+{{M:mgf}}
+</section>
+<section id="sums">
+<h2>MGF of sums and averages</h2>
+<p>[[For independent variables the MGFs multiply. If the MGF of the result is one you know, the distribution is known, because an MGF that exists near 0 fixes the distribution. ~~ Independent variables ke MGF multiply hote hain. Nateeje ka MGF pehchana hua ho to distribution pata chal gaya, kyunki 0 ke paas exist karne wala MGF distribution tay karta hai.]]</p>
+<div class="key">$$M_{X+Y}=M_XM_Y,\qquad M_{aX+b}(\lambda)=e^{b\lambda}M_X(a\lambda),\qquad M_{\bar X}(\lambda)=\big[M_X(\lambda/n)\big]^n$$</div>
+<p>[[So independent normals add to a normal: means add and variances add. Poisson rates add. $n$ exponentials with one rate add to a Gamma$(n,\beta)$. ~~ Isliye independent normals ka jod normal: means judte hain, variances bhi. Poisson ke rates judte hain. Ek hi rate ke $n$ exponentials ka jod Gamma$(n,\beta)$.]]</p>
+<div class="ex ana"><h4>[[Comparison: a fingerprint ~~ Misaal: fingerprint]]</h4><p>[[An MGF identifies a distribution the way a fingerprint identifies a person. Match the print and you know who it is. ~~ MGF distribution ko waise pehchanta hai jaise fingerprint insaan ko. Print mil gaya to pata chal gaya kaun hai.]]</p></div>
+{{Q:sum}}
+{{M:sums}}
+</section>
+<section id="clt">
+<h2>The central limit theorem</h2>
+<p>[[Take i.i.d. $X_i$ with mean $\mu$ and finite variance $\sigma^2$. Whatever their shape, the standardised sum is close to standard normal for large $n$. ~~ Mean $\mu$, finite variance $\sigma^2$ wale i.i.d. $X_i$ lo. Aakaar kuch bhi ho, bade $n$ par standardised sum standard normal ke paas hota hai.]]</p>
+<div class="key">$$\frac{\sum X_i-n\mu}{\sigma\sqrt n}=\frac{\bar X-\mu}{\sigma/\sqrt n}\approx N(0,1)$$</div>
+<p>[[Method: find the mean and variance of the sum or mean, standardise the cut-off, read $\Phi$. A Binomial$(n,p)$ count is a sum of Bernoullis, so it uses $np$ and $np(1-p)$. ~~ Tareeka: sum ya mean ka mean aur variance nikaalo, cut-off standardise karo, $\Phi$ padho. Binomial$(n,p)$ Bernoulli ka jod hai, to $np$ aur $np(1-p)$.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[100 errors-per-line counts have mean 0.5 and variance 0.25 each. The total has mean 50 and SD 5, so $P(\text{total}\gt53)\approx1-\Phi(0.6)\approx0.27$. ~~ 100 lines mein har ek ka error count mean 0.5, variance 0.25. Total ka mean 50, SD 5, to $P(\text{total}\gt53)\approx1-\Phi(0.6)\approx0.27$.]]</p></div>
+<div class="demo" id="d-clt"><h4>[[Watch the CLT ~~ CLT hote dekho]]</h4><p class="hint">[[Averages of very lopsided waiting times. Increase n. ~~ Bahut ek-taraf jhuke waiting times ke averages. n badhao.]]</p><div class="body"></div></div>
+{{Q:clt}}
+{{M:clt}}
+</section>
+<section id="normalsample">
+<h2>Samples from a normal distribution</h2>
+<p>[[When $X_i\sim N(\mu,\sigma^2)$ i.i.d., several results are <i>exact</i>, not approximate. ~~ $X_i\sim N(\mu,\sigma^2)$ i.i.d. ho to kai nateeje <i>exact</i> hain, andaza nahi.]]</p>
+<div class="key">$$\bar X\sim N\!\Big(\mu,\frac{\sigma^2}{n}\Big),\qquad \frac{(n-1)S^2}{\sigma^2}\sim\chi^2_{n-1},\qquad \bar X\ \text{and}\ S^2\ \text{independent}$$</div>
+<p>[[A $\chi^2_k$ variable is the sum of squares of $k$ independent standard normals, with mean $k$ and variance $2k$; it equals Gamma$(k/2,1/2)$. Hence $E[S^2]=\sigma^2$ and $Var(S^2)=2\sigma^4/(n-1)$. ~~ $\chi^2_k$ variable $k$ independent standard normals ke squares ka jod hai, mean $k$, variance $2k$; ye Gamma$(k/2,1/2)$ hai. Isliye $E[S^2]=\sigma^2$ aur $Var(S^2)=2\sigma^4/(n-1)$.]]</p>
+<p>[[Other families worth recognising: a sum of exponentials is Gamma, and a ratio of Gamma to the total of two Gammas with one rate is Beta. These return in week 10. ~~ Pehchanne layak families: exponentials ka jod Gamma, aur same rate wale do Gamma mein ek bata total Beta. Ye week 10 mein laut-te hain.]]</p>
+{{Q:chi}}
+{{M:normalsample}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[reading or building an MGF and getting moments from it, then CLT probabilities for sums, means and proportions. ~~ MGF padhna ya banana aur usse moments, phir sum, mean aur proportion ki CLT probability.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

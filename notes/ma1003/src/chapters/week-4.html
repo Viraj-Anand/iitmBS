@@ -1,0 +1,34 @@
+<section id="basis">
+<h2>Basis</h2>
+<p>[[A basis of a vector space V is a set of vectors that is linearly independent and spans all of V: every vector in V is a unique combination of the basis vectors, with no wasted or missing direction. ~~ Vector space V ka basis aise vectors ka set hai jo linearly independent ho aur poore V ko span kare: V ka har vector basis vectors ka ek unique combination hai, na koi fizool direction na koi chhooti hui.]]</p>
+<p>[[The standard basis of $\mathbb R^n$ is $e_1,\dots,e_n$, where $e_i$ has a 1 in position i and 0 elsewhere. A basis is never unique: $(1,1)$ and $(1,-1)$ form a perfectly good basis of $\mathbb R^2$ too. ~~ $\mathbb R^n$ ka standard basis $e_1,\dots,e_n$ hai, jahan $e_i$ mein position i par 1 aur baaki jagah 0 hai. Basis kabhi unique nahi hota: $(1,1)$ aur $(1,-1)$ bhi $\mathbb R^2$ ka ek bilkul sahi basis hain.]]</p>
+<div class="ex"><h4>[[Worked example: finding a basis for a span ~~ Hal kiya hua example: span ke liye basis]]</h4><p>[[Given $v_1=(1,2,1)$, $v_2=(2,4,2)$, $v_3=(1,0,1)$, notice $v_2=2v_1$, so it adds nothing new. Checking $v_1$ and $v_3$ shows they are independent, so $\{v_1,v_3\}$ is a basis for the span of all three. ~~ $v_1=(1,2,1)$, $v_2=(2,4,2)$, $v_3=(1,0,1)$ diye hain, dekho $v_2=2v_1$, isliye ye kuch naya nahi laata. $v_1$ aur $v_3$ check karne par wo independent nikalte hain, isliye $\{v_1,v_3\}$ teeno ke span ka basis hai.]]</p></div>
+<div class="demo" id="d-basis"><h4>[[Drop the dependent vector ~~ Dependent vector hatao]]</h4><p class="hint">[[Change the vectors and see which ones stay in a basis of their span. ~~ Vectors badlo aur dekho inke span ke basis mein kaun bachta hai.]]</p><div class="body"></div></div>
+{{Q:basis}}
+{{M:basis}}
+</section>
+<section id="dim">
+<h2>Dimension</h2>
+<p>[[The dimension of a vector space is the number of vectors in any one of its bases; every basis of the same space has exactly the same size, so dimension is a well-defined number for the space, not a choice. ~~ Vector space ka dimension uske kisi bhi basis mein vectors ki ginti hai; usi space ke har basis ka size theek wahi hota hai, isliye dimension space ka ek well-defined number hai, koi choice nahi.]]</p>
+<p>[[$\mathbb R^n$ has dimension n. A plane through the origin in $\mathbb R^3$ has dimension 2, a line through the origin has dimension 1, and the space containing only the zero vector has dimension 0. ~~ $\mathbb R^n$ ka dimension n hai. $\mathbb R^3$ mein origin se guzarta plane dimension 2 ka hai, origin se guzarti line dimension 1 ki, aur sirf zero vector wala space dimension 0 ka.]]</p>
+{{M:dim}}
+</section>
+<section id="rank">
+<h2>Rank via Gaussian elimination</h2>
+<p>[[The rank of a matrix is the number of linearly independent rows (equally, independent columns) it has, which equals the number of pivots left after Gaussian elimination. A matrix with more rows of zeros after elimination has a smaller rank. ~~ Matrix ka rank uski linearly independent rows (ya barabar, independent columns) ki ginti hai, jo Gaussian elimination ke baad bache pivots ki ginti ke barabar hai. Elimination ke baad jitni zyada zero rows, utna chhota rank.]]</p>
+<p>[[For an m by n matrix, the rank is at most $\min(m,n)$. When the rank equals this maximum, the matrix is said to have full rank. ~~ m guna n matrix ke liye, rank zyada se zyada $\min(m,n)$ hota hai. Jab rank is maximum ke barabar ho, to matrix ka rank full kehlaata hai.]]</p>
+{{M:rank}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[finding a basis of a span by dropping dependent vectors, and reading off the dimension of a subspace. ~~ Span ka basis nikaalna dependent vectors hata kar, aur subspace ka dimension padhna.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

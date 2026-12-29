@@ -1,0 +1,40 @@
+<section id="dict">
+<h2>Dictionaries</h2>
+<p>[[A dictionary stores key-value pairs, written <code>d = {"a": 1, "b": 2}</code>. Look up a value with <code>d["a"]</code>, add or change one with <code>d["c"] = 3</code>, and check whether a key exists with <code>"a" in d</code>. Looking up a missing key with square brackets raises a <code>KeyError</code>. ~~ Dictionary key-value pairs rakhti hai, <code>d = {"a": 1, "b": 2}</code> ki tarah likhi jaati hai. Value <code>d["a"]</code> se dekho, <code>d["c"] = 3</code> se jodo ya badlo, aur <code>"a" in d</code> se check karo ki key hai ya nahi. Square brackets se missing key dhoondne par <code>KeyError</code> aati hai.]]</p>
+<p>[[<code>d.get(k, default)</code> looks up k but returns default instead of raising an error when k is missing. <code>d.keys()</code>, <code>d.values()</code> and <code>d.items()</code> give the keys, the values, and the (key, value) pairs, often walked with a for loop. ~~ <code>d.get(k, default)</code> k dhoondta hai par k na mile to error ki jagah default lautaata hai. <code>d.keys()</code>, <code>d.values()</code> aur <code>d.items()</code> se keys, values, aur (key, value) pairs milte hain, aksar for loop se ghoome jaate hain.]]</p>
+<div class="ex ana"><h4>[[Comparison: a phone book ~~ Misaal: phone book]]</h4><p>[[A dictionary is a phone book: you look someone up by name (the key), not by flipping through every page in order (as you would with a list). ~~ Dictionary ek phone book hai: naam (key) se dhoondte ho, har page palat kar kram mein nahi (jaise list mein karte ho).]]</p></div>
+<div class="demo" id="d-dict"><h4>[[Look up a dictionary ~~ Dictionary mein dhoondo]]</h4><p class="hint">[[Type a key and see what .get() returns, with and without a default. ~~ Ek key likho aur dekho .get() kya deta hai, default ke saath aur bina.]]</p><div class="body"></div></div>
+{{Q:dict}}
+{{M:dict}}
+</section>
+<section id="scope">
+<h2>Scope</h2>
+<p>[[A variable made inside a function is local: it exists only while that function runs and disappears afterwards. A variable made outside every function is global and can be read from anywhere, but a function must say <code>global x</code> before it can change it. ~~ Function ke andar banaya gaya variable local hota hai: sirf jab tak function chale tab tak hota hai, baad mein khatam ho jaata hai. Har function ke bahar bana variable global hai aur kahin se bhi padha ja sakta hai, par use badalne ke liye function ko <code>global x</code> kehna padta hai.]]</p>
+<p>[[A function defined inside another function can read the outer function's variables but needs <code>nonlocal x</code> to change one. If a local name matches a global one, the local copy is used inside that function, and the global one is left untouched. ~~ Ek function doosre function ke andar ho to wo outer function ke variables padh sakta hai, par badalne ke liye <code>nonlocal x</code> chahiye. Agar local naam global jaisa hai, to us function ke andar local copy use hoti hai, global chhua tak nahi jaata.]]</p>
+{{M:scope}}
+</section>
+<section id="iter">
+<h2>Iterators and generators</h2>
+<p>[[An iterable is anything you can loop over; calling <code>iter()</code> on it gives an iterator, and calling <code>next()</code> on the iterator gives its items one at a time, raising <code>StopIteration</code> when they run out. A <code>for</code> loop does this automatically. ~~ Iterable wo cheez hai jis par loop chala sako; usse <code>iter()</code> karne se iterator milta hai, aur iterator par <code>next()</code> se ek ek item milta hai, khatam hone par <code>StopIteration</code> aati hai. <code>for</code> loop ye khud ba khud karta hai.]]</p>
+<p>[[A generator function uses <code>yield</code> instead of <code>return</code>: it pauses after producing one value and resumes from there next time, instead of building the whole list in memory at once. ~~ Generator function <code>return</code> ki jagah <code>yield</code> use karta hai: ek value banane ke baad ruk jaata hai, aur agli baar wahin se chalta hai, poori list ek saath memory mein banaane ki jagah.]]</p>
+{{M:iter}}
+</section>
+<section id="functional">
+<h2>Functional tools and applications</h2>
+<p>[[<code>lambda x: x * x</code> is a small, unnamed function for a single expression. <code>map(f, L)</code> applies f to every item of L, and <code>filter(f, L)</code> keeps only the items for which f returns True; both can be wrapped in <code>list()</code> to see the result. ~~ <code>lambda x: x * x</code> ek chhota, bina naam wala function hai ek expression ke liye. <code>map(f, L)</code> L ke har item par f lagata hai, aur <code>filter(f, L)</code> sirf wahi items rakhta hai jinke liye f True deta hai; dono ko dekhne ke liye <code>list()</code> mein lapeta ja sakta hai.]]</p>
+<p>[[These tools show up in sorting with a custom key, <code>sorted(L, key=lambda x: -x)</code>, and in building a result from a matrix by combining nested loops with dictionaries or lists. ~~ Ye tools custom key se sorting mein dikhte hain, <code>sorted(L, key=lambda x: -x)</code>, aur matrix se result banaane mein, jab nested loops ko dictionaries ya lists ke saath jodte ho.]]</p>
+{{M:functional}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[reading, adding to and looking up a dictionary, including with .get(). ~~ dictionary padhna, usme jodna aur dhoondna, .get() ke saath bhi.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

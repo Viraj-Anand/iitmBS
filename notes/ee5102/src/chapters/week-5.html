@@ -1,0 +1,34 @@
+<!-- Own text and examples. -->
+<section id="parasitic">
+<h2>[[Parasitic delay ~~ Parasitic delay]]</h2>
+<p>[[Even with no external load, a gate still has some delay from its own internal diffusion capacitance. This fixed part is the parasitic delay p, and it grows a little with the number of transistors in series inside the gate. ~~ Bahar ka koi load na ho tab bhi gate ka apna internal diffusion capacitance kuch delay deta hai. Ye fixed hissa parasitic delay p hai, aur gate ke andar series transistors ki sankhya ke saath thoda badhta.]]</p>
+{{Q:parasitic}}
+{{M:parasitic}}
+</section>
+<section id="le">
+<h2>[[Logical effort ~~ Logical effort]]</h2>
+<p>[[Logical effort g compares how hard a gate's own structure makes it work, next to a reference inverter of the same drive. A two input NAND has more series nMOS than an inverter, so it has a higher g; delay is written as d = g h + p, where h is the electrical effort. ~~ Logical effort g batata ki gate ka apna structure usko reference inverter ke muqable kitna mushkil banata, same drive par. Do input NAND mein inverter se zyada series nMOS hote, isliye uska g zyada; delay d = g h + p likha jaata, jahan h electrical effort hai.]]</p>
+<div class="demo" id="d-le"><h4>[[Logical effort of a path ~~ Path ka logical effort]]</h4><p class="hint">[[Pick gates along a path and see the path effort. ~~ Path mein gates chuno aur path effort dekho.]]</p><div class="body"></div></div>
+{{Q:le}}
+{{M:le}}
+</section>
+<section id="electrical">
+<h2>[[Electrical effort and path effort ~~ Electrical effort aur path effort]]</h2>
+<p>[[Electrical effort h is the ratio of a gate's output capacitance to its own input capacitance, so it measures how much bigger a load it must drive relative to its own size. Multiplying every gate's g and h along a chain gives the path effort F, and the stage delay is smallest when every stage is sized to share that effort equally. ~~ Electrical effort h ek gate ke output capacitance ka uske apne input capacitance se ratio hai, yani apne size ke muqable kitna bada load chalaana hai. Chain ke har gate ka g aur h multiply karne se path effort F milta, aur stage delay sabse kam tab hota jab har stage effort barabar baantta.]]</p>
+<div class="demo" id="d-path"><h4>[[Optimum number of stages ~~ Stages ki best sankhya]]</h4><p class="hint">[[Change the total capacitance ratio and the parasitic delay per stage. ~~ Total capacitance ratio aur har stage ka parasitic delay badlo.]]</p><div class="body"></div></div>
+{{Q:electrical}}
+{{M:electrical}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[No past papers; the questions follow the syllabus: parasitic delay, logical effort and path effort. ~~ Purane paper nahi; sawaal syllabus se: parasitic delay, logical effort aur path effort.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

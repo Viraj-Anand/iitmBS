@@ -1,0 +1,53 @@
+<section id="independent">
+<h2>Independent random variables</h2>
+<p>[[$X$ and $Y$ are <b>independent</b> when the joint PMF is the product of the marginals for <i>every</i> pair of values. Equivalently, learning $Y$ does not change the distribution of $X$. ~~ $X$ aur $Y$ <b>independent</b> hain jab <i>har</i> pair ke liye joint PMF marginals ka product ho. Matlab $Y$ jaanne se $X$ ka distribution nahi badalta.]]</p>
+<div class="key">$$f_{XY}(x,y)=f_X(x)\,f_Y(y)\ \text{ for all }x,y\qquad\Longleftrightarrow\qquad f_{X\mid y}(x)=f_X(x)$$</div>
+<p>[[One failing cell is enough to prove dependence, but you must check all of them to prove independence. Two quick warnings: a zero cell whose row and column totals are positive means dependent, and independent variables have a table whose rows are proportional to each other. ~~ Dependence dikhane ko ek galat khaana kaafi hai, independence ke liye saare check karo. Do jaldi ishaare: kisi khaane mein 0 ho jabki row aur column total positive hain, to dependent. Aur independent table ki rows ek doosre ke proportional hoti hain.]]</p>
+<div class="ex ana"><h4>[[Comparison: two separate shuffles ~~ Misaal: do alag shuffle]]</h4><p>[[A coin toss in Delhi and a die roll in Patna tell nothing about each other. Marks and hours of study usually do. ~~ Delhi ka coin toss aur Patna ka die roll ek doosre ke baare mein kuch nahi batate. Marks aur padhai ke ghante aam taur par batate hain.]]</p></div>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[The marginals are $P(X=1)=0.4$ and $P(Y=1)=0.3$. If $X,Y$ are independent then $P(X=1,Y=1)=0.12$, $P(X=1,Y=0)=0.28$, $P(X=0,Y=1)=0.18$ and $P(X=0,Y=0)=0.42$. ~~ Marginals $P(X=1)=0.4$, $P(Y=1)=0.3$. Independent ho to $P(X=1,Y=1)=0.12$, $P(X=1,Y=0)=0.28$, $P(X=0,Y=1)=0.18$, $P(X=0,Y=0)=0.42$.]]</p></div>
+<div class="demo" id="d-indep"><h4>[[Make it independent ~~ Independent banao]]</h4><p class="hint">[[The marginals stay fixed. Move one cell until the table factorises. ~~ Marginals fixed hain. Ek khaana khiskao jab tak table factorise na ho.]]</p><div class="body"></div></div>
+{{Q:test}}
+{{M:independent}}
+</section>
+<section id="iid">
+<h2>Independent and identically distributed</h2>
+<p>[[Variables are <b>i.i.d.</b> when they are independent and all have the same distribution. Repeating one experiment under the same conditions gives i.i.d. variables. Then the joint PMF is a product of one common PMF. ~~ Variables <b>i.i.d.</b> hain jab independent hon aur sabka distribution same ho. Ek experiment same haalat mein dohrane se i.i.d. variables milte hain. Tab joint PMF ek hi common PMF ka product hai.]]</p>
+<div class="key">$$P(X_1=x_1,\dots,X_n=x_n)=\prod_{i=1}^n f(x_i)$$</div>
+<p>[[Same distribution does not mean same value. Two i.i.d. dice can show different faces. For a geometric variable $P(X\gt k)=(1-p)^k$, a handy fact in many problems. ~~ Same distribution ka matlab same value nahi. Do i.i.d. dice alag faces dikha sakte hain. Geometric variable ke liye $P(X\gt k)=(1-p)^k$, kai sawaalon mein kaam aata hai.]]</p>
+<div class="ex"><h4>[[Worked example: memoryless ~~ Example: memoryless]]</h4><p>[[For geometric $X$, $P(X\gt m+n\mid X\gt m)=(1-p)^{m+n}/(1-p)^m=P(X\gt n)$. Waiting already does not bring success any closer. ~~ Geometric $X$ ke liye $P(X\gt m+n\mid X\gt m)=(1-p)^{m+n}/(1-p)^m=P(X\gt n)$. Pehle se intezaar karne se success paas nahi aati.]]</p></div>
+{{Q:iid}}
+{{M:iid}}
+</section>
+<section id="functions">
+<h2>The distribution of a function</h2>
+<p>[[If $Z=g(X,Y)$, then $Z$ is a new random variable. To get its PMF, find every value $Z$ can take and add the joint probabilities of all pairs that give that value. ~~ $Z=g(X,Y)$ ek naya random variable hai. Uska PMF chahiye to $Z$ ki har mumkin value dhundho aur us value wale saare pairs ki joint probability jodo.]]</p>
+<div class="key">$$f_Z(z)=\sum_{(x,y):\,g(x,y)=z} f_{XY}(x,y)$$</div>
+<p>[[For one variable it is the same: with $Y=X^2$ and $X$ uniform on $\{-2,-1,0,1,2\}$, the values 1 and 4 each collect two points. A contour view helps: all pairs with the same $g$ value lie on one curve or line. ~~ Ek variable mein bhi yahi: $Y=X^2$ aur $X$ uniform $\{-2,-1,0,1,2\}$ par, values 1 aur 4 do-do points jama karti hain. Contour view madad karta hai: same $g$ wale saare pairs ek curve ya line par hote hain.]]</p>
+<div class="ex"><h4>[[Worked example: absolute sum ~~ Example: absolute sum]]</h4><p>[[$X,Y$ are i.i.d. uniform on $\{-1,0,1\}$, nine equally likely pairs. $Z=|X+Y|$ is 0 for three pairs, 1 for four pairs and 2 for two pairs: $P=1/3,\ 4/9,\ 2/9$. ~~ $X,Y$ i.i.d. uniform $\{-1,0,1\}$, nau barabar pairs. $Z=|X+Y|$ teen pairs mein 0, chaar mein 1, do mein 2: $P=1/3,\ 4/9,\ 2/9$.]]</p></div>
+{{Q:func}}
+{{M:functions}}
+</section>
+<section id="minmax">
+<h2>Sum, minimum and maximum</h2>
+<p>[[For a <b>sum</b> $Z=X+Y$ of independent variables, run over every way of splitting $z$. This is called convolution. Two known results: Poisson sums stay Poisson (rates add), and Binomial$(n,p)$ plus Binomial$(m,p)$ is Binomial$(n+m,p)$. ~~ Independent variables ke <b>sum</b> $Z=X+Y$ ke liye $z$ ko todne ke har tareeke par chalo. Ise convolution kehte hain. Do jaane maane nateeje: Poisson ka jod Poisson rehta hai (rates judte hain), aur Binomial$(n,p)$ plus Binomial$(m,p)$ hai Binomial$(n+m,p)$.]]</p>
+<div class="key">$$f_Z(z)=\sum_x f_X(x)\,f_Y(z-x)$$</div>
+<p>[[For <b>max</b> and <b>min</b> use the CDF. The maximum is at most $z$ only if both are; the minimum exceeds $z$ only if both do. ~~ <b>Max</b> aur <b>min</b> ke liye CDF use karo. Max $\le z$ tabhi jab dono hon; min $\gt z$ tabhi jab dono hon.]]</p>
+<div class="key">$$P(\max\le z)=P(X\le z)\,P(Y\le z),\qquad P(\min\gt z)=P(X\gt z)\,P(Y\gt z)$$</div>
+<p>[[The minimum of independent Geometric$(p)$ and Geometric$(q)$ is Geometric with parameter $1-(1-p)(1-q)$. ~~ Independent Geometric$(p)$ aur Geometric$(q)$ ka minimum Geometric hota hai, parameter $1-(1-p)(1-q)$.]]</p>
+<div class="demo" id="d-fn"><h4>[[Sum, min, max ~~ Sum, min, max]]</h4><p class="hint">[[Two fair dice. Choose a function and see its PMF. ~~ Do fair dice. Function chuno aur uska PMF dekho.]]</p><div class="body"></div></div>
+{{Q:max}}
+{{M:minmax}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[testing independence from a joint table; finding the PMF of a new variable such as a sum, absolute value, minimum or maximum; probabilities for i.i.d. variables. ~~ joint table se independence check karna; sum, absolute value, min ya max jaise naye variable ka PMF; i.i.d. variables ki probability.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

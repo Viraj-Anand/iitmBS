@@ -1,0 +1,31 @@
+<section id="boxcox">
+<h2>Box-Cox and variance-stabilising transformations</h2>
+<div class="key">$$y^{(\lambda)}=\begin{cases}\dfrac{y^\lambda-1}\lambda&\lambda\ne0\\\ln y&\lambda=0\end{cases}$$</div>
+<p>[[The Box-Cox family searches over $\lambda$ for a power transformation of y that makes the model fit better (more linear, more constant variance, more normal residuals), chosen by maximum likelihood; $\lambda=1$ means no transformation, $\lambda=0$ is the log, $\lambda=0.5$ is the square root. A funnel-shaped residual plot where spread grows with the mean often responds well to a log or square-root transform of y, since these compress large values more than small ones. ~~ Box-Cox family $\lambda$ par talaash karta ek power transformation of y ke liye jo model ko behtar fit kare (zyaada linear, zyaada constant variance, zyaada normal residuals), maximum likelihood se chuna; $\lambda=1$ matlab koi transformation nahi, $\lambda=0$ log, $\lambda=0.5$ square root. Funnel-shaped residual plot jahan spread mean ke saath badhta, aksar y ka log ya square-root transform accha kaam karta, kyunki ye bade values ko chhoton se zyaada daba dete.]]</p>
+<div class="demo" id="d-boxcox"><h4>[[Does Box-Cox help this data? ~~ Box-Cox is data ko madad karta?]]</h4><div class="body"></div></div>
+{{M:boxcox}}
+{{Q:boxcox}}
+</section>
+
+<section id="gls">
+<h2>Generalised and weighted least squares</h2>
+<p>[[When errors have unequal variances (heteroscedasticity) or are correlated, ordinary least squares stays unbiased but is no longer BLUE and its standard errors are wrong. Weighted least squares (a special case of generalised least squares) weights each observation by $1/\sigma_i^2$: observations with larger variance (less reliable) get less weight. Generalised least squares more broadly transforms the model using the full error covariance matrix so that ordinary least squares on the transformed model is efficient again. ~~ Errors ki variance alag-alag ho (heteroscedasticity) ya correlated hon, ordinary least squares unbiased rehta par ab BLUE nahi aur uske standard errors galat. Weighted least squares (generalised least squares ka khaas roop) har observation ko $1/\sigma_i^2$ se weight deta: zyaada variance (kam bharosemand) wale observations ko kam weight. Generalised least squares vyaapak roop se poore error covariance matrix se model transform karta taaki transformed model par ordinary least squares phir se efficient ho.]]</p>
+<div class="demo" id="d-wls"><h4>[[Weighting unequal variances ~~ Alag-alag variance ko weight karo]]</h4><div class="body"></div></div>
+{{M:gls}}
+{{Q:gls}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[By syllabus, not past questions ~~ Syllabus se, past questions se nahi]]:</b> [[reading off a Box-Cox lambda, knowing why unequal variance breaks BLUE, and how weighted least squares corrects for it ~~ Box-Cox lambda padhna, asamaan variance BLUE kyun todti jaanna, aur weighted least squares ise kaise theek karta]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

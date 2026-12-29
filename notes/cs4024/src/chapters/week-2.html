@@ -1,0 +1,31 @@
+<!-- Own text and examples. -->
+<section id="layers">
+<h2>[[The layered protocol stack ~~ Layered protocol stack]]</h2>
+<p>[[Networking is split into layers, each solving one problem and trusting the layer below to have solved its own: the <b>application</b> layer speaks in requests and pages (HTTP, DNS), the <b>transport</b> layer gets bytes from one process to another reliably or quickly (TCP, UDP), the <b>network</b> layer finds a path across many networks (IP), and the <b>link</b> layer moves a frame across one physical hop (Ethernet, Wi-Fi). Each layer on the sending side wraps the layer above's data in its own header, called <b>encapsulation</b>; the receiving side peels these headers off one at a time, bottom to top. ~~ Networking layers mein bata hai, har layer ek problem solve karta hai aur neeche wali layer par bharosa karta hai: <b>application</b> layer requests aur pages ki bhaasha bolti hai (HTTP, DNS), <b>transport</b> layer bytes ko ek process se doosre tak bharosemand ya tez pahunchati hai (TCP, UDP), <b>network</b> layer kai networks ke paar raasta dhoondti hai (IP), aur <b>link</b> layer ek physical hop ke paar frame bhejti hai (Ethernet, Wi-Fi). Har layer bhejne waale side par upar ki layer ke data ko apne header mein lapetta hai, <b>encapsulation</b> kehlata hai; lene waala side ye headers ek ek karke neeche se upar tak hataata hai.]]</p>
+<div class="demo" id="d-stack"><h4>[[Place the protocol ~~ Protocol ko rakho]]</h4><p class="hint">[[Which layer does this protocol belong to? ~~ Ye protocol kaunsi layer ka hai?]]</p><div class="body"></div></div>
+{{Q:layers}}
+{{M:layers}}
+</section>
+
+<section id="packet">
+<h2>[[Reading a packet header ~~ Packet header padhna]]</h2>
+<p>[[A packet capture tool such as Wireshark shows every header's fields in order. A field worth knowing well is TCP's <b>data offset</b>: a 4-bit value that counts the TCP header's length <b>in 32-bit words</b>, not bytes. A data offset of 5 means a header of $5\times4=20$ bytes, the minimum (no options); a data offset of 8 means $8\times4=32$ bytes, the extra 12 bytes being options. ~~ Wireshark jaisa packet capture tool har header ka field order mein dikhata hai. Ek achha jaana-pehchana field hai TCP ka <b>data offset</b>: 4-bit value jo TCP header ki length <b>32-bit words mein</b> ginta hai, bytes mein nahi. Data offset 5 ka matlab header $5\times4=20$ bytes hai, minimum (koi options nahi); data offset 8 ka matlab $8\times4=32$ bytes, extra 12 bytes options ke.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua sawaal]]</h4><p>[[A captured packet's data offset nibble reads 0x50 in the byte that holds it (upper nibble = 5, lower nibble reserved). The header length is $5\times4=20$ bytes: a plain TCP header with no options. ~~ Capture kiye packet ke us byte mein data offset nibble 0x50 padha jaata hai (upper nibble = 5, lower nibble reserved). Header length $5\times4=20$ bytes hai: ek seedha TCP header bina options ke.]]</p></div>
+<div class="demo" id="d-header"><h4>[[Read the header ~~ Header padho]]</h4><p class="hint">[[Pick a data offset value and see the header length it gives. ~~ Data offset value chuno aur uski header length dekho.]]</p><div class="body"></div></div>
+{{M:packet}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[which layer a given protocol belongs to, and computing TCP header length from the data offset field. ~~ diya protocol kaunsi layer ka hai, aur data offset field se TCP header length nikalna.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

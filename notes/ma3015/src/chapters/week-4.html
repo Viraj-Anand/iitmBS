@@ -1,0 +1,31 @@
+<section id="resid">
+<h2>Residual plots and model adequacy</h2>
+<p>[[A residual plot (residuals against fitted values, or against each predictor) with no pattern supports the model's assumptions; a curve suggests a missing or misspecified term, and a funnel (spreading out) suggests non-constant variance. A normal Q-Q plot of residuals checks the normality assumption: points should roughly follow the diagonal line; a long tail or S-shaped curve flags a departure. ~~ Residual plot (residuals vs fitted values, ya har predictor) mein koi pattern na ho to model ki assumptions theek; curve ho to koi term chhoot raha ya galat, funnel (failna) non-constant variance batata. Residuals ka normal Q-Q plot normality assumption jaanchta: points lagbhag diagonal line follow karne chahiye; lambi tail ya S-aakaar wala curve kami dikhaata.]]</p>
+<div class="demo" id="d-resid"><h4>[[Does a residual plot look healthy? ~~ Residual plot theek lagta?]]</h4><div class="body"></div></div>
+{{M:resid}}
+{{Q:resid}}
+</section>
+
+<section id="leverage">
+<h2>Influence and leverage points</h2>
+<div class="key">$$h_{ii}=X_i(X^TX)^{-1}X_i^T,\qquad 0\le h_{ii}\le1,\qquad \sum_ih_{ii}=p$$</div>
+<p>[[Leverage $h_{ii}$ measures how far an observation's predictor values are from the rest, regardless of its y value; a common rule of thumb flags $h_{ii}>2p/n$ as high leverage. A point can have high leverage without being influential (if its y value still fits the overall pattern), but an influential point (often checked with Cook's distance) noticeably changes the fitted coefficients when removed; high leverage plus a y value that departs from the pattern is the classic combination that makes a point influential. ~~ Leverage $h_{ii}$ batata ek observation ke predictor values baaki se kitne door, uske y ka koi lena-dena nahi; aam niyam $h_{ii}>2p/n$ ko high leverage maanta. Ek point high leverage rakh sakta bina influential hue (agar uska y poore pattern mein fit baithe), par ek influential point (aksar Cook's distance se jaanchte) hataane par fitted coefficients kaafi badal deta; high leverage aur pattern se hatta y, ye classic combination point ko influential banaata.]]</p>
+<div class="demo" id="d-lever"><h4>[[Spot a high-leverage point ~~ High-leverage point pakdo]]</h4><div class="body"></div></div>
+{{M:leverage}}
+{{Q:leverage}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[By syllabus, not past questions ~~ Syllabus se, past questions se nahi]]:</b> [[reading what a residual pattern suggests, computing or interpreting leverage, and telling a high-leverage point from an influential one ~~ residual pattern kya batata padhna, leverage nikaalna ya samajhna, aur high-leverage point ko influential point se alag pehchaanna]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

@@ -1,0 +1,40 @@
+<section id="vectors">
+<h2>Vectors</h2>
+<p>[[A vector in $\mathbb R^n$ is an ordered list of n numbers, written as a column. Vectors add component by component, and a scalar multiplies every component: $(1,2)+(3,-1)=(4,1)$ and $2(1,2)=(2,4)$. ~~ $\mathbb R^n$ mein vector n numbers ki ordered list hai, column ki tarah likhi jaati hai. Vectors component by component jodte hain, aur scalar har component ko guna karta hai: $(1,2)+(3,-1)=(4,1)$ aur $2(1,2)=(2,4)$.]]</p>
+<p>[[The length (norm) of a vector v is $\|v\|=\sqrt{v_1^2+\dots+v_n^2}$, the straight line distance from the origin to its tip. ~~ Vector v ki length (norm) $\|v\|=\sqrt{v_1^2+\dots+v_n^2}$ hai, origin se uski nok tak ki seedhi doori.]]</p>
+{{M:vectors}}
+</section>
+<section id="matrices">
+<h2>Matrices and matrix operations</h2>
+<p>[[A matrix is a rectangular grid of numbers, m rows by n columns. Two matrices of the same size add entry by entry. Matrix multiplication $AB$ is defined only when the number of columns of A equals the number of rows of B, and entry (i, j) of $AB$ is the dot product of row i of A with column j of B. ~~ Matrix numbers ki ek rectangular grid hai, m rows aur n columns. Same size ke do matrices entry by entry jodte hain. Matrix multiplication $AB$ tabhi defined hai jab A ke columns ki ginti B ke rows ke barabar ho, aur $AB$ ki entry (i, j), A ki row i aur B ke column j ka dot product hai.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[For $A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$ and $B=\begin{pmatrix}5&6\\7&8\end{pmatrix}$, entry (1,1) of $AB$ is $1\times5+2\times7=19$. Matrix multiplication is not commutative in general: $AB\ne BA$ usually. ~~ $A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$ aur $B=\begin{pmatrix}5&6\\7&8\end{pmatrix}$ ke liye, $AB$ ki entry (1,1) hai $1\times5+2\times7=19$. Matrix multiplication aam taur par commutative nahi hoti: zyadatar $AB\ne BA$.]]</p></div>
+{{M:matrices}}
+</section>
+<section id="systems">
+<h2>Systems of linear equations</h2>
+<p>[[A system of linear equations can be written as a single matrix equation $Ax=b$, where A holds the coefficients, x the unknowns, and b the right-hand sides. A system has either no solution, exactly one solution, or infinitely many: there is no other option. ~~ Linear equations ka system ek hi matrix equation $Ax=b$ ki tarah likha ja sakta hai, jahan A coefficients rakhta hai, x unknowns, aur b right-hand sides. System ke paas ya to koi solution nahi, ya theek ek, ya anant: koi aur option nahi.]]</p>
+<p>[[A system is consistent if it has at least one solution. Two equations that describe parallel, non-identical lines give no solution; two equations describing the same line give infinitely many. ~~ System consistent hai agar uske paas kam se kam ek solution ho. Do equations jo parallel, alag lines batayein, unka koi solution nahi; do equations jo ek hi line batayein, unke anant solutions hote hain.]]</p>
+{{Q:systems}}
+{{M:systems}}
+</section>
+<section id="det">
+<h2>Determinants</h2>
+<p>[[For a 2x2 matrix, $\det\begin{pmatrix}a&b\\c&d\end{pmatrix}=ad-bc$. A matrix has an inverse exactly when its determinant is not zero; a zero determinant means the matrix squashes space into a lower dimension and cannot be undone. ~~ 2x2 matrix ke liye, $\det\begin{pmatrix}a&b\\c&d\end{pmatrix}=ad-bc$. Matrix ka inverse tabhi hota hai jab uska determinant zero na ho; zero determinant ka matlab matrix space ko kam dimension mein daba deta hai aur wapas nahi ho sakta.]]</p>
+<p>[[A 3x3 determinant expands along a row by cofactors: $\det A=a_{11}C_{11}-a_{12}C_{12}+a_{13}C_{13}$, where each $C_{ij}$ is the determinant of the 2x2 matrix left after deleting row i and column j, with alternating signs. ~~ 3x3 determinant ek row ke sahare cofactors se expand hota hai: $\det A=a_{11}C_{11}-a_{12}C_{12}+a_{13}C_{13}$, jahan har $C_{ij}$ row i aur column j hatane ke baad bache 2x2 matrix ka determinant hai, signs badalte rehte hain.]]</p>
+<div class="demo" id="d-det"><h4>[[Expand a 3x3 determinant ~~ 3x3 determinant expand karo]]</h4><p class="hint">[[Pick a row to expand along and watch the cofactors build the answer. ~~ Expand karne ke liye ek row chuno aur dekho cofactors se jawab kaise banta hai.]]</p><div class="body"></div></div>
+{{Q:det}}
+{{M:det}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[computing a 2x2 or 3x3 determinant, and deciding how many solutions a system of linear equations has. ~~ 2x2 ya 3x3 determinant nikaalna, aur linear equations ke system ke kitne solutions hain ye tay karna.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

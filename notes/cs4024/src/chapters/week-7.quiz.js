@@ -1,0 +1,13 @@
+module.exports=({group,num,mcq,mc})=>{
+mc('saw','[[Why is stop-and-wait so inefficient on a link with a large round-trip time? ~~ Bade round-trip time wali link par stop-and-wait itna inefficient kyun hai?]]',[
+ ['the sender must wait almost the whole RTT for each ACK before sending the next frame, no matter how short the frame is',1,'Right: the link sits idle for the round trip every single time.'],
+ ['stop-and-wait cannot detect lost frames at all',0,'It can: a missing ACK before the timeout is exactly how it detects a loss.'],
+ ['stop-and-wait frames are always larger than sliding-window frames',0,'Frame size is not inherently different; the waiting pattern is the problem.'],
+ ['the receiver must send two ACKs for every frame',0,'One ACK per frame is enough; the issue is the sender idling while it waits.']],
+ '[[What does the sender do between sending a frame and sending the next one? ~~ Ek frame bhejne aur agla bhejne ke beech sender kya karta hai?]]','[[It does nothing but wait for the ACK to come back. ~~ Ye kuch nahi karta, bas ACK wapas aane ka intezaar karta hai.]]');
+group('[[Throughput and windows ~~ Throughput aur windows]]');
+num('Stop-and-wait utilisation','saw',[[100,90],[150,80],[90,100]],(trans,rtt)=>{const a=+(trans/(trans+rtt)*100).toFixed(1);return{q:`[[A link has a transmission time of ${trans} ms per frame and a round-trip time of ${rtt} ms. Using Stop-and-Wait, what percentage of the time is the sender actually transmitting? ~~ Link ka transmission time ${trans} ms har frame ke liye hai aur round-trip time ${rtt} ms. Stop-and-Wait use karte hue, sender kitna percent waqt sach mein transmit kar raha hai?]]`,a,tol:.3,
+ w:[],h:'[[utilisation = transmission time / (transmission time + RTT). ~~ utilisation = transmission time / (transmission time + RTT).]]',s:`<p>${trans} / (${trans} + ${rtt}) \u00d7 100 = ${a}%.</p>`}});
+num('Packets to resend in Selective Repeat','window',[[8,3],[6,1],[10,7]],(n,lost)=>({q:`[[A sender has ${n} packets outstanding in its window. Packet number ${lost} is lost, but every other packet in the window arrives safely. Using Selective Repeat, how many packets must be resent? ~~ Sender ke window mein ${n} packets outstanding hain. Packet number ${lost} kho jaata hai, par baaki sab theek pahunchte hain. Selective Repeat use karte hue, kitne packets dobara bhejne padte hain?]]`,a:1,
+ w:[[n,'Selective Repeat resends only the lost packet, not everything from it onward; that would be Go-Back-N.'],[n-1,'Only the one lost packet needs resending, not all the others.']],h:'[[Selective Repeat acknowledges each packet separately. ~~ Selective Repeat har packet ko alag se acknowledge karta hai.]]',s:'<p>Only the one lost packet is resent.</p>'}));
+};

@@ -1,0 +1,35 @@
+<section id="cramer">
+<h2>Cramer's rule</h2>
+<p>[[For a system $Ax=b$ with A square and invertible, Cramer's rule gives each unknown as a ratio of determinants: $x_i=\det(A_i)/\det(A)$, where $A_i$ is A with its i-th column replaced by b. ~~ A square aur invertible ho to $Ax=b$ system ke liye, Cramer's rule har unknown ko determinants ke ratio se deta hai: $x_i=\det(A_i)/\det(A)$, jahan $A_i$ mein A ka i-wa column b se badal diya jaata hai.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[For $2x+y=5$ and $x-y=1$: $\det A=\det\begin{pmatrix}2&1\\1&-1\end{pmatrix}=-3$. Replacing column 1 with b gives $\det\begin{pmatrix}5&1\\1&-1\end{pmatrix}=-6$, so $x=-6/-3=2$. Then $y=5-2(2)=1$. ~~ $2x+y=5$ aur $x-y=1$ ke liye: $\det A=\det\begin{pmatrix}2&1\\1&-1\end{pmatrix}=-3$. Column 1 ko b se badalne par $\det\begin{pmatrix}5&1\\1&-1\end{pmatrix}=-6$ milta hai, to $x=-6/-3=2$. Phir $y=5-2(2)=1$.]]</p></div>
+<p>[[Cramer's rule is convenient for small systems and for seeing how a solution depends on the data, but Gaussian elimination is faster for larger systems. ~~ Chhote systems ke liye Cramer's rule aasaan hai aur dikhata hai ki solution data par kaise nirbhar hai, par bade systems ke liye Gaussian elimination tez hota hai.]]</p>
+{{M:cramer}}
+</section>
+<section id="elim">
+<h2>Row echelon form and Gaussian elimination</h2>
+<p>[[A matrix is in row echelon form when each row's first nonzero entry (its pivot) sits to the right of the pivot in the row above, and any all-zero rows are at the bottom. Gaussian elimination reaches this form using three allowed moves: swap two rows, scale a row by a nonzero number, or add a multiple of one row to another. ~~ Matrix row echelon form mein hai jab har row ki pehli nonzero entry (uska pivot) upar wali row ke pivot se dayi taraf ho, aur saari zero rows sabse neeche hon. Gaussian elimination teen allowed moves se is form tak pahunchta hai: do rows swap karo, ek row ko nonzero number se scale karo, ya ek row ka multiple doosri mein jodo.]]</p>
+<p>[[These row operations never change the solution set of the system they came from, which is why elimination is safe: solving the simpler echelon form gives exactly the same answer as the original system. ~~ Ye row operations us system ke solution set ko kabhi nahi badalte jahan se wo aaye; isiliye elimination safe hai: simpler echelon form solve karne se wahi jawab milta hai jo original system se milta.]]</p>
+<div class="demo" id="d-rref"><h4>[[Row reduce a matrix ~~ Matrix row reduce karo]]</h4><p class="hint">[[Step through the row operations one at a time, towards echelon form. ~~ Row operations ko ek ek karke chalao, echelon form ki taraf.]]</p><div class="body"></div></div>
+{{Q:elim}}
+{{M:elim}}
+</section>
+<section id="inverse">
+<h2>Invertible matrices and the inverse</h2>
+<p>[[A square matrix A is invertible when there is a matrix $A^{-1}$ with $AA^{-1}=A^{-1}A=I$, the identity matrix. This happens exactly when $\det(A)\ne0$, which is the same as saying its rows, and its columns, are linearly independent. ~~ Square matrix A invertible hai jab ek matrix $A^{-1}$ ho jisse $AA^{-1}=A^{-1}A=I$, identity matrix. Ye tabhi hota hai jab $\det(A)\ne0$ ho, jo isi baat ka matlab hai ki uski rows, aur columns, linearly independent hain.]]</p>
+<p>[[One way to find $A^{-1}$ is to row reduce the augmented matrix $[A\mid I]$ until the left side becomes I; the right side is then $A^{-1}$. For a 2x2 matrix there is a shortcut: $\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}=\frac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$. ~~ $A^{-1}$ dhoondne ka ek tareeka: augmented matrix $[A\mid I]$ ko tab tak row reduce karo jab tak left side I na ban jaaye; right side tab $A^{-1}$ hoga. 2x2 matrix ke liye ek shortcut: $\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}=\frac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$.]]</p>
+{{Q:inverse}}
+{{M:inverse}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[reducing a matrix to echelon form, and finding the inverse of a 2x2 or small matrix. ~~ Matrix ko echelon form mein laana, aur 2x2 ya chhote matrix ka inverse nikaalna.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

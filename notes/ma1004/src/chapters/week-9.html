@@ -1,0 +1,55 @@
+<section id="estimator">
+<h2>Parameters and estimators</h2>
+<p>[[The distribution is known except for a <b>parameter</b> $\theta$, such as $p$ of a coin or $\lambda$ of a Poisson. An <b>estimator</b> $\hat\theta$ is a function of the sample used to guess it. It is random; the number from your data is the <b>estimate</b>. ~~ Distribution pata hai, bas ek <b>parameter</b> $\theta$ nahi, jaise coin ka $p$ ya Poisson ka $\lambda$. <b>Estimator</b> $\hat\theta$ sample ka function hai jo uska andaza deta hai. Wo random hai; aapke data se nikla number <b>estimate</b> hai.]]</p>
+<div class="ex ana"><h4>[[Comparison: a recipe and a dish ~~ Misaal: recipe aur khaana]]</h4><p>[[The estimator is the recipe, the estimate is the dish cooked today. Judge the recipe by how its dishes turn out over many days. ~~ Estimator recipe hai, estimate aaj pakaya khaana. Recipe ko kai dinon ke khaane se parkho.]]</p></div>
+<p>[[Estimation is used everywhere: the defect rate of a factory, the average demand at a shop, the fraction of voters backing a candidate. ~~ Estimation har jagah hai: factory ka defect rate, dukaan ki average demand, kisi candidate ke samarthak voters ka hissa.]]</p>
+{{M:estimator}}
+</section>
+<section id="risk">
+<h2>Error, bias, variance and risk</h2>
+<p>[[The error is $\hat\theta-\theta$. The <b>bias</b> is its average, and the <b>risk</b> here is the average squared error (MSE). ~~ Error $\hat\theta-\theta$ hai. <b>Bias</b> uska average, aur yahan <b>risk</b> average squared error (MSE).]]</p>
+<div class="key">$$\text{Bias}=E[\hat\theta]-\theta,\qquad \text{Risk}=E[(\hat\theta-\theta)^2]=\text{Bias}^2+Var(\hat\theta)$$</div>
+<p>[[Unbiased means bias 0 for every $\theta$. A small bias with much smaller variance can give lower risk than an unbiased estimator. An estimator is <b>consistent</b> if it approaches $\theta$ as $n$ grows; risk going to 0 is enough for that. ~~ Unbiased matlab har $\theta$ ke liye bias 0. Thoda bias aur bahut kam variance wala estimator unbiased se kam risk de sakta hai. Estimator <b>consistent</b> hai agar $n$ badhne par $\theta$ ke paas aaye; risk ka 0 jaana iske liye kaafi hai.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[$X_i\sim$Uniform$[0,\theta]$ and $\hat\theta=2\bar X$. $E[\hat\theta]=\theta$ so it is unbiased, and risk $=4\cdot\theta^2/(12n)=\theta^2/(3n)$. ~~ $X_i\sim$Uniform$[0,\theta]$, $\hat\theta=2\bar X$. $E[\hat\theta]=\theta$, to unbiased, aur risk $=4\cdot\theta^2/(12n)=\theta^2/(3n)$.]]</p></div>
+<div class="demo" id="d-risk"><h4>[[Race two estimators ~~ Do estimators ki race]]</h4><p class="hint">[[Estimate theta for Uniform[0, 10] with twice the mean or with the maximum. ~~ Uniform[0, 10] ka theta: do guna mean ya maximum.]]</p><div class="body"></div></div>
+{{Q:bias}}
+{{M:risk}}
+</section>
+<section id="moments">
+<h2>Method of moments</h2>
+<p>[[Write the population moments in terms of the parameters, set them equal to the sample moments, and solve. Use as many equations as unknowns. ~~ Population moments ko parameters mein likho, sample moments ke barabar rakho aur solve karo. Jitne unknown utne equation.]]</p>
+<div class="key">$$m_k=\frac1n\sum X_i^k,\qquad \text{solve }E[X^k]=m_k$$</div>
+<p>[[Bernoulli$(p)$ and Poisson$(\lambda)$: the estimate is $\bar X$. Geometric$(p)$: $1/\bar X$. Uniform$[0,\theta]$: $2\bar X$. Exponential$(\lambda)$: $1/\bar X$. For Normal: $\hat\mu=m_1$, $\hat\sigma^2=m_2-m_1^2$. ~~ Bernoulli$(p)$, Poisson$(\lambda)$: estimate $\bar X$. Geometric$(p)$: $1/\bar X$. Uniform$[0,\theta]$: $2\bar X$. Exponential$(\lambda)$: $1/\bar X$. Normal: $\hat\mu=m_1$, $\hat\sigma^2=m_2-m_1^2$.]]</p>
+<div class="ex"><h4>[[Worked example: a custom PMF ~~ Example: apna PMF]]</h4><p>[[$X$ takes 1 with probability $\theta$ and 3 with probability $1-\theta$, so $E[X]=3-2\theta$. With data 1, 3, 3, 1, 3 the mean is 2.2 and $\hat\theta=(3-2.2)/2=0.4$. ~~ $X$ probability $\theta$ se 1 aur $1-\theta$ se 3, to $E[X]=3-2\theta$. Data 1, 3, 3, 1, 3 ka mean 2.2, to $\hat\theta=(3-2.2)/2=0.4$.]]</p></div>
+{{Q:mom}}
+{{M:moments}}
+</section>
+<section id="mle">
+<h2>Maximum likelihood</h2>
+<p>[[The <b>likelihood</b> $L(\theta)$ is the probability (or density) of the observed data, seen as a function of $\theta$. The MLE is the $\theta$ that makes what happened most probable. Take logs, differentiate, set to zero. ~~ <b>Likelihood</b> $L(\theta)$ observed data ki probability (ya density) hai, $\theta$ ke function ki tarah. MLE wo $\theta$ hai jo hui ghatna ko sabse mumkin banata hai. Log lo, differentiate karo, zero rakho.]]</p>
+<div class="key">$$L(\theta)=\prod_{i=1}^n f(x_i;\theta),\qquad \hat\theta_{ML}=\arg\max_\theta\sum\log f(x_i;\theta)$$</div>
+<p>[[Bernoulli: $\hat p=$ fraction of successes. Poisson: $\bar x$. Geometric and Exponential: $1/\bar x$. Normal: $\bar x$ and $\frac1n\sum(x_i-\bar x)^2$. For Uniform$[0,\theta]$ calculus fails: $L=\theta^{-n}$ only when $\theta\ge\max x_i$, so the MLE is the maximum. When $\theta$ takes only a few values, compute $L$ for each and pick the largest. ~~ Bernoulli: $\hat p=$ successes ka fraction. Poisson: $\bar x$. Geometric aur Exponential: $1/\bar x$. Normal: $\bar x$ aur $\frac1n\sum(x_i-\bar x)^2$. Uniform$[0,\theta]$ mein calculus kaam nahi karta: $L=\theta^{-n}$ tabhi jab $\theta\ge\max x_i$, to MLE maximum hai. $\theta$ ki kuch hi values ho to har ek ka $L$ nikaalo aur sabse bada chuno.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[7 heads in 10 tosses: $\log L=7\log p+3\log(1-p)$. Derivative $7/p-3/(1-p)=0$ gives $\hat p=0.7$. ~~ 10 toss mein 7 heads: $\log L=7\log p+3\log(1-p)$. Derivative $7/p-3/(1-p)=0$ se $\hat p=0.7$.]]</p></div>
+<div class="demo" id="d-lik"><h4>[[Climb the likelihood ~~ Likelihood par chadho]]</h4><p class="hint">[[Change the data, then move your guess for p to the peak. ~~ Data badlo, phir p ka andaza choti tak le jao.]]</p><div class="body"></div></div>
+{{Q:mle}}
+{{M:mle}}
+</section>
+<section id="compare">
+<h2>Judging ML and moment estimators</h2>
+<p>[[Both methods often agree, but not always (Uniform is the standard case). Under mild conditions ML estimators are consistent and, for large $n$, roughly normal and nearly unbiased with small variance. They may still be biased for small $n$: the normal variance MLE divides by $n$. If $\hat\theta$ is the MLE of $\theta$, then $g(\hat\theta)$ is the MLE of $g(\theta)$. ~~ Dono tareeke aksar ek jawab dete hain, hamesha nahi (Uniform mashoor example). Aam shartein hon to ML estimators consistent hote hain, aur bade $n$ par lagbhag normal, kam variance wale aur lagbhag unbiased. Chhote $n$ par biased ho sakte hain: normal variance ka MLE $n$ se bhaag deta hai. $\hat\theta$ MLE ho to $g(\theta)$ ka MLE $g(\hat\theta)$.]]</p>
+{{Q:invariance}}
+{{M:compare}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[maximum likelihood estimates and method of moments estimates, both for named families and for a custom PMF or density with sample data; then bias, variance and risk. ~~ maximum likelihood aur method of moments estimates, naam wale families aur apne PMF ya density dono ke liye, sample data ke saath; phir bias, variance aur risk.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

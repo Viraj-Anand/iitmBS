@@ -1,0 +1,32 @@
+<!-- Own text and examples. -->
+<section id="grammar">
+<h2>[[Grammars and derivations ~~ Grammars aur derivations]]</h2>
+<p>[[A <b>context-free grammar</b> has terminals (actual tokens), non-terminals (placeholders), a start symbol, and production rules like $E\to E+T\mid T$. A <b>derivation</b> starts from the start symbol and repeatedly replaces one non-terminal with the right side of some production, until only terminals remain - exactly the string the grammar is said to generate. In a <b>leftmost derivation</b> the leftmost non-terminal is always expanded next; a <b>rightmost derivation</b> always expands the rightmost one. The same string can usually be derived in several different orders, but a well-designed unambiguous grammar gives every string exactly one <b>parse tree</b> regardless of the order chosen. ~~ Ek <b>context-free grammar</b> mein terminals (asli tokens), non-terminals (placeholders), ek start symbol, aur production rules hote hain jaise $E\to E+T\mid T$. Ek <b>derivation</b> start symbol se shuru hoti hai aur baar baar ek non-terminal ko kisi production ke right side se replace karti hai, jab tak sirf terminals na bachen - yahi string hai jo grammar generate karti hai. <b>Leftmost derivation</b> mein hamesha sabse left wala non-terminal expand hota hai; <b>rightmost derivation</b> mein hamesha sabse right wala. Ek hi string aksar kayi alag orders mein derive ho sakti hai, lekin ek achhi unambiguous grammar har string ko exactly ek hi <b>parse tree</b> deti hai, order chahe kuch bhi ho.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua sawaal]]</h4><p>[[With $E\to E+E\mid id$, a leftmost derivation of $id+id+id$ is $E\Rightarrow E+E\Rightarrow id+E\Rightarrow id+E+E\Rightarrow id+id+E\Rightarrow id+id+id$ - the leftmost $E$ is expanded at every step. ~~ $E\to E+E\mid id$ ke saath, $id+id+id$ ki leftmost derivation hai $E\Rightarrow E+E\Rightarrow id+E\Rightarrow id+E+E\Rightarrow id+id+E\Rightarrow id+id+id$ - har step par sabse left wala $E$ expand hota hai.]]</p></div>
+<div class="demo" id="d-derive"><h4>[[Derive the string ~~ String derive karo]]</h4><p class="hint">[[Pick which production to apply next and watch the leftmost derivation build up. ~~ Agla production chuno aur leftmost derivation banta dekho.]]</p><div class="body"></div></div>
+{{Q:grammar}}
+{{M:grammar}}
+</section>
+
+<section id="topdown">
+<h2>[[Top-down parsing ~~ Top-down parsing]]</h2>
+<p>[[A <b>recursive-descent</b> parser writes one function per non-terminal, each trying to match the input against one of its productions, calling other non-terminals' functions as needed - a direct, readable implementation of top-down parsing, but one that gets stuck in infinite recursion on <b>left-recursive</b> grammars ($E\to E+T$ loops forever trying to expand $E$ before consuming any input). A <b>predictive</b> (table-driven, non-backtracking) parser instead looks only one token ahead and consults a parsing table built from each non-terminal's <b>FIRST</b> set (tokens that can start what it derives) and <b>FOLLOW</b> set (tokens that can come right after it) to decide, with no guessing, which production to use. ~~ Ek <b>recursive-descent</b> parser har non-terminal ke liye ek function likhta hai, har ek input ko apne kisi production se match karne ki koshish karta hai, zaroorat par doosre non-terminals ke functions ko call karte hue - top-down parsing ka ek seedha, padhne mein aasaan implementation, lekin <b>left-recursive</b> grammars par infinite recursion mein phans jaata hai ($E\to E+T$ hamesha $E$ expand karne ki koshish karta hai bina kuch input consume kiye, hamesha ke liye). Ek <b>predictive</b> (table-driven, bina backtrack wala) parser iske bajaye sirf ek token aage dekhta hai aur har non-terminal ke <b>FIRST</b> set (tokens jo wo derive karta hai unse shuru hote hain) aur <b>FOLLOW</b> set (tokens jo uske turant baad aa sakte hain) se bani parsing table dekh kar, bina guess kiye, tay karta hai kaunsa production use karna hai.]]</p>
+<div class="demo" id="d-firstfollow"><h4>[[Sort into FIRST or FOLLOW ~~ FIRST ya FOLLOW mein chhaanto]]</h4><p class="hint">[[Decide whether a given fact is about a non-terminal's FIRST set or its FOLLOW set. ~~ Decide karo di gayi baat non-terminal ke FIRST set ke baare mein hai ya FOLLOW set ke.]]</p><div class="body"></div></div>
+{{Q:topdown}}
+{{M:topdown}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[writing out a leftmost derivation step by step, and telling why left recursion breaks recursive descent. ~~ leftmost derivation step by step likhna, aur batana left recursion recursive descent ko kyun todta hai.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

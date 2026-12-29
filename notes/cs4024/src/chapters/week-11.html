@@ -1,0 +1,31 @@
+<!-- Own text and examples. -->
+<section id="dijkstra">
+<h2>[[Link-state routing: Dijkstra's algorithm ~~ Link-state routing: Dijkstra ka algorithm]]</h2>
+<p>[[In <b>link-state</b> routing, every router floods the whole network with the costs of its own direct links, so every router ends up with the complete topology graph. Each router then runs <b>Dijkstra's shortest-path algorithm</b> locally, from itself, to compute the least-cost path to every other node. The algorithm keeps a set of nodes whose shortest distance is already final, and repeatedly picks the not-yet-final node with the smallest tentative distance, locks it in, and <b>relaxes</b> its outgoing edges (updates a neighbour's tentative distance if going through this node is cheaper). ~~ <b>Link-state</b> routing mein, har router apne direct links ki costs poore network mein flood karta hai, to har router ke paas poora topology graph aa jaata hai. Phir har router khud se <b>Dijkstra's shortest-path algorithm</b> chalata hai, har doosre node tak least-cost path nikaalne ke liye. Algorithm un nodes ka ek set rakhta hai jinki shortest distance already final hai, aur baar baar us not-yet-final node ko chunta hai jiski tentative distance sabse kam hai, use lock karta hai, aur uske outgoing edges ko <b>relax</b> karta hai (agar is node se guzarna sasta hai to neighbour ki tentative distance update karta hai).]]</p>
+<div class="demo" id="d-dijkstra"><h4>[[Run Dijkstra ~~ Dijkstra chalao]]</h4><p class="hint">[[Step through the algorithm on a small graph and watch distances lock in one node at a time. ~~ Ek chhote graph par algorithm ko step-by-step chalao aur dekho distances ek-ek node karke lock hote hain.]]</p><div class="body"></div></div>
+{{Q:dijkstra}}
+{{M:dijkstra}}
+</section>
+
+<section id="nat">
+<h2>[[NAT: sharing one public address ~~ NAT: ek public address share karna]]</h2>
+<p>[[<b>Network Address Translation (NAT)</b> lets many devices on a private network (addresses like 192.168.x.x or 10.x.x.x, which are never routed on the public internet) share one single public IP address. The NAT router keeps a translation table: for each outgoing connection, it remembers the private (source IP, source port) pair and maps it to the one public IP with a fresh, unique source port of its own choosing; when a reply comes back addressed to that public IP and port, the router looks up the table and rewrites the destination back to the right private (IP, port) before forwarding it inward. Because the mapping is keyed by port as well as address, dozens of internal hosts can share the one public address simultaneously - this is why NAT is also called <b>port address translation (PAT)</b>. ~~ <b>Network Address Translation (NAT)</b> se ek private network (jaise 192.168.x.x ya 10.x.x.x, jo public internet par kabhi route nahi hote) ke kayi devices ek hi public IP address share kar sakte hain. NAT router ek translation table rakhta hai: har outgoing connection ke liye, ye private (source IP, source port) pair yaad rakhta hai aur use ek public IP ke saath apni chuni hui nayi, unique source port se map karta hai; jab wapas reply us public IP aur port par aata hai, router table dekh kar destination ko sahi private (IP, port) mein rewrite karke andar bhejta hai. Kyunki mapping address ke saath port se bhi key hoti hai, dusron internal hosts ek saath ek public address share kar sakte hain - isiliye NAT ko <b>port address translation (PAT)</b> bhi kehte hain.]]</p>
+<div class="demo" id="d-nat"><h4>[[Watch the translation table ~~ Translation table dekho]]</h4><p class="hint">[[Send outgoing connections from different private hosts and see how the NAT table fills up and routes replies back. ~~ Alag alag private hosts se outgoing connections bhejo aur dekho NAT table kaise bharti hai aur replies wapas route karti hai.]]</p><div class="body"></div></div>
+{{Q:nat}}
+{{M:nat}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[tracing Dijkstra's distance updates step by step, and explaining how a NAT table maps a private (IP, port) pair to a public one. ~~ Dijkstra ke distance updates step by step trace karna, aur batana NAT table ek private (IP, port) pair ko public se kaise map karti hai.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

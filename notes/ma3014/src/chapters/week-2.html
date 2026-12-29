@@ -1,0 +1,30 @@
+<section id="inverse">
+<h2>Inverse transform for continuous distributions</h2>
+<p>[[If U is Uniform(0,1) and F is a continuous, strictly increasing CDF, then $X=F^{-1}(U)$ has the distribution F. The proof: $P(X\le x)=P(F^{-1}(U)\le x)=P(U\le F(x))=F(x)$. For an exponential with rate $\lambda$, $F(x)=1-e^{-\lambda x}$, so inverting gives $X=-\ln(1-U)/\lambda$, or equivalently $-\ln(U)/\lambda$ since $1-U$ is also Uniform(0,1). ~~ U Uniform(0,1) ho aur F continuous, strictly increasing CDF, to $X=F^{-1}(U)$ ka distribution F. Proof: $P(X\le x)=P(F^{-1}(U)\le x)=P(U\le F(x))=F(x)$. Exponential rate $\lambda$ ke liye $F(x)=1-e^{-\lambda x}$, isliye invert karne se $X=-\ln(1-U)/\lambda$, ya $-\ln(U)/\lambda$ bhi, kyunki $1-U$ bhi Uniform(0,1).]]</p>
+<div class="demo" id="d-inverse"><h4>[[Can a uniform number become any distribution? ~~ Uniform number kisi bhi distribution mein badal sakta?]]</h4><div class="body"></div></div>
+{{M:inverse}}
+{{Q:inverse}}
+</section>
+
+<section id="composition">
+<h2>The composition method</h2>
+<p>[[If a target density is a mixture, $f(x)=\sum_k p_kf_k(x)$ with weights $p_k$ summing to 1, the composition method first draws which component k with probability $p_k$, then draws x from $f_k$. This is easier than sampling f directly when each $f_k$ is itself easy to sample, even though f as a whole may have no simple closed form inverse CDF. ~~ Target density mixture ho, $f(x)=\sum_k p_kf_k(x)$, weights $p_k$ ka jod 1, composition method pehle probability $p_k$ se kaunsa component k chunta, phir usi $f_k$ se x nikaalta. Ye seedha f se sample karne se aasaan hai jab har $f_k$ khud aasaan ho, chahe poore f ka koi seedha closed form inverse CDF na ho.]]</p>
+<div class="demo" id="d-compose"><h4>[[Mix two distributions ~~ Do distributions mix karo]]</h4><div class="body"></div></div>
+{{M:composition}}
+{{Q:composition}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[deriving the inverse transform formula for a named distribution, and sampling from a mixture by composition ~~ naami distribution ka inverse transform formula nikaalna, aur mixture se composition se sample karna]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

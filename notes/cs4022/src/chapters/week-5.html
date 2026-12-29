@@ -1,0 +1,33 @@
+<!-- Own text and examples. -->
+<section id="elf">
+<h2>[[Spotting an ELF file ~~ ELF file pehchaanna]]</h2>
+<p>[[A compiled, runnable program on Linux and xv6 is stored in the <b>ELF</b> format (Executable and Linkable Format). Every ELF file begins with the same four magic bytes: 0x7F, then the letters 'E', 'L', 'F'. A loader checks these bytes before trying to run anything, so it can refuse a file that is not really a program. ~~ Linux aur xv6 par compiled, chalne wala program <b>ELF</b> format mein (Executable and Linkable Format) store hota hai. Har ELF file ek hi jaadui bytes se shuru hoti hai: 0x7F, phir letters 'E', 'L', 'F'. Loader kuch bhi chalane se pehle ye bytes check karta hai, taaki wo aisi file chalane se mana kar sake jo asal mein program hi nahi hai.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua sawaal]]</h4><p>[[Given the first bytes of four files in hex, only the one starting 7F 45 4C 46 is the ELF executable; a file starting with %PDF is a PDF, and one starting with 89 50 4E 47 is a PNG image. The hint is always the same: 0x45 is ASCII 'E', 0x4C is 'L', 0x46 is 'F'. ~~ Chaar files ke pehle bytes hex mein diye hon, to sirf wahi jo 7F 45 4C 46 se shuru hoti hai ELF executable hai; %PDF se shuru wali PDF hai, aur 89 50 4E 47 se shuru wali PNG image hai. Hint hamesha wahi hai: 0x45 ASCII 'E' hai, 0x4C 'L' hai, 0x46 'F' hai.]]</p></div>
+<div class="demo" id="d-elf"><h4>[[Spot the ELF file ~~ ELF file dhoondo]]</h4><p class="hint">[[Look at the first bytes of each file. ~~ Har file ke pehle bytes dekho.]]</p><div class="body"></div></div>
+{{Q:elf}}
+{{M:elf}}
+</section>
+
+<section id="exec">
+<h2>[[What exec replaces ~~ exec kya badalta hai]]</h2>
+<p>[[<code>exec(path, argv)</code> replaces the <b>code, data and stack</b> of the calling process with a new program loaded from <code>path</code>, and starts it from its own beginning, passing it the argument array <code>argv</code>. Unlike fork, exec does not create a new process: the <b>process id stays the same</b>, only what the process is running changes. If exec succeeds it never returns to the old program, since that program no longer exists in memory. ~~ <code>exec(path, argv)</code> calling process ka <b>code, data aur stack</b> ek naye program se badal deta hai jo <code>path</code> se load hota hai, aur use apni shuruaat se chalata hai, argument array <code>argv</code> deta hue. fork ke ulat, exec naya process nahi banata: <b>process id wahi rehti hai</b>, bas process kya chala raha hai wo badalta hai. Agar exec safal ho jaaye to ye kabhi purane program mein wapas nahi aata, kyunki wo program ab memory mein hai hi nahi.]]</p>
+<p>[[<code>argv[0]</code> is conventionally the program's own name, and the array ends with a null pointer so the new program knows where it stops; <code>argc</code>, the count, is simply the number of non-null entries. A typical shell runs a command by calling <code>fork()</code> and then <code>exec()</code> in the child, so the shell itself (the parent) survives to print the next prompt after <code>wait()</code>ing for the child. ~~ <code>argv[0]</code> aksar program ka apna naam hota hai, aur array ek null pointer se khatam hoti hai taaki naya program jaane kahan rukna hai; <code>argc</code>, ginti, bas non-null entries ki sankhya hai. Ek aam shell command chalane ke liye <code>fork()</code> aur phir child mein <code>exec()</code> bulata hai, isliye shell khud (parent) bach jaata hai aur <code>wait()</code> ke baad agla prompt print karta hai.]]</p>
+<div class="demo" id="d-argv"><h4>[[Build argc and argv ~~ argc aur argv banao]]</h4><p class="hint">[[Add words to a command line and watch argc and argv grow. ~~ Command line mein words jodo aur argc, argv ko badhte dekho.]]</p><div class="body"></div></div>
+{{Q:exec}}
+{{M:exec}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[identifying an ELF file from its first bytes, what exec leaves unchanged, and which system call sequence a shell uses to run a command. ~~ ELF file ko pehle bytes se pehchaanna, exec kya nahi badalta, aur shell command chalane ke liye kaunse system calls use karta hai.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

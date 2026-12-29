@@ -1,0 +1,30 @@
+<!-- Own text and examples. -->
+<section id="scope">
+<h2>[[Scope and binding ~~ Scope aur binding]]</h2>
+<p>[[A <b>symbol table</b> maps names to their declarations (type, kind, location). With nested blocks, each block gets its own scope that can <b>shadow</b> an outer declaration of the same name; resolving a name means searching the innermost scope first and walking outward until a declaration is found - the innermost one found wins. Implementations commonly use one symbol table per scope, chained to its enclosing scope's table, so a lookup simply follows the chain outward; leaving a block discards that scope's table entirely, which is also exactly when its locally-declared names stop being visible. ~~ Ek <b>symbol table</b> naamo ko unki declarations (type, kind, location) se map karta hai. Nested blocks ke saath, har block ka apna scope hota hai jo bahar ke usi naam ke declaration ko <b>shadow</b> kar sakta hai; naam resolve karne ka matlab hai sabse andar wale scope se search shuru karna aur bahar chalte jaana jab tak koi declaration na mile - sabse andar wala milne wala jeetta hai. Implementations aam taur par har scope ke liye ek symbol table use karte hain, apne enclosing scope ki table se chained; lookup bas chain ko bahar follow karta hai; block chhodne par us scope ki poori table discard ho jaati hai, aur yahi exactly wo waqt hai jab uske locally-declared naam dikhna band ho jaate hain.]]</p>
+<div class="demo" id="d-scope"><h4>[[Resolve the name ~~ Naam resolve karo]]</h4><p class="hint">[[Given nested blocks that declare the same name, find which declaration a use binds to. ~~ Nested blocks diye gaye hain jo ek hi naam declare karte hain, pata lagao use kaunsi declaration se bandhta hai.]]</p><div class="body"></div></div>
+{{Q:scope}}
+{{M:scope}}
+</section>
+
+<section id="activation">
+<h2>[[Activation records ~~ Activation records]]</h2>
+<p>[[Every function call gets its own <b>activation record</b> (stack frame) on the runtime stack, holding: the return address (where to resume the caller), saved registers, the function's parameters and local variables, and a pointer back to the caller's frame (often called the <b>dynamic link</b>, used to tear the frame down on return). Some languages also keep a <b>static link</b>, a pointer to the activation record of the lexically enclosing function (not necessarily the caller!) - needed so nested functions can reach variables in an enclosing function's scope even though that enclosing call may not be the one that is calling them right now. Recursion works naturally because each recursive call simply pushes a brand-new activation record with its own copy of the locals, never reusing or confusing one call's variables with another's. ~~ Har function call ko apna <b>activation record</b> (stack frame) milta hai runtime stack par, jisme hota hai: return address (caller ko kahan resume karna hai), saved registers, function ke parameters aur local variables, aur ek pointer caller ke frame ki taraf wapas (aksar <b>dynamic link</b> kehlata hai, return par frame todne ke liye use hota hai). Kuch languages ek <b>static link</b> bhi rakhte hain, ek pointer jo lexically enclosing function ke activation record ki taraf jaata hai (zaroori nahi ki caller ho!) - ye isliye chahiye taaki nested functions enclosing function ke scope ke variables tak pahunch sakein, bhale hi wo enclosing call abhi inhe call na kar raha ho. Recursion naturally kaam karta hai kyunki har recursive call bas ek bilkul naya activation record push karta hai apne locals ki alag copy ke saath, kabhi ek call ke variables ko doosre se confuse nahi karta.]]</p>
+<div class="demo" id="d-frames"><h4>[[Watch the stack grow ~~ Stack ko badhte dekho]]</h4><p class="hint">[[Call a recursive function a few times and see a new activation record pushed each time. ~~ Ek recursive function ko kuch baar call karo aur dekho har baar ek naya activation record push hota hai.]]</p><div class="body"></div></div>
+{{M:activation}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[resolving a name through nested shadowing scopes, and listing what an activation record holds. ~~ nested shadowing scopes se naam resolve karna, aur batana activation record mein kya hota hai.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

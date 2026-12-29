@@ -1,0 +1,31 @@
+<!-- Own text and examples. -->
+<section id="attacks">
+<h2>[[Buffer overflow ~~ Buffer overflow]]</h2>
+<p>[[A function's stack frame holds its local variables right next to the saved return address that says where to resume after the function ends. If a function copies input into a fixed-size local buffer without checking its length, input longer than the buffer keeps writing past it, into neighbouring stack data and eventually into the <b>saved return address</b> itself. An attacker who controls that overwrite can point the return address at code of their own choosing, often code they also smuggled in through the same input. ~~ Function ka stack frame apne local variables ko saved return address ke bilkul paas rakhta hai, jo batata hai function khatam hone ke baad kahan se shuru karna hai. Agar function input ko ek fixed-size local buffer mein bina length check kiye copy kare, to buffer se lamba input uske aage, paas ke stack data mein aur aakhir mein <b>saved return address</b> mein bhi likhta chala jaata hai. Jo attacker is overwrite ko control karta hai, wo return address ko apni chaahi hui jagah bhej sakta hai, aksar aise code par jo usne khud usi input ke saath bheja ho.]]</p>
+<div class="demo" id="d-overflow"><h4>[[Smash the stack ~~ Stack todo]]</h4><p class="hint">[[Watch an oversized input overwrite the return address, step by step. ~~ Bada input return address ko kadam-kadam overwrite karte dekho.]]</p><div class="body"></div></div>
+{{Q:attacks}}
+{{M:attacks}}
+</section>
+
+<section id="defense">
+<h2>[[Side channels and defenses ~~ Side channels aur defenses]]</h2>
+<p>[[Not every attack reads memory directly. A <b>side-channel attack</b> learns a secret from something the program leaks by accident while using it correctly, such as how long an operation takes, or which cache lines it touches. If the code's memory access pattern depends on a secret key, timing which cache lines get loaded can reveal bits of that key without ever reading the key's memory. ~~ Har attack memory seedha nahi padhta. <b>Side-channel attack</b> ek secret ko us se seekhta hai jo program galti se leak kar deta hai sahi tarah use hote hue bhi, jaise ek operation kitni der leta hai, ya kaunse cache lines chhuta hai. Agar code ka memory access pattern ek secret key par nirbhar hai, to kaunse cache lines load hue ye time karke, key ke bits bina uski memory padhe bhi pata chal sakte hain.]]</p>
+<p>[[Real systems defend in layers: a <b>stack canary</b> is a random value placed before the return address that is checked before returning, so a smashed stack is caught; <b>ASLR</b> randomises where code and data sit in memory each run, so a hard-coded target address usually misses; marking stack memory <b>non-executable</b> stops injected code from running even if it was written there; and constant-time code tries to make an operation take the same time and touch the same memory regardless of the secret, closing the side channel. ~~ Asli systems kai parton mein bachaav karte hain: <b>stack canary</b> return address se pehle ek random value rakhta hai jo return karne se pehle check hoti hai, isliye toda hua stack pakda jaata hai; <b>ASLR</b> har baar code aur data ki jagah random kar deta hai, isliye hard-coded target address aksar chook jaata hai; stack memory ko <b>non-executable</b> karna likhe hue code ko chalne se rokta hai chaahe wo likha ja chuka ho; aur constant-time code koshish karta hai ki operation hamesha ek hi waqt le aur ek hi memory chhue, secret se chaahe kuch bhi ho, taaki side channel band ho.]]</p>
+{{Q:defense}}
+{{M:defense}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[the order of steps in a stack-smashing attack, and telling a side-channel attack apart from a direct memory read. ~~ stack-smashing attack ke kadam ka order, aur side-channel attack ko seedhe memory padhne se alag batana.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

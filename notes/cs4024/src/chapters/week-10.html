@@ -1,0 +1,32 @@
+<!-- Own text and examples. -->
+<section id="subnet">
+<h2>[[Subnetting ~~ Subnetting]]</h2>
+<p>[[A 32-bit IPv4 address is split into a <b>network part</b> and a <b>host part</b>. A <b>subnet mask</b> (or a <code>/N</code> prefix length) says how many leading bits are the network part: a <code>/26</code> means the first 26 bits identify the subnet, leaving $32-26=6$ bits for hosts, so that subnet can address $2^6=64$ addresses in total - but the very first address (all host bits 0) is the <b>network address</b> and the very last (all host bits 1) is the <b>broadcast address</b>, so only $2^6-2=62$ are usable by actual hosts. ~~ Ek 32-bit IPv4 address ko <b>network part</b> aur <b>host part</b> mein baanta jaata hai. Ek <b>subnet mask</b> (ya <code>/N</code> prefix length) batata hai kitne leading bits network part hain: <code>/26</code> ka matlab pehle 26 bits subnet identify karte hain, baaki $32-26=6$ bits host ke liye, to us subnet mein total $2^6=64$ addresses hote hain - lekin sabse pehla address (sab host bits 0) <b>network address</b> hai aur sabse aakhri (sab host bits 1) <b>broadcast address</b> hai, to sirf $2^6-2=62$ hosts ke istemal ke liye bachte hain.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua sawaal]]</h4><p>[[For 192.168.1.0/26: network = 192.168.1.0, broadcast = 192.168.1.63, usable hosts = 192.168.1.1 to 192.168.1.62 (62 addresses). ~~ 192.168.1.0/26 ke liye: network = 192.168.1.0, broadcast = 192.168.1.63, usable hosts = 192.168.1.1 se 192.168.1.62 tak (62 addresses).]]</p></div>
+<div class="demo" id="d-subnet"><h4>[[Slice an address ~~ Address ko kaato]]</h4><p class="hint">[[Pick a base address and a prefix length, see the network, broadcast, and usable range. ~~ Ek base address aur prefix length choose karo, network, broadcast, aur usable range dekho.]]</p><div class="body"></div></div>
+{{Q:subnet}}
+{{M:subnet}}
+</section>
+
+<section id="cidr">
+<h2>[[CIDR: aggregating routes ~~ CIDR: routes jodna]]</h2>
+<p>[[Before <b>CIDR</b> (Classless Inter-Domain Routing), addresses were split into rigid classes (A, B, C) with fixed prefix lengths, which wasted huge chunks of address space. CIDR lets a prefix length be anything from /0 to /32, so an ISP holding, say, four separate /24 blocks that happen to share a common shorter prefix can advertise them to the rest of the internet as a single, smaller /22 route - this is <b>route aggregation</b>, and it is exactly why core internet routing tables stayed manageable as the internet grew. Two addresses are on the same subnet exactly when they agree on the prefix defined by the mask; computing that is a bitwise AND of the address with the mask. ~~ <b>CIDR</b> (Classless Inter-Domain Routing) se pehle, addresses fixed classes (A, B, C) mein rigid prefix lengths ke saath baante jaate the, jo address space ka bahut bada hissa barbaad karta tha. CIDR se prefix length /0 se /32 tak kuch bhi ho sakta hai, to ek ISP jiske paas, maan lo, chaar alag /24 blocks hain jo ek common chhota prefix share karte hain, wo unhe baaki internet ko ek hi, chhote /22 route ke roop mein advertise kar sakta hai - ye <b>route aggregation</b> hai, aur isi wajah se internet badhte hue core routing tables manageable rahe. Do addresses ek hi subnet par tabhi hote hain jab wo mask se define prefix par match karte hain; ye check karna address aur mask ka bitwise AND hai.]]</p>
+<div class="demo" id="d-cidr"><h4>[[Same subnet? ~~ Ek hi subnet?]]</h4><p class="hint">[[Enter two addresses and a prefix length, check whether they land in the same subnet. ~~ Do addresses aur ek prefix length daalo, check karo wo ek hi subnet mein hain ya nahi.]]</p><div class="body"></div></div>
+{{Q:cidr}}
+{{M:cidr}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[finding the network address, broadcast address, and usable host range from a base address and a prefix length, and deciding whether two addresses share a subnet. ~~ base address aur prefix length se network address, broadcast address, aur usable host range nikalna, aur decide karna do addresses ek subnet share karte hain ya nahi.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

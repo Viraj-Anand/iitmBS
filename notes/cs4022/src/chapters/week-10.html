@@ -1,0 +1,32 @@
+<!-- Own text and examples. -->
+<section id="disk">
+<h2>[[Disk scheduling ~~ Disk scheduling]]</h2>
+<p>[[A spinning disk has one read-write head that must physically move to the track of the block it needs; this seek time dominates disk performance, so the order requests are served in matters a lot. <b>FCFS</b> serves requests in the order they arrived, simple but with no regard for how far the head must travel. <b>SSTF</b> (shortest seek time first) always jumps to the nearest pending request, which is fast on average but can starve a far-away request if nearer ones keep arriving. ~~ Ghoomti disk mein ek hi read-write head hota hai jise us block ke track tak jaana padta hai; ye seek time disk performance mein sabse zyada matter karta hai, isliye requests kis order mein serve hoti hain bahut maayne rakhta hai. <b>FCFS</b> requests ko unke aane ke order mein serve karta hai, simple hai par head ko kitna safar karna hai iski parwah nahi karta. <b>SSTF</b> (shortest seek time first) hamesha sabse paas wali pending request par jaata hai, average mein tez hai par door wali request ko hamesha ke liye roka ja sakta hai agar paas wali aati rahein.]]</p>
+<p>[[<b>SCAN</b> moves the head steadily in one direction, serving every request it passes, until it reaches the end, then reverses, like an elevator. <b>C-SCAN</b> (circular SCAN) only serves requests while moving in one direction; on reaching the end it jumps back to the start without serving on the way, so the wait time is more even across all tracks. ~~ <b>SCAN</b> head ko ek hi disha mein lagataar chalata hai, raaste mein aane wali har request serve karte hue, jab tak end na aaye, phir ulta ho jaata hai, elevator ki tarah. <b>C-SCAN</b> (circular SCAN) sirf ek disha mein chalte hue serve karta hai; end par pahunch kar wapas shuruaat mein chala jaata hai bina raaste mein serve kiye, isliye wait time sab tracks mein zyada barabar rehta hai.]]</p>
+<div class="demo" id="d-disk"><h4>[[Race the schedulers ~~ Schedulers ki race]]</h4><p class="hint">[[Same requests, same start, different algorithm: compare the total head movement. ~~ Ek hi requests, ek hi start, alag algorithm: total head movement compare karo.]]</p><div class="body"></div></div>
+{{Q:disk}}
+{{M:disk}}
+</section>
+
+<section id="fs">
+<h2>[[File systems, links and paths ~~ File systems, links aur paths]]</h2>
+<p>[[A file system stores each file's data in an <b>inode</b>, which holds its metadata (size, owner, permissions, block pointers) separately from its name. A directory is just a list mapping names to inode numbers. A <b>hard link</b> adds another name pointing at the same inode: both names are equally real, and the file's data is only freed once every hard link to it is removed. ~~ File system har file ka data ek <b>inode</b> mein rakhta hai, jisme metadata (size, owner, permissions, block pointers) naam se alag hota hai. Directory bas naam ko inode number se jodne wali ek list hai. <b>Hard link</b> usi inode ki taraf ek aur naam jodta hai: dono naam barabar asli hain, aur file ka data tabhi free hota hai jab uske saare hard links hata diye jaate hain.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua sawaal]]</h4><p>[[Starting at the root directory /, the commands <code>cd notes</code> then <code>cd 2024</code> then creating <code>report.txt</code> there give the absolute path <code>/notes/2024/report.txt</code>: each cd appends one more directory name after the previous one. ~~ Root directory / se shuru karke, <code>cd notes</code> phir <code>cd 2024</code> phir wahan <code>report.txt</code> banana, absolute path <code>/notes/2024/report.txt</code> deta hai: har cd pichle ke baad ek aur directory naam jodta hai.]]</p></div>
+<div class="demo" id="d-path"><h4>[[Follow the path ~~ Path follow karo]]</h4><p class="hint">[[Run a few shell commands and watch the absolute path build up. ~~ Kuch shell commands chalao aur absolute path banते dekho.]]</p><div class="body"></div></div>
+{{M:fs}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[computing total head movement for a disk-scheduling algorithm from a request list and a start position, and reasoning about hard links. ~~ request list aur start position se disk-scheduling algorithm ka total head movement nikalna, aur hard links ke baare mein sochna.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

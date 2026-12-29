@@ -1,0 +1,34 @@
+<!-- Own text and examples. -->
+<section id="array">
+<h2>[[Array multiplier and partial products ~~ Array multiplier aur partial products]]</h2>
+<p>[[Multiplying two n bit numbers makes n partial products, one for each bit of the multiplier, each shifted left by its bit position; an array multiplier lays out a grid of adders that simply adds all these shifted partial products together to get the final product. ~~ Do n bit numbers multiply karne se n partial products bante, multiplier ke har bit ke liye ek, apni bit position se left shift kiya hua; array multiplier adders ka ek grid lagaata jo in sab shifted partial products ko seedha jod kar final product deta.]]</p>
+<div class="demo" id="d-mult"><h4>[[Build the partial product grid ~~ Partial product grid banao]]</h4><p class="hint">[[Change the multiplier bits and watch the shifted rows. ~~ Multiplier bits badlo aur shifted rows dekho.]]</p><div class="body"></div></div>
+{{Q:array}}
+{{M:array}}
+</section>
+<section id="signed">
+<h2>[[Signed multiplication ~~ Signed multiplication]]</h2>
+<p>[[Multiplying two's complement numbers directly with the unsigned method gives the wrong sign, because the top bit of a negative number is a weighted minus one rather than a plain one; schemes such as Baugh-Wooley correct for this by subtracting a correction term built from the sign bits, so a signed multiplier can still be built from the same adder array. ~~ Two's complement numbers ko unsigned method se seedha multiply karne se galat sign milta, kyunki negative number ka top bit ek plain one ki jagah weighted minus one hota; Baugh-Wooley jaisi scheme sign bits se bana ek correction term ghatakar ise theek karti, taaki signed multiplier bhi usi adder array se bane.]]</p>
+{{Q:signed}}
+{{M:signed}}
+</section>
+<section id="carrysave">
+<h2>[[Carry-save multiplier ~~ Carry-save multiplier]]</h2>
+<p>[[Instead of letting the carry ripple at every row of the partial product array, a carry-save multiplier keeps each row's sum and carry bits separate and only resolves the final row with one fast carry propagate adder, since adding many numbers this way is much quicker than rippling a carry through every single row. ~~ Partial product array ke har row par carry ripple hone dene ki jagah, carry-save multiplier har row ke sum aur carry bits ko alag rakhta aur sirf aakhri row ko ek tez carry propagate adder se resolve karta, kyunki kai numbers isse jodna har row mein carry ripple karne se bahut tez hai.]]</p>
+<div class="demo" id="d-csa"><h4>[[Carry-save addition tree ~~ Carry-save addition tree]]</h4><p class="hint">[[Add rows and watch when a final adder is needed. ~~ Rows jodo aur dekho aakhri adder kab chahiye.]]</p><div class="body"></div></div>
+{{Q:carrysave}}
+{{M:carrysave}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[No past papers; the questions follow the syllabus: partial products, signed multiplication and carry-save reduction. ~~ Purane paper nahi; sawaal syllabus se: partial products, signed multiplication aur carry-save reduction.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

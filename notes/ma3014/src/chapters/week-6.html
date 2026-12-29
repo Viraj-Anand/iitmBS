@@ -1,0 +1,31 @@
+<section id="weighted">
+<h2>Weighted (self-normalised) importance sampling</h2>
+<div class="key">$$\hat\theta=\frac{\sum_iw_ih(X_i)}{\sum_iw_i},\qquad w_i=\frac{f(X_i)}{g(X_i)}$$</div>
+<p>[[When f is known only up to a normalising constant (common with posterior distributions), weighted importance sampling divides by the sum of the weights instead of n, which cancels the unknown constant. This estimator is slightly biased for finite n but consistent, and in practice is used far more often than plain importance sampling when f's normaliser is unavailable. ~~ F sirf normalising constant tak jaana jaaye (posterior distributions mein aam), weighted importance sampling weights ke jod se baantta, n se nahi, jo anjaana constant cancel kar deta. Ye estimator chhote n ke liye thoda biased par consistent, aur practice mein seedhe importance sampling se zyaada istemaal hota jab f ka normaliser maujood na ho.]]</p>
+<div class="demo" id="d-weighted"><h4>[[Weighted importance sampling ~~ Weighted importance sampling]]</h4><div class="body"></div></div>
+{{M:weighted}}
+{{Q:weighted}}
+</section>
+
+<section id="mle">
+<h2>Likelihood and maximum likelihood estimation</h2>
+<p>[[The likelihood $L(\theta)=\prod_if(x_i;\theta)$ is the joint density of the observed data, viewed as a function of the unknown parameter $\theta$ with the data fixed. Maximising L (equivalently, the log-likelihood $\ell(\theta)=\sum_i\ln f(x_i;\theta)$, which is easier to differentiate) gives the MLE $\hat\theta$. For linear regression with normal errors, the MLE of $\beta$ coincides exactly with the least squares estimator. ~~ Likelihood $L(\theta)=\prod_if(x_i;\theta)$ data ki joint density hai, anjaane parameter $\theta$ ka function maan kar, data fix rakh kar. L ko (ya log-likelihood $\ell(\theta)=\sum_i\ln f(x_i;\theta)$, jo differentiate karna aasaan) maximise karne se MLE $\hat\theta$ milta. Normal errors wale linear regression ke liye, $\beta$ ka MLE theek least squares estimator ke barabar.]]</p>
+<div class="demo" id="d-like"><h4>[[Find the peak of a likelihood ~~ Likelihood ka chotti dhoondo]]</h4><div class="body"></div></div>
+{{M:mle}}
+{{Q:mle}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[the self-normalised weight formula, writing and maximising a log-likelihood, and the link between least squares and MLE under normal errors ~~ self-normalised weight formula, log-likelihood likhna aur maximise karna, aur normal errors ke tahat least squares aur MLE ka sambandh]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

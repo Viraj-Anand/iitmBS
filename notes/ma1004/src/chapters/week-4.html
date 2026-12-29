@@ -1,0 +1,52 @@
+<section id="cdf">
+<h2>The CDF, for discrete and continuous alike</h2>
+<p>[[The <b>cumulative distribution function</b> $F_X(x)=P(X\le x)$ exists for every random variable. It never decreases, goes from 0 to 1, and is continuous from the right. A jump at $x$ has height $P(X=x)$. ~~ <b>Cumulative distribution function</b> $F_X(x)=P(X\le x)$ har random variable ka hota hai. Ye kabhi ghatta nahi, 0 se 1 tak jaata hai aur right se continuous hai. $x$ par jump ki oonchai $P(X=x)$ hai.]]</p>
+<div class="key">$$P(a\lt X\le b)=F_X(b)-F_X(a)$$</div>
+<p>[[A <b>discrete</b> variable has a step CDF. A <b>continuous</b> one has a CDF with no jumps, so $P(X=x)=0$ for every single $x$, and $\lt$ or $\le$ makes no difference. Some variables are mixed: smooth parts plus jumps. ~~ <b>Discrete</b> variable ka CDF seedhi jaisa. <b>Continuous</b> ke CDF mein jump nahi, isliye har akele $x$ par $P(X=x)=0$, aur $\lt$ ya $\le$ se farak nahi padta. Kuch variables mixed hote hain: chikne hisse aur jumps.]]</p>
+<div class="ex"><h4>[[Worked example: reading jumps ~~ Example: jumps padhna]]</h4><p>[[$F(x)=0$ below 1, 0.2 on $[1,2)$, 0.7 on $[2,4)$ and 1 from 4. Then $P(X=2)=0.5$, $P(X=3)=0$ and $P(1\lt X\le4)=1-0.2=0.8$. ~~ $F(x)$ 1 se pehle 0, $[1,2)$ par 0.2, $[2,4)$ par 0.7, 4 se 1. Phir $P(X=2)=0.5$, $P(X=3)=0$, $P(1\lt X\le4)=1-0.2=0.8$.]]</p></div>
+{{Q:jump}}
+{{M:cdf}}
+</section>
+<section id="pdf">
+<h2>The probability density function</h2>
+<p>[[A continuous variable is described by a <b>density</b> $f_X$. Probability is area under it. ~~ Continuous variable ko <b>density</b> $f_X$ se batate hain. Probability uske neeche ka area hai.]]</p>
+<div class="key">$$P(a\le X\le b)=\int_a^b f_X(x)\,dx,\quad \int_{-\infty}^{\infty}f_X=1,\quad F_X(x)=\int_{-\infty}^x f_X,\quad f_X=F_X'$$</div>
+<p>[[A density is not a probability and may be larger than 1; only its area is limited. To find an unknown constant, set the total area to 1. The <b>support</b> is where the density is positive; outside it the density is 0. ~~ Density probability nahi hai aur 1 se badi ho sakti hai; seema sirf area par hai. Unknown constant ke liye total area 1 rakho. <b>Support</b> wo jagah jahan density positive hai; bahar 0.]]</p>
+<div class="ex ana"><h4>[[Comparison: a heavy rod ~~ Misaal: bhaari chhad]]</h4><p>[[A rod with uneven thickness has no mass at a single point, only mass per centimetre. Density times length gives mass. ~~ Asamaan motai wali chhad ke ek point par koi mass nahi, sirf mass prati centimetre. Density guna lambai se mass.]]</p></div>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[$f(x)=kx^2$ on $[0,3]$. $\int_0^3kx^2dx=9k=1$, so $k=1/9$. Then $F(x)=x^3/27$ on the support, $P(X\gt2)=1-8/27=19/27$. ~~ $f(x)=kx^2$, $[0,3]$ par. $\int_0^3kx^2dx=9k=1$, to $k=1/9$. Support par $F(x)=x^3/27$, $P(X\gt2)=1-8/27=19/27$.]]</p></div>
+<div class="demo" id="d-area"><h4>[[Area between two points ~~ Do points ke beech area]]</h4><p class="hint">[[Density f(x) = 2x on 0 to 1. Move the ends. ~~ Density f(x) = 2x, 0 se 1. Siron ko khiskao.]]</p><div class="body"></div></div>
+{{Q:density}}
+{{M:pdf}}
+</section>
+<section id="common">
+<h2>Uniform and exponential</h2>
+<div class="scroll"><table><thead><tr><th>[[Family ~~ Family]]</th><th>[[Density ~~ Density]]</th><th>CDF</th><th>$E[X]$, $Var(X)$</th></tr></thead><tbody>
+<tr><td>Uniform[a,b]</td><td>$1/(b-a)$</td><td>$(x-a)/(b-a)$</td><td>$(a+b)/2,\ (b-a)^2/12$</td></tr>
+<tr><td>Exp($\lambda$)</td><td>$\lambda e^{-\lambda x},\ x\gt0$</td><td>$1-e^{-\lambda x}$</td><td>$1/\lambda,\ 1/\lambda^2$</td></tr></tbody></table></div>
+<p>[[Uniform: probability is proportional to length. Exponential: waiting time for the next event, with rate $\lambda$; a mean of 5 years means $\lambda=1/5$. Like the geometric, it is memoryless: $P(X\gt s+t\mid X\gt s)=e^{-\lambda t}$. Continuous distributions often <i>approximate</i> discrete ones, such as heights measured to the nearest centimetre. ~~ Uniform: probability lambai ke proportional. Exponential: agle event tak intezaar, rate $\lambda$; mean 5 saal matlab $\lambda=1/5$. Geometric ki tarah memoryless: $P(X\gt s+t\mid X\gt s)=e^{-\lambda t}$. Continuous distributions aksar discrete ko <i>approximate</i> karte hain, jaise centimetre tak naapi height.]]</p>
+{{Q:expo}}
+{{M:common}}
+</section>
+<section id="normal">
+<h2>The normal distribution</h2>
+<p>[[Normal$(\mu,\sigma^2)$ is the symmetric bell centred at $\mu$ with spread $\sigma$. Its CDF has no closed formula, so we <b>standardise</b> and read the standard normal CDF $\Phi$ (written $F_Z$ in many papers). ~~ Normal$(\mu,\sigma^2)$, $\mu$ par centred symmetric bell, failav $\sigma$. CDF ka koi seedha formula nahi, isliye <b>standardise</b> karke standard normal CDF $\Phi$ padhte hain (kai papers mein $F_Z$).]]</p>
+<div class="key">$$Z=\frac{X-\mu}{\sigma}\sim N(0,1),\qquad P(X\le x)=\Phi\!\left(\frac{x-\mu}{\sigma}\right),\qquad \Phi(-z)=1-\Phi(z)$$</div>
+<p>[[Useful values: about 68% of the area lies within 1 standard deviation of the mean, 95% within 2 and 99.7% within 3. A linear function of a normal variable is normal. ~~ Kaam ki values: mean se 1 SD ke andar lagbhag 68% area, 2 ke andar 95%, 3 ke andar 99.7%. Normal variable ka linear function bhi normal.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[Rod length is Normal(3, 0.25), so $\sigma=0.5$. $P(2\lt X\lt4)=\Phi(2)-\Phi(-2)\approx0.954$. ~~ Rod ki lambai Normal(3, 0.25), to $\sigma=0.5$. $P(2\lt X\lt4)=\Phi(2)-\Phi(-2)\approx0.954$.]]</p></div>
+<div class="demo" id="d-z"><h4>[[Standardise a normal ~~ Normal ko standardise karo]]</h4><p class="hint">[[Set mean, spread and a cut-off x. ~~ Mean, failav aur cut-off x set karo.]]</p><div class="body"></div></div>
+{{Q:znorm}}
+{{M:normal}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[densities: finding the constant, probabilities as areas and reading a density graph; then CDFs with jumps and turning a CDF into a PDF. ~~ densities: constant nikaalna, area se probability, density graph padhna; phir jump wale CDF aur CDF se PDF.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

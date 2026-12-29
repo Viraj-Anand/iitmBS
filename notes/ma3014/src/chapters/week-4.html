@@ -1,0 +1,30 @@
+<section id="ratio">
+<h2>The ratio-of-uniforms method</h2>
+<p>[[Ratio-of-uniforms samples $(u,v)$ uniformly from the region $\{0<u\le\sqrt{f(v/u)}\}$, then returns $x=v/u$ as a draw from (a density proportional to) f. In practice, draw candidate pairs uniformly from a bounding rectangle around this region and reject any pair that falls outside it, similar in spirit to accept-reject but working in the (u,v) plane instead of directly on x. It avoids needing the normalising constant of f. ~~ Ratio-of-uniforms $(u,v)$ ko region $\{0<u\le\sqrt{f(v/u)}\}$ se uniformly sample karta, phir $x=v/u$ ko f ke anupat wale density se draw maanta. Practice mein, is region ke chaaron taraf bounding rectangle se candidate pairs uniformly nikaalo, bahar girne wale reject karo, accept-reject jaisa par (u,v) plane mein, seedha x par nahi. Ye f ka normalising constant jaanne ki zaroorat nahi deta.]]</p>
+<div class="demo" id="d-ratio"><h4>[[Ratio-of-uniforms region ~~ Ratio-of-uniforms region]]</h4><div class="body"></div></div>
+{{M:ratio}}
+{{Q:ratio}}
+</section>
+
+<section id="multivariate">
+<h2>Multivariate and mixture sampling</h2>
+<p>[[To sample a multivariate distribution, factor the joint density as a chain of conditionals, $f(x_1,\dots,x_d)=f(x_1)f(x_2|x_1)\cdots f(x_d|x_1,\dots,x_{d-1})$, and sample each coordinate in turn from its conditional given the ones already drawn. Specialised distributions such as beta and Dirichlet are often sampled using ratios of gamma-distributed variables, since a gamma random generator is widely available. ~~ Multivariate distribution sample karne ko, joint density ko conditionals ki chain mein tod do, $f(x_1,\dots,x_d)=f(x_1)f(x_2|x_1)\cdots f(x_d|x_1,\dots,x_{d-1})$, aur har coordinate ko baari-baari uske conditional se, pehle nikale hue par based, sample karo. Beta aur Dirichlet jaise khaas distributions aksar gamma-distributed variables ke ratios se sample hote, kyunki gamma random generator aam taur par maujood.]]</p>
+<div class="demo" id="d-mixture"><h4>[[Sample from a mixture ~~ Mixture se sample karo]]</h4><div class="body"></div></div>
+{{M:multivariate}}
+{{Q:multivariate}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[describing the ratio-of-uniforms region, and setting up conditional sampling for a multivariate density ~~ ratio-of-uniforms ka region batana, aur multivariate density ke liye conditional sampling banana]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

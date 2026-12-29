@@ -1,0 +1,30 @@
+<section id="fixran">
+<h2>Choosing fixed versus random effects</h2>
+<p>[[Ask: are the levels of the factor the specific things being compared (fixed), or a sample representing a wider population you want to generalise to (random)? Fixed effects are estimated as individual coefficients and tested with t or F tests on means; random effects are summarised by a variance component and tested with a likelihood ratio test comparing models with and without that variance term. A factor with only 2 or 3 fixed, deliberately chosen levels is almost always fixed. ~~ Poocho: factor ke levels khaas cheezein hain jo compare ho rahi (fixed), ya bade population ka sample jispar generalise karna hai (random)? Fixed effects individual coefficients se estimate, means par t ya F tests se test. Random effects variance component se summarise, likelihood ratio test se jo us variance term ke saath aur bina model compare karta. Sirf 2 ya 3 khaas chune hue levels wala factor lagbhag hamesha fixed.]]</p>
+<div class="demo" id="d-fixran"><h4>[[Fixed effect or random effect? ~~ Fixed effect ya random effect?]]</h4><div class="body"></div></div>
+{{M:fixran}}
+{{Q:fixran}}
+</section>
+
+<section id="compare">
+<h2>Comparing and interpreting models</h2>
+<p>[[Comparing a fixed-effects model to a random or mixed-effects model on the same data: a fixed model has more parameters to estimate (one mean per group) and generalises only to those exact groups, while a random-effects model has fewer parameters (an overall mean plus one variance) and generalises to the wider population the groups were sampled from. In R, anova() can compare nested fixed-effect models, while comparing mixed models with and without a random term often uses a likelihood ratio test via anova() on two lmer fits. ~~ Isi data par fixed-effects model ko random ya mixed-effects model se compare karna: fixed model ke paas zyaada parameters (har group ka apna mean) aur sirf unhi exact groups ke liye generalise hota, random-effects model ke paas kam parameters (ek overall mean plus ek variance) aur us bade population ke liye generalise hota jahan se groups liye gaye. R mein, anova() nested fixed-effect models compare karta, mixed models ko random term ke saath aur bina compare karne ko aksar do lmer fits par anova() se likelihood ratio test.]]</p>
+<div class="demo" id="d-choose"><h4>[[Which model fits better? ~~ Kaunsa model theek fit?]]</h4><div class="body"></div></div>
+{{M:compare}}
+{{Q:compare}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[deciding whether a factor should be fixed or random from a study description, and what changes when comparing a fixed model to a random-effects model ~~ study ke description se factor fixed ya random tay karna, aur fixed model ko random-effects model se compare karne par kya badalta]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

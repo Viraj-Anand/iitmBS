@@ -1,0 +1,34 @@
+<!-- Own text and examples. -->
+<section id="setup">
+<h2>[[Setup time ~~ Setup time]]</h2>
+<p>[[Setup time is how long before the clock edge the data input must already be steady, so the flip-flop has time to resolve it correctly. If data arrives later than that, too close to the edge, the flip-flop can enter metastability and take an unpredictable extra time to settle. ~~ Setup time batata ki clock edge se kitni der pehle data input steady hona chahiye, taaki flip-flop usko sahi resolve kar sake. Agar data edge ke bahut paas aaye, to flip-flop metastability mein ja sakta aur settle hone mein anishchit extra samay le sakta.]]</p>
+<div class="demo" id="d-setup"><h4>[[Setup and hold window ~~ Setup aur hold window]]</h4><p class="hint">[[Move when data arrives, relative to the clock edge. ~~ Data clock edge ke saapeksh kab aata, badlo.]]</p><div class="body"></div></div>
+{{Q:setup}}
+{{M:setup}}
+</section>
+<section id="hold">
+<h2>[[Hold time ~~ Hold time]]</h2>
+<p>[[Hold time is how long after the clock edge the data input must stay steady, so the edge has fully finished being captured before anything changes. A hold violation is a race inside one clock cycle, not something a slower clock can fix, since it depends only on the relative timing right around the edge. ~~ Hold time batata ki clock edge ke baad data input kitni der steady rehna chahiye, taaki edge poori tarah capture ho chuke kuch badalne se pehle. Hold violation ek cycle ke andar ki race hai, dheema clock isko theek nahi karta, kyunki ye sirf edge ke aas-paas ke relative timing par depend karta.]]</p>
+{{Q:hold}}
+{{M:hold}}
+</section>
+<section id="skew">
+<h2>[[Clock skew, jitter and maximum frequency ~~ Clock skew, jitter aur maximum frequency]]</h2>
+<p>[[Clock skew is the clock edge arriving at different flip-flops at slightly different times because of unequal wire delay, and jitter is the edge moving around cycle to cycle. Both eat into the time budget, so the minimum clock period must add clock to Q delay, the worst case logic delay, setup time, and a margin for skew and jitter. ~~ Clock skew matlab clock edge alag-alag flip-flops tak thoda alag samay par pahunchna, taar ke asaman delay ki wajah se, aur jitter matlab edge ka cycle se cycle thoda idhar-udhar hona. Dono time budget khaa jaate, isliye minimum clock period ko clock to Q delay, sabse dheemi logic delay, setup time, aur skew-jitter ka margin, sab jodna padta.]]</p>
+<div class="demo" id="d-freq"><h4>[[Maximum clock frequency ~~ Maximum clock frequency]]</h4><p class="hint">[[Add up every term in the budget. ~~ Budget ka har term jodo.]]</p><div class="body"></div></div>
+{{Q:skew}}
+{{M:skew}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[No past papers; the questions follow the syllabus: setup and hold violations, and the clock period budget. ~~ Purane paper nahi; sawaal syllabus se: setup aur hold violations, aur clock period budget.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

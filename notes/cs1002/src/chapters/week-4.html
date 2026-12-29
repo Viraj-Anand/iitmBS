@@ -1,0 +1,40 @@
+<section id="lists">
+<h2>Lists: operations and slicing</h2>
+<p>[[A list is an ordered, changeable collection, written with square brackets: <code>L = [3, 1, 4, 1, 5]</code>. Unlike a string, a list can be edited in place: <code>L[0] = 9</code> changes its first item, <code>L.append(x)</code> adds x at the end, and <code>L.pop()</code> removes and returns the last item. ~~ List ek ordered, badli ja sakne wali collection hai, square brackets se likhi jaati hai: <code>L = [3, 1, 4, 1, 5]</code>. String ke uljat, list ko jagah par badal sakte ho: <code>L[0] = 9</code> se pehla item badalta hai, <code>L.append(x)</code> se aakhir mein x judta hai, aur <code>L.pop()</code> se aakhri item nikal kar lautaaya jaata hai.]]</p>
+<p>[[Slicing a list works exactly like slicing a string: <code>L[1:3]</code>, <code>L[::-1]</code> and negative indices all behave the same way. <code>len(L)</code> gives the number of items, and <code>sorted(L)</code> returns a new, sorted list without changing L. ~~ List ko slice karna string jaisa hi hai: <code>L[1:3]</code>, <code>L[::-1]</code> aur negative indices sab waise hi chalte hain. <code>len(L)</code> se items ki ginti milti hai, aur <code>sorted(L)</code> se L ko badle bina ek nayi, sorted list milti hai.]]</p>
+<div class="ex"><h4>[[Worked example: a matrix as a list of lists ~~ Hal kiya hua example: list ki list ban'a matrix]]</h4><p>[[A matrix can be stored as a list of lists: <code>M = [[1, 2], [3, 4]]</code>. Then <code>M[0]</code> is the first row, <code>[1, 2]</code>, and <code>M[0][1]</code> is 2, the item in row 0, column 1. A double nested loop over range(len(M)) and range(len(M[0])) visits every entry. ~~ Matrix ko lists ki list ki tarah rakha ja sakta hai: <code>M = [[1, 2], [3, 4]]</code>. Phir <code>M[0]</code> pehli row hai, <code>[1, 2]</code>, aur <code>M[0][1]</code> hai 2, row 0, column 1 ka item. range(len(M)) aur range(len(M[0])) par double nested loop se har entry mil jaati hai.]]</p></div>
+{{Q:lists}}
+{{M:lists}}
+</section>
+<section id="comp">
+<h2>List comprehensions</h2>
+<p>[[A list comprehension builds a list in one line: <code>[x * x for x in range(5)]</code> gives <code>[0, 1, 4, 9, 16]</code>. It is a for loop and an append folded into one expression. ~~ List comprehension ek line mein list banaata hai: <code>[x * x for x in range(5)]</code> se <code>[0, 1, 4, 9, 16]</code> milta hai. Ye for loop aur append ko ek expression mein samet deta hai.]]</p>
+<p>[[Add a condition at the end to filter: <code>[x for x in range(10) if x % 2 == 0]</code> keeps only the even numbers. Read a comprehension as "this expression, for this item, from this source, if this condition". ~~ Aakhir mein condition jodo to filter ho jaata hai: <code>[x for x in range(10) if x % 2 == 0]</code> sirf even numbers rakhta hai. Comprehension ko aise padho: "ye expression, is item ke liye, is source se, agar ye condition".]]</p>
+<div class="demo" id="d-comp"><h4>[[Build a list comprehension ~~ List comprehension banao]]</h4><p class="hint">[[Change the range and the condition and watch the list it builds. ~~ Range aur condition badlo aur dekho konsi list banti hai.]]</p><div class="body"></div></div>
+{{M:comp}}
+</section>
+<section id="settuple">
+<h2>Tuples and sets</h2>
+<p>[[A tuple, written <code>(1, 2, 3)</code>, looks like a list but cannot be changed after it is made; this makes it safe to use as a fixed record, such as a coordinate pair. A set, written <code>{1, 2, 3}</code>, holds only unique items in no fixed order, and supports <code>union</code>, <code>intersection</code> and membership tests with <code>in</code>. ~~ Tuple, <code>(1, 2, 3)</code> ki tarah likha jaata hai, list jaisa dikhta hai par banne ke baad badla nahi ja sakta; isliye ye fixed record ke liye safe hai, jaise coordinate pair. Set, <code>{1, 2, 3}</code> ki tarah likha jaata hai, sirf unique items rakhta hai bina kisi fixed order ke, aur <code>union</code>, <code>intersection</code> aur <code>in</code> se membership test support karta hai.]]</p>
+{{Q:settuple}}
+{{M:settuple}}
+</section>
+<section id="func">
+<h2>Functions: definition, arguments, types</h2>
+<p>[[A function packages steps under a name, defined with <code>def name(parameters):</code> and ending with <code>return</code>. Parameters can have default values, <code>def power(x, n=2):</code>, so <code>power(5)</code> uses n = 2 while <code>power(5, 3)</code> overrides it. ~~ Function steps ko ek naam ke neeche pack karta hai, <code>def name(parameters):</code> se shuru hota hai aur <code>return</code> se khatam. Parameters ki default value ho sakti hai, <code>def power(x, n=2):</code>, isliye <code>power(5)</code> mein n = 2 chalta hai jabki <code>power(5, 3)</code> use overridde kar deta hai.]]</p>
+<p>[[An argument can be passed by position or by name (keyword): <code>power(x=5, n=3)</code> is the same call written with keywords. <code>*args</code> collects any number of extra positional arguments into a tuple, and <code>**kwargs</code> collects extra keyword arguments into a dictionary. ~~ Argument position se ya naam se (keyword) diya ja sakta hai: <code>power(x=5, n=3)</code> wahi call hai keywords ke saath. <code>*args</code> kitne bhi extra positional arguments ko tuple mein samet leta hai, aur <code>**kwargs</code> extra keyword arguments ko dictionary mein samet leta hai.]]</p>
+{{M:func}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[tracing code that reads or edits a list, including a list of lists used as a matrix. ~~ list padhne ya badalne wala code chalaana, list ki list ko matrix ki tarah use karna bhi shaamil.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

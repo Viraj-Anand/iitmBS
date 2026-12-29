@@ -1,0 +1,31 @@
+<section id="congruential">
+<h2>Generating randomness: congruential methods</h2>
+<p>[[A computer cannot produce true randomness; it produces pseudorandom numbers from a deterministic rule that looks random. A linear congruential generator uses $X_{n+1}=(aX_n+c)\bmod m$, starting from a seed $X_0$, then rescales $U_n=X_n/m$ to get values that look like draws from Uniform(0,1). The choice of a, c, m matters: a poor choice gives a short period (the sequence repeats quickly) or values that fall into visible patterns when plotted. ~~ Computer asli randomness nahi bana sakta; ek deterministic niyam se pseudorandom numbers banata jo random lagte. Linear congruential generator $X_{n+1}=(aX_n+c)\bmod m$ istemaal karta, seed $X_0$ se shuru, phir $U_n=X_n/m$ se rescale karke Uniform(0,1) jaisa banata. a, c, m ka chunaav maayne rakhta: galat chunaav se chhota period (sequence jaldi dohraata) ya plot karne par dikhne wale pattern.]]</p>
+<div class="ex ana"><h4>[[Comparison: a shuffled but fixed deck ~~ Misaal: fix par shuffled deck]]</h4><p>[[Given the same seed, a congruential generator always produces the exact same sequence, like reshuffling a deck the same way every time from the same starting cut. ~~ Wahi seed diya jaaye to congruential generator hamesha wahi sequence banata, jaise har baar wahi cut se deck wahi tarah shuffle karna.]]</p></div>
+<div class="demo" id="d-lcg"><h4>[[Watch a congruential generator ~~ Congruential generator dekho]]</h4><div class="body"></div></div>
+{{M:congruential}}
+{{Q:congruential}}
+</section>
+
+<section id="discrete">
+<h2>Discrete sampling</h2>
+<p>[[Inverse transform for a discrete variable: list the outcomes with their cumulative probabilities, draw $U\sim$Uniform(0,1), and return the first outcome whose cumulative probability exceeds U. Accept-reject for a discrete variable: propose from an easy distribution g, accept with probability proportional to $f(x)/(Mg(x))$ for a constant $M\ge\sup f/g$; a tighter M wastes fewer proposed draws. Bernoulli, binomial, Poisson and geometric variables can all be built this way, or from known shortcuts (binomial as a sum of Bernoullis, geometric by counting failures before a success). ~~ Discrete variable ke liye inverse transform: outcomes ko unke cumulative probabilities ke saath likho, $U\sim$Uniform(0,1) nikaalo, pehla outcome lauto jiska cumulative probability U se zyaada. Discrete ke liye accept-reject: aasaan distribution g se propose karo, $f(x)/(Mg(x))$ ke anupat mein accept karo, M aisa constant $M\ge\sup f/g$; chhota M kam draws waste karta. Bernoulli, binomial, Poisson aur geometric variables isi tarah ya jaane-maane shortcuts se bante (binomial, Bernoullis ka jod; geometric, success se pehle fail ginna).]]</p>
+<div class="demo" id="d-discrete"><h4>[[Sample a discrete variable ~~ Discrete variable sample karo]]</h4><div class="body"></div></div>
+{{M:discrete}}
+{{Q:discrete}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[tracing a few steps of a congruential generator, and sampling a discrete variable by inverse transform or accept-reject ~~ congruential generator ke kuch kadam chalna, aur discrete variable inverse transform ya accept-reject se sample karna]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

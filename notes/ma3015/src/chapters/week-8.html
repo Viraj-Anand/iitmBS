@@ -1,0 +1,32 @@
+<section id="testing">
+<h2>Testing linear hypotheses</h2>
+<div class="key">$$F=\frac{(SSE_R-SSE_F)/q}{SSE_F/(n-p)}\ \sim\ F_{q,\,n-p}\text{ under }H_0$$</div>
+<p>[[To test whether q coefficients are jointly zero, compare the SSE of the full model to a restricted model with those coefficients removed, using the F-statistic above. A single-coefficient t-test is the special case $q=1$; a model is preferred over a simpler nested one only if the extra coefficients give a significantly better fit, not just a numerically smaller SSE (which always happens with more parameters). ~~ q coefficients saath mein zero hain ya nahi test karne ko, full model ka SSE restricted model (un coefficients hataaye hue) se upar wale F-statistic se compare karo. Single-coefficient t-test iska khaas roop $q=1$ ke saath; koi model saadhe nested model se tabhi behtar maana jaata jab extra coefficients significantly behtar fit dein, sirf numerically chhota SSE nahi (jo zyaada parameters se hamesha hota).]]</p>
+<div class="demo" id="d-ftest"><h4>[[Full model vs restricted model ~~ Full model vs restricted model]]</h4><div class="body"></div></div>
+{{M:testing}}
+{{Q:testing}}
+</section>
+
+<section id="aic">
+<h2>Model selection with AIC and BIC</h2>
+<div class="key">$$AIC=-2\ell+2k,\qquad BIC=-2\ell+k\ln n$$</div>
+<p>[[Both AIC and BIC reward a higher log-likelihood $\ell$ but penalise more parameters k, to avoid overfitting; the model with the lower value is preferred. BIC's penalty $k\ln n$ grows with sample size and is larger than AIC's $2k$ once $n>e^2\approx7.4$, so BIC tends to favour smaller models than AIC, especially in large samples. Neither criterion can be used to compare models fit to different data (such as different subsets after removing missing values); the data must be identical across the models compared. ~~ AIC aur BIC dono bada log-likelihood $\ell$ inaam dete par zyaada parameters k ki saza dete, overfitting se bachne ko; chhoti value wala model pasand. BIC ki saza $k\ln n$ sample size ke saath badhti aur AIC ki $2k$ se bada ho jaati jab $n>e^2\approx7.4$, isliye BIC AIC se chhote models pasand karta, khaaskar bade samples mein. Koi bhi criterion alag data par fit hue models compare karne ke liye istemaal nahi ho sakta (jaise missing values hataane ke baad alag subsets); compare hone wale models ka data bilkul wahi hona chahiye.]]</p>
+<div class="demo" id="d-aic"><h4>[[Which model does AIC prefer? ~~ AIC kaunsa model pasand karta?]]</h4><div class="body"></div></div>
+{{M:aic}}
+{{Q:aic}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[By syllabus, not past questions ~~ Syllabus se, past questions se nahi]]:</b> [[setting up an F-test for nested models, and comparing models by AIC or BIC ~~ nested models ke liye F-test banana, aur models ko AIC ya BIC se compare karna]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

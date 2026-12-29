@@ -1,0 +1,5 @@
+(()=>{
+  calc('d-mlevar',[['Fisher information I(theta)',1,50,1,10]],([info])=>({head:['quantity','value'],rows:[['approximate variance of MLE (1/I)',neg(1/info,4)],['approximate standard error',neg(Math.sqrt(1/info),4)]],note:L('More information means a smaller variance, so a more precise estimate.','Zyaada information matlab chhota variance, isliye zyaada precise estimate.')}));
+  calc('d-interval',[['point prediction',0,20,0.5,10],['se of mean response',0.2,3,0.1,0.8],['residual sd (sigma)',0.5,5,0.1,2],['t critical (approx)',1.5,3,0.1,2]],([y0,seMean,sigma,t])=>{const ciw=t*seMean,piw=t*Math.sqrt(seMean*seMean+sigma*sigma);
+    return{head:['interval','half-width'],rows:[['confidence interval for the mean',neg(ciw,2)],['prediction interval for one new y',neg(piw,2)]],note:L('The prediction interval is always wider: it adds the residual variance on top of the estimation uncertainty.','Prediction interval hamesha chaudaa: estimation uncertainty ke upar residual variance bhi jodta.')}});
+})();

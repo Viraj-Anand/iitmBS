@@ -1,0 +1,17 @@
+module.exports=({group,num,mcq,multiq,mc})=>{
+group('[[Orthogonality ~~ Orthogonality]]');
+mcq('Orthogonal matrix property','ortho','[[A square matrix Q satisfies Q transpose Q = I. What does this tell us? ~~ Ek square matrix Q, Q transpose Q = I maanta hai. Ye hume kya batata hai?]]',[
+ ['[[The columns of Q form an orthonormal set ~~ Q ke columns ek orthonormal set banate hain]]',1,'[[Right. This is exactly the condition for an orthogonal matrix, and it preserves lengths and angles. ~~ Sahi. Ye theek orthogonal matrix ki condition hai, aur ye lengths aur angles preserve karta hai.]]'],
+ ['[[Q must be the identity matrix ~~ Q ko identity matrix hona chahiye]]',0,'[[Many matrices besides the identity, such as rotations, satisfy this condition. ~~ Identity ke alawa bhi bahut saare matrices, jaise rotations, is condition ko satisfy karte hain.]]'],
+ ['[[Q has determinant 0 ~~ Q ka determinant 0 hai]]',0,'[[An orthogonal matrix always has determinant plus or minus 1, never 0, since it is always invertible. ~~ Orthogonal matrix ka determinant hamesha plus ya minus 1 hota hai, kabhi 0 nahi, kyunki ye hamesha invertible hota hai.]]']],
+ '[[Think about what it means for the columns to be paired up with themselves under the dot product. ~~ Socho columns ka dot product khud ke saath kya matlab rakhta hai.]]',
+ '[[The entries of Q transpose Q are the dot products of the columns, so getting I means the columns are orthonormal. ~~ Q transpose Q ki entries columns ke dot products hain, isliye I milne ka matlab columns orthonormal hain.]]');
+mc('proj','[[What is the projection of (4, 2) onto the vector (1, 0)? ~~ (4, 2) ka (1, 0) par projection kya hai?]]',[
+ ['[[(4, 0) ~~ (4, 0)]]',1,'[[Right. Projecting onto (1, 0) keeps only the component along the x-axis, which is 4. ~~ Sahi. (1, 0) par project karne se sirf x-axis wala hissa bachta hai, jo 4 hai.]]'],
+ ['[[(0, 2) ~~ (0, 2)]]',0,'[[This keeps the wrong component; projecting onto (1, 0) keeps the x-part, not the y-part. ~~ Ye galat hissa rakhta hai; (1, 0) par project karne se x-part bachta hai, y-part nahi.]]'],
+ ['[[(4, 2) ~~ (4, 2)]]',0,'[[This is the original vector unchanged, but a projection onto a single direction removes the other component. ~~ Ye original vector hai bina badlaav ke, lekin ek direction par projection doosra component hata deta hai.]]']],
+ '[[Use proj_u(v) = ((u.v)/(u.u)) u with u = (1, 0). ~~ proj_u(v) = ((u.v)/(u.u)) u use karo, u = (1, 0) ke saath.]]',
+ '[[u.v = 4, u.u = 1, so the projection is 4 times (1, 0) = (4, 0). ~~ u.v = 4, u.u = 1, isliye projection 4 guna (1, 0) = (4, 0) hai.]]');
+group('[[Gram-Schmidt ~~ Gram-Schmidt]]');
+num('First step of Gram-Schmidt','gs',[[1],[1],[1]],()=>({q:`<p>[[In the Gram-Schmidt process on v1, v2, what do we set u1 equal to? ~~ v1, v2 par Gram-Schmidt process mein, u1 ko kya barabar rakhte hain?]]</p>`,a:1,w:[[2,'[[The first vector u1 is just kept as v1 itself; subtracting projections only starts from the second vector onward. ~~ Pehla vector u1 bas v1 jaisa hi rakha jaata hai; projections ghatana sirf doosre vector se shuru hota hai.]]']],h:'[[The very first vector needs no adjustment, since there is nothing earlier to be orthogonal to. ~~ Sabse pehle vector ko kisi adjustment ki zaroorat nahi, kyunki uske pehle orthogonal hone ke liye kuch nahi hai.]]',s:'<p>[[u1 = v1 exactly; the subtracting of projections begins with u2 = v2 minus its projection onto u1. ~~ u1 = v1 bilkul; projections ghatna u2 se shuru hota hai, u2 = v2 minus uska u1 par projection.]]</p>'}));
+};

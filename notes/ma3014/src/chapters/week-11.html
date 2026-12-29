@@ -1,0 +1,30 @@
+<section id="cv">
+<h2>Cross-validation</h2>
+<p>[[k-fold cross-validation splits the data into k roughly equal parts, fits the model on k-1 of them, tests on the held-out part, and repeats so each part is held out exactly once; the average test error across folds estimates how well the model generalises to new data. A model that is too flexible can fit the training folds extremely well (low training error) while doing badly on the held-out fold (overfitting, high test error); cross-validation is how this is detected rather than relying on training error alone. ~~ k-fold cross-validation data ko k lagbhag barabar hisson mein baantta, k-1 par fit karta, bacha hua hissa par test karta, aur dohraata taaki har hissa theek ek baar test ho; folds ka average test error batata ki model naye data par kaisa chalega. Bahut flexible model training folds par bahut accha fit ho sakta (kam training error) par held-out fold par kharab (overfitting, bada test error); cross-validation isi ko pakadta, sirf training error par bharosa karne ki jagah.]]</p>
+<div class="demo" id="d-cv"><h4>[[Does more flexibility always help? ~~ Zyaada flexibility hamesha kaam aata?]]</h4><div class="body"></div></div>
+{{M:cv}}
+{{Q:cv}}
+</section>
+
+<section id="bootstrap">
+<h2>Bootstrapping and choosing hyperparameters</h2>
+<p>[[The bootstrap estimates the sampling variability of a statistic by resampling the observed data with replacement many times and recomputing the statistic on each resample; the spread of these bootstrap estimates approximates the statistic's standard error, without needing a formula for it. Hyperparameters (such as a ridge penalty lambda, or k in k-nearest-neighbours) are commonly chosen by trying several values and picking the one with the lowest cross-validated error, balancing underfitting against overfitting. ~~ Bootstrap kisi statistic ki sampling variability andaaz lagata, observed data ko baar-baar replacement ke saath resample karke aur har resample par statistic dobara nikaal kar; in bootstrap estimates ka failaav statistic ke standard error ke kareeb hota, koi formula ke bina. Hyperparameters (jaise ridge penalty lambda, ya k-nearest-neighbours ka k) aam taur par kayi values try karke, sabse kam cross-validated error wali chun kar tay hote, underfitting aur overfitting mein santulan banaate.]]</p>
+<div class="demo" id="d-boot"><h4>[[Resample and re-estimate ~~ Resample karke dobara estimate karo]]</h4><div class="body"></div></div>
+{{M:bootstrap}}
+{{Q:bootstrap}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[explaining how k-fold cross-validation estimates generalisation error, how the bootstrap estimates a standard error, and how a hyperparameter is chosen ~~ k-fold cross-validation generalisation error kaise andaazta, bootstrap standard error kaise andaazta, aur hyperparameter kaise chuna jaata samjhana]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

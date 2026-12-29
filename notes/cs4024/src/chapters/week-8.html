@@ -1,0 +1,25 @@
+<!-- Own text and examples. -->
+<section id="buffer">
+<h2>[[TCP flow control: the receiver's buffer ~~ TCP flow control: receiver ka buffer]]</h2>
+<p>[[TCP's <b>flow control</b> protects a slow receiver from being overwhelmed by a fast sender. The receiver keeps a fixed-size buffer for incoming data; its application reads out of that buffer at its own pace, and anything the sender has delivered but the application has not yet read sits inside it. In every ACK, the receiver reports an <b>advertised window</b>: the free space left in that buffer right now. The sender must never have more than that many unacknowledged bytes in flight, so the buffer can never actually overflow. ~~ TCP ka <b>flow control</b> ek dheeme receiver ko tez sender se bachaata hai. Receiver aane wale data ke liye ek fixed-size buffer rakhta hai; uska application apni raftaar se us buffer se padhta hai, aur jo sender ne de diya hai par application ne abhi tak nahi padha wo usi mein baitha hai. Har ACK mein, receiver ek <b>advertised window</b> batata hai: us buffer mein abhi kitni jagah khaali hai. Sender ko kabhi utne se zyada unacknowledged bytes in flight nahi rakhne chahiye, taaki buffer kabhi overflow na ho.]]</p>
+<p>[[If the sender keeps sending faster than the application reads, the buffer fills and the advertised window shrinks toward zero; once it reaches zero the sender must stop entirely until the receiver's application catches up and frees some space. Separately, if congestion is not the limiting factor, the best throughput a connection can sustain is bounded by its window divided by the round-trip time, since that window of bytes is the most that can be in flight at once. ~~ Agar sender application ke padhne se tez bhejta rahe, to buffer bhar jaata hai aur advertised window zero ki taraf chhota ho jaata hai; zero tak pahunchte hi sender ko poori tarah rukna padta hai jab tak receiver ka application pakad kar kuch jagah khaali na kare. Alag se, agar congestion rok nahi raha, to connection ka sabse achha throughput uski window ko round-trip time se baant kar milta hai, kyunki utne bytes hi ek waqt mein in flight ho sakte hain.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua sawaal]]</h4><p>[[A connection has an advertised window of 32 KB and an RTT of 80 ms. The most it can sustain is $\dfrac{32\text{ KB}}{80\text{ ms}}=400$ KB/s, however fast the underlying link might otherwise allow. ~~ Connection ka advertised window 32 KB hai aur RTT 80 ms. Ye zyada se zyada $\dfrac{32\text{ KB}}{80\text{ ms}}=400$ KB/s sustain kar sakta hai, chaahe asli link kitna bhi tez kyun na ho.]]</p></div>
+<div class="demo" id="d-buffer"><h4>[[Fill and drain the buffer ~~ Buffer bharo aur khaali karo]]</h4><p class="hint">[[Change how fast the sender sends and the app reads, and watch the advertised window. ~~ Sender bhejne ki aur app padhne ki speed badlo, aur advertised window dekho.]]</p><div class="body"></div></div>
+{{Q:buffer}}
+{{M:buffer}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[computing how long until a receiver's buffer fills when the sender outpaces the reading application, and the maximum throughput from an advertised window and an RTT. ~~ sender application se tez ho to receiver ka buffer bharne mein kitna waqt lagta hai, aur advertised window aur RTT se maximum throughput nikalna.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

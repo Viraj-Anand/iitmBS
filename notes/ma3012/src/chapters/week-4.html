@@ -1,0 +1,32 @@
+<section id="classify">
+<h2>Classifying linear models</h2>
+<p>[[Simple linear regression has one predictor; multiple linear regression has several. A model can also be classified as full rank (X has linearly independent columns, so $(X^TX)^{-1}$ exists) or less than full rank (as with some ways of coding categorical factors, needing constraints or a generalised inverse). Indicator (dummy) variables code a categorical predictor as 0/1 columns. ~~ Simple linear regression mein ek predictor; multiple linear regression mein kayi. Model full rank bhi ho sakta (X ke columns linearly independent, isliye $(X^TX)^{-1}$ maujood) ya less than full rank (jaise kuch categorical factors ko code karne mein, constraints ya generalised inverse chahiye). Indicator (dummy) variables categorical predictor ko 0/1 columns se code karte.]]</p>
+{{M:classify}}
+{{Q:classify}}
+</section>
+
+<section id="lsq">
+<h2>Least squares and the normal equations</h2>
+<div class="key">$$X^TX\hat\beta=X^Ty\qquad\Rightarrow\qquad\hat\beta=(X^TX)^{-1}X^Ty$$</div>
+<p>[[Setting the derivative of $\|y-X\beta\|^2$ to zero gives the normal equations $X^TX\beta=X^Ty$. When $X^TX$ is invertible, the unique least squares solution is $\hat\beta=(X^TX)^{-1}X^Ty$. The fitted values are $\hat y=X\hat\beta=Hy$ where $H=X(X^TX)^{-1}X^T$ is the hat matrix, which projects y onto the column space of X. ~~ $\|y-X\beta\|^2$ ka derivative zero rakhne se normal equations $X^TX\beta=X^Ty$ milte. $X^TX$ invertible ho to unique least squares solution $\hat\beta=(X^TX)^{-1}X^Ty$. Fitted values $\hat y=X\hat\beta=Hy$ jahan $H=X(X^TX)^{-1}X^T$ hat matrix, jo y ko X ke column space par project karta.]]</p>
+<div class="ex ana"><h4>[[Comparison: shadow on a wall ~~ Misaal: deewar par parchhayi]]</h4><p>[[The hat matrix projects y the way a light casts the shadow of a 3D object onto a flat wall: the fitted values are the closest point on the "wall" (the column space of X) to y. ~~ Hat matrix y ko aise project karta jaise roshni 3D cheez ki parchhayi deewar par daalti: fitted values y ke sabse kareeb "deewar" (X ka column space) ka point.]]</p></div>
+<div class="demo" id="d-lsq"><h4>[[Which line fits least squares best? ~~ Least squares se kaunsi line theek?]]</h4><div class="body"></div></div>
+<div class="demo" id="d-matrix"><h4>[[Build the normal equations ~~ Normal equations banao]]</h4><div class="body"></div></div>
+{{M:lsq}}
+{{Q:lsq}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[writing the normal equations, solving for beta-hat, and recognising when X^TX is not invertible ~~ normal equations likhna, beta-hat nikaalna, aur X^TX invertible na ho to pehchaanna]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

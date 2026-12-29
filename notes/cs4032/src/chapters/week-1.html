@@ -1,0 +1,31 @@
+<!-- Own text and examples. -->
+<section id="phases">
+<h2>[[The phases of a compiler ~~ Compiler ke phases]]</h2>
+<p>[[A compiler turns source code into target code through a pipeline of phases, each catching a different kind of mistake. <b>Lexical analysis</b> groups characters into tokens (and catches stray characters / malformed tokens). <b>Syntax analysis</b> (parsing) checks tokens fit the grammar, building a parse tree (and catches things like a missing closing brace). <b>Semantic analysis</b> checks meaning: types matching, names declared before use (and catches things like adding an int to a string, or an undeclared variable). Only after all three agree does the compiler generate an <b>intermediate representation</b>, optimize it, and finally emit <b>target code</b>. ~~ Compiler source code ko target code mein badalta hai ek pipeline ke phases se, har phase alag tarah ki galti pakadta hai. <b>Lexical analysis</b> characters ko tokens mein jodta hai (aur ajeeb characters / galat-bane tokens pakadta hai). <b>Syntax analysis</b> (parsing) check karta hai ki tokens grammar mein fit hote hain, parse tree banate hue (aur missing closing brace jaisi cheezein pakadta hai). <b>Semantic analysis</b> meaning check karta hai: types match karte hain, naam use se pehle declare hue (aur int ko string mein jodna, ya undeclared variable jaisi cheezein pakadta hai). Teeno phases ke sahmat hone ke baad hi compiler ek <b>intermediate representation</b> banata hai, use optimize karta hai, aur aakhir mein <b>target code</b> deta hai.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua sawaal]]</h4><p>[[<code>int x = "hi" + 5;</code> passes lexical analysis (valid tokens) and syntax analysis (valid expression shape), but fails semantic analysis: you cannot add a string literal and an int. ~~ <code>int x = "hi" + 5;</code> lexical analysis (valid tokens) aur syntax analysis (valid expression shape) paas kar jaata hai, lekin semantic analysis mein fail hota hai: string literal aur int jod nahi sakte.]]</p></div>
+<div class="demo" id="d-phase"><h4>[[Which phase catches it? ~~ Kaunsa phase pakadta hai?]]</h4><p class="hint">[[Read a broken snippet and pick the phase that first reports an error. ~~ Ek toota hua snippet padho aur wo phase chuno jo pehli baar error report karta hai.]]</p><div class="body"></div></div>
+{{Q:phase}}
+{{M:phase}}
+</section>
+
+<section id="ir">
+<h2>[[Why an intermediate representation helps ~~ Intermediate representation kyun madad karta hai]]</h2>
+<p>[[If a compiler translated directly from source language straight to every target machine's instructions, supporting $M$ source languages and $N$ target machines would need roughly $M\times N$ separate backends. An <b>intermediate representation (IR)</b> - a machine-independent, language-independent form in the middle - breaks that into $M$ front ends (source to IR) plus $N$ back ends (IR to target), needing only $M+N$ pieces of work. The IR is also where most <b>optimization</b> happens, once, benefiting every source language and every target machine at the same time. ~~ Agar compiler seedha source language se har target machine ke instructions mein translate kare, $M$ source languages aur $N$ target machines support karne ke liye roughly $M\times N$ alag backends chahiye honge. Ek <b>intermediate representation (IR)</b> - beech mein ek machine-independent, language-independent form - isse $M$ front ends (source se IR) aur $N$ back ends (IR se target) mein todta hai, sirf $M+N$ kaam chahiye. IR wahi jagah bhi hai jahan zyadatar <b>optimization</b> hoti hai, ek hi baar, har source language aur har target machine ko ek saath fayda deti hai.]]</p>
+<div class="demo" id="d-ir"><h4>[[Count the effort ~~ Mehnat ginno]]</h4><p class="hint">[[Slide the number of source languages and target machines, compare direct translation against going through an IR. ~~ Source languages aur target machines ki ginti slide karo, direct translation ko IR ke zariye jaane se compare karo.]]</p><div class="body"></div></div>
+{{M:ir}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[naming which phase catches a given kind of error, and explaining why an IR saves M*N work down to M+N. ~~ batana kaunsa phase di gayi galti pakadta hai, aur samjhana IR kaise M*N kaam ko M+N tak bachata hai.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

@@ -1,0 +1,24 @@
+<!-- Own text and examples. -->
+<section id="liveness">
+<h2>[[Liveness analysis ~~ Liveness analysis]]</h2>
+<p>[[A variable is <b>live</b> at a point in the code if its current value might still be read somewhere later before being overwritten; it is <b>dead</b> if it will definitely be overwritten (or the program ends) before any further read. Liveness is computed by walking a basic block <b>backward</b> (from its last instruction to its first), maintaining a set live-out (what's live right after an instruction) and deriving live-in (what's live right before it) using $\text{live}_{in}=\text{use}\cup(\text{live}_{out}-\text{def})$: a variable is live coming in if either this instruction reads it (use) or it was already live going out and this instruction does not overwrite it (survives, not killed by def). The live-out of one instruction is simply the live-in of the instruction right after it. This backward pass is exactly how a compiler decides which values are worth keeping in registers, and is the main ingredient of register allocation. ~~ Ek variable code ke ek point par <b>live</b> hai agar uski current value aage kahin padhi ja sakti hai overwrite hone se pehle; <b>dead</b> hai agar wo definitely overwrite ho jaayegi (ya program khatam ho jaayega) kisi aur read se pehle. Liveness basic block ko <b>peeche ki taraf</b> chal kar compute hoti hai (last instruction se first tak), ek set live-out rakhte hue (instruction ke turant baad kya live hai) aur live-in nikaalte hue $\text{live}_{in}=\text{use}\cup(\text{live}_{out}-\text{def})$ se: ek variable andar aate waqt live hai agar ya to ye instruction use padhta hai (use) ya ye pehle se live-out tha aur ye instruction use overwrite nahi karta (bach gaya, def se kill nahi hua). Ek instruction ka live-out bas uske turant baad wale instruction ka live-in hai. Yahi backward pass hai jisse compiler tay karta hai kaunse values register mein rakhne ke layak hain, aur register allocation ka mukhya hissa hai.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua sawaal]]</h4><p>[[For <code>t1 = a+b; t2 = t1*2; c = t2;</code> with c live-out of the whole block: live-out of line 3 is {c}; live-in of line 3 = use{t2} \u222a (live-out{c} - def{c}) = {t2}; live-out of line 2 = {t2}; live-in of line 2 = use{t1} \u222a (live-out{t2} - def{t2}) = {t1}; and so on backward. ~~ <code>t1 = a+b; t2 = t1*2; c = t2;</code> ke liye, c poore block ka live-out hai: line 3 ka live-out = {c}; line 3 ka live-in = use{t2} \u222a (live-out{c} - def{c}) = {t2}; line 2 ka live-out = {t2}; line 2 ka live-in = use{t1} \u222a (live-out{t2} - def{t2}) = {t1}; aise hi peeche ki taraf.]]</p></div>
+<div class="demo" id="d-liveness"><h4>[[Work backward ~~ Peeche ki taraf chalo]]</h4><p class="hint">[[Step backward through a basic block, computing live-in from live-out at each instruction. ~~ Basic block mein peeche ki taraf chalo, har instruction par live-out se live-in nikaalte hue.]]</p><div class="body"></div></div>
+{{Q:liveness}}
+{{M:liveness}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[computing live-in from live-out using live_in = use \u222a (live_out - def), one instruction at a time, backward. ~~ live_in = use \u222a (live_out - def) se live-in nikaalna, ek ek instruction, peeche ki taraf.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

@@ -1,0 +1,31 @@
+<!-- Own text and examples. -->
+<section id="interrupt">
+<h2>[[Interrupts, exceptions and traps ~~ Interrupts, exceptions aur traps]]</h2>
+<p>[[A <b>trap</b> is anything that forces the CPU to stop its normal instruction stream and jump to the kernel. RISC-V groups the causes into two kinds: a <b>synchronous exception</b>, caused by the instruction itself (an <code>ecall</code>, or an illegal instruction, or a page fault), and an <b>asynchronous interrupt</b>, caused by something outside the program (the timer, a disk finishing, a keystroke). The <code>scause</code> register records exactly which one happened. ~~ <b>Trap</b> wo kuch bhi hai jo CPU ko apna normal chalna rokne aur kernel mein jaane par majboor karta hai. RISC-V inko do tarah mein baantata hai: <b>synchronous exception</b>, jo instruction ki wajah se hota hai (ecall, ya illegal instruction, ya page fault), aur <b>asynchronous interrupt</b>, jo bahar se aata hai (timer, disk ka khatam hona, keystroke). <code>scause</code> register bataata hai theek kya hua tha.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua sawaal]]</h4><p>[[A timer interrupt is asynchronous: the running program did nothing wrong, the hardware clock simply ticked. An ecall is synchronous: the very instruction the program just ran is what caused the trap, and the program will resume right after it once the kernel is done. ~~ Timer interrupt asynchronous hai: chal rahe program ne kuch galat nahi kiya, hardware clock bas tick hua. ecall synchronous hai: wahi instruction jo program ne abhi chalaya, trap ka kaaran hai, aur kernel ke baad program usi ke theek baad se phir shuru hoga.]]</p></div>
+<div class="demo" id="d-trap"><h4>[[Step through a trap ~~ Trap ke kadam dekho]]</h4><p class="hint">[[Follow what happens from the instruction to the kernel and back. ~~ Instruction se kernel tak aur wapas kya hota hai, dekho.]]</p><div class="body"></div></div>
+{{Q:interrupt}}
+{{M:interrupt}}
+</section>
+
+<section id="ctxsw">
+<h2>[[Context switching ~~ Context switching]]</h2>
+<p>[[A <b>context switch</b> is the kernel saving the full register state of the process that was running (its context) and loading the saved context of a different process, so that process can continue exactly where it left off. In xv6 this happens inside a small function called <code>swtch</code>, which saves only the callee-saved registers, since the trap handler has already saved everything else into the trapframe. Every process has its own small <b>kernel stack</b>, so the kernel's own work for one process never corrupts another's. ~~ <b>Context switch</b> kernel ka chalte hue process ka poora register state (uska context) bachaana aur kisi doosre process ka bachaya hua context load karna hai, taaki wo process theek wahin se chale jahan chhoda tha. xv6 mein ye ek chhote function <code>swtch</code> ke andar hota hai, jo sirf callee-saved registers bachata hai, kyunki trap handler pehle hi baaki sab trapframe mein bacha chuka hai. Har process ka apna chhota <b>kernel stack</b> hota hai, isliye ek process ka kernel kaam doosre ko kabhi bigad ta nahi.]]</p>
+<div class="demo" id="d-scause"><h4>[[Match the cause ~~ Cause ko milao]]</h4><p class="hint">[[Which scause value goes with which event? ~~ Kaunsa scause value kis event ke saath jaata hai?]]</p><div class="body"></div></div>
+{{M:ctxsw}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[the order of steps when a trap or a timer interrupt happens, and matching scause values to the event that caused them. ~~ trap ya timer interrupt hone par kadam ka order, aur scause values ko unke karan se milana.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

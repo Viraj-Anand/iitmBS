@@ -1,0 +1,24 @@
+<!-- Own text and examples. -->
+<section id="local">
+<h2>[[Local optimizations ~~ Local optimizations]]</h2>
+<p>[[Within a single <b>basic block</b> (a straight-line sequence of code with no jumps in or out except at the very start/end), several cheap, purely local optimizations can clean up TAC. <b>Common subexpression elimination (CSE)</b> notices that an expression like <code>t1 = b * c</code> was already computed earlier with the same operands unchanged in between, and reuses the earlier temporary instead of recomputing. <b>Copy propagation</b> replaces uses of a copy like <code>x = y</code> with <code>y</code> directly wherever safe, which often then exposes a <b>dead code</b> opportunity: if a computed value is never used again before being overwritten or the block ends, the instruction that computed it can simply be deleted. These three often feed each other: eliminating a redundant computation can turn its old assignment into dead code, and propagating a copy can make the original copy instruction itself dead. ~~ Ek hi <b>basic block</b> ke andar (seedhi straight-line code ki sequence, jisme shuru/aakhir ke alawa koi jump andar-bahar nahi), kayi sasti, purely local optimizations TAC ko saaf kar sakti hain. <b>Common subexpression elimination (CSE)</b> dekhta hai ki <code>t1 = b * c</code> jaisa expression pehle hi same operands ke saath compute ho chuka hai beech mein kuch badle bina, aur dobara compute karne ke bajaye purani temporary reuse karta hai. <b>Copy propagation</b> <code>x = y</code> jaisi copy ke uses ko seedha <code>y</code> se replace karta hai jahan safe ho, jo aksar ek <b>dead code</b> ka mauka khol deta hai: agar koi computed value dobara kabhi use nahi hoti overwrite hone ya block khatam hone se pehle, to use compute karne wala instruction seedha delete ho sakta hai. Ye teeno aksar ek doosre ko feed karte hain: ek redundant computation hatane se uski purani assignment dead code ban sakti hai, aur copy propagate karne se original copy instruction khud dead ban sakta hai.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua sawaal]]</h4><p>[[<code>t1 = b*c; t2 = b*c; x = t2;</code> - CSE replaces the second line with <code>t2 = t1</code> (same operands, b and c unchanged); copy propagation then replaces <code>x = t2</code> with <code>x = t1</code>, leaving <code>t2 = t1</code> dead (t2 is never used again), which can be deleted. ~~ <code>t1 = b*c; t2 = b*c; x = t2;</code> - CSE doosri line ko <code>t2 = t1</code> se replace karta hai (same operands, b aur c nahi badle); copy propagation phir <code>x = t2</code> ko <code>x = t1</code> se replace karta hai, <code>t2 = t1</code> ko dead chhodte hue (t2 kabhi phir use nahi hota), jo delete ho sakta hai.]]</p></div>
+<div class="demo" id="d-cse"><h4>[[Sort the optimization ~~ Optimization chhaanto]]</h4><p class="hint">[[Decide which local optimization applies to a short code snippet. ~~ Decide karo ek chhote code snippet par kaunsi local optimization lagti hai.]]</p><div class="body"></div></div>
+{{Q:local}}
+{{M:local}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[spotting which local optimization (CSE, copy propagation, dead code elimination) applies to a given TAC snippet. ~~ diye gaye TAC snippet par kaunsi local optimization (CSE, copy propagation, dead code elimination) lagti hai, pehchaanna.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

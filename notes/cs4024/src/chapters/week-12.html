@@ -1,0 +1,32 @@
+<!-- Own text and examples. Zero tagged PYQs for this week (syllabus-only depth). -->
+<section id="mac">
+<h2>[[Sharing one medium: MAC protocols ~~ Ek medium share karna: MAC protocols]]</h2>
+<p>[[On a shared link (an old Ethernet bus, or a wireless channel), only one sender can be heard clearly at a time, so a <b>Medium Access Control (MAC)</b> protocol decides who gets to send and when. <b>CSMA/CD</b> (carrier sense multiple access with collision detection), used on wired Ethernet, has a sender listen first, send if the line is idle, and keep listening while sending - if it detects a collision it stops immediately and backs off for a random time before retrying. Collision <b>detection</b> this way needs electrical signals the sender can compare against what it put on the wire, which simply does not work over radio: a wireless sender cannot reliably hear a collision happening at the receiver while it is itself transmitting (its own signal drowns everything else out). ~~ Ek shared link par (purana Ethernet bus, ya wireless channel), ek samay par sirf ek sender clearly suna ja sakta hai, to ek <b>Medium Access Control (MAC)</b> protocol decide karta hai kaun kab bhej sakta hai. <b>CSMA/CD</b> (carrier sense multiple access with collision detection), wired Ethernet par istemal hota hai, sender pehle sunta hai, line idle ho to bhejta hai, aur bhejte waqt bhi sunta rehta hai - agar collision detect ho to turant ruk jaata hai aur random time ke liye wait karke retry karta hai. Collision <b>detect</b> karne ke liye electrical signals chahiye jo sender apne bheje hue se compare kar sake, jo radio par kaam nahi karta: ek wireless sender khud transmit karte waqt receiver par ho rahi collision reliably sun nahi sakta (uska apna signal baaki sab dabaa deta hai).]]</p>
+<div class="ex"><h4>[[Hidden terminal problem ~~ Hidden terminal problem]]</h4><p>[[A and C can both reach B, but cannot hear each other (they are "hidden" from one another). Both sense the channel idle and transmit to B at once - a collision at B that neither A nor C could detect by listening. This is exactly why wireless cannot simply reuse CSMA/CD. ~~ A aur C dono B tak pahunch sakte hain, par ek doosre ko sun nahi sakte (ek doosre se "hidden" hain). Dono channel ko idle sunte hain aur ek saath B ko bhejte hain - B par collision hoti hai jo na A na C sun kar pakad sakte the. Isiliye wireless simply CSMA/CD reuse nahi kar sakta.]]</p></div>
+<div class="demo" id="d-hidden"><h4>[[Hidden terminal ~~ Hidden terminal]]</h4><p class="hint">[[Toggle whether A and C can hear each other and whether they transmit at the same time, and see if a collision happens at B. ~~ Toggle karo A aur C ek doosre ko sun sakte hain ya nahi aur ek saath transmit karte hain ya nahi, aur dekho B par collision hoti hai ya nahi.]]</p><div class="body"></div></div>
+{{Q:hidden}}
+{{M:hidden}}
+</section>
+
+<section id="wireless">
+<h2>[[CSMA/CA and acknowledgements ~~ CSMA/CA aur acknowledgements]]</h2>
+<p>[[Wireless LANs (802.11) use <b>CSMA/CA</b> (collision <b>avoidance</b>, not detection) instead: a sender senses the channel, and if idle, waits a short fixed gap (DIFS) plus a random backoff before sending - spreading senders out in time to make collisions less likely in the first place, rather than trying to detect them after the fact. Because the sender still cannot confirm its frame survived, the receiver must send back an explicit <b>link-layer acknowledgement (ACK)</b> for each frame; if the sender does not receive that ACK within a timeout, it assumes loss (whether from a real collision or just a weak signal) and retransmits. <b>RTS/CTS</b> (request-to-send / clear-to-send) is an optional extra exchange before the real data frame, letting the receiver's reply itself warn any hidden terminals to stay quiet. ~~ Wireless LANs (802.11) iske bajaye <b>CSMA/CA</b> (collision <b>avoidance</b>, detection nahi) istemal karte hain: sender channel sense karta hai, idle ho to ek chhota fixed gap (DIFS) aur random backoff wait karta hai bhejne se pehle - senders ko time mein phaila kar collisions pehle se kam karta hai, baad mein pakadne ki koshish ke bajaye. Kyunki sender confirm nahi kar sakta uska frame bach gaya, receiver har frame ke liye ek explicit <b>link-layer acknowledgement (ACK)</b> wapas bhejta hai; agar sender ko timeout ke andar ACK na mile, to loss maan leta hai (chahe asli collision ho ya sirf kamzor signal) aur retransmit karta hai. <b>RTS/CTS</b> (request-to-send / clear-to-send) ek optional extra exchange hai asli data frame se pehle, jisse receiver ka reply hi kisi hidden terminal ko chup rehne ki warning de deta hai.]]</p>
+<div class="demo" id="d-ca"><h4>[[CSMA/CA timeline ~~ CSMA/CA timeline]]</h4><p class="hint">[[Step through sense, DIFS, random backoff, send, and ACK, one stage at a time. ~~ Sense, DIFS, random backoff, send, aur ACK ko ek-ek stage karke dekho.]]</p><div class="body"></div></div>
+{{Q:ca}}
+{{M:ca}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[explaining why wireless needs collision avoidance instead of detection, and what the hidden terminal problem is. ~~ batana wireless ko collision detection ki jagah avoidance kyun chahiye, aur hidden terminal problem kya hai.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

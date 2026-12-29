@@ -1,0 +1,13 @@
+(()=>{const FILES=[['report.docx',['50','4B','03','04']],['photo.png',['89','50','4E','47']],['notes.pdf',['25','50','44','46']],['a.out',['7F','45','4C','46']]];
+  const BOX=body('d-elf');let k=0,picked=null,m=say();
+  const draw=()=>{const rows=FILES.map(([n,b],i)=>el('button',{class:'btn quiet',text:`${n}: ${b.join(' ')}`,on:{click:()=>check(i)}}));
+    BOX.replaceChildren(el('p',{text:L('Which file is the ELF executable?','Kaunsi file ELF executable hai?')}),row(...rows),m)};
+  const check=i=>{const ok=FILES[i][0]==='a.out';m.textContent=ok?L('Right: 7F 45 4C 46 spells the ELF magic bytes (0x7F then E, L, F).','Sahi: 7F 45 4C 46 ELF ke jaadui bytes hain (0x7F phir E, L, F).'):L('Not this one. Look for 0x45=E, 0x4C=L, 0x46=F right after 0x7F.','Ye nahi. 0x7F ke theek baad 0x45=E, 0x4C=L, 0x46=F dhoondo.')};
+  draw();onLang(draw);
+})();
+(()=>{const BOX=body('d-argv');let words=['analyze','data.txt'];const inp=el('input',{type:'text',value:words.join(' '),size:24}),m=say(),out=el('div');
+  const draw=()=>{const a=['/analyze',...words.filter(Boolean)];out.replaceChildren(el('p',{text:'argc = '+a.length}),el('p',{text:'argv[0] = "'+a[0]+'"'}),...a.slice(1).map((w,i)=>el('p',{text:`argv[${i+1}] = "${w}"`})),el('p',{text:`argv[${a.length}] = NULL`}));
+    m.textContent=L('argv[0] is the program name itself; the array always ends with a NULL pointer.','argv[0] program ka apna naam hai; array hamesha NULL pointer par khatam hota hai.')};
+  inp.addEventListener('input',()=>{words=inp.value.split(/\s+/);draw()});
+  BOX.append(row(el('span',{text:'words'}),inp),out,m);draw();onLang(draw);
+})();

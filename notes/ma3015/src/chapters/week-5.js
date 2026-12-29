@@ -1,0 +1,5 @@
+(()=>{
+  calc('d-boxcox',[['y value',1,20,0.5,8],['lambda',-1,2,0.1,0]],([y,lam])=>{const t=lam===0?Math.log(y):(Math.pow(y,lam)-1)/lam;
+    return{head:['quantity','value'],rows:[['transformed y',neg(t,3)]],note:L(lam===0?'At lambda = 0 this is the log transform.':lam===1?'At lambda = 1 this leaves y basically unchanged (shifted by 1).':lam===0.5?'At lambda = 0.5 this is close to a square-root transform.':'A general Box-Cox power transform.',lam===0?'Lambda = 0 par ye log transform hai.':lam===1?'Lambda = 1 par y lagbhag wahi rehta (1 se shift).':lam===0.5?'Lambda = 0.5 par ye square-root transform ke kareeb.':'Ek general Box-Cox power transform.')}});
+  calc('d-wls',[['sigma1 (group 1 sd)',0.5,5,0.5,1],['sigma2 (group 2 sd)',0.5,5,0.5,3]],([s1,s2])=>({head:['group','weight (1/sigma^2)'],rows:[[1,neg(1/(s1*s1),3)],[2,neg(1/(s2*s2),3)]],note:L('The less variable group gets the larger weight in weighted least squares.','Kam variable group ko weighted least squares mein zyaada weight milta.')}));
+})();

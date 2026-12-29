@@ -1,0 +1,31 @@
+<section id="random">
+<h2>Random effects models</h2>
+<p>[[A fixed effect treats each group level as a specific, fixed quantity to estimate, such as "drug A" versus "drug B". A random effect treats the group levels as a random sample from a larger population of possible levels, such as a random sample of hospitals: $y_{ij}=\mu+a_i+\epsilon_{ij}$ with $a_i\sim N(0,\sigma_a^2)$. The question changes from "what is each group's mean" to "how much do group means vary", estimated through $\sigma_a^2$. ~~ Fixed effect har group level ko ek khaas, fix quantity maanta, jaise "drug A" versus "drug B". Random effect group levels ko bade population ka random sample maanta, jaise hospitals ka random sample: $y_{ij}=\mu+a_i+\epsilon_{ij}$, $a_i\sim N(0,\sigma_a^2)$. Sawaal "har group ka mean kya" se "group means kitna badalte" ban jaata, $\sigma_a^2$ ke zariye andaza.]]</p>
+<div class="ex ana"><h4>[[Comparison: specific friends vs a random crowd ~~ Misaal: khaas dost vs random bheed]]</h4><p>[[If you study three specific named teachers, that is a fixed effect: you care about those teachers. If you study teachers as a random sample to generalise to all teachers, that is a random effect. ~~ Teen khaas naam wale teachers padhoge to fixed effect: unhi mein dilchaspi. Teachers ko random sample maan kar sab teachers ke baare mein baat karoge to random effect.]]</p></div>
+<div class="demo" id="d-variance"><h4>[[Where does the variance come from? ~~ Variance kahan se aata?]]</h4><div class="body"></div></div>
+{{M:random}}
+{{Q:random}}
+</section>
+
+<section id="mixed">
+<h2>Mixed effects models</h2>
+<p>[[A mixed effects model has both fixed effects (specific factors of interest, estimated as coefficients) and random effects (sources of variation to be summarised by a variance component), such as $y_{ij}=\mu+\beta x_{ij}+a_i+\epsilon_{ij}$ where the treatment effect $\beta$ is fixed but a subject-level intercept $a_i$ is random. In R, this is commonly fit with lmer() from the lme4 package rather than lm(). ~~ Mixed effects model mein fixed effects (khaas interest wale factors, coefficients se estimate) aur random effects (variance component se summarise hone wale sources), jaise $y_{ij}=\mu+\beta x_{ij}+a_i+\epsilon_{ij}$ jahan treatment effect $\beta$ fixed par subject-level intercept $a_i$ random. R mein isse aksar lm() ki jagah lme4 package ke lmer() se fit karte.]]</p>
+<div class="demo" id="d-mixed"><h4>[[Fixed part plus random part ~~ Fixed hissa plus random hissa]]</h4><div class="body"></div></div>
+{{M:mixed}}
+{{Q:mixed}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[telling a fixed effect from a random effect in a described study, and identifying which part of a mixed model is fixed and which is random ~~ bataye gaye study mein fixed aur random effect pehchaanna, aur mixed model mein kaunsa hissa fixed, kaunsa random]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

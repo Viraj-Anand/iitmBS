@@ -1,0 +1,35 @@
+<!-- Own text and examples. -->
+<section id="resistance">
+<h2>[[A transistor as a resistor ~~ Transistor ek resistor ki tarah]]</h2>
+<p>[[When a transistor is fully on, its drain to source path can be modelled as a fixed resistance for delay estimates. A wider transistor has a lower effective resistance, since it is like several narrow transistors in parallel. ~~ Transistor poori tarah on ho to uska drain-source path delay ke liye ek fixed resistance maana ja sakta. Chauda transistor ka resistance kam, jaise kai patle transistor parallel mein.]]</p>
+<div class="ex ana"><h4>[[Comparison: A wider pipe ~~ Misaal: Chauda pipe]]</h4><p>[[A wider pipe lets more water through for the same pressure, so it behaves like a lower resistance to flow. ~~ Chauda pipe same pressure par zyada paani jaane deta, yani flow ke liye kam resistance.]]</p></div>
+{{Q:resistance}}
+{{M:resistance}}
+</section>
+<section id="rc">
+<h2>[[RC delay model ~~ RC delay model]]</h2>
+<p>[[A gate driving a load is modelled as a resistor charging a capacitor. The output reaches 50 percent of its final value after about 0.69 times R times C, and this 0.69 RC is used as the propagation delay estimate. ~~ Load chalaane wala gate ek resistor jo capacitor charge karta. Output apne final value ke 50 percent tak lagbhag 0.69 times R times C mein pahunchta, aur yahi propagation delay ka estimate hai.]]</p>
+<div class="demo" id="d-rc"><h4>[[RC step response ~~ RC step response]]</h4><p class="hint">[[Move R and C and watch the delay. ~~ R aur C ghumao aur delay dekho.]]</p><div class="body"></div></div>
+{{Q:rc}}
+{{M:rc}}
+</section>
+<section id="transient">
+<h2>[[Chains and the Elmore delay ~~ Chains aur Elmore delay]]</h2>
+<p>[[When several resistors and capacitors are chained, the Elmore delay adds up each capacitor's charge time through all the resistance in front of it, giving a quick estimate of the delay to the far end of a wire or a chain of gates. ~~ Kai resistor aur capacitor chain mein ho to Elmore delay har capacitor ka charge time uske aage ke saare resistance se jodta, taar ya gates ki chain ke doosre sire tak delay ka jaldi estimate deta.]]</p>
+<div class="demo" id="d-elmore"><h4>[[Elmore delay of a chain ~~ Chain ka Elmore delay]]</h4><p class="hint">[[Add segments and watch the delay grow. ~~ Segment jodo aur delay badhte dekho.]]</p><div class="body"></div></div>
+{{Q:transient}}
+{{M:transient}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[No past papers; the questions follow the syllabus: RC delay and Elmore delay of a chain. ~~ Purane paper nahi; sawaal syllabus se: RC delay aur chain ka Elmore delay.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

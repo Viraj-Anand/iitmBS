@@ -1,0 +1,53 @@
+<section id="joint">
+<h2>The joint PMF</h2>
+<p>[[A <b>random variable</b> attaches a number to each outcome of an experiment. Often one experiment gives several numbers: two dice give two faces, one student gives hours studied and marks. The <b>joint PMF</b> of discrete $X$ and $Y$ gives the probability that both take particular values <i>at the same time</i>. ~~ <b>Random variable</b> experiment ke har outcome ko ek number deta hai. Aksar ek experiment se kai numbers milte hain: do dice se do faces, ek student se padhai ke ghante aur marks. Discrete $X$ aur $Y$ ka <b>joint PMF</b> batata hai ki dono <i>ek saath</i> khaas values lein iski probability kya hai.]]</p>
+<div class="key">$$f_{XY}(x,y)=P(X=x,\,Y=y),\qquad f_{XY}(x,y)\ge 0,\qquad \sum_x\sum_y f_{XY}(x,y)=1$$</div>
+<div class="ex ana"><h4>[[Comparison: a seating chart ~~ Misaal: seating chart]]</h4><p>[[A classroom chart has a row and a column for every seat. A joint table is the same: pick a row for $X$, a column for $Y$, and the cell holds the chance of landing exactly there. ~~ Classroom ke chart mein har seat ki row aur column hoti hai. Joint table waisi hi hai: $X$ ki row, $Y$ ka column, aur us khaane mein theek wahin pahunchne ka chance.]]</p></div>
+<div class="ex"><h4>[[Worked example: an unknown constant ~~ Example: unknown constant]]</h4><p>[[Let $f_{XY}(x,y)=c(x+y)$ for $x\in\{1,2\}$, $y\in\{1,2,3\}$. The six values of $x+y$ are 2, 3, 4, 3, 4, 5, total 21. All probabilities add to 1, so $c=1/21$. Then $P(X+Y=4)=f(1,3)+f(2,2)=8/21$. ~~ Maan lo $f_{XY}(x,y)=c(x+y)$, $x\in\{1,2\}$, $y\in\{1,2,3\}$. $x+y$ ki chhe values 2, 3, 4, 3, 4, 5, total 21. Saari probabilities ka jod 1, to $c=1/21$. Phir $P(X+Y=4)=f(1,3)+f(2,2)=8/21$.]]</p></div>
+<p>[[To get the probability of any event about the pair, add the cells that belong to the event. Before using a table, check that no cell is negative and the total is 1. ~~ Pair ke kisi bhi event ki probability ke liye us event wale khaane jodo. Table use karne se pehle dekho ki koi khaana negative nahi aur total 1 hai.]]</p>
+<div class="demo" id="d-joint"><h4>[[Read a joint table ~~ Joint table padho]]</h4><p class="hint">[[Pick a value of Y. The table shows the marginals and the conditional distribution of X. ~~ Y ki ek value chuno. Marginals aur X ka conditional distribution dikhega.]]</p><div class="body"></div></div>
+{{Q:valid}}
+{{M:joint}}
+</section>
+<section id="marginal">
+<h2>Marginal PMFs</h2>
+<p>[[The distribution of one variable alone is its <b>marginal</b>. Get it by summing the joint PMF over every value of the other. In a table these are the row totals and column totals, written in the margins, hence the name. ~~ Akele ek variable ka distribution uska <b>marginal</b> hai. Doosre variable ki har value par joint PMF jodo. Table mein ye row aur column totals hain, jo margin mein likhte hain, isliye naam.]]</p>
+<div class="key">$$f_X(x)=\sum_y f_{XY}(x,y),\qquad f_Y(y)=\sum_x f_{XY}(x,y)$$</div>
+<p>[[Marginals come from the joint PMF, but the joint PMF cannot be recovered from the marginals. Two very different tables can have the same row and column totals. ~~ Marginals joint se nikalte hain, par sirf marginals se joint wapas nahi banta. Do bilkul alag tables ke row aur column totals same ho sakte hain.]]</p>
+<div class="scroll"><table><thead><tr><th>A</th><th>y=0</th><th>y=1</th><th>B</th><th>y=0</th><th>y=1</th></tr></thead><tbody><tr><td>x=0</td><td>1/4</td><td>1/4</td><td>x=0</td><td>1/2</td><td>0</td></tr><tr><td>x=1</td><td>1/4</td><td>1/4</td><td>x=1</td><td>0</td><td>1/2</td></tr></tbody></table></div>
+<p>[[In A and B every marginal is 1/2 and 1/2, yet in B the two variables are always equal. ~~ A aur B dono mein har marginal 1/2, 1/2 hai, par B mein dono variables hamesha barabar.]]</p>
+{{Q:marg}}
+{{M:marginal}}
+</section>
+<section id="conditional">
+<h2>Conditional PMFs</h2>
+<p>[[Once you learn $Y=y$, only that column of the table is still possible. Divide the column by its total so that it adds to 1 again. That is the <b>conditional PMF</b> of $X$ given $Y=y$. It needs $f_Y(y)\gt0$. ~~ $Y=y$ pata chal gaya to table ka sirf wahi column mumkin hai. Use uske total se bhaag do taaki jod phir 1 ho. Yahi $Y=y$ diya ho to $X$ ka <b>conditional PMF</b> hai. Iske liye $f_Y(y)\gt0$ chahiye.]]</p>
+<div class="key">$$f_{X\mid Y=y}(x)=\frac{f_{XY}(x,y)}{f_Y(y)},\qquad f_{XY}(x,y)=f_Y(y)\,f_{X\mid Y=y}(x)$$</div>
+<p>[[The same idea works for any event: $P(A\mid B)=P(A\cap B)/P(B)$, and a variable can be conditioned on an event such as $X+Y\le 4$. Keep the outcomes inside the event and rescale. ~~ Yahi baat kisi bhi event par: $P(A\mid B)=P(A\cap B)/P(B)$, aur variable ko $X+Y\le 4$ jaise event par bhi condition kar sakte ho. Event ke andar wale outcomes rakho aur dobara scale karo.]]</p>
+<div class="ex"><h4>[[Worked example: two dice ~~ Example: do dice]]</h4><p>[[Roll two fair four-sided dice with faces $X$ and $Y$. Given $X+Y\le 4$, the possible pairs are (1,1), (1,2), (1,3), (2,1), (2,2), (3,1): six equally likely. Three have $X=1$, so $P(X=1\mid X+Y\le4)=1/2$. ~~ Do fair four-sided dice, faces $X$ aur $Y$. $X+Y\le 4$ diya ho to mumkin pairs (1,1), (1,2), (1,3), (2,1), (2,2), (3,1): chhe, barabar chance. Teen mein $X=1$, to $P(X=1\mid X+Y\le4)=1/2$.]]</p></div>
+{{Q:cond}}
+{{M:conditional}}
+</section>
+<section id="many">
+<h2>More than two variables</h2>
+<p>[[With $n$ variables the joint PMF is $P(X_1=x_1,\dots,X_n=x_n)$. To remove a variable, sum over it. To condition, divide by the marginal of what you know. The joint PMF can always be built one step at a time: the <b>chain rule</b>. ~~ $n$ variables ho to joint PMF $P(X_1=x_1,\dots,X_n=x_n)$. Variable hatana ho to uspar sum karo. Condition karna ho to jo pata hai uske marginal se bhaag do. Joint PMF hamesha ek ek kadam mein ban sakta hai: <b>chain rule</b>.]]</p>
+<div class="key">$$f_{X_1X_2X_3}(a,b,c)=f_{X_1}(a)\,f_{X_2\mid a}(b)\,f_{X_3\mid a,b}(c)$$</div>
+<div class="ex"><h4>[[Worked example: drawing without replacement ~~ Example: bina wapas rakhe]]</h4><p>[[A bag has 3 red and 2 blue balls. Draw two without replacement and let $X_i=1$ if ball $i$ is red. Then $P(X_1=1,X_2=1)=\frac35\cdot\frac24=\frac{3}{10}$. Yet $P(X_2=1)=\frac35\cdot\frac24+\frac25\cdot\frac34=\frac35$, the same as for the first ball. ~~ Thaile mein 3 laal, 2 neeli balls. Bina wapas rakhe do nikaalo, ball $i$ laal ho to $X_i=1$. $P(X_1=1,X_2=1)=\frac35\cdot\frac24=\frac{3}{10}$. Phir bhi $P(X_2=1)=\frac35\cdot\frac24+\frac25\cdot\frac34=\frac35$, pehli ball jaisa.]]</p></div>
+<p>[[Repeated trials with several outcomes give the multinomial pattern: if $n$ independent trials each end in type 1, 2 or 3 with probabilities $p_1,p_2,p_3$, the counts have joint PMF $\frac{n!}{a!\,b!\,c!}p_1^a p_2^b p_3^c$ with $a+b+c=n$. Each count alone is binomial. ~~ Kai outcomes wale baar-baar trials se multinomial pattern: $n$ independent trials, har ek type 1, 2 ya 3 (probabilities $p_1,p_2,p_3$), to counts ka joint PMF $\frac{n!}{a!\,b!\,c!}p_1^a p_2^b p_3^c$, $a+b+c=n$. Akela har count binomial hai.]]</p>
+<div class="demo" id="d-urn"><h4>[[Draw two balls ~~ Do balls nikaalo]]</h4><p class="hint">[[Change the bag and switch replacement on and off. ~~ Thaila badlo aur replacement on-off karo.]]</p><div class="body"></div></div>
+{{Q:chain}}
+{{M:chain}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[reading a joint PMF table, finding a missing constant, the probability of an event built from two variables, then marginal and conditional PMFs. ~~ joint PMF table padhna, gayab constant nikaalna, do variables wale event ki probability, phir marginal aur conditional PMF.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

@@ -1,0 +1,28 @@
+<section id="matrep">
+<h2>Matrix of a transformation with ordered bases</h2>
+<p>[[To write a linear map as a matrix you first fix an ordered basis for the input space and one for the output space. The matrix of T relative to those bases has, as its j-th column, the coordinates of $T(b_j)$ written in the output basis, where $b_j$ is the j-th input basis vector. ~~ Linear map ko matrix ki tarah likhne ke liye pehle input space ke liye ek ordered basis aur output space ke liye ek ordered basis tay karo. Un bases ke saapeksh T ka matrix, uska j-wan column, $T(b_j)$ ke coordinates output basis mein likhe hue hota hai, jahan $b_j$ input basis ka j-wan vector hai.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[For $T(x,y)=(x+y,x-y)$ with the standard basis on both sides, $T(1,0)=(1,1)$ and $T(0,1)=(1,-1)$, so the matrix is the columns (1,1) and (1,-1) placed side by side. ~~ $T(x,y)=(x+y,x-y)$ ke liye dono taraf standard basis ke saath, $T(1,0)=(1,1)$ aur $T(0,1)=(1,-1)$, isliye matrix mein columns (1,1) aur (1,-1) saath mein rakhe jaate hain.]]</p></div>
+<p>[[Changing the chosen basis changes the matrix even though the underlying transformation stays the same; a different basis can make a transformation look diagonal and much simpler. ~~ Chuna gaya basis badalne se matrix badal jaata hai, bhale hi asal transformation wahi rahe; alag basis transformation ko diagonal aur kaafi simple dikha sakta hai.]]</p>
+<div class="demo" id="d-matrep"><h4>[[Build the matrix column by column ~~ Matrix ko column column banao]]</h4><p class="hint">[[Pick where each standard basis vector lands, and watch the matrix fill in. ~~ Chuno har standard basis vector kahan jaata hai, aur dekho matrix kaise bharta hai.]]</p><div class="body"></div></div>
+{{Q:matrep}}
+{{M:matrep}}
+</section>
+<section id="imgker">
+<h2>Image and kernel</h2>
+<p>[[The image (or range) of T is the set of all outputs, $\{T(v):v\in V\}$; it is a subspace of the codomain. The kernel is the null space, the set of inputs sent to zero. Together, image and kernel describe exactly how much of the input space survives the map and how much collapses. ~~ T ka image (ya range) sabhi outputs ka set hai, $\{T(v):v\in V\}$; ye codomain ka ek subspace hai. Kernel null space hai, un inputs ka set jo zero par bhejte hain. Saath mein, image aur kernel bataate hain ki input space ka kitna hissa bacha aur kitna collapse ho gaya.]]</p>
+<p>[[For a matrix A, the image is the span of its columns, and the kernel is the solution set of $Ax=0$; the dimension of the image equals the rank, matching the rank-nullity theorem from the previous week. ~~ Matrix A ke liye, image uske columns ka span hai, aur kernel $Ax=0$ ka solution set hai; image ka dimension rank ke barabar hota hai, pichhle hafte wale rank-nullity theorem se match karta hai.]]</p>
+{{M:imgker}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[building the matrix of a transformation from an ordered basis, and finding the image and kernel of a given matrix. ~~ ordered basis se transformation ka matrix banana, aur diye gaye matrix ka image aur kernel dhoondna.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

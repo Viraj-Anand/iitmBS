@@ -1,0 +1,31 @@
+<section id="testing">
+<h2>Testing linear hypotheses</h2>
+<div class="key">$$F=\frac{(SSE_R-SSE_F)/q}{SSE_F/(n-p)}\ \sim\ F_{q,\,n-p}\text{ under }H_0$$</div>
+<p>[[To test whether a set of q coefficients are jointly zero, fit the full model and a restricted model (with those coefficients set to zero), and compare their SSE using the F-statistic above. A large F (small p-value) rejects $H_0$, meaning at least one of those q predictors matters. The single-coefficient t-test is a special case with $q=1$. ~~ Q coefficients saath mein zero hain ya nahi test karne ko, full model aur restricted model (un coefficients ko zero rakh kar) fit karo, unke SSE ko upar wale F-statistic se compare karo. Bada F (chhota p-value) $H_0$ reject karta, matlab un q predictors mein se kam se kam ek maayne rakhta. Single-coefficient t-test iska khaas roop hai, $q=1$ ke saath.]]</p>
+<div class="demo" id="d-ftest"><h4>[[What does an F test decide? ~~ F test kya tay karta?]]</h4><div class="body"></div></div>
+{{M:testing}}
+{{Q:testing}}
+</section>
+
+<section id="anovaconcept">
+<h2>ANOVA concepts for regression</h2>
+<p>[[The ANOVA table for a regression splits SST into SSR (regression, df = p - 1) and SSE (error, df = n - p), and uses their mean squares to form the overall F-test of $H_0:\beta_1=\dots=\beta_{p-1}=0$. This tests whether the model as a whole explains more than chance; it does not say which individual predictor matters, that is what the separate t-tests are for. ~~ Regression ka ANOVA table SST ko SSR (regression, df = p - 1) aur SSE (error, df = n - p) mein baantta, unke mean squares se poora F-test banata $H_0:\beta_1=\dots=\beta_{p-1}=0$ ke liye. Ye poora model chance se zyaada samjhaata ya nahi test karta; kaunsa akela predictor maayne rakhta nahi batata, wo alag t-tests ke liye.]]</p>
+<div class="demo" id="d-restrict"><h4>[[Full model vs restricted model ~~ Full model vs restricted model]]</h4><div class="body"></div></div>
+{{M:anovaconcept}}
+{{Q:anovaconcept}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[setting up full versus restricted models for an F-test, reading an ANOVA table for regression, and telling the overall F-test from a single t-test ~~ F-test ke liye full aur restricted models banana, regression ka ANOVA table padhna, aur poora F-test ko ek t-test se alag pehchaanna]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

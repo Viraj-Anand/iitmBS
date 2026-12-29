@@ -1,0 +1,30 @@
+<section id="sgd">
+<h2>Stochastic gradient descent in practice</h2>
+<p>[[Full gradient descent uses the whole dataset to compute each gradient step, which is expensive for large n. Stochastic gradient descent (SGD) instead uses one observation (or a small mini-batch) per step: $\theta_{n+1}=\theta_n-\alpha\nabla\ell_i(\theta_n)$ for a randomly picked i. Each step is noisy (it does not follow the true gradient exactly) but much cheaper, and the noise can even help escape shallow local minima; a decreasing learning rate over time is often used to settle near the optimum rather than keep bouncing around it. ~~ Poora gradient descent har step ke liye poora dataset istemaal karta, bade n ke liye mehanga. Stochastic gradient descent (SGD) ek observation (ya chhota mini-batch) har step mein istemaal karta: $\theta_{n+1}=\theta_n-\alpha\nabla\ell_i(\theta_n)$, random i ke liye. Har step shor wala (asli gradient theek se follow nahi karta) par bahut sasta, aur shor chhote local minima se nikalne mein madad bhi kar sakta; waqt ke saath ghatta learning rate aksar istemaal hota taaki optimum ke kareeb settle ho, uske aas-paas uchhalta na rahe.]]</p>
+<div class="demo" id="d-sgd"><h4>[[One noisy step at a time ~~ Ek shor wala step ek baar mein]]</h4><div class="body"></div></div>
+{{M:sgd}}
+{{Q:sgd}}
+</section>
+
+<section id="anneal">
+<h2>Simulated annealing</h2>
+<p>[[Simulated annealing searches for a global optimum by allowing occasional uphill moves (worse objective values), with the probability of accepting a worse move controlled by a "temperature" that is lowered over time following a cooling schedule such as $T_{k+1}=\alpha T_k$. Early on, high temperature lets the search escape local optima by accepting many worse moves; as temperature cools, the search increasingly only accepts improving moves and settles near a (hopefully global) optimum. A cooling schedule that is too fast risks getting stuck in a local optimum, just like a greedy search. ~~ Simulated annealing global optimum dhoondne ko kabhi-kabhi upar ki chaal (bure objective values) allow karta, bura move accept karne ki probability "temperature" se control hoti jo waqt ke saath cooling schedule se kam hoti, jaise $T_{k+1}=\alpha T_k$. Shuru mein, bada temperature kayi bure moves accept karke local optima se nikalne deta; temperature thanda hone par, search zyaadaatar sirf behtar moves accept karta aur ek (ummeed hai global) optimum ke kareeb settle hota. Bahut tez cooling schedule local optimum mein phans sakta, greedy search jaisa.]]</p>
+<div class="demo" id="d-anneal"><h4>[[Cool down and settle ~~ Thanda ho kar settle ho jao]]</h4><div class="body"></div></div>
+{{M:anneal}}
+{{Q:anneal}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[telling SGD from full gradient descent, reading a cooling schedule, and explaining why simulated annealing sometimes accepts a worse move ~~ SGD ko poore gradient descent se alag pehchaanna, cooling schedule padhna, aur simulated annealing kabhi-kabhi bura move kyun accept karta samjhana]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

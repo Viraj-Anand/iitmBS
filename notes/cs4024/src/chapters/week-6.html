@@ -1,0 +1,30 @@
+<!-- Own text and examples. -->
+<section id="tuple">
+<h2>[[A TCP connection's four-tuple ~~ TCP connection ka four-tuple]]</h2>
+<p>[[A TCP connection is uniquely identified by four values together: <b>source IP, destination IP, source port, destination port</b>. A socket on its own, just an IP and a port, is not enough to name one connection, since a server's listening socket (its own IP and port) is shared by every client that connects to it; only the full four-tuple, including the client's own IP and port, picks out one specific connection. ~~ TCP connection chaar values saath milkar uniquely pehchaani jaati hai: <b>source IP, destination IP, source port, destination port</b>. Akela socket, sirf ek IP aur port, ek connection batane ke liye kaafi nahi, kyunki server ka listening socket (uska IP aur port) har client ke saath share hota hai jo use connect karta hai; sirf poora four-tuple, client ka apna IP aur port samet, ek khaas connection chunta hai.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua sawaal]]</h4><p>[[Source IP 192.168.1.10, destination IP 10.0.0.5, source port 55000, destination port 80: this exact four-tuple names one TCP connection. A second client at 192.168.1.11 connecting to the same server and port gets a different four-tuple, and so a completely separate connection, even though the destination IP and port are identical. ~~ Source IP 192.168.1.10, destination IP 10.0.0.5, source port 55000, destination port 80: ye theek four-tuple ek TCP connection ko naam deta hai. Ek doosra client 192.168.1.11 se wahi server aur port se connect kare to use alag four-tuple milta hai, aur isliye bilkul alag connection, chaahe destination IP aur port wahi hon.]]</p></div>
+{{Q:tuple}}
+{{M:tuple}}
+</section>
+
+<section id="checksum">
+<h2>[[Checksums ~~ Checksums]]</h2>
+<p>[[A <b>checksum</b> lets the receiver catch most transmission errors cheaply. The sender splits the data into 16-bit words, adds them all with <b>one's complement</b> addition (any carry out of the top bit wraps around and is added back in), and sends the <b>one's complement of that sum</b> as the checksum field. The receiver adds all the words, including the checksum field this time, and if nothing was corrupted the result is all 1-bits; any other result means an error was detected. ~~ <b>Checksum</b> receiver ko zyada tar transmission errors sasta mein pakadne deta hai. Sender data ko 16-bit words mein baantta hai, sabko <b>one's complement</b> addition se jodta hai (sabse upar bit se jo carry nikalta hai wo wapas jod diya jaata hai), aur us sum ka <b>one's complement</b> checksum field mein bhejta hai. Receiver saare words jodta hai, is baar checksum field samet, aur agar kuch bhi kharab nahi hua to result sab 1-bits hota hai; koi aur result matlab error pakda gaya.]]</p>
+<div class="demo" id="d-checksum"><h4>[[Compute the checksum ~~ Checksum nikalo]]</h4><p class="hint">[[Add the 16-bit words with one's complement addition. ~~ 16-bit words ko one's complement addition se jodo.]]</p><div class="body"></div></div>
+{{M:checksum}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[deciding whether a given four-tuple names a new TCP connection, and computing a one's-complement checksum. ~~ diya four-tuple ek nayi TCP connection batata hai ya nahi, aur one's-complement checksum nikalna.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

@@ -1,0 +1,33 @@
+<!-- Own text and examples. -->
+<section id="latch">
+<h2>[[Static latches and feedback ~~ Static latches aur feedback]]</h2>
+<p>[[A static latch remembers a value by feeding its output back to its own input through a feedback inverter, so the stored value keeps regenerating itself for as long as power is on, with no need to refresh it. The latch is transparent in one clock phase, passing input to output, and opaque in the other, holding its value. ~~ Static latch apna output feedback inverter se apne hi input mein wapas bhejkar value yaad rakhta, isliye stored value khud ko hamesha regenerate karta rehta jab tak power on hai, refresh karne ki zaroorat nahi. Latch ek clock phase mein transparent hota, input ko output tak jaane deta, aur doosre phase mein opaque, apni value rok ke rakhta.]]</p>
+{{Q:latch}}
+{{M:latch}}
+</section>
+<section id="dff">
+<h2>[[Static D flip-flop ~~ Static D flip-flop]]</h2>
+<p>[[A static D flip-flop chains two latches, a master and a slave, driven by opposite clock phases, so the master captures the input while the clock is one way and the slave only passes that captured value through once the clock flips, giving the familiar edge triggered behaviour. ~~ Static D flip-flop do latches ko jodta, master aur slave, ulte clock phase se chalte; clock ek taraf ho to master input pakadta, aur clock palatne par hi slave wo pakda value aage bhejta, yahi jaana-pehchaana edge triggered behaviour deta.]]</p>
+<div class="demo" id="d-msff"><h4>[[Step the master-slave flip-flop ~~ Master-slave flip-flop step karo]]</h4><p class="hint">[[Change the input and step the clock. ~~ Input badlo aur clock step karo.]]</p><div class="body"></div></div>
+{{Q:dff}}
+{{M:dff}}
+</section>
+<section id="dynamicff">
+<h2>[[Dynamic flip-flops ~~ Dynamic flip-flops]]</h2>
+<p>[[A dynamic flip-flop, such as a true single phase clock design, drops the feedback inverter and stores the value simply as charge on a node's own capacitance, which makes it smaller and faster than a static design but means the stored value can leak away if the clock stops for too long. ~~ Dynamic flip-flop, jaise true single phase clock design, feedback inverter hataata aur value ko sirf node ke apne capacitance par charge ki tarah rakhta, jo isse static design se chhota aur tez banaata, par iska matlab ye bhi hai ki clock bahut der ruk jaaye to stored value leak ho sakta.]]</p>
+{{Q:dynamicff}}
+{{M:dynamicff}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[No past papers; the questions follow the syllabus: latch transparency, master-slave flip-flops and dynamic storage. ~~ Purane paper nahi; sawaal syllabus se: latch transparency, master-slave flip-flops aur dynamic storage.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

@@ -1,0 +1,31 @@
+<section id="oneway">
+<h2>One-way classification and ANOVA</h2>
+<div class="key">$$SST=SSB+SSW,\qquad F=\frac{SSB/(k-1)}{SSW/(n-k)}$$</div>
+<p>[[One-way ANOVA compares means across k groups: $y_{ij}=\mu+\tau_i+\epsilon_{ij}$. SST (total variation) splits into SSB (between groups, due to group differences) and SSW (within groups, random noise). A large F means SSB is large relative to SSW, so the group means are probably not all equal; it does not say which pairs differ, which needs a follow-up comparison. ~~ One-way ANOVA k groups ke means compare karta: $y_{ij}=\mu+\tau_i+\epsilon_{ij}$. SST (total variation) SSB (groups ke beech, group differences se) aur SSW (groups ke andar, random noise) mein baantta. Bada F matlab SSB, SSW ke mukaable bada, isliye group means shayad sab barabar nahi; kaunsi jodi alag ye nahi batata, uske liye follow-up comparison chahiye.]]</p>
+<div class="demo" id="d-anova"><h4>[[How does ANOVA split variance? ~~ ANOVA variance kaise baantta?]]</h4><div class="body"></div></div>
+{{M:oneway}}
+{{Q:oneway}}
+</section>
+
+<section id="twoway">
+<h2>Two-way classification and interaction</h2>
+<p>[[Two-way ANOVA has two factors, A and B, and can include an interaction term: $y_{ijk}=\mu+\alpha_i+\beta_j+(\alpha\beta)_{ij}+\epsilon_{ijk}$. A significant interaction means the effect of A depends on the level of B, so the main effects of A and B alone cannot be read off separately; interaction plots with crossing lines are the visual sign of this. ~~ Two-way ANOVA ke do factors, A aur B, interaction term ke saath: $y_{ijk}=\mu+\alpha_i+\beta_j+(\alpha\beta)_{ij}+\epsilon_{ijk}$. Significant interaction matlab A ka asar B ke level par nirbhar, isliye A aur B ke main effects akele nahi padhe ja sakte; interaction plot mein lines ka kaatna iska visual nishaan.]]</p>
+<div class="demo" id="d-interact"><h4>[[Interaction between two factors ~~ Do factors ke beech interaction]]</h4><div class="body"></div></div>
+{{M:twoway}}
+{{Q:twoway}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[splitting SST into SSB and SSW, computing the ANOVA F-statistic, and reading an interaction plot in two-way ANOVA ~~ SST ko SSB aur SSW mein baantna, ANOVA F-statistic nikaalna, aur two-way ANOVA mein interaction plot padhna]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

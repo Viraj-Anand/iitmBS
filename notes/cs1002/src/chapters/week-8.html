@@ -1,0 +1,28 @@
+<section id="read">
+<h2>Reading and writing files</h2>
+<p>[[<code>open(name, mode)</code> opens a file: mode "r" for reading, "w" for writing (erasing anything already there), "a" for appending. Wrapping it in <code>with open(name) as f:</code> closes the file automatically once the block ends, even if an error happens inside. ~~ <code>open(name, mode)</code> file kholta hai: mode "r" padhne ke liye, "w" likhne ke liye (jo pehle se hai usko mita kar), "a" jodne ke liye. <code>with open(name) as f:</code> mein lapetne se block khatam hote hi file khud band ho jaati hai, chahe andar error hi kyun na aaye.]]</p>
+<p>[[<code>f.read()</code> gives the whole file as one string. <code>f.readlines()</code> gives a list, one string per line, each still ending with <code>\n</code>. Looping with <code>for line in f:</code> reads one line at a time without loading the whole file into memory first. ~~ <code>f.read()</code> poori file ek string mein deta hai. <code>f.readlines()</code> ek list deta hai, har line alag string, har ek ke aakhir mein <code>\n</code>. <code>for line in f:</code> se loop karne par poori file memory mein load kiye bina ek ek line padhi jaati hai.]]</p>
+<div class="ex"><h4>[[Worked example: counting lines ~~ Hal kiya hua example: lines ginna]]</h4><p>[[<code>with open("data.txt") as f: n = sum(1 for line in f)</code> counts the lines of a file without ever holding more than one line in memory at a time. ~~ <code>with open("data.txt") as f: n = sum(1 for line in f)</code> file ki lines ginta hai, kabhi bhi ek baar mein ek se zyada line memory mein rakhe bina.]]</p></div>
+<div class="demo" id="d-file"><h4>[[Trace a line by line read ~~ Line by line read chalao]]</h4><p class="hint">[[Step through a small file and watch what each line of code collects. ~~ Ek chhoti file ko step by step padho aur dekho har line kya ikattha karti hai.]]</p><div class="body"></div></div>
+{{Q:read}}
+{{M:read}}
+</section>
+<section id="apps">
+<h2>Large files and applications</h2>
+<p>[[Reading an entire large file into memory at once can run out of memory. Reading line by line, or in fixed-size chunks, keeps memory use small no matter how big the file is. ~~ Poori badi file ek saath memory mein padhne se memory khatam ho sakti hai. Line by line, ya fixed-size chunks mein padhna memory ko chhota rakhta hai, file kitni bhi badi kyun na ho.]]</p>
+<p>[[A Caesar cipher shifts every letter by a fixed number of places in the alphabet, wrapping from z back to a; decoding is shifting back by the same amount. File handling questions sometimes ask you to read a DNA-like sequence of letters from a file and count how often each letter, or a short pattern, appears. ~~ Caesar cipher har letter ko alphabet mein ek fixed number of places se shift karta hai, z se wapas a par ghoom kar; decode karna ulta utna hi shift karna hai. File handling ke sawaal kabhi kabhi DNA jaisi letters ki sequence file se padhne aur har letter, ya chhota pattern, kitni baar aata hai ye ginne ko kehte hain.]]</p>
+{{M:apps}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[tracing what gets read or counted from a small file, line by line. ~~ chhoti file se line by line kya padha ya gina jaata hai, ye chalaana.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

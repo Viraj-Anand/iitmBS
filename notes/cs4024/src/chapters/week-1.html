@@ -1,0 +1,24 @@
+<!-- Own text and examples. -->
+<section id="basics">
+<h2>[[Endpoints, addresses and buffers ~~ Endpoints, addresses aur buffers]]</h2>
+<p>[[An <b>endpoint</b> (or host) is a machine running a user application: a laptop, a phone, a server. Routers and switches in between move packets but are not themselves endpoints. Every network interface card (NIC) has a unique <b>MAC address</b>, burned in by the manufacturer, which identifies that one physical interface on its local link, quite separately from any IP address it is later given. ~~ <b>Endpoint</b> (ya host) wo machine hai jisme user application chalta hai: laptop, phone, server. Beech ke routers aur switches packets move karte hain par khud endpoint nahi hote. Har network interface card (NIC) ka ek unique <b>MAC address</b> hota hai, manufacturer ne daala hua, jo us ek physical interface ko uske local link par pehchaanta hai, uske IP address se bilkul alag.]]</p>
+<p>[[A <b>packet-switched</b> network shares one link among many conversations by sending small packets from each, interleaved, instead of reserving the whole link for one conversation. Since packets from independent sources can arrive in bursts at the same instant, a router needs <b>buffers</b>: queues of memory that hold a packet while an earlier one is still being sent out, so a burst does not simply get thrown away. When a burst is bigger than the buffer can hold, packets are dropped: this is the main way packet-switched networks lose data, as opposed to circuit-switched networks, which block a whole new connection instead. ~~ <b>Packet-switched</b> network ek link ko kai conversations mein baantata hai, har ek se chhote chhote packets interleave karke bhejta hai, poore link ko ek conversation ke liye rakhne ki jagah. Alag-alag sources se packets ek hi waqt burst mein aa sakte hain, isliye router ko <b>buffers</b> chahiye: memory ki queues jo ek packet ko tabhi tak rakhti hain jab tak pichla bheja ja raha ho, taaki burst seedha phenka na jaaye. Jab burst buffer se bhi bada ho jaaye, to packets drop ho jaate hain: packet-switched networks mein data khone ka ye sabse bada tareeka hai, jabki circuit-switched networks poori nayi connection ko hi rok deti hain.]]</p>
+<div class="demo" id="d-basics"><h4>[[Sort the term ~~ Term ko chhaanto]]</h4><p class="hint">[[Is this statement true or false? ~~ Ye statement sahi hai ya galat?]]</p><div class="body"></div></div>
+{{Q:basics}}
+{{M:basics}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[telling an endpoint apart from an intermediate device, and simple true-or-false statements about MAC addresses and buffering. ~~ endpoint ko beech wale device se alag batana, aur MAC address aur buffering ke baare mein simple true-false statements.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

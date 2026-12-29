@@ -1,0 +1,49 @@
+<section id="ttest">
+<h2>The t-test: mean with unknown variance</h2>
+<p>[[If $\sigma$ is unknown, replace it by the sample standard deviation $S$. The statistic then follows a <b>t distribution</b> with $n-1$ degrees of freedom, when the data are normal. ~~ $\sigma$ pata na ho to uski jagah sample standard deviation $S$. Data normal ho to statistic $n-1$ degrees of freedom wala <b>t distribution</b> follow karta hai.]]</p>
+<div class="key">$$T=\frac{\bar X-\mu_0}{S/\sqrt n}\sim t_{n-1}\ \text{under }H_0$$</div>
+<p>[[The t curve is symmetric like the normal but with heavier tails, so the critical values are larger. As $n$ grows it approaches the normal. Reject if $T\gt t_{\alpha,n-1}$, $T\lt-t_{\alpha,n-1}$ or $|T|\gt t_{\alpha/2,n-1}$, by the alternative. ~~ t curve normal jaisa symmetric par tails bhaari, isliye critical values badi. $n$ badhne par normal ke paas. Alternative ke hisaab se $T\gt t_{\alpha,n-1}$, $T\lt-t_{\alpha,n-1}$ ya $|T|\gt t_{\alpha/2,n-1}$ par reject.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[$n=16$, $\bar x=52$, $s=4$, test $\mu=50$ against $\mu\gt50$ at 0.05. $T=2/(4/4)=2$. Since $t_{0.05,15}=1.753$, reject. ~~ $n=16$, $\bar x=52$, $s=4$, $\mu=50$ banaam $\mu\gt50$, level 0.05. $T=2/(4/4)=2$. $t_{0.05,15}=1.753$, to reject.]]</p></div>
+<div class="demo" id="d-t"><h4>[[t tails against normal ~~ t ki tail banaam normal]]</h4><p class="hint">[[Change the degrees of freedom. ~~ Degrees of freedom badlo.]]</p><div class="body"></div></div>
+{{Q:tdf}}
+{{M:ttest}}
+</section>
+<section id="chisq">
+<h2>Chi-squared test for a variance</h2>
+<p>[[For normal data, to test $H_0:\sigma^2=\sigma_0^2$ use ~~ Normal data mein $H_0:\sigma^2=\sigma_0^2$ test karne ke liye:]]</p>
+<div class="key">$$\chi^2=\frac{(n-1)S^2}{\sigma_0^2}\sim\chi^2_{n-1}\ \text{under }H_0$$</div>
+<p>[[For $H_A:\sigma^2\gt\sigma_0^2$ reject large values; for $\sigma^2\lt\sigma_0^2$ reject small ones; two-sided uses both tails with $\alpha/2$ each. The curve is not symmetric and lives on positive numbers. ~~ $H_A:\sigma^2\gt\sigma_0^2$ par badi values reject; $\sigma^2\lt\sigma_0^2$ par chhoti; two-sided mein dono tails, har ek $\alpha/2$. Curve symmetric nahi aur sirf positive numbers par.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[Bag weights should have SD 2. A sample of 10 has $s=3$. $\chi^2=9\cdot9/4=20.25$, above $\chi^2_{0.05,9}=16.92$: the spread has increased. ~~ Bag ke weight ka SD 2 hona chahiye. 10 ke sample mein $s=3$. $\chi^2=9\cdot9/4=20.25$, $\chi^2_{0.05,9}=16.92$ se upar: failav badh gaya.]]</p></div>
+{{Q:chitail}}
+{{M:chisq}}
+</section>
+<section id="twomean">
+<h2>Two-sample z-test for means</h2>
+<p>[[Two independent normal samples with <b>known</b> variances. To test $H_0:\mu_1=\mu_2$, use the difference of the sample means. ~~ Do independent normal samples, variances <b>pata</b>. $H_0:\mu_1=\mu_2$ ke liye sample means ka difference lo.]]</p>
+<div class="key">$$Z=\frac{\bar X-\bar Y}{\sqrt{\sigma_1^2/n_1+\sigma_2^2/n_2}}\sim N(0,1)\ \text{under }H_0$$</div>
+<p>[[Variances add although the means are subtracted. A test that rejects when $\bar X-\bar Y\gt c$ has size $1-\Phi\big(c/\sqrt{\sigma_1^2/n_1+\sigma_2^2/n_2}\big)$. ~~ Means ghatte hain par variances judte hain. $\bar X-\bar Y\gt c$ par reject karne wale test ka size $1-\Phi\big(c/\sqrt{\sigma_1^2/n_1+\sigma_2^2/n_2}\big)$.]]</p>
+{{M:twomean}}
+{{Q:pooled}}
+</section>
+<section id="ftest">
+<h2>F-test for two variances</h2>
+<p>[[To compare the variances of two independent normal samples, take the ratio of sample variances. ~~ Do independent normal samples ke variances compare karne ko sample variances ka ratio lo.]]</p>
+<div class="key">$$F=\frac{S_1^2}{S_2^2}\sim F_{n_1-1,\,n_2-1}\ \text{under }\sigma_1^2=\sigma_2^2$$</div>
+<p>[[The order of the degrees of freedom matters: numerator first. For $H_A:\sigma_1^2\gt\sigma_2^2$ reject large $F$. Summary of the choice: mean with known $\sigma$, z; mean with unknown $\sigma$, t; one variance, chi-squared; two means with known variances, two-sample z; two variances, F. ~~ Degrees of freedom ka order matter karta hai: numerator pehle. $H_A:\sigma_1^2\gt\sigma_2^2$ par bada $F$ reject. Chunav: mean, $\sigma$ pata: z; $\sigma$ anjaan: t; ek variance: chi-squared; do means, variances pata: two-sample z; do variances: F.]]</p>
+<div class="demo" id="d-pick"><h4>[[Pick the test ~~ Test chuno]]</h4><p class="hint">[[Match each situation with its test. ~~ Har situation ko sahi test se jodo.]]</p><div class="body"></div></div>
+{{Q:fdf}}
+{{M:ftest}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[the t-test for a mean, then matching situations with the right statistic, chi-squared for a variance, and two-sample rejection rules. ~~ mean ka t-test, phir situation se sahi statistic milana, variance ka chi-squared, aur two-sample rejection rules.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

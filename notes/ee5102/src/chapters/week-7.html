@@ -1,0 +1,34 @@
+<!-- Own text and examples. -->
+<section id="asym">
+<h2>[[Asymmetric gates ~~ Asymmetric gates]]</h2>
+<p>[[A normal gate is sized so its rising and falling delays are about equal, but if only one edge sits on the critical path, an asymmetric gate can be sized to favour that edge, making it faster while letting the other edge be a little slower. ~~ Aam gate rising aur falling delay lagbhag barabar rakhne ke liye size hota, par agar sirf ek hi edge critical path par hai, to asymmetric gate usi edge ke liye size kiya ja sakta, usko tez banate hue doosra edge thoda dheema chhod kar.]]</p>
+{{Q:asym}}
+{{M:asym}}
+</section>
+<section id="skew">
+<h2>[[Skewed gates: HI skew and LO skew ~~ Skewed gates: HI skew aur LO skew]]</h2>
+<p>[[A HI skew gate is built with a strong pull-up and a weaker pull-down, so it favours a fast rising output at the cost of a slower falling output, and a LO skew gate does the opposite. Skewing is chosen based on which transition of that particular gate actually matters for the circuit's speed. ~~ HI skew gate mein strong pull-up aur kamzor pull-down hota, isliye rising output tez hota, falling output ki keemat par; LO skew gate iska ulta karta. Skew us gate ke us transition ke hisaab se chuna jaata jo circuit ki speed ke liye asal mein zaroori hai.]]</p>
+<div class="demo" id="d-skew"><h4>[[Skew a gate ~~ Gate skew karo]]</h4><p class="hint">[[Pick HI skew or LO skew and compare the two edges. ~~ HI skew ya LO skew chuno aur dono edges compare karo.]]</p><div class="body"></div></div>
+{{Q:skew}}
+{{M:skew}}
+</section>
+<section id="ratio">
+<h2>[[Ratioed logic: pseudo-NMOS ~~ Ratioed logic: pseudo-NMOS]]</h2>
+<p>[[Pseudo-NMOS logic replaces the whole pull-up network with one always-on pMOS load, so the output low level VOL is set by a ratio of the pull-down's strength to this load's strength rather than being a clean zero. A stronger pull-down relative to the load gives a lower, safer VOL. ~~ Pseudo-NMOS logic poori pull-up network ko ek hamesha-on pMOS load se badal deta, isliye output ka low level VOL ek ratio se tay hota, pull-down ki strength ka us load ki strength se, saaf zero ki jagah. Pull-down agar load ke muqable strong ho to VOL neecha aur safe hota.]]</p>
+<div class="demo" id="d-ratio"><h4>[[Pseudo-NMOS VOL ~~ Pseudo-NMOS VOL]]</h4><p class="hint">[[Move the pull-down to load strength ratio. ~~ Pull-down aur load ki strength ka ratio badlo.]]</p><div class="body"></div></div>
+{{Q:ratio}}
+{{M:ratio}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[No past papers; the questions follow the syllabus: asymmetric gates, HI and LO skew, and pseudo-NMOS VOL. ~~ Purane paper nahi; sawaal syllabus se: asymmetric gates, HI aur LO skew, aur pseudo-NMOS VOL.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

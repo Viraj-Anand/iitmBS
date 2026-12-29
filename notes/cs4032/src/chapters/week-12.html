@@ -1,0 +1,25 @@
+<!-- Own text and examples. Zero tagged PYQs for this week (syllabus-only, brief). -->
+<section id="advanced">
+<h2>[[Beyond this course ~~ Is course se aage]]</h2>
+<p>[[<b>Garbage collection (GC)</b> automatically reclaims heap memory that a program can no longer reach, instead of requiring the programmer to call free() manually. A simple <b>mark-and-sweep</b> collector starts from a set of known "roots" (local variables, globals), <b>marks</b> every object reachable from them by following pointers, then <b>sweeps</b> the whole heap reclaiming anything left unmarked - an object that is unreachable from every root is, by definition, garbage, since the program can never again obtain a reference to it. ~~ <b>Garbage collection (GC)</b> heap memory ko automatically reclaim karta hai jo program ab reach nahi kar sakta, programmer ko manually free() call karne ki zaroorat ke bina. Ek simple <b>mark-and-sweep</b> collector kuch jaane-pehchaane "roots" (local variables, globals) se shuru hota hai, un se pointers follow karte hue har reachable object ko <b>mark</b> karta hai, phir poori heap <b>sweep</b> karta hai jo unmarked bacha use reclaim karte hue - ek object jo kisi bhi root se unreachable hai, definition se garbage hai, kyunki program use kabhi dobara reference nahi pa sakta.]]</p>
+<p>[[A <b>JIT (just-in-time) compiler</b> compiles code at runtime rather than entirely ahead of time - it can start by interpreting (or using quick, unoptimized code) and only invest in expensive optimization for "hot" code that actually runs often (identified by profiling counters), getting the benefit of heavy optimization where it pays off without paying that cost on code that barely ever runs. Beyond a single CPU core, compilers increasingly also target automatic <b>parallelization</b> (splitting independent work across multiple cores) and generate code for specialized hardware like GPUs - active, open areas building on everything else in this course. ~~ Ek <b>JIT (just-in-time) compiler</b> code ko runtime par compile karta hai, poora ahead-of-time nahi - ye interpret karke shuru kar sakta hai (ya jaldi, unoptimized code use karke) aur sirf us "hot" code mein mehengi optimization invest karta hai jo sach mein baar baar chalta hai (profiling counters se pehchaana jaata hai), bhaari optimization ka fayda wahan milta hai jahan wo fayda deta hai, bina us cost ko un codes par kharch kiye jo kabhi chalte hi nahi. Ek single CPU core se aage, compilers aur zyada automatic <b>parallelization</b> (independent kaam ko kayi cores mein baantna) ka target rakhte hain aur GPUs jaise specialized hardware ke liye code banate hain - ye is course ki har cheez par bani active, open areas hain.]]</p>
+<div class="demo" id="d-gc"><h4>[[Trace the garbage collector ~~ Garbage collector trace karo]]</h4><p class="hint">[[Toggle which objects are reachable from the roots and see what mark-and-sweep keeps or reclaims. ~~ Toggle karo kaunse objects roots se reachable hain aur dekho mark-and-sweep kya rakhta hai ya reclaim karta hai.]]</p><div class="body"></div></div>
+{{Q:advanced}}
+{{Q:jit}}
+{{M:advanced}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[explaining why an object unreachable from all roots counts as garbage, and what makes JIT compilation different from ahead-of-time compilation. ~~ batana kyun har root se unreachable object garbage ginta hai, aur JIT compilation ahead-of-time compilation se alag kyun hai.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

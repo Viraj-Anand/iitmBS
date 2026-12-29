@@ -1,0 +1,31 @@
+<!-- Own text and examples. -->
+<section id="sr">
+<h2>[[Shift-reduce parsing ~~ Shift-reduce parsing]]</h2>
+<p>[[A <b>shift-reduce</b> parser keeps a stack and the remaining input, and at every step picks one of two moves: <b>shift</b> (push the next input token onto the stack) or <b>reduce</b> (when the top of the stack matches the right side of some production, pop those symbols and push the corresponding left-side non-terminal instead). It builds a <b>rightmost derivation in reverse</b>: each reduce step undoes one step of what a rightmost derivation would have done going forward. Parsing succeeds when the stack holds just the start symbol and the input is exhausted. The hard part is deciding, at each step, whether to shift or reduce (and which production to reduce by) - which is exactly what an LR parsing table is built to answer. ~~ Ek <b>shift-reduce</b> parser ek stack aur baaki input rakhta hai, aur har step par do moves mein se ek chunta hai: <b>shift</b> (agla input token stack par push karo) ya <b>reduce</b> (jab stack ka top kisi production ke right side se match kare, un symbols ko pop karke uske jagah left-side non-terminal push karo). Ye ek <b>rightmost derivation ko ulta</b> banata hai: har reduce step rightmost derivation ke ek forward step ko undo karta hai. Parsing tab succeed hoti hai jab stack mein sirf start symbol ho aur input khatam ho chuka ho. Mushkil hissa ye tay karna hai ki har step par shift karein ya reduce (aur kis production se reduce karein) - yahi LR parsing table ka kaam hai batana.]]</p>
+<div class="demo" id="d-shiftreduce"><h4>[[Trace the parser ~~ Parser trace karo]]</h4><p class="hint">[[Choose shift or reduce at each step and watch the stack and remaining input change. ~~ Har step par shift ya reduce chuno aur stack aur baaki input badalte dekho.]]</p><div class="body"></div></div>
+{{Q:sr}}
+{{M:sr}}
+</section>
+
+<section id="lrtable">
+<h2>[[Building LR item sets ~~ LR item sets banana]]</h2>
+<p>[[An <b>LR item</b> is a production with a dot marking how far parsing has progressed through its right side, like $A\to\alpha\cdot\beta$ (everything before the dot is already matched; $\beta$ is still expected). A <b>state</b> of the LR automaton is a set of items, closed under two operations: <b>closure</b> (if the item just before the dot is a non-terminal $B$, add every production $B\to\cdot\gamma$ for every way $B$ can be expanded, dot at the very start) and <b>goto</b> (from a state, on seeing a grammar symbol $X$, move every item with the dot just before an $X$ one step forward, forming the next state). Repeating goto from the initial state over every possible symbol builds the entire collection of states - exactly the states of the parsing automaton the LR table is built from. ~~ Ek <b>LR item</b> ek production hai jisme ek dot batata hai right side mein parsing kitni aagey badhi hai, jaise $A\to\alpha\cdot\beta$ (dot se pehle sab match ho chuka hai; $\beta$ abhi expect hai). LR automaton ka ek <b>state</b> items ka ek set hai, do operations ke under closed: <b>closure</b> (agar dot se pehle wala item ek non-terminal $B$ hai, to har production $B\to\cdot\gamma$ jodo jisse $B$ expand ho sakta hai, dot bilkul shuru mein) aur <b>goto</b> (ek state se, symbol $X$ dekh kar, har item jiska dot $X$ se pehle hai use ek step aage badhao, naya state banane ke liye). Initial state se har possible symbol par goto repeat karne se poora states ka collection banta hai - yahi parsing automaton ke states hain jinse LR table banti hai.]]</p>
+<div class="demo" id="d-itemset"><h4>[[Build the item set ~~ Item set banao]]</h4><p class="hint">[[Start from one item and add the closure items it forces in. ~~ Ek item se shuru karo aur closure items jodo jo ye force karta hai.]]</p><div class="body"></div></div>
+{{Q:lrtable}}
+{{M:lrtable}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[deciding shift vs reduce at a step, and computing the closure of an LR item. ~~ ek step par shift ya reduce tay karna, aur LR item ka closure nikaalna.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

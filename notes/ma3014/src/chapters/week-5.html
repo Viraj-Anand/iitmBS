@@ -1,0 +1,31 @@
+<section id="mc">
+<h2>Monte Carlo methods</h2>
+<p>[[To estimate an integral $\theta=\int h(x)f(x)\,dx=E_f[h(X)]$, draw $X_1,\dots,X_n$ from f and average: $\hat\theta=\frac1n\sum h(X_i)$. By the law of large numbers this converges to $\theta$, and the standard error shrinks like $1/\sqrt n$, regardless of the dimension of x, unlike grid-based numerical integration which gets much slower in higher dimensions. ~~ Integral $\theta=\int h(x)f(x)\,dx=E_f[h(X)]$ estimate karne ko, f se $X_1,\dots,X_n$ nikaalo aur average lo: $\hat\theta=\frac1n\sum h(X_i)$. Law of large numbers se ye $\theta$ ki taraf jaata, standard error $1/\sqrt n$ ki tarah chhota hota, x ke dimension se faraq nahi padta, grid-based numerical integration ke ulat jo bade dimensions mein bahut dheema ho jaata.]]</p>
+<div class="demo" id="d-pi"><h4>[[Estimate pi by Monte Carlo ~~ Monte Carlo se pi estimate karo]]</h4><div class="body"></div></div>
+{{M:mc}}
+{{Q:mc}}
+</section>
+
+<section id="is">
+<h2>Importance sampling</h2>
+<div class="key">$$\hat\theta=\frac1n\sum_i\frac{f(X_i)}{g(X_i)}h(X_i),\qquad X_i\sim g$$</div>
+<p>[[When f is hard to sample, or sampling directly from f gives too few draws where h(x) is large, importance sampling draws from an easier proposal g instead and reweights by $f(x)/g(x)$. A good proposal g puts more weight where $h(x)f(x)$ is large; a poor proposal (too different in shape from f, especially with thin tails where f has heavy ones) can give huge weights for rare draws, inflating the variance badly. ~~ F se sample karna mushkil ho, ya seedha f se sample karne par jahan h(x) bada hai wahan bahut kam draws milein, to importance sampling aasaan proposal g se draw karta aur $f(x)/g(x)$ se reweight karta. Accha proposal g wahan zyaada weight deta jahan $h(x)f(x)$ bada; bura proposal (f se bahut alag aakaar, khaaskar patli tails jab f ki moti hain) rare draws ke liye bahut bada weight de sakta, variance ko bahut badha sakta.]]</p>
+<div class="demo" id="d-is"><h4>[[Does importance sampling reduce variance? ~~ Importance sampling variance kam karta?]]</h4><div class="body"></div></div>
+{{M:is}}
+{{Q:is}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[setting up a Monte Carlo estimate, writing the importance sampling weight, and spotting when a proposal gives high variance ~~ Monte Carlo estimate banana, importance sampling weight likhna, aur bura proposal high variance kab deta pehchaanna]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

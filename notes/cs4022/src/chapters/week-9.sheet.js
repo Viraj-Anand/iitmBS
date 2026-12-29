@@ -1,0 +1,6 @@
+module.exports={mem:{conditions:'[[All four, mutual exclusion, hold and wait, no preemption, circular wait, are needed together. ~~ Chaaron, mutual exclusion, hold and wait, no preemption, circular wait, saath chahiye.]]',rag:'[[With one instance per resource, a cycle in the graph means a deadlock. ~~ Har resource ka ek instance ho to graph mein cycle deadlock hai.]]',threads:'[[Threads share memory, so the same races and deadlocks apply to them. ~~ Threads memory share karte hain, isliye wahi races aur deadlocks unpar bhi lagu hote hain.]]'},
+sheet:[['[[Deadlock ~~ Deadlock]]',[
+['Four conditions','[[all required ~~ sab zaroori]]','=\\text{mutual excl., hold-wait, no preempt, circular wait}','conditions','conditions'],
+['RAG cycle','[[single instance ~~ ek instance]]','=\\text{cycle}\\Leftrightarrow\\text{deadlock}','rag','rag'],
+['Dining philosophers','[[fix ~~ fix]]','=\\text{leave one seat empty, or break symmetry}','threads','threads']]]],
+mistakes:['[[Thinking any cycle means deadlock, even when a resource has several instances. ~~ Ye sochna ki koi bhi cycle deadlock hai, chaahe resource ke kai instances hon.]]','[[Calling a process deadlocked just because it is waiting for something. ~~ Sirf intezaar karne se hi process ko deadlocked keh dena.]]']};

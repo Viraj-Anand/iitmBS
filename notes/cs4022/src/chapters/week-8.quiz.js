@@ -1,0 +1,14 @@
+module.exports=({group,num,mcq,multiq,mc})=>{
+mc('race','[[Why can counter++ lose an update even though it is one line of C? ~~ counter++ ek hi C line hona ke bawajood ek update kyun kho sakta hai?]]',[
+ ['it compiles to a read, an add and a write, and a context switch can land between them',1,'Right: those three steps are not atomic, so another thread can slip in between.'],
+ ['the plus-plus operator is broken in C',0,'The operator is correct; the problem is that it is not a single hardware step.'],
+ ['counter is stored in two different places at once',0,'There is one shared counter; the problem is two threads each taking their own temporary copy of it.'],
+ ['only global variables can have this problem',0,'Any variable shared between threads can race, not only globals.']],
+ '[[How many machine instructions does counter++ really take? ~~ counter++ asal mein kitne machine instructions leta hai?]]','[[Three: read, add, write; a switch can happen between any of them. ~~ Teen: read, add, write; inke beech switch ho sakta hai.]]');
+group('[[Interleaving ~~ Interleaving]]');
+num('Lost updates','race',[[5,2],[10,3],[0,4]],(start,n)=>{const a=start+1;return{q:`[[counter starts at ${start}. ${n} threads each run counter++ once, but every single one reads counter before any of them writes it back. What is the final value of counter? ~~ counter ${start} se shuru hota hai. ${n} threads har ek counter++ ek baar chalate hain, par har ek counter padhta hai kisi ke bhi wapas likhne se pehle. counter ki aakhri value kya hai?]]`,a,
+ w:[[start+n,'That assumes every increment was counted; here they all raced on the same old value.']],h:'[[If every thread reads the same old value before any writes back, how many increments actually stick? ~~ Agar sab ek hi purani value padhein kisi ke likhne se pehle, to kitne increments asal mein chalte hain?]]',s:`<p>All ${n} threads add 1 to the same ${start}, and whichever writes last leaves ${start}+1 = ${a}. The other ${n-1} increments are lost.</p>`}});
+multiq('A correct solution','locks','[[Which property must every correct critical-section solution guarantee? ~~ Har sahi critical-section solution mein kaunsi property honi chahiye?]]',[
+ ['mutual exclusion: never two threads inside at once',1],['progress: a free section lets a waiting thread in without needless delay',1],['bounded waiting: no thread is made to wait forever',1],['the two threads must always alternate turns strictly, even if one has nothing to do',0]],
+ '[[Which of these is only one particular, overly strict way to reach the real goals? ~~ Inme se kaunsa sirf ek bahut sakht tareeka hai, asli goal nahi?]]','[[Strict alternation is one simple fix, not a requirement; Peterson\u2019s and the Bakery algorithm avoid forcing it. ~~ Sakht baari-baari ek simple fix hai, zaroorat nahi; Peterson aur Bakery ise force nahi karte.]]');
+};

@@ -1,0 +1,13 @@
+sorter('d-skill',[['Skim','Skim'],['Scan','Scan'],['Read closely','Gehraai se padho'],['Listen and confirm','Suno aur pakka karo']],[
+['You want the gist of a newspaper article before deciding to read it.','Padhna hai ya nahi, tay karne ke liye akhbaar lekh ka saar.',0,'The gist: skim.','Saar ke liye skim.'],
+['You need one phone number from a directory page.','Directory se ek phone number chahiye.',1,'One detail: scan.','Ek detail: scan.'],
+['You must follow each step of a medicine label.','Dawai ke label ka har kadam samajhna hai.',2,'Every word matters.','Har shabd zaroori.'],
+['Your manager gives a spoken deadline in a noisy room.','Shor wale kamre mein manager deadline batata hai.',3,'Repeat it back.','Dohra kar pakka karo.'],
+['You look for your roll number on a result list.','Result list mein apna roll number.',1,'One item: scan.','Ek cheez: scan.']]);
+scene('d-phone',[
+['The person the caller wants is on another line.','Jis se caller baat karna chahta hai wo doosri line par hai.',[['She is on another call. Would you like to hold or leave a message?',1,'Gives the reason and two options.','Kaaran aur do vikalp.'],['Not available. Bye.',0,'Ends the call abruptly.','Call achaanak khatam.'],['Why do you want her?',0,'Sounds suspicious.','Shak jaisa.']]],
+['The line is breaking up.','Line toot rahi hai.',[['I am sorry, the line is unclear. Could you repeat the last part?',1,'States the problem and asks politely.','Samasya batata aur vinamrata se puchta.'],['Speak properly!',0,'Rude.','Rookha.'],['Yes, yes, fine.',0,'Pretends to have understood.','Samajhne ka naatak.']]],
+['You need to check a detail and come back.','Detail check karke wapas aana hai.',[['Please stay on the line while I check.',1,'Tells the caller what to do.','Caller ko pata kya karna hai.'],['Wait.',0,'Too blunt.','Bahut rookha.'],['I will check some day.',0,'No commitment.','Koi vaada nahi.']]]]);
+scene('d-concise',[
+['“At this point in time we are not in a position to make a decision.”','“At this point in time we are not in a position to make a decision.”',[['We cannot decide yet.',1,'Four words carry it all.','Chaar shabd kaafi.'],['At this point we are not in a position to decide.',0,'Still padded.','Ab bhi faaltu shabd.'],['No.',0,'Loses "yet".','"yet" gayab.']]],
+['“Please revert back to us at your earliest possible convenience.”','“Please revert back to us at your earliest possible convenience.”',[['Please reply soon.',1,'Plain and complete.','Seedha aur poora.'],['Please revert back soon.',0,'Revert back repeats itself.','revert back dohraav.'],['Reply.',0,'Too blunt for a request.','Request ke liye rookha.']]]]);

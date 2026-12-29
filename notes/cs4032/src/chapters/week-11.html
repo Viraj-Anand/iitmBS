@@ -1,0 +1,23 @@
+<!-- Own text and examples. Weight is low for this week (syllabus-only depth, per the weights file). -->
+<section id="codegen">
+<h2>[[Instruction selection and register allocation ~~ Instruction selection aur register allocation]]</h2>
+<p>[[<b>Target code generation</b> turns optimized three-address code into real machine instructions for a specific CPU. <b>Instruction selection</b> picks, for each TAC operation, an available machine instruction (or short sequence) that does the same thing - often several choices exist (e.g. a multiply-by-constant-power-of-two could use a multiply instruction or a cheaper shift), and a good compiler prefers the cheaper one. <b>Register allocation</b> decides which of the limited number of physical registers (far fewer than the many temporaries a compiler freely invents in TAC) should hold which value at each point - using exactly the liveness information from last week: two values that are never simultaneously live can safely share the same register, while two values that ARE simultaneously live must go in different registers (this conflict is captured as an edge in an <b>interference graph</b>, and allocation becomes a graph-coloring problem). When there are not enough registers to go around, a value is <b>spilled</b>: kept in memory instead, loaded into a register only right before it is used. ~~ <b>Target code generation</b> optimized three-address code ko kisi specific CPU ke asli machine instructions mein badalta hai. <b>Instruction selection</b> har TAC operation ke liye, ek available machine instruction (ya chhoti sequence) chunta hai jo wahi kaam kare - aksar kayi choices hoti hain (jaise, ek constant-power-of-two se multiply ek multiply instruction ya ek sasta shift use kar sakta hai), aur ek achha compiler sasta wala chunta hai. <b>Register allocation</b> tay karta hai ki limited physical registers (compiler ke TAC mein aazadi se banaye gaye kayi temporaries se kaafi kam) mein se kaunsa register kaunsi value har point par rakhe - bilkul pichle hafte ki liveness information use karte hue: do values jo kabhi ek saath live nahi hoti wo ek hi register safely share kar sakti hain, jabki do values jo ek saath live HAIN unhe alag registers mein jaana padega (ye conflict ek <b>interference graph</b> mein ek edge ban jaata hai, aur allocation ek graph-coloring problem ban jaata hai). Jab registers kaafi nahi hote, ek value <b>spill</b> ki jaati hai: memory mein rakhi jaati hai, register mein sirf use hone se thik pehle load hoti hai.]]</p>
+<div class="demo" id="d-regalloc"><h4>[[Assign the registers ~~ Registers assign karo]]</h4><p class="hint">[[Given which temporaries are simultaneously live, try to pack them into a small number of registers without conflicts. ~~ Diya gaya hai kaunse temporaries ek saath live hain, inhe bina conflict thode registers mein pack karne ki koshish karo.]]</p><div class="body"></div></div>
+{{Q:codegen}}
+{{M:codegen}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[explaining when two temporaries can share a register, and what spilling means. ~~ batana do temporaries kab ek register share kar sakte hain, aur spilling ka matlab kya hai.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

@@ -1,0 +1,31 @@
+<section id="logistic">
+<h2>Logistic regression</h2>
+<div class="key">$$p=\frac{1}{1+e^{-(\beta_0+\beta_1x)}},\qquad \mathrm{logit}(p)=\ln\frac{p}{1-p}=\beta_0+\beta_1x$$</div>
+<p>[[Logistic regression models the probability of a binary outcome as an S-shaped curve bounded between 0 and 1, never going below 0 or above 1 the way a plain linear model could. $\beta_1$ is the change in the log-odds per unit increase in x; a positive $\beta_1$ means larger x pushes the probability up, with the curve bending fastest where $p$ is near 0.5. ~~ Logistic regression binary outcome ki probability ko S-aakaar curve se model karta, 0 aur 1 ke beech, kabhi seedha linear model jaisa 0 se neeche ya 1 se upar nahi jaata. $\beta_1$, x ke ek unit badhne par log-odds ka badlaav; positive $\beta_1$ matlab bada x probability ko upar dhakelta, curve sabse tez modta jab $p$ 0.5 ke kareeb.]]</p>
+<div class="demo" id="d-logistic"><h4>[[Where does a logistic curve bend? ~~ Logistic curve kahan modti?]]</h4><div class="body"></div></div>
+{{M:logistic}}
+{{Q:logistic}}
+</section>
+
+<section id="glm">
+<h2>GLMs for the general exponential family</h2>
+<p>[[A generalised linear model has three parts: a distribution from the exponential family for y (normal, binomial, Poisson, and others all qualify), a linear predictor $\eta=X\beta$, and a link function g connecting them, $g(E[y])=\eta$. Linear regression is the GLM with a normal distribution and the identity link; logistic regression is the GLM with a binomial distribution and the logit link; Poisson regression uses a Poisson distribution and the log link. The log-likelihood, its gradient, and its Hessian (needed for Newton-Raphson fitting) all have a common form across this family, which is why one fitting algorithm (iteratively reweighted least squares) handles every GLM. ~~ Generalised linear model ke teen hisse: y ke liye exponential family se ek distribution (normal, binomial, Poisson, aur baaki sab qualify karte), ek linear predictor $\eta=X\beta$, aur unhe jodne wala link function g, $g(E[y])=\eta$. Linear regression wo GLM jo normal distribution aur identity link ke saath; logistic regression binomial distribution aur logit link ke saath; Poisson regression Poisson distribution aur log link se. Log-likelihood, uska gradient, aur Hessian (Newton-Raphson fitting ke liye chahiye) is poori family mein ek jaisa roop rakhte, isi liye ek fitting algorithm (iteratively reweighted least squares) har GLM ko sambhaalta.]]</p>
+<div class="demo" id="d-link"><h4>[[Pick a link function ~~ Link function chuno]]</h4><div class="body"></div></div>
+{{M:glm}}
+{{Q:glm}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[By syllabus, not past questions ~~ Syllabus se, past questions se nahi]]:</b> [[interpreting a logistic regression coefficient, and matching a GLM (distribution and link) to the kind of response variable ~~ logistic regression coefficient samajhna, aur response variable ke hisaab se GLM (distribution aur link) milaana]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

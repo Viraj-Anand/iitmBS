@@ -1,0 +1,31 @@
+<section id="ar">
+<h2>Accept-reject optimisation</h2>
+<p>[[Accept-reject for a continuous density: propose $X\sim g$, draw $U\sim$Uniform(0,1), accept X if $U\le f(X)/(Mg(X))$ where $M\ge\sup_x f(x)/g(x)$. The acceptance probability is $1/M$, so the proposal count needed on average is M: choosing g close in shape to f, and the smallest valid M, makes the method efficient. A common trap: forgetting that M must be a valid upper bound everywhere, not just at one point. ~~ Continuous density ke liye accept-reject: $X\sim g$ propose karo, $U\sim$Uniform(0,1) nikaalo, X accept karo agar $U\le f(X)/(Mg(X))$ jahan $M\ge\sup_x f(x)/g(x)$. Acceptance probability $1/M$, isliye average mein M proposals chahiye: g ko f ke aakaar ke kareeb chunna, aur sabse chhota valid M, method ko efficient banata. Ek jaal: bhool jaana ki M hamesha, sirf ek point par nahi, upper bound hona chahiye.]]</p>
+<div class="demo" id="d-ar"><h4>[[Does accept-reject waste draws? ~~ Accept-reject draws waste karta?]]</h4><div class="body"></div></div>
+{{M:ar}}
+{{Q:ar}}
+</section>
+
+<section id="boxmuller">
+<h2>The Box-Muller method</h2>
+<div class="key">$$Z_1=\sqrt{-2\ln U_1}\cos(2\pi U_2),\qquad Z_2=\sqrt{-2\ln U_1}\sin(2\pi U_2)$$</div>
+<p>[[Box-Muller turns two independent Uniform(0,1) draws into two independent standard Gaussian draws, exactly, with no rejection needed, unlike accept-reject. The idea: in polar coordinates a 2D standard Gaussian has an angle uniform on $[0,2\pi)$ and a radius whose square is Exponential(1/2); $U_1$ supplies the radius via the inverse transform, $U_2$ supplies the angle. ~~ Box-Muller do independent Uniform(0,1) draws ko do independent standard Gaussian draws mein badalta, theek-theek, koi rejection chahiye nahi, accept-reject ke ulat. Idea: polar coordinates mein 2D standard Gaussian ka angle $[0,2\pi)$ par uniform aur radius ka square Exponential(1/2); $U_1$ inverse transform se radius deta, $U_2$ angle deta.]]</p>
+<div class="demo" id="d-bm"><h4>[[Generate a Gaussian pair ~~ Gaussian jodaa banao]]</h4><div class="body"></div></div>
+{{M:boxmuller}}
+{{Q:boxmuller}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[finding the acceptance bound M, computing the acceptance probability, and applying the Box-Muller formulas ~~ acceptance bound M nikaalna, acceptance probability nikaalna, aur Box-Muller formulas lagaana]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

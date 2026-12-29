@@ -1,0 +1,54 @@
+<section id="joint">
+<h2>Joint density</h2>
+<p>[[$X$ and $Y$ are <b>jointly continuous</b> when there is a density $f_{XY}(x,y)$ with probability equal to the volume above a region. ~~ $X$, $Y$ <b>jointly continuous</b> hain jab ek density $f_{XY}(x,y)$ ho aur probability region ke upar ka volume ho.]]</p>
+<div class="key">$$P((X,Y)\in A)=\iint_A f_{XY}(x,y)\,dx\,dy,\qquad \iint f_{XY}=1$$</div>
+<p>[[For a <b>uniform</b> pair on a region $D$, the density is $1/\text{area}(D)$, so probability is just area divided by area. Always draw the support first: it decides the limits of every integral. ~~ Region $D$ par <b>uniform</b> pair ki density $1/\text{area}(D)$, to probability bas area bata area. Sabse pehle support ki tasveer banao: har integral ki limits wahi tay karta hai.]]</p>
+<div class="ex ana"><h4>[[Comparison: a sand pile ~~ Misaal: ret ka dher]]</h4><p>[[Sand spread over a floor: the height at a point is the density, and the sand above a tile is the probability of that tile. ~~ Farsh par ret: kisi point par oonchai density hai, aur ek tile ke upar ki ret us tile ki probability.]]</p></div>
+<div class="ex"><h4>[[Worked example: a triangle ~~ Example: triangle]]</h4><p>[[$(X,Y)$ is uniform on $x,y\ge0$, $x+y\le3$. The area is 9/2, so $f=2/9$ inside. $P(X\le1,Y\le1)$ is a unit square fully inside, so it equals $2/9$. ~~ $(X,Y)$ uniform, $x,y\ge0$, $x+y\le3$. Area 9/2, to andar $f=2/9$. $P(X\le1,Y\le1)$ poora andar wala unit square hai, to $2/9$.]]</p></div>
+{{Q:volume}}
+{{M:joint}}
+</section>
+<section id="marginal">
+<h2>Marginal densities</h2>
+<p>[[Integrate out the variable you do not want. The limits for $y$ may depend on $x$. ~~ Jo variable nahi chahiye use integrate karke hatao. $y$ ki limits $x$ par depend kar sakti hain.]]</p>
+<div class="key">$$f_X(x)=\int f_{XY}(x,y)\,dy,\qquad f_Y(y)=\int f_{XY}(x,y)\,dx$$</div>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[On the triangle above, for $0\lt x\lt3$ the height $y$ runs from 0 to $3-x$. So $f_X(x)=\frac29(3-x)$. It is not uniform, although the pair is. ~~ Upar wale triangle par $0\lt x\lt3$ ke liye $y$ 0 se $3-x$ tak. To $f_X(x)=\frac29(3-x)$. Pair uniform hai phir bhi ye uniform nahi.]]</p></div>
+{{Q:marg}}
+{{M:marginal}}
+</section>
+<section id="conditional">
+<h2>Conditional densities</h2>
+<p>[[Cut the surface along $X=x$. The slice, rescaled to area 1, is the conditional density of $Y$. ~~ Surface ko $X=x$ par kaato. Us slice ko area 1 tak scale karo: yahi $Y$ ki conditional density hai.]]</p>
+<div class="key">$$f_{Y\mid X=x}(y)=\frac{f_{XY}(x,y)}{f_X(x)},\qquad f_{XY}(x,y)=f_X(x)\,f_{Y\mid x}(y)$$</div>
+<p>[[On the triangle, given $X=x$, $Y$ is uniform on $[0,3-x]$. Note that $P(Y\le y\mid X=x)$ is an integral of this conditional density, even though $P(X=x)=0$. ~~ Triangle par $X=x$ diya ho to $Y$ uniform $[0,3-x]$ par. $P(X=x)=0$ hone par bhi $P(Y\le y\mid X=x)$ isi conditional density ka integral hai.]]</p>
+<div class="demo" id="d-slice"><h4>[[Slice a triangle ~~ Triangle ko kaato]]</h4><p class="hint">[[Uniform on x + y at most 3. Move x and watch the slice. ~~ x + y zyada se zyada 3 par uniform. x khiskao aur slice dekho.]]</p><div class="body"></div></div>
+{{Q:cond}}
+{{M:conditional}}
+</section>
+<section id="independent">
+<h2>Independence</h2>
+<p>[[$X$ and $Y$ are independent when $f_{XY}(x,y)=f_X(x)f_Y(y)$ everywhere. Two checks: the support must be a rectangle (a product set), and the formula must split into a function of $x$ times a function of $y$. A triangle or circle support means dependent. ~~ $X$, $Y$ independent jab har jagah $f_{XY}(x,y)=f_X(x)f_Y(y)$. Do check: support rectangle (product set) ho, aur formula $x$ wale function guna $y$ wale function mein toote. Triangle ya circle support matlab dependent.]]</p>
+<p>[[On the unit square, $f=4xy$ splits into $2x\cdot2y$, so independent. $f=x+y$ does not split, so dependent. ~~ Unit square par $f=4xy=2x\cdot2y$, to independent. $f=x+y$ nahi tootta, to dependent.]]</p>
+{{Q:indep}}
+{{M:independent}}
+</section>
+<section id="data">
+<h2>From data to distributions: histograms</h2>
+<p>[[With data we do not know the density. A <b>histogram</b> counts points in bins; dividing counts by (total times bin width) makes its area 1, so it estimates the density. A <b>2D histogram</b> counts in squares and estimates the joint density. Summing its rows or columns gives the marginal histograms, and one column, rescaled, a conditional one. ~~ Data ho to density pata nahi hoti. <b>Histogram</b> bins mein points ginta hai; ginti ko (total guna bin width) se bhaag do to area 1, yaani density ka andaza. <b>2D histogram</b> squares mein ginta hai aur joint density ka andaza deta hai. Rows ya columns jodne se marginal histogram, aur ek column scale karke conditional.]]</p>
+<p>[[Few points or tiny bins make it ragged; huge bins hide the shape. A scatter plot with a tilted cloud warns that the variables are not independent. ~~ Kam points ya chhote bins se histogram khurdura; bade bins aakaar chhupa dete hain. Tirchha scatter cloud batata hai ki variables independent nahi.]]</p>
+<div class="demo" id="d-cloud"><h4>[[Grow a 2D histogram ~~ 2D histogram badhao]]</h4><p class="hint">[[Add points and switch between independent and linked variables. Darker squares hold more points. ~~ Points jodo aur independent ya linked chuno. Gehre square mein zyada points.]]</p><div class="body"></div></div>
+{{M:data}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[finding the constant in a joint density, probabilities over a region (especially uniform on a triangle or square), then marginal and conditional densities and independence. ~~ joint density ka constant, region ki probability (khaaskar triangle ya square par uniform), phir marginal, conditional aur independence.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

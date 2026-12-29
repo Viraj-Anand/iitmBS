@@ -1,0 +1,12 @@
+module.exports=({group,num,mcq,multiq,mc})=>{
+mc('read','[[A file has 3 lines. What does <code>len(f.readlines())</code> give, after <code>f = open(name)</code>? ~~ File mein 3 lines hain. <code>f = open(name)</code> ke baad <code>len(f.readlines())</code> kya deta hai?]]',[
+ ['3',1,'[[Right. readlines() gives one string per line, so the list has as many items as there are lines. ~~ Sahi. readlines() har line ke liye ek string deta hai, isliye list mein utne hi items hote hain jitni lines.]]'],
+ ['[[The number of words in the file ~~ File mein words ki ginti]]',0,'[[readlines() splits by line, not by word. ~~ readlines() line se todta hai, word se nahi.]]'],
+ ['1',0,'[[The whole file as one string would come from f.read(), not readlines(). ~~ Poori file ek string ke roop mein f.read() se milti, readlines() se nahi.]]'],
+ ['[[It depends on the file size in bytes ~~ Ye file ke size par (bytes mein) nirbhar hai]]',0,'[[readlines() counts lines, not bytes. ~~ readlines() lines ginta hai, bytes nahi.]]']],
+ '[[readlines() splits the file at every line break. ~~ readlines() file ko har line break par todta hai.]]','[[Three lines give a list of three strings. ~~ Teen lines se teen strings ki list milti hai.]]');
+group('[[Reading files ~~ Files padhna]]');
+num('Summing a column from a file','read',[[['3 10','5 20','2 30']],[['1 5','1 5','1 5']],[['4 1','6 2','0 3']]],(lines)=>{const total=lines.reduce((t,l)=>t+ +l.split(' ')[0],0);return{q:`<p>[[A file has these lines: ${JSON.stringify(lines)}. A loop adds up the first number on every line. What is the total? ~~ File mein ye lines hain: ${JSON.stringify(lines)}. Ek loop har line ke pehle number ko jodta hai. Total kya hai?]]</p>`,a:total,w:[[lines.reduce((t,l)=>t+ +l.split(' ')[1],0),'[[That adds the second number on each line, not the first. ~~ Ye har line ke doosre number ko jodta hai, pehle ko nahi.]]']],h:'[[Take the first number on each line and add them. ~~ Har line ka pehla number lo aur jodo.]]',s:`<p>${lines.map(l=>l.split(' ')[0]).join(' + ')} = ${total}.</p>`}});
+group('[[Applications ~~ Applications]]');
+multiq('Caesar cipher','apps','[[Shifting every letter by 3 is a Caesar cipher. What does "cat" become? ~~ Har letter ko 3 se shift karna ek Caesar cipher hai. "cat" kya ban jaata hai?]]',[['"fdw"',1],['"bzs"',0],['"zxq"',0],['"dbu"',0]],'[[Shift each letter forward by 3: c to f, a to d, t to w. ~~ Har letter ko 3 aage shift karo: c se f, a se d, t se w.]]','[[c -> f, a -> d, t -> w, giving "fdw". ~~ c -> f, a -> d, t -> w, isse "fdw" banta hai.]]');
+};

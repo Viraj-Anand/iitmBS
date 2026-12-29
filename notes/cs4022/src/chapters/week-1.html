@@ -1,0 +1,33 @@
+<!-- Own text and examples. -->
+<section id="role">
+<h2>[[What an operating system does ~~ Operating system kya karta hai]]</h2>
+<p>[[An <b>operating system</b> sits between your programs and the hardware. It shares one CPU, one memory and one set of disks among many programs, and it stops one program from reading another's memory or files without permission. Every program talks to it through <b>system calls</b>, never straight to the hardware. ~~ <b>Operating system</b> tumhare programs aur hardware ke beech mein baithta hai. Ek hi CPU, memory aur disk ko kai programs mein baantata hai, aur ek program ko doosre ki memory ya files bina ijazat padhne se rokta hai. Har program isse <b>system calls</b> se baat karta hai, seedhe hardware se nahi.]]</p>
+<p>[[To do this safely, the CPU has two modes. In <b>user mode</b> a program can only touch its own memory and run ordinary instructions. In <b>kernel mode</b> the OS can touch any memory and run privileged instructions, such as changing the page table or talking to a disk controller. A system call is the only door between the two: it switches the CPU to kernel mode, runs trusted code, and switches back. ~~ Ye surakshit tareeke se karne ke liye, CPU ke do modes hote hain. <b>User mode</b> mein program sirf apni memory chhoo sakta hai. <b>Kernel mode</b> mein OS kisi bhi memory ko chhoo sakta hai aur privileged instructions chala sakta hai, jaise page table badalna ya disk controller se baat karna. System call hi ek darwaza hai: CPU ko kernel mode mein le jaata hai, trusted code chalata hai, aur wapas le aata hai.]]</p>
+<div class="ex ana"><h4>[[A building's reception desk ~~ Building ka reception desk]]</h4><p>[[You cannot walk into every office yourself. You ask the desk, and it is trusted to open the right door. The OS is that desk for your programs: it is the only one allowed to touch the real hardware. ~~ Tum khud har office mein nahi ja sakte. Tum desk se poochte ho, aur wahi sahi darwaza kholta hai. OS tumhare programs ke liye wahi desk hai: sirf wahi asli hardware ko chhoo sakta hai.]]</p></div>
+{{Q:role}}
+{{M:role}}
+</section>
+
+<section id="struct">
+<h2>[[Monolithic and microkernels ~~ Monolithic aur microkernels]]</h2>
+<p>[[A <b>monolithic kernel</b> keeps the scheduler, file system, device drivers and networking all in one piece of kernel code. One module calls another by an ordinary procedure call, which is fast, but a bug in one driver can crash the whole kernel. Linux and xv6, the OS this course studies, are built this way. ~~ <b>Monolithic kernel</b> scheduler, file system, device drivers aur networking sabko ek hi kernel code mein rakhta hai. Ek module doosre ko seedhe procedure call se bulata hai, jo tez hai, par ek driver ki bug poore kernel ko crash kar sakti hai. Linux aur xv6, jo is course mein padhte hain, aise hi bane hain.]]</p>
+<p>[[A <b>microkernel</b> keeps only the bare minimum in kernel mode, usually messaging, basic scheduling and memory protection. File systems and drivers run as ordinary user-mode processes, called servers, and talk to each other and to the kernel by sending messages. This costs some speed, since every call now crosses a protection boundary, but a crashed server can often be restarted without taking the whole system down. ~~ <b>Microkernel</b> kernel mode mein bas zaroori cheezein rakhta hai, jaise messaging, basic scheduling aur memory protection. File systems aur drivers aam user-mode processes ki tarah chalte hain, jinhe server kehte hain, aur messages bhejkar baat karte hain. Isse thodi speed jaati hai, kyunki har call ab ek protection boundary paar karti hai, par crash hua server poore system ko giraye bina restart ho sakta hai.]]</p>
+<div class="demo" id="d-kernel"><h4>[[Sort the design choice ~~ Design choice ko chhaanto]]</h4><p class="hint">[[Is this a sign of a monolithic kernel or a microkernel? ~~ Ye monolithic kernel ka nishaan hai ya microkernel ka?]]</p><div class="body"></div></div>
+{{Q:struct}}
+{{M:struct}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[whether a given statement about monolithic kernels is true, and telling monolithic and microkernel designs apart. ~~ monolithic kernel ke baare mein diya statement sahi hai ya nahi, aur monolithic aur microkernel design mein farak batana.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

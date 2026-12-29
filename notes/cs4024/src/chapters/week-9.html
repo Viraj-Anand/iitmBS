@@ -1,0 +1,32 @@
+<!-- Own text and examples. -->
+<section id="cwnd">
+<h2>[[Slow start and congestion avoidance ~~ Slow start aur congestion avoidance]]</h2>
+<p>[[TCP controls how much data it can have in flight with a <b>congestion window</b> (cwnd), on top of whatever the receiver's advertised window already allows. A new connection starts cautiously, with cwnd at just 1 MSS (maximum segment size), and enters <b>slow start</b>: cwnd <b>doubles</b> every round trip, growing fast, until it reaches a threshold called <b>ssthresh</b>. Past that point it switches to <b>congestion avoidance</b>, growing by only about 1 MSS per round trip, a much gentler, additive increase. ~~ TCP ek <b>congestion window</b> (cwnd) se control karta hai ki kitna data in flight ho sakta hai, receiver ke advertised window ke upar. Nayi connection saavdhaani se shuru hoti hai, cwnd sirf 1 MSS (maximum segment size) se, aur <b>slow start</b> mein jaati hai: cwnd har round trip mein <b>double</b> hota hai, tez badhta hua, jab tak ek threshold <b>ssthresh</b> tak na pahunche. Uske baad ye <b>congestion avoidance</b> mein badal jaata hai, sirf 1 MSS har round trip, bahut dheeme, additive increase.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua sawaal]]</h4><p>[[With ssthresh at 32 MSS, cwnd goes 1, 2, 4, 8, 16, 32 (doubling, slow start), then 33, 34, 35... (adding 1, congestion avoidance) once it reaches 32. ~~ ssthresh 32 MSS par ho, to cwnd 1, 2, 4, 8, 16, 32 jaata hai (double hote hue, slow start), phir 33, 34, 35... (1 jodte hue, congestion avoidance) jab 32 tak pahunch jaaye.]]</p></div>
+<div class="demo" id="d-cwnd"><h4>[[Grow the window ~~ Window badhao]]</h4><p class="hint">[[Step through round trips and watch cwnd grow, then slow down at ssthresh. ~~ Round trips se guzro aur cwnd badhte dekho, phir ssthresh par dheema hote.]]</p><div class="body"></div></div>
+{{Q:cwnd}}
+{{M:cwnd}}
+</section>
+
+<section id="reno">
+<h2>[[What a loss does: AIMD ~~ Loss ka asar: AIMD]]</h2>
+<p>[[TCP's overall growth pattern is called <b>AIMD</b>: additive increase (add a little every round trip, as long as things go well) and multiplicative decrease (cut hard the moment there is a loss). <b>TCP Reno</b> treats a loss detected by three duplicate ACKs (a sign the network is merely congested, since later packets are still getting through) more gently than a timeout (a sign something is badly wrong): on three duplicate ACKs, it sets $\text{ssthresh}=\text{cwnd}/2$ and drops cwnd straight to that same new ssthresh, resuming congestion avoidance from there; on a timeout, it drops all the way back to cwnd = 1 MSS and restarts slow start from scratch. ~~ TCP ke overall growth pattern ko <b>AIMD</b> kehte hain: additive increase (sab theek chale to har round trip thoda jodo) aur multiplicative decrease (loss hote hi zor se kaato). <b>TCP Reno</b> teen duplicate ACKs se pata chale loss ko (sanket ki network bas congested hai, kyunki baad ke packets abhi bhi pahunch rahe hain) ek timeout (sanket ki kuch bura hua hai) se zyada narmi se leta hai: teen duplicate ACKs par, ye $\text{ssthresh}=\text{cwnd}/2$ set karta hai aur cwnd ko seedha usi naye ssthresh tak gira deta hai, wahin se congestion avoidance phir shuru; timeout par, ye seedha cwnd = 1 MSS tak gir jaata hai aur slow start se dobara shuru karta hai.]]</p>
+<div class="demo" id="d-reno"><h4>[[Lose a packet ~~ Packet kho do]]</h4><p class="hint">[[See what three duplicate ACKs do to cwnd and ssthresh, compared to a timeout. ~~ Teen duplicate ACKs cwnd aur ssthresh ka kya karte hain, timeout se compare karke dekho.]]</p><div class="body"></div></div>
+{{Q:reno}}
+{{M:reno}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[tracking cwnd through slow start into congestion avoidance, and computing the new cwnd and ssthresh right after three duplicate ACKs. ~~ cwnd ko slow start se congestion avoidance tak track karna, aur teen duplicate ACKs ke turant baad naya cwnd aur ssthresh nikalna.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

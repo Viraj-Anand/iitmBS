@@ -1,0 +1,31 @@
+<!-- Own text and examples. -->
+<section id="saw">
+<h2>[[Stop-and-wait ~~ Stop-and-wait]]</h2>
+<p>[[The simplest reliable protocol sends one frame, then waits for its acknowledgement before sending the next; if the ACK does not arrive in time, it resends the same frame. This is easy to get right, but wastes the link: while the sender waits for an ACK to travel back, the link sits idle. Its <b>utilisation</b> is the fraction of time actually spent sending useful bits: $U=\dfrac{T_{trans}}{T_{trans}+2T_{prop}}$, which becomes tiny whenever the round-trip time is large compared to how long one frame takes to send. ~~ Sabse simple reliable protocol ek frame bhejta hai, phir uski acknowledgement ka intezaar karta hai agla bhejne se pehle; agar ACK waqt par na aaye, wahi frame dobara bhejta hai. Ise sahi karna aasaan hai, par link barbaad hoti hai: jab tak sender ACK wapas aane ka intezaar karta hai, link khaali baithi rehti hai. Iski <b>utilisation</b> wo hissa hai jo sach mein useful bits bhejne mein lagta hai: $U=\dfrac{T_{trans}}{T_{trans}+2T_{prop}}$, jo chhota ho jaata hai jab round-trip time ek frame bhejne ke waqt se bahut zyada ho.]]</p>
+<div class="demo" id="d-saw"><h4>[[Watch the utilisation ~~ Utilisation dekho]]</h4><p class="hint">[[Change the frame size and the RTT and see how little of the link is actually used. ~~ Frame size aur RTT badlo aur dekho link ka kitna kam hissa sach mein use hota hai.]]</p><div class="body"></div></div>
+{{Q:saw}}
+{{M:saw}}
+</section>
+
+<section id="window">
+<h2>[[Sliding windows and selective repeat ~~ Sliding windows aur selective repeat]]</h2>
+<p>[[Instead of waiting for each ACK, a sender can keep up to $W$ unacknowledged frames "in flight" at once, a <b>sliding window</b>. To keep the link completely busy, the window needs to be at least as large as the <b>bandwidth-delay product</b>: enough frames to fill the round trip while the first ACK is still on its way back. ~~ Har ACK ka intezaar karne ki jagah, sender ek saath $W$ tak unacknowledged frames "in flight" rakh sakta hai, ek <b>sliding window</b>. Link ko poori tarah busy rakhne ke liye, window kam se kam <b>bandwidth-delay product</b> jitni honi chahiye: itne frames ki round trip bhar jaaye jab tak pehli ACK wapas aa rahi ho.]]</p>
+<p>[[In <b>Selective Repeat</b>, each frame is acknowledged individually, so if one frame in the middle of a window is lost, only that one frame needs to be resent, not the ones after it that already arrived safely. This is more efficient than Go-Back-N, which resends everything from the lost frame onward, at the cost of the receiver needing to buffer out-of-order frames. ~~ <b>Selective Repeat</b> mein, har frame alag se acknowledge hota hai, isliye agar window ke beech ka ek frame kho jaaye, to sirf wahi ek frame dobara bhejna padta hai, baad wale nahi jo pehle hi theek se pahunch chuke. Ye Go-Back-N se zyada efficient hai, jo lost frame ke baad sab kuch dobara bhejta hai, is keemat par ki receiver ko out-of-order frames buffer karne padte hain.]]</p>
+<div class="demo" id="d-srep"><h4>[[Lose a packet ~~ Packet kho do]]</h4><p class="hint">[[Pick a packet in the window to lose and see what Selective Repeat resends. ~~ Window mein ek packet chuno jo kho jaaye aur dekho Selective Repeat kya dobara bhejta hai.]]</p><div class="body"></div></div>
+{{M:window}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[computing stop-and-wait utilisation or maximum throughput, and how many packets Selective Repeat must resend after one loss. ~~ stop-and-wait utilisation ya maximum throughput nikalna, aur ek packet kho jaane ke baad Selective Repeat kitne packets dobara bhejta hai.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

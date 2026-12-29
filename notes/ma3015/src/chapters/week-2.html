@@ -1,0 +1,30 @@
+<section id="fundamentals">
+<h2>Fundamentals of linear models</h2>
+<p>[[A linear model $y=X\beta+\epsilon$ assumes the response is a linear combination of the parameters (not necessarily of x itself) plus random error. Least squares chooses $\hat\beta$ to minimise $\|y-X\beta\|^2$, giving $\hat\beta=(X^TX)^{-1}X^Ty$ when X has full column rank. ~~ Linear model $y=X\beta+\epsilon$ maanta ki response parameters ka ek linear combination (x ka zaroori nahi) plus random error. Least squares $\hat\beta$ chunta $\|y-X\beta\|^2$ kam karne ko, $\hat\beta=(X^TX)^{-1}X^Ty$ deta jab X ka full column rank ho.]]</p>
+<div class="demo" id="d-lsq"><h4>[[Fit by least squares ~~ Least squares se fit karo]]</h4><div class="body"></div></div>
+{{M:fundamentals}}
+{{Q:fundamentals}}
+</section>
+
+<section id="estim">
+<h2>Estimable linear functions</h2>
+<p>[[A linear function $c^T\beta$ is estimable if some linear combination of the observations $a^Ty$ has expected value exactly $c^T\beta$ for every $\beta$; equivalently, $c^T\beta$ is estimable iff c lies in the row space of X. When X is full column rank, every linear combination of $\beta$ is estimable; with a less than full rank X (common with categorical coding), some combinations, like a single factor level's mean alone, may not be, while a well-chosen contrast between levels often still is. ~~ Linear function $c^T\beta$ estimable agar observations ka koi linear combination $a^Ty$ har $\beta$ ke liye expected value theek $c^T\beta$ de; yaani $c^T\beta$ estimable tabhi jab c, X ke row space mein ho. X full column rank ho to $\beta$ ka har linear combination estimable; less than full rank X ke saath (categorical coding mein aam), kuch combinations, jaise ek factor level ka akela mean, estimable nahi ho sakta, par levels ke beech theek se chuna contrast aksar phir bhi estimable.]]</p>
+<div class="demo" id="d-estim"><h4>[[Is a linear function estimable? ~~ Linear function estimable hai?]]</h4><div class="body"></div></div>
+{{M:estim}}
+{{Q:estim}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[By syllabus, not past questions ~~ Syllabus se, past questions se nahi]]:</b> [[fitting by least squares, and checking whether a given linear combination of parameters is estimable ~~ least squares se fit karna, aur diya gaya parameters ka combination estimable hai ya nahi jaanchna]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

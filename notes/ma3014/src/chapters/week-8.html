@@ -1,0 +1,38 @@
+<section id="newton">
+<h2>Newton-Raphson</h2>
+<div class="key">$$x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}\qquad\text{(root finding)}\qquad\theta_{n+1}=\theta_n-\frac{\ell'(\theta_n)}{\ell''(\theta_n)}\qquad\text{(maximising }\ell\text{)}$$</div>
+<p>[[To maximise a log-likelihood, apply Newton-Raphson to find a root of $\ell'(\theta)=0$. Each step fits a quadratic (via the Taylor approximation) to $\ell$ at the current guess and jumps to the maximum of that quadratic. Convergence is fast (quadratic) near the true maximum when it starts close enough, but can fail to converge, oscillate, or head the wrong way if the starting point is poor or $\ell''$ is near zero. In several dimensions, the derivative becomes the gradient and the second derivative becomes the Hessian matrix. ~~ Log-likelihood maximise karne ko, Newton-Raphson $\ell'(\theta)=0$ ka root dhoondne ke liye lagao. Har step abhi ke guess par $\ell$ ka quadratic (Taylor approximation se) fit karta aur uske maximum tak kood jaata. Sahi maximum ke kareeb shuru karne par convergence tez (quadratic) hota, par shuruaat kharab ho ya $\ell''$ zero ke kareeb ho to converge na ho, oscillate kare, ya galat disha ja sakta. Kayi dimensions mein, derivative gradient banta aur doosra derivative Hessian matrix.]]</p>
+<div class="demo" id="d-newton"><h4>[[Where does Newton-Raphson land? ~~ Newton-Raphson kahan pahunchta?]]</h4><div class="body"></div></div>
+{{M:newton}}
+{{Q:newton}}
+</section>
+
+<section id="logistic">
+<h2>Logistic regression via MLE</h2>
+<p>[[Logistic regression models $P(Y=1|x)=\frac{1}{1+e^{-(\beta_0+\beta_1x)}}$. There is no closed-form MLE as in linear regression; $\hat\beta$ is found by maximising the log-likelihood numerically, typically with Newton-Raphson (often called iteratively reweighted least squares in this context), starting from an initial guess and iterating until the change in $\beta$ is small. ~~ Logistic regression $P(Y=1|x)=\frac{1}{1+e^{-(\beta_0+\beta_1x)}}$ model karta. Linear regression jaisa koi closed-form MLE nahi; $\hat\beta$ log-likelihood ko numerically maximise karke milta, aam taur par Newton-Raphson se (isi context mein iteratively reweighted least squares kehte), shuruaati guess se, $\beta$ ka badlaav chhota hone tak iterate karte.]]</p>
+{{M:logistic}}
+{{Q:logistic}}
+</section>
+
+<section id="converge">
+<h2>When Newton-Raphson fails to converge</h2>
+<p>[[Watch for: a starting point far from the maximum, where the quadratic approximation is poor; a nearly flat likelihood ($\ell''$ close to 0), which makes the step size huge; or a likelihood with multiple peaks, where Newton-Raphson can converge to a local rather than the global maximum. In practice, step-size checks, multiple starting points, or switching to a slower but more robust method (like gradient ascent) address these. ~~ Dhyaan do: maximum se door shuruaati point, jahan quadratic approximation kharab; lagbhag chapti likelihood ($\ell''$ zero ke kareeb), jo step size bahut bada banati; ya kayi peaks wali likelihood, jahan Newton-Raphson global ki jagah local maximum tak pahunch sakta. Practice mein, step-size checks, kayi shuruaati points, ya dheema par zyaada robust tareeka (jaise gradient ascent) in samasyaon ko theek karta.]]</p>
+<div class="demo" id="d-converge"><h4>[[When Newton-Raphson fails ~~ Newton-Raphson kab fail hota]]</h4><div class="body"></div></div>
+{{M:converge}}
+{{Q:converge}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[tracing one or two steps of Newton-Raphson, knowing there is no closed form for logistic regression MLE, and recognising why Newton-Raphson can fail to converge ~~ Newton-Raphson ke ek-do kadam chalna, logistic regression MLE ka koi closed form nahi jaanna, aur Newton-Raphson kyun fail ho sakta pehchaanna]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

@@ -1,0 +1,25 @@
+<!-- Own text and examples. -->
+<section id="delay">
+<h2>[[Four delays, added together ~~ Chaar delays, jude hue]]</h2>
+<p>[[A packet's total delay across one link is the sum of four pieces. <b>Transmission delay</b> is the time to push every bit of the packet onto the link: $T_{trans}=\dfrac{\text{packet size}}{\text{link rate}}$. <b>Propagation delay</b> is the time for a bit to physically travel the link's length at the signal's speed: $T_{prop}=\dfrac{\text{distance}}{\text{propagation speed}}$. <b>Queueing delay</b> is the time a packet waits in a router's buffer behind others, which can range from zero (an empty queue) up to however full the queue gets. <b>Processing delay</b>, usually the smallest, is the time a router takes to read a header and decide where to send the packet. ~~ Ek link ke paar packet ka total delay chaar hisson ka jod hai. <b>Transmission delay</b> packet ke har bit ko link par dhakelne ka waqt hai: $T_{trans}=\dfrac{\text{packet size}}{\text{link rate}}$. <b>Propagation delay</b> ek bit ke link ki lambai signal ki speed se taye karne ka waqt hai: $T_{prop}=\dfrac{\text{distance}}{\text{propagation speed}}$. <b>Queueing delay</b> packet ka router ke buffer mein doosron ke peeche intezaar karne ka waqt hai, jo zero (khaali queue) se lekar queue kitni bhari hai tak ho sakta hai. <b>Processing delay</b>, aksar sabse chhota, router ka header padhkar faisla lene ka waqt hai.]]</p>
+<p>[[<b>Round-trip time</b> (RTT) is, roughly, twice the one-way propagation and transmission delay: a request travels one way and a reply travels back. Many questions simplify by ignoring queueing and processing delay and asking only about propagation and transmission. ~~ <b>Round-trip time</b> (RTT), taqreeban, one-way propagation aur transmission delay ka double hai: request ek taraf jaata hai aur jawab wapas aata hai. Kai sawaal queueing aur processing delay ko chhod kar sirf propagation aur transmission ke baare mein poochte hain.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua sawaal]]</h4><p>[[A host in Mumbai sends a packet 1500 km to Delhi, at a signal speed of $2\times10^8$ m/s. Propagation delay $=\dfrac{1500000}{2\times10^8}=7.5$ ms. If the one-way latency (propagation plus transmission) is 15 ms, RTT, ignoring queueing, is about $2\times15=30$ ms. ~~ Mumbai ka ek host Delhi ko 1500 km door packet bhejta hai, signal speed $2\times10^8$ m/s par. Propagation delay $=\dfrac{1500000}{2\times10^8}=7.5$ ms. Agar one-way latency (propagation plus transmission) 15 ms hai, to RTT, queueing chhod kar, taqreeban $2\times15=30$ ms hai.]]</p></div>
+<div class="demo" id="d-delay"><h4>[[Add up the delays ~~ Delays jodo]]</h4><p class="hint">[[Change the distance, rate and packet size and watch each delay change. ~~ Distance, rate aur packet size badlo aur har delay badalte dekho.]]</p><div class="body"></div></div>
+{{Q:delay}}
+{{M:delay}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[computing propagation delay from a distance and a signal speed, transmission delay from a packet size and a link rate, and RTT from one-way latency. ~~ distance aur signal speed se propagation delay, packet size aur link rate se transmission delay, aur one-way latency se RTT nikalna.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

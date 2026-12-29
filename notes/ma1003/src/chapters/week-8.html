@@ -1,0 +1,32 @@
+<section id="ortho">
+<h2>Orthogonality and orthogonal transformations</h2>
+<p>[[A set of vectors is orthogonal if every pair has inner product zero, and orthonormal if, in addition, every vector has length 1. Orthonormal sets are especially convenient: coordinates with respect to them are found by simple dot products, with no system to solve. ~~ Vectors ka set orthogonal hota hai agar har pair ka inner product zero ho, aur orthonormal hota hai agar, uske alawa, har vector ki length 1 ho. Orthonormal sets kaafi convenient hote hain: unke saapeksh coordinates seedhe dot products se mil jaate hain, koi system solve karne ki zaroorat nahi.]]</p>
+<p>[[An orthogonal transformation (such as a rotation or reflection) preserves lengths and angles; its matrix Q satisfies $Q^TQ=I$, so the columns of Q form an orthonormal set. ~~ Orthogonal transformation (jaise rotation ya reflection) lengths aur angles preserve karta hai; iska matrix Q $Q^TQ=I$ maanta hai, isliye Q ke columns ek orthonormal set banate hain.]]</p>
+{{M:ortho}}
+</section>
+<section id="proj">
+<h2>Projection onto a vector or subspace</h2>
+<p>[[The projection of v onto a nonzero vector u is $\operatorname{proj}_u(v)=\dfrac{u\cdot v}{u\cdot u}u$, the closest point to v lying along the direction of u. The leftover piece $v-\operatorname{proj}_u(v)$ is orthogonal to u. ~~ v ka u (nonzero vector) par projection $\operatorname{proj}_u(v)=\dfrac{u\cdot v}{u\cdot u}u$ hai, v ke sabse kareeb wala point jo u ki direction mein hai. Bacha hua hissa $v-\operatorname{proj}_u(v)$, u ke orthogonal hota hai.]]</p>
+<p>[[Projecting onto a subspace with an orthogonal basis just means adding up the projections onto each basis vector one at a time. ~~ Orthogonal basis wale subspace par project karna matlab hai har basis vector par projection ek ek karke jod dena.]]</p>
+{{Q:proj}}
+{{M:proj}}
+</section>
+<section id="gs">
+<h2>The Gram-Schmidt process</h2>
+<p>[[The Gram-Schmidt process turns any basis $v_1,\dots,v_n$ into an orthogonal one. Keep $u_1=v_1$, then for each next vector subtract off its projection onto all the earlier u's: $u_k=v_k-\sum_{i\lt k}\operatorname{proj}_{u_i}(v_k)$. Dividing each $u_i$ by its own length then gives an orthonormal basis. ~~ Gram-Schmidt process kisi bhi basis $v_1,\dots,v_n$ ko orthogonal basis mein badal deta hai. $u_1=v_1$ rakho, phir har agle vector mein se uska projection sabhi pehle wale u's par ghata do: $u_k=v_k-\sum_{i\lt k}\operatorname{proj}_{u_i}(v_k)$. Har $u_i$ ko uski length se divide karne par orthonormal basis mil jaata hai.]]</p>
+<div class="demo" id="d-gs"><h4>[[Gram-Schmidt, step by step ~~ Gram-Schmidt step by step]]</h4><p class="hint">[[Change the two starting vectors and watch Gram-Schmidt build an orthogonal pair from them. ~~ Do shuruaati vectors badlo aur dekho Gram-Schmidt unse ek orthogonal pair kaise banata hai.]]</p><div class="body"></div></div>
+{{M:gs}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[computing a projection onto a vector, and running the Gram-Schmidt process on two or three vectors. ~~ ek vector par projection nikaalna, aur Gram-Schmidt process do ya teen vectors par chalaana.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

@@ -1,0 +1,32 @@
+<section id="spaces">
+<h2>Vector spaces</h2>
+<p>[[A vector space is a set of vectors that is closed under addition and scalar multiplication: adding two of its vectors, or scaling one, always gives another vector still inside the set. $\mathbb R^n$ is the main example, but a subspace, such as a plane through the origin inside $\mathbb R^3$, is also a vector space in its own right. ~~ Vector space vectors ka aisa set hai jo addition aur scalar multiplication ke neeche closed hai: do vectors jodo ya ek ko scale karo, jawab hamesha usi set ke andar rehta hai. $\mathbb R^n$ sabse bada example hai, par subspace bhi, jaise $\mathbb R^3$ ke andar origin se guzarta plane, khud ek vector space hai.]]</p>
+<p>[[Every subspace must contain the zero vector, since scaling any vector by 0 lands on it; checking this is a quick first test for whether a set is a subspace. ~~ Har subspace mein zero vector hona chahiye, kyunki kisi bhi vector ko 0 se scale karne par wahi milta hai; ye check karna jaldi se batata hai ki set subspace hai ya nahi.]]</p>
+{{Q:spaces}}
+{{M:spaces}}
+</section>
+<section id="span">
+<h2>Linear combinations and span</h2>
+<p>[[A linear combination of vectors $v_1,\dots,v_k$ is any sum $c_1v_1+\dots+c_kv_k$ for scalars $c_i$. The span of these vectors is the set of every linear combination that can be made from them: the smallest vector space that contains them all. ~~ Vectors $v_1,\dots,v_k$ ka linear combination koi bhi jod $c_1v_1+\dots+c_kv_k$ hai, scalars $c_i$ ke saath. In vectors ka span har linear combination ka set hai jo inse ban sakta hai: sabse chhota vector space jo in sabko shaamil kare.]]</p>
+{{M:span}}
+</section>
+<section id="indep">
+<h2>Linear dependence and independence</h2>
+<p>[[Vectors $v_1,\dots,v_k$ are linearly dependent if some combination $c_1v_1+\dots+c_kv_k=0$ has a solution other than all $c_i=0$; otherwise they are linearly independent. Dependence means at least one vector in the set is a combination of the others and adds no new direction. ~~ Vectors $v_1,\dots,v_k$ linearly dependent hain agar $c_1v_1+\dots+c_kv_k=0$ ka koi solution ho jisme saare $c_i=0$ na hon; nahi to wo linearly independent hain. Dependence ka matlab hai ki set mein kam se kam ek vector baakiyon ka combination hai aur koi nayi direction nahi laata.]]</p>
+<p>[[In practice, stack the vectors as rows (or columns) of a matrix and row reduce. If every row survives with a pivot, the vectors are independent; a row that reduces to all zeros signals dependence. ~~ Practice mein, vectors ko matrix ki rows (ya columns) banao aur row reduce karo. Agar har row ka pivot bach jaaye, to vectors independent hain; jo row sab zero ban jaaye wo dependence batati hai.]]</p>
+<div class="demo" id="d-indep"><h4>[[Test linear independence ~~ Linear independence test karo]]</h4><p class="hint">[[Change the vectors and watch whether row reduction leaves a zero row. ~~ Vectors badlo aur dekho row reduction mein koi zero row bachti hai kya.]]</p><div class="body"></div></div>
+{{M:indep}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[deciding whether a vector space axiom holds for a given subspace, and testing a set of vectors for linear independence. ~~ diye gaye subspace ke liye vector space axiom check karna, aur vectors ke set ko linear independence ke liye test karna.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

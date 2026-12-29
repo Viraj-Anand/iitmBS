@@ -1,0 +1,30 @@
+<section id="em">
+<h2>The EM algorithm</h2>
+<p>[[EM (Expectation-Maximisation) maximises a likelihood when some data is missing or latent (unobserved), such as not knowing which mixture component generated each point. The E-step computes the expected value of the complete-data log-likelihood given the current parameter guess and the observed data (effectively, soft-assigning each point a probability of belonging to each latent class). The M-step then maximises that expectation over the parameters, as if the latent values were known. The two steps alternate, and the observed-data likelihood never decreases. ~~ EM (Expectation-Maximisation) likelihood maximise karta jab kuch data missing ya latent (bina dekha) ho, jaise kisi point ko kaunsa mixture component banaaya pata na ho. E-step abhi ke parameter guess aur observed data ko dekh kar complete-data log-likelihood ka expected value nikaalta (asal mein, har point ko har latent class mein hone ki ek soft probability deta). M-step phir us expectation ko parameters par maximise karta, jaise latent values jaani-maani hon. Dono steps baari-baari chalte, observed-data likelihood kabhi kam nahi hota.]]</p>
+<div class="demo" id="d-em"><h4>[[How does EM fill in the missing part? ~~ EM chhooti hui cheez kaise bharta?]]</h4><div class="body"></div></div>
+{{M:em}}
+{{Q:em}}
+</section>
+
+<section id="mixtures">
+<h2>Gaussian mixtures, clustering, and missing data</h2>
+<p>[[A Gaussian mixture model assumes data comes from k Gaussian components with unknown means, variances, and mixing weights; EM is the standard way to fit it, with the E-step giving each point's "responsibility" (probability) for each cluster, and the M-step updating each cluster's mean, variance, and weight as a responsibility-weighted average. The same framework handles missing or censored data generally: treat the missing values as latent, fill in their expected contribution in the E-step, then maximise in the M-step. ~~ Gaussian mixture model maanta ki data k Gaussian components se, anjaane means, variances, mixing weights ke saath; EM ise fit karne ka standard tareeka, E-step har point ko har cluster ke liye "responsibility" (probability) deta, M-step har cluster ka mean, variance, weight responsibility-weighted average se update karta. Yahi framework missing ya censored data ko aam taur par sambhaalta: missing values ko latent maano, unka expected yogdaan E-step mein bharo, phir M-step mein maximise karo.]]</p>
+<div class="demo" id="d-cluster"><h4>[[Assign points to a cluster ~~ Points ko cluster mein daalo]]</h4><div class="body"></div></div>
+{{M:mixtures}}
+{{Q:mixtures}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[describing what the E-step and M-step each do, computing a cluster responsibility, and explaining why the likelihood never decreases across EM iterations ~~ E-step aur M-step kya karte batana, cluster responsibility nikaalna, aur EM iterations mein likelihood kyun kabhi kam nahi hota samjhana]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

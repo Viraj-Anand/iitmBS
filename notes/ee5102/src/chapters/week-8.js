@@ -1,0 +1,7 @@
+(()=>{const box=body('d-domino'),out=el('div'),m=say(),ctl=el('div');let clk=0,inputs=1;
+const draw=()=>{const out_val=clk===0?1:(inputs?0:1);out.replaceChildren(table([L('Clock','Clock'),L('Pull-down conducts','Pull-down conducts'),L('Dynamic output','Dynamic output')],[[clk,clk===1?inputs:'-',out_val]]));
+  m.textContent=clk===0?L('Precharge: clock low, output pulled high for free.','Precharge: clock low, output free mein high.'):L('Evaluate: clock high, output falls only if the pull-down conducts.','Evaluate: clock high, output tabhi girta jab pull-down conduct kare.')};
+onLang(()=>{ctl.replaceChildren(btn(L('Toggle clock','Clock toggle karo'),()=>{clk=1-clk;draw()}),choice(L('Pull-down inputs','Pull-down inputs'),[[L('Conducting','Conducting'),1],[L('Not conducting','Not conducting'),0]],inputs,x=>{inputs=x;draw()}));draw()});
+box.append(ctl,out,m)})();
+calc('d-share',[['cout','Output node cap (fF)','Output node cap (fF)',10,50,5,30],['cint','Internal node cap (fF)','Internal node cap (fF)',1,20,1,6]],v=>{const drop=1.8*v.cint/(v.cout+v.cint);
+  return{rows:[[['Voltage drop from sharing (V)','Voltage drop from sharing (V)'],f2(drop,3)]],say:[drop>0.3?'A large internal node can drop the output enough to look like a false low.':'A small internal node barely dents the precharged output.',drop>0.3?'Bada internal node output ko kaafi gira sakta, jaise false low.':'Chhota internal node precharged output ko mushkil se chhuta hai.']}});

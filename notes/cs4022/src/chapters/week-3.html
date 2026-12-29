@@ -1,0 +1,46 @@
+<!-- Own text and examples. -->
+<section id="mmap">
+<h2>[[Memory-mapped devices ~~ Memory-mapped devices]]</h2>
+<p>[[Besides RAM, a RISC-V machine gives some physical addresses to devices instead: a UART for the console, an interrupt controller, a timer, a disk controller. Reading or writing one of these addresses does not touch memory at all, it talks to the device. Each device is given a <b>base address</b> and a <b>size</b>, so it occupies every address from the base up to base + size − 1. ~~ RAM ke alawa, RISC-V machine kuch physical addresses devices ko bhi deti hai: console ka UART, interrupt controller, timer, disk controller. In addresses ko padhna ya likhna memory ko chhoota hi nahi, device se baat karta hai. Har device ko ek <b>base address</b> aur ek <b>size</b> milta hai, isliye wo base se base + size − 1 tak har address par baitha hai.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua sawaal]]</h4><p>[[A device's memory map starts at offset 0x20000000 and has a size of 128 bytes. Its last address is $\text{0x20000000} + 128 - 1 = \text{0x2000007F}$. Always subtract 1: the base address itself is already the first byte. ~~ Ek device ka memory map 0x20000000 se shuru hota hai aur size 128 bytes hai. Iska aakhri address $\text{0x20000000} + 128 - 1 = \text{0x2000007F}$ hai. Hamesha 1 ghatao: base address khud pehla byte hai.]]</p></div>
+<div class="demo" id="d-mmap"><h4>[[Find the address range ~~ Address range dhoondo]]</h4><p class="hint">[[Pick a base and a size and read off the last address. ~~ Base aur size chuno aur aakhri address padho.]]</p><div class="body"></div></div>
+{{M:mmap}}
+</section>
+
+<section id="pcb">
+<h2>[[The process control block ~~ Process control block]]</h2>
+<p>[[The kernel keeps one <b>process control block</b> (PCB) per process: its process id, its state, its saved registers, its page table, and more. In xv6 this is the <code>struct proc</code>. Without a PCB the kernel could not pause a process and later resume it exactly where it left off. ~~ Kernel har process ke liye ek <b>process control block</b> (PCB) rakhta hai: uski process id, state, saved registers, page table, aur aur bhi kuch. xv6 mein ye <code>struct proc</code> hai. PCB ke bina kernel ek process ko roka nahi ja sakta aur baad mein waheen se phir shuru nahi kar sakta.]]</p>
+{{M:pcb}}
+</section>
+
+<section id="state">
+<h2>[[Process states ~~ Process states]]</h2>
+<p>[[A process moves between a few states: <b>running</b> (on the CPU right now), <b>ready</b> (waiting only for its turn on the CPU), <b>sleeping</b>/waiting (blocked on I/O or an event) and <b>zombie</b> (finished, waiting for its parent to notice). Only one process per core can be running; everyone else is ready or waiting. ~~ Process kuch states ke beech ghoomta hai: <b>running</b> (abhi CPU par), <b>ready</b> (sirf apni baari ka intezaar), <b>sleeping</b>/waiting (I/O ya kisi event par ruka hua) aur <b>zombie</b> (khatam, parent ke dekhne ka intezaar). Har core par ek hi process running ho sakta hai; baaki ready ya waiting hain.]]</p>
+<div class="ex ana"><h4>[[A queue at one counter ~~ Ek counter ki line]]</h4><p>[[Only one person is served at a time (running). Others stand in line (ready). Someone who stepped out to find a document is neither being served nor in line (waiting). ~~ Ek waqt mein sirf ek insaan serve hota hai (running). Baaki line mein khade hain (ready). Jo document dhoondhne bahar gaya wo na serve ho raha hai na line mein hai (waiting).]]</p></div>
+<div class="demo" id="d-state"><h4>[[Move the process ~~ Process ko move karo]]</h4><p class="hint">[[Given an event, which state does each process move to? ~~ Ek event diya gaya hai, har process kis state mein jaata hai?]]</p><div class="body"></div></div>
+{{Q:state}}
+{{M:state}}
+</section>
+
+<section id="trap">
+<h2>[[System calls and traps ~~ System calls aur traps]]</h2>
+<p>[[A user program asks the kernel for something with the <code>ecall</code> instruction (environment call). This raises a <b>trap</b>: the CPU switches to supervisor mode, saves the user registers into a <code>trapframe</code>, and runs the kernel's trap handler. The <b>a7</b> register holds the system call number, so the handler knows which system call to run, and <b>a0..a5</b> hold its arguments. ~~ User program <code>ecall</code> instruction se kernel se kuch maangta hai (environment call). Isse ek <b>trap</b> uthta hai: CPU supervisor mode mein jaata hai, user registers ko <code>trapframe</code> mein bachata hai, aur kernel ka trap handler chalta hai. <b>a7</b> register mein system call number hota hai, isse handler ko pata chalta hai kaunsa system call chalana hai, aur <b>a0..a5</b> mein arguments hote hain.]]</p>
+<p>[[When the handler is done, it restores the saved registers from the trapframe and a special instruction returns the CPU to user mode, continuing right after the <code>ecall</code>. From the program's point of view, a function call just happened; everything about the trap was hidden. ~~ Handler khatam hote hi, trapframe se saved registers wapas laata hai aur ek special instruction CPU ko user mode mein wapas le jaata hai, <code>ecall</code> ke theek baad se. Program ke nazariye se, bas ek function call hua tha; trap ki saari baatein chhupi rahin.]]</p>
+{{Q:trap}}
+{{M:trap}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[computing the last address of a memory-mapped device from its base and size, and telling what state a process moves to after a given event. ~~ device ke base aur size se aakhri address nikalna, aur diya event hone par process kis state mein jaata hai batana.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

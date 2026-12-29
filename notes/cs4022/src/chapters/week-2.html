@@ -1,0 +1,40 @@
+<!-- Own text and examples. -->
+<section id="boot">
+<h2>[[How xv6 boots ~~ xv6 kaise boot hota hai]]</h2>
+<p>[[When QEMU starts the machine, every CPU core begins at the same place: a small assembly routine called <code>_entry</code>. Each core sets up its own stack (cores cannot share one stack, since each may be mid-instruction at a different point), then calls the C function <code>start()</code>. ~~ Jab QEMU machine start karta hai, har CPU core ek hi jagah se shuru hota hai: ek chhota assembly routine <code>_entry</code>. Har core apna stack set karta hai (cores ek stack share nahi kar sakte, kyunki har ek alag jagah par ho sakta hai), phir C function <code>start()</code> ko bulata hai.]]</p>
+<p>[[<code>start()</code> runs in machine mode, the most privileged RISC-V mode. It sets up a few machine-mode registers, delegates interrupts and exceptions to supervisor mode, and then calls <code>main()</code>, which is where paging gets turned on and the kernel's real work begins. Only one core, the boot core, does the one-time setup such as clearing memory and starting the console; the other cores wait and then join in. ~~ <code>start()</code> machine mode mein chalta hai, jo RISC-V ka sabse privileged mode hai. Ye kuch machine-mode registers set karta hai, interrupts aur exceptions ko supervisor mode ko de deta hai, phir <code>main()</code> ko bulata hai, jahan paging on hoti hai aur kernel ka asli kaam shuru hota hai. Sirf ek core, boot core, one-time setup karta hai jaise memory clear karna aur console start karna; baaki cores wait karke baad mein shaamil hote hain.]]</p>
+<div class="demo" id="d-boot"><h4>[[Step through boot ~~ Boot ke kadam dekho]]</h4><p class="hint">[[Follow one core from power-on to the kernel's main loop. ~~ Ek core ko power-on se kernel ke main loop tak follow karo.]]</p><div class="body"></div></div>
+{{Q:boot}}
+{{M:boot}}
+</section>
+
+<section id="vm">
+<h2>[[Virtual memory and demand paging ~~ Virtual memory aur demand paging]]</h2>
+<p>[[Every process sees its own private <b>virtual address space</b>, starting from address 0, even though many processes share the same physical RAM. The hardware's <b>memory management unit</b> (MMU) translates every virtual address a program uses into a physical address, using a page table that the kernel fills in. A process can never name a physical address directly. ~~ Har process apna khud ka <b>virtual address space</b> dekhta hai, address 0 se shuru, chaahe kai processes ek hi physical RAM share karte hon. Hardware ki <b>memory management unit</b> (MMU) har virtual address ko physical address mein badalti hai, kernel ke bharte hue page table se. Process kabhi seedhe physical address nahi bata sakta.]]</p>
+<p>[[<b>Demand paging</b> means a page of memory is only given real RAM when it is first touched, not when the process starts. This lets the OS start a huge program quickly and lets many processes share RAM that none of them is fully using yet. ~~ <b>Demand paging</b> ka matlab hai ki memory ka page tabhi asli RAM paata hai jab pehli baar chhua jaaye, process shuru hote hi nahi. Isse OS ek bada program jaldi start kar sakta hai, aur kai processes RAM share kar sakte hain jo abhi poori use nahi ho rahi.]]</p>
+<div class="ex ana"><h4>[[Hotel room numbers ~~ Hotel ke room number]]</h4><p>[[Every guest can ask for "room 101" in their own hotel, but the real building behind each hotel's room 101 is different. The front desk (the MMU) maps the room number you use to the real room. ~~ Har guest apne hotel mein "room 101" maang sakta hai, par har hotel ke room 101 ke peeche asli building alag hai. Front desk (MMU) tumhara room number asli room se jodta hai.]]</p></div>
+{{M:vm}}
+</section>
+
+<section id="pagetable">
+<h2>[[Counting page table entries ~~ Page table entries ginna]]</h2>
+<p>[[A virtual address splits into a <b>page number</b> and an <b>offset</b> within the page. If the page size is $2^{o}$ bytes, the lowest $o$ bits are the offset and the rest select a page. The number of entries a single-level page table needs is simply the virtual address space divided by the page size: $\text{entries}=\dfrac{\text{VA space}}{\text{page size}}$. The same division, using physical memory instead, gives the number of page <b>frames</b>: $\text{frames}=\dfrac{\text{physical memory}}{\text{page size}}$. ~~ Virtual address do hisson mein batta hai: <b>page number</b> aur page ke andar <b>offset</b>. Agar page size $2^{o}$ bytes hai, to sabse neeche ke $o$ bits offset hain aur baaki page chunte hain. Single-level page table mein entries ki ginti seedhi hai: virtual address space ko page size se baanto: $\text{entries}=\dfrac{\text{VA space}}{\text{page size}}$. Wahi division, physical memory ke saath, frames ki ginti deta hai: $\text{frames}=\dfrac{\text{physical memory}}{\text{page size}}$.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua sawaal]]</h4><p>[[A 32-bit virtual address space is $2^{32}$ bytes = 4 GB. With a 4 KB ($2^{12}$ byte) page, entries $=2^{32}/2^{12}=2^{20}$, about a million entries for a single level. This is exactly why real page tables use several levels instead of one giant table. ~~ 32-bit virtual address space $2^{32}$ bytes = 4 GB hota hai. 4 KB ($2^{12}$ byte) page ke saath, entries $=2^{32}/2^{12}=2^{20}$, yaani ek level ke liye taqreeban ek million entries. Isi wajah se asli page tables ek badi table ki jagah kai levels use karte hain.]]</p></div>
+<div class="demo" id="d-pt"><h4>[[Walk the page table ~~ Page table se guzro]]</h4><p class="hint">[[Pick an address and watch it split into a page number and an offset. ~~ Ek address chuno aur dekho wo page number aur offset mein kaise batta hai.]]</p><div class="body"></div></div>
+{{M:pagetable}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[computing the number of page table entries or frames from a virtual address size and a page size, in either direction. ~~ virtual address size aur page size se page table entries ya frames nikalna, dono taraf se.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

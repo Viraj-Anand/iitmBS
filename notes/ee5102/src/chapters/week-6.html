@@ -1,0 +1,35 @@
+<!-- Own text and examples. -->
+<section id="sizing">
+<h2>[[Transistor sizing ~~ Transistor sizing]]</h2>
+<p>[[Making a gate's transistors wider lowers its own resistance and speeds up the load it drives, but a wider transistor is itself a bigger capacitive load for whatever drives it. Sizing is the balance of giving a gate just enough width for its job without overloading the stage before it. ~~ Gate ke transistor chaude karne se uska resistance kam hota aur jo load wo chalaata tez hota, par chauda transistor khud bhi uske pehle wale stage ke liye bada capacitive load ban jaata. Sizing iska balance hai: gate ko kaam ke liye itna hi chaula do ki pehle wale stage ko overload na kare.]]</p>
+<div class="demo" id="d-size"><h4>[[Resize a gate ~~ Gate resize karo]]</h4><p class="hint">[[Move the width and watch its own delay against the delay it adds upstream. ~~ Width ghumao aur uska apna delay, aur upstream wala delay dekho.]]</p><div class="body"></div></div>
+{{Q:sizing}}
+{{M:sizing}}
+</section>
+<section id="buffer">
+<h2>[[Buffer insertion ~~ Buffer insertion]]</h2>
+<p>[[When a small gate must drive a very large load, such as a long wire or many fan-out gates, inserting a chain of buffers that grow in size by a constant factor, usually close to four, drives that load faster than a single oversized gate would. ~~ Chhota gate ko bahut bade load tak pahunchna ho, jaise lamba taar ya kai fan-out gates, to size mein ek constant factor se badhte buffers ki chain, aam taur par chaar ke aas-paas, is load ko akele ek bade gate se tez chalaati hai.]]</p>
+<div class="ex ana"><h4>[[Comparison: A staircase of ramps ~~ Misaal: Ramps ki seedhi]]</h4><p>[[One steep ramp to a high platform is hard to climb in one go; a few gentler ramps of increasing height get you there faster and with less strain at each step. ~~ Ek seedha bada ramp ek baar mein chadhna mushkil; thode aur gentle, badhte ramps tezi se aur har step par kam zor se wahan pahunchaate.]]</p></div>
+<div class="demo" id="d-buf"><h4>[[How many buffer stages ~~ Kitne buffer stages]]</h4><p class="hint">[[Change the total ratio and see the best chain length. ~~ Total ratio badlo aur best chain length dekho.]]</p><div class="body"></div></div>
+{{Q:buffer}}
+{{M:buffer}}
+</section>
+<section id="tradeoff">
+<h2>[[Area, delay and power tradeoff ~~ Area, delay aur power ka tradeoff]]</h2>
+<p>[[Oversizing a gate beyond what its load needs keeps buying smaller and smaller delay improvements while area and power keep growing at the same rate, so designers size gates to meet a delay target rather than to be as fast as physically possible. ~~ Gate ko load ki zaroorat se zyada badhane se delay sudhaar chhota hota jaata, jabki area aur power usi rate se badhte rehte, isliye designer gates ko delay target poora karne ke liye size karte, sabse tez banane ke liye nahi.]]</p>
+{{Q:tradeoff}}
+{{M:tradeoff}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[No past papers; the questions follow the syllabus: transistor sizing, buffer chains and the area-delay-power tradeoff. ~~ Purane paper nahi; sawaal syllabus se: transistor sizing, buffer chains aur area-delay-power tradeoff.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

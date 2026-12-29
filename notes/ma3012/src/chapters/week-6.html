@@ -1,0 +1,32 @@
+<section id="gm">
+<h2>The Gauss-Markov theorem and BLUE</h2>
+<p>[[Under the assumptions $E(\epsilon)=0$, constant variance $\sigma^2$, and uncorrelated errors, the Gauss-Markov theorem says the least squares estimator $\hat\beta$ is BLUE: the Best Linear Unbiased Estimator. "Best" means lowest variance among all linear unbiased estimators of $\beta$; it is not claimed to be best among all estimators, only among linear unbiased ones, and normality of errors is not required for this result. ~~ $E(\epsilon)=0$, constant variance $\sigma^2$, aur uncorrelated errors ke tahat, Gauss-Markov theorem kehta least squares estimator $\hat\beta$ BLUE hai: Best Linear Unbiased Estimator. "Best" matlab saare linear unbiased estimators mein sabse kam variance; ye sabse best nahi, sirf linear unbiased mein best, aur errors ka normal hona zaroori nahi.]]</p>
+<div class="ex ana"><h4>[[Comparison: fairest ruler, not the only ruler ~~ Misaal: sabse fair ruler, par akela nahi]]</h4><p>[[Among all unbiased rulers built as a straight combination of the data, least squares is the steadiest; a biased or nonlinear method might sometimes do better, but not among this class. ~~ Data ka seedha combination bana kar banaye gaye saare unbiased rulers mein, least squares sabse sthir; biased ya nonlinear tareeka kabhi behtar ho sakta, par is class mein nahi.]]</p></div>
+<div class="demo" id="d-blue"><h4>[[Is an estimator unbiased? ~~ Estimator unbiased hai?]]</h4><div class="body"></div></div>
+{{M:gm}}
+{{Q:gm}}
+</section>
+
+<section id="variance">
+<h2>Variance of the estimator and normality</h2>
+<div class="key">$$\mathrm{Var}(\hat\beta)=\sigma^2(X^TX)^{-1},\qquad\hat\sigma^2=\frac{SSE}{n-p}$$</div>
+<p>[[The variance of $\hat\beta$ depends on $\sigma^2$ and on $X^TX$: spreading the x-values out (more variation in predictors) tends to shrink the variance of the slope estimate. For confidence intervals and t-tests to be exact in small samples, the errors are additionally assumed normal; for large samples, the central limit theorem makes these approximately valid even without exact normality. ~~ $\hat\beta$ ka variance $\sigma^2$ aur $X^TX$ par nirbhar: x-values ko failaana (predictors mein zyaada variation) slope estimate ka variance chhota karta. Chhote samples mein confidence intervals aur t-tests exact hone ke liye errors ko normal bhi maana jaata; bade samples mein central limit theorem inhe lagbhag valid banata bina exact normality ke.]]</p>
+<div class="demo" id="d-normal"><h4>[[Residual normality check ~~ Residual normality jaanch]]</h4><div class="body"></div></div>
+{{M:variance}}
+{{Q:variance}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[which assumptions Gauss-Markov needs, what BLUE means exactly, and when normality is required versus when it is not ~~ Gauss-Markov ko kaunsi assumptions chahiye, BLUE ka theek matlab, aur normality kab chahiye kab nahi]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

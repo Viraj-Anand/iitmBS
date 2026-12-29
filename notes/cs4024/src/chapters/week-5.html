@@ -1,0 +1,30 @@
+<!-- Own text and examples. -->
+<section id="sockets">
+<h2>[[Sockets and the client-server model ~~ Sockets aur client-server model]]</h2>
+<p>[[A <b>socket</b> is one endpoint of a two-way connection, identified by an IP address and a port number together. A <b>server</b> creates a socket, binds it to a known port, and <b>listens</b> for incoming connections; a <b>client</b> creates its own socket and <b>connects</b> to the server's address and port. Once connected, both sides just read and write bytes, as if it were a file, and the operating system takes care of getting those bytes to the other side. ~~ <b>Socket</b> ek do-tarfa connection ka ek sira hai, ek IP address aur port number ke saath pehchaana jaata hai. <b>Server</b> ek socket banata hai, use ek jaana-pehchana port se bandh ta hai, aur aane wale connections ke liye <b>listen</b> karta hai; <b>client</b> apna socket banata hai aur server ke address aur port se <b>connect</b> karta hai. Connect hone ke baad, dono taraf bas bytes padhte aur likhte hain, jaise ek file ho, aur operating system un bytes ko doosri taraf pahunchane ka kaam karta hai.]]</p>
+<p>[[A server usually listens on one well-known port but can serve many clients at once, since each connection is identified by the <b>full</b> pair of addresses and ports on both ends, not the server's port alone. Two different clients connecting to the same server port get two entirely separate connections. ~~ Server aksar ek jaana-pehchana port par listen karta hai par ek saath kai clients ko serve kar sakta hai, kyunki har connection dono taraf ke addresses aur ports ke <b>poore</b> jode se pehchaana jaata hai, sirf server ke port se nahi. Do alag clients ek hi server port se connect karein to unhe do bilkul alag connections milti hain.]]</p>
+{{Q:sockets}}
+{{M:sockets}}
+</section>
+
+<section id="debug">
+<h2>[[Debugging a stuck connection ~~ Atki connection debug karna]]</h2>
+<p>[[Most client-server bugs in a first socket program fall into a few patterns. If the connection itself never completes, the server is likely not listening yet, or is listening on the wrong port or address. If the connection succeeds (the handshake is visible) but nothing useful happens afterward, the usual suspects are: the server never actually reads what the client sent, the server reads but never writes a reply, or the server writes a reply but in a format the client does not expect and so the client keeps waiting for more. ~~ Pehle socket program mein zyada tar client-server bugs kuch hi patterns mein aate hain. Agar connection hi kabhi poora nahi hota, to shayad server abhi listen nahi kar raha, ya galat port ya address par listen kar raha hai. Agar connection safal ho jaata hai (handshake dikh raha hai) par uske baad kuch useful nahi hota, to aam shaq ye hain: server ne jo client ne bheja wo padha hi nahi, server padhta hai par jawab kabhi likhta nahi, ya server jawab likhta hai par aise format mein jo client ko ummeed nahi, isliye client intezaar karta reh jaata hai.]]</p>
+<div class="demo" id="d-debug"><h4>[[Find the bug ~~ Bug dhoondo]]</h4><p class="hint">[[Given the symptom, what is the most likely cause? ~~ Symptom diya hai, sabse mumkin kaaran kya hai?]]</p><div class="body"></div></div>
+{{M:debug}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[what uniquely identifies a connection between a client and a server, and diagnosing why a connection looks fine but never does anything useful. ~~ client aur server ke beech connection ko kya uniquely pehchaanta hai, aur ye pata lagaana ki connection theek dikhte hue bhi kuch useful kyun nahi karta.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

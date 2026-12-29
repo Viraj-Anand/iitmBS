@@ -1,0 +1,31 @@
+<section id="ridge">
+<h2>Penalised and ridge regression</h2>
+<div class="key">$$\hat\beta_{ridge}=\arg\min_\beta\|y-X\beta\|^2+\lambda\|\beta\|^2=(X^TX+\lambda I)^{-1}X^Ty$$</div>
+<p>[[Ridge regression adds a penalty $\lambda\|\beta\|^2$ to the least squares objective, shrinking coefficients toward zero; it never sets a coefficient exactly to zero, unlike lasso which uses $\lambda\|\beta\|_1$ and can zero out coefficients entirely. Larger $\lambda$ shrinks more, trading some bias for reduced variance, and $(X^TX+\lambda I)$ is invertible even when $X^TX$ is not, which helps with correlated predictors. ~~ Ridge regression least squares objective mein $\lambda\|\beta\|^2$ penalty jodta, coefficients ko zero ki taraf sikodta; kabhi theek zero nahi karta, lasso ke ulat jo $\lambda\|\beta\|_1$ istemaal karta aur coefficients ko poora zero kar sakta. Bada $\lambda$ zyaada sikodta, thoda bias ke badle variance kam karta, aur $(X^TX+\lambda I)$ invertible rehta chahe $X^TX$ na ho, jo correlated predictors mein madad karta.]]</p>
+<div class="demo" id="d-ridge"><h4>[[Shrink the coefficients ~~ Coefficients sikodo]]</h4><div class="body"></div></div>
+{{M:ridge}}
+{{Q:ridge}}
+</section>
+
+<section id="taylor">
+<h2>Taylor series approximation</h2>
+<p>[[A function near a point $x_0$ is approximated by $f(x)\approx f(x_0)+f'(x_0)(x-x_0)+\frac12f''(x_0)(x-x_0)^2$. This underlies numerical optimisation: a quadratic (second order) approximation to the log-likelihood near a current guess, matching its value, slope and curvature, is exactly what Newton-Raphson maximises to get the next guess. ~~ Kisi point $x_0$ ke kareeb function $f(x)\approx f(x_0)+f'(x_0)(x-x_0)+\frac12f''(x_0)(x-x_0)^2$ se approximate hota. Ye numerical optimisation ki buniyaad: log-likelihood ka quadratic (second order) approximation abhi ke guess ke kareeb, uski value, slope aur curvature milakar, yahi Newton-Raphson agle guess ke liye maximise karta.]]</p>
+<div class="demo" id="d-taylor"><h4>[[Approximate near a point ~~ Point ke kareeb approximate karo]]</h4><div class="body"></div></div>
+{{M:taylor}}
+{{Q:taylor}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[telling ridge from lasso, reading the effect of lambda, and writing a second-order Taylor approximation ~~ ridge ko lasso se alag pehchaanna, lambda ka asar padhna, aur second-order Taylor approximation likhna]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

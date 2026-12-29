@@ -1,0 +1,31 @@
+<!-- Own text and examples. -->
+<section id="tokens">
+<h2>[[Tokens and regular expressions ~~ Tokens aur regular expressions]]</h2>
+<p>[[A <b>token</b> is a classified chunk of source text: a keyword, identifier, number, operator, or punctuation - each token class is described by a <b>regular expression</b>. The scanner's job is to read the input left to right and split it into the longest possible tokens matching these regexes (the <b>maximal munch</b> rule), discarding whitespace and comments along the way. Every regular expression can be converted into an equivalent <b>finite automaton</b> (first an NFA, via Thompson's construction, then determinized into a DFA), which is exactly how a real scanner is implemented - as one big combined DFA recognizing every token class at once. ~~ Ek <b>token</b> source text ka ek classified hissa hai: keyword, identifier, number, operator, ya punctuation - har token class ek <b>regular expression</b> se describe hoti hai. Scanner ka kaam hai input ko left se right padhna aur use in regexes se match karti sabse badi possible tokens mein todna (<b>maximal munch</b> rule), beech mein whitespace aur comments discard karte hue. Har regular expression ko ek equivalent <b>finite automaton</b> mein convert kiya ja sakta hai (pehle NFA, Thompson's construction se, phir determinize karke DFA), yahi asal scanner implement karne ka tareeka hai - ek bada combined DFA jo saari token classes ek saath pehchaanta hai.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua sawaal]]</h4><p>[[Scanning <code>x12=3</code> with maximal munch gives tokens <code>x12</code> (identifier), <code>=</code> (operator), <code>3</code> (number) - not <code>x</code>, <code>1</code>, <code>2</code>, ... because the scanner always extends a match as long as possible. ~~ <code>x12=3</code> ko maximal munch se scan karne par tokens milte hain <code>x12</code> (identifier), <code>=</code> (operator), <code>3</code> (number) - <code>x</code>, <code>1</code>, <code>2</code>, ... nahi, kyunki scanner match ko jitna ho sake lamba karta hai.]]</p></div>
+<div class="demo" id="d-longest"><h4>[[Longest match ~~ Sabse lamba match]]</h4><p class="hint">[[Sort each pair of characters into whether the scanner keeps extending the current token or starts a new one. ~~ Har character pair ko classify karo: scanner current token badhata hai ya naya shuru karta hai.]]</p><div class="body"></div></div>
+{{Q:tokens}}
+{{M:tokens}}
+</section>
+
+<section id="dfa">
+<h2>[[Scanning with a DFA ~~ DFA se scan karna]]</h2>
+<p>[[A <b>deterministic finite automaton (DFA)</b> has states, a start state, a set of accepting states, and exactly one transition per (state, input symbol) pair - no ambiguity, no choice, which is why it runs in linear time, one character at a time. While scanning, the automaton moves state by state; whenever it is in an accepting state it remembers that position as a possible token end, and it keeps going only as long as some transition exists. The moment no transition exists for the next character, it falls back to the last remembered accepting position - this is maximal munch, implemented directly as "run until stuck, then back up to the last accept." ~~ Ek <b>deterministic finite automaton (DFA)</b> mein states, ek start state, accepting states ka ek set, aur har (state, input symbol) pair ke liye exactly ek transition hota hai - koi ambiguity nahi, koi choice nahi, isiliye ye linear time mein chalta hai, ek ek character. Scan karte waqt, automaton state se state move karta hai; jab bhi ye accepting state mein hota hai, us position ko possible token end yaad rakhta hai, aur tab tak chalta rehta hai jab tak koi transition maujood hai. Jaise hi agle character ke liye koi transition na ho, ye last yaad rakhi accepting position par wapas jaata hai - yahi maximal munch hai, "phans jaane tak chalo, phir last accept tak wapas jao" ke roop mein implement kiya gaya.]]</p>
+<div class="demo" id="d-dfa"><h4>[[Feed the scanner ~~ Scanner ko khilao]]</h4><p class="hint">[[Type an input string and step the DFA through it, symbol by symbol. ~~ Ek input string type karo aur DFA ko ek ek symbol se chalao.]]</p><div class="body"></div></div>
+{{M:dfa}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[tracing a DFA through an input string to decide accept/reject, and applying maximal munch to split a string into tokens. ~~ DFA ko ek input string se chala kar accept/reject tay karna, aur maximal munch se string ko tokens mein todna.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

@@ -1,0 +1,31 @@
+<section id="coef">
+<h2>Estimating coefficients and confidence intervals</h2>
+<p>[[$\hat\beta_j$ has standard error $\mathrm{se}(\hat\beta_j)$ from the diagonal of $\hat\sigma^2(X^TX)^{-1}$. A $t$ confidence interval for $\beta_j$ is $\hat\beta_j\pm t_{\alpha/2,n-p}\,\mathrm{se}(\hat\beta_j)$. To test $H_0:\beta_j=0$, compute $t=\hat\beta_j/\mathrm{se}(\hat\beta_j)$ and compare to the $t$ distribution with $n-p$ degrees of freedom; a small p-value rejects $H_0$, meaning the predictor has a detectable linear effect. ~~ $\hat\beta_j$ ka standard error $\hat\sigma^2(X^TX)^{-1}$ ke diagonal se. $\beta_j$ ke liye $t$ confidence interval: $\hat\beta_j\pm t_{\alpha/2,n-p}\,\mathrm{se}(\hat\beta_j)$. $H_0:\beta_j=0$ test karne ko $t=\hat\beta_j/\mathrm{se}(\hat\beta_j)$ nikaalo, $n-p$ degrees of freedom wale $t$ distribution se compare karo; chhota p-value $H_0$ reject karta, matlab predictor ka ek pehchaanne laayak linear asar hai.]]</p>
+<div class="demo" id="d-ci"><h4>[[Confidence interval for a slope ~~ Slope ke liye confidence interval]]</h4><div class="body"></div></div>
+{{M:coef}}
+{{Q:coef}}
+</section>
+
+<section id="fit">
+<h2>How well the model fits</h2>
+<div class="key">$$R^2=1-\frac{SSE}{SST}=\frac{SSR}{SST}$$</div>
+<p>[[SST (total) splits into SSR (explained by the model) plus SSE (left as residual). $R^2$ is the fraction of variation in y explained by the model, between 0 and 1; it always rises when more predictors are added, so adjusted $R^2$ penalises extra predictors to compare models fairly. The residual standard error estimates $\sigma$, the typical size of a residual, in the same units as y. ~~ SST (total) SSR (model se samjha) plus SSE (residual mein bacha) mein baantta. $R^2$ y ki variation ka kitna hissa model samjhaata, 0 aur 1 ke beech; zyaada predictors jodne se hamesha badhta, isliye adjusted $R^2$ extra predictors ki saza deta taaki models theek se compare ho. Residual standard error $\sigma$ ka andaza, residual ka aam aakaar, y ke units mein.]]</p>
+<div class="demo" id="d-r2"><h4>[[What does R-squared mean? ~~ R-squared ka matlab kya?]]</h4><div class="body"></div></div>
+{{M:fit}}
+{{Q:fit}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[reading a t-statistic or confidence interval for a coefficient, and computing or interpreting R-squared ~~ coefficient ke liye t-statistic ya confidence interval padhna, aur R-squared nikaalna ya samajhna]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

@@ -1,0 +1,54 @@
+<section id="expectation">
+<h2>Expectation</h2>
+<p>[[The <b>expected value</b> is the long run average: each value weighted by its probability. It need not be a value the variable can take. A fair die has expectation 3.5. ~~ <b>Expected value</b> lambe samay ka average hai: har value ko uski probability se weight do. Ye zaroori nahi ki variable ki koi value ho. Fair die ka expectation 3.5.]]</p>
+<div class="key">$$E[X]=\sum_x x\,f_X(x),\qquad E[g(X,Y)]=\sum_{x,y} g(x,y)\,f_{XY}(x,y)$$</div>
+<p>[[The second formula means you do not need the distribution of $g$ first. Expectation is <b>linear</b>: $E[aX+bY+c]=aE[X]+bE[Y]+c$, and this needs no independence. For independent $X,Y$ also $E[XY]=E[X]\,E[Y]$. ~~ Doosre formule se pehle $g$ ka distribution nikaalne ki zaroorat nahi. Expectation <b>linear</b> hai: $E[aX+bY+c]=aE[X]+bE[Y]+c$, aur iske liye independence nahi chahiye. Independent $X,Y$ ke liye $E[XY]=E[X]\,E[Y]$ bhi.]]</p>
+<div class="ex ana"><h4>[[Comparison: the balance point ~~ Misaal: balance point]]</h4><p>[[Put weights on a ruler at each value, as heavy as the probability. The expectation is where the ruler balances on a finger. ~~ Ruler par har value pe probability jitna weight rakho. Jahan ruler ungli par santulit ho, wahi expectation hai.]]</p></div>
+<div class="ex"><h4>[[Worked example: counting with indicators ~~ Example: indicators se ginti]]</h4><p>[[Ten letters go at random into ten envelopes, one each. Let $I_k=1$ if letter $k$ is in its own envelope. $E[I_k]=1/10$, so the expected number of correct letters is $10\cdot\frac1{10}=1$, although the $I_k$ are dependent. ~~ Das chitthiyan random das lifaafon mein, ek-ek. Chitthi $k$ sahi lifaafe mein ho to $I_k=1$. $E[I_k]=1/10$, to sahi chitthiyon ka expected number $10\cdot\frac1{10}=1$, halaanki $I_k$ dependent hain.]]</p></div>
+<div class="scroll"><table><thead><tr><th>[[Distribution ~~ Distribution]]</th><th>$E[X]$</th><th>$Var(X)$</th></tr></thead><tbody>
+<tr><td>Bernoulli(p)</td><td>$p$</td><td>$p(1-p)$</td></tr><tr><td>Binomial(n,p)</td><td>$np$</td><td>$np(1-p)$</td></tr><tr><td>Geometric(p)</td><td>$1/p$</td><td>$(1-p)/p^2$</td></tr><tr><td>Poisson($\lambda$)</td><td>$\lambda$</td><td>$\lambda$</td></tr><tr><td>Uniform {1..n}</td><td>$(n+1)/2$</td><td>$(n^2-1)/12$</td></tr></tbody></table></div>
+{{Q:linear}}
+{{M:expectation}}
+</section>
+<section id="variance">
+<h2>Variance and standard deviation</h2>
+<p>[[<b>Variance</b> measures spread around the mean $\mu=E[X]$. Its square root is the <b>standard deviation</b>, in the same units as $X$. ~~ <b>Variance</b> mean $\mu=E[X]$ ke aas-paas failav naapta hai. Uska square root <b>standard deviation</b> hai, $X$ ki hi units mein.]]</p>
+<div class="key">$$Var(X)=E[(X-\mu)^2]=E[X^2]-\mu^2,\qquad Var(aX+b)=a^2\,Var(X)$$</div>
+<p>[[Variance is never negative, so $E[X^2]\ge(E[X])^2$. Adding a constant moves everything together and changes no distance. A <b>standardised</b> variable $(X-\mu)/\sigma$ has mean 0 and variance 1. For independent variables, variances add: $Var(X-Y)=Var(X)+Var(Y)$, with a plus. ~~ Variance negative nahi hota, isliye $E[X^2]\ge(E[X])^2$. Constant jodne se sab saath khisakta hai, doori nahi badalti. <b>Standardised</b> variable $(X-\mu)/\sigma$ ka mean 0, variance 1. Independent variables ke variance judte hain: $Var(X-Y)=Var(X)+Var(Y)$, plus ke saath.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[$X$ takes 0, 1, 2 with probabilities 0.5, 0.3, 0.2. $E[X]=0.7$, $E[X^2]=0.3+0.8=1.1$, so $Var(X)=1.1-0.49=0.61$. For $Y=3X-4$, $E[Y]=-1.9$ and $Var(Y)=9\times0.61=5.49$. ~~ $X$ ki values 0, 1, 2, probability 0.5, 0.3, 0.2. $E[X]=0.7$, $E[X^2]=0.3+0.8=1.1$, to $Var(X)=1.1-0.49=0.61$. $Y=3X-4$ ke liye $E[Y]=-1.9$, $Var(Y)=9\times0.61=5.49$.]]</p></div>
+{{Q:shift}}
+{{M:variance}}
+</section>
+<section id="covariance">
+<h2>Covariance and correlation</h2>
+<p>[[<b>Covariance</b> is positive when the two tend to be above their means together and negative when one is above while the other is below. ~~ <b>Covariance</b> positive jab dono saath-saath mean se upar hon, negative jab ek upar to doosra neeche.]]</p>
+<div class="key">$$Cov(X,Y)=E[XY]-E[X]E[Y],\qquad \rho=\frac{Cov(X,Y)}{\sigma_X\sigma_Y}\in[-1,1]$$</div>
+<div class="key">$$Var(X+Y)=Var(X)+Var(Y)+2\,Cov(X,Y),\qquad Cov(aX+b,\,cY+d)=ac\,Cov(X,Y)$$</div>
+<p>[[Independent variables have covariance 0. The reverse is false: take $X$ uniform on $\{-1,0,1\}$ and $Y=X^2$. The covariance is 0, yet $Y$ is fixed by $X$. Correlation measures only the straight line part: $\rho=\pm1$ means $Y=aX+b$ exactly. ~~ Independent variables ka covariance 0. Ulta sach nahi: $X$ uniform $\{-1,0,1\}$ par aur $Y=X^2$ lo. Covariance 0 hai, par $Y$ poori tarah $X$ se tay hai. Correlation sirf seedhi line wala hissa naapta hai: $\rho=\pm1$ matlab bilkul $Y=aX+b$.]]</p>
+<div class="demo" id="d-cov"><h4>[[Move the covariance ~~ Covariance badlo]]</h4><p class="hint">[[X and Y are 0 or 1 with chance one half each. Set how often they agree. ~~ X, Y aadhe-aadhe chance se 0 ya 1. Set karo wo kitni baar saath hote hain.]]</p><div class="body"></div></div>
+{{Q:cov}}
+{{M:covariance}}
+</section>
+<section id="bounds">
+<h2>Markov and Chebyshev bounds</h2>
+<p>[[When only the mean or the variance is known, we cannot find exact probabilities but we can limit them. <b>Markov</b> needs $X\ge0$. <b>Chebyshev</b> needs the mean $\mu$ and variance $\sigma^2$. ~~ Sirf mean ya variance pata ho to exact probability nahi, par seema mil sakti hai. <b>Markov</b> ko $X\ge0$ chahiye. <b>Chebyshev</b> ko mean $\mu$ aur variance $\sigma^2$.]]</p>
+<div class="key">$$P(X\ge c)\le\frac{E[X]}{c},\qquad P(|X-\mu|\ge k\sigma)\le\frac1{k^2},\qquad P(|X-\mu|\lt k\sigma)\ge1-\frac1{k^2}$$</div>
+<p>[[In a question, first turn the interval into the form $|X-\mu|\lt c$. The interval must be centred at the mean. Then $P(|X-\mu|\ge c)\le\sigma^2/c^2$. Bounds are often loose; they hold for every distribution with these two numbers. ~~ Sawaal mein pehle interval ko $|X-\mu|\lt c$ ke roop mein likho. Interval mean par centred hona chahiye. Phir $P(|X-\mu|\ge c)\le\sigma^2/c^2$. Bounds aksar dheele hote hain; ye in do numbers wale har distribution par sahi hain.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[A machine makes $X$ items a day with mean 20 and variance 4. $P(14\lt X\lt26)=P(|X-20|\lt6)\ge1-4/36=8/9$. Markov alone gives $P(X\ge26)\le20/26$, much weaker. ~~ Machine din mein $X$ items banati hai, mean 20, variance 4. $P(14\lt X\lt26)=P(|X-20|\lt6)\ge1-4/36=8/9$. Sirf Markov se $P(X\ge26)\le20/26$, kaafi kamzor.]]</p></div>
+<div class="demo" id="d-cheb"><h4>[[Test the Chebyshev bound ~~ Chebyshev bound parkho]]</h4><p class="hint">[[Compare the bound with the true probability for a Binomial(20, 0.5). ~~ Binomial(20, 0.5) ke asli probability se bound milao.]]</p><div class="body"></div></div>
+{{Q:markov}}
+{{M:bounds}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[expectation and variance from a table or a linear change (the most asked topics in the course), then Chebyshev and Markov bounds, then covariance and correlation. ~~ table ya linear change se expectation aur variance (poore course ke sabse zyada pooche jaane wale topics), phir Chebyshev aur Markov bounds, phir covariance aur correlation.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

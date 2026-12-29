@@ -1,0 +1,41 @@
+<section id="while">
+<h2>The while loop</h2>
+<p>[[A <code>while</code> loop repeats a block as long as its condition stays true. It checks the condition before every pass, including the first, so a condition that starts false never runs the block at all. ~~ <code>while</code> loop apna block tab tak dohraata hai jab tak condition sach rahe. Ye har pass se pehle condition check karta hai, pehli baar bhi, isliye agar condition shuru se hi false ho to block kabhi chalta hi nahi.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[<code>i = 0</code> then <code>while i less than 3: print(i); i = i + 1</code> prints 0, then 1, then 2, and stops once i reaches 3. Forgetting to update i inside the loop would make it run forever. ~~ <code>i = 0</code> phir <code>while i, 3 se kam: print(i); i = i + 1</code> se 0, phir 1, phir 2 print hota hai, aur i ke 3 hote hi ruk jaata hai. Loop ke andar i ko update karna bhool jaana to wo hamesha chalta rahega.]]</p></div>
+{{Q:while}}
+{{M:while}}
+</section>
+<section id="for">
+<h2>The for loop and range</h2>
+<p>[[A <code>for</code> loop walks through the items of something, one at a time: a string gives characters, a list gives its elements. <code>range(n)</code> gives the numbers 0 up to, but not including, n. <code>range(a, b)</code> starts at a instead, and <code>range(a, b, step)</code> jumps by step. ~~ <code>for</code> loop kisi bhi cheez ke items mein se ek ek karke guzarta hai: string se characters, list se uske elements. <code>range(n)</code> 0 se n tak numbers deta hai, n ko chhod kar. <code>range(a, b)</code> a se shuru hota hai, aur <code>range(a, b, step)</code> step se chhalaang maarta hai.]]</p>
+<div class="key">$$\texttt{range(2, 10, 3)} \to 2, 5, 8$$</div>
+<p>[[Use a <code>for</code> loop when you know in advance what you are walking through, such as a list or a fixed range of numbers. Use a <code>while</code> loop when you are repeating until some condition changes, and you cannot say in advance how many times that will take. ~~ <code>for</code> loop tab use karo jab pehle se pata ho ki kis cheez mein se guzarna hai, jaise list ya numbers ki fixed range. <code>while</code> loop tab use karo jab kisi condition ke badalne tak dohraana ho, aur pehle se pata na ho ki kitni baar.]]</p>
+<div class="demo" id="d-trace"><h4>[[Trace a for loop ~~ For loop ko chalao]]</h4><p class="hint">[[Step through the loop and watch the running total build up. ~~ Loop ko step by step chalao aur running total ko banta dekho.]]</p><div class="body"></div></div>
+{{Q:forloop}}
+{{M:forr}}
+</section>
+<section id="control">
+<h2>Loop control: break, continue, pass</h2>
+<p>[[<code>break</code> leaves the loop immediately, skipping every remaining pass. <code>continue</code> skips only the rest of the current pass and moves on to the next one. <code>pass</code> does nothing at all; it is a placeholder where Python needs a statement but you have none yet. ~~ <code>break</code> turant loop chhod deta hai, baaki saare passes skip ho jaate hain. <code>continue</code> sirf is pass ka baaki hissa skip karta hai aur agle pass par chala jaata hai. <code>pass</code> kuch nahi karta; ye placeholder hai jahan Python ko ek statement chahiye par abhi kuch likhna nahi hai.]]</p>
+<div class="ex ana"><h4>[[Comparison: a security check ~~ Misaal: security check]]</h4><p>[[break is leaving the queue entirely. continue is stepping out, then rejoining at the back for the next round. pass is standing in the queue doing nothing for now. ~~ break poori queue hi chhod dena hai. continue queue se bahar nikal kar agle round mein peeche se wapas aana hai. pass queue mein khade rehna hai, abhi kuch na karte hue.]]</p></div>
+{{M:control}}
+</section>
+<section id="format">
+<h2>Nested loops and formatted output</h2>
+<p>[[A loop written inside another loop is a nested loop: the inner loop runs completely for every single pass of the outer one. For an outer loop of m passes and an inner loop of n passes, the inner block runs m times n times in total. ~~ Ek loop ke andar doosra loop likha ho to wo nested loop hai: inner loop outer ke har ek pass ke liye poora chalta hai. Outer loop m baar aur inner n baar chale to inner block kul m guna n baar chalta hai.]]</p>
+<p>[[An f-string formats a value inline: <code>f"{x:.2f}"</code> prints x rounded to 2 decimal places, and <code>f"{x:5d}"</code> pads a whole number to take up 5 characters. ~~ F-string value ko seedhe format karta hai: <code>f"{x:.2f}"</code> se x 2 decimal places tak round ho kar print hota hai, aur <code>f"{x:5d}"</code> se poora number 5 characters ki jagah le leta hai.]]</p>
+{{M:format}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[tracing what a for loop with range() prints or adds up, and reading nested loops. ~~ for loop aur range() kya print ya jod karte hain ye chalaana, aur nested loops padhna.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

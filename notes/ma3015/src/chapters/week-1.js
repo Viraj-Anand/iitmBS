@@ -1,0 +1,4 @@
+(()=>{
+  calc('d-estimate',[['sample mean',0,20,0.5,8],['margin of error',0,5,0.1,1.2]],([m,e])=>({head:['estimate type','value'],rows:[['point estimate',m],['interval estimate',`[${neg(m-e,2)}, ${neg(m+e,2)}]`]],note:L('The point estimate is a single best guess; the interval adds a margin to express uncertainty.','Point estimate ek akela best anumaan; interval uncertainty jataane ko margin jodta.')}));
+  pickshow('d-rconsole',[['Estimate column',0],['Std. Error column',1],['t value column',2],['Pr(>|t|) column',3]],i=>({head:['this column shows'],rows:[[['the coefficient value itself','how much the estimate could vary by chance','Estimate divided by Std. Error','the p-value for testing that this coefficient is zero'][i]]],note:L('Reading summary(lm()) means matching each column to what it measures, not just the numbers.','summary(lm()) padhna matlab har column ko uske matlab se milaana, sirf numbers nahi.')}));
+})();

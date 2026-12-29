@@ -1,0 +1,30 @@
+<section id="ttests">
+<h2>t-tests in R, for simple and multiple regression</h2>
+<p>[[In R, summary(lm(y ~ x)) prints a coefficients table with Estimate, Std. Error, t value, and Pr(&gt;|t|) for each coefficient; the t value is Estimate over Std. Error, and the p-value tests whether that single coefficient is zero holding the others fixed. Reading the table: a coefficient with a small p-value (conventionally under 0.05) is called significant at that predictor's effect, after accounting for the rest of the model. ~~ R mein summary(lm(y ~ x)) coefficients table deta Estimate, Std. Error, t value, aur Pr(&gt;|t|) har coefficient ke liye; t value Estimate bhaagit Std. Error, p-value jaanchta ki wo akela coefficient zero hai ya nahi, baaki fix rakh kar. Table padhna: chhota p-value (aam taur par 0.05 se neeche) wala coefficient us predictor ke asar ke liye significant kehlaata, baaki model ko dhyaan mein rakh kar.]]</p>
+<div class="demo" id="d-tstat"><h4>[[Is a coefficient significant? ~~ Coefficient significant hai?]]</h4><div class="body"></div></div>
+{{M:ttests}}
+{{Q:ttests}}
+</section>
+
+<section id="anovar">
+<h2>ANOVA implementation in R</h2>
+<p>[[In R, aov(y ~ group) or anova(lm(y ~ group)) gives the ANOVA table with Df, Sum Sq, Mean Sq, F value and Pr(&gt;F) for the group factor and the residuals. The p-value in this row is the overall test across all groups; following it with TukeyHSD() or pairwise.t.test() answers which specific pairs of group means differ, correcting for testing many pairs at once. ~~ R mein aov(y ~ group) ya anova(lm(y ~ group)) group factor aur residuals ke liye Df, Sum Sq, Mean Sq, F value aur Pr(&gt;F) wala ANOVA table deta. Is row ka p-value saare groups ka poora test; TukeyHSD() ya pairwise.t.test() se aage kaunsi jodi group means alag batata, kayi jodiyan ek saath test karne ki saza karte hue.]]</p>
+<div class="demo" id="d-pvalue"><h4>[[Reading a p-value ~~ P-value padhna]]</h4><div class="body"></div></div>
+{{M:anovar}}
+{{Q:anovar}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[reading a coefficient table from summary(lm()), telling the overall ANOVA p-value from a pairwise comparison, and what a small p-value does and does not say ~~ summary(lm()) ka coefficient table padhna, poore ANOVA p-value ko pairwise comparison se alag pehchaanna, aur chhota p-value kya batata kya nahi]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

@@ -1,0 +1,34 @@
+<!-- Own text and examples. -->
+<section id="operation">
+<h2>[[How a CMOS inverter is built ~~ CMOS inverter kaise bana]]</h2>
+<p>[[A CMOS inverter is one pMOS transistor from the output to VDD and one nMOS transistor from the output to ground, with both gates tied to the input. When the input is low the pMOS conducts and pulls the output high; when the input is high the nMOS conducts and pulls it low. ~~ CMOS inverter mein ek pMOS output se VDD tak, aur ek nMOS output se ground tak, dono gate input se jude. Input low ho to pMOS chalu, output high; input high ho to nMOS chalu, output low.]]</p>
+<div class="ex ana"><h4>[[Comparison: A seesaw with one side always up ~~ Misaal: Seesaw jiska ek side hamesha upar]]</h4><p>[[Push one end down and the other end always rises; here, raising the gate voltage always lowers the output. ~~ Ek sira dabao to doosra hamesha uthega; yahan gate voltage badhane se output hamesha girta hai.]]</p></div>
+{{Q:operation}}
+</section>
+<section id="vtc">
+<h2>[[Voltage transfer characteristic ~~ Voltage transfer characteristic]]</h2>
+<p>[[Plotting Vout against Vin gives an S shaped curve with four named points: VOH and VOL are the output levels when the gate is fully in one state, and VIH and VIL are the input voltages where the curve's slope falls to minus one, marking where the gate stops being sure of its output. ~~ Vout ko Vin ke against plot karo to ek S shape curve milta, chaar named point ke saath: VOH aur VOL poori tarah ek state mein output levels, aur VIH aur VIL wo input voltages jahan curve ka slope minus one ho jaata, yani gate apne output ke baare mein pakka nahi rehta.]]</p>
+<div class="demo" id="d-vtc"><h4>[[Read the VTC ~~ VTC padho]]</h4><p class="hint">[[Move Vin and see which region the inverter is in. ~~ Vin ghumao aur dekho inverter kaunse region mein hai.]]</p><div class="body"></div></div>
+{{Q:vtc}}
+{{M:vtc}}
+</section>
+<section id="nm">
+<h2>[[Noise margins ~~ Noise margins]]</h2>
+<p>[[A noise margin is how much unwanted voltage a gate can tolerate on its input before the next gate misreads it: NMH is VOH minus VIH on the high side, and NML is VIL minus VOL on the low side. A good design keeps both comfortably positive. ~~ Noise margin batata ki gate apne input par kitna fazul voltage jhel sakta, agle gate ke galat padhne se pehle: high side par NMH, VOH minus VIH; low side par NML, VIL minus VOL. Achha design dono ko aaram se positive rakhta.]]</p>
+<div class="demo" id="d-nm"><h4>[[Noise margins ~~ Noise margins]]</h4><p class="hint">[[Move the four levels and watch the margins. ~~ Chaaron level ghumao aur margins dekho.]]</p><div class="body"></div></div>
+{{Q:nm}}
+{{M:nm}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[No past papers; the questions follow the syllabus: reading the VTC regions and computing noise margins. ~~ Purane paper nahi; sawaal syllabus se: VTC regions padhna aur noise margins nikaalna.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

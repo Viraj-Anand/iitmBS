@@ -1,0 +1,4 @@
+(()=>{
+  calc('d-ci',[['estimate',0,20,0.5,8],['standard error',0.1,5,0.1,1.2],['t critical (approx)',1.5,3,0.1,2]],([b,se,t])=>({head:['bound','value'],rows:[['lower',neg(b-t*se,2)],['upper',neg(b+t*se,2)]],note:L('If 0 is outside this interval, the coefficient looks significant at this level.','0 is interval ke bahar ho to coefficient significant lagta is level par.')}));
+  calc('d-r2',[['SSR (explained)',0,100,5,60],['SSE (residual)',0,100,5,40]],([ssr,sse])=>{const sst=ssr+sse,r2=sst?ssr/sst:0;return{head:['quantity','value'],rows:[['SST',sst],['R-squared',neg(r2,3)]],note:L(r2>0.7?'A high R-squared: the model explains most of the variation.':r2>0.3?'A moderate R-squared.':'A low R-squared: most variation is left unexplained.',r2>0.7?'Zyaada R-squared: model zyaadaatar variation samjhaata.':r2>0.3?'Darmiyaana R-squared.':'Kam R-squared: zyaadaatar variation bina samjhe.')}});
+})();

@@ -1,0 +1,31 @@
+<!-- Own text and examples. -->
+<section id="sdd">
+<h2>[[Syntax-directed definitions ~~ Syntax-directed definitions]]</h2>
+<p>[[A <b>syntax-directed definition (SDD)</b> attaches an <b>attribute</b> (a value) to each grammar symbol and a <b>semantic rule</b> to each production, computing that attribute from others nearby in the parse tree. A <b>synthesized</b> attribute of a non-terminal is computed only from its own children's attributes (flows bottom-up, e.g. $E.val=E_1.val+E_2.val$); an <b>inherited</b> attribute is computed from its parent's or siblings' attributes (flows top-down or sideways, e.g. passing a declared type down into a list of variable names). An SDD using only synthesized attributes is called <b>S-attributed</b> and can always be evaluated bottom-up, in step with an LR parser; one that also uses inherited attributes is <b>L-attributed</b> if every inherited attribute only ever depends on attributes to its left (or above it) - which is exactly the restriction that lets it still be evaluated in a single left-to-right depth-first pass. ~~ Ek <b>syntax-directed definition (SDD)</b> har grammar symbol ko ek <b>attribute</b> (ek value) deta hai aur har production ko ek <b>semantic rule</b>, jo us attribute ko parse tree mein aas-paas ke doosre attributes se compute karta hai. Ek non-terminal ka <b>synthesized</b> attribute sirf uske apne children ke attributes se compute hota hai (bottom-up flow, jaise $E.val=E_1.val+E_2.val$); ek <b>inherited</b> attribute uske parent ya siblings ke attributes se compute hota hai (top-down ya sideways flow, jaise declared type ko variable names ki list mein neeche pass karna). Sirf synthesized attributes wali SDD <b>S-attributed</b> kehlati hai aur hamesha bottom-up evaluate ho sakti hai, LR parser ke saath; jo inherited bhi use karti hai wo <b>L-attributed</b> hai agar har inherited attribute sirf apne left (ya upar) ke attributes par depend kare - yahi restriction hai jo use ek hi left-to-right depth-first pass mein evaluate hone deta hai.]]</p>
+<div class="demo" id="d-sdd"><h4>[[Classify the SDD ~~ SDD classify karo]]</h4><p class="hint">[[Sort each attribute rule into synthesized or inherited. ~~ Har attribute rule ko synthesized ya inherited mein chhaanto.]]</p><div class="body"></div></div>
+{{Q:sdd}}
+{{M:sdd}}
+</section>
+
+<section id="types">
+<h2>[[Checking types ~~ Types check karna]]</h2>
+<p>[[Type checking walks the parse/syntax tree computing each expression's type and rejecting any operation whose operand types are not allowed together. A <b>coercion</b> (implicit type conversion) is inserted automatically by the compiler when a "widening" conversion is safe and lossless - e.g. an <code>int</code> used where a <code>float</code> is expected is silently widened, since every int value fits exactly as a float. A "narrowing" conversion (e.g. float to int, which can lose the fractional part) is usually NOT done implicitly - most languages require an explicit cast, specifically because it can silently lose information the programmer might not have intended to lose. ~~ Type checking parse/syntax tree ko chalta hai, har expression ka type compute karta hai aur wo operation reject karta hai jiske operand types saath allowed nahi hain. Ek <b>coercion</b> (implicit type conversion) compiler khud daal deta hai jab ek "widening" conversion safe aur lossless ho - jaise <code>int</code> jahan <code>float</code> expect hai, chup-chaap widen ho jaata hai, kyunki har int value float mein exactly fit hoti hai. "Narrowing" conversion (jaise float se int, jisme fractional part kho sakta hai) aam taur par implicitly NAHI hoti - zyadatar languages ek explicit cast maangti hain, khaas kar kyunki ye chup-chaap information kho sakta hai jo programmer shayad khona nahi chahta tha.]]</p>
+<div class="demo" id="d-convert"><h4>[[Allowed or not? ~~ Allowed hai ya nahi?]]</h4><p class="hint">[[Decide whether a type conversion happens implicitly, needs an explicit cast, or is simply disallowed. ~~ Decide karo ek type conversion implicitly hoti hai, explicit cast chahiye, ya bilkul allowed nahi hai.]]</p><div class="body"></div></div>
+{{Q:types}}
+{{M:types}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[telling synthesized from inherited attributes, and deciding when a type conversion is implicit versus needs an explicit cast. ~~ synthesized aur inherited attributes mein farak batana, aur decide karna type conversion implicit hai ya explicit cast chahiye.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

@@ -1,0 +1,32 @@
+<!-- Own text and examples. -->
+<section id="algo">
+<h2>[[FCFS, SJF and Round Robin ~~ FCFS, SJF aur Round Robin]]</h2>
+<p>[[<b>First-Come, First-Served</b> (FCFS) runs processes strictly in the order they arrive, to completion, one after another. It is simple and fair in order, but a single long process at the front makes everyone behind it wait a long time, the <b>convoy effect</b>. <b>Shortest Job First</b> (SJF) instead always picks the process with the smallest remaining burst; this gives the lowest possible average waiting time of any non-preemptive algorithm, but a process with a long burst can be delayed forever if short jobs keep arriving, so it can <b>starve</b> long processes. ~~ <b>First-Come, First-Served</b> (FCFS) processes ko unke aane ke order mein hi poora chalata hai, ek ek karke. Ye simple hai, par aage ka ek lamba process sabko der tak intezaar karwata hai, <b>convoy effect</b>. <b>Shortest Job First</b> (SJF) hamesha sabse chhoti remaining burst wala process chunta hai; ye kisi bhi non-preemptive algorithm ka sabse kam average waiting time deta hai, par agar chhote jobs aate rahein to ek lamba process hamesha ke liye ruk sakta hai, <b>starvation</b>.]]</p>
+<p>[[<b>Round Robin</b> (RR) gives every ready process a fixed slice of time, a <b>quantum</b>; if it is not done, it goes to the back of the queue and waits its turn again. This is fair to every process and keeps the system responsive, but if the quantum is too small the overhead of constant switching grows, and if it is too large RR starts to behave like FCFS. ~~ <b>Round Robin</b> (RR) har ready process ko ek fixed <b>quantum</b> time deta hai; agar wo khatam nahi hua to queue ke peeche chala jaata hai aur apni baari ka phir intezaar karta hai. Ye har process ke saath fair hai aur system ko responsive rakhta hai, par quantum bahut chhota ho to switching ka overhead badhta hai, aur bahut bada ho to RR, FCFS jaisa ban jaata hai.]]</p>
+{{M:algo}}
+</section>
+
+<section id="gantt">
+<h2>[[Reading the numbers off a schedule ~~ Schedule se numbers padhna]]</h2>
+<p>[[Once you know when each process starts and finishes, three numbers follow: <b>waiting time</b> is time spent ready but not running, <b>turnaround time</b> is completion minus arrival, and <b>response time</b> is time from arrival to the <i>first</i> time it gets the CPU. For a process that arrives at time 0, waiting time is simply completion time minus its own burst. ~~ Jab pata ho ki har process kab shuru aur khatam hoti hai, teen numbers nikalte hain: <b>waiting time</b> wo samay hai jab process ready tha par chal nahi raha tha, <b>turnaround time</b> completion minus arrival hai, aur <b>response time</b> arrival se CPU pehli baar milne tak ka samay hai. Jo process time 0 par aaya ho, uska waiting time bas completion time minus uski apni burst hai.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua sawaal]]</h4><p>[[Three processes with bursts 5, 3 and 1 arrive together and run FCFS in that order. The third one, with burst 1, finishes at time 9 (5+3+1), so its turnaround is 9 and its waiting time is $9-1=8$, even though its own work took only 1 unit: it simply waited behind the other two. ~~ Teen processes, burst 5, 3 aur 1, saath aate hain aur FCFS mein isi order mein chalte hain. Teesra, jiski burst 1 hai, time 9 par khatam hota hai (5+3+1), isliye uska turnaround 9 hai aur waiting time $9-1=8$, haalanki uska apna kaam sirf 1 unit tha: wo bas doosron ke peeche ruka raha.]]</p></div>
+<div class="demo" id="d-rr"><h4>[[Run Round Robin ~~ Round Robin chalao]]</h4><p class="hint">[[Change the quantum and watch the schedule and the average waiting time change. ~~ Quantum badlo aur schedule aur average waiting time badalte dekho.]]</p><div class="body"></div></div>
+<div class="demo" id="d-sjf"><h4>[[FCFS or SJF? ~~ FCFS ya SJF?]]</h4><p class="hint">[[Compare the two on the same five processes. ~~ Dono ko ek hi paanch processes par compare karo.]]</p><div class="body"></div></div>
+{{Q:gantt}}
+{{M:gantt}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[computing average waiting time for FCFS, SJF and Round Robin from a list of burst times, and the drawback of each algorithm. ~~ burst times ki list se FCFS, SJF aur Round Robin ka average waiting time nikalna, aur har algorithm ki kami.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

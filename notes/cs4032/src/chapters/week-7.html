@@ -1,0 +1,24 @@
+<!-- Own text and examples. -->
+<section id="expr">
+<h2>[[Translating expressions to three-address code ~~ Expressions ko three-address code mein translate karna]]</h2>
+<p>[[<b>Three-address code (TAC)</b> is a simple intermediate representation where every instruction has at most one operator and at most three addresses (one result, up to two operands), like <code>t1 = b * c</code>. A tree-walking translator generates TAC for an expression bottom-up: to translate $E_1\ op\ E_2$, first recursively translate $E_1$ (getting a place holding its value, say $t_1$), then recursively translate $E_2$ (getting $t_2$), then emit one new instruction <code>tNEW = t1 op t2</code> using a freshly invented <b>temporary</b> name, and return that new temporary as this expression's place. Operator precedence and associativity are already baked into the parse tree's shape by this point, so the translator simply follows the tree - it never has to re-derive precedence itself. ~~ <b>Three-address code (TAC)</b> ek simple intermediate representation hai jahan har instruction mein zyada se zyada ek operator aur teen addresses hote hain (ek result, do operands tak), jaise <code>t1 = b * c</code>. Ek tree-walking translator expression ke liye TAC bottom-up banata hai: $E_1\ op\ E_2$ translate karne ke liye, pehle $E_1$ ko recursively translate karo (iski value rakhne wali jagah milti hai, maan lo $t_1$), phir $E_2$ ko recursively translate karo ($t_2$ milta hai), phir ek naya instruction <code>tNEW = t1 op t2</code> emit karo ek naye bane <b>temporary</b> naam se, aur us naye temporary ko is expression ki place ke roop mein return karo. Operator precedence aur associativity is point tak parse tree ke shape mein pehle se baked-in hote hain, to translator sirf tree follow karta hai - use precedence dobara derive karne ki zaroorat nahi.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua sawaal]]</h4><p>[[For <code>a + b * c</code>, since * binds tighter, the tree has + at the root with b*c as its right child. TAC: <code>t1 = b * c</code> then <code>t2 = a + t1</code>. ~~ <code>a + b * c</code> ke liye, kyunki * tighter bind karta hai, tree mein root par + hota hai aur uska right child b*c. TAC: <code>t1 = b * c</code> phir <code>t2 = a + t1</code>.]]</p></div>
+<div class="demo" id="d-tac"><h4>[[Generate the code ~~ Code banao]]</h4><p class="hint">[[Walk an expression tree bottom-up and emit one TAC instruction at a time. ~~ Expression tree ko bottom-up chalo aur ek ek karke TAC instruction banao.]]</p><div class="body"></div></div>
+{{Q:expr}}
+{{M:expr}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[generating three-address code for a given expression, with temporaries numbered in the order they are created. ~~ diye gaye expression ke liye three-address code banana, temporaries ko unke banne ke order mein number karte hue.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

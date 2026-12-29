@@ -1,0 +1,28 @@
+<section id="linmap">
+<h2>Linear transformations</h2>
+<p>[[A function $T:V\to W$ between vector spaces is linear if it respects both operations: $T(u+v)=T(u)+T(v)$ for every u, v, and $T(cv)=cT(v)$ for every scalar c. Every linear map sends the zero vector to the zero vector. ~~ Vector spaces ke beech function $T:V\to W$ linear hai agar ye dono operations ka maan rakhe: har u, v ke liye $T(u+v)=T(u)+T(v)$, aur har scalar c ke liye $T(cv)=cT(v)$. Har linear map zero vector ko zero vector par bhejta hai.]]</p>
+<div class="ex"><h4>[[Worked example: checking linearity ~~ Hal kiya hua example: linearity check]]</h4><p>[[Is $T(x,y)=(x+1,y)$ linear? Check $T(0,0)=(1,0)$, not $(0,0)$, so it already fails: this map is only a shift, not linear. $T(x,y)=(2x,3y)$ passes both tests and is linear. ~~ Kya $T(x,y)=(x+1,y)$ linear hai? $T(0,0)=(1,0)$ check karo, $(0,0)$ nahi, isliye wahin fail ho gaya: ye map sirf shift hai, linear nahi. $T(x,y)=(2x,3y)$ dono tests pass karta hai aur linear hai.]]</p></div>
+<p>[[Every linear map $T:\mathbb R^n\to\mathbb R^m$ can be written as $T(v)=Av$ for some m by n matrix A; the columns of A are exactly $T(e_1),\dots,T(e_n)$, the images of the standard basis vectors. ~~ Har linear map $T:\mathbb R^n\to\mathbb R^m$, kisi m guna n matrix A ke liye $T(v)=Av$ ki tarah likha ja sakta hai; A ke columns theek $T(e_1),\dots,T(e_n)$ hain, standard basis vectors ke images.]]</p>
+{{Q:linmap}}
+{{M:linmap}}
+</section>
+<section id="nullity">
+<h2>Null space, kernel and rank-nullity</h2>
+<p>[[The null space (or kernel) of a linear map T is the set of vectors that T sends to zero: $\ker(T)=\{v:T(v)=0\}$. For a matrix A, this is the solution set of $Ax=0$, found by row reducing A and solving for the free variables. ~~ Linear map T ka null space (ya kernel) un vectors ka set hai jinhe T zero par bhejta hai: $\ker(T)=\{v:T(v)=0\}$. Matrix A ke liye, ye $Ax=0$ ka solution set hai, A ko row reduce karke aur free variables solve karke milta hai.]]</p>
+<p>[[The rank-nullity theorem ties rank and nullity together: for $T:\mathbb R^n\to\mathbb R^m$, $\text{rank}(T)+\text{nullity}(T)=n$, the dimension of the starting space. A bigger kernel means a smaller rank, and the two always add up to n. ~~ Rank-nullity theorem rank aur nullity ko jodta hai: $T:\mathbb R^n\to\mathbb R^m$ ke liye, $\text{rank}(T)+\text{nullity}(T)=n$, shuruaati space ka dimension. Bada kernel ka matlab chhota rank, aur dono hamesha n tak jodte hain.]]</p>
+<div class="demo" id="d-null"><h4>[[Find the null space ~~ Null space dhoondo]]</h4><p class="hint">[[Change the matrix and watch the rank and nullity add up to the number of columns. ~~ Matrix badlo aur dekho rank aur nullity columns ki ginti tak jodte hain.]]</p><div class="body"></div></div>
+{{M:nullity}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[checking whether a given map is linear, and using the rank-nullity theorem. ~~ diya gaya map linear hai ya nahi ye check karna, aur rank-nullity theorem use karna.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

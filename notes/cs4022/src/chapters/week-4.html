@@ -1,0 +1,33 @@
+<!-- Own text and examples. -->
+<section id="fork">
+<h2>[[fork and its two returns ~~ fork aur uske do return]]</h2>
+<p>[[<code>fork()</code> makes a near-exact copy of the calling process: same code, same variables, same open files, a new process id. It is unusual because it <b>returns twice</b>: in the parent it returns the child's new pid, and in the child it returns 0. Both processes then keep running from right after the <code>fork()</code> call, and the kernel does not promise which one runs first. ~~ <code>fork()</code> calling process ki lagbhag poori copy banata hai: wahi code, wahi variables, wahi open files, bas ek nayi process id. Ye isliye alag hai ki ye <b>do baar return</b> karta hai: parent mein ye child ka naya pid deta hai, aur child mein 0. Dono processes <code>fork()</code> ke theek baad se chalte rehte hain, aur kernel ye promise nahi karta ki kaun pehle chalega.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua sawaal]]</h4><p>[[<code>int r = fork(); if (r == 0) printf("child\n"); else printf("parent\n");</code> always prints both lines, one from each process, but the <b>order between them</b> is not fixed: "child" and "parent" can come out in either order, since the OS can run the two processes in any sequence. ~~ <code>int r = fork(); if (r == 0) printf("child\n"); else printf("parent\n");</code> hamesha dono lines print karta hai, ek har process se, par unka <b>order fixed nahi hai</b>: "child" aur "parent" kisi bhi order mein aa sakte hain, kyunki OS dono processes ko kisi bhi tarteeb mein chala sakta hai.]]</p></div>
+<div class="demo" id="d-fork"><h4>[[Trace both paths ~~ Dono raaste dekho]]</h4><p class="hint">[[Step through the parent and the child separately, from the same fork. ~~ Ek hi fork se parent aur child ko alag alag step se dekho.]]</p><div class="body"></div></div>
+{{Q:fork}}
+{{M:fork}}
+</section>
+
+<section id="exitwait">
+<h2>[[exit, wait, zombies and orphans ~~ exit, wait, zombies aur orphans]]</h2>
+<p>[[A process ends by calling <code>exit(status)</code>. It frees most of its resources but its exit status stays behind in a small, dead entry, called a <b>zombie</b>, until its parent calls <code>wait()</code> to collect that status. Only then does the entry truly disappear. If a parent never calls <code>wait()</code>, its finished children stay zombies. ~~ Process <code>exit(status)</code> bulakar khatam hota hai. Ye apne zyada tar resources free kar deta hai par uska exit status ek chhoti, mari hui entry mein rehta hai, jise <b>zombie</b> kehte hain, jab tak parent <code>wait()</code> bulakar wo status na le le. Tabhi entry sach mein mit ti hai. Agar parent kabhi <code>wait()</code> na bulaye, to uske khatam hue bachche zombie hi rehte hain.]]</p>
+<p>[[If a parent exits <b>before</b> its child, the child becomes an <b>orphan</b> and is re-parented to the first process, <code>init</code>, which calls <code>wait()</code> on every child it adopts so orphans never pile up as zombies forever. A <b>daemon</b> is a process that deliberately detaches itself to run in the background, often by forking once and letting the first child carry on alone; it is a willing orphan, not an accidental one. ~~ Agar parent apne bachche se <b>pehle</b> exit kare, to bachcha <b>orphan</b> ban jaata hai aur pehli process, <code>init</code>, ka bachcha ban jaata hai, jo apne gode liye har bachche par <code>wait()</code> bulata hai taaki orphans hamesha ke liye zombie na reh jaayein. <b>Daemon</b> wo process hai jo jaan-boojhkar background mein chalne ke liye khud ko alag kar leta hai, aksar ek baar fork karke pehle bachche ko akela chhod kar; ye ek chaahta hua orphan hai, galti se bana hua nahi.]]</p>
+<div class="demo" id="d-zombie"><h4>[[Sort the statement ~~ Statement ko chhaanto]]</h4><p class="hint">[[Is this true or false about exit, wait and these special processes? ~~ Ye exit, wait aur in khaas processes ke baare mein sahi hai ya galat?]]</p><div class="body"></div></div>
+{{Q:exitwait}}
+{{M:exitwait}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[what fork returns to the parent and the child, which output orders are possible, and the differences between a zombie, an orphan and a daemon. ~~ fork parent aur child ko kya return karta hai, kaunse output order mumkin hain, aur zombie, orphan aur daemon mein farak.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

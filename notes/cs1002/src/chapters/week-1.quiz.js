@@ -1,0 +1,26 @@
+module.exports=({group,num,mcq,multiq,mc})=>{
+mc('vartype','[[What is the type of the value produced by <code>3 / 2</code>? ~~ <code>3 / 2</code> se jo value banti hai uska type kya hai?]]',[
+ ['float',1,'[[Right. The plain division operator always gives a float, even when it divides evenly. ~~ Sahi. Plain division operator hamesha float deta hai, chahe bhaag poora ho jaaye.]]'],
+ ['int',0,'[[Only // keeps an int when both inputs are ints. ~~ Dono int hon to bhi int sirf // se milta hai.]]'],
+ ['str',0,'[[Nothing here was text. ~~ Yahan kuch bhi text nahi tha.]]'],
+ ['bool',0,'[[A division does not produce True or False. ~~ Division se True ya False nahi banta.]]']],
+ '[[Try it with numbers that do not divide evenly. ~~ Aise numbers lo jo poore na bantein.]]','[[<code>/</code> always returns a float in Python 3. ~~ Python 3 mein <code>/</code> hamesha float deta hai.]]');
+mc('cast','[[What does <code>int("3") + int("07")</code> give? ~~ <code>int("3") + int("07")</code> ka jawab kya hai?]]',[
+ ['10',1,'[[Right. Both strings are cast to ints first, so leading zeros are dropped and the numbers are added. ~~ Sahi. Dono strings pehle int mein cast hoti hain, aage ka zero hat jaata hai, phir jod hota hai.]]'],
+ ['"307"',0,'[[That would happen only if both stayed strings. ~~ Ye tabhi hota agar dono string hi rehti.]]'],
+ ['"10"',0,'[[int() removes the quotes; the result is a number, not text. ~~ int() quotes hata deta hai; jawab number hai, text nahi.]]'],
+ ['Error',0,'[[Both "3" and "07" are valid whole numbers, so int() works fine on each. ~~ "3" aur "07" dono valid whole number hain, isliye int() theek se chalta hai.]]']],
+ '[[Cast each piece before adding. ~~ Jodne se pehle har tukda cast karo.]]','[[int("3") is 3, int("07") is 7, and 3 + 7 is 10. ~~ int("3") = 3, int("07") = 7, aur 3 + 7 = 10.]]');
+mc('ops','[[What does <code>2 + 3 * 2 ** 2</code> evaluate to? ~~ <code>2 + 3 * 2 ** 2</code> ka jawab kya hai?]]',[
+ ['14',1,'[[Right. Power runs before multiply, which runs before add: 2 ** 2 = 4, 3 * 4 = 12, 2 + 12 = 14. ~~ Sahi. Power pehle, phir multiply, phir add: 2 ** 2 = 4, 3 * 4 = 12, 2 + 12 = 14.]]'],
+ ['20',0,'[[That treats + and * left to right without precedence. ~~ Ye bina precedence ke seedhe left se right kar diya.]]'],
+ ['16',0,'[[That squares (2 + 3) * 2 first, which is not how precedence works here. ~~ Ye pehle (2 + 3) * 2 ko square kar diya, jo precedence ke hisaab se nahi hai.]]'],
+ ['24',0,'[[Multiplication and addition are not both applied to the whole expression at once. ~~ Multiplication aur addition poori expression par ek saath nahi lagte.]]']],
+ '[[Power first, then multiply, then add. ~~ Pehle power, phir multiply, phir add.]]','[[2 ** 2 = 4; 3 * 4 = 12; 2 + 12 = 14. ~~ 2 ** 2 = 4; 3 * 4 = 12; 2 + 12 = 14.]]');
+group('[[Working it out ~~ Khud nikaalo]]');
+num('Floor division and modulo','operators',[[29,4],[47,6],[53,8]],(a,b)=>({q:`<p>[[What is <code>${a} // ${b}</code>? ~~ <code>${a} // ${b}</code> ka jawab kya hai?]]</p>`,a:Math.floor(a/b),w:[[a%b,'[[That is a % b, the remainder, not the floor division. ~~ Ye a % b hai, remainder, floor division nahi.]]'],[+(a/b).toFixed(2),'[[Floor division drops everything after the decimal point. ~~ Floor division decimal point ke baad sab hata deta hai.]]']],h:'[[Divide, then round down. ~~ Bhaag karo, phir neeche round karo.]]',s:`<p>$${a}=${Math.floor(a/b)}\\times ${b}+${a%b}$, [[so ~~ isliye]] $${a}\\ //\\ ${b}=${Math.floor(a/b)}$.</p>`}));
+num('Precedence','operators',[[2,3,4],[1,5,2],[3,2,3]],(a,b,c)=>({q:`<p>[[What is <code>${a} + ${b} * ${c}</code>? ~~ <code>${a} + ${b} * ${c}</code> ka jawab kya hai?]]</p>`,a:a+b*c,w:[[(a+b)*c,'[[Multiplication happens before addition unless brackets say otherwise. ~~ Bracket na ho to multiplication pehle, addition baad mein.]]']],h:'[[Multiply before you add. ~~ Jodne se pehle guna karo.]]',s:`<p>$${b}\\times ${c}=${b*c}$, [[then ~~ phir]] $${a}+${b*c}=${a+b*c}$.</p>`}));
+group('[[Types and casting ~~ Types aur casting]]');
+multiq('Same value, different type','types','[[Which of these equal 7 when Python checks with ==? ~~ Python == se check kare to inme se kaun 7 ke barabar hai?]]',[['7',1],['7.0',1],['"7"',0],['int("7")',1]],'[[== compares value across numeric types, but a string never equals a number. ~~ == numeric types mein value compare karta hai, par string kabhi number ke barabar nahi.]]','[[7, 7.0 and int("7") all carry the value 7. The string "7" is text, not a number, so it is never equal to 7. ~~ 7, 7.0 aur int("7") teeno ki value 7 hai. String "7" text hai, number nahi, isliye kabhi 7 ke barabar nahi.]]');
+mcq('Boolean arithmetic','types','[[What does <code>True + True + False</code> give? ~~ <code>True + True + False</code> ka jawab kya hai?]]',[['2',1],['"TrueTrueFalse"',0,'[[+ on booleans adds, it does not join text. ~~ Booleans par + jodta hai, text nahi jodta.]]'],['True',0,'[[The sum of booleans is a number, not a boolean. ~~ Booleans ka jod number hota hai, boolean nahi.]]'],['Error',0,'[[Booleans behave like 1 and 0 in arithmetic. ~~ Arithmetic mein booleans 1 aur 0 ki tarah chalte hain.]]']],'[[True behaves like 1, False like 0. ~~ True 1 jaisa chalta hai, False 0 jaisa.]]','[[True is 1, False is 0, so 1 + 1 + 0 = 2. ~~ True = 1, False = 0, isliye 1 + 1 + 0 = 2.]]');
+};

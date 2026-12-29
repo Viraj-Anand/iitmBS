@@ -1,0 +1,5 @@
+(()=>{
+  calc('d-lsq',[['slope a',0,4,0.5,1],['intercept b',0,10,1,3]],([a,b])=>{const xs=[1,2,3,4],ys=[4,6,7,10];const sse=xs.reduce((s,x,i)=>s+(ys[i]-(a*x+b))**2,0);
+    return{head:['quantity','value'],rows:[['sum of squared errors',neg(sse,2)]],note:L('Move the sliders to find values near slope 2, intercept 2, where the error is smallest.','Sliders ko slope 2, intercept 2 ke kareeb le jao, jahan error sabse chhota.')}});
+  pickshow('d-estim',[['full rank X: any c^T beta',true],['one-way ANOVA, single group mean mu + tau_1 alone',false],['one-way ANOVA, contrast tau_1 - tau_2',true]],ok=>({head:['estimable?'],rows:[[ok?'yes':'not on its own, with this coding']],note:L(ok?'This combination can be written as some linear combination of the observations\u2019 expectations.':'With the usual less-than-full-rank coding, this single quantity cannot be pinned down alone, though a contrast between two such quantities often can.',ok?'Ye combination observations ki expectations ke kisi linear combination se likha ja sakta.':'Aam less-than-full-rank coding mein, ye akela quantity tay nahi hota, par do aise quantities ka contrast aksar ho sakta.')}));
+})();

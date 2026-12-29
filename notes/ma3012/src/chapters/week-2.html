@@ -1,0 +1,30 @@
+<section id="intro">
+<h2>Introduction to linear models</h2>
+<p>[[A simple linear model says $y=\beta_0+\beta_1x+\epsilon$, where $\beta_0$ is the intercept, $\beta_1$ the slope, and $\epsilon$ random error with mean 0. Fitting the model estimates $\beta_0,\beta_1$ from data as $\hat\beta_0,\hat\beta_1$, giving a fitted line $\hat y=\hat\beta_0+\hat\beta_1x$. The model is linear in the parameters, not necessarily in x: $y=\beta_0+\beta_1x^2+\epsilon$ is still a linear model. ~~ Simple linear model: $y=\beta_0+\beta_1x+\epsilon$, $\beta_0$ intercept, $\beta_1$ slope, $\epsilon$ random error, mean 0. Fit karne se data se $\hat\beta_0,\hat\beta_1$ estimate hote, fitted line $\hat y=\hat\beta_0+\hat\beta_1x$. Model parameters mein linear hai, x mein zaroori nahi: $y=\beta_0+\beta_1x^2+\epsilon$ bhi linear model hai.]]</p>
+<div class="demo" id="d-fit"><h4>[[Fit a line by eye ~~ Aankh se line fit karo]]</h4><div class="body"></div></div>
+{{M:intro}}
+{{Q:intro}}
+</section>
+
+<section id="residual">
+<h2>Residual analysis</h2>
+<p>[[A residual is $e_i=y_i-\hat y_i$, the gap between an observed value and the model's fitted value. A residual plot (residuals against fitted values or against x) with no pattern supports the model; a curve suggests a missing term, and a funnel shape (growing spread) suggests non-constant variance, which breaks an assumption needed for standard inference. ~~ Residual $e_i=y_i-\hat y_i$, observed value aur model ke fitted value ke beech ka gap. Residual plot (residuals vs fitted ya x) mein koi pattern na ho to model theek; curve ho to koi term chhoot raha, funnel shape (badhta spread) non-constant variance batata, jo standard inference ki assumption todta.]]</p>
+<div class="demo" id="d-res"><h4>[[Residuals from a fit ~~ Fit se residuals]]</h4><div class="body"></div></div>
+{{M:residual}}
+{{Q:residual}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[reading off slope and intercept from a fitted line, and spotting a pattern in a residual plot ~~ fitted line se slope aur intercept padhna, aur residual plot mein pattern pakadna]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

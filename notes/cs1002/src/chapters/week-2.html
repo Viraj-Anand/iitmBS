@@ -1,0 +1,44 @@
+<section id="strings">
+<h2>Strings and slicing</h2>
+<p>[[A string is a sequence of characters, indexed from 0. <code>s[0]</code> is the first character, <code>s[-1]</code> is the last. A slice <code>s[a:b]</code> takes characters from index <code>a</code> up to, but not including, <code>b</code>. ~~ String characters ki ek sequence hai, 0 se index hoti hai. <code>s[0]</code> pehla character hai, <code>s[-1]</code> aakhri. Slice <code>s[a:b]</code> index <code>a</code> se <code>b</code> tak characters leta hai, <code>b</code> ko chhod kar.]]</p>
+<div class="key">$$s = \texttt{"python"},\quad s[1:4] = \texttt{"yth"},\quad s[::-1] = \texttt{"nohtyp"}$$</div>
+<p>[[A step in a slice, <code>s[a:b:c]</code>, skips by <code>c</code>; a step of <code>-1</code> reads the string backwards. Strings cannot be changed in place: every method that looks like it edits a string actually returns a new one. ~~ Slice mein step, <code>s[a:b:c]</code>, <code>c</code> se chhalaang maarta hai; step <code>-1</code> string ko ulta padhta hai. Strings ko jagah par badal nahi sakte: jo method edit karta lagta hai wo asal mein nayi string lautaata hai.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[For <code>s = "hello world"</code>, <code>s[:5]</code> gives <code>"hello"</code>, and <code>s[6:]</code> gives <code>"world"</code>: leaving out a bound means "from the start" or "to the end". ~~ <code>s = "hello world"</code> ke liye, <code>s[:5]</code> deta hai <code>"hello"</code>, aur <code>s[6:]</code> deta hai <code>"world"</code>: bound chhodna matlab "shuru se" ya "aakhir tak".]]</p></div>
+{{Q:slice}}
+{{M:strings}}
+</section>
+<section id="methods">
+<h2>String methods</h2>
+<p>[[Common methods: <code>.upper()</code> and <code>.lower()</code> change case, <code>.strip()</code> removes spaces from the ends, <code>.split(sep)</code> breaks a string into a list, <code>.join(list)</code> glues a list back into one string, and <code>.replace(a, b)</code> swaps every <code>a</code> for <code>b</code>. ~~ Aam methods: <code>.upper()</code> aur <code>.lower()</code> case badalte hain, <code>.strip()</code> dono taraf ki spaces hata deta hai, <code>.split(sep)</code> string ko list mein todta hai, <code>.join(list)</code> list ko wapas ek string mein chipkata hai, aur <code>.replace(a, b)</code> har <code>a</code> ko <code>b</code> se badalta hai.]]</p>
+<p>[[Escape characters start with a backslash inside a string: <code>\n</code> is a new line, <code>\t</code> is a tab, <code>\\</code> is a single backslash. An f-string, <code>f"{x} items"</code>, drops a variable's value straight into text. ~~ Escape characters string ke andar backslash se shuru hote hain: <code>\n</code> nayi line hai, <code>\t</code> tab hai, <code>\\</code> ek backslash hai. F-string, <code>f"{x} items"</code>, variable ki value seedhe text mein daal deta hai.]]</p>
+<div class="ex ana"><h4>[[Comparison: folding a letter ~~ Misaal: chitthi ko mod'na]]</h4><p>[[.split() is like cutting a long letter into separate sentences at every comma; .join() is folding those sentences back into one letter with a chosen glue between them. ~~ .split() lambi chitthi ko har comma par alag sentences mein kaatne jaisa hai; .join() un sentences ko wapas chune hue glue se ek chitthi mein jodna hai.]]</p></div>
+{{Q:method}}
+{{M:methods}}
+</section>
+<section id="conditions">
+<h2>Conditional statements</h2>
+<p>[[<code>if</code> runs a block only when its condition is true. <code>elif</code> checks another condition only if every earlier one failed. <code>else</code> catches whatever is left. Python checks the conditions in order and runs the first block that matches, then skips the rest. ~~ <code>if</code> apna block tabhi chalata hai jab condition sach ho. <code>elif</code> agla condition tabhi check karta hai jab pichla sab fail ho chuka ho. <code>else</code> jo bacha wo pakad leta hai. Python conditions ko kram mein check karta hai, pehla milta hua block chalata hai, baaki chhod deta hai.]]</p>
+<div class="ex"><h4>[[Worked example: a grading scheme ~~ Hal kiya hua example: grading scheme]]</h4><p>[[With marks 72 and the chain <code>if marks >= 90: "A" elif marks >= 75: "B" elif marks >= 60: "C" else: "D"</code>, Python checks 72 >= 90 (false), then 72 >= 75 (false), then 72 >= 60 (true): it prints "C" and never looks at the <code>else</code>. ~~ Marks 72 aur chain <code>if marks >= 90: "A" elif marks >= 75: "B" elif marks >= 60: "C" else: "D"</code> ke saath, Python pehle 72 >= 90 check karta hai (false), phir 72 >= 75 (false), phir 72 >= 60 (true): "C" print hota hai, <code>else</code> kabhi dekha hi nahi jaata.]]</p></div>
+<p>[[Nested if statements put one condition inside another, for when a choice depends on an earlier choice. Indentation alone marks which lines belong to which block. ~~ Nested if ek condition ko doosre ke andar rakhta hai, jab ek choice pichli choice par nirbhar ho. Sirf indentation se pata chalta hai ki kaunsi lines kis block mein hain.]]</p>
+<div class="demo" id="d-cond"><h4>[[Trace an if-elif-else ~~ If-elif-else ko chalao]]</h4><p class="hint">[[Move the value and watch which branch is taken. ~~ Value badlo aur dekho kaunsa branch chalta hai.]]</p><div class="body"></div></div>
+{{Q:ifelif}}
+{{M:conditions}}
+</section>
+<section id="imports">
+<h2>Importing libraries</h2>
+<p>[[<code>import math</code> brings in a whole module, used as <code>math.sqrt(9)</code>. <code>from math import sqrt</code> brings in just one name, used directly as <code>sqrt(9)</code>. <code>import math as m</code> gives the module a short nickname, <code>m</code>. ~~ <code>import math</code> poora module le aata hai, <code>math.sqrt(9)</code> se use hota hai. <code>from math import sqrt</code> sirf ek naam leta hai, seedhe <code>sqrt(9)</code> se use hota hai. <code>import math as m</code> module ko chhota naam, <code>m</code>, deta hai.]]</p>
+{{M:imports}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[tracing an if-elif-else chain, and reading or slicing strings. ~~ if-elif-else chain chalaana, aur strings padhna ya slice karna.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

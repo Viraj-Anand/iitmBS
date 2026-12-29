@@ -1,0 +1,48 @@
+<section id="setup">
+<h2>Null, alternative and test</h2>
+<p>[[The <b>null hypothesis</b> $H_0$ is the default claim; the <b>alternative</b> $H_A$ is what you suspect. A <b>test</b> is a rule on the sample: reject $H_0$ when a test statistic lands in the <b>rejection region</b>. We never prove $H_0$; we reject it or fail to reject it. ~~ <b>Null hypothesis</b> $H_0$ default daava hai; <b>alternative</b> $H_A$ jo aapko shak hai. <b>Test</b> sample par ek niyam: test statistic <b>rejection region</b> mein aaye to $H_0$ reject. $H_0$ kabhi saabit nahi hota; reject karte hain ya reject nahi kar paate.]]</p>
+<p>[[A hypothesis is <b>simple</b> if it fixes the distribution completely ($\mu=300$) and <b>composite</b> if it allows many values ($\mu\gt300$, $\mu\ne300$). The alternative decides the shape of the test: right-tailed ($\gt$), left-tailed ($\lt$) or two-sided ($\ne$). ~~ Hypothesis <b>simple</b> jab distribution poora tay ho ($\mu=300$), <b>composite</b> jab kai values ho ($\mu\gt300$, $\mu\ne300$). Alternative test ki shakal tay karta hai: right-tailed ($\gt$), left-tailed ($\lt$) ya two-sided ($\ne$).]]</p>
+<div class="ex ana"><h4>[[Comparison: a court ~~ Misaal: adalat]]</h4><p>[[The accused is innocent until the evidence is too strong. Innocence is $H_0$. "Not guilty" does not prove innocence. ~~ Saboot bahut mazboot hone tak aaropi nirdosh. Nirdoshi $H_0$ hai. "Not guilty" se nirdoshi saabit nahi hoti.]]</p></div>
+{{Q:tail}}
+{{M:setup}}
+</section>
+<section id="errors">
+<h2>Two errors, size and power</h2>
+<div class="scroll"><table><thead><tr><th></th><th>[[Keep $H_0$ ~~ $H_0$ rakho]]</th><th>[[Reject $H_0$ ~~ $H_0$ reject]]</th></tr></thead><tbody><tr><td>[[$H_0$ true ~~ $H_0$ sach]]</td><td>[[correct ~~ sahi]]</td><td>[[Type I error ~~ Type I error]]</td></tr><tr><td>[[$H_A$ true ~~ $H_A$ sach]]</td><td>[[Type II error ~~ Type II error]]</td><td>[[correct ~~ sahi]]</td></tr></tbody></table></div>
+<div class="key">$$\alpha=P(\text{reject}\mid H_0),\qquad \beta=P(\text{keep}\mid H_A),\qquad \text{Power}=1-\beta$$</div>
+<p>[[$\alpha$ is the <b>size</b> or significance level. For a fixed $n$, making rejection harder lowers $\alpha$ and raises $\beta$. A larger $n$ with the same cut-off for $\bar X$ on the right of $\mu_0$ lowers $\alpha$, because $\bar X$ spreads less. ~~ $\alpha$ <b>size</b> ya significance level hai. Fixed $n$ par reject karna mushkil karo to $\alpha$ ghatta, $\beta$ badhta hai. $\mu_0$ ke daayin taraf $\bar X$ ka cut-off wahi rakh kar $n$ badhao to $\alpha$ ghatta hai, kyunki $\bar X$ kam failta hai.]]</p>
+<div class="ex"><h4>[[Worked example: size and power ~~ Example: size aur power]]</h4><p>[[$\sigma=10$, $n=25$, test $H_0:\mu=50$ against $\mu\gt50$, reject if $\bar X\gt53$. $\sigma/\sqrt n=2$. $\alpha=P(Z\gt1.5)\approx0.067$. If really $\mu=55$, power $=P(Z\gt-1)\approx0.841$. ~~ $\sigma=10$, $n=25$, $H_0:\mu=50$ banaam $\mu\gt50$, $\bar X\gt53$ par reject. $\sigma/\sqrt n=2$. $\alpha=P(Z\gt1.5)\approx0.067$. Asal mein $\mu=55$ ho to power $=P(Z\gt-1)\approx0.841$.]]</p></div>
+<div class="demo" id="d-power"><h4>[[Trade alpha for power ~~ Alpha aur power ka len-den]]</h4><p class="hint">[[Same test as above. Move the cut-off, n and the true mean. ~~ Upar wala test. Cut-off, n aur asli mean badlo.]]</p><div class="body"></div></div>
+{{Q:errors}}
+{{M:errors}}
+</section>
+<section id="ztest">
+<h2>The z-test for a mean</h2>
+<p>[[Use it when the data are normal (or $n$ is large) and $\sigma$ is <b>known</b>. ~~ Data normal ho (ya $n$ bada) aur $\sigma$ <b>pata</b> ho tab.]]</p>
+<div class="key">$$Z=\frac{\bar X-\mu_0}{\sigma/\sqrt n}\sim N(0,1)\ \text{under }H_0$$</div>
+<p>[[Reject if $Z\gt z_\alpha$ (right), $Z\lt-z_\alpha$ (left) or $|Z|\gt z_{\alpha/2}$ (two-sided). Common values: $z_{0.05}=1.645$, $z_{0.025}=1.96$, $z_{0.01}=2.326$. ~~ Reject karo agar $Z\gt z_\alpha$ (right), $Z\lt-z_\alpha$ (left) ya $|Z|\gt z_{\alpha/2}$ (two-sided). Aam values: $z_{0.05}=1.645$, $z_{0.025}=1.96$, $z_{0.01}=2.326$.]]</p>
+<p>[[To design a test, fix $\alpha$ and solve for the cut-off $c=\mu_0+z_\alpha\sigma/\sqrt n$. To also get power $1-\beta$ at a true mean $\mu_1$, $n\ge\big((z_\alpha+z_\beta)\sigma/(\mu_1-\mu_0)\big)^2$. ~~ Test banane ko $\alpha$ tay karo aur cut-off $c=\mu_0+z_\alpha\sigma/\sqrt n$. $\mu_1$ par power $1-\beta$ bhi chahiye to $n\ge\big((z_\alpha+z_\beta)\sigma/(\mu_1-\mu_0)\big)^2$.]]</p>
+{{Q:reject}}
+{{M:ztest}}
+</section>
+<section id="pvalue">
+<h2>The p-value</h2>
+<p>[[The <b>p-value</b> is the probability, assuming $H_0$, of a statistic at least as extreme as the one observed. Reject when p-value $\le\alpha$. It is the smallest $\alpha$ at which these data would reject. It is <i>not</i> the probability that $H_0$ is true. ~~ <b>p-value</b> $H_0$ maan kar, observed jitna ya usse zyada extreme statistic aane ki probability hai. p-value $\le\alpha$ ho to reject. Ye sabse chhota $\alpha$ hai jis par ye data reject karega. Ye $H_0$ ke sach hone ki probability <i>nahi</i> hai.]]</p>
+<div class="key">$$\text{right: }P(Z\ge z),\quad \text{left: }P(Z\le z),\quad \text{two-sided: }2P(Z\ge|z|)$$</div>
+<div class="demo" id="d-p"><h4>[[Find the p-value ~~ p-value nikaalo]]</h4><p class="hint">[[Move the observed z and pick the alternative. ~~ Observed z khiskao aur alternative chuno.]]</p><div class="body"></div></div>
+{{Q:pval}}
+{{M:pvalue}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[stating the hypotheses and picking the tail, finding the significance level of a given rejection rule, the z-test decision or p-value, and power. ~~ hypotheses likhna aur tail chunna, diye rejection rule ka significance level, z-test ka faisla ya p-value, aur power.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

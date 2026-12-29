@@ -1,0 +1,35 @@
+<!-- Own text and examples. -->
+<section id="static">
+<h2>[[Static CMOS gates ~~ Static CMOS gates]]</h2>
+<p>[[A static CMOS gate pairs a pull-down network of nMOS transistors, wired to match the expression for when the output should be low, with a pull-up network of pMOS transistors that is its exact dual. Series nMOS transistors act like an AND into the pull-down, and parallel nMOS transistors act like an OR. ~~ Static CMOS gate ek pull-down network nMOS ka, jo output low hone wali expression se milta, aur ek pull-up network pMOS ka, jo uska poora dual hota, jodta hai. Series nMOS AND ki tarah pull-down mein, aur parallel nMOS OR ki tarah kaam karte.]]</p>
+{{Q:static}}
+{{M:static}}
+</section>
+<section id="complex">
+<h2>[[Complex gates ~~ Complex gates]]</h2>
+<p>[[A complex gate such as AND-OR-INVERT builds one series-parallel pull-down network straight from a Boolean expression, then mirrors it into a parallel-series pull-up network, giving the whole function in one gate instead of several separate gates. ~~ AND-OR-INVERT jaisa complex gate ek series-parallel pull-down network Boolean expression se seedha banata, phir usko parallel-series pull-up mein mirror karta, poora function ek hi gate mein, alag-alag gates ki jagah.]]</p>
+<div class="ex ana"><h4>[[Comparison: One custom key for several locks ~~ Misaal: Kai talon ke liye ek khaas chaabi]]</h4><p>[[Instead of carrying a separate key for each lock, one shaped key opens exactly the combination you need. ~~ Har tale ke liye alag chaabi rakhne ki jagah, ek hi dhali hui chaabi theek wohi combination kholti.]]</p></div>
+<div class="demo" id="d-synth"><h4>[[Build an AOI gate ~~ AOI gate banao]]</h4><p class="hint">[[Pick series or parallel for each input pair. ~~ Har input pair ke liye series ya parallel chuno.]]</p><div class="body"></div></div>
+{{Q:complex}}
+{{M:complex}}
+</section>
+<section id="cap">
+<h2>[[Node capacitance ~~ Node capacitance]]</h2>
+<p>[[The capacitance at a gate's output node is the sum of the gate capacitance of every transistor whose gate connects there in the next stage, the diffusion or junction capacitance of the transistors switching at this node, and any wire capacitance along the way. ~~ Gate ke output node ka capacitance teen cheezon ka jod hai: agle stage ke har transistor ka gate capacitance jo wahan judta, is node par switch hone wale transistors ka diffusion ya junction capacitance, aur raaste ka wire capacitance.]]</p>
+<div class="demo" id="d-cap"><h4>[[Count the node capacitance ~~ Node capacitance gino]]</h4><p class="hint">[[Add fan-out gates and watch the load grow. ~~ Fan-out gates jodo aur load badhte dekho.]]</p><div class="body"></div></div>
+{{Q:cap}}
+{{M:cap}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[No past papers; the questions follow the syllabus: pull-down and pull-up duality, complex gate synthesis and node capacitance. ~~ Purane paper nahi; sawaal syllabus se: pull-down pull-up duality, complex gate synthesis aur node capacitance.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

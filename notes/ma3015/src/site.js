@@ -1,0 +1,7 @@
+// Everything that belongs to this site. langs: texts are written as [[English ~~ Hinglish]] and a button switches.
+module.exports={
+ name:'Linear Models with Applications',key:'ma3015',langs:true,lib:['hero.js'],
+ desc:'Week by week notes on linear models with applications in English and Hinglish: least squares, BLUE and Gauss-Markov, residual diagnostics, transformations, logistic regression and GLMs, and model selection, ending with a guided project.',
+ intro:'[[Short notes for every week, with an everyday comparison, something to try, and questions that explain your mistake. This course has no past-question bank, so the depth here follows the syllabus alone. ~~ Har week ke chhote notes: ek roz-marra ki misaal, kuch khud karke dekhne ko, aur sawaal jo galti samjhate hain. Is course ka koi past-question bank nahi, isliye yahan depth sirf syllabus se.]]',
+ links:[["Try it", "#problems"], ["Weeks", "#chapters"]],
+ problems:[['[[Is a linear function estimable? ~~ Linear function estimable hai?]]','week-2:d-estim'],['[[Is an estimator BLUE? ~~ Estimator BLUE hai?]]','week-3:d-blue'],['[[Does a residual plot look healthy? ~~ Residual plot theek lagta?]]','week-4:d-resid'],['[[Does Box-Cox help this data? ~~ Box-Cox is data ko madad karta?]]','week-5:d-boxcox'],['[[Where does a logistic curve bend? ~~ Logistic curve kahan modti?]]','week-6:d-logistic'],['[[Which model does AIC prefer? ~~ AIC kaunsa model pasand karta?]]','week-8:d-aic']]};

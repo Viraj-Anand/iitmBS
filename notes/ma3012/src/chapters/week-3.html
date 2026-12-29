@@ -1,0 +1,30 @@
+<section id="fundamentals">
+<h2>Fundamentals of linear models</h2>
+<p>[[A linear model is written $y=X\beta+\epsilon$: y is the n x 1 response vector, X is the n x p design matrix (usually with a first column of 1s for the intercept), $\beta$ is the p x 1 parameter vector, and $\epsilon$ is the n x 1 error vector. Each row of X holds one observation's predictor values. The model assumes $E(\epsilon)=0$ and, for the classical model, constant variance $\sigma^2$ and independence across observations. ~~ Linear model: $y=X\beta+\epsilon$: y n x 1 response vector, X n x p design matrix (pehla column aksar 1s, intercept ke liye), $\beta$ p x 1 parameter vector, $\epsilon$ n x 1 error vector. X ki har row ek observation ke predictor values. Model maanta $E(\epsilon)=0$ aur, classical model mein, constant variance $\sigma^2$ aur observations mein independence.]]</p>
+<div class="demo" id="d-model"><h4>[[Model matrix shape ~~ Model matrix ka aakaar]]</h4><div class="body"></div></div>
+{{M:fundamentals}}
+{{Q:fundamentals}}
+</section>
+
+<section id="estimation">
+<h2>The parameter estimation problem</h2>
+<p>[[Estimation means choosing $\hat\beta$ so the fitted values $X\hat\beta$ are as close as possible to y, by some criterion. Least squares minimises the sum of squared residuals $\|y-X\beta\|^2$. The theory of regression studies when this estimator exists, is unique (needs X to have full column rank), and what its statistical properties are, such as bias and variance. ~~ Estimation matlab $\hat\beta$ aisa chunna ki fitted values $X\hat\beta$ y ke sabse kareeb hon, kisi criterion se. Least squares squared residuals $\|y-X\beta\|^2$ ka jod kam karta. Regression ka theory ye padhta ki estimator kab hota, unique hota (X ka full column rank chahiye), aur uski statistical properties kya, jaise bias aur variance.]]</p>
+<div class="demo" id="d-resid"><h4>[[How much does a line miss by? ~~ Line kitna chookti?]]</h4><div class="body"></div></div>
+{{M:estimation}}
+{{Q:estimation}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[the shape and meaning of X, beta and epsilon, and what least squares minimises ~~ X, beta aur epsilon ka aakaar aur matlab, aur least squares kya kam karta]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

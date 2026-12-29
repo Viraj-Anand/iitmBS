@@ -1,0 +1,31 @@
+<section id="gradient">
+<h2>Gradient ascent</h2>
+<div class="key">$$\theta_{n+1}=\theta_n+\alpha\nabla\ell(\theta_n)$$</div>
+<p>[[Gradient ascent moves theta in the direction of steepest increase of the objective, scaled by a step size $\alpha$ (the learning rate). Unlike Newton-Raphson, it does not need the second derivative, making each step cheaper, but it typically needs more steps and the choice of $\alpha$ matters a lot: too large overshoots or diverges, too small converges very slowly. ~~ Gradient ascent theta ko objective ke sabse tez badhne ki disha mein le jaata, step size $\alpha$ (learning rate) se scale karke. Newton-Raphson ke ulat, doosra derivative chahiye nahi, isliye har step sasta, par aam taur par zyaada steps chahiye aur $\alpha$ ka chunaav bahut maayne rakhta: bahut bada overshoot ya diverge karta, bahut chhota bahut dheere converge karta.]]</p>
+<div class="demo" id="d-ascent"><h4>[[Climb with gradient ascent ~~ Gradient ascent se chadho]]</h4><div class="body"></div></div>
+<div class="demo" id="d-steps"><h4>[[How step size changes the climb ~~ Step size chadhai ko kaise badalta]]</h4><div class="body"></div></div>
+{{M:gradient}}
+{{Q:gradient}}
+</section>
+
+<section id="mm">
+<h2>MM (majorize-minimize) algorithms</h2>
+<p>[[An MM algorithm replaces a hard optimisation with a sequence of easier ones: at the current point, build a surrogate function that touches the true objective there and lies everywhere on the correct side (majorizes it, for minimisation; minorizes, for maximisation), optimise the surrogate exactly, and repeat. This guarantees the true objective improves (or stays the same) at every step, even when the surrogate is far easier to optimise than the original. EM, covered next week, is a special case of this idea. ~~ MM algorithm mushkil optimisation ko aasaan optimisations ki ek sequence se badalta: abhi ke point par, ek surrogate function banao jo wahan asli objective ko chhoye aur har jagah sahi taraf rahe (minimisation ke liye majorize karta; maximisation ke liye minorize), surrogate ko theek optimise karo, dohraao. Isse asli objective har step mein behtar (ya wahi) rehta hai, chahe surrogate asli se bahut aasaan ho. Agle week ka EM isi idea ka khaas roop hai.]]</p>
+{{M:mm}}
+{{Q:mm}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[tracing a gradient ascent step, picking a reasonable learning rate, and explaining what a surrogate function in MM must satisfy ~~ gradient ascent ka ek step chalna, theek learning rate chunna, aur MM mein surrogate function ko kya poora karna chahiye samjhana]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

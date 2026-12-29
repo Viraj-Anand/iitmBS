@@ -1,0 +1,40 @@
+<!-- Own text and examples. -->
+<section id="mirror">
+<h2>[[Mirror adder ~~ Mirror adder]]</h2>
+<p>[[A full adder built as a mirror adder arranges its pull-down and pull-up networks for sum and carry so that they are structural mirrors of each other, sharing internal nodes to save transistors, and is the basic cell that every ripple carry adder chains one bit at a time. ~~ Mirror adder ke roop mein bana full adder apne sum aur carry ke pull-down aur pull-up networks ko ek doosre ka structural mirror banaata, internal nodes share karke transistor bachaata, aur ye wahi basic cell hai jo har ripple carry adder ek-ek bit karke chain karta.]]</p>
+{{Q:mirror}}
+{{M:mirror}}
+</section>
+<section id="skip">
+<h2>[[Carry skip adder ~~ Carry skip adder]]</h2>
+<p>[[A carry skip adder splits the bits into blocks, and if every bit pair in a block would propagate an incoming carry straight through, a fast skip path lets the carry jump over the whole block in one step instead of rippling through each bit, shortening the worst case delay. ~~ Carry skip adder bits ko blocks mein baantta, aur agar ek block ke har bit pair aane wali carry ko seedha aage badha de, to ek tez skip path carry ko poore block ke upar se ek hi step mein kuda deta, har bit se ripple karne ki jagah, worst case delay chhota karta.]]</p>
+{{Q:skip}}
+{{M:skip}}
+</section>
+<section id="select">
+<h2>[[Carry select adder ~~ Carry select adder]]</h2>
+<p>[[A carry select adder computes a block's sum twice in parallel, once assuming the incoming carry is 0 and once assuming it is 1, then simply picks the correct precomputed answer with a multiplexer once the real carry arrives, trading extra hardware for speed. ~~ Carry select adder ek block ka sum do baar parallel mein nikaalta, ek baar maan kar incoming carry 0 hai aur ek baar 1, phir asal carry aane par sirf multiplexer se sahi precomputed answer chun leta, extra hardware ke badle speed paata.]]</p>
+{{Q:select}}
+{{M:select}}
+</section>
+<section id="sqrt">
+<h2>[[Square root and variable block carry skip adders ~~ Square root aur variable block carry skip adders]]</h2>
+<p>[[Making every skip block the same size wastes time in early blocks that finish quickly and could afford to be bigger; a square root adder grows block sizes roughly as you move to higher bits, balancing the ripple time inside each block against the skip time between blocks for the lowest total delay. ~~ Har skip block ka size barabar rakhna shuruaati blocks ka samay zaya karta jo jaldi khatam ho jaate aur bade ho sakte the; square root adder higher bits ki taraf badhte hue block sizes ko lagbhag badhaata, har block ke andar ripple time aur blocks ke beech skip time ko balance karke, sabse kam total delay ke liye.]]</p>
+<div class="demo" id="d-adder"><h4>[[Race the adders ~~ Adders ki race]]</h4><p class="hint">[[Change the bit width and compare delays. ~~ Bit width badlo aur delays compare karo.]]</p><div class="body"></div></div>
+<div class="demo" id="d-ripple"><h4>[[Ripple the carry ~~ Carry ripple karo]]</h4><p class="hint">[[Step the carry through each bit. ~~ Carry ko har bit se step karo.]]</p><div class="body"></div></div>
+{{Q:sqrt}}
+{{M:sqrt}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[No past papers; the questions follow the syllabus: the mirror adder cell, carry skip, carry select and square root adders. ~~ Purane paper nahi; sawaal syllabus se: mirror adder cell, carry skip, carry select aur square root adders.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

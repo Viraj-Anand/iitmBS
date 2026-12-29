@@ -1,0 +1,34 @@
+<!-- Own text and examples. -->
+<section id="dynamic">
+<h2>[[Dynamic gates: precharge and evaluate ~~ Dynamic gates: precharge aur evaluate]]</h2>
+<p>[[A dynamic gate has only a pull-down network plus a clocked pMOS precharge transistor and a clocked nMOS evaluate transistor. While the clock is low it precharges the output high for free; when the clock goes high it evaluates once, pulling the output low only if the pull-down network conducts. ~~ Dynamic gate mein sirf pull-down network hota, ek clocked pMOS precharge transistor aur ek clocked nMOS evaluate transistor ke saath. Clock low ho to output free mein high precharge hota; clock high ho to ek baar evaluate hota, output tabhi low hota jab pull-down network conduct kare.]]</p>
+{{Q:dynamic}}
+{{M:dynamic}}
+</section>
+<section id="domino">
+<h2>[[Domino logic and charge sharing ~~ Domino logic aur charge sharing]]</h2>
+<p>[[Chaining dynamic gates directly fails because a falling dynamic output could wrongly discharge the next stage mid evaluation, so domino logic adds a static inverter after each dynamic gate, which only ever produces a rising output into the next stage. A separate risk, charge sharing, happens when internal nodes inside the pull-down steal some of the precharged charge even when the gate should stay high. ~~ Dynamic gates ko seedha chain karna fail karta kyunki girta hua dynamic output agle stage ko evaluation ke beech mein galat discharge kar sakta, isliye domino logic har dynamic gate ke baad ek static inverter jodta, jo agle stage ko hamesha sirf rising output deta. Ek alag khatra, charge sharing, tab hota jab pull-down ke andar ke internal nodes precharge kiya hua kuch charge chura lete, tab bhi jab gate ko high rehna chahiye.]]</p>
+<div class="demo" id="d-domino"><h4>[[Precharge and evaluate ~~ Precharge aur evaluate]]</h4><p class="hint">[[Step the clock and see the output. ~~ Clock step karo aur output dekho.]]</p><div class="body"></div></div>
+<div class="demo" id="d-share"><h4>[[Charge sharing ~~ Charge sharing]]</h4><p class="hint">[[Move the internal node capacitance. ~~ Internal node capacitance badlo.]]</p><div class="body"></div></div>
+{{Q:domino}}
+{{M:domino}}
+</section>
+<section id="sta">
+<h2>[[Static timing analysis ~~ Static timing analysis]]</h2>
+<p>[[Static timing analysis checks every path from one flip-flop to the next, without simulating actual data, and asks whether the clock period is long enough for the slowest such path, the critical path, to settle before the next clock edge needs the answer. ~~ Static timing analysis ek flip-flop se doosre tak har path check karta, asal data simulate kiye bina, aur poochta ki kya clock period sabse dheeme path, critical path, ke liye kaafi hai taaki agla clock edge aane se pehle answer settle ho jaaye.]]</p>
+{{Q:sta}}
+{{M:sta}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p>[[No past papers; the questions follow the syllabus: precharge and evaluate, why domino needs a static inverter, charge sharing and static timing analysis. ~~ Purane paper nahi; sawaal syllabus se: precharge evaluate, domino ko static inverter kyun chahiye, charge sharing aur static timing analysis.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

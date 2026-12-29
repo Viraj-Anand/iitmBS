@@ -1,0 +1,51 @@
+<section id="bayes">
+<h2>The Bayesian idea</h2>
+<p>[[So far $\theta$ was a fixed unknown number. In the <b>Bayesian</b> approach we treat it as a random variable $\Theta$. The <b>prior</b> states belief before data, the <b>likelihood</b> says how probable the data are for each $\theta$, and Bayes' rule gives the <b>posterior</b>. ~~ Ab tak $\theta$ ek fixed unknown number tha. <b>Bayesian</b> tareeke mein use random variable $\Theta$ maante hain. <b>Prior</b> data se pehle ka bharosa, <b>likelihood</b> har $\theta$ par data ki sambhavna, aur Bayes rule <b>posterior</b> deta hai.]]</p>
+<div class="key">$$\text{posterior}(\theta\mid x)=\frac{P(x\mid\theta)\,\text{prior}(\theta)}{P(x)}\ \propto\ \text{likelihood}\times\text{prior}$$</div>
+<p>[[For a few possible values of $\theta$: multiply prior by likelihood for each, then divide by the total. The <b>posterior mean</b> $E[\Theta\mid x]$ is the usual estimate (it minimises expected squared error). The <b>posterior mode</b> (MAP) is the most probable value. ~~ $\theta$ ki kuch hi values ho to har ek ka prior guna likelihood nikaalo, phir total se bhaag do. <b>Posterior mean</b> $E[\Theta\mid x]$ aam estimate hai (expected squared error sabse kam). <b>Posterior mode</b> (MAP) sabse mumkin value.]]</p>
+<div class="ex ana"><h4>[[Comparison: a doctor ~~ Misaal: doctor]]</h4><p>[[A doctor starts with how common a disease is, then changes their mind after the test result. Start, evidence, revised belief. ~~ Doctor pehle dekhta hai bimari kitni aam hai, phir test result se raay badalta hai. Shuruaat, saboot, naya bharosa.]]</p></div>
+<div class="ex"><h4>[[Worked example: two coins ~~ Example: do coins]]</h4><p>[[$p$ is 0.5 or 0.8, each with prior 0.5. Two tosses both heads: likelihoods 0.25 and 0.64. Posterior of 0.8 is $0.64/0.89\approx0.72$. ~~ $p$ 0.5 ya 0.8, dono ka prior 0.5. Do toss dono heads: likelihood 0.25 aur 0.64. 0.8 ka posterior $0.64/0.89\approx0.72$.]]</p></div>
+{{Q:prop}}
+{{M:bayes}}
+</section>
+<section id="priors">
+<h2>Choosing a prior</h2>
+<p>[[The prior must live where $\theta$ can live: $[0,1]$ for a probability, positive numbers for a rate, the whole line for a mean. A uniform prior says no value is preferred; then the posterior mode equals the MLE. A <b>conjugate</b> prior gives a posterior in the same family, which keeps the arithmetic to adding numbers. ~~ Prior wahin ho jahan $\theta$ ho sakta hai: probability ke liye $[0,1]$, rate ke liye positive numbers, mean ke liye poori line. Uniform prior kisi value ko pasand nahi karta; tab posterior mode MLE ke barabar. <b>Conjugate</b> prior se posterior usi family mein aata hai, to hisaab bas jodna reh jaata hai.]]</p>
+<p>[[As data grow, the likelihood dominates and different reasonable priors give nearly the same posterior. A prior that gives a value probability zero can never be changed by data. ~~ Data badhne par likelihood haavi hota hai aur alag theek-thaak priors lagbhag wahi posterior dete hain. Jis value ko prior zero de, data use kabhi nahi utha sakta.]]</p>
+{{Q:prior}}
+{{M:priors}}
+</section>
+<section id="beta">
+<h2>Beta prior for a probability</h2>
+<p>[[Beta$(\alpha,\beta)$ on $[0,1]$ has density proportional to $p^{\alpha-1}(1-p)^{\beta-1}$ and mean $\alpha/(\alpha+\beta)$. Beta(1,1) is Uniform. With Bernoulli data having $s$ successes and $f$ failures: ~~ $[0,1]$ par Beta$(\alpha,\beta)$ ki density $p^{\alpha-1}(1-p)^{\beta-1}$ ke proportional, mean $\alpha/(\alpha+\beta)$. Beta(1,1) Uniform hai. $s$ success, $f$ failure wale Bernoulli data par:]]</p>
+<div class="key">$$\text{Beta}(\alpha,\beta)\ \to\ \text{Beta}(\alpha+s,\ \beta+f),\qquad E[p\mid\text{data}]=\frac{\alpha+s}{\alpha+\beta+n}$$</div>
+<p>[[Read $\alpha$ and $\beta$ as imagined earlier successes and failures. The same Beta works for Binomial and for Geometric data: for $n$ geometric values with total $\sum x_i$, there are $n$ successes and $\sum x_i-n$ failures. ~~ $\alpha$, $\beta$ ko kalpana ke purane success aur failure samjho. Binomial aur Geometric data mein bhi yahi Beta: $n$ geometric values (total $\sum x_i$) mein $n$ success aur $\sum x_i-n$ failures.]]</p>
+<p>[[A custom PMF often collapses to this pattern. If the likelihood of your samples is $\theta^a(1-\theta)^b$ times a constant and the prior is Beta$(\alpha,\beta)$, the posterior is Beta$(\alpha+a,\beta+b)$. ~~ Apna PMF bhi aksar isi pattern mein aata hai. Samples ki likelihood constant guna $\theta^a(1-\theta)^b$ ho aur prior Beta$(\alpha,\beta)$, to posterior Beta$(\alpha+a,\beta+b)$.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[Uniform prior, 20 of 50 residents support. Posterior Beta(21, 31), mean $21/52\approx0.404$. ~~ Uniform prior, 50 mein 20 samarthak. Posterior Beta(21, 31), mean $21/52\approx0.404$.]]</p></div>
+<div class="demo" id="d-post"><h4>[[Update a Beta prior ~~ Beta prior update karo]]</h4><p class="hint">[[Set the prior and the data. Dashed is prior, solid is posterior. ~~ Prior aur data set karo. Dashed prior, solid posterior.]]</p><div class="body"></div></div>
+{{Q:beta}}
+{{M:beta}}
+</section>
+<section id="others">
+<h2>Gamma and Normal pairs</h2>
+<p>[[Gamma$(\alpha,\beta)$ here uses the <b>rate</b> $\beta$: density proportional to $\lambda^{\alpha-1}e^{-\beta\lambda}$, mean $\alpha/\beta$. It is conjugate for a Poisson or exponential rate. ~~ Yahan Gamma$(\alpha,\beta)$ mein $\beta$ <b>rate</b> hai: density $\lambda^{\alpha-1}e^{-\beta\lambda}$ ke proportional, mean $\alpha/\beta$. Poisson ya exponential rate ke liye conjugate.]]</p>
+<div class="key">$$\text{Poisson: }\text{Gamma}(\alpha+\textstyle\sum x_i,\ \beta+n),\qquad \text{Exponential: }\text{Gamma}(\alpha+n,\ \beta+\textstyle\sum x_i)$$</div>
+<p>[[For Normal data with known variance $\sigma^2$ and prior $N(\mu_0,\sigma_0^2)$ on the mean, the posterior is normal and its mean is a weighted average of the sample mean and the prior mean: ~~ Known variance $\sigma^2$ wale Normal data aur mean par prior $N(\mu_0,\sigma_0^2)$ ho to posterior normal hai aur uska mean sample mean aur prior mean ka weighted average:]]</p>
+<div class="key">$$E[\mu\mid x]=\frac{n\sigma_0^2\,\bar x+\sigma^2\mu_0}{n\sigma_0^2+\sigma^2}$$</div>
+<div class="demo" id="d-gam"><h4>[[Update a rate ~~ Rate update karo]]</h4><p class="hint">[[Poisson counts with a Gamma(2, 1) prior. Add observations. ~~ Gamma(2, 1) prior wale Poisson counts. Observations jodo.]]</p><div class="body"></div></div>
+{{Q:gamma}}
+{{M:others}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[finding the posterior distribution and posterior mean with a Beta or Gamma prior, including custom PMFs and data given as samples. Nearly all of this week's past questions are this. ~~ Beta ya Gamma prior se posterior distribution aur posterior mean, apne PMF aur sample data ke saath bhi. Is week ke lagbhag saare purane sawaal yahi hain.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

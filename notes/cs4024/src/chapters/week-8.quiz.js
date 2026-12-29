@@ -1,0 +1,13 @@
+module.exports=({group,num,mcq,mc})=>{
+mc('buffer','[[What does TCP\u2019s advertised window actually report? ~~ TCP ka advertised window asal mein kya batata hai?]]',[
+ ['the free space left in the receiver\u2019s buffer right now',1,'Right: it tells the sender how much more it can safely send without overflowing the receiver.'],
+ ['the total size of the receiver\u2019s buffer, fixed forever',0,'It changes over time as the buffer fills and drains; it is not a fixed total.'],
+ ['the sender\u2019s own congestion window',0,'That is a separate, sender-side limit covered next week, not what the receiver advertises.'],
+ ['how fast the network link itself can carry data',0,'The advertised window is about the receiver\u2019s buffer, not the link\u2019s raw capacity.']],
+ '[[Who is protected by the advertised window, the sender or the receiver? ~~ Advertised window kisko bachata hai, sender ko ya receiver ko?]]','[[The receiver: it stops the sender from overflowing a buffer that is filling faster than it drains. ~~ Receiver ko: ye sender ko aisa buffer overflow karne se rokta hai jo drain hone se tez bhar raha hai.]]');
+group('[[Buffers and throughput ~~ Buffers aur throughput]]');
+num('Time until the buffer fills','buffer',[[30,10,6],[24,9,5],[40,12,7]],(buf,send,read)=>{const a=+(buf/(send-read)).toFixed(2);return{q:`[[A TCP receiver has a buffer of ${buf} KB. The sender transmits at ${send} KB/s while the application reads from the buffer at ${read} KB/s. Assuming the buffer starts empty, after how many seconds does it become completely full? ~~ TCP receiver ka buffer ${buf} KB hai. Sender ${send} KB/s se bhejta hai jab application buffer se ${read} KB/s padhta hai. Buffer khaali shuru hota hai maan kar, kitne seconds mein poora bhar jaata hai?]]`,a,tol:.05,
+ w:[[buf/send,'The buffer fills at the net rate, sender minus reader, not at the sender\u2019s rate alone.']],h:'[[The buffer fills at the net rate: sender rate minus reading rate. ~~ Buffer net rate se bharta hai: sender rate minus reading rate.]]',s:`<p>${buf} / (${send} - ${read}) = ${a} s.</p>`}});
+num('Maximum throughput from the window','buffer',[[32,80],[16,40],[64,100]],(win,rtt)=>{const a=+(win*1000/rtt).toFixed(1);return{q:`[[A TCP connection has an advertised window of ${win} KB and an RTT of ${rtt} ms. Ignoring congestion effects, what is the maximum achievable throughput, in KB/s? ~~ TCP connection ka advertised window ${win} KB hai aur RTT ${rtt} ms. Congestion ko chhod kar, maximum achievable throughput, KB/s mein, kya hai?]]`,a,tol:.5,
+ w:[],h:'[[throughput = window / RTT, with RTT converted to seconds. ~~ throughput = window / RTT, RTT ko seconds mein badal kar.]]',s:`<p>${win} KB / (${rtt}/1000 s) = ${a} KB/s.</p>`}});
+};

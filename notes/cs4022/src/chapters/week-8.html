@@ -1,0 +1,31 @@
+<!-- Own text and examples. -->
+<section id="race">
+<h2>[[Race conditions ~~ Race conditions]]</h2>
+<p>[[A <b>race condition</b> happens when two processes or threads read and write the same shared data, and the final result depends on the exact order the CPU happens to interleave their steps. Even a line that looks atomic in C, like <code>counter++</code>, is really three machine steps: load counter, add 1, store counter. If a context switch lands between any of these steps, an update can be lost. ~~ <b>Race condition</b> tab hoti hai jab do processes ya threads ek hi shared data ko padhte aur likhte hain, aur aakhri result is baat par nirbhar karta hai ki CPU unke kadam kis order mein interleave karta hai. C mein ek simple dikhne wali line, jaise <code>counter++</code>, asal mein teen machine steps hai: counter load karo, 1 jodo, counter store karo. Agar in kadmon ke beech context switch ho jaaye, to ek update kho sakta hai.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua sawaal]]</h4><p>[[counter starts at 5. Thread A loads 5, is paused, and thread B loads 5, adds 1, stores 6. Thread A resumes, still holding its old load of 5, adds 1, and stores 6 again. Two increments happened, but counter is 6, not 7: one update was silently lost. ~~ counter 5 se shuru hota hai. Thread A 5 load karta hai, ruk jaata hai, aur thread B 5 load karke, 1 jodkar, 6 store karta hai. Thread A phir se shuru hota hai, apna purana 5 hi lekar, 1 jodta hai, aur 6 hi store karta hai. Do increments hue, par counter 7 nahi, 6 hai: ek update chup chaap kho gaya.]]</p></div>
+<div class="demo" id="d-race"><h4>[[Break the counter ~~ Counter todo]]</h4><p class="hint">[[Step two threads through counter++ and watch an update get lost. ~~ Do threads ko counter++ se chalao aur ek update kho hote dekho.]]</p><div class="body"></div></div>
+{{Q:race}}
+{{M:race}}
+</section>
+
+<section id="locks">
+<h2>[[Fixing it with a critical section ~~ Critical section se theek karna]]</h2>
+<p>[[The fix is to mark the dangerous lines as a <b>critical section</b> that only one thread may be inside at a time. Any correct solution must give <b>mutual exclusion</b> (never two threads inside together), <b>progress</b> (if the section is free, someone waiting gets to enter, without needless delay) and <b>bounded waiting</b> (no thread waits forever while others repeatedly cut in). A plain shared <code>turn</code> variable alone can give mutual exclusion but forces strict turn-taking even when the other thread has nothing to do, which hurts progress; <b>Peterson's algorithm</b> and the <b>Bakery algorithm</b> are classic solutions that meet all three requirements without special hardware, and a <b>lock</b> (mutex) is the usual tool that hides this reasoning behind acquire and release calls. ~~ Fix ye hai ki khatarnak lines ko ek <b>critical section</b> maana jaaye jisme ek waqt mein sirf ek thread andar ho sakta hai. Koi bhi sahi solution <b>mutual exclusion</b> (do threads kabhi saath andar nahi), <b>progress</b> (section khaali ho to intezaar karne wala bina wajah der ke andar aa sake) aur <b>bounded waiting</b> (koi thread hamesha ke liye na ruke jab doosre baar baar aage aa jaayein) dena chahiye. Sirf ek shared <code>turn</code> variable mutual exclusion de sakta hai par sakht baari-baari force karta hai chaahe doosre thread ke paas kuch karne ko na ho, jisse progress bigadta hai; <b>Peterson's algorithm</b> aur <b>Bakery algorithm</b> classic solutions hain jo bina khaas hardware ke teeno sharten poori karte hain, aur ek <b>lock</b> (mutex) usually ye sab acquire aur release calls ke peeche chhupa deta hai.]]</p>
+<div class="demo" id="d-peterson"><h4>[[Trace the lock ~~ Lock ko trace karo]]</h4><p class="hint">[[Watch how the turn variable keeps two threads out of the section together. ~~ Dekho turn variable kaise do threads ko saath section mein aane se rokta hai.]]</p><div class="body"></div></div>
+{{M:locks}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[tracing a shared variable through an interleaving of two threads to find its final, possibly wrong, value, and recognising a correct critical-section solution. ~~ do threads ke interleaving se shared variable ko trace karke uski aakhri, shayad galat, value nikalna, aur sahi critical-section solution pehchaanna.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

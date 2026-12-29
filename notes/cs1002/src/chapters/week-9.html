@@ -1,0 +1,34 @@
+<section id="recbasics">
+<h2>Recursion basics</h2>
+<p>[[A recursive function calls itself on a smaller version of the same problem, and trusts that smaller call to give the right answer. Every recursive function needs a base case, the smallest input where it stops calling itself and returns directly, or it will call itself forever. ~~ Recursive function khud ko usi problem ke chhote version par call karta hai, aur us chhoti call par bharosa karta hai ki sahi jawab degi. Har recursive function ko ek base case chahiye, sabse chhota input jahan wo khud ko call karna band kar deta hai aur seedha jawab deta hai, warna wo hamesha khud ko call karta rahega.]]</p>
+<div class="ex"><h4>[[Worked example: factorial ~~ Hal kiya hua example: factorial]]</h4><p>[[<code>def fact(n): if n == 0: return 1; return n * fact(n - 1)</code>. fact(0) is the base case, returning 1 directly. fact(3) calls fact(2), which calls fact(1), which calls fact(0); the answers then multiply back up: 1, then 1, then 2, then 6. ~~ <code>def fact(n): if n == 0: return 1; return n * fact(n - 1)</code>. fact(0) base case hai, seedha 1 lautaata hai. fact(3), fact(2) ko call karta hai, jo fact(1) ko, jo fact(0) ko; phir jawab upar guna hote jaate hain: 1, phir 1, phir 2, phir 6.]]</p></div>
+<div class="demo" id="d-rec"><h4>[[Unwind a recursive call ~~ Recursive call ko kholo]]</h4><p class="hint">[[Watch the calls stack up, then unwind from the base case back to the answer. ~~ Calls ko stack hote dekho, phir base case se jawab tak khulte dekho.]]</p><div class="body"></div></div>
+{{Q:recbasics}}
+{{M:recbasics}}
+</section>
+<section id="recexamples">
+<h2>Recursive problem solving</h2>
+<p>[[Recursion fits naturally whenever a problem can be answered using the answer to a smaller copy of itself: searching a list, sorting it, or walking a tree-like structure. A recursive sum, <code>def total(L): if not L: return 0; return L[0] + total(L[1:])</code>, peels off one item at a time until the list is empty. ~~ Recursion wahan fit baithta hai jahan problem ka jawab usi problem ke chhote copy ke jawab se mil jaaye: list search karna, sort karna, ya tree jaisi structure mein chalna. Recursive sum, <code>def total(L): if not L: return 0; return L[0] + total(L[1:])</code>, ek ek item utaarte hue list khaali hone tak chalta hai.]]</p>
+{{M:recexamples}}
+</section>
+<section id="binsearch">
+<h2>Binary search</h2>
+<p>[[Binary search finds a value in a sorted list by repeatedly checking the middle item and throwing away half of what is left: if the middle item is too small, search only the right half, if too big, search only the left half. ~~ Binary search ek sorted list mein value dhoondta hai, baar baar beech wala item check karke aadha hissa phenk kar: agar beech wala chhota hai to sirf right half search karo, bada hai to sirf left half.]]</p>
+<p>[[Because it throws away half the remaining items every step, binary search needs only about $\log_2 n$ steps for a list of n items, far fewer than checking every item one by one. ~~ Kyunki ye har step mein aadhe bacche hue items phenk deta hai, binary search ko n items ki list ke liye sirf lagbhag $\log_2 n$ steps chahiye, ek ek karke har item check karne se kahin kam.]]</p>
+<div class="demo" id="d-bin"><h4>[[Trace binary search ~~ Binary search chalao]]</h4><p class="hint">[[Watch low, high and mid move as the search narrows down. ~~ Search sankuchit hote waqt low, high aur mid ko hilte dekho.]]</p><div class="body"></div></div>
+{{Q:binsearch}}
+{{M:binsearch}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[tracing what a recursive function returns, by unwinding the calls down to the base case. ~~ recursive function ka jawab chalaana, calls ko base case tak khol kar.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

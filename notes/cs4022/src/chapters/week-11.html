@@ -1,0 +1,30 @@
+<!-- Own text and examples. -->
+<section id="internals">
+<h2>[[File system internals and recovery ~~ File system internals aur recovery]]</h2>
+<p>[[On disk, xv6 lays out a superblock (describing the layout itself), an array of inodes, a free-block bitmap, and the data blocks, in that order. Writing a file update such as "create this file and add its name to a directory" takes <b>several</b> separate disk writes, and a crash between them can leave the file system half-updated, for example a block marked used but not yet linked anywhere. ~~ Disk par xv6 ek superblock (jo layout ka hi bayan karta hai), inodes ka array, ek free-block bitmap, aur data blocks, isi order mein rakhta hai. File update, jaise "ye file banao aur uska naam directory mein jodo", <b>kai</b> alag disk writes leta hai, aur beech mein crash hone se file system aadha-updated reh sakta hai, jaise ek block used maana gaya par kahin linked nahi.]]</p>
+<p>[[xv6 avoids this with <b>logging</b>: before touching the real blocks, it writes all the changes for one system call into a log on disk, then a single commit record, then copies the log into place. On reboot, if a commit record is present the log is replayed; if not, it is simply discarded, as if the operation never started. Either the whole operation happens, or none of it does. ~~ xv6 isko <b>logging</b> se bachata hai: asli blocks chhoone se pehle, ek system call ke saare badlaav disk par ek log mein likhta hai, phir ek commit record, phir log ko asli jagah copy karta hai. Reboot hone par, agar commit record maujood hai to log replay hota hai; nahi to, use chhod diya jaata hai, jaise operation shuru hi nahi hua. Ya to poora operation hota hai, ya bilkul nahi.]]</p>
+{{M:internals}}
+</section>
+
+<section id="security">
+<h2>[[Access control ~~ Access control]]</h2>
+<p>[[Every file has an owner, a group and a set of permission bits for read, write and execute, checked separately for the owner, the group and everyone else. The kernel checks these permissions when a file is <b>opened</b>, not on every later read or write, so a program that already has a file open keeps using it even if the permissions change afterwards. ~~ Har file ka ek owner, ek group aur read, write, execute ke permission bits hote hain, jo owner, group aur baakiyon ke liye alag check hote hain. Kernel ye permissions file ke <b>open</b> hote waqt check karta hai, har baad ki read ya write par nahi, isliye jo program pehle se file khol chuka hai wo use karta rehta hai chaahe permissions baad mein badal jaayein.]]</p>
+<div class="demo" id="d-perm"><h4>[[Check the permission ~~ Permission check karo]]</h4><p class="hint">[[Can this user do this to the file? ~~ Kya ye user file ke saath ye kar sakta hai?]]</p><div class="body"></div></div>
+{{Q:security}}
+{{M:security}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[what logging guarantees after a crash, and whether a given user may read or write a file given its permission bits. ~~ crash ke baad logging kya guarantee karta hai, aur diye permission bits se ek user file ko padh ya likh sakta hai ya nahi.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

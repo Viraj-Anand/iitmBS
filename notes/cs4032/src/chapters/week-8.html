@@ -1,0 +1,26 @@
+<!-- Own text and examples. -->
+<section id="backpatch">
+<h2>[[Backpatching jump targets ~~ Jump targets backpatch karna]]</h2>
+<p>[[A single left-to-right pass cannot know a jump's target address yet, because that target (say, the instruction right after an if-statement) has not been generated yet. <b>Backpatching</b> solves this without a second pass: emit the jump instruction anyway, leaving its target blank (written <code>goto _</code>), and remember that instruction's number in a list; once the real target position is finally known, go back and fill every blank in that list with the now-known address. For boolean expressions used to control flow (not to produce a value), this idea is refined into two lists per sub-expression: <code>truelist</code> (jumps to take if the expression is true) and <code>falselist</code> (jumps to take if false) - <code>and</code>/<code>or</code>/<code>not</code> are each translated by short-circuiting: for $B_1\ \&\&\ B_2$, if $B_1$ is false the whole thing is false immediately (so $B_1$'s falselist becomes part of the result's falselist), but if $B_1$ is true we must still evaluate $B_2$ (so $B_1$'s truelist is backpatched to jump to the start of $B_2$'s code, and $B_2$'s own true/false lists become the result's). ~~ Ek single left-to-right pass abhi jump ka target address nahi jaan sakta, kyunki wo target (jaise, if-statement ke turant baad wala instruction) abhi tak generate hua hi nahi. <b>Backpatching</b> isse bina doosre pass ke solve karta hai: jump instruction phir bhi emit karo, uska target khaali chhodte hue (<code>goto _</code> likha hua), aur us instruction ka number ek list mein yaad rakho; jab asli target position aakhir mein pata chal jaaye, wapas jaao aur us list ke har khaali jagah ko ab-pata-chal-chuke address se bharo. Boolean expressions ke liye jo control flow ke liye use hote hain (value produce karne ke liye nahi), ye idea do lists mein refine hota hai har sub-expression ke liye: <code>truelist</code> (jumps jo lene hain agar expression true ho) aur <code>falselist</code> (jumps jo lene hain agar false ho) - aur and/or/not ko short-circuiting se translate kiya jaata hai: $B_1\ \&\&\ B_2$ ke liye, agar $B_1$ false hai to poora expression turant false hai (to $B_1$ ki falselist result ki falselist ka hissa ban jaati hai), lekin agar $B_1$ true hai to $B_2$ evaluate karna hi padega (to $B_1$ ki truelist ko backpatch karke $B_2$ ke code ke shuru tak jump kiya jaata hai, aur $B_2$ ki apni true/false lists result ki ban jaati hain).]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua sawaal]]</h4><p>[[For <code>if (a &lt; b) x = 1;</code>: first emit <code>if a &lt; b goto _</code> (add to truelist) and <code>goto _</code> (add to falselist), then generate <code>x = 1</code>, then backpatch the truelist to the instruction right after the if-emitted goto, and backpatch the falselist to right after the whole statement. ~~ <code>if (a &lt; b) x = 1;</code> ke liye: pehle <code>if a &lt; b goto _</code> emit karo (truelist mein jodo) aur <code>goto _</code> (falselist mein jodo), phir <code>x = 1</code> generate karo, phir truelist ko backpatch karo us instruction tak jo if-wale goto ke turant baad hai, aur falselist ko backpatch karo poore statement ke turant baad.]]</p></div>
+<div class="demo" id="d-backpatch"><h4>[[Patch the jump ~~ Jump patch karo]]</h4><p class="hint">[[Step through generating an if-statement's code and watch truelist/falselist get backpatched. ~~ If-statement ka code generate hote dekho aur truelist/falselist ko backpatch hote dekho.]]</p><div class="body"></div></div>
+{{Q:backpatch}}
+{{Q:shortcircuit}}
+{{M:backpatch}}
+{{M:shortcircuit}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Zyada poochha jaata hai]]:</b> [[explaining why jump targets are left blank at first, and tracing how truelist/falselist get merged for and/or. ~~ batana jump targets pehle khaali kyun rakhe jaate hain, aur and/or ke liye truelist/falselist merge hote hue trace karna.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

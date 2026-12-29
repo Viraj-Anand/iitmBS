@@ -1,0 +1,32 @@
+<section id="partial">
+<h2>Partial derivatives</h2>
+<p>[[For a function of several variables, $f(x,y)$, the partial derivative $\partial f/\partial x$ treats y as a constant and differentiates only with respect to x; $\partial f/\partial y$ does the opposite. Each partial derivative measures the rate of change along one axis while holding the others fixed. ~~ Kai variables wale function $f(x,y)$ ke liye, partial derivative $\partial f/\partial x$, y ko constant maan kar sirf x ke saapeksh differentiate karta hai; $\partial f/\partial y$ ulta karta hai. Har partial derivative ek axis ke saath rate of change naapta hai, doosri axes ko fix rakhte hue.]]</p>
+<div class="ex"><h4>[[Worked example ~~ Hal kiya hua example]]</h4><p>[[For $f(x,y)=x^2y+3y$, treating y as constant gives $\partial f/\partial x=2xy$; treating x as constant gives $\partial f/\partial y=x^2+3$. ~~ $f(x,y)=x^2y+3y$ ke liye, y ko constant maan kar $\partial f/\partial x=2xy$ milta hai; x ko constant maan kar $\partial f/\partial y=x^2+3$ milta hai.]]</p></div>
+{{Q:partial}}
+{{M:partial}}
+</section>
+<section id="directional">
+<h2>Directional derivatives and the gradient</h2>
+<p>[[The gradient $\nabla f=(\partial f/\partial x,\partial f/\partial y)$ collects all the partial derivatives into one vector. The directional derivative of f at a point, in the direction of a unit vector u, is $D_uf=\nabla f\cdot u$: it tells us the rate of change of f if we walk in that exact direction. ~~ Gradient $\nabla f=(\partial f/\partial x,\partial f/\partial y)$ sabhi partial derivatives ko ek vector mein jod deta hai. f ka directional derivative, ek point par, ek unit vector u ki direction mein, $D_uf=\nabla f\cdot u$ hai: ye batata hai agar hum theek us direction mein chalein to f kitni tezi se badalta hai.]]</p>
+<div class="demo" id="d-dir"><h4>[[Turn and read the slope ~~ Ghumo aur slope padho]]</h4><p class="hint">[[Pick a direction and see the directional derivative of a simple surface change as you turn. ~~ Ek direction chuno aur dekho ek simple surface ka directional derivative kaise badalta hai jab tum ghumte ho.]]</p><div class="body"></div></div>
+{{M:directional}}
+</section>
+<section id="limits">
+<h2>Limits and continuity</h2>
+<p>[[For a multivariable function, the limit at a point must come out the same no matter which path is used to approach that point; if two different paths give two different values, the limit does not exist. f is continuous at a point if its limit there equals its actual value there. ~~ Kai variables wale function ke liye, kisi point par limit, chahe kisi bhi path se us point tak pahuncha jaaye, same aana chahiye; agar do alag paths se do alag values milti hain, to limit exist nahi karta. f ek point par continuous hai agar wahan ka limit uski asal value ke barabar ho.]]</p>
+<p>[[A common trick for showing a limit does not exist is to approach along $y=mx$ for different slopes m, or along $y=x^2$, and compare the resulting values. ~~ Ye dikhaane ka ek aam tarika ki limit exist nahi karta, $y=mx$ ke saath alag alag slopes m se ya $y=x^2$ ke saath pahunch kar, milne waali values compare karna hai.]]</p>
+{{M:limits}}
+</section>
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often: ~~ Aksar poocha jaata hai:]]</b> [[computing partial derivatives, finding directional derivatives using the gradient, and checking whether a limit exists along different paths. ~~ partial derivatives nikaalna, gradient se directional derivatives nikaalna, aur alag paths se limit exist karta hai ya nahi check karna.]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

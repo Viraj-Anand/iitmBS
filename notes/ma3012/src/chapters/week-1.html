@@ -1,0 +1,31 @@
+<section id="basics">
+<h2>Basic statistics</h2>
+<p>[[The sample mean $\bar x=\frac1n\sum x_i$ summarises the centre; the sample variance $s^2=\frac1{n-1}\sum(x_i-\bar x)^2$ summarises the spread, dividing by n - 1 so it is an unbiased estimate of the population variance. The median is a centre measure that resists outliers better than the mean. Correlation $r$ measures a linear association between two variables, between -1 and 1; it says nothing about causation. ~~ Sample mean $\bar x=\frac1n\sum x_i$ beech ka hissa batata; sample variance $s^2=\frac1{n-1}\sum(x_i-\bar x)^2$ failaav batata, n - 1 se baant kar population variance ka unbiased andaza. Median beech ka ek maap jo outliers se mean se behtar bachta. Correlation $r$ do variables ke beech linear sambandh, -1 se 1 ke beech; causation ke baare mein kuch nahi batata.]]</p>
+<div class="ex ana"><h4>[[Comparison: class test scores ~~ Misaal: class ke test scores]]</h4><p>[[One very low score pulls the mean down a lot but barely moves the median: this is why both are reported together. ~~ Ek bahut kam score mean ko bahut neeche kheenchta par median ko mushkil se hilata: isliye dono saath mein batate.]]</p></div>
+<div class="demo" id="d-stats"><h4>[[Mean and spread ~~ Mean aur spread]]</h4><div class="body"></div></div>
+{{M:basics}}
+{{Q:basics}}
+</section>
+
+<section id="viz">
+<h2>R and ggplot2</h2>
+<p>[[In R, a data frame holds rows of observations and named columns of variables. ggplot2 builds a plot in layers: ggplot(data, aes(x, y)) sets what is mapped to which axis, and a geom, such as geom_point or geom_smooth, says how to draw it. Reading a plot in a past question: identify the axes, the geom used, and what pattern (trend, spread, outliers) it is meant to show. ~~ R mein data frame observations ki rows aur variables ke named columns rakhta. ggplot2 plot ko layers mein banata: ggplot(data, aes(x, y)) batata kya kis axis par, aur geom, jaise geom_point ya geom_smooth, batata kaise banaye. Purane sawaal mein plot padhna: axes, geom, aur kya pattern (trend, spread, outliers) dikhana hai dekho.]]</p>
+<div class="demo" id="d-plot"><h4>[[Build a ggplot2 chart ~~ ggplot2 chart banao]]</h4><div class="body"></div></div>
+{{M:viz}}
+{{Q:viz}}
+</section>
+
+<section id="cheat">
+<h2>Cheat sheet</h2>
+{{SHEET}}
+</section>
+
+<section id="check">
+<h2>Self-check</h2>
+<p><b>[[Asked often ~~ Aksar poochha jaata hai]]:</b> [[computing or comparing mean, median and variance, and reading what a ggplot2 geom shows ~~ mean, median aur variance nikaalna ya compare karna, aur ggplot2 geom kya dikhata samajhna]]</p>
+<div id="quiz">
+{{QUIZ}}
+<div class="qend" id="qend" role="status"></div>
+<div class="ctl"><button type="button" class="btn" id="qagain">Start again with new numbers</button></div>
+</div>
+</section>

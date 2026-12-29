@@ -13,16 +13,25 @@ import { indexText, lectureMatches, matchesQuery, norm } from "@/lib/search";
 import { browserClient } from "@/lib/supabase";
 import { formatHm, startPyqTimer } from "@/lib/pyq-time";
 
-// One page with three tabs, each at its own address.
+// My studies is one page with three tabs, each at its own address.
 const STUDIES = ["/tools/my-term", "/tools/calculator", "/tools/planner"];
-const MORE = [
+const MAIN = [
+  { href: "/courses", label: "Courses" },
+  { href: "/practice", label: "PYQs" },
+  { href: "/tools/my-term", label: "My studies" },
+  { href: "/chat", label: "Chat" },
+];
+const RESOURCES = [
+  { href: "/about/links", label: "Important links" },
   { href: "/tools/nptel", label: "NPTEL courses" },
+  { href: "/scam-alert", label: "Scam alert" },
   { href: "/about/updates", label: "Updates" },
 ];
 
 const ICONS = { paper: BookOpen, light: Sun, dark: Moon, pink: Flower2 } as const;
 
 function current(pathname: string, href: string) {
+  if (href === STUDIES[0]) return STUDIES.some((item) => pathname === item || pathname === `${item}/`);
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
@@ -101,20 +110,15 @@ function ThemeSwitch({ compact }: { compact: boolean }) {
   );
 }
 
-type NavSection = { id: string; title: string };
-
-function NavDisclosure({ href, label, title, items, active, samePage, mobile, open, onOpen, onSelect }: {
-  href?: string;
+function NavDisclosure({ label, items, path, open, onOpen, onSelect }: {
   label: string;
-  title: string;
   items: { href: string; label: string }[];
-  active?: boolean;
-  samePage?: boolean;
-  mobile?: boolean;
+  path: string;
   open: boolean;
   onOpen: (open: boolean) => void;
   onSelect: () => void;
 }) {
+  const active = items.some((item) => current(path, item.href));
   const id = useId();
   const root = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -145,62 +149,46 @@ function NavDisclosure({ href, label, title, items, active, samePage, mobile, op
     <div
       ref={root}
       className="relative"
-      onPointerEnter={(event) => { if (!mobile && event.pointerType === "mouse") onOpen(true); }}
+      onPointerEnter={(event) => { if (event.pointerType === "mouse") onOpen(true); }}
       onPointerLeave={(event) => {
-        if (!mobile && event.pointerType === "mouse" && !event.currentTarget.contains(document.activeElement)) onOpen(false);
+        if (event.pointerType === "mouse" && !event.currentTarget.contains(document.activeElement)) onOpen(false);
       }}
       onBlur={(event) => { if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) onOpen(false); }}
     >
-      <div className={`flex items-stretch rounded-md ${active ? "font-medium text-accent" : mobile ? "text-ink" : "text-muted"} ${open ? "bg-hover" : ""}`}>
-        {href && <Link href={href} aria-current={samePage ? "page" : undefined} onClick={onSelect} className={mobile ? "flex-1 rounded-l-lg px-2 py-2.5 text-[15px] hover:bg-hover hover:text-ink" : "whitespace-nowrap rounded-l-md py-1.5 pl-2 pr-0.5 text-sm hover:bg-hover hover:text-ink"}>{label}</Link>}
-        <button
-          ref={trigger}
-          type="button"
-          aria-label={title}
-          aria-expanded={open}
-          aria-controls={id}
-          className={`flex items-center gap-1 hover:bg-hover hover:text-ink ${href ? "justify-center rounded-r-md px-1.5" : mobile ? "w-full justify-between rounded-md" : "justify-center rounded-md px-2 py-1.5 text-sm"} ${mobile ? "min-h-11 min-w-11" : ""}`}
-          onClick={(event) => {
-            const mouse = event.nativeEvent instanceof PointerEvent && event.nativeEvent.pointerType === "mouse";
-            const next = !open || (!mobile && mouse && !clicked.current);
-            clicked.current = next;
-            onOpen(next);
-          }}
-        >
-          {!href && label}
-          <ChevronDown aria-hidden="true" className={`size-3.5 ${open ? "rotate-180" : ""}`} />
-        </button>
-      </div>
-      <ul
-        id={id}
-        hidden={!open}
-        className={mobile
-          ? "mb-1 ml-2 border-l border-line pl-2"
-          : "absolute left-0 top-full z-30 max-h-[min(70vh,24rem)] w-64 overflow-y-auto rounded-xl border border-line bg-surface p-1.5 shadow-lg"}
+      <button
+        ref={trigger}
+        type="button"
+        aria-expanded={open}
+        aria-controls={id}
+        className={`flex items-center gap-1 rounded-md px-2.5 py-1.5 text-sm hover:bg-hover hover:text-ink ${active ? "text-accent" : "text-muted"} ${open ? "bg-hover" : ""}`}
+        onClick={(event) => {
+          const mouse = event.nativeEvent instanceof PointerEvent && event.nativeEvent.pointerType === "mouse";
+          const next = !open || (mouse && !clicked.current);
+          clicked.current = next;
+          onOpen(next);
+        }}
       >
-        {items.map((item) => {
-          const className = `block rounded-md px-2.5 text-sm text-ink hover:bg-hover hover:text-accent ${mobile ? "py-3" : "py-2"}`;
-          return (
-            <li key={item.href}>
-              {item.href.startsWith("#")
-                ? <a href={item.href} className={className} onClick={onSelect}>{item.label}</a>
-                : <SiteLink href={item.href} className={className} onClick={onSelect}>{item.label}</SiteLink>}
-            </li>
-          );
-        })}
+        {label}
+        <ChevronDown aria-hidden="true" className={`size-3.5 ${open ? "rotate-180" : ""}`} />
+      </button>
+      <ul id={id} hidden={!open} className="absolute left-0 top-full z-30 w-52 rounded-xl border border-line bg-surface p-1.5 shadow-lg">
+        {items.map((item) => (
+          <li key={item.href}>
+            <SiteLink href={item.href} aria-current={current(path, item.href) ? "page" : undefined} className={`block rounded-md px-2.5 py-2 text-sm hover:bg-hover hover:text-accent ${current(path, item.href) ? "text-accent" : "text-ink"}`} onClick={onSelect}>{item.label}</SiteLink>
+          </li>
+        ))}
       </ul>
     </div>
   );
 }
 
-export function Navbar({ linkSections }: { linkSections: NavSection[] }) {
+export function Navbar() {
   const path = usePathname();
   const { user, profile, signIn, signOut, enabled } = useCompanion();
   const [menu, setMenu] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   // A course page gets its own slim bar: a way back, the course title and tabs, and sign-in.
   const compact = /^\/courses\/[^/]+\/?$/.test(path);
-  const studying = STUDIES.some((href) => current(path, href));
   const homeWide = path === "/" || path === "";
   useEffect(() => {
     document.documentElement.style.setProperty("--nav-h", compact ? "3rem" : "3.5rem");
@@ -216,30 +204,13 @@ export function Navbar({ linkSections }: { linkSections: NavSection[] }) {
     document.addEventListener("keydown", esc);
     return () => { document.removeEventListener("mousedown", away); document.removeEventListener("keydown", esc); };
   }, [menu]);
-  const [open, setOpen] = useState<string | null>(null);
+  const [resources, setResources] = useState(false);
   const [mobile, setMobile] = useState(false);
   const name = profile?.display_name || user?.user_metadata?.full_name || user?.email || "";
   const initials = String(name).trim().split(/\s+/).map((w: string) => w[0]).slice(0, 2).join("").toUpperCase() || "Me";
-  const linksHref = "/about/links";
-  const linksSamePage = path.replace(/\/$/, "") === linksHref;
-  function linksNav(inDrawer = false) {
-    return (
-      <NavDisclosure
-        href={linksHref}
-        label="Important links"
-        title="Show link categories"
-        items={linkSections.map((section) => ({
-          label: section.title, href: `${linksSamePage ? "" : linksHref}#${section.id}`,
-        }))}
-        active={current(path, linksHref)}
-        samePage={linksSamePage}
-        mobile={inDrawer}
-        open={open === linksHref}
-        onOpen={(next) => setOpen((selected) => next ? linksHref : selected === linksHref ? null : selected)}
-        onSelect={() => { setOpen(null); if (inDrawer) setMobile(false); }}
-      />
-    );
-  }
+  const drawerLink = (item: { href: string; label: string }) => (
+    <SiteLink key={item.href} href={item.href} aria-current={current(path, item.href) ? "page" : undefined} className={`block rounded-lg px-2 py-2.5 text-[15px] ${current(path, item.href) ? "font-medium text-accent" : "text-ink hover:bg-hover"}`} onClick={() => setMobile(false)}>{item.label}</SiteLink>
+  );
 
   return (
     <header className="sticky top-0 z-40 border-b-2 border-accent/40 bg-bar shadow-sm">
@@ -255,28 +226,16 @@ export function Navbar({ linkSections }: { linkSections: NavSection[] }) {
           </Link>
         )}
         <nav className={`hidden shrink-0 items-center gap-0.5 ${compact ? "" : "lg:flex"}`}>
-          {user && <Link href="/dashboard" aria-current={current(path, "/dashboard") ? "page" : undefined} className={`rounded-md px-2 py-1.5 text-sm ${current(path, "/dashboard") ? "text-accent" : "text-muted hover:bg-hover hover:text-ink"}`}>My dashboard</Link>}
-          <Link href="/courses" aria-current={current(path, "/courses") ? "page" : undefined} className={`rounded-md px-2 py-1.5 text-sm ${current(path, "/courses") ? "text-accent" : "text-muted hover:bg-hover hover:text-ink"}`}>Courses</Link>
-          <Link href="/practice" aria-current={current(path, "/practice") ? "page" : undefined} className={`rounded-md px-2 py-1.5 text-sm ${current(path, "/practice") ? "text-accent" : "text-muted hover:bg-hover hover:text-ink"}`}>PYQ practice</Link>
-          <Link href="/chat" aria-current={current(path, "/chat") ? "page" : undefined} className={`rounded-md px-2 py-1.5 text-sm ${current(path, "/chat") ? "text-accent" : "text-muted hover:bg-hover hover:text-ink"}`}>Chat</Link>
-          <SiteLink href="/tools/my-term" aria-current={studying ? "page" : undefined} className={`whitespace-nowrap rounded-md px-2 py-1.5 text-sm ${studying ? "text-accent" : "text-muted hover:bg-hover hover:text-ink"}`}>My studies</SiteLink>
-          {linksNav()}
-          <Link href="/scam-alert" className={`rounded-md px-2 py-1.5 text-sm ${current(path, "/scam-alert") ? "text-accent" : "text-muted hover:bg-hover hover:text-ink"}`}>Scam alert</Link>
-          <NavDisclosure
-            label="More"
-            title="More"
-            items={MORE}
-            active={MORE.some((item) => current(path, item.href))}
-            open={open === "tools"}
-            onOpen={(next) => setOpen((selected) => next ? "tools" : selected === "tools" ? null : selected)}
-            onSelect={() => setOpen(null)}
-          />
+          {MAIN.map((item) => (
+            <SiteLink key={item.href} href={item.href} aria-current={current(path, item.href) ? "page" : undefined} className={`whitespace-nowrap rounded-md px-2.5 py-1.5 text-sm ${current(path, item.href) ? "text-accent" : "text-muted hover:bg-hover hover:text-ink"}`}>{item.label}</SiteLink>
+          ))}
+          <NavDisclosure label="Resources" items={RESOURCES} path={path} open={resources} onOpen={setResources} onSelect={() => setResources(false)} />
         </nav>
         <div className="ml-auto flex shrink-0 items-center gap-0.5 sm:gap-1">
-          {!compact && <button type="button" aria-label="Search" onClick={() => { setMobile(false); setOpen(null); window.dispatchEvent(new Event("companion-palette")); }} className="flex size-11 items-center justify-center gap-2 rounded-full border border-line bg-surface text-sm text-muted shadow-sm hover:bg-hover sm:w-44 sm:px-3 md:w-60 lg:w-auto min-[1440px]:w-60">
+          {!compact && <button type="button" aria-label="Search" onClick={() => { setMobile(false); setResources(false); window.dispatchEvent(new Event("companion-palette")); }} className="flex size-11 items-center justify-center gap-2 rounded-full border border-line bg-surface text-sm text-muted shadow-sm hover:bg-hover sm:w-44 sm:px-3 md:w-60 lg:w-auto min-[1440px]:w-60">
             <Search className="h-3.5 w-3.5 shrink-0" />
             <span className="hidden sm:inline lg:hidden min-[1440px]:inline">Search site</span>
-            <span className="hidden min-[1200px]:inline min-[1440px]:hidden">Search</span>
+            <span className="hidden lg:inline min-[1440px]:hidden">Search</span>
           </button>}
           <ThemeSwitch compact={compact} />
           {enabled && (user ? (
@@ -288,7 +247,7 @@ export function Navbar({ linkSections }: { linkSections: NavSection[] }) {
                     <div className="truncate text-sm font-medium text-heading">{name}</div>
                     {user.email && user.email !== name && <div className="truncate text-xs text-muted">{user.email}</div>}
                   </div>
-                  <Link role="menuitem" href="/dashboard" className="mt-1 block rounded-md px-2 py-1.5 text-sm hover:bg-hover" onClick={() => setMenu(false)}>My dashboard</Link>
+                  <Link role="menuitem" href="/dashboard" className="mt-1 block rounded-md px-2 py-1.5 text-sm hover:bg-hover" onClick={() => setMenu(false)}>Dashboard</Link>
                   <Link role="menuitem" href="/account" className="block rounded-md px-2 py-1.5 text-sm hover:bg-hover" onClick={() => setMenu(false)}>My account</Link>
                   <button type="button" role="menuitem" className="block w-full rounded-md px-2 py-1.5 text-left text-sm hover:bg-hover" onClick={() => { setMenu(false); signOut(); }}>Sign out</button>
                 </div>
@@ -297,30 +256,16 @@ export function Navbar({ linkSections }: { linkSections: NavSection[] }) {
           ) : (
             <button type="button" onClick={signIn} className={`rounded-full bg-accent py-1.5 text-sm shadow-sm ${compact ? "px-2 sm:px-4" : "min-h-11 whitespace-nowrap px-2.5 sm:px-4"}`} style={{ color: "var(--on-accent)" }}>Sign in</button>
           ))}
-          <button type="button" className={`grid size-10 place-items-center rounded-full border border-line bg-surface text-ink shadow-sm transition-colors hover:bg-hover active:scale-95 lg:hidden ${compact ? "hidden" : ""}`} aria-label="Menu" aria-expanded={mobile} onClick={() => { setOpen(null); setMobile((v) => !v); }}>
+          <button type="button" className={`grid size-10 place-items-center rounded-full border border-line bg-surface text-ink shadow-sm transition-colors hover:bg-hover active:scale-95 lg:hidden ${compact ? "hidden" : ""}`} aria-label="Menu" aria-expanded={mobile} onClick={() => { setResources(false); setMobile((v) => !v); }}>
             {mobile ? <X className="h-[18px] w-[18px]" /> : <Menu className="h-[18px] w-[18px]" />}
           </button>
         </div>
       </div>
       {mobile && !compact && (
         <nav aria-label="Mobile navigation" className="max-h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain border-t-2 border-accent/40 bg-bar/95 px-3 pb-4 pt-3 shadow-[0_18px_40px_-12px_rgba(0,0,0,0.35)] backdrop-blur-md lg:hidden">
-          {user && <Link href="/dashboard" aria-current={current(path, "/dashboard") ? "page" : undefined} className={`block rounded-lg px-2 py-2.5 text-[15px] ${current(path, "/dashboard") ? "font-medium text-accent" : "text-ink hover:bg-hover"}`} onClick={() => setMobile(false)}>My dashboard</Link>}
-          <Link href="/courses" aria-current={current(path, "/courses") ? "page" : undefined} className={`block rounded-lg px-2 py-2.5 text-[15px] ${current(path, "/courses") ? "font-medium text-accent" : "text-ink hover:bg-hover"}`} onClick={() => setMobile(false)}>Courses</Link>
-          <Link href="/practice" aria-current={current(path, "/practice") ? "page" : undefined} className={`block rounded-lg px-2 py-2.5 text-[15px] ${current(path, "/practice") ? "font-medium text-accent" : "text-ink hover:bg-hover"}`} onClick={() => setMobile(false)}>PYQ practice</Link>
-          <Link href="/chat" aria-current={current(path, "/chat") ? "page" : undefined} className={`block rounded-lg px-2 py-2.5 text-[15px] ${current(path, "/chat") ? "font-medium text-accent" : "text-ink hover:bg-hover"}`} onClick={() => setMobile(false)}>Chat</Link>
-          <SiteLink href="/tools/my-term" aria-current={studying ? "page" : undefined} className={`block rounded-lg px-2 py-2.5 text-[15px] ${studying ? "font-medium text-accent" : "text-ink hover:bg-hover"}`} onClick={() => setMobile(false)}>My studies</SiteLink>
-          {linksNav(true)}
-          <Link href="/scam-alert" aria-current={current(path, "/scam-alert") ? "page" : undefined} className={`block rounded-lg px-2 py-2.5 text-[15px] ${current(path, "/scam-alert") ? "font-medium text-accent" : "text-ink hover:bg-hover"}`} onClick={() => setMobile(false)}>Scam alert</Link>
-          <div className="my-1 border-t border-line" />
-          <NavDisclosure
-            mobile
-            label="More"
-            title="More"
-            items={MORE}
-            open={open === "Tools"}
-            onOpen={(next) => setOpen(next ? "Tools" : null)}
-            onSelect={() => { setOpen(null); setMobile(false); }}
-          />
+          {MAIN.map(drawerLink)}
+          <p id="drawer-resources" className="mt-2 border-t border-line px-2 pb-1 pt-3 text-xs text-muted">Resources</p>
+          <div role="group" aria-labelledby="drawer-resources">{RESOURCES.map(drawerLink)}</div>
         </nav>
       )}
     </header>
@@ -364,19 +309,20 @@ export function CommandPalette() {
 
   const results = useMemo(() => {
     const query = norm(q);
-    const pages = [
+    // Extra words are for searching only: older names and what students call the page.
+    const all: { href: string; label: string; words?: string }[] = [
       { href: "/", label: "Home" },
       { href: "/dashboard", label: "Dashboard" },
-      { href: "/courses", label: "All courses" },
-      { href: "/chat", label: "Student chat" },
-      { href: "/about/links", label: "Important links" },
-      { href: "/tools/my-term", label: "My studies" },
-      { href: "/tools/calculator", label: "Grade calculator" },
-      { href: "/tools/planner", label: "Degree planner" },
-      ...MORE,
+      { ...MAIN[0], words: "All courses" },
+      { ...MAIN[1], words: "PYQ practice past papers question papers" },
+      { ...MAIN[2], words: "My courses this term tools" },
+      { href: STUDIES[1], label: "Grades", words: "Grade calculator score marks" },
+      { href: STUDIES[2], label: "Degree plan", words: "Degree planner CGPA credits" },
+      { ...MAIN[3], words: "Student chat" },
+      ...RESOURCES,
       { href: "/account", label: "Account" },
-      { href: "/scam-alert", label: "Scam alert" },
-    ].filter((item) => matchesQuery(query, indexText(item.label))).slice(0, 6);
+    ];
+    const pages = all.filter((item) => matchesQuery(query, indexText(`${item.label} ${item.words || ""}`))).slice(0, 6);
     const courses = (index || []).filter((course) => matchesQuery(query, indexText(`${course.c} ${course.t}`))).slice(0, 8);
     return [
       ...pages.map((item) => ({ href: item.href, title: item.label, label: "Page" })),
@@ -465,14 +411,8 @@ function visitorId() {
 
 const FOOTER_LINKS = [
   { href: "/", label: "Home" },
-  { href: "/courses", label: "Courses" },
-  { href: "/practice", label: "PYQ practice" },
-  { href: "/chat", label: "Student chat" },
-  { href: "/about/links", label: "Important links" },
-  { href: "/tools/my-term", label: "My studies" },
-  { href: "/scam-alert", label: "Scam alert" },
-  { href: "/tools/nptel", label: "NPTEL courses" },
-  { href: "/about/updates", label: "Updates" },
+  ...MAIN,
+  ...RESOURCES,
   { href: "/#feedback", label: "Report an issue" },
 ];
 
@@ -486,8 +426,7 @@ function courseOf(path: string) {
 
 function footerCurrent(path: string, href: string) {
   if (href === "/") return path === "/";
-  if (STUDIES.includes(href)) return STUDIES.some((item) => current(path, item));
-  return path === href || path.startsWith(`${href}/`);
+  return current(path, href);
 }
 
 export function Footer({ inline = false }: { inline?: boolean }) {

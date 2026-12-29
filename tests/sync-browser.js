@@ -510,7 +510,7 @@ async (page) => {
 
     const library = guest.p
     await library.setViewportSize({ width: 320, height: 568 })
-    await visit(library, "/practice/?code=CS1002&exam=quiz1", "PYQ practice")
+    await visit(library, "/practice/?code=CS1002&exam=quiz1", "PYQs")
     const startPaper = library.getByRole("link", { name: "2026T3, Start", exact: true })
     await startPaper.tap()
     await library.getByRole("heading", { name: "Question 1", exact: true }).waitFor()

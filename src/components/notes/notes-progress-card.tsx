@@ -3,7 +3,7 @@
 import type { NoteSet } from "@/lib/notes";
 import { noteUrl, useLastRead } from "./use-last-read";
 
-/** My dashboard: carry on with the notes where you stopped on this device. */
+/** Dashboard: carry on with the notes where you stopped on this device. */
 export function NotesProgressCard({ sets }: { sets: NoteSet[] }) {
   const last = useLastRead(sets);
   const rows = sets.filter((set) => last[set.slug]);

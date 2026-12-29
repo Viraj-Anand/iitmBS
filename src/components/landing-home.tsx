@@ -361,7 +361,7 @@ export function LandingHome({
               </Link>
               {user ? (
                 <Link href="/dashboard" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-surface/90 px-4 py-2 text-sm shadow-sm transition hover:-translate-y-0.5 hover:bg-hover sm:px-5">
-                  My dashboard
+                  Dashboard
                 </Link>
               ) : (
                 <SiteLink href="/tools/my-term" className="hidden min-h-11 items-center gap-2 rounded-full border sm:inline-flex border-line bg-surface/90 px-4 py-2 text-sm shadow-sm transition hover:-translate-y-0.5 hover:bg-hover sm:px-5">

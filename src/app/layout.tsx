@@ -5,7 +5,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { CompanionProvider } from "@/components/companion-provider";
 import { DocViewer } from "@/components/doc-viewer";
 import { CommandPalette, Footer, Navbar } from "@/components/site-chrome";
-import { loadDegree, loadGrading, loadLinks, loadTerm } from "@/lib/content";
+import { loadDegree, loadGrading, loadTerm } from "@/lib/content";
 import { gradeScale } from "@/lib/planner";
 import { config, SITE_URL } from "@/lib/config";
 import { ServiceWorkerRegister } from "@/components/sw-register";
@@ -60,7 +60,6 @@ const themeBoot = `(function(){try{var t=localStorage.getItem('companion-theme')
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const term = loadTerm().term;
-  const linkSections = loadLinks().groups.map(({ id, title }) => ({ id, title }));
   return (
     <html lang="en" data-theme="light" className={`${sans.variable} ${serif.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
@@ -76,7 +75,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="font-sans antialiased">
         <ThemeProvider>
           <CompanionProvider term={term} plannerScale={gradeScale(loadGrading())} nptelMax={loadDegree().nptel_max}>
-            <Navbar linkSections={linkSections} />
+            <Navbar />
             <CommandPalette />
             <DocViewer />
             <main className="mx-auto min-h-[70vh] max-w-6xl px-4 py-8 sm:px-6">{children}</main>

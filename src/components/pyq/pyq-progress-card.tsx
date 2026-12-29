@@ -23,7 +23,7 @@ export function describeAttempt(id: string, papers: Map<string, CatalogPaper>) {
   return { label: `${paper.code} · ${examLabel(paper.examType)} · ${paper.term}${slot}`, code: paper.code };
 }
 
-/** My dashboard: unfinished PYQ papers to resume, and courses with mistakes to review. */
+/** Dashboard: unfinished PYQ papers to resume, and courses with mistakes to review. */
 export function PyqProgressCard() {
   const { client, user } = useCompanion();
   const [rows, setRows] = useState<Row[]>([]);
@@ -63,7 +63,7 @@ export function PyqProgressCard() {
   return (
     <section>
       <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <h2 className="text-2xl">PYQ practice</h2>
+        <h2 className="text-2xl">PYQs</h2>
         <Link href="/practice" className="text-sm text-accent hover:underline">All papers</Link>
       </div>
       {rows.length === 0 && review.length === 0 ? (

@@ -45,7 +45,7 @@ export function WhatsNew({ open, onClose, onWeeks, paperId }: { open: boolean; o
   ];
   const slide = slides[at], last = at === slides.length - 1, go = "inline-flex min-h-11 items-center rounded-full bg-accent px-5 text-sm text-on-accent";
   return (
-    <PracticeDialog open={open} title="What’s new in PYQ practice" onClose={onClose}>
+    <PracticeDialog open={open} title="What’s new in PYQs" onClose={onClose}>
       <div onKeyDown={(event) => { if (event.key === "ArrowRight" && !last) setAt(at + 1); if (event.key === "ArrowLeft" && at) setAt(at - 1); }}>
         <div key={at} aria-live="polite" className="mt-4">
           <div className="flex min-h-40 flex-col justify-center rounded-2xl bg-canvas p-4">{slide.demo}</div>

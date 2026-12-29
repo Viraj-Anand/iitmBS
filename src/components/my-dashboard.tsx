@@ -85,7 +85,7 @@ export function MyDashboard({
   if (!enabled || !user) {
     return (
       <div>
-        <PageHeading title="My dashboard" />
+        <PageHeading title="Dashboard" />
         <div className="panel mt-6 max-w-xl p-5">
           <p className="text-sm text-muted">
             {enabled ? "Sign in with Google to see your progress, grades and credits in one place." : "Sign-in is not switched on for this copy of the site."}
@@ -131,7 +131,7 @@ export function MyDashboard({
 
   return (
     <div className="space-y-10">
-      <PageHeading title="My dashboard" description={`${name ? `Signed in as ${name}. ` : ""}Your courses, progress and grades in one place.`} actions={
+      <PageHeading title="Dashboard" description={`${name ? `Signed in as ${name}. ` : ""}Your courses, progress and grades in one place.`} actions={
         <div className="flex flex-wrap gap-2">
           <SiteLink href="/tools/my-term" className="rounded-full border border-line bg-surface px-3.5 py-1.5 text-sm hover:bg-hover">Edit my courses</SiteLink>
           <Link href="/tools/planner" className="rounded-full bg-accent px-3.5 py-1.5 text-sm text-on-accent">Open planner</Link>

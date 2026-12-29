@@ -144,7 +144,7 @@ export function CoursePracticePapers({ code, hasWeekwise = false }: { code: stri
       <section aria-labelledby="course-practice" className="mt-5">
         <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
           <h3 id="course-practice" className="font-sans text-lg font-semibold text-heading">Practice papers</h3>
-          <Link href={`/practice?code=${code}`} className="-my-1.5 inline-block py-1.5 text-sm text-accent hover:underline">Open in PYQ practice</Link>
+          <Link href={`/practice?code=${code}`} className="-my-1.5 inline-block py-1.5 text-sm text-accent hover:underline">Open in PYQs</Link>
         </div>
         <p className="mt-2 text-sm text-muted">No practice papers for {code} yet. Use the past paper sources below until papers are added here.</p>
       </section>
@@ -154,7 +154,7 @@ export function CoursePracticePapers({ code, hasWeekwise = false }: { code: stri
     <section aria-labelledby="course-practice" className="mt-5">
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <h3 id="course-practice" className="font-sans text-lg font-semibold text-heading">Practice papers</h3>
-        <Link href={`/practice?code=${code}`} className="-my-1.5 inline-block py-1.5 text-sm text-accent hover:underline">Open in PYQ practice</Link>
+        <Link href={`/practice?code=${code}`} className="-my-1.5 inline-block py-1.5 text-sm text-accent hover:underline">Open in PYQs</Link>
       </div>
       <div className="mt-2.5 flex flex-wrap items-center gap-2">
         <ExamChoices exams={exams} value={chosen} onChange={setExam} />

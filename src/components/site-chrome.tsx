@@ -13,10 +13,9 @@ import { indexText, lectureMatches, matchesQuery, norm } from "@/lib/search";
 import { browserClient } from "@/lib/supabase";
 import { formatHm, startPyqTimer } from "@/lib/pyq-time";
 
-const TOOLS = [
-  { href: "/tools/calculator", label: "Grade calculator" },
-  { href: "/tools/planner", label: "Degree planner" },
-  { href: "/tools/my-term", label: "My courses" },
+// One page with three tabs, each at its own address.
+const STUDIES = ["/tools/my-term", "/tools/calculator", "/tools/planner"];
+const MORE = [
   { href: "/tools/nptel", label: "NPTEL courses" },
   { href: "/about/updates", label: "Updates" },
 ];
@@ -201,6 +200,7 @@ export function Navbar({ linkSections }: { linkSections: NavSection[] }) {
   const menuRef = useRef<HTMLDivElement>(null);
   // A course page gets its own slim bar: a way back, the course title and tabs, and sign-in.
   const compact = /^\/courses\/[^/]+\/?$/.test(path);
+  const studying = STUDIES.some((href) => current(path, href));
   const homeWide = path === "/" || path === "";
   useEffect(() => {
     document.documentElement.style.setProperty("--nav-h", compact ? "3rem" : "3.5rem");
@@ -259,13 +259,14 @@ export function Navbar({ linkSections }: { linkSections: NavSection[] }) {
           <Link href="/courses" aria-current={current(path, "/courses") ? "page" : undefined} className={`rounded-md px-2 py-1.5 text-sm ${current(path, "/courses") ? "text-accent" : "text-muted hover:bg-hover hover:text-ink"}`}>Courses</Link>
           <Link href="/practice" aria-current={current(path, "/practice") ? "page" : undefined} className={`rounded-md px-2 py-1.5 text-sm ${current(path, "/practice") ? "text-accent" : "text-muted hover:bg-hover hover:text-ink"}`}>PYQ practice</Link>
           <Link href="/chat" aria-current={current(path, "/chat") ? "page" : undefined} className={`rounded-md px-2 py-1.5 text-sm ${current(path, "/chat") ? "text-accent" : "text-muted hover:bg-hover hover:text-ink"}`}>Chat</Link>
+          <SiteLink href="/tools/my-term" aria-current={studying ? "page" : undefined} className={`whitespace-nowrap rounded-md px-2 py-1.5 text-sm ${studying ? "text-accent" : "text-muted hover:bg-hover hover:text-ink"}`}>My studies</SiteLink>
           {linksNav()}
           <Link href="/scam-alert" className={`rounded-md px-2 py-1.5 text-sm ${current(path, "/scam-alert") ? "text-accent" : "text-muted hover:bg-hover hover:text-ink"}`}>Scam alert</Link>
           <NavDisclosure
-            label="Tools"
-            title="Tools"
-            items={TOOLS}
-            active={TOOLS.some((item) => current(path, item.href))}
+            label="More"
+            title="More"
+            items={MORE}
+            active={MORE.some((item) => current(path, item.href))}
             open={open === "tools"}
             onOpen={(next) => setOpen((selected) => next ? "tools" : selected === "tools" ? null : selected)}
             onSelect={() => setOpen(null)}
@@ -275,7 +276,7 @@ export function Navbar({ linkSections }: { linkSections: NavSection[] }) {
           {!compact && <button type="button" aria-label="Search" onClick={() => { setMobile(false); setOpen(null); window.dispatchEvent(new Event("companion-palette")); }} className="flex size-11 items-center justify-center gap-2 rounded-full border border-line bg-surface text-sm text-muted shadow-sm hover:bg-hover sm:w-44 sm:px-3 md:w-60 lg:w-auto min-[1440px]:w-60">
             <Search className="h-3.5 w-3.5 shrink-0" />
             <span className="hidden sm:inline lg:hidden min-[1440px]:inline">Search site</span>
-            <span className="hidden lg:inline min-[1440px]:hidden">Search</span>
+            <span className="hidden min-[1200px]:inline min-[1440px]:hidden">Search</span>
           </button>}
           <ThemeSwitch compact={compact} />
           {enabled && (user ? (
@@ -307,14 +308,15 @@ export function Navbar({ linkSections }: { linkSections: NavSection[] }) {
           <Link href="/courses" aria-current={current(path, "/courses") ? "page" : undefined} className={`block rounded-lg px-2 py-2.5 text-[15px] ${current(path, "/courses") ? "font-medium text-accent" : "text-ink hover:bg-hover"}`} onClick={() => setMobile(false)}>Courses</Link>
           <Link href="/practice" aria-current={current(path, "/practice") ? "page" : undefined} className={`block rounded-lg px-2 py-2.5 text-[15px] ${current(path, "/practice") ? "font-medium text-accent" : "text-ink hover:bg-hover"}`} onClick={() => setMobile(false)}>PYQ practice</Link>
           <Link href="/chat" aria-current={current(path, "/chat") ? "page" : undefined} className={`block rounded-lg px-2 py-2.5 text-[15px] ${current(path, "/chat") ? "font-medium text-accent" : "text-ink hover:bg-hover"}`} onClick={() => setMobile(false)}>Chat</Link>
+          <SiteLink href="/tools/my-term" aria-current={studying ? "page" : undefined} className={`block rounded-lg px-2 py-2.5 text-[15px] ${studying ? "font-medium text-accent" : "text-ink hover:bg-hover"}`} onClick={() => setMobile(false)}>My studies</SiteLink>
           {linksNav(true)}
           <Link href="/scam-alert" aria-current={current(path, "/scam-alert") ? "page" : undefined} className={`block rounded-lg px-2 py-2.5 text-[15px] ${current(path, "/scam-alert") ? "font-medium text-accent" : "text-ink hover:bg-hover"}`} onClick={() => setMobile(false)}>Scam alert</Link>
           <div className="my-1 border-t border-line" />
           <NavDisclosure
             mobile
-            label="Tools"
-            title="Tools"
-            items={TOOLS}
+            label="More"
+            title="More"
+            items={MORE}
             open={open === "Tools"}
             onOpen={(next) => setOpen(next ? "Tools" : null)}
             onSelect={() => { setOpen(null); setMobile(false); }}
@@ -368,7 +370,10 @@ export function CommandPalette() {
       { href: "/courses", label: "All courses" },
       { href: "/chat", label: "Student chat" },
       { href: "/about/links", label: "Important links" },
-      ...TOOLS,
+      { href: "/tools/my-term", label: "My studies" },
+      { href: "/tools/calculator", label: "Grade calculator" },
+      { href: "/tools/planner", label: "Degree planner" },
+      ...MORE,
       { href: "/account", label: "Account" },
       { href: "/scam-alert", label: "Scam alert" },
     ].filter((item) => matchesQuery(query, indexText(item.label))).slice(0, 6);
@@ -464,10 +469,8 @@ const FOOTER_LINKS = [
   { href: "/practice", label: "PYQ practice" },
   { href: "/chat", label: "Student chat" },
   { href: "/about/links", label: "Important links" },
-  { href: "/tools/my-term", label: "My courses" },
-  { href: "/tools/planner", label: "Degree planner" },
+  { href: "/tools/my-term", label: "My studies" },
   { href: "/scam-alert", label: "Scam alert" },
-  { href: "/tools/calculator", label: "Grade calculator" },
   { href: "/tools/nptel", label: "NPTEL courses" },
   { href: "/about/updates", label: "Updates" },
   { href: "/#feedback", label: "Report an issue" },
@@ -483,6 +486,7 @@ function courseOf(path: string) {
 
 function footerCurrent(path: string, href: string) {
   if (href === "/") return path === "/";
+  if (STUDIES.includes(href)) return STUDIES.some((item) => current(path, item));
   return path === href || path.startsWith(`${href}/`);
 }
 

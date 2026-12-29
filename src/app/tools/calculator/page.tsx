@@ -1,5 +1,5 @@
-import { Calculator } from "@/components/calculator";
-import { loadGrading, loadGradingDocs } from "@/lib/content";
+import { Studies } from "@/components/studies";
+import { studiesData } from "@/lib/studies";
 
 export const metadata = {
   title: "IITM BS grade calculator",
@@ -7,5 +7,5 @@ export const metadata = {
 };
 
 export default function CalculatorPage() {
-  return <Calculator file={loadGrading()} docs={loadGradingDocs()} />;
+  return <Studies data={studiesData()} />;
 }

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { PageHeading, SectionLinks } from "./page-heading";
+import { SectionLinks } from "./page-heading";
 import { SyncIndicator } from "./sync-indicator";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -125,7 +125,7 @@ export function PlannerBoard({ rules, grading, courses }: { rules: DegreeFile; g
     const title = decodeText(course.t);
     const href = course.stem ? `/courses/${course.stem}` : calculatorCodes.has(course.c) ? `/tools/calculator#${course.c.toLowerCase()}` : null;
     return href ? (
-      <Link href={href} title={course.stem ? undefined : "Open in Grade calculator"} className="font-medium text-heading after:absolute after:inset-0 after:rounded-[18px] after:content-['']">
+      <Link href={href} title={course.stem ? undefined : "Open in Grades"} className="font-medium text-heading after:absolute after:inset-0 after:rounded-[18px] after:content-['']">
         {title}
       </Link>
     ) : title;
@@ -182,7 +182,7 @@ export function PlannerBoard({ rules, grading, courses }: { rules: DegreeFile; g
 
   return (
     <div className="space-y-4">
-      <PageHeading title="Degree planner" description={rules.note} />
+      <p className="max-w-3xl text-sm text-muted">{rules.note}</p>
       {!loaded ? <p className="text-sm text-muted">Loading your planner…</p> : (
         <>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" role="group" aria-label="Planner summary">

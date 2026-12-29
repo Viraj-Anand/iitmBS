@@ -2,10 +2,10 @@
 
 import { SeekLink } from "./seek-link";
 import Link from "next/link";
-import { PageHeading, SectionLinks, TermSource } from "./page-heading";
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { TermSource } from "./page-heading";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import { SyncIndicator } from "./sync-indicator";
-import { coursesByCode, endTermId, neededFinal, readMark, scoreSoFar } from "@/lib/grading";
+import { coursesByCode } from "@/lib/grading";
 import { decodeText } from "@/lib/utils";
 import { useCompanion } from "./companion-provider";
 import { assessmentLabel, assessmentToday, nextAssessment, type Assessment, type TermDates } from "@/lib/assessments";
@@ -45,6 +45,7 @@ export function MyTerm({
   termCourses,
   lectureKeys,
   catalog,
+  onMarks,
 }: {
   summaries: CourseSummary[];
   grading: GradingFile;
@@ -53,15 +54,14 @@ export function MyTerm({
   termCourses: Record<string, TermCourse>;
   lectureKeys: Record<string, string[]>;
   catalog: { id: string; codes: string[] }[];
+  onMarks: (code: string) => void;
 }) {
   const {
-    enrollments, setEnrollments, term, user, watchedCount, ready, getScores, setScore,
-    getEnrollmentStatus, getScoreStatus, subscribeToCourseSync,
+    enrollments, setEnrollments, term, watchedCount, ready, getEnrollmentStatus, subscribeToCourseSync,
   } = useCompanion();
   const [q, setQ] = useState("");
   const [level, setLevel] = useState("All");
-  const [revCode, setRevCode] = useState("");
-  const [savedMarks, setSavedMarks] = useState<{ key: string; inputs: Record<string, string> }>({ key: "", inputs: {} });
+  const [adding, setAdding] = useState(false);
   const [showAll, setShowAll] = useState(false);
   const byCode = useMemo(() => {
     const map: Record<string, CourseSummary> = {};
@@ -103,54 +103,14 @@ export function MyTerm({
     return !q || name.includes(q.toLowerCase());
   });
 
-  const gradedPicked = enrollments.filter((code) => formulas[code]);
-  const activeCode = gradedPicked.includes(revCode) ? revCode : gradedPicked[0] || "";
   const enrollmentStatus = useSyncExternalStore(subscribeToCourseSync, getEnrollmentStatus, () => "local" as const);
-  const scoreStatus = useSyncExternalStore(subscribeToCourseSync, () => getScoreStatus(activeCode), () => "local" as const);
-  const markKey = `${user?.id ?? "guest"}:${activeCode}`;
-  const marks = savedMarks.key === markKey ? savedMarks.inputs : {};
-  const active = formulas[activeCode];
-  const finalId = active ? endTermId(active) : null;
-  const finalLabel = active?.inputs.find((input) => input.id === finalId)?.label;
-  const targetInputs = active?.inputs.filter((input) => input.id !== finalId) || [];
-  const targetMarks = targetInputs.map((input) => [input.id, readMark(marks[input.id] || "", input.max ?? 100)] as const);
-  const invalidMarks = targetMarks.some(([, mark]) => mark === null);
-  const hasBlankMarks = targetInputs.some((input) => !input.bonus && !marks[input.id]?.trim());
-
-  useEffect(() => {
-    if (!activeCode) return;
-    let cancelled = false;
-    getScores(activeCode).then((saved) => {
-      if (cancelled || !saved) return;
-      const next: Record<string, string> = {};
-      Object.entries(saved).forEach(([k, v]) => { next[k] = String(v); });
-      setSavedMarks((current) => ({ key: markKey, inputs: { ...next, ...(current.key === markKey ? current.inputs : {}) } }));
-    });
-    return () => { cancelled = true; };
-  }, [activeCode, getScores, markKey]);
-
   if (!ready) return <p className="text-sm text-muted">Loading your term…</p>;
-
-  const markValues = Object.fromEntries(targetMarks.map(([id, mark]) => [id, mark ?? 0]));
-  const targets = active && !invalidMarks ? grading.bands.map((band) => ({
-    ...band,
-    need: neededFinal(active, markValues, band.min, finalId, grading.pass_mark),
-  })) : [];
-  const hasBonus = Boolean(active && (active.bonusFormula || active.inputs.some((input) => input.bonus)));
-  const current = active && !invalidMarks ? scoreSoFar(active, markValues, finalId) : null;
-  const round = (mark: number) => Math.round(mark * 100) / 100;
 
   const chip = (on: boolean) => `rounded-full border px-3 py-1 text-sm ${on ? "border-accent bg-accent/15 text-accent" : "border-line bg-surface text-muted hover:bg-hover hover:text-ink"}`;
   const field = "rounded-lg border border-line bg-canvas px-3 text-sm text-ink";
 
   return (
     <div className="space-y-5">
-      <PageHeading title="My courses" description={`${term} · ${enrollments.length} ${enrollments.length === 1 ? "course" : "courses"} picked. Your picks show on the home page and in My dashboard.`} />
-      <SectionLinks label="My courses sections" wrap items={[
-        { href: "#your-courses", label: "Your courses" },
-        { href: "#add-course", label: "Add a course" },
-        ...(active ? [{ href: "#score-needed", label: "Score you need" }] : []),
-      ]} />
       <section id="your-courses" className="scroll-mt-24">
         <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
           <h2 className="text-2xl">Your courses</h2>
@@ -166,7 +126,7 @@ export function MyTerm({
           </div>
         )}
         {enrollments.length === 0 ? (
-          <div className="panel mt-3 p-5 text-sm text-muted">No courses picked yet. Add the courses you are taking this term from the list below.</div>
+          <div className="panel mt-3 p-5 text-sm text-muted">No courses picked yet. Choose the courses you are taking this term from the list below.</div>
         ) : (
           <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {enrollments.map((code) => {
@@ -195,7 +155,8 @@ export function MyTerm({
                       <p className="mono mt-1 text-xs text-muted">{done} / {total} lectures watched</p>
                     </div>
                   )}
-                  <p className="mt-2 text-sm text-muted">{next ? `${assessmentLabel(next)}${weeks ? ` · ${weeks}` : ""}` : info && term !== dates.term ? "Check the academic calendar for dates." : info ? "No exams left this term." : "Not in this term's exam circular."}</p>
+                  <p className="mt-2 mb-3 text-sm text-muted">{next ? `${assessmentLabel(next)}${weeks ? ` · ${weeks}` : ""}` : info && term !== dates.term ? "Check the academic calendar for dates." : info ? "No exams left this term." : "Not in this term's exam circular."}</p>
+                  {formulas[code] && <button type="button" onClick={() => onMarks(code)} aria-label={`Marks and grade for ${code}`} className="mt-auto self-start py-1 text-sm text-accent hover:underline">Marks and grade</button>}
                 </article>
               );
             })}
@@ -204,7 +165,13 @@ export function MyTerm({
       </section>
 
       <section id="add-course" className="scroll-mt-24">
-        <h2 className="text-2xl">Add a course</h2>
+        {enrollments.length > 0 && (
+          <button type="button" aria-expanded={adding} onClick={() => setAdding(!adding)} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-surface px-5 text-sm hover:border-accent hover:text-accent">
+            {adding ? "Close the list" : "Add a course"}
+          </button>
+        )}
+        {(adding || enrollments.length === 0) && <div className={enrollments.length ? "mt-4" : ""}>
+        <h2 className="text-2xl">Choose courses</h2>
         {inTerm && <p className="mt-1 text-sm text-muted">{showAll ? "All courses in the programme." : `Courses running in ${term}.`}</p>}
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Code or name" aria-label="Find a course" className={`h-9 w-full sm:w-64 ${field} rounded-full`} />
@@ -219,7 +186,7 @@ export function MyTerm({
             const on = enrollments.includes(code);
             return (
               <li key={code} className="border-b border-line">
-                <button type="button" onClick={() => setEnrollments(on ? enrollments.filter((c) => c !== code) : [...enrollments, code])} aria-pressed={on} className="flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm hover:bg-hover">
+                <button type="button" onClick={() => { setAdding(true); setEnrollments(on ? enrollments.filter((c) => c !== code) : [...enrollments, code]); }} aria-pressed={on} className="flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm hover:bg-hover">
                   <span className="mono w-16 shrink-0 text-xs text-accent">{code}</span>
                   <span className="min-w-0 flex-1">{decodeText(byCode[code].title)}</span>
                   <span className="hidden text-xs text-muted sm:inline">{levelsOf(code).join(" · ")}</span>
@@ -229,63 +196,8 @@ export function MyTerm({
             );
           })}
         </ul>
+        </div>}
       </section>
-
-      {active && (
-        <section id="score-needed" className="scroll-mt-24">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-            <h2 className="text-2xl">{finalLabel ? `${finalLabel} score you need` : "Score you need"}</h2>
-            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <SyncIndicator status={scoreStatus} label="Selected course marks sync" />
-              <TermSource term={grading.term} href={grading.source.url} label="IITM grading document" />
-            </div>
-          </div>
-          <div className="panel mt-3 p-5">
-            <label className="flex flex-wrap items-center gap-2 text-sm text-muted">Course
-              <select value={activeCode} onChange={(e) => setRevCode(e.target.value)} className={`h-9 min-w-0 max-w-full ${field}`}>
-                {gradedPicked.map((code) => <option key={code} value={code}>{code} · {byCode[code] ? decodeText(byCode[code].title) : code}</option>)}
-              </select>
-            </label>
-            <div className="mt-4 grid gap-3 sm:grid-cols-3">
-              {targetInputs.map((input) => (
-                <label key={input.id} className="text-xs text-muted">{input.label}
-                  <input value={marks[input.id] || ""} onChange={(e) => {
-                    const value = e.target.value;
-                    setSavedMarks((current) => ({
-                      key: markKey, inputs: { ...(current.key === markKey ? current.inputs : {}), [input.id]: value },
-                    }));
-                    const mark = readMark(value, input.max ?? 100);
-                    if (mark !== null) setScore(active.code, input.id, value.trim() ? mark : undefined);
-                  }} inputMode="decimal" placeholder={`0 to ${input.max ?? 100}`} aria-invalid={readMark(marks[input.id] || "", input.max ?? 100) === null || undefined} className={`mt-1 h-9 w-full ${field} aria-[invalid=true]:border-accent`} />
-                </label>
-              ))}
-            </div>
-            {invalidMarks ? <p className="mt-4 text-sm text-muted">Correct the highlighted marks to see your targets.</p> : (
-              <div className="mt-4">
-                {current && (
-                  <dl className="mb-4 flex flex-wrap gap-x-8 gap-y-2 text-sm" aria-live="polite">
-                    <div><dt className="text-muted">Current score{finalLabel ? `, without ${finalLabel}` : ""}</dt><dd><span className="mono text-xl text-heading">{round(current.score)}</span> <span className="text-muted">/ 100</span></dd></div>
-                    {hasBonus && <div><dt className="text-muted">Bonus</dt><dd><span className="mono text-xl text-heading">+{round(current.bonus)}</span></dd></div>}
-                  </dl>
-                )}
-                {hasBlankMarks && <p className="text-xs text-muted">Targets assume 0 for blank marks.</p>}
-                <ul className="text-sm">
-                  {targets.map((band) => (
-                    <li key={band.grade} className="flex justify-between gap-4 border-b border-line py-2">
-                      <span>{band.grade} <span className="text-muted">· {band.min}+</span></span>
-                      <span className="mono">{band.need == null ? "Not reachable" : `${band.need} or more`}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-            <p className="mt-3 text-xs text-muted">{hasBonus ? `Bonus marks count only if you reach ${grading.pass_mark} without them. ` : ""}Targets assume you meet attendance and other eligibility rules.</p>
-          </div>
-        </section>
-      )}
-      {enrollments.length > 0 && !active && (
-        <p id="score-needed" className="scroll-mt-24 text-sm text-muted">The score-you-need calculator appears here for picked courses that have a grading formula.</p>
-      )}
     </div>
   );
 }

@@ -19,7 +19,6 @@ const TOOLS = [
   { href: "/tools/my-term", label: "My courses" },
   { href: "/tools/nptel", label: "NPTEL courses" },
   { href: "/about/updates", label: "Updates" },
-  { href: "/#feedback", label: "Report an issue" },
 ];
 
 const ICONS = { paper: BookOpen, light: Sun, dark: Moon, pink: Flower2 } as const;
@@ -467,6 +466,7 @@ const FOOTER_LINKS = [
   { href: "/tools/calculator", label: "Grade calculator" },
   { href: "/tools/nptel", label: "NPTEL courses" },
   { href: "/about/updates", label: "Updates" },
+  { href: "/#feedback", label: "Report an issue" },
 ];
 
 /** The course a page is about: a course page, or its papers and sessions in PYQ. The database counts a visitor once per course and day. */

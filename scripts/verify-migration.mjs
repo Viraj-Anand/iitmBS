@@ -106,6 +106,8 @@ const urls = new Set();
 for (const file of walk(dataDir)) {
   // Answer-key files feed PYQ generation and can include example URLs in their text.
   if (file.startsWith("pyq/keys/")) continue;
+  // The Contributors page was removed, so its profile links are not expected in the export.
+  if (file === "contributors.json") continue;
   collectUrls(read(path.join(dataDir, file)), urls);
 }
 const nptel = readJson(path.join(dataDir, "nptel.json"));

@@ -71,10 +71,32 @@ migrations/0011_size_limits.sql     size limits on user-written fields
 migrations/0017_ai_usage.sql        Ask AI daily quota per signed-in student
 migrations/0018_admin_directory.sql  admin page: user directory and Ask AI usage
 migrations/0019_profile_email_private.sql  email addresses only for the admin page; long names can sign in
+migrations/0026_ai_quota_fixed_limit.sql  Ask AI: the daily limit cannot be bypassed
+migrations/0027_chat.sql            student chat: rooms, messages, reports, mutes, moderator log
 functions/approve-suggestion/       moderator "approve" → GitHub pull request
 functions/contact-email/           direct contact address for signed-in users
 functions/ai-explain/              signed-in "Ask AI" on course pages (Anthropic Haiku)
 ```
+
+## Student chat
+
+1. Turn on **pg_cron** under **Database → Extensions** (for the daily cleanup).
+2. Apply `migrations/0027_chat.sql`. It can be run again. A warning about the
+   cleanup means that step 1 is missing; chat itself works.
+3. Give at least two people the `moderator` role. They work in the rooms and on `/moderate`.
+
+Until the migration is applied, `/chat` says that chat is not switched on yet.
+
+- Only confirmed addresses at `ds.study.iitm.ac.in`, `es.study.iitm.ac.in` and
+  `study.iitm.ac.in` get in, plus moderators. `is_student()` checks this in the
+  database on every call.
+- Messages are deleted after 6 months, the moderator log after 12.
+- People with access to this Supabase project can read every message and see who
+  wrote it. Other students only see the chat name.
+- A new course needs a row: `insert into public.chat_rooms (id) values ('course:XX1234');`
+  The site lists its room by itself (`src/lib/chat-rooms.ts`).
+- Tests: `npm run test:chat-db` runs `tests/chat.sql` on a local throwaway
+  Postgres (set `PGHOST`, `PGPORT` and `PGUSER`; it creates and drops `chat_test`).
 
 ## Ask AI (course tutor)
 

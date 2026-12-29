@@ -258,6 +258,7 @@ export function Navbar({ linkSections }: { linkSections: NavSection[] }) {
           {user && <Link href="/dashboard" aria-current={current(path, "/dashboard") ? "page" : undefined} className={`rounded-md px-2 py-1.5 text-sm ${current(path, "/dashboard") ? "text-accent" : "text-muted hover:bg-hover hover:text-ink"}`}>My dashboard</Link>}
           <Link href="/courses" aria-current={current(path, "/courses") ? "page" : undefined} className={`rounded-md px-2 py-1.5 text-sm ${current(path, "/courses") ? "text-accent" : "text-muted hover:bg-hover hover:text-ink"}`}>Courses</Link>
           <Link href="/practice" aria-current={current(path, "/practice") ? "page" : undefined} className={`rounded-md px-2 py-1.5 text-sm ${current(path, "/practice") ? "text-accent" : "text-muted hover:bg-hover hover:text-ink"}`}>PYQ practice</Link>
+          <Link href="/chat" aria-current={current(path, "/chat") ? "page" : undefined} className={`rounded-md px-2 py-1.5 text-sm ${current(path, "/chat") ? "text-accent" : "text-muted hover:bg-hover hover:text-ink"}`}>Chat</Link>
           {linksNav()}
           <Link href="/scam-alert" className={`rounded-md px-2 py-1.5 text-sm ${current(path, "/scam-alert") ? "text-accent" : "text-muted hover:bg-hover hover:text-ink"}`}>Scam alert</Link>
           <NavDisclosure
@@ -305,6 +306,7 @@ export function Navbar({ linkSections }: { linkSections: NavSection[] }) {
           {user && <Link href="/dashboard" aria-current={current(path, "/dashboard") ? "page" : undefined} className={`block rounded-lg px-2 py-2.5 text-[15px] ${current(path, "/dashboard") ? "font-medium text-accent" : "text-ink hover:bg-hover"}`} onClick={() => setMobile(false)}>My dashboard</Link>}
           <Link href="/courses" aria-current={current(path, "/courses") ? "page" : undefined} className={`block rounded-lg px-2 py-2.5 text-[15px] ${current(path, "/courses") ? "font-medium text-accent" : "text-ink hover:bg-hover"}`} onClick={() => setMobile(false)}>Courses</Link>
           <Link href="/practice" aria-current={current(path, "/practice") ? "page" : undefined} className={`block rounded-lg px-2 py-2.5 text-[15px] ${current(path, "/practice") ? "font-medium text-accent" : "text-ink hover:bg-hover"}`} onClick={() => setMobile(false)}>PYQ practice</Link>
+          <Link href="/chat" aria-current={current(path, "/chat") ? "page" : undefined} className={`block rounded-lg px-2 py-2.5 text-[15px] ${current(path, "/chat") ? "font-medium text-accent" : "text-ink hover:bg-hover"}`} onClick={() => setMobile(false)}>Chat</Link>
           {linksNav(true)}
           <Link href="/scam-alert" aria-current={current(path, "/scam-alert") ? "page" : undefined} className={`block rounded-lg px-2 py-2.5 text-[15px] ${current(path, "/scam-alert") ? "font-medium text-accent" : "text-ink hover:bg-hover"}`} onClick={() => setMobile(false)}>Scam alert</Link>
           <div className="my-1 border-t border-line" />
@@ -364,6 +366,7 @@ export function CommandPalette() {
       { href: "/", label: "Home" },
       { href: "/dashboard", label: "Dashboard" },
       { href: "/courses", label: "All courses" },
+      { href: "/chat", label: "Student chat" },
       { href: "/about/links", label: "Important links" },
       ...TOOLS,
       { href: "/account", label: "Account" },
@@ -459,6 +462,7 @@ const FOOTER_LINKS = [
   { href: "/", label: "Home" },
   { href: "/courses", label: "Courses" },
   { href: "/practice", label: "PYQ practice" },
+  { href: "/chat", label: "Student chat" },
   { href: "/about/links", label: "Important links" },
   { href: "/tools/my-term", label: "My courses" },
   { href: "/tools/planner", label: "Degree planner" },

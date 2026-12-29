@@ -79,7 +79,7 @@ function ResourceCard({ resource, signedIn, mine, avg, count, onRate }: {
   );
 }
 
-export function CourseHub({ course, calendar, termName, examDates, oppes = [], examSource, grading = null, seek = "", notes = null, questions }: {
+export function CourseHub({ course, calendar, termName, examDates, oppes = [], examSource, grading = null, seek = "", notes = null, chatRoom = null, questions }: {
   course: Course;
   calendar: { quiz1?: Cal; quiz2?: Cal; endterm?: Cal } | null;
   termName: string;
@@ -89,6 +89,7 @@ export function CourseHub({ course, calendar, termName, examDates, oppes = [], e
   grading?: CourseGrading | null;
   seek?: string;
   notes?: NoteSet | null;
+  chatRoom?: string | null;
   questions: { topics: Record<string, string>; weeks: string[] };
 }) {
   const flat = useMemo(() => lectureRecords(course.weeks_data), [course]);
@@ -471,6 +472,7 @@ export function CourseHub({ course, calendar, termName, examDates, oppes = [], e
                     className="min-h-10 rounded-full border border-line px-4 text-sm hover:bg-hover">Add to My Courses</button>
                 )}
                 {grading && <Link href={`/tools/calculator#${course.code.toLowerCase()}`} className="inline-flex min-h-10 items-center rounded-full border border-line px-4 text-sm hover:bg-hover">Calculate grade</Link>}
+                {chatRoom && <Link href={`/chat/?room=${chatRoom}`} className="inline-flex min-h-10 items-center rounded-full border border-line px-4 text-sm hover:bg-hover">Discuss</Link>}
                 {seek && <a href={seek} target="_blank" rel="noreferrer" title="Opens for students enrolled in this course this term" className="inline-flex min-h-10 items-center gap-2 rounded-full border border-line px-4 text-sm hover:bg-hover">Official Seek portal<ExternalLink aria-hidden="true" className="size-3.5 text-muted" /></a>}
               </>}
               rating={<div className="flex flex-wrap items-center gap-x-3 gap-y-1">

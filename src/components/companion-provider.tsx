@@ -30,6 +30,8 @@ type Companion = {
   remember: (code: string, key: string | null) => void;
   lastKey: (code: string) => string | null;
   signIn: () => void;
+  /** Sign-in that lets the visitor pick another Google account. */
+  signInAs: () => void;
   signOut: () => void;
   getScores: (code: string) => Promise<Record<string, number> | null>;
   setScore: (code: string, input: string, mark: number | undefined) => void;
@@ -296,6 +298,21 @@ export function CompanionProvider({ term, plannerScale, nptelMax, children }: {
     else next[input] = mark;
     void scoresSync.save(id, next, Boolean(userId), client && userId ? scoresCloud(client, userId, term, code) : undefined);
   }, [scoresSync, term, userId]);
+  function googleSignIn(choose: boolean) {
+    // Keep users on this site after Google; never fall back to the old Companion URL.
+    const here = window.location.href.split("#")[0];
+    let redirectTo = here;
+    try {
+      const site = new URL(SITE_URL);
+      const now = new URL(here);
+      if (now.origin !== site.origin) redirectTo = site.origin + (now.pathname || "/") + now.search;
+      else redirectTo = here;
+    } catch { /* use here */ }
+    clientRef.current?.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo, ...(choose ? { queryParams: { prompt: "select_account" } } : {}) },
+    });
+  }
   const getEnrollmentStatus = useCallback(() => {
     const status = enrollmentSync.status(userId ?? "guest");
     return userId || status === "memory" ? status : "local";
@@ -358,21 +375,8 @@ export function CompanionProvider({ term, plannerScale, nptelMax, children }: {
       writeProg(code, { ...prog, last: key });
     },
     lastKey: (code) => progress[code]?.last ?? null,
-    signIn: () => {
-      // Keep users on this site after Google; never fall back to the old Companion URL.
-      const here = window.location.href.split("#")[0];
-      let redirectTo = here;
-      try {
-        const site = new URL(SITE_URL);
-        const now = new URL(here);
-        if (now.origin !== site.origin) redirectTo = site.origin + (now.pathname || "/") + now.search;
-        else redirectTo = here;
-      } catch { /* use here */ }
-      clientRef.current?.auth.signInWithOAuth({
-        provider: "google",
-        options: { redirectTo },
-      });
-    },
+    signIn: () => googleSignIn(false),
+    signInAs: () => googleSignIn(true),
     signOut: () => {
       lsSet(DEGREE_OWNER, null);
       clientRef.current?.auth.signOut().then(() => window.location.reload());

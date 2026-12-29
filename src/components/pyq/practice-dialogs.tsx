@@ -14,7 +14,7 @@ export function PracticeDialog({ open, title, onClose, children }: { open: boole
   return (
     <dialog ref={node} aria-label={title} onClose={onClose}
       onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}
-      className="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border border-line bg-surface p-0 text-ink shadow-xl backdrop:bg-black/50">
+      className="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border border-line bg-surface p-0 text-ink shadow-xl glass-menu backdrop:bg-black/50">
       {open && <div className="p-5"><h2 className="text-xl">{title}</h2>{children}</div>}
     </dialog>
   );
@@ -41,7 +41,7 @@ export function MoreMenu({ items }: { items: MenuItem[] }) {
         <MoreHorizontal aria-hidden="true" className="size-4" />
       </Menu.Trigger>
       <Menu.Portal>
-        <Menu.Content align="end" sideOffset={6} className="z-[60] min-w-52 rounded-xl border border-line bg-surface p-1 text-ink shadow-xl">
+        <Menu.Content align="end" sideOffset={6} className="z-[60] min-w-52 rounded-xl border border-line bg-surface p-1 text-ink shadow-xl glass-menu">
           {items.map((item) => item.href ? (
             <Menu.Item key={item.label} asChild className={row}><a href={item.href} target="_blank" rel="noreferrer">{item.label}</a></Menu.Item>
           ) : (

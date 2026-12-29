@@ -5,7 +5,7 @@ import Link from "next/link";
 import { PageHeading, SectionLinks, TermSource } from "./page-heading";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { SyncIndicator } from "./sync-indicator";
-import { coursesByCode, endTermId, neededFinal, readMark } from "@/lib/grading";
+import { coursesByCode, endTermId, neededFinal, readMark, scoreSoFar } from "@/lib/grading";
 import { decodeText } from "@/lib/utils";
 import { useCompanion } from "./companion-provider";
 import { assessmentLabel, assessmentToday, nextAssessment, type Assessment, type TermDates } from "@/lib/assessments";
@@ -112,10 +112,10 @@ export function MyTerm({
   const active = formulas[activeCode];
   const finalId = active ? endTermId(active) : null;
   const finalLabel = active?.inputs.find((input) => input.id === finalId)?.label;
-  const targetInputs = active?.inputs.filter((input) => input.id !== finalId && !input.bonus) || [];
+  const targetInputs = active?.inputs.filter((input) => input.id !== finalId) || [];
   const targetMarks = targetInputs.map((input) => [input.id, readMark(marks[input.id] || "", input.max ?? 100)] as const);
   const invalidMarks = targetMarks.some(([, mark]) => mark === null);
-  const hasBlankMarks = targetInputs.some((input) => !marks[input.id]?.trim());
+  const hasBlankMarks = targetInputs.some((input) => !input.bonus && !marks[input.id]?.trim());
 
   useEffect(() => {
     if (!activeCode) return;
@@ -131,10 +131,14 @@ export function MyTerm({
 
   if (!ready) return <p className="text-sm text-muted">Loading your term…</p>;
 
+  const markValues = Object.fromEntries(targetMarks.map(([id, mark]) => [id, mark ?? 0]));
   const targets = active && !invalidMarks ? grading.bands.map((band) => ({
     ...band,
-    need: neededFinal(active, Object.fromEntries(targetMarks.map(([id, mark]) => [id, mark ?? 0])), band.min, finalId),
+    need: neededFinal(active, markValues, band.min, finalId, grading.pass_mark),
   })) : [];
+  const hasBonus = Boolean(active && (active.bonusFormula || active.inputs.some((input) => input.bonus)));
+  const current = active && !invalidMarks ? scoreSoFar(active, markValues, finalId) : null;
+  const round = (mark: number) => Math.round(mark * 100) / 100;
 
   const chip = (on: boolean) => `rounded-full border px-3 py-1 text-sm ${on ? "border-accent bg-accent/15 text-accent" : "border-line bg-surface text-muted hover:bg-hover hover:text-ink"}`;
   const field = "rounded-lg border border-line bg-canvas px-3 text-sm text-ink";
@@ -258,6 +262,12 @@ export function MyTerm({
             </div>
             {invalidMarks ? <p className="mt-4 text-sm text-muted">Correct the highlighted marks to see your targets.</p> : (
               <div className="mt-4">
+                {current && (
+                  <dl className="mb-4 flex flex-wrap gap-x-8 gap-y-2 text-sm" aria-live="polite">
+                    <div><dt className="text-muted">Current score{finalLabel ? `, without ${finalLabel}` : ""}</dt><dd><span className="mono text-xl text-heading">{round(current.score)}</span> <span className="text-muted">/ 100</span></dd></div>
+                    {hasBonus && <div><dt className="text-muted">Bonus</dt><dd><span className="mono text-xl text-heading">+{round(current.bonus)}</span></dd></div>}
+                  </dl>
+                )}
                 {hasBlankMarks && <p className="text-xs text-muted">Targets assume 0 for blank marks.</p>}
                 <ul className="text-sm">
                   {targets.map((band) => (
@@ -269,7 +279,7 @@ export function MyTerm({
                 </ul>
               </div>
             )}
-            <p className="mt-3 text-xs text-muted">Targets leave out bonus marks and assume you meet attendance and other eligibility rules.</p>
+            <p className="mt-3 text-xs text-muted">{hasBonus ? `Bonus marks count only if you reach ${grading.pass_mark} without them. ` : ""}Targets assume you meet attendance and other eligibility rules.</p>
           </div>
         </section>
       )}

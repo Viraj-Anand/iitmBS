@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { Search } from "lucide-react";
+import { ChevronDown, Search } from "lucide-react";
 import { chatApi, ChatError, type ChatGroup, type ChatMe } from "@/lib/chat";
 import { useCompanion } from "../companion-provider";
 import { PageHeading } from "../page-heading";
@@ -78,6 +78,7 @@ function Chat({ groups, me, recheck, userId }: { groups: ChatGroup[]; me: ChatMe
   // On a phone the list comes first; on a wide screen the general room is open beside it.
   const room = found || all[0];
   const [query, setQuery] = useState("");
+  const [open, setOpen] = useState<Record<string, boolean>>({});
   const [latest, setLatest] = useState<Record<string, number>>({});
   const [read, setRead] = useState<Record<string, number>>({});
 
@@ -157,11 +158,20 @@ function Chat({ groups, me, recheck, userId }: { groups: ChatGroup[]; me: ChatMe
           </div>
           <div ref={list} className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pb-4">
             <div ref={drop} aria-hidden="true" className="chat-drop pointer-events-none absolute inset-x-2 top-0 hidden opacity-0 lg:block" />
-            {shown.map((group) => (
+            {shown.map((group) => {
+              // The four course-level groups can run long, so they fold; everything else is always open.
+              const canFold = group.title.endsWith(" courses") && group.title !== "My courses";
+              const isOpen = !canFold || (open[group.title] ?? group.rooms.some((item) => item.id === room.id));
+              return (
               <section key={group.title} aria-label={group.title}>
-                <h2 className="px-3 pb-1 pt-4 font-sans text-xs font-medium text-muted">{group.title}</h2>
-                {!group.rooms.length && <p className="px-2 text-sm text-muted">No room matches that.</p>}
-                <ul>
+                {canFold ? (
+                  <button type="button" aria-expanded={isOpen} onClick={() => setOpen((old) => ({ ...old, [group.title]: !isOpen }))}
+                    className="flex min-h-9 w-full items-center justify-between gap-2 rounded-[10px] px-3 pb-1 pt-4 text-left font-sans text-xs font-medium text-muted hover:text-ink">
+                    <span>{group.title}</span>
+                    <ChevronDown aria-hidden="true" className={`size-3.5 shrink-0 transition-transform ${isOpen ? "" : "-rotate-90"}`} />
+                  </button>
+                ) : <h2 className="px-3 pb-1 pt-4 font-sans text-xs font-medium text-muted">{group.title}</h2>}
+                {isOpen && (!group.rooms.length ? <p className="px-2 text-sm text-muted">No room matches that.</p> : <ul>
                   {group.rooms.map((item) => {
                     const on = item.id === room.id, unread = (latest[item.id] || 0) > (read[item.id] || 0) && !(on && found);
                     return (
@@ -177,9 +187,10 @@ function Chat({ groups, me, recheck, userId }: { groups: ChatGroup[]; me: ChatMe
                       </li>
                     );
                   })}
-                </ul>
+                </ul>)}
               </section>
-            ))}
+              );
+            })}
           </div>
         </nav>
         <RoomPane open={Boolean(found)}>

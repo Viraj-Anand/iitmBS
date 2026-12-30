@@ -1,5 +1,6 @@
 "use client";
 
+import { NewYearBand } from "./new-year-band";
 import Link from "next/link";
 import { SiteLink } from "./site-link";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
@@ -7,24 +8,38 @@ import { usePathname, useRouter } from "next/navigation";
 import { ArrowLeft, BookOpen, ChevronDown, Flower2, House, Menu, Moon, Search, Sun, X } from "lucide-react";
 import { THEMES, useTheme, type Theme } from "./theme-provider";
 import { useCompanion } from "./companion-provider";
-import { FestiveFooter } from "./festive-footer";
+import { useInbox } from "@/lib/use-inbox";
+import { AvatarIcon } from "./avatar";
 import type { SearchCourse } from "@/lib/types";
 import { indexText, lectureMatches, matchesQuery, norm } from "@/lib/search";
 import { browserClient } from "@/lib/supabase";
 import { formatHm, startPyqTimer } from "@/lib/pyq-time";
 
-const TOOLS = [
-  { href: "/tools/calculator", label: "Grade calculator" },
-  { href: "/tools/planner", label: "Degree planner" },
-  { href: "/tools/my-term", label: "My courses" },
-  { href: "/tools/nptel", label: "NPTEL courses" },
-  { href: "/about/updates", label: "Updates" },
-  { href: "/#feedback", label: "Report an issue" },
+// Grades and planner is one page with three tabs, each at its own address.
+const STUDIES = ["/tools/my-term", "/tools/calculator", "/tools/planner"];
+/** First in the menu, for signed-in students only. */
+const DASHBOARD = { href: "/dashboard", label: "Dashboard" };
+const MAIN = [
+  { href: "/courses", label: "Courses" },
+  { href: "/practice", label: "PYQs" },
+  { href: "/chat", label: "Chat" },
 ];
+const RESOURCES = [
+  { href: "/tools/my-term", label: "Grades and planner", note: "This term, marks you need, degree plan" },
+  { href: "/about/links", label: "Important links", note: "IITM pages, forms and portals" },
+  { href: "/tools/nptel", label: "NPTEL courses", note: "Courses you can take for credits" },
+  { href: "/scam-alert", label: "Scam alert", note: "Spot fake internship and course mails" },
+  { href: "/about/updates", label: "Updates", note: "What is new on this site" },
+];
+// Text links with a thin line on the bar's lower edge: accent for the open page, grey on hover.
+const NAV_LINK = "relative flex h-full items-center gap-1 whitespace-nowrap px-3.5 text-[15px] transition-colors after:absolute after:inset-x-3.5 after:-bottom-px after:h-0.5 after:origin-center after:rounded-full after:transition-transform motion-reduce:after:transition-none";
+const navState = (active: boolean) => active ? "text-heading after:scale-x-100 after:bg-accent" : "text-muted hover:text-ink after:scale-x-0 after:bg-muted/40 hover:after:scale-x-100";
+const ROUND = "grid place-items-center rounded-full text-muted transition-colors hover:bg-hover hover:text-ink";
 
 const ICONS = { paper: BookOpen, light: Sun, dark: Moon, pink: Flower2 } as const;
 
 function current(pathname: string, href: string) {
+  if (href === STUDIES[0]) return STUDIES.some((item) => pathname === item || pathname === `${item}/`);
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
@@ -85,9 +100,8 @@ function ThemeSwitch({ compact }: { compact: boolean }) {
   };
   return (
     <div className="relative" ref={ref}>
-      <button type="button" aria-label="Colour theme" aria-haspopup="menu" aria-expanded={open} title="Colour theme" onClick={() => setOpen((v) => !v)} className={`flex items-center justify-center gap-1 rounded-full border border-line bg-surface text-muted hover:bg-hover hover:text-ink ${compact ? "h-8 px-2.5" : "size-11 sm:w-auto sm:px-2.5"}`}>
+      <button type="button" aria-label="Colour theme" aria-haspopup="menu" aria-expanded={open} title="Colour theme" onClick={() => setOpen((v) => !v)} className={`${ROUND} ${compact ? "size-9" : "size-10"}`}>
         {icon(theme)}
-        <ChevronDown className={`h-3 w-3 text-muted hidden sm:block`} />
       </button>
       {open && (
         <div role="menu" className="absolute right-0 top-full z-50 mt-2 w-40 rounded-xl border border-line bg-surface p-1.5 shadow-lg glass-menu">
@@ -103,20 +117,15 @@ function ThemeSwitch({ compact }: { compact: boolean }) {
   );
 }
 
-type NavSection = { id: string; title: string };
-
-function NavDisclosure({ href, label, title, items, active, samePage, mobile, open, onOpen, onSelect }: {
-  href?: string;
+function NavDisclosure({ label, items, path, open, onOpen, onSelect }: {
   label: string;
-  title: string;
-  items: { href: string; label: string }[];
-  active?: boolean;
-  samePage?: boolean;
-  mobile?: boolean;
+  items: { href: string; label: string; note: string }[];
+  path: string;
   open: boolean;
   onOpen: (open: boolean) => void;
   onSelect: () => void;
 }) {
+  const active = items.some((item) => current(path, item.href));
   const id = useId();
   const root = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -146,60 +155,47 @@ function NavDisclosure({ href, label, title, items, active, samePage, mobile, op
   return (
     <div
       ref={root}
-      className="relative"
-      onPointerEnter={(event) => { if (!mobile && event.pointerType === "mouse") onOpen(true); }}
+      className="relative h-full"
+      onPointerEnter={(event) => { if (event.pointerType === "mouse") onOpen(true); }}
       onPointerLeave={(event) => {
-        if (!mobile && event.pointerType === "mouse" && !event.currentTarget.contains(document.activeElement)) onOpen(false);
+        if (event.pointerType === "mouse" && !event.currentTarget.contains(document.activeElement)) onOpen(false);
       }}
       onBlur={(event) => { if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) onOpen(false); }}
     >
-      <div className={`flex items-stretch rounded-md ${active ? "font-medium text-accent" : mobile ? "text-ink" : "text-muted"} ${open ? "bg-hover" : ""}`}>
-        {href && <Link href={href} aria-current={samePage ? "page" : undefined} onClick={onSelect} className={mobile ? "flex-1 rounded-l-lg px-2 py-2.5 text-[15px] hover:bg-hover hover:text-ink" : "whitespace-nowrap rounded-l-md py-1.5 pl-2 pr-0.5 text-sm hover:bg-hover hover:text-ink"}>{label}</Link>}
-        <button
-          ref={trigger}
-          type="button"
-          aria-label={title}
-          aria-expanded={open}
-          aria-controls={id}
-          className={`flex items-center gap-1 hover:bg-hover hover:text-ink ${href ? "justify-center rounded-r-md px-1.5" : mobile ? "w-full justify-between rounded-md" : "justify-center rounded-md px-2 py-1.5 text-sm"} ${mobile ? "min-h-11 min-w-11" : ""}`}
-          onClick={(event) => {
-            const mouse = event.nativeEvent instanceof PointerEvent && event.nativeEvent.pointerType === "mouse";
-            const next = !open || (!mobile && mouse && !clicked.current);
-            clicked.current = next;
-            onOpen(next);
-          }}
-        >
-          {!href && label}
-          <ChevronDown aria-hidden="true" className={`size-3.5 ${open ? "rotate-180" : ""}`} />
-        </button>
-      </div>
-      <ul
-        id={id}
-        hidden={!open}
-        className={mobile
-          ? "mb-1 ml-2 border-l border-line pl-2"
-          : "absolute left-0 top-full z-30 max-h-[min(70vh,24rem)] w-64 overflow-y-auto rounded-xl border border-line bg-surface p-1.5 shadow-lg glass-menu"}
+      <button
+        ref={trigger}
+        type="button"
+        aria-expanded={open}
+        aria-controls={id}
+        className={`${NAV_LINK} ${open && !active ? "text-ink after:scale-x-100 after:bg-muted/40" : navState(active)}`}
+        onClick={(event) => {
+          const mouse = event.nativeEvent instanceof PointerEvent && event.nativeEvent.pointerType === "mouse";
+          const next = !open || (mouse && !clicked.current);
+          clicked.current = next;
+          onOpen(next);
+        }}
       >
-        {items.map((item) => {
-          const className = `block rounded-md px-2.5 text-sm text-ink hover:bg-hover hover:text-accent ${mobile ? "py-3" : "py-2"}`;
-          return (
-            <li key={item.href}>
-              {item.href.startsWith("#")
-                ? <a href={item.href} className={className} onClick={onSelect}>{item.label}</a>
-                : <SiteLink href={item.href} className={className} onClick={onSelect}>{item.label}</SiteLink>}
-            </li>
-          );
-        })}
+        {label}
+        <ChevronDown aria-hidden="true" className={`size-3.5 transition-transform motion-reduce:transition-none ${open ? "rotate-180" : ""}`} />
+      </button>
+      <ul id={id} hidden={!open} className="absolute left-1/2 top-full z-30 w-80 -translate-x-1/2 rounded-b-2xl border border-line bg-surface p-2 glass-menu">
+        {items.map((item) => (
+          <li key={item.href}>
+            <SiteLink href={item.href} aria-current={current(path, item.href) ? "page" : undefined} className="block rounded-xl px-3.5 py-2.5 hover:bg-hover" onClick={onSelect}>
+              <span className={`block text-[15px] ${current(path, item.href) ? "text-accent" : "text-ink"}`}>{item.label}</span>
+              <span className="mt-0.5 block text-xs text-muted">{item.note}</span>
+            </SiteLink>
+          </li>
+        ))}
       </ul>
     </div>
   );
 }
 
-export function Navbar({ linkSections }: { linkSections: NavSection[] }) {
+export function Navbar({ recentUpdates = [] }: { recentUpdates?: string[] }) {
   const path = usePathname();
-  const { user, profile, signIn, signOut, enabled } = useCompanion();
-  const [menu, setMenu] = useState(false);
-  const menuRef = useRef<HTMLDivElement>(null);
+  const { user, profile, signIn, enabled } = useCompanion();
+  const inbox = useInbox(recentUpdates);
   // A course page gets its own slim bar: a way back, the course title and tabs, and sign-in.
   const compact = /^\/courses\/[^/]+\/?$/.test(path);
   const homeWide = path === "/" || path === "";
@@ -207,40 +203,12 @@ export function Navbar({ linkSections }: { linkSections: NavSection[] }) {
     document.documentElement.style.setProperty("--nav-h", compact ? "3rem" : "3.5rem");
     (window as unknown as { __companionCompact?: boolean }).__companionCompact = compact;
     window.dispatchEvent(new CustomEvent("companion-compact", { detail: compact }));
-    if (compact) { setMenu(false); }
   }, [compact]);
-  useEffect(() => {
-    if (!menu) return;
-    const away = (e: MouseEvent) => { if (menuRef.current && !menuRef.current.contains(e.target as Node)) setMenu(false); };
-    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setMenu(false); };
-    document.addEventListener("mousedown", away);
-    document.addEventListener("keydown", esc);
-    return () => { document.removeEventListener("mousedown", away); document.removeEventListener("keydown", esc); };
-  }, [menu]);
-  const [open, setOpen] = useState<string | null>(null);
+  const [resources, setResources] = useState(false);
   const [mobile, setMobile] = useState(false);
   const name = profile?.display_name || user?.user_metadata?.full_name || user?.email || "";
   const initials = String(name).trim().split(/\s+/).map((w: string) => w[0]).slice(0, 2).join("").toUpperCase() || "Me";
-  const linksHref = "/about/links";
-  const linksSamePage = path.replace(/\/$/, "") === linksHref;
-  function linksNav(inDrawer = false) {
-    return (
-      <NavDisclosure
-        href={linksHref}
-        label="Important links"
-        title="Show link categories"
-        items={linkSections.map((section) => ({
-          label: section.title, href: `${linksSamePage ? "" : linksHref}#${section.id}`,
-        }))}
-        active={current(path, linksHref)}
-        samePage={linksSamePage}
-        mobile={inDrawer}
-        open={open === linksHref}
-        onOpen={(next) => setOpen((selected) => next ? linksHref : selected === linksHref ? null : selected)}
-        onSelect={() => { setOpen(null); if (inDrawer) setMobile(false); }}
-      />
-    );
-  }
+  const main = user ? [DASHBOARD, ...MAIN] : MAIN;
 
   return (
     <header className="sticky top-0 z-40 glass-bar">
@@ -250,74 +218,49 @@ export function Navbar({ linkSections }: { linkSections: NavSection[] }) {
         ) : null}
         {compact && <div id="nav-course-slot" className="flex min-w-0 flex-1 items-center" />}
         {compact ? null : (
-          <Link href="/" aria-label="IITMBS, home" className="flex min-w-0 flex-1 items-center lg:flex-none">
+          <Link href="/" aria-label="IITMBS, home" className="flex min-w-0 flex-1 items-center">
             <img src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/logo.png`} alt="IITMBS" className="h-9 w-44 max-w-full object-contain object-left dark:hidden sm:h-10 lg:w-28 min-[1440px]:w-56" />
             <img src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/logo-dark.png`} alt="IITMBS" loading="lazy" className="hidden h-9 w-44 max-w-full object-contain object-left dark:block sm:h-10 lg:w-28 min-[1440px]:w-56" />
           </Link>
         )}
-        <nav className={`hidden shrink-0 items-center gap-0.5 ${compact ? "" : "lg:flex"}`}>
-          {user && <Link href="/dashboard" aria-current={current(path, "/dashboard") ? "page" : undefined} className={`rounded-md px-2 py-1.5 text-sm ${current(path, "/dashboard") ? "text-accent" : "text-muted hover:bg-hover hover:text-ink"}`}>My dashboard</Link>}
-          <Link href="/courses" aria-current={current(path, "/courses") ? "page" : undefined} className={`rounded-md px-2 py-1.5 text-sm ${current(path, "/courses") ? "text-accent" : "text-muted hover:bg-hover hover:text-ink"}`}>Courses</Link>
-          <Link href="/practice" aria-current={current(path, "/practice") ? "page" : undefined} className={`rounded-md px-2 py-1.5 text-sm ${current(path, "/practice") ? "text-accent" : "text-muted hover:bg-hover hover:text-ink"}`}>PYQ practice</Link>
-          {linksNav()}
-          <Link href="/scam-alert" className={`rounded-md px-2 py-1.5 text-sm ${current(path, "/scam-alert") ? "text-accent" : "text-muted hover:bg-hover hover:text-ink"}`}>Scam alert</Link>
-          <NavDisclosure
-            label="Tools"
-            title="Tools"
-            items={TOOLS}
-            active={TOOLS.some((item) => current(path, item.href))}
-            open={open === "tools"}
-            onOpen={(next) => setOpen((selected) => next ? "tools" : selected === "tools" ? null : selected)}
-            onSelect={() => setOpen(null)}
-          />
-        </nav>
-        <div className="ml-auto flex shrink-0 items-center gap-0.5 sm:gap-1">
-          {!compact && <button type="button" aria-label="Search" onClick={() => { setMobile(false); setOpen(null); window.dispatchEvent(new Event("companion-palette")); }} className="flex size-11 items-center justify-center gap-2 rounded-full border border-line bg-surface text-sm text-muted shadow-sm hover:bg-hover sm:w-44 sm:px-3 md:w-60 lg:w-auto min-[1440px]:w-60">
-            <Search className="h-3.5 w-3.5 shrink-0" />
-            <span className="hidden sm:inline lg:hidden min-[1440px]:inline">Search site</span>
-            <span className="hidden lg:inline min-[1440px]:hidden">Search</span>
+        {!compact && <nav aria-label="Main" className="hidden h-full shrink-0 items-stretch lg:flex">
+          {main.map((item) => (
+            <SiteLink key={item.href} href={item.href} aria-current={current(path, item.href) ? "page" : undefined} className={`${NAV_LINK} ${navState(current(path, item.href))}`}>{item.label}</SiteLink>
+          ))}
+          <NavDisclosure label="Resources" items={RESOURCES} path={path} open={resources} onOpen={setResources} onSelect={() => setResources(false)} />
+        </nav>}
+        <div className={`flex shrink-0 items-center gap-0.5 sm:gap-1 ${compact ? "ml-auto" : "lg:flex-1 lg:justify-end"}`}>
+          {!compact && <button type="button" aria-label="Search" title="Search" onClick={() => { setMobile(false); setResources(false); window.dispatchEvent(new Event("companion-palette")); }} className={`${ROUND} size-10`}>
+            <Search aria-hidden="true" className="size-[18px]" />
           </button>}
           <ThemeSwitch compact={compact} />
           {enabled && (user ? (
-            <div className="relative" ref={menuRef}>
-              <button type="button" aria-haspopup="menu" aria-expanded={menu} title={name} onClick={() => setMenu((v) => !v)} className="mono flex h-8 w-8 items-center justify-center rounded-full border border-line bg-surface text-xs hover:bg-hover">{initials}</button>
-              {menu && (
-                <div role="menu" className="absolute right-0 top-full z-50 mt-2 w-64 max-w-[calc(100vw-1.5rem)] rounded-xl border border-line bg-surface p-1.5 text-left shadow-lg glass-menu">
-                  <div className="border-b border-line px-2 pb-2 pt-1">
-                    <div className="truncate text-sm font-medium text-heading">{name}</div>
-                    {user.email && user.email !== name && <div className="truncate text-xs text-muted">{user.email}</div>}
-                  </div>
-                  <Link role="menuitem" href="/dashboard" className="mt-1 block rounded-md px-2 py-1.5 text-sm hover:bg-hover" onClick={() => setMenu(false)}>My dashboard</Link>
-                  <Link role="menuitem" href="/account" className="block rounded-md px-2 py-1.5 text-sm hover:bg-hover" onClick={() => setMenu(false)}>My account</Link>
-                  <button type="button" role="menuitem" className="block w-full rounded-md px-2 py-1.5 text-left text-sm hover:bg-hover" onClick={() => { setMenu(false); signOut(); }}>Sign out</button>
-                </div>
-              )}
-            </div>
+            <Link href="/account" title={name} aria-label={inbox.total > 0 ? `My account, ${inbox.total} new` : "My account"} aria-current={path.startsWith("/account") ? "page" : undefined}
+              className="relative ml-1 grid size-9 place-items-center rounded-full transition-opacity hover:opacity-80">
+              <AvatarIcon avatar={profile ? { kind: profile.avatar_kind || "initials", key: profile.avatar_key ?? null, config: profile.avatar_config ?? null } : null} name={String(name)} size={36} />
+              {inbox.total > 0 && <span aria-hidden="true" className="absolute -right-1 -top-1 grid h-4 min-w-4 place-items-center rounded-full bg-[#c8352f] px-1 text-[10px] font-semibold leading-none text-white ring-2 ring-canvas">{inbox.total > 9 ? "9+" : inbox.total}</span>}
+            </Link>
           ) : (
-            <button type="button" onClick={signIn} className={`rounded-full bg-accent py-1.5 text-sm shadow-sm ${compact ? "px-2 sm:px-4" : "min-h-11 whitespace-nowrap px-2.5 sm:px-4"}`} style={{ color: "var(--on-accent)" }}>Sign in</button>
+            <button type="button" onClick={signIn} className={`rounded-full bg-accent py-1.5 text-sm transition-opacity hover:opacity-90 ${compact ? "px-2 sm:px-4" : "ml-1 min-h-10 whitespace-nowrap px-4 sm:px-5"}`} style={{ color: "var(--on-accent)" }}>Sign in</button>
           ))}
-          <button type="button" className={`grid size-10 place-items-center rounded-full border border-line bg-surface text-ink shadow-sm transition-colors hover:bg-hover active:scale-95 lg:hidden ${compact ? "hidden" : ""}`} aria-label="Menu" aria-expanded={mobile} onClick={() => { setOpen(null); setMobile((v) => !v); }}>
-            {mobile ? <X className="h-[18px] w-[18px]" /> : <Menu className="h-[18px] w-[18px]" />}
+          <button type="button" className={`${ROUND} size-10 lg:hidden ${compact ? "hidden" : ""}`} aria-label="Menu" aria-expanded={mobile} onClick={() => { setResources(false); setMobile((v) => !v); }}>
+            {mobile ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
         </div>
       </div>
       {mobile && !compact && (
-        <nav aria-label="Mobile navigation" className="max-h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain glass-menu border-t border-line bg-bar/95 px-3 pb-4 pt-3 shadow-[0_18px_40px_-12px_rgba(0,0,0,0.35)] backdrop-blur-md lg:hidden">
-          {user && <Link href="/dashboard" aria-current={current(path, "/dashboard") ? "page" : undefined} className={`block rounded-lg px-2 py-2.5 text-[15px] ${current(path, "/dashboard") ? "font-medium text-accent" : "text-ink hover:bg-hover"}`} onClick={() => setMobile(false)}>My dashboard</Link>}
-          <Link href="/courses" aria-current={current(path, "/courses") ? "page" : undefined} className={`block rounded-lg px-2 py-2.5 text-[15px] ${current(path, "/courses") ? "font-medium text-accent" : "text-ink hover:bg-hover"}`} onClick={() => setMobile(false)}>Courses</Link>
-          <Link href="/practice" aria-current={current(path, "/practice") ? "page" : undefined} className={`block rounded-lg px-2 py-2.5 text-[15px] ${current(path, "/practice") ? "font-medium text-accent" : "text-ink hover:bg-hover"}`} onClick={() => setMobile(false)}>PYQ practice</Link>
-          {linksNav(true)}
-          <Link href="/scam-alert" aria-current={current(path, "/scam-alert") ? "page" : undefined} className={`block rounded-lg px-2 py-2.5 text-[15px] ${current(path, "/scam-alert") ? "font-medium text-accent" : "text-ink hover:bg-hover"}`} onClick={() => setMobile(false)}>Scam alert</Link>
-          <div className="my-1 border-t border-line" />
-          <NavDisclosure
-            mobile
-            label="Tools"
-            title="Tools"
-            items={TOOLS}
-            open={open === "Tools"}
-            onOpen={(next) => setOpen(next ? "Tools" : null)}
-            onSelect={() => { setOpen(null); setMobile(false); }}
-          />
+        <nav aria-label="Mobile navigation" className="max-h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain border-t border-line px-5 pb-5 pt-2 glass-menu lg:hidden">
+          <ul className="divide-y divide-line">
+            {main.map((item) => (
+              <li key={item.href}><SiteLink href={item.href} aria-current={current(path, item.href) ? "page" : undefined} className={`block py-3 font-serif text-xl ${current(path, item.href) ? "text-accent" : "text-heading"}`} onClick={() => setMobile(false)}>{item.label}</SiteLink></li>
+            ))}
+          </ul>
+          <p id="drawer-resources" className="border-t border-line pb-1 pt-4 text-xs text-muted">Resources</p>
+          <ul aria-labelledby="drawer-resources">
+            {RESOURCES.map((item) => (
+              <li key={item.href}><SiteLink href={item.href} aria-current={current(path, item.href) ? "page" : undefined} className={`block py-2.5 text-[15px] ${current(path, item.href) ? "text-accent" : "text-ink"}`} onClick={() => setMobile(false)}>{item.label}</SiteLink></li>
+            ))}
+          </ul>
         </nav>
       )}
     </header>
@@ -361,15 +304,20 @@ export function CommandPalette() {
 
   const results = useMemo(() => {
     const query = norm(q);
-    const pages = [
+    // Extra words are for searching only: older names and what students call the page.
+    const all: { href: string; label: string; words?: string }[] = [
       { href: "/", label: "Home" },
-      { href: "/dashboard", label: "Dashboard" },
-      { href: "/courses", label: "All courses" },
-      { href: "/about/links", label: "Important links" },
-      ...TOOLS,
+      DASHBOARD,
+      { ...MAIN[0], words: "All courses" },
+      { ...MAIN[1], words: "PYQ practice past papers question papers" },
+      { ...RESOURCES[0], words: "My courses my studies this term tools" },
+      { href: STUDIES[1], label: "Grades", words: "Grade calculator score marks" },
+      { href: STUDIES[2], label: "Degree plan", words: "Degree planner CGPA credits" },
+      { ...MAIN[2], words: "Student chat" },
+      ...RESOURCES.slice(1),
       { href: "/account", label: "Account" },
-      { href: "/scam-alert", label: "Scam alert" },
-    ].filter((item) => matchesQuery(query, indexText(item.label))).slice(0, 6);
+    ];
+    const pages = all.filter((item) => matchesQuery(query, indexText(`${item.label} ${item.words || ""}`))).slice(0, 6);
     const courses = (index || []).filter((course) => matchesQuery(query, indexText(`${course.c} ${course.t}`))).slice(0, 8);
     return [
       ...pages.map((item) => ({ href: item.href, title: item.label, label: "Page" })),
@@ -458,15 +406,9 @@ function visitorId() {
 
 const FOOTER_LINKS = [
   { href: "/", label: "Home" },
-  { href: "/courses", label: "Courses" },
-  { href: "/practice", label: "PYQ practice" },
-  { href: "/about/links", label: "Important links" },
-  { href: "/tools/my-term", label: "My courses" },
-  { href: "/tools/planner", label: "Degree planner" },
-  { href: "/scam-alert", label: "Scam alert" },
-  { href: "/tools/calculator", label: "Grade calculator" },
-  { href: "/tools/nptel", label: "NPTEL courses" },
-  { href: "/about/updates", label: "Updates" },
+  ...MAIN,
+  ...RESOURCES,
+  { href: "/#feedback", label: "Report an issue" },
 ];
 
 /** The course a page is about: a course page, or its papers and sessions in PYQ. The database counts a visitor once per course and day. */
@@ -479,7 +421,7 @@ function courseOf(path: string) {
 
 function footerCurrent(path: string, href: string) {
   if (href === "/") return path === "/";
-  return path === href || path.startsWith(`${href}/`);
+  return current(path, href);
 }
 
 export function Footer({ inline = false }: { inline?: boolean }) {
@@ -520,12 +462,10 @@ export function Footer({ inline = false }: { inline?: boolean }) {
   return (
     inline ? (
     <footer className="mt-6 hidden lg:block">
-      <FestiveFooter />
       <div className="rounded-xl border border-accent/25 bg-surface px-4 py-2.5">
         <div className="flex flex-wrap items-baseline gap-x-3">
           <p className="font-serif text-base leading-none text-ink">IITMBS</p>
           <p className="text-xs text-muted">Built and kept by Vikash & <a href="https://vivek-k1.github.io" target="_blank" rel="noreferrer" className="text-accent underline underline-offset-2 hover:no-underline">Vivek</a></p>
-          <p className="text-xs text-muted">Student-run, not affiliated with IIT Madras.</p>
         </div>
         <nav className="-ml-2 mt-1 flex flex-wrap gap-x-0.5" aria-label="Site">
           {FOOTER_LINKS.map((item) => {
@@ -539,15 +479,14 @@ export function Footer({ inline = false }: { inline?: boolean }) {
     </footer>
     ) : (
     <footer className={`mx-auto mb-6 mt-12 ${homeWide ? "max-w-[1680px] px-4 sm:px-8 lg:px-12" : "max-w-6xl px-4 sm:px-6"} ${onCourse ? "lg:hidden" : ""}`}>
-      <FestiveFooter />
-      <div className="rounded-2xl border border-accent/25 bg-surface px-5 py-4 sm:px-6">
+      <NewYearBand />
+      <div className="ny-footer rounded-2xl border border-accent/25 bg-surface px-5 py-4 sm:px-6">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <div>
               <p className="font-serif text-xl leading-none text-heading">IITMBS</p>
               <p className="mt-1 text-xs text-muted">Built and kept by Vikash & <a href="https://vivek-k1.github.io" target="_blank" rel="noreferrer" className="text-accent underline underline-offset-2 hover:no-underline">Vivek</a></p>
-              <p className="text-xs text-muted">Student-run, not affiliated with IIT Madras.</p>
-            </div>
+                </div>
             {totals && (
               <div className="flex gap-2">
                 {([[totals.visitors.toLocaleString("en-IN"), "visitors"], [totals.visits.toLocaleString("en-IN"), "visits"], ...(pyqSeconds === null ? [] : [[formatHm(pyqSeconds), "pyq time"]])] as [string, string][]).map(([n, label]) => (

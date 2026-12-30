@@ -14,7 +14,7 @@ export function PracticeSessionGate({ cheats }: { cheats?: CheatSheets }) {
       <div className="mx-auto max-w-lg px-4 py-16 text-center">
         <p className="text-ink-muted">No paper selected.</p>
         <Link href="/practice/" className="mt-4 inline-block rounded-full bg-accent px-4 py-2 text-sm text-on-accent">
-          Back to PYQ practice
+          Back to PYQs
         </Link>
       </div>
     );

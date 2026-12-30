@@ -10,7 +10,7 @@ import { createAccountSync, mergeFields, type SyncStatus } from "@/lib/account-s
 import { enrollmentCloud, plannerCloud, scoresCloud, type Scores } from "@/lib/companion-cloud";
 
 type Prog = { done: Record<string, 1>; last: string | null };
-type Profile = { id: string; display_name: string | null; is_iitm: boolean; role: "student" | "moderator" | "admin" };
+type Profile = { id: string; display_name: string | null; is_iitm: boolean; role: "student" | "moderator" | "admin"; avatar_kind?: string; avatar_key?: string | null; avatar_config?: Record<string, number | string> | null };
 
 type Companion = {
   ready: boolean;
@@ -30,6 +30,8 @@ type Companion = {
   remember: (code: string, key: string | null) => void;
   lastKey: (code: string) => string | null;
   signIn: () => void;
+  /** Sign-in that lets the visitor pick another Google account. */
+  signInAs: () => void;
   signOut: () => void;
   getScores: (code: string) => Promise<Record<string, number> | null>;
   setScore: (code: string, input: string, mark: number | undefined) => void;
@@ -200,12 +202,19 @@ export function CompanionProvider({ term, plannerScale, nptelMax, children }: {
 
       setSync("syncing");
       const [profileRow, pulled, codes] = await Promise.all([
-        client.from("profiles").select("id, display_name, is_iitm, role").eq("id", owner).maybeSingle(),
+        client.from("profiles").select("id, display_name, is_iitm, role, avatar_kind, avatar_key, avatar_config").eq("id", owner).maybeSingle(),
         client.from("lecture_progress").select("course_code, lecture_key").eq("user_id", owner),
         enrollmentSync.get(owner, enrollmentCloud(client, owner, term)),
       ]);
       if (!isCurrent()) return;
-      setProfile((profileRow.data as Profile) || null);
+      let profileData = profileRow.data as Profile | null;
+      if (profileRow.error) {
+        // The avatar columns come from a migration that may not be applied yet: sign-in must not depend on it.
+        const plain = await client.from("profiles").select("id, display_name, is_iitm, role").eq("id", owner).maybeSingle();
+        if (!isCurrent()) return;
+        profileData = plain.data as Profile | null;
+      }
+      setProfile(profileData || null);
       setEnrollState(enrollmentSync.cached(owner) ?? codes ?? []);
       const local = readAllProgress(owner);
       (pulled.data || []).forEach((row: { course_code: string; lecture_key: string }) => {
@@ -296,6 +305,21 @@ export function CompanionProvider({ term, plannerScale, nptelMax, children }: {
     else next[input] = mark;
     void scoresSync.save(id, next, Boolean(userId), client && userId ? scoresCloud(client, userId, term, code) : undefined);
   }, [scoresSync, term, userId]);
+  function googleSignIn(choose: boolean) {
+    // Keep users on this site after Google; never fall back to the old Companion URL.
+    const here = window.location.href.split("#")[0];
+    let redirectTo = here;
+    try {
+      const site = new URL(SITE_URL);
+      const now = new URL(here);
+      if (now.origin !== site.origin) redirectTo = site.origin + (now.pathname || "/") + now.search;
+      else redirectTo = here;
+    } catch { /* use here */ }
+    clientRef.current?.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo, ...(choose ? { queryParams: { prompt: "select_account" } } : {}) },
+    });
+  }
   const getEnrollmentStatus = useCallback(() => {
     const status = enrollmentSync.status(userId ?? "guest");
     return userId || status === "memory" ? status : "local";
@@ -358,21 +382,8 @@ export function CompanionProvider({ term, plannerScale, nptelMax, children }: {
       writeProg(code, { ...prog, last: key });
     },
     lastKey: (code) => progress[code]?.last ?? null,
-    signIn: () => {
-      // Keep users on this site after Google; never fall back to the old Companion URL.
-      const here = window.location.href.split("#")[0];
-      let redirectTo = here;
-      try {
-        const site = new URL(SITE_URL);
-        const now = new URL(here);
-        if (now.origin !== site.origin) redirectTo = site.origin + (now.pathname || "/") + now.search;
-        else redirectTo = here;
-      } catch { /* use here */ }
-      clientRef.current?.auth.signInWithOAuth({
-        provider: "google",
-        options: { redirectTo },
-      });
-    },
+    signIn: () => googleSignIn(false),
+    signInAs: () => googleSignIn(true),
     signOut: () => {
       lsSet(DEGREE_OWNER, null);
       clientRef.current?.auth.signOut().then(() => window.location.reload());

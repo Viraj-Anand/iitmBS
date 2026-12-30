@@ -14,7 +14,9 @@
     "pyq:publish": "node scripts/pyq/prepare-catalog.mjs && node scripts/pyq/publish-r2.mjs",
     "pretest:sync": "node scripts/notes/build.mjs",
     "test:sync": "node scripts/test-sync.mjs",
-    "term:check": "node scripts/term-check.mjs"
+    "test:chat-db": "node scripts/test-chat-db.mjs",
+    "term:check": "node scripts/term-check.mjs",
+    "avatars:build": "node scripts/avatars/build-portraits.mjs"
   },
   "dependencies": {
     "@radix-ui/react-dropdown-menu": "^2.1.15",

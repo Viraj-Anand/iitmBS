@@ -3,6 +3,7 @@ import { CourseHub } from "@/components/course-hub";
 import { ResourceStatusProvider } from "@/components/resource-status";
 import { termAssessments } from "@/lib/assessments";
 import { courseByStem, loadCourses, loadDates, loadGrading, loadTerm, seekUrl } from "@/lib/content";
+import { courseRoom } from "@/lib/chat-rooms";
 import { courseGrading } from "@/lib/grade-weights";
 import { notesByCode } from "@/lib/notes";
 import { questionWeeks } from "@/lib/pyq/course-weeks";
@@ -40,7 +41,7 @@ export default async function CoursePage({ params }: { params: Promise<{ stem: s
   return (
     <ResourceStatusProvider urls={resourceUrls}>
       <StructuredData data={courseData(course)} />
-      <CourseHub course={course} questions={questionWeeks(course.code)} notes={notesByCode(course.code)} calendar={term.courses[course.code] || null} termName={term.term} examDates={exams} oppes={oppes} examSource={dates.source} seek={seekUrl(course.code, term.term)} grading={graded ? courseGrading(graded, grading) : null} />
+      <CourseHub course={course} questions={questionWeeks(course.code)} notes={notesByCode(course.code)} chatRoom={courseRoom(course)} calendar={term.courses[course.code] || null} termName={term.term} examDates={exams} oppes={oppes} examSource={dates.source} seek={seekUrl(course.code, term.term)} grading={graded ? courseGrading(graded, grading) : null} />
     </ResourceStatusProvider>
   );
 }

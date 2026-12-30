@@ -7,10 +7,14 @@ import { browserClient } from "@/lib/supabase";
 import type { PlannerBackupRules } from "@/lib/planner-backup";
 import { PlannerBackup } from "./planner-backup";
 import { PageHeading } from "./page-heading";
+import { AccountInbox, type SiteUpdate } from "./account-inbox";
+import { AvatarPicker } from "./avatar-picker";
+import type { Avatar } from "@/lib/avatars";
 
-export function AccountPanel({ backupRules }: { backupRules: PlannerBackupRules }) {
+export function AccountPanel({ backupRules, updates = [] }: { backupRules: PlannerBackupRules; updates?: SiteUpdate[] }) {
   const { enabled, user, profile, signIn, signOut, ready } = useCompanion();
   const [exportMsg, setExportMsg] = useState("");
+  const [avatar, setAvatar] = useState<Avatar | null>(null);
   if (!ready) return <p className="text-sm text-muted">Loading account…</p>;
   if (!enabled || !user) {
     return (
@@ -33,6 +37,14 @@ export function AccountPanel({ backupRules }: { backupRules: PlannerBackupRules 
       {profile?.is_iitm && <p className="text-sm text-good">IITM verified</p>}
       {(profile?.role === "moderator" || profile?.role === "admin") && <Link href="/moderate" className="text-sm text-accent">Moderation queue</Link>}
       {profile?.role === "admin" && <Link href="/admin" className="block text-sm text-accent">Admin</Link>}
+      <p className="text-sm text-muted">Your display name comes from your Google account. If it needs fixing, a moderator can change it and you will be notified here.</p>
+      <div className="panel p-4">
+        <h2 className="text-lg">Your avatar</h2>
+        <div className="mt-3">
+          <AvatarPicker client={browserClient()} name={String(name)} avatar={avatar ?? (profile ? { kind: (profile.avatar_kind as Avatar["kind"]) || "initials", key: profile.avatar_key ?? null, config: profile.avatar_config ?? null } : null)} onChange={setAvatar} />
+        </div>
+      </div>
+      <AccountInbox updates={updates} />
       <PlannerBackup rules={backupRules} />
       <div className="flex flex-wrap gap-2">
         <button type="button" className="border border-line px-3 py-1.5 text-sm" onClick={async () => {

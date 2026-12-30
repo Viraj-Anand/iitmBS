@@ -1,0 +1,113 @@
+/* Student chat only. Glass is for the floating parts; messages stay solid so that they are easy to read. */
+.chat-glass {
+  --drop-a: var(--accent);
+  --drop-b: var(--accent);
+  --drop-c: var(--accent);
+  --drop-amount: 26%;
+  --glass: color-mix(in srgb, var(--surface) 68%, transparent);
+  --glass-edge: color-mix(in srgb, #fff 85%, transparent);
+  --glass-line: color-mix(in srgb, var(--ink) 11%, transparent);
+  --glass-shadow: 0 14px 34px -18px color-mix(in srgb, var(--ink) 38%, transparent);
+  --bubble: var(--surface);
+  --bubble-mine: color-mix(in srgb, var(--accent) 15%, var(--surface));
+  --quiet-ink: color-mix(in srgb, var(--muted) 72%, var(--ink));
+  --strong-accent: var(--accent);
+  --spring: cubic-bezier(.3, 1.45, .5, 1);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--canvas);
+}
+/* neighbouring hues give the drops some life; without this they are all the accent */
+@supports (color: oklch(from red l c h)) {
+  .chat-glass {
+    --drop-b: oklch(from var(--accent) l c calc(h + 48));
+    --drop-c: oklch(from var(--accent) l calc(c * .8) calc(h - 70));
+  }
+}
+html[data-theme="pink"] .chat-glass { --drop-amount: 48%; --strong-accent: var(--accent-ink); --bubble-mine: color-mix(in srgb, var(--accent) 24%, var(--surface)); }
+html[data-theme="dark"] .chat-glass {
+  --drop-amount: 14%;
+  --quiet-ink: color-mix(in srgb, var(--muted) 35%, var(--ink));
+  --glass: color-mix(in srgb, var(--surface) 66%, transparent);
+  --glass-edge: color-mix(in srgb, #fff 8%, transparent);
+  --glass-line: color-mix(in srgb, #fff 11%, transparent);
+  --glass-shadow: 0 16px 36px -16px rgb(0 0 0 / .65);
+  --bubble: color-mix(in srgb, #fff 7%, var(--surface));
+  --bubble-mine: color-mix(in srgb, var(--accent) 24%, var(--surface));
+}
+.chat-glass .text-muted { color: var(--quiet-ink); }
+.chat-glass .text-accent { color: var(--strong-accent); }
+
+/* ------------------------------------------------------------- backdrop */
+.chat-drops { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.chat-drops i { position: absolute; border-radius: 50%; }
+.chat-drops i:nth-child(1) { width: 46rem; height: 46rem; left: -16rem; top: -18rem; background: radial-gradient(circle, color-mix(in srgb, var(--drop-a) var(--drop-amount), transparent), transparent 68%); }
+.chat-drops i:nth-child(2) { width: 40rem; height: 40rem; right: -10rem; top: -12rem; background: radial-gradient(circle, color-mix(in srgb, var(--drop-b) var(--drop-amount), transparent), transparent 68%); }
+.chat-drops i:nth-child(3) { width: 50rem; height: 50rem; right: -8rem; bottom: -26rem; background: radial-gradient(circle, color-mix(in srgb, var(--drop-c) var(--drop-amount), transparent), transparent 68%); }
+.chat-drops i:nth-child(4) { width: 32rem; height: 32rem; left: -8rem; bottom: -12rem; background: radial-gradient(circle, color-mix(in srgb, var(--drop-b) var(--drop-amount), transparent), transparent 68%); }
+
+/* ---------------------------------------------------------------- glass */
+.chat-panel {
+  border: 1px solid var(--glass-line);
+  border-radius: 24px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--glass-edge) 28%, transparent), transparent 40%), var(--glass);
+  box-shadow: inset 0 1px 0 var(--glass-edge), inset 0 0 14px color-mix(in srgb, var(--glass-edge) 24%, transparent), var(--glass-shadow);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  backdrop-filter: blur(12px) saturate(160%);
+}
+
+/* Messages pass under these two, so they let less through. */
+.chat-glass .chat-float { --glass: color-mix(in srgb, var(--surface) 84%, transparent); }
+html[data-theme="dark"] .chat-glass .chat-float { --glass: color-mix(in srgb, var(--surface) 97%, transparent); --glass-edge: color-mix(in srgb, #fff 3%, transparent); }
+
+/* ------------------------------------------------------------- messages */
+/* Messages fade out as they slide under the header and the message box, so no words show through the glass. */
+.chat-log {
+  --fade: linear-gradient(180deg, transparent calc(var(--top) - 44px), #000 calc(var(--top) - 8px), #000 calc(100% - var(--bottom) + 8px), transparent calc(100% - var(--bottom) + 44px));
+  -webkit-mask-image: var(--fade);
+  mask-image: var(--fade);
+}
+.chat-quote { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.chat-bubble { contain: layout style; width: fit-content; max-width: min(88%, 36rem); border-radius: 20px; background: var(--bubble); border: 1px solid color-mix(in srgb, var(--ink) 7%, transparent); }
+.chat-bubble[data-mine] { margin-left: auto; background: var(--bubble-mine); }
+.chat-bubble[data-tail] { border-bottom-left-radius: 6px; }
+.chat-bubble[data-mine][data-tail] { border-bottom-left-radius: 20px; border-bottom-right-radius: 6px; }
+.chat-bubble[data-wide] { width: 100%; }
+.chat-bubble[data-mentioned] { box-shadow: 0 0 0 1.5px var(--strong-accent); }
+.chat-mention { border-radius: 6px; padding: 0 .2em; font-weight: 600; color: var(--strong-accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
+
+/* ---------------------------------------------------------------- drops */
+.chat-drop {
+  border-radius: 14px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--glass-edge) 55%, transparent), transparent 55%), color-mix(in srgb, var(--accent) 20%, transparent);
+  box-shadow: inset 0 1px 0 var(--glass-edge), 0 4px 12px -6px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+.chat-dot { border-radius: 50%; background: radial-gradient(circle at 34% 28%, #fff 0 10%, transparent 38%), var(--strong-accent); box-shadow: 0 1px 3px color-mix(in srgb, var(--accent) 60%, transparent); }
+.chat-send {
+  position: relative;
+  border-radius: 50%;
+  background: radial-gradient(ellipse 60% 34% at 50% 14%, color-mix(in srgb, #fff 55%, transparent), transparent), var(--accent);
+  box-shadow: inset 0 -3px 6px color-mix(in srgb, #000 16%, transparent), 0 6px 14px -6px color-mix(in srgb, var(--accent) 80%, transparent);
+  transition: transform .28s var(--spring), opacity .2s;
+}
+.chat-send:active:not(:disabled) { transform: scale(.94); }
+.chat-ripple { position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--accent); opacity: 0; pointer-events: none; }
+
+@media (min-width: 1024px) {
+  .chat-panel { -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chat-rise { animation: chat-rise .25s ease-out; }
+  .chat-ripple { animation: chat-ripple .6s ease-out; }
+}
+@media (prefers-reduced-motion: reduce) { .chat-send { transition: none; } .chat-send:active:not(:disabled) { transform: none; } }
+@keyframes chat-rise { from { transform: translateY(8px); opacity: 0; } }
+@keyframes chat-ripple { from { transform: scale(1); opacity: .6; } to { transform: scale(1.7); opacity: 0; } }
+
+/* --------------------------------------------------------- solid instead */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .chat-panel { background: var(--surface); } }
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .chat-panel { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .chat-drops { display: none; }
+}

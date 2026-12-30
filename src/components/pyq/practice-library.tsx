@@ -90,7 +90,7 @@ export function PracticeLibrary({ courses, levels }: { courses: Record<string, P
   const newsPaper = (newsPapers.find((paper) => (paper.solutionCount || 0) >= (paper.questionCount || 1)) || newsPapers[0])?.id || "";
   const heading = (
     <div className="flex items-start justify-between gap-3">
-      <PageHeading title="PYQ practice" description={DESCRIPTION} />
+      <PageHeading title="PYQs" description={DESCRIPTION} />
       <button type="button" className="mt-1 min-h-10 shrink-0 rounded-full border border-line bg-surface px-3.5 text-sm text-accent hover:bg-hover" onClick={() => setNews(true)}>What’s new</button>
       <WhatsNew open={news} paperId={newsPaper} onClose={() => setNews(false)} onWeeks={() => { setNews(false); openCourse(newsCourse); setTab("weekwise"); }} />
     </div>
@@ -108,7 +108,7 @@ export function PracticeLibrary({ courses, levels }: { courses: Record<string, P
   if (!papers) {
     return (
       <div>
-        <PageHeading title="PYQ practice" description={DESCRIPTION} />
+        <PageHeading title="PYQs" description={DESCRIPTION} />
         {catalog === false ? (
           <div className="panel mt-3 flex flex-wrap items-center gap-3 px-4 py-3 text-sm">
             <p role="status" className="text-muted">Couldn’t load the paper catalogue.</p>

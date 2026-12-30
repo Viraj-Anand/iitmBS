@@ -74,7 +74,21 @@ export function endTermId(course: GradeCourse) {
   return scored.length ? scored[scored.length - 1].id : null;
 }
 
-export function neededFinal(course: GradeCourse, vals: Record<string, number>, target: number, endId?: string | null) {
+/** The score with 0 in the end term, and the bonus marks that are added on top once you pass without them. */
+export function scoreSoFar(course: GradeCourse, vals: Record<string, number>, endId: string | null = endTermId(course)) {
+  try {
+    const rules = courseRules(course);
+    const marks = endId ? { ...vals, [endId]: 0 } : vals;
+    const score = rules.score(baseMarks(course, marks));
+    const bonus = rules.score(marks) + rules.bonus(marks) - score;
+    return Number.isFinite(score) && Number.isFinite(bonus) ? { score, bonus } : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Lowest end term mark for a target. Bonus marks count only if the score reaches the pass mark without them. */
+export function neededFinal(course: GradeCourse, vals: Record<string, number>, target: number, endId?: string | null, passMark = 40) {
   const id = endId || endTermId(course);
   const endInput = course.inputs.find((input) => input.id === id && !input.bonus);
   if (!endInput) return null;
@@ -82,12 +96,13 @@ export function neededFinal(course: GradeCourse, vals: Record<string, number>, t
   try {
     const rules = courseRules(course);
     const base = baseMarks(course, vals);
-    if (course.inputs.some((input) => input.id !== id && (base[input.id] < 0 || base[input.id] > (input.max ?? 100) || !Number.isFinite(base[input.id])))) return null;
+    if (course.inputs.some((input) => input.id !== id && ((vals[input.id] ?? 0) < 0 || (vals[input.id] ?? 0) > (input.max ?? 100) || !Number.isFinite(vals[input.id] ?? 0)))) return null;
     const max = endInput.max ?? 100;
     function meets(final: number) {
       const marks = { ...base, [finalId]: final };
       const score = rules.score(marks);
-      return reaches(score, target) && rules.gates(marks, score).every((gate) => gate.ok);
+      const all = { ...vals, [finalId]: final };
+      return reaches(score, passMark) && reaches(rules.score(all) + rules.bonus(all), target) && rules.gates(marks, score).every((gate) => gate.ok);
     }
 
     if (!meets(max)) return null;

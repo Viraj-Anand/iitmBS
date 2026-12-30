@@ -4,7 +4,7 @@ import Link from "next/link";
 import { SiteLink } from "@/components/site-link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Search, ShieldAlert } from "lucide-react";
+import { ChevronDown, Search, ShieldAlert } from "lucide-react";
 import { decodeText } from "@/lib/utils";
 import { indexText, lectureMatches, matchesQuery, norm } from "@/lib/search";
 import { useCompanion } from "./companion-provider";
@@ -222,6 +222,29 @@ function LandingSearch({ summaries, pyqCodes }: { summaries: CourseSummary[]; py
   );
 }
 
+/** Coming dates by term, nearest first. Dates of a later term are titled "Jan 2027 term: Quiz 1". */
+function calendarTerms(dates: TermDates, today: string) {
+  const terms = new Map<string, TermDates["items"]>();
+  dates.items.filter((item) => (item.end || item.date) >= today).forEach((item) => {
+    const [, term = dates.term, title = item.title] = /^(\w+ \d{4}) term: (.+)$/.exec(item.title) || [];
+    terms.set(term, [...(terms.get(term) || []), { ...item, title }]);
+  });
+  return [...terms].map(([term, items]) => ({ term, items }));
+}
+
+function CalendarRows({ items }: { items: TermDates["items"] }) {
+  return (
+    <ul className="divide-y divide-line px-4 py-1 sm:px-5">
+      {items.map((item) => (
+        <li key={item.date + item.title} className="grid grid-cols-[8.75rem_minmax(0,1fr)] items-center gap-2.5 py-2 text-sm text-ink sm:gap-3">
+          <time dateTime={item.date} className="mono w-fit whitespace-nowrap rounded-md bg-hover px-2 py-1 text-xs text-muted">{shortRange(item)} {(item.end || item.date).slice(0, 4)}</time>
+          <span className="min-w-0">{item.title}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function DateStage({ dates }: { dates: TermDates }) {
   const today = assessmentToday();
   const upcoming = dates.items.filter((item) => (item.end || item.date) >= today);
@@ -338,7 +361,7 @@ export function LandingHome({
               </Link>
               {user ? (
                 <Link href="/dashboard" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-surface/90 px-4 py-2 text-sm shadow-sm transition hover:-translate-y-0.5 hover:bg-hover sm:px-5">
-                  My dashboard
+                  Dashboard
                 </Link>
               ) : (
                 <SiteLink href="/tools/my-term" className="hidden min-h-11 items-center gap-2 rounded-full border sm:inline-flex border-line bg-surface/90 px-4 py-2 text-sm shadow-sm transition hover:-translate-y-0.5 hover:bg-hover sm:px-5">
@@ -392,14 +415,19 @@ export function LandingHome({
               <h2 id="home-calendar-title" className="text-2xl">Calendar</h2>
               <TermSource term={dates.term} href={dates.source} label="IITM academic calendar" />
             </div>
-            <ul className="divide-y divide-line px-4 py-1 sm:px-5">
-              {dates.items.filter((item) => (item.end || item.date) >= today).map((item) => (
-                <li key={item.date + item.title} className="grid grid-cols-[8.75rem_minmax(0,1fr)] items-center gap-2.5 py-2 text-sm text-ink sm:gap-3">
-                  <time dateTime={item.date} className="mono w-fit whitespace-nowrap rounded-md bg-hover px-2 py-1 text-xs text-muted">{shortRange(item)} {(item.end || item.date).slice(0, 4)}</time>
-                  <span className="min-w-0">{item.title}</span>
-                </li>
-              ))}
-            </ul>
+            {calendarTerms(dates, today).map(({ term, items }, n) => n === 0 ? (
+              <div key={term}>
+                {term !== dates.term && <p className="px-4 pt-3 text-sm font-medium text-ink sm:px-5">{term} term</p>}
+                <CalendarRows items={items} />
+              </div>
+            ) : (
+              <details key={term} name="calendar-term" className="group border-t border-line">
+                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between px-4 text-sm font-medium text-ink hover:bg-hover sm:px-5 [&::-webkit-details-marker]:hidden">
+                  {term} term<ChevronDown aria-hidden="true" className="size-4 text-muted group-open:rotate-180" />
+                </summary>
+                <CalendarRows items={items} />
+              </details>
+            ))}
           </section>
           <section aria-labelledby="home-scam-title" className="panel border-accent/20 p-4 sm:p-5">
             <div className="flex items-start gap-3">

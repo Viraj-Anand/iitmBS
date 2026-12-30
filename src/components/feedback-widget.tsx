@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { MessageCircle, X } from "lucide-react";
 import { browserClient } from "@/lib/supabase";
@@ -18,6 +19,7 @@ const KINDS = [
  * one short note of each kind; it re-submits (edits) on a second send. */
 export function FeedbackWidget() {
   const { user } = useCompanion();
+  const path = usePathname();
   const [open, setOpen] = useState(false);
   const [kind, setKind] = useState<(typeof KINDS)[number]["id"]>("praise");
   const [name, setName] = useState("");
@@ -45,6 +47,8 @@ export function FeedbackWidget() {
     setBody("");
   }
 
+  // It would cover the message box there.
+  if (/^\/chat\/?$/.test(path)) return null;
   return (
     <div className="fixed bottom-4 right-4 z-40 sm:bottom-6 sm:right-6">
       {open && (

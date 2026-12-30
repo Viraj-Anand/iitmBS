@@ -5,9 +5,13 @@ import { useCompanion } from "./companion-provider";
 import { config } from "@/lib/config";
 import { PageHeading } from "./page-heading";
 import { clampPage, Pager } from "./pager";
+import { ReportThread } from "./report-thread";
+import { RenameUser } from "./rename-user";
+import { ModeratePeople } from "./moderate-people";
 
 type Suggestion = {
   id: string;
+  user_id: string;
   course_code: string;
   kind: string;
   status: string;
@@ -52,6 +56,9 @@ export function ModeratePanel({ courseNames, feedback }: { courseNames: Record<s
   const [note, setNote] = useState("");
   const [version, setVersion] = useState(0);
   const [working, setWorking] = useState<string | null>(null);
+  const [talk, setTalk] = useState("");
+  const [threads, setThreads] = useState<Record<string, { messages: number; last_from_staff: boolean }>>({});
+  const [names, setNames] = useState<Record<string, string>>({});
   const current = results?.owner === user?.id ? results : null;
   const rows = current?.rows ?? [];
   const shownPage = clampPage(page, PAGE_SIZE, rows.length);
@@ -106,6 +113,13 @@ export function ModeratePanel({ courseNames, feedback }: { courseNames: Record<s
       const automatedError = failure && ["42P01", "PGRST205"].includes(failure.code)
         ? "Automated checks aren’t connected yet."
         : failure?.message ?? (automatedResult?.hasVerdicts === false ? "Apply migration 0015 to record link verdicts." : "");
+      const studentIds = next.filter((item) => item.source === "student").map((item) => item.row.id);
+      if (studentIds.length) {
+        void client.rpc("moderate_report_threads", { p_ids: studentIds.slice(0, 300) }).then(({ data }) => {
+          if (cancelled || !Array.isArray(data)) return;
+          setThreads(Object.fromEntries((data as { suggestion_id: string; messages: number; last_from_staff: boolean }[]).map((row) => [row.suggestion_id, row])));
+        });
+      }
       setResults({
         owner,
         rows: next.sort((a, b) => b.date.localeCompare(a.date)),
@@ -234,11 +248,19 @@ export function ModeratePanel({ courseNames, feedback }: { courseNames: Record<s
               <div className="min-w-0">
                 <p className="font-medium">{row.payload.label || row.kind.replaceAll("_", " ")}{row.payload.group && " · " + row.payload.group}</p>
                 <p className="text-xs text-muted">{location}{name && " · " + name} · Student report · {row.status}</p>
-                <p className="mt-1 text-muted">{row.profiles?.display_name || "someone"}{row.profiles?.is_iitm ? " · IITM verified" : ""} · {new Date(row.created_at).toLocaleDateString()}</p>
+                <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-muted">
+                  <span>{names[row.user_id] ?? (row.profiles?.display_name || "someone")}{row.profiles?.is_iitm ? " · IITM verified" : ""} · {new Date(row.created_at).toLocaleDateString()}</span>
+                  <RenameUser client={client} userId={row.user_id} current={names[row.user_id] ?? row.profiles?.display_name ?? ""} onDone={(name) => setNames((previous) => ({ ...previous, [row.user_id]: name }))} />
+                </p>
                 {isWebLink(row.payload.url) && <a href={row.payload.url} className="break-all text-accent" target="_blank" rel="noreferrer">{row.payload.url}</a>}
                 {row.payload.desc && <p className="text-muted">{row.payload.desc}</p>}
                 {isWebLink(row.pr_url ?? undefined) && <a href={row.pr_url ?? undefined} className="ml-2 text-accent" target="_blank" rel="noreferrer">Open GitHub item</a>}
               </div>
+              <div className="flex w-full flex-wrap items-center gap-2">
+                {threads[row.id] && <span className={`rounded-full border px-2 py-0.5 text-xs ${threads[row.id].last_from_staff ? "border-line text-muted" : "border-accent/50 text-accent"}`}>{threads[row.id].last_from_staff ? "Awaiting the student" : "Student replied"} · {threads[row.id].messages}</span>}
+                <button type="button" className={button} aria-expanded={talk === row.id} onClick={() => setTalk(talk === row.id ? "" : row.id)}>{talk === row.id ? "Hide conversation" : "Reply"}</button>
+              </div>
+              {talk === row.id && <div className="w-full"><ReportThread client={client} id={row.id} staff onSent={() => setVersion((previous) => previous + 1)} /></div>}
               {row.kind === "broken_link" && row.status === "approved" && (
                 <button type="button" className={button} disabled={Boolean(working)} onClick={() => void review(item, "resolve")}>Mark resolved</button>
               )}
@@ -258,6 +280,7 @@ export function ModeratePanel({ courseNames, feedback }: { courseNames: Record<s
       </section>
       {feedback}
       </div>
+      <ModeratePeople client={client} />
     </div>
   );
 }

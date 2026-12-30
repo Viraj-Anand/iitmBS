@@ -480,27 +480,55 @@ dialog::backdrop { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px
 }
 dialog.glass-menu { background: color-mix(in srgb, var(--surface) 95%, transparent); }
 
-/* ===== New Year: bunting flags and gold on the cards. ===== */
-.ny-flag { clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: 50% 0; opacity: .92; }
-@keyframes ny-sway { 50% { transform: rotate(7deg); } }
-@media (prefers-reduced-motion: no-preference) { .ny-flag { animation: ny-sway 3.2s ease-in-out infinite; } }
-
-/* Cards carry a hairline of gold light along the top edge. Cards you can press catch a slow gleam and a gold rim when pointed at. */
+/* ===== New Year: bunting under the bar, a gold year, gold-trimmed cards. ===== */
 :root { --gold: 214 160 40; }
+
+/* A string of flags hangs from the top bar on every page. */
+.glass-bar::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 14px; pointer-events: none; opacity: .95;
+  background: linear-gradient(90deg, #e8b64a 0 25%, #e8729f 25% 50%, #2fb8a4 50% 75%, #4c8df6 75%) 0 0 / 104px 100%;
+  -webkit-mask: conic-gradient(from 152deg at 50% 0, #000 56deg, #0000 0) 0 0 / 26px 14px repeat-x;
+  mask: conic-gradient(from 152deg at 50% 0, #000 56deg, #0000 0) 0 0 / 26px 14px repeat-x;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .glass-bar::before { animation: ny-flags 5s ease-in-out infinite alternate; transform-origin: 50% 0; }
+  @keyframes ny-flags { from { transform: skewX(-1.2deg); } to { transform: skewX(1.2deg); } }
+}
+.glass-bar::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgb(var(--gold) / .85), #e8729f, rgb(var(--gold) / .85), transparent) 0 0 / 200% 100%;
+}
+@media (prefers-reduced-motion: no-preference) { .glass-bar::after { animation: ny-shimmer 7s linear infinite; } @keyframes ny-shimmer { to { background-position: -200% 0; } } }
+
+/* The year itself, big and gold behind the calendar card. */
+.ny-year {
+  font-size: clamp(8rem, 17vw, 17rem); font-weight: 600; letter-spacing: -.04em; opacity: .55;
+  background: linear-gradient(105deg, rgb(var(--gold) / .22) 20%, rgb(255 233 160 / .5) 50%, rgb(var(--gold) / .22) 80%) 0 0 / 250% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  -webkit-text-stroke: 1.5px rgb(var(--gold) / .45);
+}
+@media (prefers-reduced-motion: no-preference) { .ny-year { animation: ny-shine 6s ease-in-out infinite; } @keyframes ny-shine { from { background-position: 150% 0; } to { background-position: -50% 0; } } }
+.dark .ny-year { opacity: .7; }
+
+.ny-twinkle { background: #f0c75a; clip-path: polygon(50% 0, 61% 38%, 100% 50%, 61% 62%, 50% 100%, 39% 62%, 0 50%, 39% 38%); filter: drop-shadow(0 0 4px rgb(var(--gold) / .7)); }
+@media (prefers-reduced-motion: no-preference) { .ny-twinkle { animation: ny-twinkle 2.6s ease-in-out infinite; } @keyframes ny-twinkle { 50% { opacity: .35; transform: translateX(-50%) scale(.7) rotate(18deg); } } }
+
+/* Cards are trimmed in gold along the top and warm in one corner. Cards you can press gleam and take a gold rim when pointed at. */
 .panel,
 [class~="bg-surface"]:where([class~="border-line"]):where([class~="rounded-xl"], [class~="rounded-2xl"], [class~="rounded-3xl"]):where(:not(.glass-menu, .glass-bar, .chat-glass *)) {
-  box-shadow: inset 0 1px 0 var(--hi), inset 0 2px 0 rgb(var(--gold) / .09), 0 1px 2px color-mix(in srgb, var(--shadow) 55%, transparent), 0 18px 36px -26px var(--shadow);
+  background-image: radial-gradient(70% 90% at 100% 0, rgb(var(--gold) / .14), transparent 62%), linear-gradient(180deg, color-mix(in srgb, var(--hi) 60%, transparent), transparent 46%);
+  box-shadow: inset 0 1px 0 var(--hi), inset 0 2px 0 rgb(var(--gold) / .4), 0 1px 2px color-mix(in srgb, var(--shadow) 55%, transparent), 0 18px 36px -26px var(--shadow);
 }
 :is(a, button)[class~="bg-surface"]:where([class~="rounded-xl"], [class~="rounded-2xl"], [class~="rounded-3xl"]):where(:not(.chat-glass *)):hover {
-  border-color: rgb(var(--gold) / .55);
-  box-shadow: inset 0 1px 0 var(--hi), 0 0 0 1px rgb(var(--gold) / .22), 0 2px 4px color-mix(in srgb, var(--shadow) 60%, transparent), 0 24px 40px -24px var(--shadow);
+  border-color: rgb(var(--gold) / .6);
+  box-shadow: inset 0 1px 0 var(--hi), inset 0 2px 0 rgb(var(--gold) / .55), 0 0 0 1px rgb(var(--gold) / .25), 0 0 22px -6px rgb(var(--gold) / .45), 0 24px 40px -24px var(--shadow);
 }
 @media (prefers-reduced-motion: no-preference) {
   :is(a, button)[class~="bg-surface"]:where([class~="rounded-xl"], [class~="rounded-2xl"], [class~="rounded-3xl"]):where(:not(.chat-glass *)):hover {
-    background-image: linear-gradient(115deg, transparent 38%, rgb(var(--gold) / .2) 50%, transparent 62%), linear-gradient(180deg, color-mix(in srgb, var(--hi) 60%, transparent), transparent 46%);
-    background-size: 260% 100%, 100% 100%;
+    background-image: linear-gradient(115deg, transparent 38%, rgb(var(--gold) / .26) 50%, transparent 62%), radial-gradient(70% 90% at 100% 0, rgb(var(--gold) / .14), transparent 62%), linear-gradient(180deg, color-mix(in srgb, var(--hi) 60%, transparent), transparent 46%);
+    background-size: 260% 100%, 100% 100%, 100% 100%;
     background-repeat: no-repeat;
     animation: ny-gleam .9s ease-out both;
   }
-  @keyframes ny-gleam { from { background-position: 130% 0, 0 0; } to { background-position: -30% 0, 0 0; } }
+  @keyframes ny-gleam { from { background-position: 130% 0, 0 0, 0 0; } to { background-position: -30% 0, 0 0, 0 0; } }
 }

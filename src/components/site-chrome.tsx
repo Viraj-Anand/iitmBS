@@ -1,5 +1,6 @@
 "use client";
 
+import { NewYearBand } from "./new-year-band";
 import Link from "next/link";
 import { SiteLink } from "./site-link";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
@@ -482,7 +483,6 @@ export function Footer({ inline = false }: { inline?: boolean }) {
         <div className="flex flex-wrap items-baseline gap-x-3">
           <p className="font-serif text-base leading-none text-ink">IITMBS</p>
           <p className="text-xs text-muted">Built and kept by Vikash & <a href="https://vivek-k1.github.io" target="_blank" rel="noreferrer" className="text-accent underline underline-offset-2 hover:no-underline">Vivek</a></p>
-          <p className="text-xs text-muted">Student-run, not affiliated with IIT Madras.</p>
         </div>
         <nav className="-ml-2 mt-1 flex flex-wrap gap-x-0.5" aria-label="Site">
           {FOOTER_LINKS.map((item) => {
@@ -496,14 +496,14 @@ export function Footer({ inline = false }: { inline?: boolean }) {
     </footer>
     ) : (
     <footer className={`mx-auto mb-6 mt-12 ${homeWide ? "max-w-[1680px] px-4 sm:px-8 lg:px-12" : "max-w-6xl px-4 sm:px-6"} ${onCourse ? "lg:hidden" : ""}`}>
+      <NewYearBand />
       <div className="rounded-2xl border border-accent/25 bg-surface px-5 py-4 sm:px-6">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <div>
               <p className="font-serif text-xl leading-none text-heading">IITMBS</p>
               <p className="mt-1 text-xs text-muted">Built and kept by Vikash & <a href="https://vivek-k1.github.io" target="_blank" rel="noreferrer" className="text-accent underline underline-offset-2 hover:no-underline">Vivek</a></p>
-              <p className="text-xs text-muted">Student-run, not affiliated with IIT Madras.</p>
-            </div>
+                </div>
             {totals && (
               <div className="flex gap-2">
                 {([[totals.visitors.toLocaleString("en-IN"), "visitors"], [totals.visits.toLocaleString("en-IN"), "visits"], ...(pyqSeconds === null ? [] : [[formatHm(pyqSeconds), "pyq time"]])] as [string, string][]).map(([n, label]) => (

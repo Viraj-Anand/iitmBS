@@ -261,10 +261,15 @@ export function ChatRoomView({ room, me, recheck, userId, onRead }: {
                       </div>
                     )}
                     {message.attachment?.kind === "pdf" && (
-                      <a href={chatMediaUrl(message.attachment.url)} target="_blank" rel="noopener noreferrer" className="mb-1 flex max-w-xs items-center gap-3 rounded-[14px] border border-line bg-surface/80 p-2.5 hover:bg-hover">
-                        <span className="grid size-10 shrink-0 place-items-center rounded-[10px] bg-accent/15 text-accent"><FileText aria-hidden="true" className="size-5" /></span>
-                        <span className="min-w-0"><span className="block text-sm font-medium">PDF document</span><span className="block text-xs text-muted">Tap to open</span></span>
-                      </a>
+                      <div className="mb-1 flex max-w-xs items-center gap-1 rounded-[14px] border border-line bg-surface/80 p-1.5">
+                        <a href={chatMediaUrl(message.attachment.url)} target="_blank" rel="noopener noreferrer" className="flex min-w-0 flex-1 items-center gap-3 rounded-[10px] p-1 hover:bg-hover">
+                          <span className="grid size-10 shrink-0 place-items-center rounded-[10px] bg-accent/15 text-accent"><FileText aria-hidden="true" className="size-5" /></span>
+                          <span className="min-w-0"><span className="block text-sm font-medium">PDF document</span><span className="block text-xs text-muted">Tap to open</span></span>
+                        </a>
+                        <a href={`${chatMediaUrl(message.attachment.url)}?download=1`} aria-label="Download PDF" className="grid size-10 shrink-0 place-items-center rounded-full text-muted hover:bg-hover hover:text-accent">
+                          <ArrowDown aria-hidden="true" className="size-5" strokeWidth={2.5} />
+                        </a>
+                      </div>
                     )}
                     {message.body && <Body text={message.body} names={names} />}
                   </>}

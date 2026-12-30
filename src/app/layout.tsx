@@ -5,11 +5,12 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { CompanionProvider } from "@/components/companion-provider";
 import { DocViewer } from "@/components/doc-viewer";
 import { CommandPalette, Footer, Navbar } from "@/components/site-chrome";
-import { loadDegree, loadGrading, loadTerm } from "@/lib/content";
+import { loadDegree, loadGrading, loadTerm, loadUpdates } from "@/lib/content";
 import { gradeScale } from "@/lib/planner";
 import { config, SITE_URL } from "@/lib/config";
 import { ServiceWorkerRegister } from "@/components/sw-register";
 import { FeedbackWidget } from "@/components/feedback-widget";
+import { GreetingCards } from "@/components/greeting-cards";
 
 // Self-hosted (Latin subset) instead of next/font/google so production builds
 // don't depend on fetching fonts.googleapis.com at build time.
@@ -75,11 +76,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="font-sans antialiased">
         <ThemeProvider>
           <CompanionProvider term={term} plannerScale={gradeScale(loadGrading())} nptelMax={loadDegree().nptel_max}>
-            <Navbar />
+            <Navbar recentUpdates={[...loadUpdates().notes].map((note) => note.date).sort().reverse().slice(0, 12)} />
             <CommandPalette />
             <DocViewer />
             <main className="mx-auto min-h-[70vh] max-w-6xl px-4 py-8 sm:px-6">{children}</main>
             <Footer />
+            <GreetingCards />
             <FeedbackWidget />
             <ServiceWorkerRegister />
           </CompanionProvider>

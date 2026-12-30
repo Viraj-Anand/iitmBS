@@ -7,8 +7,9 @@ import { browserClient } from "@/lib/supabase";
 import type { PlannerBackupRules } from "@/lib/planner-backup";
 import { PlannerBackup } from "./planner-backup";
 import { PageHeading } from "./page-heading";
+import { AccountInbox, type SiteUpdate } from "./account-inbox";
 
-export function AccountPanel({ backupRules }: { backupRules: PlannerBackupRules }) {
+export function AccountPanel({ backupRules, updates = [] }: { backupRules: PlannerBackupRules; updates?: SiteUpdate[] }) {
   const { enabled, user, profile, signIn, signOut, ready } = useCompanion();
   const [exportMsg, setExportMsg] = useState("");
   if (!ready) return <p className="text-sm text-muted">Loading account…</p>;
@@ -33,6 +34,8 @@ export function AccountPanel({ backupRules }: { backupRules: PlannerBackupRules 
       {profile?.is_iitm && <p className="text-sm text-good">IITM verified</p>}
       {(profile?.role === "moderator" || profile?.role === "admin") && <Link href="/moderate" className="text-sm text-accent">Moderation queue</Link>}
       {profile?.role === "admin" && <Link href="/admin" className="block text-sm text-accent">Admin</Link>}
+      <p className="text-sm text-muted">Your display name comes from your Google account. If it needs fixing, a moderator can change it and you will be notified here.</p>
+      <AccountInbox updates={updates} />
       <PlannerBackup rules={backupRules} />
       <div className="flex flex-wrap gap-2">
         <button type="button" className="border border-line px-3 py-1.5 text-sm" onClick={async () => {

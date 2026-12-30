@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { ArrowDown, ArrowLeft, ImagePlus, Lock, SendHorizontal, X } from "lucide-react";
+import { ArrowDown, ArrowLeft, Lock, Plus, SendHorizontal, X } from "lucide-react";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { chatApi, ChatError, chatLinks, chatMediaUrl, EDIT_MINUTES, MAX_ATTACHMENT_BYTES, MAX_LENGTH, openRoom, REASONS, uploadChatPhoto, type ChatMe, type ChatMessage, type ChatRoom, type RoomState } from "@/lib/chat";
 import { useCompanion } from "../companion-provider";
@@ -444,7 +444,7 @@ function Composer({ room, userId, client, boxRef, reply, names, onReply, onSend 
   }
   const menuOpen = matches.length > 0;
   return (
-    <form onSubmit={(event) => { event.preventDefault(); void send(); }} className="relative">
+    <form onSubmit={(event) => { event.preventDefault(); void send(); }} className="group relative">
       {menuOpen && (
         <ul role="listbox" aria-label="Mention someone" className="chat-panel absolute inset-x-0 bottom-full z-20 mb-2 max-h-48 overflow-y-auto rounded-[16px] p-1">
           {matches.map((name, i) => (
@@ -472,17 +472,17 @@ function Composer({ room, userId, client, boxRef, reply, names, onReply, onSend 
         </div>
       )}
       {photoError && <p role="alert" className="mb-2 text-xs text-amber-500">{photoError}</p>}
-      <div className="flex items-end gap-2">
+      <div className="flex items-end gap-1.5">
         <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp,image/gif" className="sr-only" disabled={busy}
           onChange={(event) => {
             const file = event.target.files?.[0] || null;
             if (!takePhoto(file) && file) event.target.value = "";
           }} />
         <button type="button" aria-label="Attach a photo" disabled={busy} onClick={() => fileRef.current?.click()}
-          className="grid size-11 shrink-0 place-items-center rounded-full text-muted hover:bg-hover hover:text-accent disabled:opacity-50">
-          <ImagePlus aria-hidden="true" className="size-5" />
+          className="grid size-9 shrink-0 place-items-center rounded-full border border-line bg-surface/80 text-muted hover:bg-hover hover:text-accent disabled:opacity-50">
+          <Plus aria-hidden="true" className="size-5" />
         </button>
-        <textarea ref={boxRef} rows={1} value={body} maxLength={MAX_LENGTH} readOnly={busy} aria-label={`Message to ${room.name}`} aria-describedby="chat-rules" placeholder="Write a message, paste a photo, or @ to mention someone"
+        <textarea ref={boxRef} rows={1} value={body} maxLength={MAX_LENGTH} readOnly={busy} aria-label={`Message to ${room.name}`} aria-describedby="chat-rules" placeholder="Message"
           onChange={(event) => { change(event.target.value); setCaret(event.target.selectionStart); }}
           onClick={(event) => setCaret(event.currentTarget.selectionStart)}
           onPaste={(event) => {
@@ -511,10 +511,10 @@ function Composer({ room, userId, client, boxRef, reply, names, onReply, onSend 
             event.preventDefault();
             void send();
           }}
-          className={`${field} min-h-11 resize-none`} />
-        <button aria-label="Send" disabled={busy || (!body.trim() && !photo)} className="chat-send grid size-11 shrink-0 place-items-center text-on-accent disabled:opacity-60">{sent > 0 && <span key={sent} aria-hidden="true" className="chat-ripple" />}<SendHorizontal aria-hidden="true" className="size-5" /></button>
+          className={`${field} min-h-9 resize-none py-1.5`} />
+        <button aria-label="Send" disabled={busy || (!body.trim() && !photo)} className="chat-send grid size-9 shrink-0 place-items-center text-on-accent disabled:opacity-60">{sent > 0 && <span key={sent} aria-hidden="true" className="chat-ripple" />}<SendHorizontal aria-hidden="true" className="size-5" /></button>
       </div>
-      <p id="chat-rules" className="mt-2 text-xs leading-5 text-muted">
+      <p id="chat-rules" className="sr-only text-xs leading-5 text-muted group-focus-within:not-sr-only group-focus-within:mt-1.5 group-focus-within:block">
         Enter to send · Shift+Enter for a new line. Be kind. No answers to live exams or graded assignments, no selling, no personal details.
         {body.length > MAX_LENGTH - 200 && <span className="mono ml-2">{body.length} / {MAX_LENGTH}</span>}
       </p>

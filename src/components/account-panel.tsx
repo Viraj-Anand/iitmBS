@@ -9,11 +9,12 @@ import { PlannerBackup } from "./planner-backup";
 import { PageHeading } from "./page-heading";
 import { AccountInbox, type SiteUpdate } from "./account-inbox";
 import { AvatarPicker } from "./avatar-picker";
+import type { Avatar } from "@/lib/avatars";
 
 export function AccountPanel({ backupRules, updates = [] }: { backupRules: PlannerBackupRules; updates?: SiteUpdate[] }) {
   const { enabled, user, profile, signIn, signOut, ready } = useCompanion();
   const [exportMsg, setExportMsg] = useState("");
-  const [avatar, setAvatar] = useState<{ kind: "initials" | "builtin" | "photo"; key: string | null } | null>(null);
+  const [avatar, setAvatar] = useState<Avatar | null>(null);
   if (!ready) return <p className="text-sm text-muted">Loading account…</p>;
   if (!enabled || !user) {
     return (
@@ -40,7 +41,7 @@ export function AccountPanel({ backupRules, updates = [] }: { backupRules: Plann
       <div className="panel p-4">
         <h2 className="text-lg">Your avatar</h2>
         <div className="mt-3">
-          <AvatarPicker client={browserClient()} name={String(name)} avatar={avatar ?? (profile ? { kind: (profile.avatar_kind as "initials" | "builtin" | "photo") || "initials", key: profile.avatar_key ?? null } : null)} onChange={setAvatar} />
+          <AvatarPicker client={browserClient()} name={String(name)} avatar={avatar ?? (profile ? { kind: (profile.avatar_kind as Avatar["kind"]) || "initials", key: profile.avatar_key ?? null, config: profile.avatar_config ?? null } : null)} onChange={setAvatar} />
         </div>
       </div>
       <AccountInbox updates={updates} />

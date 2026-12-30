@@ -5,7 +5,7 @@ import type { User } from "@supabase/supabase-js";
 import { browserClient } from "@/lib/supabase";
 import { AvatarIcon } from "../avatar";
 
-type Row = { name: string; solved: number; accuracy: number; avatar_kind?: string; avatar_key?: string | null };
+type Row = { name: string; solved: number; accuracy: number; avatar_kind?: string; avatar_key?: string | null; avatar_config?: Record<string, number | string> | null };
 
 /** Course-wide PYQ leaderboard: marks earned and accuracy, ranked, under a
  * name the student chooses just for this (their sign-in name is never shown). */
@@ -78,7 +78,7 @@ export function PyqLeaderboard({ code, user }: { code: string; user: User | null
                 <li key={r.name + i} className="flex items-center justify-between gap-3 rounded-xl px-3 py-1.5 odd:bg-hover/50">
                   <span className="flex min-w-0 items-center gap-2">
                     <span className="w-5 shrink-0 text-right text-muted">{i + 1}.</span>
-                    <AvatarIcon avatar={r.avatar_kind ? { kind: r.avatar_kind as "builtin" | "initials", key: r.avatar_key ?? null } : null} name={r.name} size={24} />
+                    <AvatarIcon avatar={r.avatar_kind ? { kind: r.avatar_kind as "builtin" | "initials" | "custom" | "photo", key: r.avatar_key ?? null, config: r.avatar_config ?? null } : null} name={r.name} size={24} />
                     <span className="truncate font-medium">{r.name}</span>
                   </span>
                   <span className="shrink-0 text-muted">{Number(r.solved)} solved · {Number(r.accuracy)}%</span>

@@ -206,6 +206,54 @@ select t.login(4); select delete_my_account();
 select t.login(1);
 select t.ok(jsonb_array_length(chat_fetch('level:degree') -> 'messages') = 0 and (chat_fetch('level:degree') ->> 'epoch')::int > :e, 'account deletion');
 
+-- photo attachments (0031_chat_attachments.sql)
+select t.login(1);
+reset role;
+insert into chat_upload_grants (key, user_id) values ('chat/aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa.jpg', t.uid(1));
+select t.login(1);
+select public.chat_send('general', '', null, 'chat/aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa.jpg', 'image') ->> 'id' as pic_id \gset
+select t.ok(:pic_id is not null, 'a bare photo with no caption sends');
+select t.ok(chat_fetch('general') #>> '{messages,-1,attachment,url}' = 'https://s3.filebase.io/iitmbs/chat/aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa.jpg'
+  and chat_fetch('general') #>> '{messages,-1,attachment,kind}' = 'image', 'attachment appears in the fetched message, with no id baked into it');
+select t.ok(not exists (select 1 from chat_upload_grants where key = 'chat/aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa.jpg'), 'the grant is consumed once used');
+select t.rest();
+reset role;
+insert into chat_upload_grants (key, user_id) values ('chat/cccccccc-cccc-cccc-cccc-cccccccccccc.jpg', t.uid(2));
+select t.login(1);
+select t.fails($$select public.chat_send('general', '', null, 'chat/cccccccc-cccc-cccc-cccc-cccccccccccc.jpg', 'image')$$,
+  'own upload');
+select t.rest();
+select t.fails($$select public.chat_send('general', '', null, 'not-a-real-key.jpg', 'image')$$, 'recognised attachment');
+select t.rest();
+select t.fails($$select public.chat_send('general', 'ok', null, null, 'image')$$, 'Only images can be attached');
+
+-- a 21st photo in a day is refused
+reset role;
+insert into chat_messages (room, user_id, body, created_at, attachment_url, attachment_kind)
+select 'general', t.uid(1), '', now(), 'https://s3.filebase.io/iitmbs/chat/' || gen_random_uuid() || '.jpg', 'image'
+from generate_series(1, 19);
+insert into chat_upload_grants (key, user_id) values ('chat/bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb.jpg', t.uid(1));
+select t.login(1);
+select t.rest();
+select t.fails($$select public.chat_send('general', '', null, 'chat/bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb.jpg', 'image')$$,
+  'reached 20 photos');
+
+-- human and photo avatars (0032_human_avatars.sql)
+select t.login(1);
+select set_avatar_custom('{"skin": 2, "hair": 3, "hairColor": "#3a2a1a", "glasses": 1}'::jsonb);
+select t.ok((select avatar_kind from profiles where id = t.uid(1)) = 'custom', 'a built face is saved');
+select t.ok(chat_message_json((select m from chat_messages m order by id desc limit 1), false) #>> '{avatar,config,hair}' = '3', 'config travels with messages');
+select t.fails($$select set_avatar_custom('{"skin": 99}'::jsonb)$$, 'not valid');
+select t.fails($$select set_avatar_custom('{"hack": 1}'::jsonb)$$, 'not valid');
+select t.fails($$select set_avatar_custom('{"bg": "red; drop"}'::jsonb)$$, 'not valid');
+select t.fails($$select set_avatar_photo('avatar/dddddddd-dddd-dddd-dddd-dddddddddddd.jpg')$$, 'own upload');
+reset role;
+insert into chat_upload_grants (key, user_id) values ('avatar/dddddddd-dddd-dddd-dddd-dddddddddddd.jpg', t.uid(1));
+select t.login(1);
+select set_avatar_photo('avatar/dddddddd-dddd-dddd-dddd-dddddddddddd.jpg');
+select t.ok((select avatar_kind || avatar_key from profiles where id = t.uid(1)) = 'photoavatar/dddddddd-dddd-dddd-dddd-dddddddddddd.jpg', 'a photo avatar is saved');
+select t.fails($$select moderate_reset_avatar(t.uid(1))$$, 'Moderators only');
+
 -- retention
 reset role;
 update chat_messages set created_at = now() - interval '7 months' where body = 'one';

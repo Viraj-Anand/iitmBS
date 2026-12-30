@@ -1,11 +1,13 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { config } from "./config";
 
 export type ChatRoom = { id: string; name: string; code?: string };
 export type ChatGroup = { title: string; rooms: ChatRoom[] };
 export type ChatMe = { access: boolean; name?: string | null; moderator?: boolean; muted?: boolean; muted_until?: string | null };
 export type ChatMessage = {
-  id: number; name?: string; avatar?: { kind: string; key: string | null } | null; mod?: boolean; mine?: boolean; body: string; at: string; edited?: boolean;
+  id: number; name?: string; avatar?: { kind: string; key: string | null; config?: Record<string, number | string> | null } | null; mod?: boolean; mine?: boolean; body: string; at: string; edited?: boolean;
   status?: "held" | "hidden"; reply?: { id: number; name?: string; body?: string };
+  attachment?: { url: string; kind: "image" };
 };
 type Gone = { id: number; gone: true };
 type Page = { epoch: number; locked: boolean; messages?: (ChatMessage | Gone)[]; rev?: number; more?: boolean };
@@ -33,7 +35,8 @@ export const chatApi = (client: SupabaseClient) => ({
   me: () => call<ChatMe>(client, "chat_me"),
   activity: () => call<Record<string, number>>(client, "chat_activity"),
   setName: (name: string) => call<string>(client, "chat_set_name", { p_name: name }),
-  send: (room: string, body: string, reply: number | null) => call<ChatMessage>(client, "chat_send", { p_room: room, p_body: body, p_reply_to: reply }),
+  send: (room: string, body: string, reply: number | null, attachment?: { key: string; kind: "image" } | null) =>
+    call<ChatMessage>(client, "chat_send", { p_room: room, p_body: body, p_reply_to: reply, ...(attachment ? { p_attachment_key: attachment.key, p_attachment_kind: attachment.kind } : {}) }),
   edit: (id: number, body: string) => call<ChatMessage>(client, "chat_edit", { p_id: id, p_body: body }),
   remove: (id: number) => call<void>(client, "chat_delete", { p_id: id }),
   report: (id: number, reason: string) => call<void>(client, "chat_report", { p_id: id, p_reason: reason }),
@@ -156,4 +159,34 @@ export function chatLinks(body: string): { text: string; href?: string }[] {
   }
   if (at < body.length) parts.push({ text: body.slice(at) });
   return parts;
+}
+
+const ALLOWED_IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/gif"]);
+export const MAX_ATTACHMENT_BYTES = 8 * 1024 * 1024;
+
+/** Uploads one chat photo straight to Filebase and returns the key chat_send needs.
+ * Throws a ChatError("refused", ...) with a message fit to show the student. */
+export async function uploadChatPhoto(client: SupabaseClient, file: File, purpose: "chat" | "avatar" = "chat"): Promise<{ key: string; kind: "image" }> {
+  if (!ALLOWED_IMAGE_TYPES.has(file.type)) throw new ChatError("refused", "Only JPEG, PNG, WEBP or GIF images can be attached.");
+  if (file.size > MAX_ATTACHMENT_BYTES) throw new ChatError("refused", "Keep images under 8 MB.");
+  const { data: session } = await client.auth.getSession();
+  const token = session.session?.access_token;
+  if (!token) throw new ChatError("no-access", "Sign in to share a photo.");
+
+  const response = await fetch(`${config.supabaseUrl}/functions/v1/chat-upload-url`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ contentType: file.type, bytes: file.size, purpose }),
+  }).catch(() => null);
+  if (!response) throw new ChatError("offline", "Could not reach the upload service. Check your connection and try again.");
+  const payload = await response.json().catch(() => ({}));
+  if (!response.ok || !payload.url || !payload.key) throw new ChatError("refused", payload.error || "Could not prepare the upload.");
+
+  const put = await fetch(payload.url, {
+    method: "PUT",
+    headers: { "x-amz-acl": "public-read", "Content-Type": file.type },
+    body: file,
+  }).catch(() => null);
+  if (!put || !put.ok) throw new ChatError("offline", "The upload did not go through. Try again.");
+  return { key: payload.key as string, kind: "image" };
 }

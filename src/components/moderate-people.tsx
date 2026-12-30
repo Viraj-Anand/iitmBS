@@ -35,7 +35,14 @@ export function ModeratePeople({ client }: { client: SupabaseClient | null }) {
             <li key={person.id} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
               <span className="min-w-0 [overflow-wrap:anywhere]">{names[person.id] ?? person.display_name ?? "No name"}
                 <span className="ml-2 text-xs text-muted">{person.role}{person.is_iitm ? " · IITM verified" : ""} · joined {new Date(person.created_at).toLocaleDateString()}</span></span>
+              <span className="flex flex-wrap items-center gap-2">
+              <button type="button" className="rounded-lg border border-line px-2 py-1 text-xs hover:bg-hover" onClick={async () => {
+                if (!client || !window.confirm("Put this person's avatar back to their initials?")) return;
+                const { error: failure } = await client.rpc("moderate_reset_avatar", { p_id: person.id });
+                setError(failure ? failure.message : "");
+              }}>Reset avatar</button>
               <RenameUser client={client} userId={person.id} current={names[person.id] ?? person.display_name ?? ""} onDone={(name) => setNames((previous) => ({ ...previous, [person.id]: name }))} />
+              </span>
             </li>
           ))}
         </ul>

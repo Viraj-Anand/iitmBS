@@ -1,4 +1,5 @@
-import { colorFor, initialsOf, type Avatar as AvatarValue } from "@/lib/avatars";
+import { colorFor, initialsOf, photoUrl, type Avatar as AvatarValue } from "@/lib/avatars";
+import { HumanAvatar } from "./human-avatar";
 
 /** The icon shown for each built-in avatar: a simple, friendly glyph that reads well small. */
 const GLYPH: Record<string, string> = {
@@ -17,7 +18,13 @@ const GLYPH: Record<string, string> = {
 };
 
 /** One person's avatar: the built-in glyph they chose, or their initials. Same everywhere: chat, leaderboard, account. */
-export function AvatarIcon({ avatar, name, size = 32, className = "" }: { avatar?: { kind: string; key: string | null } | AvatarValue | null; name: string; size?: number; className?: string }) {
+export function AvatarIcon({ avatar, name, size = 32, className = "" }: { avatar?: { kind: string; key: string | null; config?: unknown } | AvatarValue | null; name: string; size?: number; className?: string }) {
+  const config = avatar && "config" in avatar ? avatar.config : null;
+  if (avatar?.kind === "custom" && config) return <HumanAvatar config={config} size={size} className={className} />;
+  if (avatar?.kind === "photo" && avatar.key && photoUrl(avatar.key)) {
+    // eslint-disable-next-line @next/next/no-img-element
+    return <img src={photoUrl(avatar.key)!} alt="" width={size} height={size} loading="lazy" className={`shrink-0 rounded-full object-cover ${className}`} style={{ width: size, height: size }} aria-hidden="true" />;
+  }
   const color = colorFor(name || avatar?.key || "?");
   const glyph = avatar?.kind === "builtin" ? GLYPH[avatar.key || ""] : null;
   return (

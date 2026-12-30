@@ -237,7 +237,7 @@ export function Navbar({ recentUpdates = [] }: { recentUpdates?: string[] }) {
           {enabled && (user ? (
             <Link href="/account" title={name} aria-label={inbox.total > 0 ? `My account, ${inbox.total} new` : "My account"} aria-current={path.startsWith("/account") ? "page" : undefined}
               className="relative ml-1 grid size-9 place-items-center rounded-full transition-opacity hover:opacity-80">
-              <AvatarIcon avatar={profile ? { kind: profile.avatar_kind || "initials", key: profile.avatar_key ?? null } : null} name={String(name)} size={36} />
+              <AvatarIcon avatar={profile ? { kind: profile.avatar_kind || "initials", key: profile.avatar_key ?? null, config: profile.avatar_config ?? null } : null} name={String(name)} size={36} />
               {inbox.total > 0 && <span aria-hidden="true" className="absolute -right-1 -top-1 grid h-4 min-w-4 place-items-center rounded-full bg-[#c8352f] px-1 text-[10px] font-semibold leading-none text-white ring-2 ring-canvas">{inbox.total > 9 ? "9+" : inbox.total}</span>}
             </Link>
           ) : (

@@ -304,3 +304,23 @@ body[data-chapter=interview] main>*{max-width:860px}body[data-chapter=interview]
 table.cells{border-collapse:collapse;width:auto;margin:4px 0 20px}table.cells td{width:52px;height:52px;min-width:0;padding:0;text-align:center;vertical-align:middle;border:1.5px solid var(--mut);font:500 16px/1.15 "Plex Mono",ui-monospace,monospace;color:var(--ink)}table.cells .end{background:var(--gt);color:var(--g);font-weight:600}table.cells .pit{background:var(--rt);color:var(--r)}table.cells .me{background:var(--at);color:var(--a);font-weight:600}@media (max-width:400px){table.cells td{width:42px;height:42px;font-size:14.5px}}
 .bey{max-width:700px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px;margin:34px auto 40px}.bey a{display:block;padding:14px 16px;border:1px solid var(--rule);border-radius:6px;color:inherit;text-decoration:none}.bey a:hover{border-color:var(--a)}.bey b{display:block;color:var(--a)}.bey span{font-size:.92em;opacity:.8}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.cbar{background:var(--cb)}}@media (prefers-reduced-transparency:reduce){.cbar{background:var(--cb);-webkit-backdrop-filter:none;backdrop-filter:none}}
+/* ---- glass: soft light on the page, rounder shapes, drops of light on buttons ---- */
+:root,:root[data-theme=light]{--ga:rgba(153,24,47,.05);--gb:rgba(23,36,45,.05);--hi:rgba(255,255,255,.75);--sh:rgba(30,40,50,.16)}
+:root[data-theme=paper]{--ga:rgba(141,36,51,.06);--gb:rgba(42,36,28,.05)}
+:root[data-theme=pink]{--ga:rgba(179,38,63,.08);--gb:rgba(120,77,88,.05)}
+:root[data-theme=dark]{--ga:rgba(180,50,74,.16);--gb:rgba(120,150,180,.07);--hi:rgba(255,255,255,.07);--sh:rgba(0,0,0,.5)}
+:root{--rad:12px}
+html{background:var(--bg)}body{background:transparent}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60rem 34rem at 8% -6%,var(--ga),transparent 70%),radial-gradient(52rem 30rem at 100% 8%,var(--gb),transparent 70%)}
+.bar,#toc{background-image:linear-gradient(180deg,var(--hi),transparent 38%);box-shadow:inset 0 1px 0 var(--hi)}
+#toc{box-shadow:1px 0 0 var(--rule),14px 0 30px -26px var(--sh)}
+.def,.key,.ex,.warn,.fb,.sol,.fc,.qend{box-shadow:inset 0 1px 0 var(--hi),0 14px 28px -24px var(--sh)}
+.def,.ex,.warn{background-image:linear-gradient(180deg,var(--hi),transparent 55%)}
+.demo{border-radius:18px;border-color:color-mix(in srgb,var(--mut) 40%,transparent);box-shadow:inset 0 1px 0 var(--hi),0 22px 40px -30px var(--sh)}
+.btn,.seg button[aria-pressed=true]{background-image:radial-gradient(120% 95% at 22% 0%,rgba(255,255,255,.3),transparent 58%);box-shadow:inset 0 1px 0 rgba(255,255,255,.34),0 8px 16px -12px var(--a)}
+.btn:hover:not(:disabled){filter:brightness(1.06)}
+.seg button:not([aria-pressed=true]){box-shadow:inset 0 1px 0 var(--hi)}
+.opt{border-radius:10px}
+@media (prefers-reduced-motion:no-preference){.btn,.seg button,.opt{transition:transform .16s cubic-bezier(.2,.8,.2,1),background-color .16s,border-color .16s,color .16s,filter .16s}.btn:active:not(:disabled){transform:scale(.97)}}
+#problems a{background-image:linear-gradient(180deg,var(--hi),transparent 55%);box-shadow:inset 0 1px 0 var(--hi),0 14px 26px -22px var(--sh);border-radius:16px}
+@media (prefers-reduced-motion:no-preference){#problems a{transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s}#problems a:hover{transform:translateY(-2px)}}

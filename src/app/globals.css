@@ -412,3 +412,70 @@ body::before {
   :is(a, button).rounded-full:not(.course-chip) { transition: transform .16s cubic-bezier(.2,.8,.2,1), background-color .16s, border-color .16s, filter .16s; }
   :is(a, button).rounded-full:not(.course-chip):active { transform: scale(.97); }
 }
+
+/* ===== Glass, part two: cards, fields, bars, dialogs. Cards are tinted but not blurred (long lists stay fast); only things that float over content blur. ===== */
+html { scrollbar-color: color-mix(in srgb, var(--muted) 42%, transparent) transparent; }
+
+.panel,
+[class~="bg-surface"]:where([class~="border-line"]):where([class~="rounded-xl"], [class~="rounded-2xl"], [class~="rounded-3xl"]):where(:not(.glass-menu, .glass-bar, .chat-glass *)) {
+  background-color: color-mix(in srgb, var(--surface) 86%, transparent);
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--hi) 60%, transparent), transparent 46%);
+  box-shadow: inset 0 1px 0 var(--hi), 0 1px 2px color-mix(in srgb, var(--shadow) 55%, transparent), 0 18px 36px -26px var(--shadow);
+}
+/* Anything stuck or floating over scrolling text must blur what is behind it. */
+:is([class~="sticky"], [class~="fixed"], [class~="absolute"])[class~="bg-surface"]:where([class~="rounded-xl"], [class~="rounded-2xl"], [class~="rounded-3xl"]):where(:not(.chat-glass *)) {
+  -webkit-backdrop-filter: blur(16px) saturate(1.5);
+  backdrop-filter: blur(16px) saturate(1.5);
+  background-color: color-mix(in srgb, var(--surface) 78%, transparent);
+}
+.panel-head { background: color-mix(in srgb, var(--canvas) 45%, transparent); }
+
+/* Cards you can press rise a little, like a drop lifting off the page. */
+@media (prefers-reduced-motion: no-preference) {
+  :is(a, button)[class~="bg-surface"]:where([class~="rounded-xl"], [class~="rounded-2xl"], [class~="rounded-3xl"]):where(:not(.chat-glass *)) {
+    transition: transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s, border-color .2s, background-color .2s;
+  }
+  :is(a, button)[class~="bg-surface"]:where([class~="rounded-xl"], [class~="rounded-2xl"], [class~="rounded-3xl"]):where(:not(.chat-glass *)):hover {
+    transform: translateY(-2px);
+    box-shadow: inset 0 1px 0 var(--hi), 0 2px 4px color-mix(in srgb, var(--shadow) 60%, transparent), 0 24px 40px -24px var(--shadow);
+  }
+  :is(a, button)[class~="bg-surface"]:where([class~="rounded-xl"], [class~="rounded-2xl"], [class~="rounded-3xl"]):where(:not(.chat-glass *)):active { transform: translateY(0) scale(.99); }
+}
+
+/* Solid buttons that are not pills get the same drop of light. */
+:is(a, button):is(.rounded-lg, .rounded-xl, .rounded-md).bg-accent {
+  background-image: radial-gradient(120% 95% at 22% 0%, rgb(255 255 255 / .32), transparent 58%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .36), 0 8px 16px -12px color-mix(in srgb, var(--accent-fill, var(--accent)) 45%, transparent);
+}
+:is(a, button):is(.rounded-lg, .rounded-xl, .rounded-md).bg-accent:hover { filter: brightness(1.06); }
+button[class~="bg-surface"]:where([class~="rounded-lg"], [class~="rounded-md"]):not(.chat-glass *) { box-shadow: inset 0 1px 0 var(--hi); }
+@media (prefers-reduced-motion: no-preference) {
+  :is(a, button):is(.rounded-lg, .rounded-xl, .rounded-md).bg-accent { transition: transform .16s cubic-bezier(.2,.8,.2,1), filter .16s; }
+  :is(a, button):is(.rounded-lg, .rounded-xl, .rounded-md).bg-accent:active { transform: scale(.97); }
+}
+
+/* Fields sit slightly sunk into the glass and glow when focused. */
+input:not([type="checkbox"]):not([type="radio"]), select, textarea {
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--shadow) 45%, transparent);
+}
+input:not([type="checkbox"]):not([type="radio"]):focus-visible, select:focus-visible, textarea:focus-visible {
+  outline-offset: 0;
+  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--shadow) 45%, transparent), 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+/* Progress reads as liquid in a groove. */
+.bar-track { box-shadow: inset 0 1px 1px color-mix(in srgb, var(--shadow) 55%, transparent); }
+.bar-fill {
+  background-image: linear-gradient(180deg, rgb(255 255 255 / .38), transparent 62%);
+  box-shadow: 0 0 10px -2px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+/* Dialogs: blurred room behind, a soft spring in. */
+dialog::backdrop { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+@media (prefers-reduced-transparency: reduce) { dialog::backdrop { -webkit-backdrop-filter: none; backdrop-filter: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] { animation: glass-pop .26s cubic-bezier(.2,.9,.3,1.15); }
+  @keyframes glass-pop { from { opacity: 0; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: none; } }
+}
+dialog.glass-menu { background: color-mix(in srgb, var(--surface) 95%, transparent); }

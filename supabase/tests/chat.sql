@@ -162,7 +162,7 @@ select t.fails(format('select chat_edit(%s, ''ok'')', :s), 'cannot be edited');
 -- students cannot moderate
 select t.login(1);
 select t.fails(q, 'moderators only') from unnest(array['select chat_mod_queue()', format('select chat_mod_message(%s, ''hide'')', :s), format('select chat_mod_mute(%s, 1)', :s),
-  'select chat_mod_unmute(gen_random_uuid())', 'select chat_mod_lock(''general'', true)', format('select chat_mod_reset_name(%s)', :s)]) q;
+  'select chat_mod_unmute(gen_random_uuid())', 'select chat_mod_lock(''general'', true)', format('select chat_mod_reset_name(%s)', :s), format('select chat_mod_rename(%s, ''Whatever'')', :s)]) q;
 
 -- moderator
 select t.login(20);
@@ -199,6 +199,15 @@ select chat_mod_lock('general', false);
 select chat_mod_reset_name(:s);
 select t.ok(chat_fetch('general')::text not like '%Chandra%', 'name reset');
 select t.ok(chat_mod_queue()::text like '%"note": "Chandra"%', 'log keeps the old name');
+
+-- a moderator can pick the new name (0037_chat_mod_rename.sql)
+select chat_mod_rename(:s, 'Brightstar') as renamed \gset
+select t.ok(:'renamed' = 'Brightstar' and chat_fetch('general')::text like '%Brightstar%', 'moderator sets a chosen name');
+select t.fails(format('select chat_mod_rename(%s, ''ab'')', :s), 'Use 3 to 24');
+select t.fails(format('select chat_mod_rename(%s, ''Site Admin'')', :s), 'course or site team');
+reset role;
+select t.ok(exists (select 1 from notifications where kind = 'renamed' and body like '%Brightstar%'), 'the student is told');
+select t.login(20);
 
 -- account deletion takes the messages along, and open pages start over
 select chat_fetch('level:degree') ->> 'epoch' as e \gset

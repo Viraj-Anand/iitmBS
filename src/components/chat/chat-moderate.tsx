@@ -26,7 +26,12 @@ export function ModActions({ api, message, staff, run, onDone, open }: {
         <button type="button" className={button} onClick={() => act(() => api.modMute(message.id, 1), "Muted for 1 day.")}>Mute 1 day</button>
         <button type="button" className={button} onClick={() => act(() => api.modMute(message.id, 7), "Muted for 7 days.")}>Mute 7 days</button>
         <button type="button" className={button} onClick={() => act(() => api.modMute(message.id, null), "Muted for good.", "Mute this student permanently?")}>Mute for good</button>
-        <button type="button" className={button} onClick={() => act(() => api.modResetName(message.id), "Name replaced.", "Replace this student's chat name with a neutral one?")}>Replace name</button>
+        <button type="button" className={button} onClick={() => {
+          const typed = window.prompt("New chat name for this student (3 to 24 letters or digits). Leave empty for an automatic neutral name. The student is notified.", "");
+          if (typed === null) return;
+          const name = typed.trim();
+          act(() => (name ? api.modRename(message.id, name) : api.modResetName(message.id)), name ? "Name changed." : "Name replaced.");
+        }}>Replace name</button>
       </>}
     </div>
   );

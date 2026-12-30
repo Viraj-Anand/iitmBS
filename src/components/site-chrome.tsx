@@ -238,7 +238,7 @@ export function Navbar({ recentUpdates = [] }: { recentUpdates?: string[] }) {
             <Link href="/account" title={name} aria-label={inbox.total > 0 ? `My account, ${inbox.total} new` : "My account"} aria-current={path.startsWith("/account") ? "page" : undefined}
               className="relative ml-1 grid size-9 place-items-center rounded-full transition-opacity hover:opacity-80">
               <AvatarIcon avatar={profile ? { kind: profile.avatar_kind || "initials", key: profile.avatar_key ?? null, config: profile.avatar_config ?? null } : null} name={String(name)} size={36} />
-              {inbox.total > 0 && <span aria-hidden="true" className="absolute -right-1 -top-1 grid h-4 min-w-4 place-items-center rounded-full bg-[#c8352f] px-1 text-[10px] font-semibold leading-none text-white ring-2 ring-canvas">{inbox.total > 9 ? "9+" : inbox.total}</span>}
+              {inbox.total > 0 && <span aria-hidden="true" className="absolute -right-2 -top-2 grid h-5 min-w-5 place-items-center rounded-full bg-[#ff3b30] px-1 text-xs font-semibold leading-none text-white shadow-sm ring-2 ring-canvas">{inbox.total > 9 ? "9+" : inbox.total}</span>}
             </Link>
           ) : (
             <button type="button" onClick={signIn} className={`rounded-full bg-accent py-1.5 text-sm transition-opacity hover:opacity-90 ${compact ? "px-2 sm:px-4" : "ml-1 min-h-10 whitespace-nowrap px-4 sm:px-5"}`} style={{ color: "var(--on-accent)" }}>Sign in</button>

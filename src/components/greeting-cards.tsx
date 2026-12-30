@@ -17,13 +17,15 @@ export function GreetingCards() {
   const path = usePathname();
   const [year, setYear] = useState(0);
   const [open, setOpen] = useState(-1);
+  /** First tap slides a card out to show its front; the second opens it to the wish; the third puts it away. */
+  const [flipped, setFlipped] = useState(false);
   const [hidden, setHidden] = useState(true);
   useEffect(() => {
     const now = new Date(); setYear(now.getFullYear() + (now.getMonth() === 11 ? 1 : 0));
     try { setHidden(sessionStorage.getItem(HIDDEN) === "1"); } catch { setHidden(false); }
   }, []);
   useEffect(() => {
-    const close = (event: KeyboardEvent) => { if (event.key === "Escape") setOpen(-1); };
+    const close = (event: KeyboardEvent) => { if (event.key === "Escape") { setOpen(-1); setFlipped(false); } };
     window.addEventListener("keydown", close);
     return () => window.removeEventListener("keydown", close);
   }, []);
@@ -39,10 +41,11 @@ export function GreetingCards() {
         <button
           key={i}
           type="button"
-          aria-expanded={open === i}
-          aria-label={open === i ? "Close this greeting card" : `Open greeting card ${i + 1}`}
-          onClick={() => setOpen(open === i ? -1 : i)}
-          data-open={open === i || undefined}
+          aria-expanded={open === i && flipped}
+          aria-label={open !== i ? `Show greeting card ${i + 1}` : flipped ? "Close this greeting card" : "Open this greeting card to read the wish"}
+          onClick={() => { if (open !== i) { setOpen(i); setFlipped(false); } else if (!flipped) setFlipped(true); else { setOpen(-1); setFlipped(false); } }}
+          data-shown={(open === i && !flipped) || undefined}
+          data-open={(open === i && flipped) || undefined}
           className="ny-card pointer-events-auto"
           style={{ "--tilt": `${card.tilt}deg`, "--c1": card.c1, "--c2": card.c2, "--ink": card.ink, "--rib": card.rib } as React.CSSProperties}
         >
@@ -56,7 +59,7 @@ export function GreetingCards() {
               <span className="ny-greet">Happy New Year</span>
               <span className="ny-num">{year}</span>
             </span>
-            <span className="ny-face ny-back" aria-hidden={open !== i}>
+            <span className="ny-face ny-back" aria-hidden={!(open === i && flipped)}>
               <span className="ny-to">A wish for you</span>
               <span className="ny-wish">{card.wish}</span>
               <span className="ny-sign">With love, Vikash and Vivek</span>

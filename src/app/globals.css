@@ -572,14 +572,15 @@ dialog.glass-menu { background: color-mix(in srgb, var(--surface) 95%, transpare
 .ny-wish { display: block; margin-top: .35rem; font-family: var(--font-serif, Georgia, serif); font-style: italic; font-size: .86rem; line-height: 1.28rem; }
 .ny-sign { position: absolute; left: .95rem; bottom: .6rem; font-size: .62rem; opacity: .75; }
 .ny-seal { position: absolute; right: .75rem; bottom: .55rem; width: 1.7rem; height: 1.7rem; display: grid; place-items: center; border-radius: 50%; color: #fff3cf; background: radial-gradient(circle at 35% 30%, #e66a63, #a82822 70%); box-shadow: 0 2px 4px rgb(0 0 0 / .35), inset 0 0 0 2px rgb(255 255 255 / .15); }
+.ny-card[data-shown] { transform: translateX(-.9rem) rotate(0deg); z-index: 2; }
 .ny-card[data-open] { transform: translateX(-.9rem) rotate(0deg); width: 16.5rem; height: 11rem; z-index: 2; }
 .ny-card[data-open] .ny-card-inner { transform: rotateY(180deg); }
 .ny-card:focus-visible { outline: 2px solid rgb(var(--gold)); outline-offset: 3px; }
-@media (hover: hover) { .ny-card:not([data-open]):hover { transform: translateX(calc(100% - 4.2rem)) rotate(calc(var(--tilt) * .4)); } }
+@media (hover: hover) { .ny-card:not([data-open]):not([data-shown]):hover { transform: translateX(calc(100% - 4.2rem)) rotate(calc(var(--tilt) * .4)); } }
 @media (prefers-reduced-motion: no-preference) {
   .ny-card { transition: transform .5s cubic-bezier(.2,.85,.3,1.15), width .5s cubic-bezier(.2,.85,.3,1.15), height .5s cubic-bezier(.2,.85,.3,1.15); }
   .ny-card-inner { transition: transform .7s cubic-bezier(.2,.85,.3,1.1); }
-  .ny-card:not([data-open]) { animation: ny-peek 5s ease-in-out infinite; }
+  .ny-card:not([data-open]):not([data-shown]) { animation: ny-peek 5s ease-in-out infinite; }
   .ny-card:nth-of-type(2) { animation-delay: .6s !important; }
   .ny-card:nth-of-type(3) { animation-delay: 1.2s !important; }
   .ny-burst { animation: ny-spin 14s linear infinite; }

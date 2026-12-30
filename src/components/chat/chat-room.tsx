@@ -480,7 +480,10 @@ function Composer({ room, userId, client, boxRef, reply, names, onReply, onSend 
           {photo?.type === "application/pdf"
             ? <span className="grid size-12 shrink-0 place-items-center rounded-[10px] bg-accent/15 text-accent"><FileText aria-hidden="true" className="size-6" /></span>
             : <img src={photoPreview} alt="" className="size-12 rounded-[10px] object-cover" />}
-          <span className="min-w-0 flex-1 truncate">{photo?.name}</span>
+          <span className="min-w-0 flex-1">
+            <span className="block truncate">{photo?.name}</span>
+            {photo?.type === "application/pdf" && <span className="block">A PDF can carry its author&apos;s name. Check it before you send.</span>}
+          </span>
           <button type="button" aria-label="Remove photo" disabled={busy} onClick={() => { pickPhoto(null); if (fileRef.current) fileRef.current.value = ""; }} className="grid size-10 shrink-0 place-items-center rounded-full hover:bg-hover disabled:opacity-50"><X aria-hidden="true" className="size-4" /></button>
         </div>
       )}

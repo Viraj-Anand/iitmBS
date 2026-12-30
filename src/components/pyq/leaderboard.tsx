@@ -3,92 +3,102 @@
 import { useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import { browserClient } from "@/lib/supabase";
-import { AvatarIcon } from "../avatar";
+import { AvatarIcon } from "@/components/avatar";
 
-type Row = { name: string; solved: number; accuracy: number; avatar_kind?: string; avatar_key?: string | null; avatar_config?: Record<string, number | string> | null };
+type Row = { name: string; solved: number; accuracy: number; avatar_kind?: string | null; avatar_key?: string | null; avatar_config?: unknown; mine?: boolean };
+type Mine = { name: string; hidden: boolean };
+type Kind = "builtin" | "initials" | "custom" | "photo" | "avatar3d";
 
-/** Course-wide PYQ leaderboard: marks earned and accuracy, ranked, under a
- * name the student chooses just for this (their sign-in name is never shown). */
+/** Course-wide PYQ leaderboard: marks earned and accuracy, ranked. Students are shown by a
+ * name they choose just for this, or by a code; their sign-in name is never shown. */
 export function PyqLeaderboard({ code, user }: { code: string; user: User | null | undefined }) {
   const [open, setOpen] = useState(false);
   const [rows, setRows] = useState<Row[] | null>(null);
-  const [loading, setLoading] = useState(false);
-  const [needsName, setNeedsName] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [mine, setMine] = useState<Mine | null>(null);
   const [name, setName] = useState("");
   const [saving, setSaving] = useState(false);
-  const [err, setErr] = useState("");
+  const [message, setMessage] = useState("");
 
   async function load() {
     const client = browserClient();
     if (!client) return;
-    setLoading(true);
-    const { data } = await client.rpc("pyq_leaderboard", { course_code: code });
+    setFailed(false);
+    const { data, error } = await client.rpc("pyq_leaderboard", { course_code: code });
+    if (error) { setFailed(true); return; }
     setRows((data as Row[] | null) || []);
-    setLoading(false);
   }
 
   async function toggle() {
     if (open) { setOpen(false); return; }
     setOpen(true);
     if (!rows) void load();
-    if (!user) return;
     const client = browserClient();
-    if (!client) return;
-    const { data } = await client.from("profiles").select("leaderboard_name").eq("id", user.id).maybeSingle();
-    if (!data?.leaderboard_name) setNeedsName(true);
+    if (!client || !user || mine) return;
+    const { data, error } = await client.from("profiles").select("leaderboard_name, leaderboard_hidden").eq("id", user.id).maybeSingle();
+    if (error || !data) return;
+    setMine({ name: data.leaderboard_name || "", hidden: Boolean(data.leaderboard_hidden) });
+    setName(data.leaderboard_name || "");
   }
 
-  async function saveName() {
-    const trimmed = name.trim().slice(0, 40);
-    if (!trimmed) return;
+  async function save(next: Mine) {
     const client = browserClient();
     if (!client || !user) return;
     setSaving(true);
-    setErr("");
-    const { error } = await client.from("profiles").update({ leaderboard_name: trimmed }).eq("id", user.id);
+    setMessage("");
+    const { error } = await client.from("profiles").update({ leaderboard_name: next.name || null, leaderboard_hidden: next.hidden }).eq("id", user.id);
     setSaving(false);
-    if (error) { setErr("Naam save nahi hua, dobara try karo."); return; }
-    setNeedsName(false);
+    if (error) { setMessage("Could not save. Try again."); return; }
+    setMine(next);
+    setMessage("Saved.");
     void load();
   }
 
+  const typed = name.trim().replace(/\s+/g, " ");
   return (
     <div className="mt-4">
-      <button type="button" onClick={() => void toggle()} className="rounded-full border border-line bg-surface px-4 py-2 text-sm hover:bg-hover">
+      <button type="button" aria-expanded={open} onClick={() => void toggle()} className="rounded-full border border-line bg-surface px-4 py-2 text-sm hover:bg-hover">
         {open ? "Hide leaderboard" : "Leaderboard"}
       </button>
       {open && (
-        <div className="mt-3 rounded-2xl border border-line bg-surface p-4">
-          {loading || !rows ? (
-            <p className="text-sm text-muted">Loading…</p>
+        <section aria-label={`${code} leaderboard`} className="panel mt-3 max-w-2xl p-4">
+          <h3 className="font-sans text-base font-medium text-heading">{code} leaderboard</h3>
+          <p className="mt-0.5 text-sm text-muted">Marks from your best attempt at each paper and from the notes quizzes.</p>
+          {failed ? (
+            <p role="alert" className="mt-3 text-sm text-muted">The leaderboard could not be loaded. <button type="button" onClick={() => void load()} className="text-accent">Try again</button></p>
+          ) : !rows ? (
+            <p className="mt-3 text-sm text-muted">Loading...</p>
           ) : rows.length === 0 ? (
-            <p className="text-sm text-muted">Abhi koi leaderboard pe nahi hai — pehle tum bano!</p>
+            <p className="mt-3 text-sm text-muted">Nobody is here yet. Finish a paper to be the first.</p>
           ) : (
-            <ol className="grid gap-1.5 text-sm">
-              {rows.map((r, i) => (
-                <li key={r.name + i} className="flex items-center justify-between gap-3 rounded-xl px-3 py-1.5 odd:bg-hover/50">
-                  <span className="flex min-w-0 items-center gap-2">
-                    <span className="w-5 shrink-0 text-right text-muted">{i + 1}.</span>
-                    <AvatarIcon avatar={r.avatar_kind ? { kind: r.avatar_kind as "builtin" | "initials" | "custom" | "photo" | "avatar3d", key: r.avatar_key ?? null, config: r.avatar_config ?? null } : null} name={r.name} size={24} />
-                    <span className="truncate font-medium">{r.name}</span>
-                  </span>
-                  <span className="shrink-0 text-muted">{Number(r.solved)} solved · {Number(r.accuracy)}%</span>
+            <ol className="mt-3 max-h-96 divide-y divide-line overflow-y-auto border-y border-line text-sm">
+              {rows.map((row, i) => (
+                <li key={row.name + i} aria-current={row.mine ? "true" : undefined} className={`flex items-center gap-3 px-2 py-2 ${row.mine ? "bg-accent/10" : ""}`}>
+                  <span className={`w-6 shrink-0 text-right tabular-nums ${i < 3 ? "font-medium text-accent" : "text-muted"}`}>{i + 1}</span>
+                  <AvatarIcon avatar={row.avatar_kind ? { kind: row.avatar_kind as Kind, key: row.avatar_key ?? null, config: row.avatar_config ?? null } : null} name={row.name} size={28} />
+                  <span className="min-w-0 flex-1 truncate font-medium">{row.name}{row.mine && <span className="ml-1.5 font-normal text-accent">You</span>}</span>
+                  <span className="shrink-0 text-right tabular-nums">{Number(row.solved)} <span className="text-muted max-sm:sr-only">marks</span></span>
+                  <span className="w-14 shrink-0 text-right tabular-nums text-muted">{Number(row.accuracy)}%</span>
                 </li>
               ))}
             </ol>
           )}
-          {needsName && (
-            <div className="mt-3 max-w-sm border-t border-line pt-3">
-              <p className="text-sm">Abhi tum &quot;Student&quot; + ek code ke naam se dikh rahe ho. Apna naam chahiye? Ek naam chuno (ye sirf yahan dikhega, tumhara sign-in naam nahi).</p>
-              <div className="mt-2 flex gap-2">
-                <input value={name} onChange={(e) => setName(e.target.value)} maxLength={40} placeholder="e.g. Vivek K" className="min-w-0 flex-1 rounded-full border border-line bg-canvas px-3 py-1.5 text-sm" />
-                <button type="button" disabled={saving || !name.trim()} onClick={() => void saveName()} className="shrink-0 rounded-full bg-accent px-4 py-1.5 text-sm text-on-accent disabled:opacity-50">Save</button>
+          {mine ? (
+            <form className="mt-4 text-sm" onSubmit={(event) => { event.preventDefault(); void save({ ...mine, name: typed }); }}>
+              <label htmlFor={`leaderboard-name-${code}`} className="font-medium">Your name here</label>
+              <p className="mt-0.5 text-muted">Anyone can see this list. Without a name you appear as &quot;Student&quot; and a code, with no avatar.</p>
+              <div className="mt-2 flex max-w-sm gap-2">
+                <input id={`leaderboard-name-${code}`} value={name} onChange={(event) => { setName(event.target.value); setMessage(""); }} maxLength={40} placeholder="Student and a code" className="min-w-0 flex-1 rounded-full border border-line bg-canvas px-3 py-1.5" />
+                <button disabled={saving || typed === mine.name} className="shrink-0 rounded-full bg-accent px-4 py-1.5 text-on-accent disabled:opacity-50">Save</button>
               </div>
-              {err && <p className="mt-1 text-xs text-red-600">{err}</p>}
-            </div>
-          )}
-          {!user && <p className="mt-2 text-sm text-muted">Apna naam jodne ke liye sign in karo.</p>}
-        </div>
+              <label className="mt-3 flex min-h-8 items-center gap-2">
+                <input type="checkbox" checked={mine.hidden} disabled={saving} onChange={(event) => void save({ ...mine, hidden: event.target.checked })} />
+                Hide me from every leaderboard
+              </label>
+              <p role="status" className="mt-1 min-h-5 text-muted">{message}</p>
+            </form>
+          ) : !user && <p className="mt-3 text-sm text-muted">Sign in to add your name or hide yourself.</p>}
+        </section>
       )}
     </div>
   );

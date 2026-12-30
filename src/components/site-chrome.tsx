@@ -29,7 +29,7 @@ const RESOURCES = [
   { href: "/about/links", label: "Important links", note: "IITM pages, forms and portals" },
   { href: "/tools/nptel", label: "NPTEL courses", note: "Courses you can take for credits" },
   { href: "/scam-alert", label: "Scam alert", note: "Spot fake internship and course mails" },
-  { href: "/about/updates", label: "Updates", note: "What is new on this site" },
+  { href: "/about/updates", label: "Updates and contributors", note: "What is new, and who helped" },
 ];
 // Text links with a thin line on the bar's lower edge: accent for the open page, grey on hover.
 const NAV_LINK = "relative flex h-full items-center gap-1 whitespace-nowrap px-3.5 text-[15px] transition-colors after:absolute after:inset-x-3.5 after:-bottom-px after:h-0.5 after:origin-center after:rounded-full after:transition-transform motion-reduce:after:transition-none";

@@ -41,10 +41,12 @@ alter default privileges in schema public grant all on tables to anon, authentic
 alter default privileges in schema public grant all on sequences to anon, authenticated;
 alter default privileges in schema public grant execute on functions to anon, authenticated;
 `);
-const MIGRATIONS = ["0027_chat", "0028_account_inbox", "0029_avatars", "0031_chat_attachments", "0032_human_avatars", "0034_avatar_3d", "0035_chat_media_proxy", "0036_chat_pdf", "0037_chat_mod_rename", "0038_chat_reveal_id"];
-for (const name of ["0001_init", "0009_lock_role_lookup", "0010_profile_name_guard", ...MIGRATIONS]) psql("chat_test", ["-f", `supabase/migrations/${name}.sql`]);
+const PYQ = ["0016_pyq_progress", "0021_pyq_leaderboard", "0024_notes_quiz_leaderboard"]; // the leaderboard in 0040 reads these tables
+const MIGRATIONS = ["0027_chat", "0028_account_inbox", "0029_avatars", "0031_chat_attachments", "0032_human_avatars", "0034_avatar_3d", "0035_chat_media_proxy", "0036_chat_pdf", "0037_chat_mod_rename", "0038_chat_reveal_id", "0040_files_and_leaderboard_privacy"];
+for (const name of ["0001_init", "0009_lock_role_lookup", "0010_profile_name_guard", ...PYQ, ...MIGRATIONS]) psql("chat_test", ["-f", `supabase/migrations/${name}.sql`]);
 // People re-run these in the SQL editor after a partial run, so the whole chain must be safe to apply twice.
 for (const name of MIGRATIONS) psql("chat_test", ["-f", `supabase/migrations/${name}.sql`]);
 console.log(psql("chat_test", ["-f", "supabase/tests/chat.sql"]).trim().split("\n").at(-1).trim());
+console.log(psql("chat_test", ["-f", "supabase/tests/files.sql"]).trim().split("\n").at(-1).trim());
 console.log(psql("chat_test", ["-f", "supabase/tests/inbox.sql"]).trim().split("\n").at(-1).trim());
 psql("postgres", ["-c", "drop database chat_test"]);

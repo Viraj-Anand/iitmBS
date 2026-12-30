@@ -120,6 +120,18 @@ export function loadLinks() {
   }>("links.json");
 }
 
+export function loadContributors() {
+  return readJson<{
+    groups: { id: string; title: string; intro?: string; people: { name: string }[] }[];
+    contribute?: {
+      title: string;
+      cards: { title: string; text: string }[];
+      actions?: { label: string; url: string }[];
+      linkedin?: string;
+    };
+  }>("contributors.json");
+}
+
 export function loadUpdates() {
   return readJson<{
     title: string;

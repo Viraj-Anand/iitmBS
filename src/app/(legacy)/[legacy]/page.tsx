@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 
 const destinations: Record<string, string> = {
   calculator: "/tools/calculator",
-  contributors: "/",
+  contributors: "/about/contributors",
   links: "/about/links",
   "my-term": "/tools/my-term",
   notes: "/courses",

@@ -1,10 +1,11 @@
 import { loadUpdates, summaryMap } from "@/lib/content";
 import { UpdatesList } from "@/components/updates-list";
-import { PageHeading } from "@/components/page-heading";
+import { Contributors } from "@/components/contributors";
+import { PageHeading, SectionLinks } from "@/components/page-heading";
 
 export const metadata = {
-  title: "What is new",
-  description: "Site changes and new study resources on IITMBS, the free study companion for the IIT Madras BS degree.",
+  title: "Updates and contributors",
+  description: "Site changes, new study resources and the people who made IITMBS, the free study companion for the IIT Madras BS degree.",
 };
 
 export default function UpdatesPage() {
@@ -21,8 +22,16 @@ export default function UpdatesPage() {
   }));
   return (
     <div>
-      <PageHeading title={data.title} description={data.sub} />
-      <UpdatesList notes={notes} stems={stems} />
+      <PageHeading title="Updates and contributors" description="What is new on this site, and the people who made it possible." />
+      <SectionLinks label="On this page" items={[
+        { href: "#updates", label: "Updates" },
+        { href: "#contributors", label: "Contributors" },
+        { href: "#contribute", label: "Contribute" },
+      ]} />
+      <div id="updates" className="mt-5 scroll-mt-24">
+        <UpdatesList notes={notes} stems={stems} />
+      </div>
+      <Contributors />
     </div>
   );
 }

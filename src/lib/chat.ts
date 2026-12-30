@@ -182,7 +182,33 @@ export function chatObjectUrl(key: string): string | null {
   return `${config.supabaseUrl}/functions/v1/chat-media/${key}`;
 }
 
-/** Uploads one chat photo straight to Filebase and returns the key chat_send needs.
+/** Draws a photo again in the browser, so that the location, date and camera
+ * details a phone stores in it never leave the device. GIFs hold none of these. */
+async function cleanPhoto(file: File, purpose: "chat" | "avatar"): Promise<Blob> {
+  if (file.type === "image/gif" || file.type === "application/pdf") return file;
+  const unreadable = new ChatError("refused", "This photo could not be read. Try another one.");
+  const picture = await createImageBitmap(file, { imageOrientation: "from-image" }).catch(() => { throw unreadable; });
+  const longest = purpose === "avatar" ? 512 : 2048;
+  const scale = Math.min(1, longest / Math.max(picture.width, picture.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.max(1, Math.round(picture.width * scale));
+  canvas.height = Math.max(1, Math.round(picture.height * scale));
+  const pen = canvas.getContext("2d");
+  if (!pen) throw unreadable;
+  const save = (type: string) => new Promise<Blob>((resolve, reject) => canvas.toBlob((blob) => (blob ? resolve(blob) : reject(unreadable)), type, 0.86));
+  pen.drawImage(picture, 0, 0, canvas.width, canvas.height);
+  if (file.type === "image/png") { // sharp text in screenshots, unless the PNG is really a photo
+    const png = await save("image/png");
+    if (png.size <= 2 * 1024 * 1024) { picture.close(); return png; }
+  }
+  pen.fillStyle = "#fff"; // JPEG has no transparency
+  pen.fillRect(0, 0, canvas.width, canvas.height);
+  pen.drawImage(picture, 0, 0, canvas.width, canvas.height);
+  picture.close();
+  return save("image/jpeg");
+}
+
+/** Uploads one photo or PDF and returns the key chat_send or set_avatar_photo needs.
  * Throws a ChatError("refused", ...) with a message fit to show the student. */
 export async function uploadChatPhoto(client: SupabaseClient, file: File, purpose: "chat" | "avatar" = "chat"): Promise<{ key: string; kind: "image" | "pdf" }> {
   const isPdf = file.type === "application/pdf" && purpose === "chat";
@@ -192,20 +218,14 @@ export async function uploadChatPhoto(client: SupabaseClient, file: File, purpos
   const token = session.session?.access_token;
   if (!token) throw new ChatError("no-access", "Sign in to share a photo.");
 
-  const response = await fetch(`${config.supabaseUrl}/functions/v1/chat-upload-url`, {
+  const body = await cleanPhoto(file, purpose);
+  const response = await fetch(`${config.supabaseUrl}/functions/v1/chat-upload?purpose=${purpose}`, {
     method: "POST",
-    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ contentType: file.type, bytes: file.size, purpose }),
+    headers: { Authorization: `Bearer ${token}`, "Content-Type": body.type || file.type },
+    body,
   }).catch(() => null);
   if (!response) throw new ChatError("offline", "Could not reach the upload service. Check your connection and try again.");
   const payload = await response.json().catch(() => ({}));
-  if (!response.ok || !payload.url || !payload.key) throw new ChatError("refused", payload.error || "Could not prepare the upload.");
-
-  const put = await fetch(payload.url, {
-    method: "PUT",
-    headers: { "Content-Type": file.type },
-    body: file,
-  }).catch(() => null);
-  if (!put || !put.ok) throw new ChatError("offline", "The upload did not go through. Try again.");
-  return { key: payload.key as string, kind: isPdf ? "pdf" : "image" };
+  if (!response.ok || !payload.key) throw new ChatError("refused", payload.error || "The upload did not go through. Try again.");
+  return { key: payload.key as string, kind: payload.kind === "pdf" ? "pdf" : "image" };
 }

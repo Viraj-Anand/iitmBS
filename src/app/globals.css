@@ -76,26 +76,26 @@ html[data-theme="pink"] .hover\:text-accent:hover,
 html[data-theme="pink"] .\[\&_a\]\:text-accent a { color: var(--accent-ink); }
 
 .dark {
-  --bar: #0d1217;
-  --canvas: #11171d;
-  --surface: #19212a;
-  --hover: #232d38;
-  --line: #2d3945;
-  --ink: #dde4ea;
-  --heading: #f4f6f8;
-  --muted: #9aa8b6;
-  --accent: #f2939f;
-  --accent-fill: #b4324a;
-  --good: #7fd1a8;
-  --amber: #efb366;
-  --review: #c3b2fb;
+  --bar: #0c0d0f;
+  --canvas: #0f1012;
+  --surface: #16181b;
+  --hover: #1e2125;
+  --line: #2a2d32;
+  --ink: #e6e7e9;
+  --heading: #f5f5f6;
+  --muted: #9b9fa7;
+  --accent: #e3a0a9;
+  --accent-fill: #9e3347;
+  --good: #86c9a3;
+  --amber: #e5b369;
+  --review: #bdb0f5;
   --on-accent: #ffffff;
-  --shadow: rgba(0, 0, 0, 0.55);
-  --glass-bar: rgb(13 18 23 / .66);
-  --glass-menu: rgb(25 33 42 / .86);
-  --hi: rgb(255 255 255 / .08);
-  --glow-a: rgb(180 50 74 / .16);
-  --glow-b: rgb(230 180 80 / .08);
+  --shadow: rgba(0, 0, 0, 0.6);
+  --glass-bar: rgb(12 13 15 / .82);
+  --glass-menu: rgb(22 24 27 / .94);
+  --hi: rgb(255 255 255 / .05);
+  --glow-a: transparent;
+  --glow-b: transparent;
   color-scheme: dark;
 }
 /* Dark: rose is for links and marks, solid maroon is for what you press. */
@@ -237,12 +237,12 @@ html[data-theme="light"] .landing-search-field:focus { border-color: var(--accen
 html[data-theme="light"] .bg-accent\/10,
 html[data-theme="light"] .bg-accent\/15 { background-color: #e2e9ee; }
 /* Dark: one quiet maroon glow, no orbs, plain surfaces. */
-.dark .landing-hero { background-image: radial-gradient(900px 460px at 12% -10%, rgb(180 50 74 / .2), transparent 70%); }
+.dark .landing-hero { background-image: none; }
 .dark .landing-orb,
 .dark .landing-glow::after { display: none; }
 .dark .landing-date { border-color: var(--line); background: var(--surface); }
 .dark .landing-date::before { background: var(--accent-fill); }
-.dark .landing-search-field { border-color: #3c4a58; background: var(--surface); }
+.dark .landing-search-field { border-color: #3a3e44; background: var(--surface); }
 .dark .landing-search-field:focus { border-color: var(--accent); }
 .dark .feature-stage { background: var(--surface); }
 @media (orientation: landscape) and (max-height: 480px) and (max-width: 1023px) {
@@ -483,22 +483,37 @@ dialog.glass-menu { background: color-mix(in srgb, var(--surface) 95%, transpare
 /* ===== New Year: bunting under the bar, a gold year, gold-trimmed cards. ===== */
 :root { --gold: 214 160 40; }
 
-/* A string of flags hangs from the top bar on every page. */
-.glass-bar::before {
-  content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 14px; pointer-events: none; opacity: .95;
-  background: linear-gradient(90deg, #e8b64a 0 25%, #e8729f 25% 50%, #2fb8a4 50% 75%, #4c8df6 75%) 0 0 / 104px 100%;
-  -webkit-mask: conic-gradient(from 152deg at 50% 0, #000 56deg, #0000 0) 0 0 / 26px 14px repeat-x;
-  mask: conic-gradient(from 152deg at 50% 0, #000 56deg, #0000 0) 0 0 / 26px 14px repeat-x;
+/* A string of lights hangs from the top bar on every page; two sets take turns, so they chase. */
+.glass-bar::before, .glass-bar::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 20px; pointer-events: none; background-repeat: repeat-x;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .glass-bar::before { animation: ny-flags 5s ease-in-out infinite alternate; transform-origin: 50% 0; }
-  @keyframes ny-flags { from { transform: skewX(-1.2deg); } to { transform: skewX(1.2deg); } }
+.glass-bar::before {
+  background-image:
+    radial-gradient(circle 3.8px at 13px 14px, #ffd56b 0 2.7px, transparent 3.8px),
+    radial-gradient(circle 3.8px at 65px 14px, #62e4cb 0 2.7px, transparent 3.8px),
+    radial-gradient(circle 12px at 13px 14px, rgb(255 190 70 / .5), transparent),
+    radial-gradient(circle 12px at 65px 14px, rgb(70 214 190 / .45), transparent),
+    linear-gradient(90deg, transparent 12.5px, #8a6a22 12.5px 13.5px, transparent 13.5px, transparent 64.5px, #8a6a22 64.5px 65.5px, transparent 65.5px),
+    linear-gradient(#b8892a, #b8892a);
+  background-size: 104px 20px, 104px 20px, 104px 20px, 104px 20px, 104px 9px, 100% 1.5px;
+  background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0;
+  background-repeat: repeat-x, repeat-x, repeat-x, repeat-x, repeat-x, no-repeat;
 }
 .glass-bar::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none;
-  background: linear-gradient(90deg, transparent, rgb(var(--gold) / .85), #e8729f, rgb(var(--gold) / .85), transparent) 0 0 / 200% 100%;
+  background-image:
+    radial-gradient(circle 3.8px at 39px 14px, #ff8fb4 0 2.7px, transparent 3.8px),
+    radial-gradient(circle 3.8px at 91px 14px, #7db4ff 0 2.7px, transparent 3.8px),
+    radial-gradient(circle 12px at 39px 14px, rgb(255 110 160 / .45), transparent),
+    radial-gradient(circle 12px at 91px 14px, rgb(90 150 255 / .45), transparent),
+    linear-gradient(90deg, transparent 38.5px, #8a6a22 38.5px 39.5px, transparent 39.5px, transparent 90.5px, #8a6a22 90.5px 91.5px, transparent 91.5px);
+  background-size: 104px 20px, 104px 20px, 104px 20px, 104px 20px, 104px 9px;
+  background-repeat: repeat-x;
 }
-@media (prefers-reduced-motion: no-preference) { .glass-bar::after { animation: ny-shimmer 7s linear infinite; } @keyframes ny-shimmer { to { background-position: -200% 0; } } }
+@media (prefers-reduced-motion: no-preference) {
+  .glass-bar::before { animation: ny-chase 2.4s ease-in-out infinite; }
+  .glass-bar::after { animation: ny-chase 2.4s ease-in-out -1.2s infinite; }
+  @keyframes ny-chase { 50% { opacity: .38; } }
+}
 
 /* The year itself, big and gold behind the calendar card. */
 .ny-year {
@@ -532,3 +547,80 @@ dialog.glass-menu { background: color-mix(in srgb, var(--surface) 95%, transpare
   }
   @keyframes ny-gleam { from { background-position: 130% 0, 0 0, 0 0; } to { background-position: -30% 0, 0 0, 0 0; } }
 }
+
+/* ===== Greeting cards on the right edge. ===== */
+.ny-card { display: block; width: 10.5rem; height: 7rem; perspective: 900px; transform: translateX(calc(100% - 2.6rem)) rotate(var(--tilt)); transform-origin: 100% 50%; cursor: pointer; filter: drop-shadow(0 12px 14px rgb(0 0 0 / .28)); }
+.ny-card-inner { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; }
+.ny-face { position: absolute; inset: 0; display: block; overflow: hidden; border-radius: 12px 3px 3px 12px; text-align: left; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+/* Front: a coloured card with a foil frame, a ribbon down the edge that peeks out, and fireworks in the corner. */
+.ny-front { background: linear-gradient(135deg, var(--c1), var(--c2)); color: var(--ink); box-shadow: inset 0 1px 0 rgb(255 255 255 / .55), inset 0 -10px 18px -12px rgb(0 0 0 / .35); }
+.ny-front::before { content: ""; position: absolute; inset: 5px 5px 5px 2.2rem; border: 1px solid rgb(255 244 205 / .85); border-radius: 8px 2px 2px 8px; box-shadow: 0 0 0 1px rgb(120 80 10 / .18); pointer-events: none; }
+.ny-front::after { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 90% at 85% 0%, rgb(255 255 255 / .32), transparent 55%); pointer-events: none; }
+.ny-rib { position: absolute; inset: 0 auto 0 0; width: 1.9rem; display: grid; place-items: center; overflow: hidden; background: linear-gradient(90deg, var(--rib), color-mix(in srgb, var(--rib) 78%, #000)); box-shadow: 2px 0 6px -2px rgb(0 0 0 / .35), inset -1px 0 0 rgb(255 255 255 / .25); color: #fff6d6; }
+
+.ny-rib-mark { width: 1.05rem; height: 1.05rem; border-radius: 4px; object-fit: contain; box-shadow: 0 1px 2px rgb(0 0 0 / .35); background: rgb(255 255 255 / .92); padding: 1px; }
+.ny-rib::before, .ny-rib::after { content: ""; position: absolute; left: 0; right: 0; height: 1px; background: rgb(255 246 214 / .5); }
+.ny-rib::before { top: 7px; } .ny-rib::after { bottom: 7px; }
+.ny-burst { position: absolute; right: .55rem; top: .5rem; width: 2.4rem; height: 2.4rem; color: rgb(255 250 230 / .95); opacity: .95; }
+.ny-greet { position: absolute; left: 2.7rem; right: .6rem; bottom: 2.35rem; white-space: nowrap; font-family: var(--font-serif, Georgia, serif); font-style: italic; font-size: .86rem; line-height: 1.1; }
+.ny-num { position: absolute; left: 2.7rem; bottom: .6rem; font-family: var(--font-serif, Georgia, serif); font-weight: 700; font-size: 1.7rem; line-height: 1; letter-spacing: .04em; background: linear-gradient(180deg, #fffbe6 5%, #f7d65e 48%, #a8660d 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 1px 1px rgb(60 30 0 / .6)); }
+/* Back: cream paper with ruled lines, the wish in italics, and a seal. */
+.ny-back { transform: rotateY(180deg); border-radius: 3px 12px 12px 3px; padding: .8rem .95rem .7rem; background: repeating-linear-gradient(180deg, transparent 0 1.28rem, rgb(120 90 40 / .13) 1.28rem calc(1.28rem + 1px)), #fffaf0; color: #3a2d17; border: 1px solid rgb(214 160 40 / .55); box-shadow: inset 0 0 0 4px #fffaf0, inset 0 0 0 5px rgb(214 160 40 / .45); }
+.dark .ny-back { background: repeating-linear-gradient(180deg, transparent 0 1.28rem, rgb(255 255 255 / .07) 1.28rem calc(1.28rem + 1px)), #1d1b16; color: #efe6d2; border-color: rgb(214 160 40 / .5); box-shadow: inset 0 0 0 4px #1d1b16, inset 0 0 0 5px rgb(214 160 40 / .4); }
+.ny-to { display: block; font-size: .6rem; letter-spacing: .22em; text-transform: uppercase; color: rgb(168 118 20); }
+.dark .ny-to { color: rgb(236 190 90); }
+.ny-wish { display: block; margin-top: .35rem; font-family: var(--font-serif, Georgia, serif); font-style: italic; font-size: .86rem; line-height: 1.28rem; }
+.ny-sign { position: absolute; left: .95rem; bottom: .6rem; font-size: .62rem; opacity: .75; }
+.ny-seal { position: absolute; right: .75rem; bottom: .55rem; width: 1.7rem; height: 1.7rem; display: grid; place-items: center; border-radius: 50%; color: #fff3cf; background: radial-gradient(circle at 35% 30%, #e66a63, #a82822 70%); box-shadow: 0 2px 4px rgb(0 0 0 / .35), inset 0 0 0 2px rgb(255 255 255 / .15); }
+.ny-card[data-open] { transform: translateX(-.9rem) rotate(0deg); width: 16.5rem; height: 11rem; z-index: 2; }
+.ny-card[data-open] .ny-card-inner { transform: rotateY(180deg); }
+.ny-card:focus-visible { outline: 2px solid rgb(var(--gold)); outline-offset: 3px; }
+@media (hover: hover) { .ny-card:not([data-open]):hover { transform: translateX(calc(100% - 4.2rem)) rotate(calc(var(--tilt) * .4)); } }
+@media (prefers-reduced-motion: no-preference) {
+  .ny-card { transition: transform .5s cubic-bezier(.2,.85,.3,1.15), width .5s cubic-bezier(.2,.85,.3,1.15), height .5s cubic-bezier(.2,.85,.3,1.15); }
+  .ny-card-inner { transition: transform .7s cubic-bezier(.2,.85,.3,1.1); }
+  .ny-card:not([data-open]) { animation: ny-peek 5s ease-in-out infinite; }
+  .ny-card:nth-of-type(2) { animation-delay: .6s !important; }
+  .ny-card:nth-of-type(3) { animation-delay: 1.2s !important; }
+  .ny-burst { animation: ny-spin 14s linear infinite; }
+  .ny-card[data-open] .ny-seal { animation: ny-pop .5s .45s both cubic-bezier(.2,1.4,.4,1); }
+  @keyframes ny-peek { 0%, 86%, 100% { transform: translateX(calc(100% - 2.6rem)) rotate(var(--tilt)); } 92% { transform: translateX(calc(100% - 3.4rem)) rotate(calc(var(--tilt) * .7)); } }
+  @keyframes ny-spin { to { transform: rotate(360deg); } }
+  @keyframes ny-pop { from { transform: scale(0) rotate(-40deg); } to { transform: scale(1) rotate(0); } }
+}
+@media (max-width: 640px) { .ny-card { width: 8.6rem; height: 5.8rem; transform: translateX(calc(100% - 2rem)) rotate(var(--tilt)); } .ny-card[data-open] { width: 14rem; height: 10rem; } .ny-rib { width: 1.5rem; } .ny-front::before { left: 1.8rem; } .ny-greet { left: 2.1rem; font-size: .74rem; bottom: 1.9rem; } .ny-num { left: 2.1rem; font-size: 1.35rem; } .ny-burst { width: 1.8rem; height: 1.8rem; } .ny-wish { font-size: .78rem; line-height: 1.28rem; } }
+
+/* ===== The footer card, in gold. ===== */
+.ny-footer {
+  border-color: rgb(var(--gold) / .65);
+  background-image: linear-gradient(135deg, rgb(var(--gold) / .2), transparent 38%, transparent 62%, rgb(var(--gold) / .16)), linear-gradient(180deg, color-mix(in srgb, var(--hi) 60%, transparent), transparent 46%);
+  box-shadow: inset 0 1px 0 var(--hi), inset 0 2px 0 rgb(var(--gold) / .7), 0 0 0 1px rgb(var(--gold) / .14), 0 0 34px -10px rgb(var(--gold) / .5), 0 18px 36px -26px var(--shadow);
+}
+.ny-footer .font-serif:first-child, .ny-footer p.font-serif {
+  background: linear-gradient(100deg, #b8860b, #f0c75a 40%, #b8860b 70%, #f0c75a) 0 0 / 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+@media (prefers-reduced-motion: no-preference) { .ny-footer p.font-serif { animation: ny-shine 6s ease-in-out infinite; } }
+
+/* ===== Dark: flat graphite. No glow, no sheen, no coloured shadows; depth comes from a hairline and a lifted surface. ===== */
+.dark body::before { display: none; }
+.dark :is(.panel, [class~="bg-surface"]:where([class~="border-line"]):where([class~="rounded-xl"], [class~="rounded-2xl"], [class~="rounded-3xl"]):where(:not(.glass-menu, .glass-bar, .chat-glass *))) {
+  background-color: var(--surface);
+  background-image: none;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .04);
+}
+.dark :is(a, button)[class~="bg-surface"]:where([class~="rounded-xl"], [class~="rounded-2xl"], [class~="rounded-3xl"]):where(:not(.chat-glass *)):hover {
+  background-image: none; animation: none; border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .05);
+}
+.dark :is(a, button).rounded-full.border-line:not(.course-chip), .dark button[class~="bg-surface"]:where([class~="rounded-lg"], [class~="rounded-md"]) { background-image: none; box-shadow: none; }
+.dark :is(a, button):is(.rounded-full, .rounded-lg, .rounded-xl, .rounded-md).bg-accent { background-image: none; box-shadow: none; }
+.dark :is(a, button):is(.rounded-full, .rounded-lg, .rounded-xl, .rounded-md).bg-accent:hover { filter: brightness(1.12); }
+.dark input:not([type="checkbox"]):not([type="radio"]), .dark select, .dark textarea { box-shadow: none; background: var(--surface); }
+.dark input:not([type="checkbox"]):not([type="radio"]):focus-visible, .dark select:focus-visible, .dark textarea:focus-visible { box-shadow: none; outline: 2px solid var(--accent); outline-offset: 1px; }
+.dark .bar-track { box-shadow: none; }
+.dark .bar-fill { background-image: none; box-shadow: none; }
+.dark .glass-bar, .dark .glass-menu { box-shadow: 0 1px 0 rgb(255 255 255 / .04); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.dark .glass-bar { border-bottom-color: var(--line); }
+.dark .panel-head { background: color-mix(in srgb, var(--canvas) 55%, var(--surface)); }
+.dark .ny-year { opacity: .5; -webkit-text-stroke-color: rgb(var(--gold) / .35); }
+.dark .ny-footer { background-image: none; box-shadow: inset 0 2px 0 rgb(var(--gold) / .55), 0 0 0 1px rgb(var(--gold) / .12); }

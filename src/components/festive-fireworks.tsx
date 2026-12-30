@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 
 type Spark = { x: number; y: number; vx: number; vy: number; life: number; fade: number; hue: string; size: number };
-type Piece = { x: number; y: number; vx: number; vy: number; spin: number; turn: number; life: number; hue: string; w: number };
+type Piece = { x: number; y: number; vx: number; vy: number; spin: number; turn: number; life: number; hue: string; w: number; g?: number; drag?: number };
 
 export const SALVO = "ny-salvo";
 /** Ask every fireworks canvas that listens to put on a show. */
@@ -16,13 +16,15 @@ type Props = {
   every: [number, number];
   /** Size of a burst. */
   power?: number;
+  /** Only golds, for places that should look like fireworks over a gold card. */
+  gold?: boolean;
   /** Put on a show once when the page first opens in this tab, and whenever `salvo()` is called. */
   show?: boolean;
   className?: string;
 };
 
 /** Fireworks and confetti in plain 2D canvas. It rests when off screen or when the tab is hidden, and is not drawn at all with reduced motion. */
-export function Fireworks({ area, every, power = 1, show = false, className = "" }: Props) {
+export function Fireworks({ area, every, power = 1, gold = false, show = false, className = "" }: Props) {
   const ref = useRef<HTMLCanvasElement>(null), flat = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const node = ref.current, top = flat.current, ctx = node?.getContext("2d"), fx = top?.getContext("2d");
@@ -30,7 +32,7 @@ export function Fireworks({ area, every, power = 1, show = false, className = ""
     let w = 1, h = 1, raf = 0, last = 0, next = 0.5, seen = false, sparks: Spark[] = [], pieces: Piece[] = [], rockets: { x: number; y: number; to: number; vy: number }[] = [], queue: number[] = [];
     const dark = () => document.documentElement.classList.contains("dark") || document.documentElement.dataset.theme === "dark";
     const size = () => { w = Math.max(1, node.clientWidth); h = Math.max(1, node.clientHeight); const dpr = Math.min(window.devicePixelRatio || 1, 1.5); node.width = top.width = Math.round(w * dpr); node.height = top.height = Math.round(h * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); fx.setTransform(dpr, 0, 0, dpr, 0, 0); };
-    const palette = () => dark() ? ["#f3d27a", "#ffb7c5", "#8be3d4", "#ffffff", "#e8b64a", "#9cc2ff"] : ["#c98a14", "#c2456f", "#168f7d", "#b8860b", "#d9534f", "#2f6fd0"];
+    const palette = () => gold ? (dark() ? ["#f3d27a", "#e8b64a", "#ffe9a8", "#d99a2b", "#fff3c9"] : ["#c98a14", "#b8860b", "#d99a2b", "#a8730a", "#e0a82e"]) : dark() ? ["#f3d27a", "#ffb7c5", "#8be3d4", "#ffffff", "#e8b64a", "#9cc2ff"] : ["#c98a14", "#c2456f", "#168f7d", "#b8860b", "#d9534f", "#2f6fd0"];
     const pick = () => { const colors = palette(); return colors[Math.floor(Math.random() * colors.length)]; };
     const burst = (x: number, y: number) => {
       const a = pick(), b = pick(), ring = Math.random() < 0.4, n = (ring ? 54 : 70) + Math.floor(Math.random() * 20), top = (75 + Math.random() * 55) * power;
@@ -46,7 +48,14 @@ export function Fireworks({ area, every, power = 1, show = false, className = ""
       const [x0, x1, y0, y1] = area, narrow = w < 700, from = narrow ? 0.12 : x0, to = narrow ? 0.88 : x1;
       rockets.push({ x: w * (from + Math.random() * (to - from)), y: h * 0.82, to: h * (y0 + Math.random() * (y1 - y0)), vy: -(280 + Math.random() * 70) });
     };
-    const play = () => { queue = [0, 0.3, 0.65, 1.05]; confetti(70); };
+    /** Two party poppers go off in the bottom corners and throw confetti across the page. */
+    const popper = () => {
+      for (const side of [-1, 1]) for (let i = 0; i < 46; i++) {
+        const aim = (side < 0 ? -1 : -1) * (0.7 + Math.random() * 0.55), v = 520 + Math.random() * 420, dir = side < 0 ? 1 : -1;
+        pieces.push({ x: side < 0 ? 34 : w - 34, y: h - 38, vx: Math.cos(aim) * v * dir, vy: Math.sin(aim) * v, spin: (Math.random() - 0.5) * 14, turn: Math.random() * 6, life: 1, hue: pick(), w: 4 + Math.random() * 5, g: 420, drag: 1.7 });
+      }
+    };
+    const play = () => { queue = [0, 0.3, 0.65, 1.05]; confetti(40); popper(); };
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame);
       const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now;
@@ -61,7 +70,7 @@ export function Fireworks({ area, every, power = 1, show = false, className = ""
       sparks = sparks.filter((s) => s.life > 0);
       ctx.globalCompositeOperation = "source-over";
       fx.clearRect(0, 0, w, h);
-      for (const p of pieces) { p.x += (p.vx + Math.sin(now / 400 + p.turn) * 24) * dt; p.y += p.vy * dt; p.turn += p.spin * dt; p.life -= dt * 0.28; fx.globalAlpha = Math.max(0, Math.min(1, p.life * 1.5)); fx.fillStyle = p.hue; fx.save(); fx.translate(p.x, p.y); fx.rotate(p.turn); fx.scale(1, Math.abs(Math.cos(p.turn * 1.7)) * 0.9 + 0.1); fx.fillRect(-p.w / 2, -p.w / 4, p.w, p.w / 2); fx.restore(); }
+      for (const p of pieces) { if (p.drag) { p.vx *= 1 - p.drag * dt; p.vy = p.vy * (1 - p.drag * dt) + (p.g || 0) * dt; if (p.vy > 150) p.vy = 150; } p.x += (p.vx + Math.sin(now / 400 + p.turn) * 24) * dt; p.y += p.vy * dt; p.turn += p.spin * dt; p.life -= dt * 0.28; fx.globalAlpha = Math.max(0, Math.min(1, p.life * 1.5)); fx.fillStyle = p.hue; fx.save(); fx.translate(p.x, p.y); fx.rotate(p.turn); fx.scale(1, Math.abs(Math.cos(p.turn * 1.7)) * 0.9 + 0.1); fx.fillRect(-p.w / 2, -p.w / 4, p.w, p.w / 2); fx.restore(); }
       pieces = pieces.filter((p) => p.life > 0 && p.y < h + 12);
       ctx.globalAlpha = 1;
     };
@@ -74,6 +83,6 @@ export function Fireworks({ area, every, power = 1, show = false, className = ""
     if (show) window.addEventListener(SALVO, again);
     document.addEventListener("visibilitychange", update);
     return () => { cancelAnimationFrame(raf); watch.disconnect(); resize.disconnect(); window.removeEventListener(SALVO, again); document.removeEventListener("visibilitychange", update); };
-  }, [area, every, power, show]);
+  }, [area, every, power, gold, show]);
   return <><canvas ref={ref} aria-hidden="true" className={`pointer-events-none ${className}`} /><canvas ref={flat} aria-hidden="true" className={`pointer-events-none ${className}`} /></>;
 }

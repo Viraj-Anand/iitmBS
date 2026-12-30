@@ -8,6 +8,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { ArrowLeft, BookOpen, ChevronDown, Flower2, House, Menu, Moon, Search, Sun, X } from "lucide-react";
 import { THEMES, useTheme, type Theme } from "./theme-provider";
 import { useCompanion } from "./companion-provider";
+import { useInbox } from "@/lib/use-inbox";
 import type { SearchCourse } from "@/lib/types";
 import { indexText, lectureMatches, matchesQuery, norm } from "@/lib/search";
 import { browserClient } from "@/lib/supabase";
@@ -190,11 +191,10 @@ function NavDisclosure({ label, items, path, open, onOpen, onSelect }: {
   );
 }
 
-export function Navbar() {
+export function Navbar({ recentUpdates = [] }: { recentUpdates?: string[] }) {
   const path = usePathname();
-  const { user, profile, signIn, signOut, enabled } = useCompanion();
-  const [menu, setMenu] = useState(false);
-  const menuRef = useRef<HTMLDivElement>(null);
+  const { user, profile, signIn, enabled } = useCompanion();
+  const inbox = useInbox(recentUpdates);
   // A course page gets its own slim bar: a way back, the course title and tabs, and sign-in.
   const compact = /^\/courses\/[^/]+\/?$/.test(path);
   const homeWide = path === "/" || path === "";
@@ -202,16 +202,7 @@ export function Navbar() {
     document.documentElement.style.setProperty("--nav-h", compact ? "3rem" : "3.5rem");
     (window as unknown as { __companionCompact?: boolean }).__companionCompact = compact;
     window.dispatchEvent(new CustomEvent("companion-compact", { detail: compact }));
-    if (compact) { setMenu(false); }
   }, [compact]);
-  useEffect(() => {
-    if (!menu) return;
-    const away = (e: MouseEvent) => { if (menuRef.current && !menuRef.current.contains(e.target as Node)) setMenu(false); };
-    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setMenu(false); };
-    document.addEventListener("mousedown", away);
-    document.addEventListener("keydown", esc);
-    return () => { document.removeEventListener("mousedown", away); document.removeEventListener("keydown", esc); };
-  }, [menu]);
   const [resources, setResources] = useState(false);
   const [mobile, setMobile] = useState(false);
   const name = profile?.display_name || user?.user_metadata?.full_name || user?.email || "";
@@ -243,20 +234,11 @@ export function Navbar() {
           </button>}
           <ThemeSwitch compact={compact} />
           {enabled && (user ? (
-            <div className="relative" ref={menuRef}>
-              <button type="button" aria-haspopup="menu" aria-expanded={menu} title={name} onClick={() => setMenu((v) => !v)} className="ml-1 grid size-9 place-items-center rounded-full bg-accent/10 text-xs font-medium tracking-wide text-accent transition-colors hover:bg-accent/20">{initials}</button>
-              {menu && (
-                <div role="menu" className="absolute right-0 top-full z-50 mt-2 w-64 max-w-[calc(100vw-1.5rem)] rounded-xl border border-line bg-surface p-1.5 text-left shadow-lg glass-menu">
-                  <div className="border-b border-line px-2 pb-2 pt-1">
-                    <div className="truncate text-sm font-medium text-heading">{name}</div>
-                    {user.email && user.email !== name && <div className="truncate text-xs text-muted">{user.email}</div>}
-                  </div>
-                  <Link role="menuitem" href="/dashboard" className="mt-1 block rounded-md px-2 py-1.5 text-sm hover:bg-hover" onClick={() => setMenu(false)}>Dashboard</Link>
-                  <Link role="menuitem" href="/account" className="block rounded-md px-2 py-1.5 text-sm hover:bg-hover" onClick={() => setMenu(false)}>My account</Link>
-                  <button type="button" role="menuitem" className="block w-full rounded-md px-2 py-1.5 text-left text-sm hover:bg-hover" onClick={() => { setMenu(false); signOut(); }}>Sign out</button>
-                </div>
-              )}
-            </div>
+            <Link href="/account" title={name} aria-label={inbox.total > 0 ? `My account, ${inbox.total} new` : "My account"} aria-current={path.startsWith("/account") ? "page" : undefined}
+              className="relative ml-1 grid size-9 place-items-center rounded-full bg-accent/10 text-xs font-medium tracking-wide text-accent transition-colors hover:bg-accent/20">
+              {initials}
+              {inbox.total > 0 && <span aria-hidden="true" className="absolute -right-1 -top-1 grid h-4 min-w-4 place-items-center rounded-full bg-[#c8352f] px-1 text-[10px] font-semibold leading-none text-white ring-2 ring-canvas">{inbox.total > 9 ? "9+" : inbox.total}</span>}
+            </Link>
           ) : (
             <button type="button" onClick={signIn} className={`rounded-full bg-accent py-1.5 text-sm transition-opacity hover:opacity-90 ${compact ? "px-2 sm:px-4" : "ml-1 min-h-10 whitespace-nowrap px-4 sm:px-5"}`} style={{ color: "var(--on-accent)" }}>Sign in</button>
           ))}
@@ -497,7 +479,7 @@ export function Footer({ inline = false }: { inline?: boolean }) {
     ) : (
     <footer className={`mx-auto mb-6 mt-12 ${homeWide ? "max-w-[1680px] px-4 sm:px-8 lg:px-12" : "max-w-6xl px-4 sm:px-6"} ${onCourse ? "lg:hidden" : ""}`}>
       <NewYearBand />
-      <div className="rounded-2xl border border-accent/25 bg-surface px-5 py-4 sm:px-6">
+      <div className="ny-footer rounded-2xl border border-accent/25 bg-surface px-5 py-4 sm:px-6">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <div>

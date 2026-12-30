@@ -119,7 +119,7 @@ export function LandingStats({ pyq }: { pyq: PyqFacts }) {
         <p className="font-serif text-5xl leading-none tracking-tight text-accent sm:text-6xl"><Count to={visits} run={seen} /></p>
         <p className="mt-2 text-sm text-ink">visits and counting. Thank you!</p>
       </div>
-      {([[Math.max(2100, floor(pyq.papers)), "past papers"], [Math.max(38000, floor(pyq.keyed)), "solved questions"], [floor(pyq.lectures), "lectures"]] as const).map(([value, label], i) => (
+      {([[Math.max(2100, floor(pyq.papers)), "past papers"], [Math.max(39200, floor(pyq.keyed)), "solved questions"], [floor(pyq.lectures), "lectures"]] as const).map(([value, label], i) => (
         <div key={label} className={i === 2 ? "max-lg:col-span-2" : ""}>
           <p className="font-serif text-3xl leading-none text-heading sm:text-4xl"><Count to={value} run={seen} /></p>
           <p className="mt-2 text-sm text-muted">{label}</p>

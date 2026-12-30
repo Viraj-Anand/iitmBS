@@ -10,7 +10,7 @@ import { createAccountSync, mergeFields, type SyncStatus } from "@/lib/account-s
 import { enrollmentCloud, plannerCloud, scoresCloud, type Scores } from "@/lib/companion-cloud";
 
 type Prog = { done: Record<string, 1>; last: string | null };
-type Profile = { id: string; display_name: string | null; is_iitm: boolean; role: "student" | "moderator" | "admin" };
+type Profile = { id: string; display_name: string | null; is_iitm: boolean; role: "student" | "moderator" | "admin"; avatar_kind?: string; avatar_key?: string | null };
 
 type Companion = {
   ready: boolean;
@@ -202,7 +202,7 @@ export function CompanionProvider({ term, plannerScale, nptelMax, children }: {
 
       setSync("syncing");
       const [profileRow, pulled, codes] = await Promise.all([
-        client.from("profiles").select("id, display_name, is_iitm, role").eq("id", owner).maybeSingle(),
+        client.from("profiles").select("id, display_name, is_iitm, role, avatar_kind, avatar_key").eq("id", owner).maybeSingle(),
         client.from("lecture_progress").select("course_code, lecture_key").eq("user_id", owner),
         enrollmentSync.get(owner, enrollmentCloud(client, owner, term)),
       ]);

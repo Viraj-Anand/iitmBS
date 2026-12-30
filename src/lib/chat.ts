@@ -4,7 +4,7 @@ export type ChatRoom = { id: string; name: string; code?: string };
 export type ChatGroup = { title: string; rooms: ChatRoom[] };
 export type ChatMe = { access: boolean; name?: string | null; moderator?: boolean; muted?: boolean; muted_until?: string | null };
 export type ChatMessage = {
-  id: number; name?: string; mod?: boolean; mine?: boolean; body: string; at: string; edited?: boolean;
+  id: number; name?: string; avatar?: { kind: string; key: string | null } | null; mod?: boolean; mine?: boolean; body: string; at: string; edited?: boolean;
   status?: "held" | "hidden"; reply?: { id: number; name?: string; body?: string };
 };
 type Gone = { id: number; gone: true };

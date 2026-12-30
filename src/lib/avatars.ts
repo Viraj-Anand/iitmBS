@@ -1,0 +1,20 @@
+/** The built-in avatar set: a small illustrated choice, or plain initials.
+ * Keep this list in step with supabase/migrations/0029_avatars.sql. */
+export const BUILTIN_AVATARS = ["fox", "owl", "cat", "panda", "robot", "rocket", "compass", "leaf", "star", "bolt", "book", "sprout"] as const;
+export type BuiltinAvatar = (typeof BUILTIN_AVATARS)[number];
+export type AvatarKind = "initials" | "builtin" | "photo";
+export type Avatar = { kind: AvatarKind; key: string | null };
+
+const PALETTE = ["#c8352f", "#b5651d", "#9a7d0a", "#4f8a3d", "#1f7a6c", "#2e6fa8", "#5a56c9", "#9b3f9e", "#c23a72"];
+
+/** A stable colour for a name, so the same person always gets the same one. */
+export function colorFor(seed: string): string {
+  let hash = 0;
+  for (let i = 0; i < seed.length; i++) hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
+  return PALETTE[hash % PALETTE.length];
+}
+
+export function initialsOf(name: string): string {
+  const words = name.trim().split(/\s+/).filter(Boolean);
+  return (words[0]?.[0] || "?").toUpperCase() + (words.length > 1 ? (words[words.length - 1][0] || "").toUpperCase() : "");
+}

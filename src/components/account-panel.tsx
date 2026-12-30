@@ -8,10 +8,12 @@ import type { PlannerBackupRules } from "@/lib/planner-backup";
 import { PlannerBackup } from "./planner-backup";
 import { PageHeading } from "./page-heading";
 import { AccountInbox, type SiteUpdate } from "./account-inbox";
+import { AvatarPicker } from "./avatar-picker";
 
 export function AccountPanel({ backupRules, updates = [] }: { backupRules: PlannerBackupRules; updates?: SiteUpdate[] }) {
   const { enabled, user, profile, signIn, signOut, ready } = useCompanion();
   const [exportMsg, setExportMsg] = useState("");
+  const [avatar, setAvatar] = useState<{ kind: "initials" | "builtin" | "photo"; key: string | null } | null>(null);
   if (!ready) return <p className="text-sm text-muted">Loading account…</p>;
   if (!enabled || !user) {
     return (
@@ -35,6 +37,12 @@ export function AccountPanel({ backupRules, updates = [] }: { backupRules: Plann
       {(profile?.role === "moderator" || profile?.role === "admin") && <Link href="/moderate" className="text-sm text-accent">Moderation queue</Link>}
       {profile?.role === "admin" && <Link href="/admin" className="block text-sm text-accent">Admin</Link>}
       <p className="text-sm text-muted">Your display name comes from your Google account. If it needs fixing, a moderator can change it and you will be notified here.</p>
+      <div className="panel p-4">
+        <h2 className="text-lg">Your avatar</h2>
+        <div className="mt-3">
+          <AvatarPicker client={browserClient()} name={String(name)} avatar={avatar ?? (profile ? { kind: (profile.avatar_kind as "initials" | "builtin" | "photo") || "initials", key: profile.avatar_key ?? null } : null)} onChange={setAvatar} />
+        </div>
+      </div>
       <AccountInbox updates={updates} />
       <PlannerBackup rules={backupRules} />
       <div className="flex flex-wrap gap-2">

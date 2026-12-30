@@ -5,6 +5,7 @@ import { ArrowLeft, Lock, SendHorizontal, X } from "lucide-react";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { chatApi, ChatError, chatLinks, EDIT_MINUTES, MAX_LENGTH, openRoom, REASONS, type ChatMe, type ChatMessage, type ChatRoom, type RoomState } from "@/lib/chat";
 import { useCompanion } from "../companion-provider";
+import { AvatarIcon } from "../avatar";
 import { ModActions } from "./chat-moderate";
 
 const small = "min-h-10 rounded px-1 text-xs text-muted hover:text-ink hover:underline sm:min-h-8";
@@ -186,7 +187,7 @@ export function ChatRoomView({ room, me, recheck, userId, onRead }: {
                 <article id={`m${message.id}`} aria-label={`${message.name || "A student"}, ${time(message.at)}`} data-mine={message.mine || undefined} data-tail={last || undefined} data-wide={edit?.id === message.id || undefined} data-mentioned={mentioned || undefined}
                   className={`chat-bubble px-3.5 py-2 ${last ? "mb-3" : "mb-1"} ${message.id > (firstLoad.current ?? Infinity) ? "chat-rise" : ""} ${message.status ? "border-dashed" : ""}`}>
                   {(first || message.edited) && <p className="flex flex-wrap items-baseline gap-x-2 text-xs text-muted">
-                    {first && <><span className="text-sm font-medium text-heading">{message.name || "A student"}</span>
+                    {first && <><AvatarIcon avatar={message.avatar} name={message.name || "?"} size={18} className="text-[8px]" /><span className="text-sm font-medium text-heading">{message.name || "A student"}</span>
                     {message.mod && <span className="rounded-full border border-accent px-1.5 text-accent">Moderator</span>}
                     {message.mine && <span>You</span>}
                     <time dateTime={message.at}>{time(message.at)}</time></>}

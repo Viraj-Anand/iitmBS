@@ -41,7 +41,7 @@ alter default privileges in schema public grant all on tables to anon, authentic
 alter default privileges in schema public grant all on sequences to anon, authenticated;
 alter default privileges in schema public grant execute on functions to anon, authenticated;
 `);
-for (const name of ["0001_init", "0009_lock_role_lookup", "0010_profile_name_guard", "0027_chat", "0027_chat", "0028_account_inbox"]) psql("chat_test", ["-f", `supabase/migrations/${name}.sql`]);
+for (const name of ["0001_init", "0009_lock_role_lookup", "0010_profile_name_guard", "0027_chat", "0027_chat", "0028_account_inbox", "0029_avatars"]) psql("chat_test", ["-f", `supabase/migrations/${name}.sql`]);
 console.log(psql("chat_test", ["-f", "supabase/tests/chat.sql"]).trim().split("\n").at(-1).trim());
 console.log(psql("chat_test", ["-f", "supabase/tests/inbox.sql"]).trim().split("\n").at(-1).trim());
 psql("postgres", ["-c", "drop database chat_test"]);

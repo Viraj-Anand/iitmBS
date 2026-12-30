@@ -7,7 +7,7 @@ import { Star, X } from "lucide-react";
 const HIDDEN = "iitmbs-greetings-hidden";
 /** Each card: a front that says Happy New Year in its own way, and a wish on the back. */
 const CARDS = [
-  { tilt: -8, c1: "#f6d77f", c2: "#d99a2b", ink: "#5a3a05", rib: "#a8321f", wish: "May 2027 bring grades you are proud of and exams that feel kind.", tip: "Before the end term, give weeks 9 to 12 extra revision time. They are the newest and the easiest to forget." },
+  { tilt: -8, c1: "#f6d77f", c2: "#d99a2b", ink: "#5a3a05", rib: "#a8321f", wish: "May 2027 bring grades you are proud of and exams that feel kind.", tip: "Before the end term, give weeks 9 to 12 extra revision time." },
   { tilt: 5, c1: "#ffa7c2", c2: "#d9507f", ink: "#4a0f23", rib: "#7a1f4a", wish: "Fewer backlogs, more clarity, and a term that goes your way.", tip: "Solve week-wise PYQs after each week. It is the quickest way to build command over a topic." },
   { tilt: -4, c1: "#86e6d3", c2: "#1f9d89", ink: "#06332b", rib: "#0c5a68", wish: "Keep going. One week, one paper, one step at a time. A bright 2027 to you.", tip: "Once a week, attempt a full past paper in exam time. Then fix the topics where you lost marks." },
 ];

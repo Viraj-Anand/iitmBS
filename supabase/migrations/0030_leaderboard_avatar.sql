@@ -3,6 +3,7 @@
 -- part of that harness's migration chain. Apply in the SQL editor.
 
 -- ------------------------------------------------------- leaderboard avatar
+drop function if exists public.pyq_leaderboard(text);
 create or replace function public.pyq_leaderboard(course_code text)
 returns table(name text, solved bigint, accuracy numeric, avatar_kind text, avatar_key text)
 language sql

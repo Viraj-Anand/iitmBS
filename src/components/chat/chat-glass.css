@@ -27,9 +27,10 @@
 }
 html[data-theme="pink"] .chat-glass { --drop-amount: 48%; --strong-accent: var(--accent-ink); --bubble-mine: color-mix(in srgb, var(--accent) 24%, var(--surface)); }
 html[data-theme="dark"] .chat-glass {
+  --drop-amount: 14%;
   --quiet-ink: color-mix(in srgb, var(--muted) 35%, var(--ink));
   --glass: color-mix(in srgb, var(--surface) 66%, transparent);
-  --glass-edge: color-mix(in srgb, #fff 20%, transparent);
+  --glass-edge: color-mix(in srgb, #fff 8%, transparent);
   --glass-line: color-mix(in srgb, #fff 11%, transparent);
   --glass-shadow: 0 16px 36px -16px rgb(0 0 0 / .65);
   --bubble: color-mix(in srgb, #fff 7%, var(--surface));
@@ -58,6 +59,7 @@ html[data-theme="dark"] .chat-glass {
 
 /* Messages pass under these two, so they let less through. */
 .chat-glass .chat-float { --glass: color-mix(in srgb, var(--surface) 84%, transparent); }
+html[data-theme="dark"] .chat-glass .chat-float { --glass: color-mix(in srgb, var(--surface) 97%, transparent); --glass-edge: color-mix(in srgb, #fff 3%, transparent); }
 
 /* ------------------------------------------------------------- messages */
 /* Messages fade out as they slide under the header and the message box, so no words show through the glass. */

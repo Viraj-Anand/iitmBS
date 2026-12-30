@@ -9,13 +9,14 @@ const CORS = {
   "Access-Control-Allow-Methods": "GET, HEAD, OPTIONS",
 };
 
-const KEY_RE = /^(chat|avatar)\/[a-f0-9-]{36}\.(jpg|jpeg|png|webp|gif)$/i;
+const KEY_RE = /^(?:(?:chat|avatar)\/[a-f0-9-]{36}\.(?:jpg|jpeg|png|webp|gif)|chat\/[a-f0-9-]{36}\.pdf)$/i;
 const TYPES: Record<string, string> = {
   jpg: "image/jpeg",
   jpeg: "image/jpeg",
   png: "image/png",
   webp: "image/webp",
   gif: "image/gif",
+  pdf: "application/pdf",
 };
 
 function bad(status: number, message: string) {

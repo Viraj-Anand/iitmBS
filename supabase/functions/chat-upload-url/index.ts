@@ -37,6 +37,7 @@ const ALLOWED_TYPES: Record<string, string> = {
   "image/png": "png",
   "image/webp": "webp",
   "image/gif": "gif",
+  "application/pdf": "pdf",
 };
 const MAX_BYTES = 8 * 1024 * 1024; // 8 MB — advisory only; a presigned PUT can't enforce size server-side
 const DAILY_LIMIT = 20; // keep in step with my_recent_uploads()/chat_send's own check in 0031_chat_attachments.sql
@@ -131,8 +132,9 @@ Deno.serve(async (req) => {
   }
 
   const ext = ALLOWED_TYPES[body.contentType || ""];
-  if (!ext) return reply(400, { error: "Only JPEG, PNG, WEBP or GIF images can be attached." });
-  if (typeof body.bytes === "number" && body.bytes > MAX_BYTES) return reply(400, { error: "Keep images under 8 MB." });
+  // PDFs are for chat only; a profile photo must be an image.
+  if (!ext || (ext === "pdf" && purpose === "avatar")) return reply(400, { error: purpose === "avatar" ? "Only JPEG, PNG, WEBP or GIF images can be used." : "Only photos (JPEG, PNG, WEBP, GIF) and PDFs can be attached." });
+  if (typeof body.bytes === "number" && body.bytes > MAX_BYTES) return reply(400, { error: "Keep files under 8 MB." });
 
   const objectKey = `${purpose === "avatar" ? "avatar" : "chat"}/${crypto.randomUUID()}.${ext}`;
   let url: string;

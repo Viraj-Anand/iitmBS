@@ -213,7 +213,7 @@ insert into chat_upload_grants (key, user_id) values ('chat/aaaaaaaa-aaaa-aaaa-a
 select t.login(1);
 select public.chat_send('general', '', null, 'chat/aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa.jpg', 'image') ->> 'id' as pic_id \gset
 select t.ok(:pic_id is not null, 'a bare photo with no caption sends');
-select t.ok(chat_fetch('general') #>> '{messages,-1,attachment,url}' = 'https://s3.filebase.io/iitmbs/chat/aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa.jpg'
+select t.ok(chat_fetch('general') #>> '{messages,-1,attachment,url}' = 'https://fyryeekwkvropkqfshea.supabase.co/functions/v1/chat-media/chat/aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa.jpg'
   and chat_fetch('general') #>> '{messages,-1,attachment,kind}' = 'image', 'attachment appears in the fetched message, with no id baked into it');
 select t.ok(not exists (select 1 from chat_upload_grants where key = 'chat/aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa.jpg'), 'the grant is consumed once used');
 select t.rest();
@@ -225,7 +225,20 @@ select t.fails($$select public.chat_send('general', '', null, 'chat/cccccccc-ccc
 select t.rest();
 select t.fails($$select public.chat_send('general', '', null, 'not-a-real-key.jpg', 'image')$$, 'recognised attachment');
 select t.rest();
-select t.fails($$select public.chat_send('general', 'ok', null, null, 'image')$$, 'Only images can be attached');
+select t.fails($$select public.chat_send('general', 'ok', null, null, 'image')$$, 'Only photos and PDFs can be attached');
+
+-- PDFs (0036_chat_pdf.sql)
+reset role;
+insert into chat_upload_grants (key, user_id) values ('chat/dddddddd-dddd-dddd-dddd-dddddddddddd.pdf', t.uid(1));
+select t.login(1);
+select t.rest();
+select t.fails($$select public.chat_send('general', '', null, 'chat/dddddddd-dddd-dddd-dddd-dddddddddddd.pdf', 'image')$$, 'recognised attachment');
+select t.rest();
+select t.fails($$select public.chat_send('general', '', null, 'chat/aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa.jpg', 'pdf')$$, 'recognised attachment');
+select t.rest();
+select public.chat_send('general', 'notes', null, 'chat/dddddddd-dddd-dddd-dddd-dddddddddddd.pdf', 'pdf') ->> 'id' as pdf_id \gset
+select t.ok(:pdf_id is not null and chat_fetch('general') #>> '{messages,-1,attachment,kind}' = 'pdf', 'a PDF sends and shows as kind pdf');
+select t.rest();
 
 -- a 21st photo in a day is refused
 reset role;
@@ -236,7 +249,7 @@ insert into chat_upload_grants (key, user_id) values ('chat/bbbbbbbb-bbbb-bbbb-b
 select t.login(1);
 select t.rest();
 select t.fails($$select public.chat_send('general', '', null, 'chat/bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb.jpg', 'image')$$,
-  'reached 20 photos');
+  'reached 20 files');
 
 -- human and photo avatars (0032_human_avatars.sql)
 select t.login(1);

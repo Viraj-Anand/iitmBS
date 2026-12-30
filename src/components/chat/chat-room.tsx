@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { ArrowDown, ArrowLeft, Lock, Plus, SendHorizontal, X } from "lucide-react";
+import { ArrowDown, ArrowLeft, FileText, Lock, Plus, SendHorizontal, X } from "lucide-react";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
-import { chatApi, ChatError, chatLinks, chatMediaUrl, EDIT_MINUTES, MAX_ATTACHMENT_BYTES, MAX_LENGTH, openRoom, REASONS, uploadChatPhoto, type ChatMe, type ChatMessage, type ChatRoom, type RoomState } from "@/lib/chat";
+import { chatApi, ChatError, chatLinks, chatMediaUrl, EDIT_MINUTES, MAX_ATTACHMENT_BYTES, MAX_LENGTH, openRoom, REASONS, uploadChatPhoto, type ChatMe, type ChatMessage, type ChatRoom, type RoomState, CHAT_FILE_TYPES } from "@/lib/chat";
 import { useCompanion } from "../companion-provider";
 import { AvatarIcon } from "../avatar";
 import { ModActions } from "./chat-moderate";
@@ -260,6 +260,12 @@ export function ChatRoomView({ room, me, recheck, userId, onRead }: {
                         </button>
                       </div>
                     )}
+                    {message.attachment?.kind === "pdf" && (
+                      <a href={chatMediaUrl(message.attachment.url)} target="_blank" rel="noopener noreferrer" className="mb-1 flex max-w-xs items-center gap-3 rounded-[14px] border border-line bg-surface/80 p-2.5 hover:bg-hover">
+                        <span className="grid size-10 shrink-0 place-items-center rounded-[10px] bg-accent/15 text-accent"><FileText aria-hidden="true" className="size-5" /></span>
+                        <span className="min-w-0"><span className="block text-sm font-medium">PDF document</span><span className="block text-xs text-muted">Tap to open</span></span>
+                      </a>
+                    )}
                     {message.body && <Body text={message.body} names={names} />}
                   </>}
                   {edit?.id !== message.id && (
@@ -363,7 +369,7 @@ function mentionQuery(body: string, caret: number): { start: number; text: strin
 
 function Composer({ room, userId, client, boxRef, reply, names, onReply, onSend }: {
   room: ChatRoom; userId: string; client: SupabaseClient | null; boxRef: React.RefObject<HTMLTextAreaElement | null>; reply: ChatMessage | null; names: string[]; onReply: (message: ChatMessage | null) => void;
-  onSend: (body: string, attachment?: { key: string; kind: "image" } | null) => Promise<boolean>;
+  onSend: (body: string, attachment?: { key: string; kind: "image" | "pdf" } | null) => Promise<boolean>;
 }) {
   const key = `companion-chat-draft-${userId}-${room.id}`;
   const [body, setBody] = useState(() => { try { return localStorage.getItem(key) || ""; } catch { return ""; } });
@@ -381,12 +387,12 @@ function Composer({ room, userId, client, boxRef, reply, names, onReply, onSend 
   /** Attach a photo from the file picker or a paste; returns false when rejected. */
   function takePhoto(file: File | null) {
     if (!file) return false;
-    if (!["image/jpeg", "image/png", "image/webp", "image/gif"].includes(file.type)) {
-      setPhotoError("Only JPEG, PNG, WEBP or GIF images can be attached.");
+    if (!CHAT_FILE_TYPES.includes(file.type)) {
+      setPhotoError("Only photos (JPEG, PNG, WEBP, GIF) and PDFs can be attached.");
       return false;
     }
     if (file.size > MAX_ATTACHMENT_BYTES) {
-      setPhotoError("Keep images under 8 MB.");
+      setPhotoError("Keep files under 8 MB.");
       return false;
     }
     const named = file.name && file.name !== "image.png" && file.name !== "image.jpg"
@@ -417,7 +423,7 @@ function Composer({ room, userId, client, boxRef, reply, names, onReply, onSend 
     if (busy || (!body.trim() && !photo)) return;
     setBusy(true);
     setPhotoError("");
-    let attachment: { key: string; kind: "image" } | null = null;
+    let attachment: { key: string; kind: "image" | "pdf" } | null = null;
     if (photo) {
       if (!client) { setPhotoError("Could not reach chat."); setBusy(false); return; }
       try {
@@ -466,19 +472,21 @@ function Composer({ room, userId, client, boxRef, reply, names, onReply, onSend 
       )}
       {photoPreview && (
         <div className="mb-2 flex items-center gap-2 rounded-[14px] bg-surface/80 p-1.5 text-xs text-muted">
-          <img src={photoPreview} alt="" className="size-12 rounded-[10px] object-cover" />
+          {photo?.type === "application/pdf"
+            ? <span className="grid size-12 shrink-0 place-items-center rounded-[10px] bg-accent/15 text-accent"><FileText aria-hidden="true" className="size-6" /></span>
+            : <img src={photoPreview} alt="" className="size-12 rounded-[10px] object-cover" />}
           <span className="min-w-0 flex-1 truncate">{photo?.name}</span>
           <button type="button" aria-label="Remove photo" disabled={busy} onClick={() => { pickPhoto(null); if (fileRef.current) fileRef.current.value = ""; }} className="grid size-10 shrink-0 place-items-center rounded-full hover:bg-hover disabled:opacity-50"><X aria-hidden="true" className="size-4" /></button>
         </div>
       )}
       {photoError && <p role="alert" className="mb-2 text-xs text-amber-500">{photoError}</p>}
       <div className="flex items-end gap-1.5">
-        <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp,image/gif" className="sr-only" disabled={busy}
+        <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp,image/gif,application/pdf" className="sr-only" disabled={busy}
           onChange={(event) => {
             const file = event.target.files?.[0] || null;
             if (!takePhoto(file) && file) event.target.value = "";
           }} />
-        <button type="button" aria-label="Attach a photo" disabled={busy} onClick={() => fileRef.current?.click()}
+        <button type="button" aria-label="Attach a photo or PDF" disabled={busy} onClick={() => fileRef.current?.click()}
           className="grid size-9 shrink-0 place-items-center rounded-full border border-line bg-surface/80 text-muted hover:bg-hover hover:text-accent disabled:opacity-50">
           <Plus aria-hidden="true" className="size-5" />
         </button>

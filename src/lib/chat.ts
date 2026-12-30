@@ -7,7 +7,7 @@ export type ChatMe = { access: boolean; name?: string | null; moderator?: boolea
 export type ChatMessage = {
   id: number; name?: string; avatar?: { kind: string; key: string | null; config?: Record<string, number | string> | null } | null; mod?: boolean; mine?: boolean; body: string; at: string; edited?: boolean;
   status?: "held" | "hidden"; reply?: { id: number; name?: string; body?: string };
-  attachment?: { url: string; kind: "image" };
+  attachment?: { url: string; kind: "image" | "pdf" };
 };
 type Gone = { id: number; gone: true };
 type Page = { epoch: number; locked: boolean; messages?: (ChatMessage | Gone)[]; rev?: number; more?: boolean };
@@ -35,7 +35,7 @@ export const chatApi = (client: SupabaseClient) => ({
   me: () => call<ChatMe>(client, "chat_me"),
   activity: () => call<Record<string, number>>(client, "chat_activity"),
   setName: (name: string) => call<string>(client, "chat_set_name", { p_name: name }),
-  send: (room: string, body: string, reply: number | null, attachment?: { key: string; kind: "image" } | null) =>
+  send: (room: string, body: string, reply: number | null, attachment?: { key: string; kind: "image" | "pdf" } | null) =>
     call<ChatMessage>(client, "chat_send", { p_room: room, p_body: body, p_reply_to: reply, ...(attachment ? { p_attachment_key: attachment.key, p_attachment_kind: attachment.kind } : {}) }),
   edit: (id: number, body: string) => call<ChatMessage>(client, "chat_edit", { p_id: id, p_body: body }),
   remove: (id: number) => call<void>(client, "chat_delete", { p_id: id }),
@@ -162,9 +162,10 @@ export function chatLinks(body: string): { text: string; href?: string }[] {
 }
 
 const ALLOWED_IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/gif"]);
+export const CHAT_FILE_TYPES = [...ALLOWED_IMAGE_TYPES, "application/pdf"];
 export const MAX_ATTACHMENT_BYTES = 8 * 1024 * 1024;
 
-const FILEBASE_OBJECT = /^https:\/\/s3\.filebase\.io\/iitmbs\/((?:chat|avatar)\/[a-f0-9-]{36}\.(?:jpg|jpeg|png|webp|gif))$/i;
+const FILEBASE_OBJECT = /^https:\/\/s3\.filebase\.io\/iitmbs\/((?:chat|avatar)\/[a-f0-9-]{36}\.(?:jpg|jpeg|png|webp|gif|pdf))$/i;
 
 /** Rewrite stored Filebase URLs through the chat-media proxy (private Free bucket). */
 export function chatMediaUrl(url: string): string {
@@ -181,9 +182,10 @@ export function chatObjectUrl(key: string): string | null {
 
 /** Uploads one chat photo straight to Filebase and returns the key chat_send needs.
  * Throws a ChatError("refused", ...) with a message fit to show the student. */
-export async function uploadChatPhoto(client: SupabaseClient, file: File, purpose: "chat" | "avatar" = "chat"): Promise<{ key: string; kind: "image" }> {
-  if (!ALLOWED_IMAGE_TYPES.has(file.type)) throw new ChatError("refused", "Only JPEG, PNG, WEBP or GIF images can be attached.");
-  if (file.size > MAX_ATTACHMENT_BYTES) throw new ChatError("refused", "Keep images under 8 MB.");
+export async function uploadChatPhoto(client: SupabaseClient, file: File, purpose: "chat" | "avatar" = "chat"): Promise<{ key: string; kind: "image" | "pdf" }> {
+  const isPdf = file.type === "application/pdf" && purpose === "chat";
+  if (!isPdf && !ALLOWED_IMAGE_TYPES.has(file.type)) throw new ChatError("refused", purpose === "chat" ? "Only photos (JPEG, PNG, WEBP, GIF) and PDFs can be attached." : "Only JPEG, PNG, WEBP or GIF images can be used.");
+  if (file.size > MAX_ATTACHMENT_BYTES) throw new ChatError("refused", "Keep files under 8 MB.");
   const { data: session } = await client.auth.getSession();
   const token = session.session?.access_token;
   if (!token) throw new ChatError("no-access", "Sign in to share a photo.");
@@ -203,5 +205,5 @@ export async function uploadChatPhoto(client: SupabaseClient, file: File, purpos
     body: file,
   }).catch(() => null);
   if (!put || !put.ok) throw new ChatError("offline", "The upload did not go through. Try again.");
-  return { key: payload.key as string, kind: "image" };
+  return { key: payload.key as string, kind: isPdf ? "pdf" : "image" };
 }

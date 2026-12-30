@@ -5,6 +5,10 @@
 # working directory name when running `supabase init`.
 project_id = "iitmBS"
 
+# <img src> cannot send a JWT; keys are opaque UUIDs (same model as a public bucket).
+[functions.chat-media]
+verify_jwt = false
+
 [api]
 enabled = true
 # Port to use for the API URL.

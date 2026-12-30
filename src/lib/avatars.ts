@@ -7,9 +7,12 @@ export type BuiltinAvatar = (typeof BUILTIN_AVATARS)[number];
 export type AvatarKind = "initials" | "builtin" | "custom" | "photo" | "avatar3d";
 export type Avatar = { kind: AvatarKind; key: string | null; config?: Record<string, number | string> | null };
 
-/** Where uploaded profile photos live. The key is always avatar/<uuid>.<ext> (checked by the database). */
+/** Where uploaded profile photos live. The key is always avatar/<uuid>.<ext> (checked by the database).
+ * Served via chat-media so a private Filebase bucket still works on Free. */
 export function photoUrl(key: string): string | null {
-  return /^avatar\/[a-f0-9-]{36}\.(jpg|jpeg|png|webp|gif)$/.test(key) ? `https://s3.filebase.io/iitmbs/${key}` : null;
+  if (!/^avatar\/[a-f0-9-]{36}\.(jpg|jpeg|png|webp|gif)$/.test(key)) return null;
+  const base = process.env.NEXT_PUBLIC_SUPABASE_URL || "";
+  return base ? `${base}/functions/v1/chat-media/${key}` : `https://s3.filebase.io/iitmbs/${key}`;
 }
 
 const PALETTE = ["#c8352f", "#b5651d", "#9a7d0a", "#4f8a3d", "#1f7a6c", "#2e6fa8", "#5a56c9", "#9b3f9e", "#c23a72"];

@@ -3,9 +3,9 @@
 // the object ever passing through this function or any Anthropic/Vercel
 // server, and without the Filebase secret key ever reaching the browser.
 //
-// The object is uploaded with x-amz-acl: public-read (signed into the
-// presigned URL, so the client cannot omit or change it), so the image can
-// be shown to every reader of the chat room without a per-view signature.
+// Filebase does not support object-level ACLs — public vs private is a
+// bucket setting. On Free the bucket stays private; browsers load images
+// through the chat-media Edge Function (SigV4 GET proxy) instead.
 // The key is a bare random uuid (chat/<uuid>.<ext>) — never the uploader's
 // own account id, which chat already keeps hidden behind a chosen name.
 // Ownership is instead recorded here, in chat_upload_grants, and consumed
@@ -59,7 +59,7 @@ async function sha256Hex(data: string): Promise<string> {
 /** A SigV4 presigned PUT URL for one S3 object, valid for ttlSeconds. */
 async function presignPut(opts: {
   accessKey: string; secretKey: string; region: string; endpoint: string; bucket: string; key: string;
-  acl: string; ttlSeconds: number;
+  ttlSeconds: number;
 }): Promise<string> {
   const now = new Date();
   const amzDate = now.toISOString().replace(/[:-]|\.\d{3}/g, "");
@@ -67,7 +67,7 @@ async function presignPut(opts: {
   const host = new URL(opts.endpoint).host;
   const canonicalUri = `/${opts.bucket}/${opts.key.split("/").map(encodeURIComponent).join("/")}`;
   const credentialScope = `${dateStamp}/${opts.region}/s3/aws4_request`;
-  const signedHeaders = "host;x-amz-acl";
+  const signedHeaders = "host";
   const query = [
     ["X-Amz-Algorithm", "AWS4-HMAC-SHA256"],
     ["X-Amz-Credential", `${opts.accessKey}/${credentialScope}`],
@@ -76,7 +76,7 @@ async function presignPut(opts: {
     ["X-Amz-SignedHeaders", signedHeaders],
   ].sort((a, b) => a[0].localeCompare(b[0]));
   const canonicalQuery = query.map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`).join("&");
-  const canonicalHeaders = `host:${host}\nx-amz-acl:${opts.acl}\n`;
+  const canonicalHeaders = `host:${host}\n`;
   const canonicalRequest = ["PUT", canonicalUri, canonicalQuery, canonicalHeaders, signedHeaders, "UNSIGNED-PAYLOAD"].join("\n");
   const stringToSign = ["AWS4-HMAC-SHA256", amzDate, credentialScope, await sha256Hex(canonicalRequest)].join("\n");
   const kDate = await hmac(`AWS4${opts.secretKey}`, dateStamp);
@@ -137,7 +137,7 @@ Deno.serve(async (req) => {
   const objectKey = `${purpose === "avatar" ? "avatar" : "chat"}/${crypto.randomUUID()}.${ext}`;
   let url: string;
   try {
-    url = await presignPut({ accessKey, secretKey, region, endpoint, bucket, key: objectKey, acl: "public-read", ttlSeconds: URL_TTL_SECONDS });
+    url = await presignPut({ accessKey, secretKey, region, endpoint, bucket, key: objectKey, ttlSeconds: URL_TTL_SECONDS });
   } catch {
     return reply(500, { error: "Could not prepare the upload." });
   }
@@ -147,5 +147,5 @@ Deno.serve(async (req) => {
   const { error: grantError } = await admin.from("chat_upload_grants").insert({ key: objectKey, user_id: user.id });
   if (grantError) return reply(500, { error: "Could not prepare the upload." });
 
-  return reply(200, { url, key: objectKey, headers: { "x-amz-acl": "public-read" }, expiresIn: URL_TTL_SECONDS });
+  return reply(200, { url, key: objectKey, headers: {}, expiresIn: URL_TTL_SECONDS });
 });

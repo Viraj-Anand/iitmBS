@@ -2,12 +2,39 @@
 
 import Link from "next/link";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { ArrowLeft, ImagePlus, Lock, SendHorizontal, X } from "lucide-react";
+import { ArrowDown, ArrowLeft, ImagePlus, Lock, SendHorizontal, X } from "lucide-react";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
-import { chatApi, ChatError, chatLinks, EDIT_MINUTES, MAX_ATTACHMENT_BYTES, MAX_LENGTH, openRoom, REASONS, uploadChatPhoto, type ChatMe, type ChatMessage, type ChatRoom, type RoomState } from "@/lib/chat";
+import { chatApi, ChatError, chatLinks, chatMediaUrl, EDIT_MINUTES, MAX_ATTACHMENT_BYTES, MAX_LENGTH, openRoom, REASONS, uploadChatPhoto, type ChatMe, type ChatMessage, type ChatRoom, type RoomState } from "@/lib/chat";
 import { useCompanion } from "../companion-provider";
 import { AvatarIcon } from "../avatar";
 import { ModActions } from "./chat-moderate";
+
+/** Save a chat photo to the student's machine without leaving the page. */
+async function downloadChatPhoto(src: string) {
+  const name = src.split("/").pop()?.split("?")[0] || "chat-photo.jpg";
+  const downloadUrl = src.includes("?") ? `${src}&download=1` : `${src}?download=1`;
+  try {
+    const response = await fetch(downloadUrl);
+    if (!response.ok) throw new Error("fetch failed");
+    const blob = await response.blob();
+    const objectUrl = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = objectUrl;
+    link.download = name;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(objectUrl);
+  } catch {
+    const link = document.createElement("a");
+    link.href = downloadUrl;
+    link.download = name;
+    link.rel = "noopener";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+  }
+}
 
 const small = "min-h-10 rounded px-1 text-xs text-muted hover:text-ink hover:underline sm:min-h-8";
 const main = "min-h-10 rounded-full bg-accent px-4 text-sm text-on-accent disabled:opacity-50";
@@ -83,9 +110,11 @@ export function ChatRoomView({ room, me, recheck, userId, onRead }: {
   const [reply, setReply] = useState<ChatMessage | null>(null);
   const [edit, setEdit] = useState<{ id: number; body: string } | null>(null);
   const [reporting, setReporting] = useState<number | null>(null);
+  const [preview, setPreview] = useState<string | null>(null);
   const [note, setNote] = useState("");
   const [below, setBelow] = useState(false);
   const [now, setNow] = useState(() => Date.now());
+  const previewDialog = useRef<HTMLDialogElement>(null);
   const live = useRef<ReturnType<typeof openRoom> | null>(null);
   const log = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLTextAreaElement>(null);
@@ -110,6 +139,12 @@ export function ChatRoomView({ room, me, recheck, userId, onRead }: {
   }, [client, room.id, recheck]);
   // "Edit" goes away once the 15 minutes are over.
   useEffect(() => { const id = window.setInterval(() => setNow(Date.now()), 30_000); return () => window.clearInterval(id); }, []);
+  useEffect(() => {
+    const dialog = previewDialog.current;
+    if (!dialog) return;
+    if (preview && !dialog.open) dialog.showModal();
+    if (!preview && dialog.open) dialog.close();
+  }, [preview]);
 
   // The header and the message box float over the list, so it keeps room for both, whatever they hold.
   useLayoutEffect(() => {
@@ -211,9 +246,19 @@ export function ChatRoomView({ room, me, recheck, userId, onRead }: {
                     </form>
                   ) : <>
                     {message.attachment?.kind === "image" && (
-                      <a href={message.attachment.url} target="_blank" rel="noreferrer" className="mb-1 block">
-                        <img src={message.attachment.url} alt="Shared in chat" loading="lazy" className="max-h-64 max-w-full rounded-[14px] border border-line object-contain" />
-                      </a>
+                      <div className="relative mb-1 inline-block max-w-full">
+                        <button type="button" className="block max-w-full text-left" onClick={() => setPreview(chatMediaUrl(message.attachment!.url))} aria-label="Open photo">
+                          <img src={chatMediaUrl(message.attachment.url)} alt="Shared in chat" loading="lazy" className="max-h-64 max-w-full rounded-[14px] border border-line object-contain" />
+                        </button>
+                        <button
+                          type="button"
+                          aria-label="Save photo"
+                          className="absolute right-1.5 top-1.5 grid size-8 place-items-center rounded-full bg-black/55 text-white hover:bg-black/75"
+                          onClick={(event) => { event.stopPropagation(); void downloadChatPhoto(chatMediaUrl(message.attachment!.url)); }}
+                        >
+                          <ArrowDown aria-hidden="true" className="size-4" strokeWidth={2.5} />
+                        </button>
+                      </div>
                     )}
                     {message.body && <Body text={message.body} names={names} />}
                   </>}
@@ -259,6 +304,33 @@ export function ChatRoomView({ room, me, recheck, userId, onRead }: {
               setReply(null);
             })} />}
       </footer>
+
+      <dialog
+        ref={previewDialog}
+        aria-label="Shared photo"
+        className="fixed inset-0 z-50 m-0 flex h-dvh max-h-none w-screen max-w-none flex-col border-0 bg-transparent p-0 text-ink backdrop:bg-black/70"
+        onClose={() => setPreview(null)}
+        onClick={(event) => { if (event.target === event.currentTarget) setPreview(null); }}
+      >
+        {preview && (
+          <div className="flex min-h-0 flex-1 flex-col gap-3 p-3 sm:p-5" onClick={(event) => { if (event.target === event.currentTarget) setPreview(null); }}>
+            <div className="relative mx-auto flex min-h-0 max-w-full flex-1 items-center justify-center">
+              <img src={preview} alt="Shared in chat" className="max-h-[min(85dvh,900px)] max-w-full object-contain" />
+              <button
+                type="button"
+                aria-label="Save photo"
+                className="absolute right-1.5 top-1.5 grid size-10 place-items-center rounded-full bg-black/55 text-white hover:bg-black/75 sm:right-2 sm:top-2"
+                onClick={() => void downloadChatPhoto(preview)}
+              >
+                <ArrowDown aria-hidden="true" className="size-5" strokeWidth={2.5} />
+              </button>
+              <button type="button" aria-label="Close photo" className="absolute left-1.5 top-1.5 grid size-10 place-items-center rounded-full bg-black/55 text-white hover:bg-black/75 sm:left-2 sm:top-2" onClick={() => setPreview(null)}>
+                <X aria-hidden="true" className="size-4" />
+              </button>
+            </div>
+          </div>
+        )}
+      </dialog>
     </section>
   );
 }
@@ -305,6 +377,23 @@ function Composer({ room, userId, client, boxRef, reply, names, onReply, onSend 
     setPhotoError("");
     setPhotoPreview((old) => { if (old) URL.revokeObjectURL(old); return file ? URL.createObjectURL(file) : null; });
     setPhoto(file);
+  }
+  /** Attach a photo from the file picker or a paste; returns false when rejected. */
+  function takePhoto(file: File | null) {
+    if (!file) return false;
+    if (!["image/jpeg", "image/png", "image/webp", "image/gif"].includes(file.type)) {
+      setPhotoError("Only JPEG, PNG, WEBP or GIF images can be attached.");
+      return false;
+    }
+    if (file.size > MAX_ATTACHMENT_BYTES) {
+      setPhotoError("Keep images under 8 MB.");
+      return false;
+    }
+    const named = file.name && file.name !== "image.png" && file.name !== "image.jpg"
+      ? file
+      : new File([file], `pasted.${file.type.split("/")[1] === "jpeg" ? "jpg" : file.type.split("/")[1] || "png"}`, { type: file.type });
+    pickPhoto(named);
+    return true;
   }
   const [caret, setCaret] = useState(0);
   const [pick, setPick] = useState(0);
@@ -387,16 +476,28 @@ function Composer({ room, userId, client, boxRef, reply, names, onReply, onSend 
         <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp,image/gif" className="sr-only" disabled={busy}
           onChange={(event) => {
             const file = event.target.files?.[0] || null;
-            if (file && file.size > MAX_ATTACHMENT_BYTES) { setPhotoError("Keep images under 8 MB."); event.target.value = ""; return; }
-            pickPhoto(file);
+            if (!takePhoto(file) && file) event.target.value = "";
           }} />
         <button type="button" aria-label="Attach a photo" disabled={busy} onClick={() => fileRef.current?.click()}
           className="grid size-11 shrink-0 place-items-center rounded-full text-muted hover:bg-hover hover:text-accent disabled:opacity-50">
           <ImagePlus aria-hidden="true" className="size-5" />
         </button>
-        <textarea ref={boxRef} rows={1} value={body} maxLength={MAX_LENGTH} readOnly={busy} aria-label={`Message to ${room.name}`} aria-describedby="chat-rules" placeholder="Write a message, or @ to mention someone"
+        <textarea ref={boxRef} rows={1} value={body} maxLength={MAX_LENGTH} readOnly={busy} aria-label={`Message to ${room.name}`} aria-describedby="chat-rules" placeholder="Write a message, paste a photo, or @ to mention someone"
           onChange={(event) => { change(event.target.value); setCaret(event.target.selectionStart); }}
           onClick={(event) => setCaret(event.currentTarget.selectionStart)}
+          onPaste={(event) => {
+            if (busy) return;
+            const items = event.clipboardData?.items;
+            if (!items) return;
+            for (const item of items) {
+              if (item.kind !== "file" || !item.type.startsWith("image/")) continue;
+              const file = item.getAsFile();
+              if (!file) continue;
+              event.preventDefault();
+              takePhoto(file);
+              return;
+            }
+          }}
           onKeyUp={(event) => { if (!["ArrowUp", "ArrowDown", "Enter", "Tab", "Escape"].includes(event.key)) setCaret(event.currentTarget.selectionStart); }}
           onKeyDown={(event) => {
             if (menuOpen) {
@@ -405,8 +506,8 @@ function Composer({ room, userId, client, boxRef, reply, names, onReply, onSend 
               if (event.key === "Enter" || event.key === "Tab") { event.preventDefault(); pickMention(matches[pick]); return; }
               if (event.key === "Escape") { event.preventDefault(); setClosedAt(mention?.start ?? null); return; }
             }
-            // Enter sends with a real keyboard; on a phone it starts a new line.
-            if (event.key !== "Enter" || event.shiftKey || event.nativeEvent.isComposing || window.matchMedia("(pointer: coarse)").matches) return;
+            // Enter sends; Shift+Enter starts a new line.
+            if (event.key !== "Enter" || event.shiftKey || event.nativeEvent.isComposing) return;
             event.preventDefault();
             void send();
           }}
@@ -414,7 +515,7 @@ function Composer({ room, userId, client, boxRef, reply, names, onReply, onSend 
         <button aria-label="Send" disabled={busy || (!body.trim() && !photo)} className="chat-send grid size-11 shrink-0 place-items-center text-on-accent disabled:opacity-60">{sent > 0 && <span key={sent} aria-hidden="true" className="chat-ripple" />}<SendHorizontal aria-hidden="true" className="size-5" /></button>
       </div>
       <p id="chat-rules" className="mt-2 text-xs leading-5 text-muted">
-        Be kind. No answers to live exams or graded assignments, no selling, no personal details.
+        Enter to send · Shift+Enter for a new line. Be kind. No answers to live exams or graded assignments, no selling, no personal details.
         {body.length > MAX_LENGTH - 200 && <span className="mono ml-2">{body.length} / {MAX_LENGTH}</span>}
       </p>
     </form>

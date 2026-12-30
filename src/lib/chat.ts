@@ -164,6 +164,21 @@ export function chatLinks(body: string): { text: string; href?: string }[] {
 const ALLOWED_IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/gif"]);
 export const MAX_ATTACHMENT_BYTES = 8 * 1024 * 1024;
 
+const FILEBASE_OBJECT = /^https:\/\/s3\.filebase\.io\/iitmbs\/((?:chat|avatar)\/[a-f0-9-]{36}\.(?:jpg|jpeg|png|webp|gif))$/i;
+
+/** Rewrite stored Filebase URLs through the chat-media proxy (private Free bucket). */
+export function chatMediaUrl(url: string): string {
+  if (!config.supabaseUrl) return url;
+  const match = url.match(FILEBASE_OBJECT);
+  return match ? `${config.supabaseUrl}/functions/v1/chat-media/${match[1]}` : url;
+}
+
+/** Public URL for a chat/avatar object key via the media proxy. */
+export function chatObjectUrl(key: string): string | null {
+  if (!config.supabaseUrl || !/^(chat|avatar)\/[a-f0-9-]{36}\.(jpg|jpeg|png|webp|gif)$/i.test(key)) return null;
+  return `${config.supabaseUrl}/functions/v1/chat-media/${key}`;
+}
+
 /** Uploads one chat photo straight to Filebase and returns the key chat_send needs.
  * Throws a ChatError("refused", ...) with a message fit to show the student. */
 export async function uploadChatPhoto(client: SupabaseClient, file: File, purpose: "chat" | "avatar" = "chat"): Promise<{ key: string; kind: "image" }> {
@@ -184,7 +199,7 @@ export async function uploadChatPhoto(client: SupabaseClient, file: File, purpos
 
   const put = await fetch(payload.url, {
     method: "PUT",
-    headers: { "x-amz-acl": "public-read", "Content-Type": file.type },
+    headers: { "Content-Type": file.type },
     body: file,
   }).catch(() => null);
   if (!put || !put.ok) throw new ChatError("offline", "The upload did not go through. Try again.");

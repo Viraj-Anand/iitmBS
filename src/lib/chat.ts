@@ -45,6 +45,7 @@ export const chatApi = (client: SupabaseClient) => ({
   modUnmute: (mute: string) => call<void>(client, "chat_mod_unmute", { p_mute: mute }),
   modLock: (room: string, locked: boolean) => call<void>(client, "chat_mod_lock", { p_room: room, p_locked: locked }),
   modResetName: (id: number) => call<void>(client, "chat_mod_reset_name", { p_id: id }),
+  modRevealId: (id: number) => call<string>(client, "chat_mod_reveal_id", { p_id: id }),
   modRename: (id: number, name: string) => call<string>(client, "chat_mod_rename", { p_id: id, p_name: name }),
   modQueue: () => call<ChatQueue>(client, "chat_mod_queue"),
 });

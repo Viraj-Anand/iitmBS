@@ -15,6 +15,7 @@ export function ModActions({ api, message, staff, run, onDone, open }: {
     if (question && !window.confirm(question)) return;
     void run(task, done).then((ok) => { if (ok) onDone(); });
   };
+  const [revealed, setRevealed] = useState("");
   const hidden = message.status === "held" || message.status === "hidden", gone = message.status === "deleted";
   const buttons = (
     <div className="mt-2 flex flex-wrap gap-2">
@@ -32,14 +33,28 @@ export function ModActions({ api, message, staff, run, onDone, open }: {
           const name = typed.trim();
           act(() => (name ? api.modRename(message.id, name) : api.modResetName(message.id)), name ? "Name changed." : "Name replaced.");
         }}>Replace name</button>
+        <button type="button" className={button} onClick={async () => {
+          if (!window.confirm("Show this student's ID so the report can be taken further? This look-up is logged. Use it only for the report and do not share it publicly.")) return;
+          let id = "";
+          const ok = await run(async () => { id = String(await api.modRevealId(message.id)); }, "Student ID shown below.");
+          if (ok && id) setRevealed(id);
+        }}>Show student ID</button>
       </>}
+      {revealed && (
+        <p role="status" className="flex w-full flex-wrap items-center gap-2 rounded-xl border border-line bg-canvas px-3 py-2 text-sm">
+          <span className="text-xs text-muted">Student ID</span>
+          <span className="mono select-all [overflow-wrap:anywhere]">{revealed}</span>
+          <button type="button" className={button} onClick={() => { void navigator.clipboard?.writeText(revealed); }}>Copy</button>
+          <button type="button" className={button} onClick={() => setRevealed("")}>Hide</button>
+        </p>
+      )}
     </div>
   );
   if (open) return buttons;
   return <details className="text-xs open:w-full"><summary className="inline-flex min-h-10 cursor-pointer items-center px-1 text-muted hover:text-ink sm:min-h-8">Moderate</summary>{buttons}</details>;
 }
 
-const ACTIONS: Record<string, string> = { hide: "hid a message", restore: "kept a message", delete: "deleted a message", resolve: "closed reports", mute: "muted", unmute: "unmuted", lock: "locked", unlock: "unlocked", "reset name": "replaced a name" };
+const ACTIONS: Record<string, string> = { hide: "hid a message", restore: "kept a message", delete: "deleted a message", resolve: "closed reports", mute: "muted", unmute: "unmuted", lock: "locked", unlock: "unlocked", "reset name": "replaced a name", rename: "renamed a student", "reveal id": "looked up a student ID" };
 
 /** Anything but a queue is an error here, so that it cannot take the rest of the moderation page down. */
 async function readQueue(api: ChatApi) {

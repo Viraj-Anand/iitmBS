@@ -159,6 +159,15 @@ select t.ok(chat_fetch('general')::text not like '%buy my notes%', 'three report
 select t.login(3); select t.ok(chat_fetch('general') #>> '{messages,-1,status}' = 'held', 'author sees it held');
 select t.fails(format('select chat_edit(%s, ''ok'')', :s), 'cannot be edited');
 
+-- a moderator can see the student ID behind a reported message (0038_chat_reveal_id.sql)
+select t.login(20); select chat_mod_reveal_id(:s) as rid \gset
+select t.ok(:'rid' = 'c@study.iitm.ac.in', 'moderator sees the ID of a reported message');
+select t.login(3); select t.send('general', 'a quiet unreported message') as q \gset
+select t.login(20); select t.fails(format('select chat_mod_reveal_id(%s)', :q), 'open report');
+select t.login(1); select t.fails(format('select chat_mod_reveal_id(%s)', :s), 'moderators only');
+select t.login(20);
+select t.ok(chat_mod_queue()::text like '%reveal id%', 'the look-up is logged');
+
 -- students cannot moderate
 select t.login(1);
 select t.fails(q, 'moderators only') from unnest(array['select chat_mod_queue()', format('select chat_mod_message(%s, ''hide'')', :s), format('select chat_mod_mute(%s, 1)', :s),

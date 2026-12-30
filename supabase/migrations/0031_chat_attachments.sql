@@ -16,7 +16,7 @@
 -- chat_upload_grants, written by the Edge Function (service role) and
 -- consumed once by chat_send below.
 
-create table public.chat_upload_grants (
+create table if not exists public.chat_upload_grants (
   key text primary key,
   user_id uuid not null references public.profiles(id) on delete cascade,
   created_at timestamptz not null default now()
@@ -46,6 +46,7 @@ alter table public.chat_messages add constraint chat_messages_body
 -- Keep this prefix in step with FILEBASE_BUCKET and the key layout
 -- chat-upload-url writes (chat/<uuid>.<ext>). A hardcoded bucket name here
 -- is intentional: it stops a message from pointing at an arbitrary URL.
+alter table public.chat_messages drop constraint if exists chat_messages_attachment_url;
 alter table public.chat_messages
   add constraint chat_messages_attachment_url check (
     attachment_url is null or (

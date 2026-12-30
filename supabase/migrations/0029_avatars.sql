@@ -20,9 +20,11 @@ returns boolean language sql immutable as $$
   end
 $$;
 
+alter table public.profiles drop constraint if exists profiles_avatar_valid;
 alter table public.profiles
   add constraint profiles_avatar_valid check (public.valid_avatar(avatar_kind, avatar_key)) not valid;
 
+alter table public.profiles drop constraint if exists profiles_avatar_color;
 alter table public.profiles
   add constraint profiles_avatar_color check (avatar_color is null or avatar_color ~ '^[a-z]+$') not valid;
 

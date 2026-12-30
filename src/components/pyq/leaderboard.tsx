@@ -59,16 +59,7 @@ export function PyqLeaderboard({ code, user }: { code: string; user: User | null
       </button>
       {open && (
         <div className="mt-3 rounded-2xl border border-line bg-surface p-4">
-          {needsName ? (
-            <div className="max-w-sm">
-              <p className="text-sm">Leaderboard pe dikhane ke liye ek naam chuno (ye sirf yahan dikhega, tumhara sign-in naam nahi).</p>
-              <div className="mt-2 flex gap-2">
-                <input value={name} onChange={(e) => setName(e.target.value)} maxLength={40} placeholder="e.g. Vivek K" className="min-w-0 flex-1 rounded-full border border-line bg-canvas px-3 py-1.5 text-sm" />
-                <button type="button" disabled={saving || !name.trim()} onClick={() => void saveName()} className="shrink-0 rounded-full bg-accent px-4 py-1.5 text-sm text-on-accent disabled:opacity-50">Save</button>
-              </div>
-              {err && <p className="mt-1 text-xs text-red-600">{err}</p>}
-            </div>
-          ) : loading || !rows ? (
+          {loading || !rows ? (
             <p className="text-sm text-muted">Loading…</p>
           ) : rows.length === 0 ? (
             <p className="text-sm text-muted">Abhi koi leaderboard pe nahi hai — pehle tum bano!</p>
@@ -85,6 +76,16 @@ export function PyqLeaderboard({ code, user }: { code: string; user: User | null
                 </li>
               ))}
             </ol>
+          )}
+          {needsName && (
+            <div className="mt-3 max-w-sm border-t border-line pt-3">
+              <p className="text-sm">Abhi tum &quot;Student&quot; + ek code ke naam se dikh rahe ho. Apna naam chahiye? Ek naam chuno (ye sirf yahan dikhega, tumhara sign-in naam nahi).</p>
+              <div className="mt-2 flex gap-2">
+                <input value={name} onChange={(e) => setName(e.target.value)} maxLength={40} placeholder="e.g. Vivek K" className="min-w-0 flex-1 rounded-full border border-line bg-canvas px-3 py-1.5 text-sm" />
+                <button type="button" disabled={saving || !name.trim()} onClick={() => void saveName()} className="shrink-0 rounded-full bg-accent px-4 py-1.5 text-sm text-on-accent disabled:opacity-50">Save</button>
+              </div>
+              {err && <p className="mt-1 text-xs text-red-600">{err}</p>}
+            </div>
           )}
           {!user && <p className="mt-2 text-sm text-muted">Apna naam jodne ke liye sign in karo.</p>}
         </div>

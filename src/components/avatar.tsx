@@ -1,4 +1,4 @@
-import { colorFor, initialsOf, photoUrl, type Avatar as AvatarValue } from "@/lib/avatars";
+import { colorFor, initialsOf, avatar3dSrc, photoUrl, type Avatar as AvatarValue } from "@/lib/avatars";
 import { HumanAvatar } from "./human-avatar";
 
 /** The icon shown for each built-in avatar: a simple, friendly glyph that reads well small. */
@@ -21,6 +21,10 @@ const GLYPH: Record<string, string> = {
 export function AvatarIcon({ avatar, name, size = 32, className = "" }: { avatar?: { kind: string; key: string | null; config?: unknown } | AvatarValue | null; name: string; size?: number; className?: string }) {
   const config = avatar && "config" in avatar ? avatar.config : null;
   if (avatar?.kind === "custom" && config) return <HumanAvatar config={config} size={size} className={className} />;
+  if (avatar?.kind === "avatar3d" && avatar.key && avatar3dSrc(avatar.key)) {
+    // eslint-disable-next-line @next/next/no-img-element
+    return <img src={avatar3dSrc(avatar.key)!} alt="" width={size} height={size} loading="lazy" className={`shrink-0 rounded-full bg-[#2a2733] object-cover ${className}`} style={{ width: size, height: size }} aria-hidden="true" />;
+  }
   if (avatar?.kind === "photo" && avatar.key && photoUrl(avatar.key)) {
     // eslint-disable-next-line @next/next/no-img-element
     return <img src={photoUrl(avatar.key)!} alt="" width={size} height={size} loading="lazy" className={`shrink-0 rounded-full object-cover ${className}`} style={{ width: size, height: size }} aria-hidden="true" />;

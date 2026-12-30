@@ -78,7 +78,7 @@ export function PyqLeaderboard({ code, user }: { code: string; user: User | null
                 <li key={r.name + i} className="flex items-center justify-between gap-3 rounded-xl px-3 py-1.5 odd:bg-hover/50">
                   <span className="flex min-w-0 items-center gap-2">
                     <span className="w-5 shrink-0 text-right text-muted">{i + 1}.</span>
-                    <AvatarIcon avatar={r.avatar_kind ? { kind: r.avatar_kind as "builtin" | "initials" | "custom" | "photo", key: r.avatar_key ?? null, config: r.avatar_config ?? null } : null} name={r.name} size={24} />
+                    <AvatarIcon avatar={r.avatar_kind ? { kind: r.avatar_kind as "builtin" | "initials" | "custom" | "photo" | "avatar3d", key: r.avatar_key ?? null, config: r.avatar_config ?? null } : null} name={r.name} size={24} />
                     <span className="truncate font-medium">{r.name}</span>
                   </span>
                   <span className="shrink-0 text-muted">{Number(r.solved)} solved · {Number(r.accuracy)}%</span>

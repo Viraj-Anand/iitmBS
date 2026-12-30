@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { AvatarIcon } from "./avatar";
 import { HumanAvatar } from "./human-avatar";
-import type { Avatar } from "@/lib/avatars";
+import { PORTRAIT_COUNT, portraitKeys, type Avatar } from "@/lib/avatars";
 import { ChatError, MAX_ATTACHMENT_BYTES, uploadChatPhoto } from "@/lib/chat";
 import {
   BG_COLORS, EYE_COLORS, HAIR_COLORS, OPTIONS, OUTFIT_COLORS, PRESETS, SKINS, randomHuman, readHuman, type HumanConfig,
@@ -95,9 +95,40 @@ function AvatarEditor({ initial, onSave, onClose, saving, error }: { initial: Hu
   );
 }
 
+/** The pop-up of 3D portraits. */
+function Avatar3dDialog({ current, onPick, onClose, saving, error }: { current: string | null; onPick: (key: string) => void; onClose: () => void; saving: boolean; error: string }) {
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape" && !saving) onClose(); };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [onClose, saving]);
+  return (
+    <div className="fixed inset-0 z-50 grid place-items-center bg-black/50 p-3" onMouseDown={(event) => { if (event.target === event.currentTarget && !saving) onClose(); }}>
+      <div role="dialog" aria-modal="true" aria-labelledby="av3d-title" className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl">
+        <div className="flex items-center justify-between border-b border-line px-5 py-3">
+          <h2 id="av3d-title" className="text-xl">Choose a 3D avatar</h2>
+          <button type="button" onClick={onClose} disabled={saving} aria-label="Close" className="grid size-9 place-items-center rounded-full hover:bg-hover">×</button>
+        </div>
+        <div className="overflow-y-auto p-5">
+          <div role="radiogroup" aria-label="3D avatars" className="grid grid-cols-3 gap-3 sm:grid-cols-5">
+            {portraitKeys().map((key, i) => (
+              <button key={key} type="button" role="radio" aria-checked={current === key} aria-label={`Avatar ${i + 1}`} disabled={saving} onClick={() => onPick(key)}
+                className={`grid place-items-center rounded-full p-1 hover:bg-hover ${current === key ? "ring-2 ring-accent" : ""}`}>
+                <AvatarIcon avatar={{ kind: "avatar3d", key }} name={key} size={84} />
+              </button>
+            ))}
+          </div>
+          {error && <p role="alert" className="mt-3 text-sm text-amber-500">{error}</p>}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /** The account page's avatar card: pick a ready-made face, design your own, upload a photo, or use initials. */
 export function AvatarPicker({ client, name, avatar, onChange }: { client: SupabaseClient | null; name: string; avatar: Avatar | null; onChange: (avatar: Avatar) => void }) {
   const [editing, setEditing] = useState(false);
+  const [picking3d, setPicking3d] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [editorError, setEditorError] = useState("");
@@ -118,6 +149,16 @@ export function AvatarPicker({ client, name, avatar, onChange }: { client: Supab
     if (!preset) return;
     setError("");
     await saveCustom(preset.config);
+  }
+
+  async function use3d(key: string) {
+    if (!client) return;
+    setBusy(true); setEditorError("");
+    const { error: failure } = await client.rpc("set_avatar", { p_kind: "avatar3d", p_key: key });
+    setBusy(false);
+    if (failure) { setEditorError(failure.message); return; }
+    onChange({ kind: "avatar3d", key, config: null });
+    setPicking3d(false);
   }
 
   async function useInitials() {
@@ -154,8 +195,9 @@ export function AvatarPicker({ client, name, avatar, onChange }: { client: Supab
         <AvatarIcon avatar={avatar} name={name} size={96} />
         <div className="grid min-w-0 gap-3">
           <div className="flex flex-wrap items-end gap-3">
+            {PORTRAIT_COUNT > 0 && <button type="button" className="rounded-full bg-accent px-4 py-2 text-sm text-on-accent disabled:opacity-60" disabled={busy || !client} onClick={() => { setEditorError(""); setPicking3d(true); }}>Choose a 3D avatar</button>}
             <label className="grid gap-1 text-sm">
-              <span className="text-muted">Pick a ready-made face</span>
+              <span className="text-muted">Or a cartoon face</span>
               <select value="" disabled={busy} onChange={(event) => void usePreset(event.target.value)} className="min-w-44 rounded-lg border border-line bg-canvas px-2 py-2 text-sm">
                 <option value="" disabled>Choose a look…</option>
                 {PRESETS.map((preset, index) => <option key={preset.name} value={index}>{preset.name}</option>)}
@@ -172,6 +214,7 @@ export function AvatarPicker({ client, name, avatar, onChange }: { client: Supab
       </div>
       {error && <p role="alert" className="mt-3 text-sm text-amber-500">{error}</p>}
       <p className="mt-3 text-xs text-muted">Shown on the PYQ leaderboard, in student chat, and here. A moderator can reset an avatar that breaks the chat rules.</p>
+      {picking3d && <Avatar3dDialog current={avatar?.kind === "avatar3d" ? avatar.key : null} onPick={(key) => void use3d(key)} onClose={() => setPicking3d(false)} saving={busy} error={editorError} />}
       {editing && <AvatarEditor initial={current ?? PRESETS[0].config} onSave={(config) => void saveCustom(config)} onClose={() => setEditing(false)} saving={busy} error={editorError} />}
     </div>
   );

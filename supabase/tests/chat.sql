@@ -254,6 +254,10 @@ select set_avatar_photo('avatar/dddddddd-dddd-dddd-dddd-dddddddddddd.jpg');
 select t.ok((select avatar_kind || avatar_key from profiles where id = t.uid(1)) = 'photoavatar/dddddddd-dddd-dddd-dddd-dddddddddddd.jpg', 'a photo avatar is saved');
 select t.fails($$select moderate_reset_avatar(t.uid(1))$$, 'Moderators only');
 
+select set_avatar('avatar3d', 'portrait-07');
+select t.ok((select avatar_kind from profiles where id = t.uid(1)) = 'avatar3d', '3d avatar saved');
+select t.fails($$select set_avatar('avatar3d', '../../x')$$, 'not a known avatar');
+
 -- retention
 reset role;
 update chat_messages set created_at = now() - interval '7 months' where body = 'one';

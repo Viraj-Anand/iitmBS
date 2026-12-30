@@ -1,8 +1,10 @@
 /** The built-in avatar set: a small illustrated choice, or plain initials.
  * Keep this list in step with supabase/migrations/0029_avatars.sql. */
+import portraits from "./portraits.json";
+
 export const BUILTIN_AVATARS = ["fox", "owl", "cat", "panda", "robot", "rocket", "compass", "leaf", "star", "bolt", "book", "sprout"] as const;
 export type BuiltinAvatar = (typeof BUILTIN_AVATARS)[number];
-export type AvatarKind = "initials" | "builtin" | "custom" | "photo";
+export type AvatarKind = "initials" | "builtin" | "custom" | "photo" | "avatar3d";
 export type Avatar = { kind: AvatarKind; key: string | null; config?: Record<string, number | string> | null };
 
 /** Where uploaded profile photos live. The key is always avatar/<uuid>.<ext> (checked by the database). */
@@ -22,4 +24,12 @@ export function colorFor(seed: string): string {
 export function initialsOf(name: string): string {
   const words = name.trim().split(/\s+/).filter(Boolean);
   return (words[0]?.[0] || "?").toUpperCase() + (words.length > 1 ? (words[words.length - 1][0] || "").toUpperCase() : "");
+}
+
+/** How many 3D portraits are installed (see scripts/avatars/build-portraits.mjs). */
+export const PORTRAIT_COUNT: number = portraits.count;
+export const portraitKeys = () => Array.from({ length: PORTRAIT_COUNT }, (_, i) => `portrait-${String(i + 1).padStart(2, "0")}`);
+
+export function avatar3dSrc(key: string): string | null {
+  return /^portrait-\d{2}$/.test(key) ? `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/avatars3d/${key}.webp` : null;
 }

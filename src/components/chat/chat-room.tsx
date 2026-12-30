@@ -319,7 +319,7 @@ export function ChatRoomView({ room, me, recheck, userId, onRead }: {
       <dialog
         ref={previewDialog}
         aria-label="Shared photo"
-        className="fixed inset-0 z-50 m-0 flex h-dvh max-h-none w-screen max-w-none flex-col border-0 bg-transparent p-0 text-ink backdrop:bg-black/70"
+        className="fixed inset-0 z-50 m-0 hidden h-dvh max-h-none w-screen max-w-none flex-col border-0 open:flex bg-transparent p-0 text-ink backdrop:bg-black/70"
         onClose={() => setPreview(null)}
         onClick={(event) => { if (event.target === event.currentTarget) setPreview(null); }}
       >

@@ -6,6 +6,7 @@ import { TermSource } from "./page-heading";
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { SyncIndicator } from "./sync-indicator";
 import { coursesByCode } from "@/lib/grading";
+import { MessageCircle } from "lucide-react";
 import { decodeText } from "@/lib/utils";
 import { useCompanion } from "./companion-provider";
 import { assessmentLabel, assessmentToday, nextAssessment, type Assessment, type TermDates } from "@/lib/assessments";
@@ -45,6 +46,7 @@ export function MyTerm({
   termCourses,
   lectureKeys,
   catalog,
+  chatRooms,
   onMarks,
 }: {
   summaries: CourseSummary[];
@@ -54,6 +56,7 @@ export function MyTerm({
   termCourses: Record<string, TermCourse>;
   lectureKeys: Record<string, string[]>;
   catalog: { id: string; codes: string[] }[];
+  chatRooms: Record<string, string>;
   onMarks: (code: string) => void;
 }) {
   const {
@@ -145,6 +148,11 @@ export function MyTerm({
                       <Link href={course ? `/courses/${course.stem}` : "/courses"} className="font-medium text-ink hover:text-accent">{course ? decodeText(course.title) : info?.name || code}</Link>
                     </div>
                     <div className="flex shrink-0 items-center gap-1">
+                      {chatRooms[code] && (
+                        <Link href={`/chat/?room=${chatRooms[code]}`} title={`Chat about ${code}`} aria-label={`Chat about ${code}`} className="grid size-7 place-items-center rounded-full text-muted hover:bg-hover hover:text-accent">
+                          <MessageCircle className="size-4" aria-hidden />
+                        </Link>
+                      )}
                       <button type="button" className="rounded-full px-2 py-0.5 text-xs text-muted hover:bg-hover hover:text-ink" onClick={() => setEnrollments(enrollments.filter((c) => c !== code))} aria-label={`Remove ${code}`}>Remove</button>
                       {course && <SeekLink href={course.seek} code={code} />}
                     </div>

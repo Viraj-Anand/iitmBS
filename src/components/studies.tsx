@@ -58,7 +58,7 @@ export function Studies({ data }: { data: StudiesData }) {
       </nav>
       {tab.path === "/tools/my-term" && (
         <MyTerm summaries={data.summaries} dates={data.dates} assessments={data.assessments} termCourses={data.termCourses} grading={data.grading}
-          lectureKeys={data.lectureKeys} catalog={data.catalog} onMarks={(code) => open("/tools/calculator", `#${code.toLowerCase()}`)} />
+          lectureKeys={data.lectureKeys} catalog={data.catalog} chatRooms={data.chatRooms} onMarks={(code) => open("/tools/calculator", `#${code.toLowerCase()}`)} />
       )}
       {tab.path === "/tools/calculator" && (
         <Grades file={data.grading} docs={data.gradingDocs} rules={data.rules} courses={planCourses} onPlan={() => open("/tools/planner")} />

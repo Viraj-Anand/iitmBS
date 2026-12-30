@@ -50,21 +50,28 @@ export function hasResponse(question: PyqQuestion, response: ResponseValue | und
   return response.optionIds.length > 0;
 }
 
-export type Grade = { keyed: boolean; earned: number; max: number; correct: boolean };
+/** `partial`: some of the right options were chosen and no wrong one. */
+export type Grade = { keyed: boolean; earned: number; max: number; correct: boolean; partial: boolean };
+
+/** Marks to two decimals, so that thirds do not show as 0.6666666. */
+export const roundMarks = (marks: number) => Math.round(marks * 100) / 100;
 
 export function gradeQuestion(question: PyqQuestion, response: ResponseValue | undefined): Grade {
   const max = question.marks;
   const answer = question.answer;
-  if (!answer) return { keyed: false, earned: 0, max, correct: false };
+  if (!answer) return { keyed: false, earned: 0, max, correct: false, partial: false };
   if (question.type === "nat" && answer.value) {
     const correct = (takesText(question) ? textEqual : natEqual)(response?.nat || "", answer.value, answer.tolerance || 0);
-    return { keyed: true, earned: correct ? max : 0, max, correct };
+    return { keyed: true, earned: correct ? max : 0, max, correct, partial: false };
   }
   const expected = new Set(answer.optionIds || []);
-  if (!expected.size) return { keyed: false, earned: 0, max, correct: false };
+  if (!expected.size) return { keyed: false, earned: 0, max, correct: false, partial: false };
   const given = new Set(response?.optionIds || []);
-  const correct = expected.size === given.size && [...expected].every((id) => given.has(id));
-  return { keyed: true, earned: correct ? max : 0, max, correct };
+  // As in the IITM exams: a wrong option makes it zero, otherwise the marks follow the share of right options chosen.
+  const clean = given.size > 0 && [...given].every((id) => expected.has(id));
+  const correct = clean && given.size === expected.size;
+  const partial = clean && !correct && question.type === "msq";
+  return { keyed: true, earned: correct ? max : partial ? roundMarks(max * given.size / expected.size) : 0, max, correct, partial };
 }
 
 export function nextStatus(current: ResponseValue["status"], answered: boolean, mark?: boolean): ResponseValue["status"] {

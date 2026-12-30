@@ -18,7 +18,7 @@ const KEYS: Key[][] = [
 ];
 
 /** A scientific calculator that floats over the page. Type on the keyboard or press the keys. */
-export function SciCalculator({ className = "bottom-4 left-4" }: { className?: string }) {
+export function SciCalculator({ className = "bottom-4 left-4", panelClassName = `${className} max-h-[calc(100dvh-2rem)]` }: { className?: string; /** Where the open calculator sits, with a max-h that keeps it on the screen. */ panelClassName?: string }) {
   const [open, setOpen] = useState(false);
   const [text, setText] = useState("");
   const [result, setResult] = useState("");
@@ -59,14 +59,14 @@ export function SciCalculator({ className = "bottom-4 left-4" }: { className?: s
   if (!open) {
     return (
       <button type="button" onClick={() => setOpen(true)} aria-label="Open the scientific calculator" title="Scientific calculator" className={`fixed z-40 inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-surface px-3.5 text-sm text-ink shadow-lg hover:bg-hover print:hidden ${className}`}>
-        <Calculator className="size-4 text-accent" aria-hidden /> Calculator
+        <Calculator className="size-4 text-accent" aria-hidden /><span className="max-sm:hidden">Calculator</span>
       </button>
     );
   }
   return (
     <div role="dialog" aria-label="Scientific calculator" onKeyDown={(event) => { event.stopPropagation(); if (event.key === "Escape") setOpen(false); }}
-      className={`fixed z-[60] w-[min(20rem,calc(100vw-1.5rem))] rounded-2xl border border-line bg-surface p-3 text-ink shadow-2xl print:hidden ${className}`}>
-      <div className="mb-2 flex items-center justify-between gap-2">
+      className={`fixed z-[60] w-[min(20rem,calc(100vw-1.5rem))] overflow-y-auto overscroll-contain rounded-2xl border border-line bg-surface px-3 pb-3 text-ink shadow-2xl print:hidden ${panelClassName}`}>
+      <div className="sticky top-0 z-10 -mx-3 flex items-center justify-between gap-2 bg-surface px-3 py-2">
         <p className="flex items-center gap-1.5 text-sm font-medium"><Calculator className="size-4 text-accent" aria-hidden /> Calculator</p>
         <div className="flex items-center gap-1.5">
           <button type="button" aria-pressed={degrees} onClick={() => setDegrees(!degrees)} className="min-h-8 rounded-full border border-line px-2.5 text-xs hover:bg-hover" title="Angles for sin, cos and tan">{degrees ? "DEG" : "RAD"}</button>
@@ -79,11 +79,11 @@ export function SciCalculator({ className = "bottom-4 left-4" }: { className?: s
           onKeyDown={(event) => { if (event.key === "Enter") { event.preventDefault(); equals(); } }}
           inputMode="none" autoComplete="off" spellCheck={false} aria-label="Expression" placeholder="0"
           className="mono w-full border-0 bg-transparent p-0 text-right text-lg text-ink outline-none focus-visible:outline-none" style={{ boxShadow: "none" }} />
-        <p aria-live="polite" className={`mono min-h-7 truncate text-2xl ${error ? "text-base text-[var(--amber)]" : "text-heading"}`}>{result || " "}</p>
+        <p aria-live="polite" className={`mono min-h-7 truncate ${result.length > 13 ? "text-lg" : "text-2xl"} ${error ? "text-base text-[var(--amber)]" : "text-heading"}`}>{result || " "}</p>
       </div>
       <div className="mt-2 grid grid-cols-5 gap-1.5 text-sm" role="group" aria-label="Memory">
         {([["MC", "mc"], ["MR", "mr"], ["M+", "mplus"], ["M−", "mminus"]] as const).map(([label, action]) => (
-          <button key={label} type="button" onClick={() => run(action)} className="min-h-8 rounded-lg border border-line text-xs text-muted hover:bg-hover hover:text-ink">{label}</button>
+          <button key={label} type="button" onClick={() => run(action)} className="min-h-7 rounded-lg border border-line text-xs text-muted hover:bg-hover hover:text-ink">{label}</button>
         ))}
         <span aria-hidden="true" />
       </div>
@@ -92,7 +92,7 @@ export function SciCalculator({ className = "bottom-4 left-4" }: { className?: s
           <div key={i} className="grid grid-cols-5 gap-1.5">
             {row.map((key) => (
               <button key={key.label} type="button" onClick={() => (key.run ? run(key.run) : put(key.put ?? key.label))}
-                className={`min-h-10 rounded-lg border text-sm ${key.tone === "go" ? "border-transparent bg-accent text-on-accent" : key.tone === "fn" ? "border-line bg-canvas text-muted hover:bg-hover hover:text-ink" : key.tone === "op" ? "border-line bg-hover hover:brightness-95" : "border-line bg-surface font-medium hover:bg-hover"}`}>{key.label}</button>
+                className={`min-h-[clamp(1.75rem,4.6dvh,2.5rem)] rounded-lg border text-sm ${key.tone === "go" ? "border-transparent bg-accent text-on-accent" : key.tone === "fn" ? "border-line bg-canvas text-muted hover:bg-hover hover:text-ink" : key.tone === "op" ? "border-line bg-hover hover:brightness-95" : "border-line bg-surface font-medium hover:bg-hover"}`}>{key.label}</button>
             ))}
           </div>
         ))}

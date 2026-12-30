@@ -628,3 +628,9 @@ dialog.glass-menu { background: color-mix(in srgb, var(--surface) 95%, transpare
 .dark .panel-head { background: color-mix(in srgb, var(--canvas) 55%, var(--surface)); }
 .dark .ny-year { opacity: .5; -webkit-text-stroke-color: rgb(var(--gold) / .35); }
 .dark .ny-footer { background-image: none; box-shadow: inset 0 2px 0 rgb(var(--gold) / .55), 0 0 0 1px rgb(var(--gold) / .12); }
+
+/* Maths in PYQ solutions, made by src/lib/pyq/math.ts */
+.math sub, .math sup { position: static; font-size: .72em; line-height: 0; }
+.math sup { vertical-align: .45em; }
+.math sub { vertical-align: -.25em; }
+.math-root { border-top: 1px solid currentColor; padding: 0 .12em; margin-left: .02em; }

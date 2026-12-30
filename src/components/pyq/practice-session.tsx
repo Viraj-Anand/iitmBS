@@ -12,7 +12,8 @@ import { pyqAsset } from "@/lib/pyq/assets";
 import { loadPractice, sourcePaperId, touchLists, updateMistakes } from "@/lib/pyq/collect";
 import { deleteDrawings, questionKey, redoDrawing, setActiveDrawing, undoDrawing, type Brush } from "@/lib/pyq/drawings";
 import { syncPyq } from "@/lib/pyq/sync";
-import { gradeQuestion, hasResponse, nextStatus, takesText } from "@/lib/pyq/grade";
+import { gradeQuestion, hasResponse, nextStatus, roundMarks, takesText } from "@/lib/pyq/grade";
+import { mathHtml } from "@/lib/pyq/math";
 import { loadWeeks, weekLabel } from "@/lib/pyq/weeks";
 import { useCompanion } from "../companion-provider";
 import { DialogActions, MoreMenu, PracticeDialog, type MenuItem } from "./practice-dialogs";
@@ -335,7 +336,7 @@ export function PracticeSession({ paperId, card, fresh = false, startAt = "", ch
     if (!paper) return;
     const grades = scored.map((item) => gradeQuestion(item, responses[item.questionId]));
     const keyed = grades.filter((grade) => grade.keyed);
-    const earned = keyed.reduce((sum, grade) => sum + grade.earned, 0);
+    const earned = roundMarks(keyed.reduce((sum, grade) => sum + grade.earned, 0));
     const max = keyed.reduce((sum, grade) => sum + grade.max, 0);
     const wrong: string[] = [];
     const right: string[] = [];
@@ -503,7 +504,7 @@ export function PracticeSession({ paperId, card, fresh = false, startAt = "", ch
 
   const grades = scored.map((item) => ({ question: item, grade: gradeQuestion(item, responses[item.questionId]), response: responses[item.questionId] }));
   const keyed = grades.filter((row) => row.grade.keyed);
-  const earned = keyed.reduce((sum, row) => sum + row.grade.earned, 0);
+  const earned = roundMarks(keyed.reduce((sum, row) => sum + row.grade.earned, 0));
   const max = keyed.reduce((sum, row) => sum + row.grade.max, 0);
 
   const last = index === scored.length - 1;
@@ -538,7 +539,7 @@ export function PracticeSession({ paperId, card, fresh = false, startAt = "", ch
       const button = (event.target as HTMLElement).closest("button");
       if (event.detail > 0 && button && !button.matches("[data-option], [aria-haspopup]")) button.blur();
     }}>
-      {phase === "exam" && <SciCalculator className="bottom-20 left-3 sm:bottom-4" />}
+      {phase === "exam" && <SciCalculator className="bottom-40 right-3 sm:bottom-24 lg:bottom-[4.5rem] lg:right-4" panelClassName="bottom-20 left-3 max-h-[calc(100dvh-5.5rem)] sm:bottom-4 sm:max-h-[calc(100dvh-1.5rem)] lg:bottom-[4.5rem] lg:left-auto lg:right-2 lg:max-h-[calc(100dvh-5rem)] lg:w-[17rem]" />}
       <header className="relative z-20 flex shrink-0 flex-wrap items-center gap-x-2 gap-y-1 border-b border-line bg-surface px-3 py-1.5 sm:px-4">
         <Link href={papersHref} onClick={(event) => { persist(); goBack(event); }} className="-ml-1.5 inline-flex min-h-10 shrink-0 items-center gap-0.5 rounded-full border border-line pl-2 pr-3 text-sm text-ink hover:bg-hover"><ChevronLeft aria-hidden="true" className="size-4" />Back</Link>
         <p className="min-w-0 flex-1 truncate text-sm"><span className="font-medium">{paper.code}</span> · {examLabel(paper.examType)} · {paper.term}{paper.slot && paper.slot !== "NA" ? ` ${slotLabel(paper.slot)}` : ""}</p>
@@ -809,7 +810,7 @@ function EnterKey() {
   return <kbd aria-hidden="true" title="Press Enter" className="ml-2 hidden rounded border border-current px-1 font-sans text-[11px] leading-4 opacity-70 lg:inline-block">Enter</kbd>;
 }
 
-function Solution({ question }: { question: PyqQuestion }) {
+function Solution({ question, code }: { question: PyqQuestion; code: string }) {
   const steps = question.solution.steps.filter((step) => !isNote(step));
   const notes = question.solution.steps.filter(isNote);
   if (!question.solution.steps.length) return <p className="mt-3 text-muted">No worked solution for this question yet.</p>;
@@ -820,11 +821,11 @@ function Solution({ question }: { question: PyqQuestion }) {
         {steps.map((step, index) => (
           <li key={index} className="flex gap-2.5">
             <span aria-hidden="true" className="mono mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-hover text-[11px] text-muted">{index + 1}</span>
-            <div className="min-w-0 leading-6 [overflow-wrap:anywhere]" dangerouslySetInnerHTML={{ __html: step.html || "" }} />
+            <div className="math min-w-0 leading-6 [overflow-wrap:anywhere]" dangerouslySetInnerHTML={{ __html: mathHtml(step.html, code) }} />
           </li>
         ))}
       </ol>
-      {notes.map((step, index) => <div key={index} className="mt-3 rounded-lg border border-[color:var(--amber)] px-3 py-2 leading-6 [overflow-wrap:anywhere]" dangerouslySetInnerHTML={{ __html: step.html || "" }} />)}
+      {notes.map((step, index) => <div key={index} className="math mt-3 rounded-lg border border-[color:var(--amber)] px-3 py-2 leading-6 [overflow-wrap:anywhere]" dangerouslySetInnerHTML={{ __html: mathHtml(step.html, code) }} />)}
     </div>
   );
 }
@@ -916,7 +917,7 @@ function QuestionBlock({ paper, question, response, mode, revealed, hints = 0, b
                         </>
                       )}
                     </span>
-                    {(correct || wrong) && <span className={`flex shrink-0 items-center gap-1 text-xs font-medium leading-6 ${correct ? "text-good" : "text-accent"}`}>{correct ? <Check aria-hidden="true" className="size-4" /> : <X aria-hidden="true" className="size-4" />}{correct ? on ? "Correct" : "Correct answer" : "Your answer"}</span>}
+                    {(correct || wrong) && <span className={`flex shrink-0 items-center gap-1 text-xs font-medium leading-6 ${correct ? "text-good" : "text-accent"}`}>{correct ? <Check aria-hidden="true" className="size-4" /> : <X aria-hidden="true" className="size-4" />}{correct ? on ? "Correct" : grade?.partial ? "You missed this" : "Correct answer" : "Your answer"}</span>}
                   </button>
                 </li>
               );
@@ -936,7 +937,7 @@ function QuestionBlock({ paper, question, response, mode, revealed, hints = 0, b
           {hintSteps.slice(0, shownHints).map((step, index) => (
             <li key={index} className="scroll-mb-40">
               <p className="text-xs text-muted">Hint {index + 1}</p>
-              <div className="mt-0.5 leading-6 [overflow-wrap:anywhere]" dangerouslySetInnerHTML={{ __html: step.html || "" }} />
+              <div className="math mt-0.5 leading-6 [overflow-wrap:anywhere]" dangerouslySetInnerHTML={{ __html: mathHtml(step.html, paper.code) }} />
             </li>
           ))}
         </ol>
@@ -944,16 +945,16 @@ function QuestionBlock({ paper, question, response, mode, revealed, hints = 0, b
       {grade && (
         <div ref={result} role={readOnly ? undefined : "status"} className="mt-5 scroll-mt-4 scroll-mb-32 rounded-xl border border-line bg-surface p-4 text-sm">
           <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            {grade.keyed && answered && <p className={`flex items-center gap-1.5 text-base font-semibold ${grade.correct ? "text-good" : "text-accent"}`}>{grade.correct ? <Check aria-hidden="true" className="size-4" /> : <X aria-hidden="true" className="size-4" />}{grade.correct ? "Correct" : "Not correct"}</p>}
+            {grade.keyed && answered && <p className={`flex items-center gap-1.5 text-base font-semibold ${grade.correct ? "text-good" : grade.partial ? "text-[color:var(--amber)]" : "text-accent"}`}>{grade.correct || grade.partial ? <Check aria-hidden="true" className="size-4" /> : <X aria-hidden="true" className="size-4" />}{grade.correct ? "Correct" : grade.partial ? "Partly correct" : "Not correct"}</p>}
             <p>{!grade.keyed ? "This question can’t be checked automatically. Compare your answer with the solution."
               : question.answer?.value ? <>Answer: <strong>{question.answer.value}</strong>{response.nat && <span className="text-muted"> · Yours: {response.nat}</span>}</>
               : <>Answer: <strong>{optionNames(question.answer?.optionIds)}</strong></>}</p>
             {grade.keyed && <p className="text-xs text-muted sm:ml-auto">{answerKeyLabel(question.answer?.source)}{answered ? ` · ${grade.earned} / ${grade.max} marks` : ""}</p>}
           </div>
-          <Solution question={question} />
+          <Solution question={question} code={paper.code} />
         </div>
       )}
-      {mode === "learn" && <AskAi key={question.questionId} asked={asked} inList={inList || readOnly} paper={paper} question={question} response={response} revealed={revealed} correct={grade?.correct} />}
+      {mode === "learn" && <AskAi key={question.questionId} asked={asked} inList={inList || readOnly} paper={paper} question={question} response={response} revealed={revealed} correct={grade?.correct} partial={grade?.partial} />}
     </article>
   );
 }
@@ -1025,12 +1026,13 @@ function Review({ paper, rows, earned, max, total, filter, setFilter, onClose }:
   const generated = rows.filter((row) => row.grade.keyed && row.question.answer?.source === "generated").length;
   const keyed = rows.filter((row) => row.grade.keyed).length;
   const outcome = (row: (typeof rows)[number]) => !hasResponse(row.question, row.response) ? "skipped"
-    : !row.grade.keyed ? "unkeyed" : row.grade.correct ? "correct" : "wrong";
-  const counts: Record<string, number> = { all: total, correct: 0, wrong: 0, skipped: 0, unkeyed: 0 };
+    : !row.grade.keyed ? "unkeyed" : row.grade.correct ? "correct" : row.grade.partial ? "partial" : "wrong";
+  const counts: Record<string, number> = { all: total, correct: 0, partial: 0, wrong: 0, skipped: 0, unkeyed: 0 };
   rows.forEach((row) => { counts[outcome(row)] += 1; });
   const shown = rows.filter((row) => filter === "all" || outcome(row) === filter);
+  const checked = counts.correct + counts.partial + counts.wrong;
   const percent = max ? Math.round((earned / max) * 100) : 0;
-  const LABELS: Record<string, string> = { all: "All", correct: "Correct", wrong: "Wrong", skipped: "Skipped", unkeyed: "Not checked" };
+  const LABELS: Record<string, string> = { all: "All", correct: "Correct", partial: "Partly correct", wrong: "Wrong", skipped: "Skipped", unkeyed: "Not checked" };
   return (
     <div className="min-h-0 flex-1 overflow-y-auto px-4 py-6 sm:px-8">
       <div className="mx-auto max-w-3xl">
@@ -1038,14 +1040,14 @@ function Review({ paper, rows, earned, max, total, filter, setFilter, onClose }:
           <h1 className="text-2xl">Result</h1>
           <p className="mt-2 flex flex-wrap items-baseline gap-x-3"><span className="text-4xl font-semibold tabular-nums">{earned} / {max}</span><span className="text-muted">{percent}% of marks</span></p>
           <div aria-hidden="true" className="bar-track mt-3"><div className="bar-fill" style={{ width: `${percent}%` }} /></div>
-          <p className="mt-3 text-sm text-muted">{attempted} of {total} attempted{counts.correct + counts.wrong ? ` · ${Math.round(counts.correct / (counts.correct + counts.wrong) * 100)}% accuracy on checked answers` : ""}</p>
+          <p className="mt-3 text-sm text-muted">{attempted} of {total} attempted{checked ? ` · ${Math.round(counts.correct / checked * 100)}% accuracy on checked answers` : ""}</p>
           <p className="mt-1 text-xs text-muted">{keyed} of {total} have answer keys · {official} official · {generated} generated{keyed > official + generated ? ` · ${keyed - official - generated} source unspecified` : ""}</p>
           <div className="mt-4 flex flex-wrap gap-2">
             <button type="button" className="min-h-11 rounded-full border border-line px-4 text-sm hover:bg-hover" onClick={onClose}>Back to paper</button>
-            {counts.wrong > 0 && !paper.id.startsWith("review-") && <Link href={`/practice/session/?paper=review-${paper.code.toLowerCase()}&fresh=1`} className="inline-flex min-h-11 items-center rounded-full bg-accent px-4 text-sm text-on-accent">Practise your mistakes</Link>}
+            {counts.wrong + counts.partial > 0 && !paper.id.startsWith("review-") && <Link href={`/practice/session/?paper=review-${paper.code.toLowerCase()}&fresh=1`} className="inline-flex min-h-11 items-center rounded-full bg-accent px-4 text-sm text-on-accent">Practise your mistakes</Link>}
           </div>
         </section>
-        {!paper.id.startsWith("week-") && attempted > 0 && <WeakWeeks code={paper.code} missed={rows.filter((row) => ["wrong", "skipped"].includes(outcome(row))).map((row) => row.question.questionId)} />}
+        {!paper.id.startsWith("week-") && attempted > 0 && <WeakWeeks code={paper.code} missed={rows.filter((row) => ["wrong", "partial", "skipped"].includes(outcome(row))).map((row) => row.question.questionId)} />}
         <div role="group" aria-label="Filter questions" className="mt-5 flex flex-wrap gap-2">
           {Object.keys(LABELS).filter((item) => item === "all" || counts[item] > 0).map((item) => (
             <button key={item} type="button" aria-pressed={filter === item} onClick={() => setFilter(item)} className={`min-h-9 rounded-full border px-3 text-sm ${filter === item ? "border-accent bg-accent text-on-accent" : "border-line hover:bg-hover"}`}>{LABELS[item]} {counts[item]}</button>
@@ -1098,7 +1100,7 @@ function ReviewRow({ paper, question, response, result, label, marks }: { paper:
     <li className="rounded-xl border border-line bg-surface text-sm">
       <button type="button" aria-expanded={open} onClick={() => setOpen((value) => !value)} className="flex w-full flex-wrap items-baseline gap-x-3 gap-y-1 rounded-xl p-4 text-left hover:bg-hover">
         <span className="font-medium">Question {question.paperQNumber}</span>
-        <span className={`text-xs font-medium ${result === "correct" ? "text-good" : result === "wrong" ? "text-accent" : "text-muted"}`}>{label}</span>
+        <span className={`text-xs font-medium ${result === "correct" ? "text-good" : result === "partial" ? "text-[color:var(--amber)]" : result === "wrong" ? "text-accent" : "text-muted"}`}>{label}</span>
         <span className="ml-auto text-xs text-muted">{marks}{marks ? " · " : ""}{open ? "Hide" : "View solution"}</span>
         <span className="w-full text-muted">Yours: {yours || "none"}{answer ? ` · Correct: ${answer}` : ""}</span>
       </button>

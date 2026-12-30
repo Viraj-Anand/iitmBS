@@ -39,12 +39,13 @@ function describe(paper: PyqPaper, question: PyqQuestion, response: ResponseValu
 }
 
 /** Questions to the AI about the question on screen. Uses the same sign-in and daily limit as Ask AI on course pages. */
-export default function AskAi({ paper, question, response, revealed, correct, asked = 0, inList = false }: {
+export default function AskAi({ paper, question, response, revealed, correct, partial, asked = 0, inList = false }: {
   paper: PyqPaper;
   question: PyqQuestion;
   response: ResponseValue;
   revealed: boolean;
   correct?: boolean;
+  partial?: boolean;
   /** Goes up each time Ask AI is pressed in the tool row of a phone. */
   asked?: number;
   inList?: boolean;
@@ -61,7 +62,7 @@ export default function AskAi({ paper, question, response, revealed, correct, as
   useEffect(() => { if (asked && open) box.current?.scrollIntoView({ block: "nearest" }); }, [asked, open]);
   const answered = question.type === "nat" ? !!response.nat : response.optionIds.length > 0;
   const ideas = revealed
-    ? [answered && correct === false ? "Why is my answer wrong?" : "Explain the solution in simple words", ...(question.options.length ? ["Why are the other options wrong?"] : [])]
+    ? [answered && partial ? "Why is the option I missed also right?" : answered && correct === false ? "Why is my answer wrong?" : "Explain the solution in simple words", ...(question.options.length ? ["Why are the other options wrong?"] : [])]
     : ["Explain the concept behind this"];
 
   async function ask(words: string) {

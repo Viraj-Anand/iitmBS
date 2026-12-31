@@ -167,18 +167,10 @@
     },
     "cs1002-2022-t2-quiz1-na-q59": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "d"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "A list must have elements before you can assign to an index of it, so the question is whether each code creates five slots in V before using V[index] += 1 or V[i] = 0.",
-        "Code-1 starts with V = [] and then runs V[i] = 0 for i in range(5). Since V is empty, the first assignment V[0] = 0 raises an IndexError, so Code-1 is incorrect.",
-        "Code-2 uses V.append(0) five times, so V becomes [0, 0, 0, 0, 0]. Each vowel is then looked up as its position in 'aeiou' (a=0, e=1, i=2, o=3, u=4), which matches the required order, and the count goes into the right slot. The hint about 'great'.index('e') is a distraction, because the code searches 'aeiou', not 'great'. So Code-2 is correct, and the answer is option b."
-      ]
+      "steps": []
     }
   }
 }

@@ -218,21 +218,12 @@
     },
     "se2001-2025-t2-endterm-an-q386": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "b",
         "c"
       ],
-      "optionIds": [
-        "a",
-        "c"
-      ],
-      "steps": [
-        "A command that prints only the first 10 lines must either select lines 1 to 10 explicitly or stop reading after line 10. Check each option against that.",
-        "sed -n '1,10p' file.txt is correct: -n suppresses automatic printing and the 1,10p address prints only lines 1 through 10. awk 'NR <= 10' file.txt is also correct, because NR is the current line number and awk prints every line whose number is 10 or less.",
-        "sed 11q file.txt is wrong: q quits on line 11, but GNU sed still auto-prints the current line before exiting, so it outputs 11 lines. The correct quit form would be sed 10q. cat -n 10 file.txt is wrong too: cat treats 10 as a file name, so it errors and numbers the lines of nothing useful. The answer is a and c."
-      ]
+      "steps": []
     }
   }
 }

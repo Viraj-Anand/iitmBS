@@ -139,27 +139,13 @@
     },
     "cs2007-2025-t3-quiz1-na-q156": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "0.5",
-      "value": "0.7",
-      "steps": [
-        "The variance along each principal component is the eigenvalue of the data's covariance matrix, and the second principal component corresponds to the smaller eigenvalue. The data should be centred first, and the covariance uses the sample convention with division by n - 1.",
-        "The points are P1 (2, 1), P2 (1, 2), P3 (-2, -1) and P4 (-1, -2). Their coordinate sums are both zero, so the data is already centred.",
-        "Summing the products gives sum of x^2 = 10, sum of y^2 = 10 and sum of xy = 8. With n - 1 = 3, the covariance matrix is [[10/3, 8/3], [8/3, 10/3]].",
-        "The eigenvalues of this matrix are (10/3 + 8/3) = 6 and (10/3 - 8/3) = 2/3. The larger one, 6, is the variance along the first principal component, and the smaller one is the variance along the second.",
-        "The variance along the second principal component is 2/3, which is about 0.667 and rounds to 0.7."
-      ]
+      "value": "0.5",
+      "steps": []
     },
     "cs2007-2025-t3-quiz1-na-q160": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "1",
-      "value": "2",
-      "steps": [
-        "Start with the initial centers shown as squares in Figure 2, (-2, 3) and (2, -1). Assign each point to the nearest center by Euclidean distance, then move each center to the mean of its cluster. Repeat until the assignments stop changing.",
-        "With the new point (0, 0), iteration 1 assigns (-3, 4), (-2, 3), (1, 4) and (-3, -1) to the first center, and (1, -2), (2, -1) and (0, 0) to the second. The updated centers are (-1.75, 2.5) and (1, -1).",
-        "In iteration 2, every point keeps its cluster: (0, 0) has squared distance 9.31 to the first center and 2 to the second, and (1, -2) is still closer to the second center. Since the assignments did not change, the algorithm has converged after 2 iterations."
-      ]
+      "value": "1",
+      "steps": []
     }
   }
 }

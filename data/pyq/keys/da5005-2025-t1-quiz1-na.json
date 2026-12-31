@@ -308,7 +308,7 @@
       ]
     },
     "da5005-2025-t1-quiz1-na-q132": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-reverified",
       "override": true,
       "officialKey": [
         "b"
@@ -317,53 +317,29 @@
         "a"
       ],
       "steps": [
-        "Unlabeled Attachment Score (UAS) is the fraction of words that have the correct head, and Label Accuracy Score (LS) is the fraction of words that have the correct dependency label. Both are divided by the total number of words, regardless of whether the other part is correct.",
-        "UAS = 450 / 500 = 0.90, so UAS is 90%. The figure of 425 words with both correct head and label is not needed for these two scores; it would only be used for the labeled attachment score.",
-        "LS = 475 / 500 = 0.95, so LS is 95%. The correct choice is the option giving UAS 90% and LS 95%."
+        "UAS = correct heads / total = 450/500 = 90%.",
+        "Label accuracy = correct labels / total = 475/500 = 95%.",
+        "Answer: UAS 90%, LS 95%."
       ]
     },
     "da5005-2025-t1-quiz1-na-q147": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "b",
         "c"
       ],
-      "optionIds": [
-        "a",
-        "b"
-      ],
-      "steps": [
-        "Morphological analysis looks only at the internal structure of a word (root, affixes, grammatical features), while POS tagging assigns a word class based on its use in a sentence. Keep this contrast in mind when checking each option.",
-        "Option a is correct: morphological analysis works word by word without needing syntactic rules, whereas POS tagging usually relies on surrounding context and syntax to pick the right tag. Option b is also correct: a word out of context, such as an ambiguous form, can receive several morphological analyses, and POS tagging then narrows it down to one tag in context.",
-        "Option c is wrong, because morphological analysis does not use fewer categories. It records features such as tense, number and person on top of word class, so its category set is at least as large as the POS tag set.",
-        "Option d is wrong because it reverses the distinction. Assigning functional roles in a sentence is a syntactic task, while POS tagging and word-level form analysis deal with word class and form.",
-        "The correct options are a and b."
-      ]
+      "steps": []
     },
     "da5005-2025-t1-quiz1-na-q149": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "a",
-        "b",
-        "c",
-        "e"
-      ],
       "optionIds": [
         "a",
         "b",
         "c",
         "e"
       ],
-      "steps": [
-        "Both POS tagging and NER assign a label to each token in a sentence, so they can be treated as token-level classification (sequence labelling) problems, and general classifiers and features can be applied to them.",
-        "Naive Bayes and logistic regression are standard classifiers that can be applied per token to both tasks, using features such as the word, its suffix, or neighbouring words. Clustering is a permissive claim: word clusters (for example Brown clusters) are a known preprocessing or feature step for both tasks.",
-        "The statement that POS tagging always precedes NER in a pipeline is false. It is only one common design choice, since some systems run NER jointly or without POS tags, and the order is not fixed.",
-        "Both tasks depend on context: the label of a word such as \"book\" or \"Washington\" depends on the surrounding words, so using neighbouring context helps for both.",
-        "Correct answers: a, b, c and e. The false option is d, because there is no mandatory ordering between POS tagging and NER."
-      ]
+      "steps": []
     }
   }
 }

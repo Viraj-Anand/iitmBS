@@ -228,21 +228,11 @@
     },
     "se2001-2025-t2-endterm-fn-q351": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "b",
-        "d"
-      ],
       "optionIds": [
-        "a",
         "b",
         "d"
       ],
-      "steps": [
-        "In the shell, a variable becomes an environment variable only when it is marked for export, either by the export builtin or by assigning and exporting in one command. The export attribute is kept when the variable is later given a new value.",
-        "Options a, b and d all end with the variable marked for export and holding \"hello\". In a, export VAR first marks it and the later assignment keeps that mark. In b, the value is set and then exported. In d, export VAR=\"hello\" sets and exports in one step.",
-        "Option c is wrong because the pipe runs export in a subshell, so the export mark is lost when the subshell ends and the parent shell's VAR is never exported. The correct options are a, b and d."
-      ]
+      "steps": []
     }
   }
 }

@@ -222,101 +222,54 @@
     },
     "ms2002-2025-t1-endterm-fn-q163": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "b",
         "c"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "An empirical distribution is built directly from observed data: each distinct value is assigned the fraction of observations that take that value, or the cumulative fraction up to it. No assumed theoretical model is needed.",
-        "A PDF or PMF is a theoretical model of a distribution, so it is not required to build an empirical one. Summary statistics such as the mean or variance are computed from the data and are not needed as inputs either.",
-        "The only requirement is the sample data itself, so only option b, Sample data, is correct."
-      ]
+      "steps": []
     },
     "ms2002-2025-t1-endterm-fn-q162": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "d"
-      ],
       "optionIds": [
-        "b",
         "d"
       ],
-      "steps": [
-        "A distribution is symmetric if its probability curve (or pmf) is a mirror image about its mean or centre, so the left and right sides match.",
-        "The standard normal and the uniform distributions are symmetric: the normal curve is centred at 0, and the uniform density is flat over an interval, so both are mirror images about their centre. The binomial distribution is symmetric only when p = 0.5; for other values of p it is skewed, so it is not symmetric in general. The Poisson distribution is skewed to the right for its usual parameter values, so it is not symmetric.",
-        "The distributions that are not symmetric are the standard Binomial distribution (option b) and the Poisson distribution (option d)."
-      ]
+      "steps": []
     },
     "ms2002-2025-t1-endterm-fn-q166": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "b",
         "c"
       ],
-      "optionIds": [
-        "a",
-        "b"
-      ],
-      "steps": [
-        "In conjoint analysis, a product is described by attributes (such as price or brand), and each attribute has levels. Part-worth utilities measure how much a respondent values each level of an attribute.",
-        "So a part-worth is the utility assigned to one particular level of an attribute, which is the same as the level utility. This matches the wording in the first and second options.",
-        "The third option is tempting because the word \"part\" appears, but part-worths do not refer to physical components of the product. They are utilities attached to attribute levels, so that option is wrong, and the fourth option ('None of these') is therefore also wrong.",
-        "The correct choices are: level utilities (option a) and the utility for that level of an attribute (option b)."
-      ]
+      "steps": []
     },
     "ms2002-2025-t1-endterm-fn-q165": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "a"
-      ],
       "optionIds": [
         "a"
       ],
-      "steps": [
-        "Conjoint analysis estimates part-worths from respondents' preferences. When the data is a pairwise ordering (ordinal preference between two profiles) rather than a numeric rating, the estimation has to respect those ordering constraints.",
-        "With continuous attribute values and pairwise preference data, the standard method is LINMAP-type estimation. It sets up the part-worths as continuous variables and solves a linear program that makes every stated preference hold, which is an optimization approach.",
-        "A plain regression approach needs a numeric dependent variable such as a rating or score, so it does not directly fit pairwise ordinal data. The statistical approach is not a separate estimation method for this setting, so the tempting options b and c are wrong, and d is wrong because option a applies.",
-        "The applicable approach is the optimization approach, option a only."
-      ]
+      "steps": []
     },
     "ms2002-2025-t1-endterm-fn-q169": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "a",
-        "b",
-        "c"
-      ],
+      "model": "claude-reverified",
       "optionIds": [
         "a",
         "b",
         "c"
       ],
       "steps": [
-        "The efficiency of a DMU is a fractional ratio (weighted outputs divided by weighted inputs), which is not linear. Linear programming can only be applied once this ratio is turned into a linear objective and the efficiency conditions are written as linear constraints.",
-        "Normalizing the denominator (setting the weighted input of the DMU being evaluated equal to 1) removes the division. The objective then becomes simply maximize the weighted outputs, which is linear, so the ratio is effectively converted into a linear objective function.",
-        "The ratio condition is kept as a constraint for every DMU: weighted outputs divided by weighted inputs must be less than or equal to 1, which is written linearly as weighted outputs minus weighted inputs being at most 0. Together with the normalized denominator, this completes the LP model, so options a, b and c all apply. Option d is wrong because the LP model is applicable."
+        "The DEA ratio is made linear by normalizing the denominator to 1, giving a linear objective.",
+        "The constraint that every DMU efficiency is at most 1 is part of the LP.",
+        "So all three listed conditions apply.",
+        "Answer: a, b, c."
       ]
     },
     "ms2002-2025-t1-endterm-fn-q184": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "20424.5",
-      "value": "16900.00",
-      "steps": [
-        "The passage gives only the demand function, with no unit cost. So the only quantity that can be maximised from it is revenue, which is price times demand, and this is what the answer below uses.",
-        "Revenue is R(P) = P × D(P) = P × (780 − 9P) = 780P − 9P². Setting the derivative to zero gives 780 − 18P = 0, so P = 780/18 ≈ 43.33.",
-        "Since the second derivative is −18, which is negative, this point is a maximum. Substituting gives R = 780 × 43.33 − 9 × (43.33)² = 16900. Equivalently, the maximum equals 780²/36 = 16900, so the answer is 16900.00."
-      ]
+      "value": "20424.5",
+      "steps": []
     }
   }
 }

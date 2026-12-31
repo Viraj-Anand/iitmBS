@@ -175,18 +175,10 @@
     },
     "cs2006-2025-t1-quiz1-na-q123": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "d"
       ],
-      "optionIds": [
-        "a"
-      ],
-      "steps": [
-        "The key idea is how bind works: bind(thisArg) returns a new function whose this is fixed to thisArg, and any arguments passed later are just extra arguments, they never change this.",
-        "For getValue1, mainObj.getValue.bind() is called with no argument, so this is undefined. The later call with (nextObj) only passes nextObj as an argument, which the function ignores. In a non-strict browser script, this falls back to the global object, and the top-level var value = 50 is a property of it, so getValue1 logs 50.",
-        "For getValue2, bind(nextObj) fixes this to nextObj, so return this.value gives nextObj.value, which is 100. Printing the two results in order gives 50 then 100, which is option a."
-      ]
+      "steps": []
     }
   }
 }

@@ -363,20 +363,11 @@
     },
     "cs2003-2022-t3-endterm-fn-q76": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b",
         "c"
       ],
-      "optionIds": [
-        "c"
-      ],
-      "steps": [
-        "To decide which package is faster, substitute values of N into both time functions: T_A(N) = 2N^2 + 9 and T_B(N) = N^3, and the package with the smaller time is faster.",
-        "At N = 0, 1, 2 the values are T_A = 9, 11, 17 and T_B = 0, 1, 8, so B is faster there. At N = 3 both give 27, so they tie, which means B is not faster across the whole closed range [0, 3]. That rules out options a and b.",
-        "For N > 3, check N = 4: T_A = 2(16) + 9 = 41 and T_B = 64, so A is faster, not B. That makes option d false.",
-        "Only option c is true: at N = 3, T_A = 2(9) + 9 = 27 and T_B = 27, so the two times are equal."
-      ]
+      "steps": []
     }
   }
 }

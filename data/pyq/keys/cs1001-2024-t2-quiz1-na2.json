@@ -137,20 +137,11 @@
     },
     "cs1001-2024-t2-quiz1-na2-q64": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "c",
         "d"
       ],
-      "optionIds": [
-        "c"
-      ],
-      "steps": [
-        "To find the highest value, the fragment must check that the student is male and from Vellore, and keep the largest Chemistry mark seen so far, so the comparison must be X.Chemistry > A.",
-        "Options a and b use X.Chemistry < A, which keeps the smallest mark, not the highest, so they are wrong. Option a also accepts any gender except 'F', which is looser than the male check required.",
-        "Option d uses the right comparison but its gender test is != 'F' rather than == 'M', which also admits any non-female, non-male value.",
-        "Option c has the exact male and Vellore test and the correct > comparison. However, A starts at 101, which is higher than any Chemistry mark, so X.Chemistry > A is never true and A would never change. None of the options gives the highest mark on its own, so option c is the closest fit but the answer is not among the choices."
-      ]
+      "steps": []
     }
   }
 }

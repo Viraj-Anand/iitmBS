@@ -120,37 +120,18 @@
     },
     "bt4001-2025-t2-endterm-fn-q12": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "13",
-      "value": "14",
-      "steps": [
-        "Additive Phylogeny removes one leaf from the distance matrix in each iteration, so the matrix shrinks by one row and one column per iteration, and the final tree keeps all the original leaves.",
-        "A matrix using 81 units of memory with 1 unit per entry is 9 x 9, so after 5 iterations the remaining matrix has 9 taxa.",
-        "The original matrix therefore had 9 + 5 = 14 taxa, which means the final phylogeny has 14 leaves. The answer is 14."
-      ]
+      "value": "13",
+      "steps": []
     },
     "bt4001-2025-t2-endterm-fn-q13": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "12",
-      "value": "13",
-      "steps": [
-        "UPGMA merges two clusters in each pass of the while loop, so the number of passes is one less than the number of starting leaves n, because the loop stops when one cluster remains.",
-        "Additive Phylogeny removes one leaf (one row and one column) per iteration. Each entry costs 1 unit, so 81 units means a 9 x 9 matrix at the end of the 5th iteration. Starting from 1, five iterations removed five leaves, so the original matrix was 14 x 14 and n = 14.",
-        "The UPGMA loop therefore runs 14 - 1 = 13 times, taking the cluster count from 14 down to 1.",
-        "The number of UPGMA iterations is 13."
-      ]
+      "value": "12",
+      "steps": []
     },
     "bt4001-2025-t2-endterm-fn-q11": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "64",
-      "value": "196",
-      "steps": [
-        "Each iteration of Additive Phylogeny prunes one leaf, so the distance matrix loses one row and one column per iteration.",
-        "Since each entry uses 1 unit, a k x k matrix needs k^2 units. After 5 iterations the matrix uses 81 units, so it is 9 x 9 (9^2 = 81).",
-        "Going back 5 iterations adds 5 rows and 5 columns, so the original matrix is 14 x 14, which is 14^2 = 196 units. The answer is 196."
-      ]
+      "value": "64",
+      "steps": []
     }
   }
 }

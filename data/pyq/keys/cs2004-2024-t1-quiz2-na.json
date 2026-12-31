@@ -159,21 +159,12 @@
     },
     "cs2004-2024-t1-quiz2-na-q144": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "b",
         "c"
       ],
-      "optionIds": [
-        "c"
-      ],
-      "steps": [
-        "Find the eigenvalues of A from det(A - λI) = 0. Here (1-λ)^2 - (-i)(i) = (1-λ)^2 - 1 = 0, so the eigenvalues are λ = 0 and λ = 2.",
-        "Check option c directly: A times (i, 1) gives (1·i + (-i)·1, i·i + 1·1) = (0, 0), which is 0 times (i, 1). So (i, 1) is an eigenvector of A (for eigenvalue 0), and option c is true.",
-        "Option d is false: A has two distinct eigenvalues 0 and 2, so it has two independent eigenvectors, (i, 1) and (1, i), and is diagonalizable (it is also Hermitian).",
-        "Options a and b are false: multiplying out the given factors does not return A (the first factor's product gives an entry -1 where A has 1), and A squared is [[2, -2i], [2i, 2]], which does not match the product in option b. Only option c is correct."
-      ]
+      "steps": []
     }
   }
 }

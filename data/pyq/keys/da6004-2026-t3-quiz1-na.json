@@ -185,45 +185,22 @@
     },
     "da6004-2026-t3-quiz1-na-q13": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "d"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "In Weighted Majority, each expert starts with weight 1, and every time an expert is wrong its weight is multiplied by (1 - epsilon). Here epsilon = 0.3, so each mistake multiplies the weight by 0.7, and an expert with k mistakes ends with weight 0.7 raised to the power k.",
-        "Compare each final weight with 0.7 raised to a power. Expert-1 has 0.49, which is 0.7 squared, so it made 2 mistakes. Expert-2 has 0.7, which is 0.7 to the first power, so it made 1 mistake. Expert-3 has 0.343, which is 0.7 cubed, so it made 3 mistakes.",
-        "Expert-2 made the fewest mistakes, just one, so the correct option is Expert-2. The number of rounds is not needed, because the mistake counts can be read directly from the final weights."
-      ]
+      "steps": []
     },
     "da6004-2026-t3-quiz1-na-q11": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b"
       ],
-      "optionIds": [
-        "c"
-      ],
-      "steps": [
-        "With epsilon = 0.3, each penalised expert's weight is multiplied by 0.7, and penalties happen only in rounds where the algorithm is wrong. So the final weights tell us how many times each expert was wrong: 0.49 = 0.7^2 (expert 1 wrong twice), 0.7 = 0.7^1 (expert 2 wrong once), 0.343 = 0.7^3 (expert 3 wrong three times).",
-        "Since expert 3 was penalised three times, and a penalty only happens when the algorithm itself is wrong, the algorithm must have been wrong in at least three rounds. So 'no mistakes' is impossible.",
-        "Exactly three mistakes is consistent with these weights (for example, rounds with wrong sets {1,3}, {1,3}, {2,3} give the final weights), but the data does not rule out additional mistake rounds. The only conclusion the data forces is that there were at least three mistakes."
-      ]
+      "steps": []
     },
     "da6004-2026-t3-quiz1-na-q14": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "2",
-      "value": "3.13",
-      "steps": [
-        "Under Weighted Majority with penalty factor (1 - epsilon), every round the algorithm makes a mistake, at least half of the total weight is on wrong experts, so the total weight drops to at most (1 - epsilon/2) times its previous value. Hence the final total weight W satisfies W <= N(1 - epsilon/2)^M, where N is the number of experts and M is the algorithm's number of mistakes.",
-        "Here N = 3, epsilon = 0.3, and the final weights are 0.49, 0.7 and 0.343, so W = 1.533. Since each weight is 0.7 raised to its expert's mistake count, the best expert (E2, weight 0.7) made exactly m = 1 mistake.",
-        "From 1.533 <= 3(0.85)^M we get 0.85^M >= 0.511, so M <= ln(0.511)/ln(0.85), which is about 4.13.",
-        "The regret is M minus the best expert's mistakes, so regret <= 4.13 - 1 = 3.13 (approximately)."
-      ]
+      "value": "2",
+      "steps": []
     }
   }
 }

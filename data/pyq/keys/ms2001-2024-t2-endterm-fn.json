@@ -188,66 +188,47 @@
       ]
     },
     "ms2001-2024-t2-endterm-fn-q343": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "model": "claude-reverified",
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "d"
-      ],
       "steps": [
-        "Think about what an A/B test does: it splits live traffic between two versions (for example, the current model and a new one) and measures which performs better on real users. Its purpose is to gather evidence before committing to a full rollout.",
-        "Option c (before training) and option b (after training but before testing on the test data) are wrong because there is no trained candidate to compare with live users at those stages. Offline checks like the test set are used there instead.",
-        "Option a (after deploying in the real world) is wrong because by then the decision to roll out has already been made, so an A/B test at that point cannot guide whether to deploy.",
-        "So the A/B test should be done before deploying the model in the real world, which is option d."
+        "An A/B test compares two versions by showing them to different groups of real users.",
+        "That needs live traffic, so it happens once the model is deployed, usually to a small share of users first.",
+        "Offline checks on training and test data come before this and do not count as an A/B test.",
+        "Answer: after deploying in the real world."
       ]
     },
     "ms2001-2024-t2-endterm-fn-q331": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "model": "claude-reverified",
+      "optionIds": [
         "c"
       ],
-      "optionIds": [
-        "b"
-      ],
       "steps": [
-        "In the circular flow model, the economy is shown as flows of money, goods and services between households, firms and other sectors. Think about what the government does in this loop: it makes rules and collects taxes, and it also buys goods and services and pays for them.",
-        "Its role as a moderator comes from regulating the economy, setting policies and collecting taxes, which affects the flows between households and firms. Its role as a participant comes from being an actual buyer of goods and services and an employer, so it takes part in the transactions.",
-        "Calling the government a producer or a consumer in the model misses this regulating role, so option a is incomplete. Option c combines producer and consumer, which is still wrong, so it cannot be the answer. Option d is false because the government does have defined roles.",
-        "The government plays the roles of Moderator and Participant, so the correct answer is option b."
+        "In the circular flow model the government acts as a moderator: it taxes, regulates and redistributes.",
+        "It is also a participant: it produces public goods and services, and it buys goods and services as a consumer.",
+        "So both the producer-and-consumer role and the moderator-and-participant role apply.",
+        "Answer: both roles."
       ]
     },
     "ms2001-2024-t2-endterm-fn-q344": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "d"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "Think about the basic revenue model of a payment service: it sits between buyer and seller and handles each payment, so the question is what it charges for that service.",
-        "Companies such as PayPal or card payment gateways process a very large number of small payments, and for each one they take a small percentage or fixed amount from the value of the transaction.",
-        "Interest from loans or credit is not the core model for a payment processor, and a monthly subscription is not how most customers are charged, so those options fail as the main answer, and option d fails because it includes the interest part.",
-        "The answer is option b: they earn transaction fees, a small cut taken from each transaction."
-      ]
+      "steps": []
     },
     "ms2001-2024-t2-endterm-fn-q347": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "model": "claude-reverified",
+      "optionIds": [
         "b"
       ],
-      "optionIds": [
-        "c"
-      ],
       "steps": [
-        "In a card payment made through an online payment gateway, money moves from the card-issuing bank to the gateway, and the gateway then settles with the merchant. The gateway sits between the bank and the seller, so it is not paid directly by the seller in the settlement chain.",
-        "Applying this to the question: the customer's card is issued by BCCI, so the customer's payment obligation runs to BCCI. BCCI then settles the transaction by paying PayKaro, the gateway that processed it.",
-        "PayKaro, having received the funds, then pays Klipkart, the merchant that sold the shoe. The only option with this order is Customer pays BCCI, then BCCI pays PayKaro, then PayKaro pays Klipkart."
+        "With a credit card the bank pays first and the customer repays later, so the customer paying the bank is last.",
+        "The bank BCCI pays the payments platform PayKaro, then PayKaro pays the seller Klipkart.",
+        "Finally the customer settles the bill with BCCI.",
+        "The options where the customer pays first describe a debit-style flow, so they are wrong.",
+        "Answer: BCCI pays PayKaro, PayKaro pays Klipkart, customer pays BCCI."
       ]
     }
   }

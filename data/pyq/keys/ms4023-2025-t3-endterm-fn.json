@@ -452,34 +452,17 @@
     },
     "ms4023-2025-t3-endterm-fn-q48": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "d"
-      ],
-      "steps": [
-        "Under the contested garment principle, the estate is first split equally as far as possible: each creditor gets the smaller of their claim and half the estate, and the disputed remainder is what is left over after that.",
-        "Here half the estate is 500 / 2 = 250. Creditor 1's claim (450) is above 250, so that creditor is awarded 250. Creditor 2's claim (250) equals 250, so that creditor is also awarded 250.",
-        "The two awards add up to 250 + 250 = 500, which exactly uses the whole estate, so nothing is left to be disputed further. Creditor 2 with claim 250 therefore gets 250."
-      ]
+      "steps": []
     },
     "ms4023-2025-t3-endterm-fn-q45": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "Build the payoff matrix with firm 1 and firm 2 each choosing E, T or N. An immediate exit (E) earns 0 and avoids the quarter-1 loss, so against E the other firm earns 2 for T (one quarter alone) or 4 for N (two quarters alone). Both T gives (-1,-1), T against N gives (-1,1), N against N gives (-2,-2), and the symmetric cells follow.",
-        "Check the pure-strategy cell (E, N), where firm 1 exits immediately and firm 2 exits next quarter. The payoffs there are (0, 4).",
-        "In this cell firm 1 cannot gain by switching: against N, its other options give -1 (T) or -2 (N), which are worse than 0. Firm 2 cannot gain either: against E, its option T gives 2 and N gives 4, so it already has the best reply.",
-        "So (E, N) is a pure-strategy Nash equilibrium, and by symmetry (N, E) with payoffs (4, 0) is another. The game therefore has two pure equilibria, not a unique mixed one, so the statement is false."
-      ]
+      "steps": []
     }
   }
 }

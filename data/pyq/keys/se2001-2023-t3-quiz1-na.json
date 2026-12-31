@@ -154,22 +154,12 @@
     },
     "se2001-2023-t3-quiz1-na-q231": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "b",
         "e"
       ],
-      "optionIds": [
-        "a",
-        "b"
-      ],
-      "steps": [
-        "Keep only the lines that contain an 'x' (grep x), since only the inner rectangle's top, bottom and side rows have x characters. Then remove the outer frame's '*' characters so that just the inner rectangle's content remains.",
-        "Option a works: grep x keeps the inner rows, and cut -d'*' -f2 takes the text between the two stars, which gives the inner rectangle with only boundary spaces added, and those spaces are ignored.",
-        "Option b also works: cut -d' ' -f2- drops the leading '*', rev flips each line so the trailing '*' comes first, the second cut removes it, and rev-free orientation is restored by the final grep x, giving the rectangle rows in their original order.",
-        "Option c is wrong because grep x alone still prints the outer '*' characters on the rectangle rows. Option d is wrong because grep -v x prints the lines without x, which is the frame, not the rectangle. Option e is wrong because egrep '[^*]+' -o prints each run of non-star characters on its own line, so the rectangle's shape is lost."
-      ]
+      "steps": []
     }
   }
 }

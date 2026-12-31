@@ -154,7 +154,7 @@
       ]
     },
     "cs2001-2025-t1-quiz1-na-q48": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-reverified",
       "override": true,
       "officialKey": [
         "d"
@@ -163,9 +163,9 @@
         "b"
       ],
       "steps": [
-        "In a relational schema, a relationship between two tables is named by how many rows of each table can be linked. Ask how many enrollment rows one student can have, and how many students one enrollment row can refer to.",
-        "A student can enroll in many courses, so one student row links to many Enrollment rows. Each Enrollment row records a single student, so the Enrollment row links back to exactly one Student.",
-        "This is a one-to-many relationship from Student to Enrollment, which is the standard way to describe it. One-to-one would allow only one enrollment per student, and many-to-many would only fit if enrollments were modelled as a separate linking table between students and something else, which is not the case here."
+        "One student can enroll in many courses, giving many Enrollment rows.",
+        "Each Enrollment row belongs to one student.",
+        "So Student to Enrollment is one-to-many. Answer: b."
       ]
     }
   }

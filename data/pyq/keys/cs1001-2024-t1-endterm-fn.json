@@ -218,40 +218,19 @@
     },
     "cs1001-2024-t1-endterm-fn-q11": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "a",
-        "c"
-      ],
       "optionIds": [
         "a",
-        "b",
         "c"
       ],
-      "steps": [
-        "A descending insert must put x in front of the first element z that is smaller than x, and must add x at the end only if no such z exists. The pseudocode has to build newList in order from the original list, so each z is added at the end, and the flag must start as False.",
-        "Line 3 sets inserted to True, so the check not(inserted) on line 5 is always False and the comparison on line 6 never runs. The flag must start as False. Line 6 tests x < z, which puts x before smaller elements, so it should be x > z for descending order.",
-        "Line 11 writes [z] ++ newList, which puts each z at the front and reverses the order built so far. It should be newList ++ [z]. Line 14 appending x to the end is correct, because by then x is smaller than everything in the list, so option d is not a mistake.",
-        "The mistakes are in options a, b and c."
-      ]
+      "steps": []
     },
     "cs1001-2024-t1-endterm-fn-q12": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "d",
-        "e"
-      ],
       "optionIds": [
         "d",
         "e"
       ],
-      "steps": [
-        "Trace the loop: LB starts as a one-element list containing LA, and each pass removes the first element of LC and appends the remaining LC to LB while LC has more than one element. The loop stops once LC is down to [50].",
-        "After the loop, LB = [[10,20,30,40,50], [20,30,40,50], [30,40,50], [40,50], [50]], so it has 5 elements and LC = [50].",
-        "Check the options against this LB. Length of LB is 5, not length(LA) - 1 = 4, and LC is [50], not [10]. last(LB) is [50], which is not equal to LA, so those three are false.",
-        "first(rest(LB)) is [20,30,40,50], and init of that is [20,30,40], so option d is true. first(last(LB)) is 50, so option e is true. first(init(LB)) is [10,20,30,40,50], not [20,30,40,50], so option f is false."
-      ]
+      "steps": []
     }
   }
 }

@@ -385,7 +385,7 @@
       ]
     },
     "ms4003-2023-t2-endterm-an-q201": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-reverified",
       "override": true,
       "officialKey": [
         "a"
@@ -394,13 +394,14 @@
         "b"
       ],
       "steps": [
-        "Term Frequency (TF) of a word in a document is simply the number of times that exact word appears in that document.",
-        "In D1 (\"Does it make sense to work hard today for a better tomorrow?\"), the word \"work\" appears exactly once; \"tomorrow\" does not count as it is a different word.",
-        "In D2 (\"All work and no play make JJ a dull boy.\"), the word \"work\" also appears exactly once, so the TF is 1 for both documents, which matches the option stating 1."
+        "Count work in D1: work hard appears once.",
+        "Count work in D2: All work and no play appears once.",
+        "TF is 1 in both.",
+        "Answer: 1."
       ]
     },
     "ms4003-2023-t2-endterm-an-q181": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-reverified",
       "override": true,
       "officialKey": [
         "d"
@@ -409,26 +410,18 @@
         "c"
       ],
       "steps": [
-        "In text preprocessing, stemming chops a word down to a crude root by stripping suffixes with rules, while lemmatization maps a word to its dictionary form using vocabulary and grammar. Tokenization splits text into units, and stop word removal drops common words such as 'the' or 'is'.",
-        "The change from Industries to Industri removes the plural ending and turns the 'ies' into 'i' with no dictionary check. The result 'Industri' is not a real dictionary word, so this is a rule-based cut rather than a lookup.",
-        "Lemmatization would have returned the proper dictionary form 'industry', and tokenization or stop word removal would not change the spelling of a word. The transformation is therefore stemming."
+        "Industries became Industri: the suffix was chopped off by a rule and the result is not a dictionary word.",
+        "Tokenization splits text and stop word removal drops common words, so neither fits.",
+        "Lemmatization would return a valid word such as industry.",
+        "Answer: Stemming."
       ]
     },
     "ms4003-2023-t2-endterm-an-q189": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b"
       ],
-      "optionIds": [
-        "d"
-      ],
-      "steps": [
-        "PSI (Population Stability Index) measures how much the input data distribution has shifted between the training period and the current period. Common rule of thumb: below 0.1 is stable, 0.1 to 0.25 is a moderate shift that needs investigation, and above 0.25 is a major shift.",
-        "A PSI of 0.23 falls in the moderate band. This means the IPL 2023 data has drifted noticeably from the data the model was trained on, but it is not so extreme that the model must be abandoned at once.",
-        "Retiring the model immediately or building a new one is an overreaction, since PSI only signals input drift and does not by itself prove performance has collapsed. Continuing unchanged ignores the drift, and A/B testing needs a candidate model that does not yet exist.",
-        "The sensible next step is to collect more data from the recent seasons, study what has changed (for example weather, venue or team patterns), and then decide whether to retrain or recalibrate the model. So the answer is: Collect more data."
-      ]
+      "steps": []
     }
   }
 }

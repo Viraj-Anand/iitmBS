@@ -153,20 +153,11 @@
     },
     "cs1002-2026-t2-quiz1-na-q7": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "b"
       ],
-      "optionIds": [
-        "a"
-      ],
-      "steps": [
-        "Work out the characters of s by index: P(0) y(1) T(2) h(3) 0(4) n(5) 2(6) 0(7) 2(8) 6(9). Note that the fifth character is a zero, not the letter o, and the string has a capital T.",
-        "Option a checks whether \"Th\" appears as a substring. It does, at indices 2 and 3, so it evaluates to True.",
-        "Option b lowercases s to \"pyth0n2026\", which still contains a zero, so it cannot equal \"python2026\" and is False. Option c slices indices 2 to 5, giving \"Th0n\", which is not \"Thon\", so it is False.",
-        "Option d reverses the string and takes the first character, which is the last character \"6\", not \"P\", so it is False. Only option a is True."
-      ]
+      "steps": []
     }
   }
 }

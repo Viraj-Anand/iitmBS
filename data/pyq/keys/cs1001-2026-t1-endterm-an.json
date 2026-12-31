@@ -228,37 +228,19 @@
     },
     "cs1001-2026-t1-endterm-an-q10": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "d",
         "e",
         "f"
       ],
-      "optionIds": [
-        "d",
-        "f"
-      ],
-      "steps": [
-        "The loop repeatedly sets LC to rest(LC) and puts the new LC at the front of LB, so each pass adds one shorter list to the front of LB. It stops when LC has one element left.",
-        "Starting from LA = [50, 40, 30, 20, 10], the passes build LB = [[10], [20, 10], [30, 20, 10], [40, 30, 20, 10], [50, 40, 30, 20, 10]], and LC ends as [10]. So LB has length 5, LC is [10] (not [50]), and last(LB) is [50, 40, 30, 20, 10] (not [10]).",
-        "Checking the remaining options: first(rest(LB)) is [20, 10], so init of that is [20], which matches option d. first(init(LB)) is [10], which matches option f. first(last(LB)) is the integer 50, not the list [50], so option e is false. Option a is false since length(LB) is 5, not 4.",
-        "The options that return true are d and f."
-      ]
+      "steps": []
     },
     "cs1001-2026-t1-endterm-an-q20": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "d"
       ],
-      "optionIds": [
-        "a"
-      ],
-      "steps": [
-        "The DFS adds each node to parents as it is first reached from its parent, so the keys of parents appear in the order the nodes are discovered. The starting node 5 is already a key because P[5] = -1 was set before the call.",
-        "Running DFS from 5 visits the neighbours in column order: 5 to 2, then 2 to 1 (2's neighbour 3 is visited later), then 1 to 0, then 0 to 3. Back at 1, its neighbour 4 is added. The discovery order is 5, 2, 1, 0, 3, 4.",
-        "Taking the keys of P in insertion order gives [5, 2, 1, 0, 3, 4], which is option a."
-      ]
+      "steps": []
     }
   }
 }

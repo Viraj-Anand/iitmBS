@@ -53,19 +53,10 @@
     },
     "cs3002-2025-t2-quiz1-na-q24": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "c"
-      ],
-      "steps": [
-        "Recall the subsumption relations. A du-path (definition-use path) is not required to be a simple path, since it may need to traverse a loop to get from the definition to the use. Prime path coverage only covers simple paths (and simple cycles), so it does not subsume all-du-paths coverage.",
-        "So statement i) is incorrect: its premise that each du-path is simple is false, and therefore its conclusion that prime path coverage subsumes all-du-paths coverage does not follow.",
-        "Statement ii) is also incorrect. All-du-paths coverage does subsume edge coverage, because the du-path criteria sit above all-uses and all-defs in the hierarchy and every edge is covered when the du-paths are covered. Saying it does not subsume edge coverage is therefore false.",
-        "Since both statements are false, the correct choice is the option stating that both statements are incorrect."
-      ]
+      "steps": []
     },
     "cs3002-2025-t2-quiz1-na-q25": {
       "optionIds": [

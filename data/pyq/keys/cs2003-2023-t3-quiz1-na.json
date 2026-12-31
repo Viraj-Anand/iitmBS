@@ -167,42 +167,21 @@
     },
     "cs2003-2023-t3-quiz1-na-q114": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "c",
         "d"
       ],
-      "optionIds": [
-        "a",
-        "c"
-      ],
-      "steps": [
-        "The diagram's line has a double bar (||) at both ends, which in crow's foot notation means exactly one on each side, so the relationship is one-to-one with mandatory participation on both sides.",
-        "Check each pair for one-to-one. A person has exactly one passport and each passport belongs to one person, and a person has exactly one birth certificate, so both fit.",
-        "A person can have many mobile numbers and many fingerprints, so Person - Mobile number and Person - Fingerprint are one-to-many, not one-to-one, and do not match the diagram. The correct options are Person - Passport and Person - Birth certificate."
-      ]
+      "steps": []
     },
     "cs2003-2023-t3-quiz1-na-q116": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "a",
-        "c",
-        "d"
-      ],
       "optionIds": [
         "a",
-        "b",
         "c",
         "d"
       ],
-      "steps": [
-        "Work out each element's styles from the cascade. The id rule (#id) beats the class rule (.class), which beats the plain span rule. So SPAN 1 gets aqua background, red text and a purple border. SPAN 2 gets yellow background, blue text and a purple border. SPAN 3 gets yellow background, red text and no border.",
-        "Inserting a rule into the span block affects every span, so it can add a border to SPAN 3 or change its colour, even though the id and class rules still win for SPAN 1 and SPAN 2.",
-        "Option d (blank) keeps SPAN 3 without a border and the spans inline, matching the sample output. Option a (inline-block with a border) puts all three spans in a row with borders, and SPAN 1 keeps its red text from the id rule.",
-        "Option c (colour blue and a border on span) gives all three spans a border in a row, and SPAN 3 becomes blue because the later colour in the same span rule overrides red. Option b (display block with colour blue) stacks the spans vertically, leaves SPAN 3 without a border and turns it blue, which matches its sample output. So all four options are correct."
-      ]
+      "steps": []
     }
   }
 }

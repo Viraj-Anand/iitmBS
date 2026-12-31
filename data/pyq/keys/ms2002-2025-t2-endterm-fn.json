@@ -252,26 +252,13 @@
     },
     "ms2002-2025-t2-endterm-fn-q305": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "4",
-      "value": "5",
-      "steps": [
-        "Identify the quantities the owner must choose: the number of DCV burgers (x), the number of CV burgers (y), and the extra kilograms of cheese to order (z), since extra cheese is bought at ₹25/kg and is a choice.",
-        "The model has two constraints: cheese used, 0.5x + 0.2y <= 200 + z, and total items, x + y <= 900. Converting each <= constraint into equality form needs one slack variable per constraint, so two slacks are added (one for cheese, one for items).",
-        "Counting the original decision variables x, y and z plus the two slack variables gives 3 + 2 = 5 variables in the standard form of the primal."
-      ]
+      "value": "4",
+      "steps": []
     },
     "ms2002-2025-t2-endterm-fn-q308": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "0",
-      "value": "3",
-      "steps": [
-        "Write the primal in standard form with x = DCVs, y = CVs, z = extra cheese bought (kg): maximise 100x + 80y - 25z subject to 0.5x + 0.2y - z + s1 = 200 (cheese) and x + y + s2 = 900 (items), all variables non-negative. The dual has one constraint for each of the five primal variables x, y, z, s1, s2, and each dual constraint carries a surplus variable.",
-        "For 450 DCVs and 450 CVs, cheese needed is 0.5(450) + 0.2(450) = 315 kg, so z = 115 kg is bought. Item count is 900, so s2 = 0, and the cheese constraint is 315 - 115 = 200, so s1 = 0. The positive primal variables are x, y and z.",
-        "By complementary slackness, a dual surplus variable must be zero whenever its primal variable is positive. So the surplus variables attached to x, y and z are forced to zero, and these are the three zero-valued dual decision variables.",
-        "The answer is 3."
-      ]
+      "value": "0",
+      "steps": []
     }
   }
 }

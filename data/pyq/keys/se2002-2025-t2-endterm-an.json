@@ -331,22 +331,17 @@
       ]
     },
     "se2002-2025-t2-endterm-an-q362": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "model": "claude-reverified",
+      "optionIds": [
         "a",
         "b",
         "d"
       ],
-      "optionIds": [
-        "a",
-        "d"
-      ],
       "steps": [
-        "LLM compute cost is driven mainly by how many tokens the model must read and process, and how much context it holds at once, because attention cost grows with sequence length.",
-        "Option a is a core driver: clinical notes packed with medical terminology tokenise into more tokens per word, so the same record costs more to process.",
-        "Option d is also a core driver: using a large context window to analyse a long patient history means many more tokens are processed in each call, raising cost sharply.",
-        "Option b is not chosen because the question asks about computational cost, not how hard the clinical reasoning is; the task difficulty affects model choice and accuracy rather than the basic compute measure here. Option c is not chosen because HIPAA security overhead is an operational or compliance cost, not a cost of the LLM computation itself, and option e is not chosen because the facility's location does not change how much compute a dataset needs. So the answer is a and d."
+        "LLM cost scales with tokens processed, and dense clinical notes with medical terminology produce many tokens.",
+        "Long patient histories use a lot of context window.",
+        "Complex reasoning increases output and reasoning tokens.",
+        "Compliance overhead is an organisational cost, not a compute cost, and facility location does not matter. Answer: a, b, d."
       ]
     }
   }

@@ -226,18 +226,10 @@
     },
     "da5013-2024-t3-endterm-an-q242": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "d"
       ],
-      "optionIds": [
-        "a"
-      ],
-      "steps": [
-        "A super-resolution generator must actually enlarge the image, so it needs an upsampling stage, typically a Conv2d that expands channels followed by nn.PixelShuffle, which trades channels for spatial size. Options b and c have no PixelShuffle or other upscaling, so their output stays the same size as the input and they cannot be super-resolution generators.",
-        "In option a, the first 9x9 conv (3 to 64 channels, padding 4) keeps the height and width, then the 3x3 conv expands 64 to 256 channels. PixelShuffle(2) turns 256 channels into 64 channels with twice the height and width, and the final 3x3 conv maps 64 back to 3 colour channels. The channel counts line up at every layer, so the network runs and gives a 2x larger RGB output.",
-        "Option d follows the same upsampling pattern but adds a separate refine block (a 3x3 conv on 3 channels followed by Tanh) that is not part of the standard SRGAN generator. Option a is the clean SRGAN-style generator: a large initial conv, ReLU, a PixelShuffle upsampling block, and a final conv to RGB."
-      ]
+      "steps": []
     }
   }
 }

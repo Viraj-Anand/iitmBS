@@ -149,52 +149,26 @@
     },
     "se2001-2024-t3-endterm-an-q432": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b"
       ],
-      "optionIds": [
-        "a"
-      ],
-      "steps": [
-        "A cron entry has five time fields in this order: minute, hour, day of month, month, day of week. Each field is matched against the time, and * means any value.",
-        "In 30 2 * 6 1, the minute is 30, the hour is 2, the day of month is * (any), the month is 6 (June) and the day of week is 1 (Monday).",
-        "So the job runs at 02:30 on any day of the month, but only in June and only when the day is Monday. Options c and d give the wrong hour or month, and option b gives Tuesday, which is day 2, not 1. The script path in the entry is /home/rohit/backup.sh, but the schedule itself is what the options describe, so the answer is every Monday at 02:30 in June."
-      ]
+      "steps": []
     },
     "se2001-2024-t3-endterm-an-q433": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b",
         "d",
         "e"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "The -name test in find matches the file's base name against the shell pattern, and it is case-sensitive. So a file is listed only if its name ends in a lowercase .txt, and the pattern does not care where the file sits under the directory.",
-        "Check a and c: /home/user/file.txt and /home/user/docs/file_text.txt both end in .txt, so find lists them. The pattern *.txt only needs the name to end in .txt, so the underscore in file_text.txt does not stop a match.",
-        "Check b: /home/user/file.TXT has a .TXT extension. Because -name is case-sensitive, the pattern *.txt does not match it, so find skips a file that has a .txt extension. This is the failure case.",
-        "Check d and e: file.txt.bak ends in .bak and textfile has no extension, so these files are not .txt files and find correctly leaves them out. They are not failures."
-      ]
+      "steps": []
     },
     "se2001-2024-t3-endterm-an-q431": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "Translate each requirement into a regex piece: [A-Z]+ for uppercase-only fields, [0-9]{5} for exactly five digits, [a-z]{2} for exactly two lowercase letters, and for the float a digit run before and after a literal dot, with ^ and $ anchoring the whole line.",
-        "Check option c first: its second field uses [0-9]+ instead of exactly five digits, its third field uses [a-z]+ instead of exactly two letters, and its decimal part is limited to {2}, so it is wrong. Option d is wrong because [0-9]{4,5} allows four digits and the fourth field uses \\* instead of a literal dot.",
-        "Option a requires only one digit before the decimal point in its fourth field (the pattern has a single [0-9] before \\.), which breaks the rule that there must be at least one digit before and after the point, so it is wrong.",
-        "Option b uses [A-Z]+ for field 1, [0-9]{5} for field 2, [a-z]{2} for field 3, and [0-9]{1,}\\.[0-9]{1,} for field 4, all anchored with ^ and $. {1,} means one or more, so this matches every requirement, making option b the correct pattern."
-      ]
+      "steps": []
     }
   }
 }

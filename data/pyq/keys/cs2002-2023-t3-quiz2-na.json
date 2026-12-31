@@ -149,57 +149,28 @@
     },
     "cs2002-2023-t3-quiz2-na-q109": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "a",
-        "c",
-        "e"
-      ],
       "optionIds": [
         "a",
         "c",
         "e"
       ],
-      "steps": [
-        "Dijkstra's algorithm is only guaranteed to be correct when there are no negative edges, so for this graph (which has negative edges) the answer has to be checked by tracing the algorithm. Bellman-Ford and Floyd-Warshall are correct whenever there is no negative cycle.",
-        "The graph has negative edges (a to d is -1, d to b is -2, b to c is -3), but every cycle is positive. For example b-c-e-d-b sums to -3+7+4-2 = 6 and b-e-d-b sums to 4+4-2 = 6. So there is no negative cycle and shortest paths are well defined.",
-        "Tracing Dijkstra from a: a's neighbours give d = -1, b = 5, e = 2. It finalises d and updates b to -3. Then it finalises b and updates c to -6 and e to 1. Then it finalises c and e with no further changes, giving b = -3, c = -6, d = -1, e = 1. Dijkstra's trace on this particular graph matches the true distances, so option a is true and option b is false for this graph, even though Dijkstra is not correct with negative edges in general.",
-        "Bellman-Ford handles negative edges and has no negative cycle here, so option c is true and option d is false. Floyd-Warshall also gives correct all-pairs distances when there is no negative cycle, so option e is true. The correct options are a, c and e."
-      ]
+      "steps": []
     },
     "cs2002-2023-t3-quiz2-na-q112": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "b",
         "c"
       ],
-      "optionIds": [
-        "a",
-        "b"
-      ],
-      "steps": [
-        "Quick select picks a pivot, partitions the list, and recurses into only one side. Its worst case happens when the pivot is always the smallest or largest element, so each round removes only one item and the total work is O(n^2). So the statement that its worst case is O(n^2) is correct.",
-        "The Median of Medians method picks a pivot guaranteed to be near the middle, so each partition discards a fixed fraction of the list. This gives a linear recurrence and the median of an unsorted list is found in O(n). So the statement about finding the median in O(n) is correct.",
-        "Quick select is not really divide and conquer, because it solves only one of the two parts and throws the other away. That is decrease and conquer, so the statement calling it divide and conquer is wrong.",
-        "Fast select with Median of Medians pivoting has a worst case of O(n), not O(n log n). The O(n log n) bound is the wrong figure for this selection method, so that statement is wrong."
-      ]
+      "steps": []
     },
     "cs2002-2023-t3-quiz2-na-q102": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "c"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "Huffman coding repeatedly merges the two smallest frequencies into a new node, and each character's code length is its depth in the final tree. The total bits for the message ABCDEF is the sum of the code lengths of A, B, C, D, E and F, since each appears once.",
-        "Merge 20 (F) and 30 (E) to get 50. Then merge 40 (D) with the older 50 (C) to get 90. Next merge 50 (the E-F node) with 60 (B) to get 110, then 80 (A) with 90 (D-C) to get 170, and finally 110 with 170 to get the root 280.",
-        "Reading depths from the root gives A = 2, B = 2, C = 3, D = 3, E = 3 and F = 3 bits. The total for ABCDEF is 2 + 2 + 3 + 3 + 3 + 3 = 16 bits. Option b is correct. Option a is too small because each of the six characters needs at least 2 bits in this tree. Options c and d do not match this tree. (Ties between equal frequencies can change the tree, and the alternative merge gives 18, but the standard choice that takes the older node first gives 16.)"
-      ]
+      "steps": []
     }
   }
 }

@@ -27,23 +27,12 @@
     },
     "bt4001-2024-t2-quiz2-na-q161": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "c",
         "d"
       ],
-      "optionIds": [
-        "b",
-        "c",
-        "d"
-      ],
-      "steps": [
-        "K-means alternates between assigning points to their nearest centroid and recomputing centroids, so its quality depends on the starting centroids and the algorithm only guarantees a local optimum of the within-cluster squared error.",
-        "Option a is false: the initial centroids are commonly chosen randomly, but they need not be, and methods such as k-means++ or deterministic heuristics are also used. Option b is true: because the result depends on the starting centroids, K-means can converge to a local optimum that is not the global one.",
-        "Option c is true under the usual course analysis: each iteration costs O(n k d) for n points, k clusters and d dimensions, so the running time is polynomial in the number of points and clusters. Option d is true: the algorithm only needs distances between points and centroids, so it applies in any number of dimensions, although its quality can suffer from the curse of dimensionality.",
-        "The true statements are b, c and d; option a is the only false one."
-      ]
+      "steps": []
     },
     "bt4001-2024-t2-quiz2-na-q147": {
       "steps": [

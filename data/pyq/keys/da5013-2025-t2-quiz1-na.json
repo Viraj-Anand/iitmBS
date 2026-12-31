@@ -139,23 +139,12 @@
     },
     "da5013-2025-t2-quiz1-na-q219": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b",
         "d",
         "e"
       ],
-      "optionIds": [
-        "a",
-        "b",
-        "d"
-      ],
-      "steps": [
-        "With very little labelled data and little compute, the cheapest options are those that either need no weight updates or update only a small number of parameters.",
-        "Zero-shot prompting (option a) and few-shot in-context learning (option b) need no training at all, only a prompt, so they fit the compute limit. A GPT-3 class model can often summarise reasonably from an instruction, and a few examples in the prompt help it match the desired style.",
-        "LoRA (option d) is parameter-efficient fine-tuning: it freezes the base model and trains small low-rank adapter matrices. This keeps compute and memory low and reduces overfitting on a small labelled set, so it is viable.",
-        "Full fine-tuning of all parameters (option c) is expensive and tends to overfit with little labelled data, and continued pre-training on a large unlabelled corpus (option e) is compute-heavy. Both conflict with the stated constraints, so the viable and effective strategies are a, b and d."
-      ]
+      "steps": []
     }
   }
 }

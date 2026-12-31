@@ -173,20 +173,11 @@
     },
     "cs2002-2024-t1-quiz2-na-q118": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b",
         "c"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "Quickselect picks a pivot and recurses into only one side, so its worst case depends on how good the pivot is. With a naive pivot choice the worst case is O(n^2), so the claim that it is O(n) in the worst case is false.",
-        "The Median of Medians method chooses a pivot that guarantees at least a fixed fraction of elements are discarded at each step. This makes selection, including finding the median of an unsorted list, run in worst-case O(n) time, so the statement about finding the median is correct.",
-        "Quickselect only recurses into one of the two partitions, so it is classed as decrease-and-conquer rather than divide-and-conquer, which splits the problem into parts and combines them. The statement calling it divide-and-conquer is therefore wrong.",
-        "Using Median of Medians as the pivot rule in Fast Select removes the O(n^2) worst case and gives O(n) worst case. So the claim of O(n^2) worst case is false."
-      ]
+      "steps": []
     }
   }
 }

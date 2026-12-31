@@ -267,48 +267,28 @@
     },
     "ms2002-2022-t3-endterm-fn-q286": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "Logistic regression models the probability of a class as a sigmoid of a linear combination of the input features, and it predicts a class by thresholding that probability. Think about where the boundary sits when the probability equals the threshold.",
-        "The threshold condition reduces to w0 + w1*x1 + w2*x2 + ... = constant, which is a linear equation in the features. So with the standard linear form, the decision boundary is a straight line (or hyperplane) and not a curve.",
-        "Therefore the statement that logistic regression can create a non-linear decision boundary is FALSE for the standard model. Non-linear boundaries need either transformed features (such as polynomial or interaction terms) or a different model such as a decision tree or kernel SVM. Option b (FALSE) is the correct answer."
-      ]
+      "steps": []
     },
     "ms2002-2022-t3-endterm-fn-q289": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "d"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "Conjoint analysis models a customer's preferences as a function of product attributes, and the product variant chosen is the one that best matches the customer's ideal combination of those attributes.",
-        "Option a compares the ideal product with customer preferences, which are not attribute combinations, so it does not describe a distance problem between product profiles.",
-        "Option c compares possible customer preferences with each other, which is not what the procedure optimizes. Option b measures the distance between the ideal product's attribute combination and each possible variant's combination, and picks the variant with the smallest distance, which is the intended object.",
-        "So the answer is option b."
-      ]
+      "steps": []
     },
     "ms2002-2022-t3-endterm-fn-q280": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "model": "claude-reverified",
+      "optionIds": [
         "d"
       ],
-      "optionIds": [
-        "b"
-      ],
       "steps": [
-        "The DEA efficiency of a DMU is a ratio of weighted outputs to weighted inputs, which is a fractional program. It can only be solved as a linear program after a transformation (the Charnes-Cooper idea) that makes the denominator a fixed constant.",
-        "Setting the weighted input sum of the DMU being evaluated equal to 1 is the normalization of the denominator. Once this is done, the objective becomes maximizing the weighted output sum, which is linear, and the weights are restricted by linear constraints.",
-        "Option a is not enough on its own, because the ratio cannot be written as a linear objective until the denominator is normalized. Option c, the efficiency-at-most-1 constraints for all DMUs, is an extra restriction added after the normalization and does not by itself make the model linear. So the correct choice is option b, normalizing the denominator."
+        "The DEA efficiency ratio is weighted outputs over weighted inputs, which is not linear.",
+        "Normalizing the denominator to 1 turns it into a linear objective, and constraints require every DMU's efficiency to be at most 1.",
+        "All these steps are part of the standard linear formulation.",
+        "Answer: all of these."
       ]
     }
   }

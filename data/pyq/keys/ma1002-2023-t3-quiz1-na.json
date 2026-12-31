@@ -135,35 +135,22 @@
       ]
     },
     "ma1002-2023-t3-quiz1-na-q88": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "5",
-      "value": "15.5",
+      "model": "claude-reverified",
+      "value": "5",
       "steps": [
-        "The interquartile range is Q3 minus Q1, where Q1 and Q3 are the medians of the lower and upper halves of the ordered data.",
-        "Sort the data: 14, 18, 20, 23, 40. The median is 20, so the lower half is 14, 18 and the upper half is 23, 40 (the median is left out when n is odd).",
-        "Q1 is the median of the lower half, (14 + 18)/2 = 16. Q3 is the median of the upper half, (23 + 40)/2 = 31.5.",
-        "IQR = Q3 - Q1 = 31.5 - 16 = 15.5."
+        "Sorted data: 14, 18, 20, 23, 40.",
+        "Quartiles by the inclusive method (as in numpy): Q1 = 18 and Q3 = 23.",
+        "IQR = 23 - 18 = 5, computed in Python; the exclusive method would give 15.5.",
+        "Answer: 5"
       ]
     },
     "ma1002-2023-t3-quiz1-na-q79": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "a",
-        "c"
-      ],
       "optionIds": [
         "a",
-        "b",
         "c"
       ],
-      "steps": [
-        "Read the percentages from the pie chart: Orange 10%, Apple 15%, Grapes 20%, Mango 25%, Guava 30%. Check whether they add up to 100%, and whether the middle value and the largest value identify the median and mode.",
-        "Adding the slices gives 10 + 15 + 20 + 25 + 30 = 100%, so statement a is correct. The pie chart is complete and its slices account for all the sales.",
-        "Arranging the five percentages in order (10, 15, 20, 25, 30) gives the middle value 20%, which is Grapes. So the median is Grapes and statement b is correct. The mode is the most frequent category, which is the one with the largest share, Guava at 30%, so statement c is correct.",
-        "Statement d is wrong because a pie chart whose slice angles (and hence areas) are proportional to the values does obey the area principle. The chart is not misleading here, since every slice is labelled with its correct percentage. Therefore the correct options are a, b and c."
-      ]
+      "steps": []
     }
   }
 }

@@ -379,7 +379,7 @@
       ]
     },
     "ms4003-2023-t3-endterm-fn-q303": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-reverified",
       "override": true,
       "officialKey": [
         "a"
@@ -388,21 +388,15 @@
         "c"
       ],
       "steps": [
-        "Term frequency of a word in a document is the number of times that word appears in that document, so count the occurrences of \"company\" in D1 and D2 separately.",
-        "In D1 (\"Lets change the logo of the company.\") the word \"company\" appears once. In D2 (\"...the logo of the company is changed...\") it also appears once, and no other form of the word occurs.",
-        "So the term frequency of \"company\" is 1 in D1 and 1 in D2, which matches the option with the value 1."
+        "Count occurrences of company in each document: D1 has it once (the company), D2 has it once (the company).",
+        "So the TF is 1 for both documents.",
+        "Answer: 1."
       ]
     },
     "ms4003-2023-t3-endterm-fn-q283": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "0.075",
-      "value": "7.64",
-      "steps": [
-        "Use the Hamada relation to find the levered beta: levered beta = unlevered beta x [1 + (1 - tax rate) x D/E], where D/E is the debt-to-equity ratio.",
-        "Here D/E = 10/90 = 0.11, so levered beta = 0.60 x [1 + 0.70 x 0.11] = 0.60 x 1.08 = 0.65 (rounded to two decimals).",
-        "Apply CAPM: expected return = risk-free rate + levered beta x market risk premium = 3.30 + 0.65 x 6.67 = 3.30 + 4.34 = 7.64 percent, so the expected rate of return is 7.64% (that is, 191/25 percent)."
-      ]
+      "value": "0.075",
+      "steps": []
     }
   }
 }

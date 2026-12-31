@@ -172,18 +172,10 @@
     },
     "cs2003-2023-t2-quiz1-na-q110": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "c"
-      ],
-      "steps": [
-        "In CSS, when several rules target the same element, the declarations are merged. If two rules set the same property, the one from the rule with higher specificity wins, and an ID selector (#my_span) has higher specificity than an element selector (span).",
-        "The element selector span gives the span color: blue and Background-color: lime. The ID selector #my_span adds width: 1200px and Background-color: lightpink.",
-        "Color stays blue because the ID rule does not override it. The ID rule's lightpink background beats the element rule's lime background, and the width of 1200px is added. So the final style is color: blue, width: 1200px, Background-color: lightpink, which is the option with those three declarations."
-      ]
+      "steps": []
     }
   }
 }

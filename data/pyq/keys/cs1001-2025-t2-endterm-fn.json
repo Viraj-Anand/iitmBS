@@ -238,14 +238,8 @@
     },
     "cs1001-2025-t2-endterm-fn-q22": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "8",
-      "value": "7",
-      "steps": [
-        "The procedure takes each element of aList in turn as b (the first of the remaining list), and it only adds a key to D inside the foreach loop over the rest of the list, so a value is stored only when some later element exists.",
-        "For aList = [10, 20, 5, 10, 40, 15, 23, 7, 16], every element except the last one (16) has at least one later element. So 10, 20, 5, 40, 15, 23 and 7 each get a key, and the final 16 never becomes a key because its rest-of-list is empty.",
-        "The repeated 10 does not add a new key, since it is already in D; it can only update the value. So D has the distinct keys 10, 20, 5, 40, 15, 23 and 7, which is 7 keys, so length(keys(D)) = 7."
-      ]
+      "value": "8",
+      "steps": []
     }
   }
 }

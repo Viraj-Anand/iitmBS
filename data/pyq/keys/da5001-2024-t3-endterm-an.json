@@ -221,19 +221,10 @@
     },
     "da5001-2024-t3-endterm-an-q242": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "d"
       ],
-      "optionIds": [
-        "a"
-      ],
-      "steps": [
-        "A super-resolution generator must increase spatial size, so it needs an upsampling step. In PyTorch, nn.PixelShuffle(upscale_factor=2) does this by turning 4 times as many channels into a doubled height and width, so the layer before it must output 256 channels to yield 64 channels after shuffling.",
-        "Option a follows this pattern: a 9x9 conv from 3 to 64 channels, ReLU, a 3x3 conv from 64 to 256 channels, PixelShuffle(2) (256 channels become 64 channels at twice the height and width), and a final 3x3 conv from 64 back to 3 colour channels. Each layer's channel counts match the previous layer's output.",
-        "Options b and c have no upsampling layer at all, so their output is the same size as the input and they cannot do super-resolution. Option d does upsample correctly, but its extra refine block ending in Tanh is not part of the SRGAN generator design, so it is not the correct implementation.",
-        "Option a is the only snippet that both upsamples the image and has consistent layer shapes without extra non-standard layers, so it is the correct answer."
-      ]
+      "steps": []
     }
   }
 }

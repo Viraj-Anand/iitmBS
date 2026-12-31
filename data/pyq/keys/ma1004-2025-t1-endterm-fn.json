@@ -167,19 +167,10 @@
     },
     "ma1004-2025-t1-endterm-fn-q111": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "Use the maximum likelihood estimate of theta. The likelihood is proportional to theta^(-15) times the product of x_i^2, valid only when theta is at least the largest observation, so it is decreasing in theta and is maximised at the smallest allowed value.",
-        "The largest observed waiting time is 5, so the MLE is theta-hat = 5. The method-of-moments value 4 is ruled out because it would put the observed waiting time 5 outside the support (0, theta).",
-        "The mean of X under this density is E(X) = 3*theta/4. With theta-hat = 5, the estimated average waiting time is 3*5/4 = 3.75 minutes.",
-        "Since 3.75 is more than the 3-minute limit, the company does not meet the requirement."
-      ]
+      "steps": []
     },
     "ma1004-2025-t1-endterm-fn-q103": {
       "model": "claude-sonnet-5-6",

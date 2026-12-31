@@ -176,18 +176,10 @@
     },
     "ma1001-2024-t3-endterm-fn-q50": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "d"
       ],
-      "optionIds": [
-        "c"
-      ],
-      "steps": [
-        "Dijkstra's algorithm assumes non-negative edge weights, so it cannot be trusted here, since the graph has negative edges (-5, -9, -8, -4). Bellman-Ford works with negative edges as long as there is no negative cycle, so the real question is whether the weight of the shortest path can be found.",
-        "Check for negative cycles. The cycles v5 to v2 to v1 to v6 to v5 (total 6), v5 to v2 to v3 to v4 to v5 (total 6) and v5 to v2 to v4 to v5 (total 7) are all positive, so the graph has no negative cycle and option d is false.",
-        "Compare the candidate routes from v0 to v4. The route v0 to v7 to v3 to v4 costs 8 - 9 + 2 = 1, while v0 to v7 to v5 to v2 to v3 to v4 costs 5 and v0 to v7 to v5 to v2 to v4 costs 6. The minimum is 1, so the shortest-path weight is 1 and option c is correct."
-      ]
+      "steps": []
     }
   }
 }

@@ -182,19 +182,10 @@
     },
     "cs2001-2026-t2-quiz1-na-q5": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "c"
-      ],
       "optionIds": [
         "c"
       ],
-      "steps": [
-        "A table can have only one PRIMARY KEY, but any number of UNIQUE constraints. The rules need AssignID to be unique and the combination of PilotID, FlightNo and Date to be unique, while FlightNo alone must be allowed to repeat.",
-        "Option b makes FlightNo UNIQUE and Date UNIQUE on their own, so a flight could appear only once and a date only once in the whole table. That breaks the rule that pilots may share a flight number on different dates.",
-        "Option d declares three PRIMARY KEY columns in one table, which is not allowed. Option a also enforces both rules, but option c is the cleaner design: AssignID is the primary key, and UNIQUE(PilotID, FlightNo, Date) enforces that each pilot is on a given flight only once per date.",
-        "So the correct answer is option c."
-      ]
+      "steps": []
     }
   }
 }

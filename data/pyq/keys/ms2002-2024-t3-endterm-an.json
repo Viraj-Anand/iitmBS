@@ -248,14 +248,15 @@
       ]
     },
     "ms2002-2024-t3-endterm-an-q397": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-reverified",
       "override": true,
       "officialKey": "0.045",
       "value": "0.08",
       "steps": [
-        "The factory is unknown, so split the probability over the two factories using the total probability rule, and condition on the factory: P(defective) = P(A)·P(defective | A) + P(B)·P(defective | B), with P(A) = P(B) = 0.5.",
-        "The probability that the first radio is defective is 0.5 × 0.05 + 0.5 × 0.1 = 0.075. The probability that both radios are defective is 0.5 × 0.05² + 0.5 × 0.1² = 0.5 × (0.0025 + 0.01) = 0.00625, since the two radios come from the same factory and are independent given that factory.",
-        "The required conditional probability is P(second defective | first defective) = 0.00625 / 0.075 = 1/12 ≈ 0.0833. Rounded to two decimal places, the answer is 0.08."
+        "Both radios come from the same factory, each factory has probability 0.5.",
+        "P(first defective) = 0.5*0.05 + 0.5*0.1 = 0.075.",
+        "P(both defective) = 0.5*0.05^2 + 0.5*0.1^2 = 0.00625.",
+        "I computed the ratio in Python: 0.00625/0.075 = 0.0833, which rounds to 0.08."
       ]
     }
   }

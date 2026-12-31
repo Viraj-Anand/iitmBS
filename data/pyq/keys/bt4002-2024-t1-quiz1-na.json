@@ -32,7 +32,7 @@
       ]
     },
     "bt4002-2024-t1-quiz1-na-q206": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-reverified",
       "override": true,
       "officialKey": [
         "b"
@@ -41,10 +41,10 @@
         "a"
       ],
       "steps": [
-        "Recall what a promoter is in transcription: a DNA region where RNA polymerase (with its sigma or initiation factors in bacteria) binds to begin transcription, and the enzyme must recognise it for transcription to start.",
-        "The assertion is correct: binding of RNA polymerase to the promoter is the crucial first step that sets up transcription initiation.",
-        "The reason is also correct: the promoter is made of specific DNA sequences (such as the -10 and -35 boxes in bacteria) that RNA polymerase or its factors recognise.",
-        "The reason is the direct explanation of the assertion, because the enzyme binds the promoter only because the promoter sequences are what it recognises. So both statements are true and the reason explains the assertion, which is option a."
+        "RNA polymerase binds the promoter to start transcription, so the assertion is true.",
+        "The promoter contains sequences recognised by the polymerase, so the reason is true.",
+        "That recognition is why binding happens there, so the reason explains the assertion.",
+        "Answer: a."
       ]
     },
     "bt4002-2024-t1-quiz1-na-q210": {
@@ -147,7 +147,7 @@
       ]
     },
     "bt4002-2024-t1-quiz1-na-q222": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-reverified",
       "override": true,
       "officialKey": [
         "b",
@@ -159,9 +159,11 @@
         "c"
       ],
       "steps": [
-        "Recall what stop codons do in the standard genetic code: they mark where translation ends, and they are not read as amino acids.",
-        "The standard code has exactly three stop codons, UAA, UAG and UGA, so the statement about three different stop codons is correct. Stop codons do not specify any amino acid, so that statement is also correct.",
-        "Statement a is wrong because stop codons signal termination, not the beginning of translation; AUG is the start codon. Statement d is wrong because turning a stop codon into a start codon removes the normal end point and makes the protein run on or change, so normal protein synthesis is not expected. The correct options are b and c."
+        "Stop codons end translation, not begin it, so a is false.",
+        "The standard code has three stop codons, UAA, UAG and UGA, so b is true.",
+        "They code for no amino acid, so c is true.",
+        "Turning a stop codon into a start codon does not give normal protein, so d is false.",
+        "Answer: b, c."
       ]
     },
     "bt4002-2024-t1-quiz1-na-q223": {

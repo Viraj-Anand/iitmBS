@@ -337,57 +337,28 @@
     },
     "cs2003-2024-t1-endterm-fn-q188": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b",
         "c",
         "d"
       ],
-      "optionIds": [
-        "c",
-        "d"
-      ],
-      "steps": [
-        "A web server receives an HTTP request and returns a response over HTTP, and a single server can serve several sites or applications. Check each statement against that role, and remember that the web server does not have to return HTML and is not the component that runs business logic.",
-        "The statement that the web server always responds in HTML is false: it can return JSON, images, plain text, files and other formats depending on the request. The statement that the web server processes the business logic is also false, because that work is done by the application server or backend application, while the web server handles the request and passes the response back.",
-        "The statement that the web server can host multiple web applications is true, since one web server can serve several sites or applications (for example through virtual hosting). The statement that the web server sends the requested page using HTTP is also true, because HTTP is the protocol used for delivering responses to the browser.",
-        "So the true statements are: Web servers can host multiple web applications, and The web server sends the requested web page using HTTP. Options a and b are the false ones."
-      ]
+      "steps": []
     },
     "cs2003-2024-t1-endterm-fn-q186": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "a",
-        "b",
-        "d"
-      ],
       "optionIds": [
         "a",
         "b",
         "d"
       ],
-      "steps": [
-        "In an ER diagram, the crow's foot marks the 'many' side and a bar marks 'exactly one' or 'at least one'. A crow's foot with no bar next to it means zero or many, so the minimum on that side is zero.",
-        "The crow's foot is at the Salary_Slip end, so one employee can be linked to many salary slips. This makes 'an employee can have more than one salary slip' correct.",
-        "The Employee end has a double bar, so each salary slip must be linked to exactly one employee. This makes 'a salary slip must belong to one and only one employee' correct.",
-        "Because the Salary_Slip end has no bar, the minimum is zero, so an employee can exist with no salary slips. The option saying an employee needs at least one slip is wrong, since that would require a bar on the Salary_Slip end."
-      ]
+      "steps": []
     },
     "cs2003-2024-t1-endterm-fn-q170": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "d"
       ],
-      "optionIds": [
-        "a"
-      ],
-      "steps": [
-        "To have one book with many sections, the foreign key must sit on the Section side: each section row stores the id of one book. The Book side then gets a relationship that returns a list of its sections, which makes the converse false because a section can point to only one book.",
-        "Option a does this. Code 1 adds book_id = Column(Integer, ForeignKey(\"book_table.id\")) to Section, so each section stores one book id. Code 2 adds books = relationship(\"Section\") to Book, which gives a list of sections for each book.",
-        "Option b puts the relationship and foreign key on the wrong classes, so a section would point to itself or to the book table with no link. Option c reverses the direction, so each book would belong to one section. Option d puts a relationship to \"Book\" inside the Book class, which points the book at itself instead of at its sections."
-      ]
+      "steps": []
     }
   }
 }

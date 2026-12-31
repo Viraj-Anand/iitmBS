@@ -13,19 +13,10 @@
     },
     "da5004-2025-t1-quiz2-na-q119": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "d"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "The embedding matrix has one row per vocabulary entry, so its size grows with the vocabulary size. Keep this in mind when judging whether the assertion is true and whether the reason explains it.",
-        "The assertion is true: a smaller vocabulary means fewer rows and therefore a smaller embedding matrix. The reason is also true: with a smaller vocabulary, words are split into more subword pieces, so the same text becomes a longer sequence of tokens.",
-        "The reason does not explain the assertion. A smaller embedding matrix comes directly from having fewer vocabulary entries, not from the input having more tokens. The longer token sequence is a side effect, and it is a drawback of a small vocabulary.",
-        "So both statements are true, but the reason is not a correct explanation of the assertion, which is option b."
-      ]
+      "steps": []
     },
     "da5004-2025-t1-quiz2-na-q120": {
       "optionIds": [
@@ -49,20 +40,11 @@
     },
     "da5004-2025-t1-quiz2-na-q122": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b",
         "c"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "T5 is a text-to-text model, so every task, including classification, must be framed as generating words. Integer class ids therefore need to be replaced by meaningful label words that the model can produce as output text.",
-        "Option b is the right modification: it maps all three classes (0 to \"negative\", 1 to \"neutral\", 2 to \"positive\"), so no class is lost and every label is a natural-language word already present in T5's vocabulary.",
-        "Option a is wrong because it drops the neutral class entirely, and Option c is wrong because bare digits are not meaningful class names for the text-to-text setup. Option d is unnecessary because the label words already exist in T5's vocabulary, so the vocabulary does not need updating. Option e is unnecessary because T5 produces the label as generated text and does not need a new classification head on the decoder.",
-        "So the only necessary modification is Option b."
-      ]
+      "steps": []
     },
     "da5004-2025-t1-quiz2-na-q123": {
       "steps": [
@@ -74,21 +56,11 @@
     },
     "da5004-2025-t1-quiz2-na-q124": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "d"
       ],
-      "optionIds": [
-        "a",
-        "e"
-      ],
-      "steps": [
-        "Gradual unfreezing (as in ULMFiT) starts by training only the top layers and then unfreezes one more layer per phase, moving downward toward the input. Each phase is cumulative, so earlier unfrozen layers stay trainable.",
-        "With 12 phases, phase 1 unfreezes only the last layer of the encoder and the last layer of the decoder together. Options that unfreeze only the encoder's last layer or only the decoder's last layer are incomplete, and the option that unfreezes the first layer is wrong because unfreezing starts from the top, not the bottom.",
-        "In phase 2 the last two layers of both encoder and decoder are unfrozen, which follows from the cumulative rule. The option saying only the second last layer is unfrozen is wrong because it drops the last layer that was already unfrozen.",
-        "So the correct statements are the first-phase option that unfreezes the last layer of both encoder and decoder, and the second-phase option that unfreezes the last two layers of both encoder and decoder."
-      ]
+      "steps": []
     },
     "da5004-2025-t1-quiz2-na-q125": {
       "optionIds": [

@@ -168,39 +168,19 @@
     },
     "cs2003-2024-t1-quiz2-na-q131": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "c"
-      ],
       "optionIds": [
         "c"
       ],
-      "steps": [
-        "Use the given cost formulas: T_A(n) = C_A * n * log10(n) and T_B(n) = C_B * n^2. Find each constant from the test at n = 10^7, then scale to n = 10^8.",
-        "For package A at n = 10^7, log10(10^7) = 7, so C_A * 10^7 * 7 = 420, which gives C_A * 10^7 = 60. At n = 10^8, log10(10^8) = 8, so T_A = 60 * 10 * 8 = 480 milliseconds.",
-        "For package B at n = 10^7, C_B * (10^7)^2 = 350, so C_B * 10^14 = 350. Going to n = 10^8 multiplies n^2 by 100, so T_B = 350 * 100 = 35000 milliseconds.",
-        "So package A takes 480 ms and package B takes 35000 ms for 10^8 data items, which matches option c."
-      ]
+      "steps": []
     },
     "cs2003-2024-t1-quiz2-na-q140": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b",
         "c",
         "d"
       ],
-      "optionIds": [
-        "a",
-        "b",
-        "c"
-      ],
-      "steps": [
-        "In Flask-RESTful, each URL passed to api.add_resource is routed to the Resource class, and the HTTP methods available on that URL are the methods the class defines (get, post). URL variables such as <admin> are passed to the method as arguments with the same name.",
-        "The base URL \"/\" is registered to TestApi, which defines get, so GET is mapped to it. The endpoint \"/<admin>\" is also registered to TestApi with get, so GET is mapped there too. The command to /api/user matches \"/api/<string:admin>\" and calls get, which returns the fixed name and role dictionary.",
-        "The command to /user-data does not match \"/user_data\" because of the hyphen versus underscore. It does match \"/<admin>\", since the default string converter accepts \"user-data\". That route calls post(self) with an extra admin argument, which raises a TypeError instead of returning the success message, so that option is false.",
-        "Therefore the correct options are a, b and c. Option d is wrong because the request is routed to \"/<admin>\" and fails rather than returning \"user added successfully\"."
-      ]
+      "steps": []
     }
   }
 }

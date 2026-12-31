@@ -150,20 +150,11 @@
     },
     "ma1001-2023-t3-quiz2-na-q30": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "c",
         "d"
       ],
-      "optionIds": [
-        "c"
-      ],
-      "steps": [
-        "Composition (p∘q)(x) means p(q(x)). Here f(x) = sqrt(x+2) needs x+2 ≥ 0, and g(x) = log(1+x²) is defined for all real x since 1+x² > 0.",
-        "For (g∘f)(x) = g(f(x)), substitute f(x) into g: log(1 + (sqrt(x+2))²) = log(1 + x + 2) = log(x+3). So option c is true.",
-        "Option a is false: (f∘g)(x) = sqrt(log(1+x²) + 2), not log(2x+1). The domain of g∘f is determined by f's domain x ≥ -2 (and x+3 > 0 holds there), so it is [-2, ∞). That rules out option b, which gives [-2, -1], and option d, which uses an open interval at -2 and so wrongly excludes x = -2.",
-        "Only option c is true."
-      ]
+      "steps": []
     },
     "ma1001-2023-t3-quiz2-na-q18": {
       "model": "claude-sonnet-5-6",

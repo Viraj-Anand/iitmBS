@@ -76,50 +76,24 @@
     },
     "da5001-2023-t2-endterm-fn-q156": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "d"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "Spark Structured Streaming can watch a GCS directory and pick up new files as they land, so the existing Spark code and Dataproc cluster can be kept while the batch schedule is replaced by a continuous stream with windowed aggregation.",
-        "Changing only the schedule (option a) still leaves the window tied to code, and every change would need a developer, which conflicts with the business leader's wish to adjust it herself. Rewriting the job for Dataflow (options c and d) is unnecessary, because Dataflow runs Apache Beam pipelines rather than Spark code, so that conversion adds work without solving anything.",
-        "Option c's Cloud Function and Pub/Sub hop is also unnecessary, since Spark streaming can read the per-minute files directly from GCS.",
-        "Option b keeps Spark on Dataproc, uses a 5-minute streaming window to give approximate per-customer totals at least every 5 minutes, and lets the business leader manage the running job on Dataproc, so she can adjust the timing without involving you."
-      ]
+      "steps": []
     },
     "da5001-2023-t2-endterm-fn-q157": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "c"
       ],
-      "optionIds": [
-        "e"
-      ],
-      "steps": [
-        "Kafka scales throughput by spreading a topic's partitions across brokers, and the cheapest first move is a configuration change that uses that parallelism rather than buying hardware.",
-        "The topic already has 10 partitions spread over 2 brokers, so more partitions give more units of parallel reads and writes. An administrator can increase the partition count without changing the streaming application, which keeps the cost minimal.",
-        "Adding disks or memory (options a and c) only helps if the brokers are the bottleneck, and adding brokers (option b) costs the most. Creating new topics and rerouting data (option d) needs application changes and splits the data across topics.",
-        "Doubling the number of partitions for the single topic (option e) is the right first step to scale Kafka at minimal cost."
-      ]
+      "steps": []
     },
     "da5001-2023-t2-endterm-fn-q158": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "e"
-      ],
       "optionIds": [
         "e"
       ],
-      "steps": [
-        "Separate the three kinds of time in a pipeline: event time (when a sale actually happens), business time (the company's own calendar, such as its week running Sunday to Thursday), and operational time (when the job physically runs and when results are needed).",
-        "Moving the HQ changes the local time zone, which affects only when the job is scheduled and when the report is due, not when sales happen or how the company defines its week. Event time and business time therefore stay the same, and the weekly total still covers the Sunday to Thursday week.",
-        "The daily sums still finish at 1AM local the morning after each day, so all of the week's daily figures are ready well before the Sunday 3AM weekly sum. The 8AM Sunday run is still ahead of the 9AM leadership report in the new local time, so the pipeline needs no change. The correct answer is the option saying no change is required because only operational time shifts, which is option e."
-      ]
+      "steps": []
     },
     "da5001-2023-t2-endterm-fn-q159": {
       "optionIds": [
@@ -163,18 +137,10 @@
     },
     "da5001-2023-t2-endterm-fn-q163": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "d"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "The goal has three parts: cut cost significantly, keep recall (so false negatives do not rise), and keep the per-image time within about 10 to 20 percent of the current 3 seconds. Any option must be judged against all three, not just cost.",
-        "Option a swaps in a ready-made compressed model, but nothing guarantees its recall matches the best recall model, so false negatives could rise. Option c only removes Spark overhead and keeps the same GPU, so the cost saving is small. Option d moves to CPUs and needs a fresh training effort, which is slow and risky for recall.",
-        "Option b starts from the model with the best recall and compresses it only as much as needed to fit the time budget, which keeps the cost reduction targeted. Measuring recall after compression checks directly that false negatives have not gone up, so it meets all three conditions."
-      ]
+      "steps": []
     },
     "da5001-2023-t2-endterm-fn-q165": {
       "model": "claude-haiku-5-5",

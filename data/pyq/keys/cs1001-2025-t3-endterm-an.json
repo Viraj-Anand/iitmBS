@@ -239,19 +239,11 @@
     },
     "cs1001-2025-t3-endterm-an-q14": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b",
         "d"
       ],
-      "optionIds": [
-        "d"
-      ],
-      "steps": [
-        "The outer loop takes the first remaining bill X, and the inner loop scans the rest of Table 1 for bills with the same customer and the same shop as X. Each match increments A, starting from 1 for X itself, so A ends up as the number of bills for that customer at that one shop. N keeps the largest such A.",
-        "Non-matching bills go to Table 3 and are moved back to Table 1 after each pass, so each pass removes every bill of one (customer, shop) pair. The outer loop runs once per distinct customer-shop pair, so count is the number of distinct customer-shop pairs, not the number of bills in the dataset.",
-        "So N is the maximum number of bills one customer received from the same shop. A customer who shops at several shops could have many bills in total while N only counts one shop, so the options that say 'single customer' without the shop condition are false. The statement that N is the maximum number of bills to a single customer from the same shop is the only true one."
-      ]
+      "steps": []
     }
   }
 }

@@ -205,7 +205,7 @@
       ]
     },
     "se2002-2023-t3-endterm-fn-q303": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-reverified",
       "override": true,
       "officialKey": [
         "b",
@@ -217,14 +217,14 @@
         "e"
       ],
       "steps": [
-        "In k-Nearest Neighbour, the value of k controls flexibility: a small k follows the training points closely, while a large k averages over more neighbours and gives a smoother predictor. Smaller k means lower bias and higher variance, and larger k means higher bias and lower variance.",
-        "Cross-validation chose k = 6 as the ideal value, so the friend's guess of k = 2 gives a more flexible, less smooth predictor than the ideal one.",
-        "Because the friend's predictor is more flexible, its bias is lower (option c is right) and its variance is higher (option b is right). The tempting options are wrong: higher bias (a) and lower variance (d) describe a larger k, not a smaller one.",
-        "A more flexible predictor that tracks the noise in the training data is overfitting (option e is right), not underfitting (option f is wrong). So the correct options are b, c and e."
+        "K=6 was chosen by cross-validation as the best trade-off, so K=2 is a much smaller neighbourhood.",
+        "A small K follows individual points closely, so the model is more flexible: lower bias and higher variance.",
+        "It therefore overfits compared with K=6, not underfits.",
+        "Answer: higher variance, lower bias, overfit."
       ]
     },
     "se2002-2023-t3-endterm-fn-q302": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-reverified",
       "override": true,
       "officialKey": [
         "c"
@@ -233,9 +233,10 @@
         "a"
       ],
       "steps": [
-        "WEEKNUM takes a second optional argument, return_type, which sets the day on which each week begins.",
-        "Return_type 1 (or leaving it out) makes the week start on Sunday, so =WEEKNUM(A1, 1) gives the Sunday-start week number. Return_type 2 would start the week on Monday instead.",
-        "Return_type 7 is not a Sunday-start option for WEEKNUM, so =WEEKNUM(A1, 7) is wrong. Changing the Excel options menu does not alter this function's week start, and the starting day can be changed, so 'not possible' is also wrong. The answer is option a."
+        "WEEKNUM(serial, return_type) accepts return_type 1 or 17 for weeks starting Sunday.",
+        "Type 1 is the default and means Sunday start; 2 or 11 means Monday start.",
+        "7 is not a valid return type, and it can be changed by the argument, not by Excel options.",
+        "Answer: =WEEKNUM(A1, 1)."
       ]
     }
   }

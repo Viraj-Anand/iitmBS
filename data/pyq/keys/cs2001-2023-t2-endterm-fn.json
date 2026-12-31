@@ -219,36 +219,18 @@
     },
     "cs2001-2023-t2-endterm-fn-q302": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "b"
-      ],
       "optionIds": [
         "b"
       ],
-      "steps": [
-        "Work out the table state after the COMMIT, because a COMMIT makes all earlier changes permanent and a later ROLLBACK cannot undo them.",
-        "Before the COMMIT, the update sets E06's name to Jainie and the delete removes the row for E02 (Raina). After COMMIT the table is E01 Arthur, E03 Meena, E04 Arthur, E06 Jainie.",
-        "The last update (E04 changed to Raina) comes after SP3, which is set after the commit. ROLLBACK TO SP1 undoes that work, so E04 goes back to Arthur, and the table ends as E01 Arthur, E03 Meena, E04 Arthur, E06 Jainie, which is the table in option b."
-      ]
+      "steps": []
     },
     "cs2001-2023-t2-endterm-fn-q316": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "c"
       ],
-      "optionIds": [
-        "b",
-        "c"
-      ],
-      "steps": [
-        "Work out the target first: the MONITOR component of vendor 13 costs 2250.00, so the threshold is half of that, 1125. The components below 1125 are KEYBOARD 500.50 (vendor 13, SHARMA) and KEYBOARD 450.50 (vendor 11, AKHTAR). So the correct output is AKHTAR and SHARMA.",
-        "Suggestion 1 joins vendor to component on vendor_num, then joins component again as m for the row with name 'MONITOR' and vendor_num 13 (cost 2250), and keeps rows where c.cost < m.cost/2 (1125). This returns AKHTAR and SHARMA, so it is correct. Its second join is the one that brings in the MONITOR row, so the statement that it joins component twice (first to link each vendor to its component, second to pick out vendor 13's MONITOR) is true.",
-        "Suggestion 2 refers to vendor_id in the subquery, but the component table has no such column (the column is vendor_num). The query therefore fails with an error, so it does not give the correct output and the claim that both suggestions give the same correct result is false.",
-        "The statement that the second component join is unnecessary is false. The condition needs the cost of the MONITOR row of vendor 13, which lives in component, so a second reference to component (or a subquery) is required; a single join with only the plain conditions cannot compare against it."
-      ]
+      "steps": []
     },
     "cs2001-2023-t2-endterm-fn-q305": {
       "model": "claude-haiku-5-5",

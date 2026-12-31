@@ -227,7 +227,7 @@
       ]
     },
     "da5005-2024-t3-endterm-fn-q218": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-reverified",
       "override": true,
       "officialKey": [
         "a",
@@ -239,30 +239,20 @@
         "c"
       ],
       "steps": [
-        "Recall how FastText builds a word vector: each word is wrapped in boundary markers, split into character n-grams, and the word's embedding is the sum of its n-gram vectors. This is what lets it handle words it never saw during training.",
-        "Option a is true: an unseen word such as a new inflection can still get an embedding by summing the vectors of its known n-grams. Option b is false: splitting words into character n-grams is the core idea of FastText, not something it avoids.",
-        "Option c is true: \"run\" and \"running\" share many n-grams, so their summed vectors end up close together. Option d is false: \"mouse\" and \"house\" share only some n-grams such as \"ouse\", but their other n-grams and their contexts differ, so the full vectors remain distinct.",
-        "So the correct statements are a and c."
+        "FastText sums n-gram embeddings so it can embed unseen words.",
+        "It does split words into n-grams, so the claim that it does not is wrong.",
+        "run and running share n-grams so they are similar.",
+        "Mouse and house can still be distinguished by their other n-grams, so that claim is wrong."
       ]
     },
     "da5005-2024-t3-endterm-fn-q237": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "b",
         "d"
       ],
-      "optionIds": [
-        "a",
-        "b"
-      ],
-      "steps": [
-        "Feature attribution methods explain a model's prediction by assigning each input feature a score for how much it contributed to that prediction. Ask which listed techniques are built to do this for a deep model.",
-        "Shapley Values assign each feature a contribution based on its average marginal effect across feature coalitions, which is the basis of SHAP explanations for any model, including deep networks. So Shapley Values qualify.",
-        "Integrated Gradients attributes a prediction to input features by accumulating gradients along a path from a baseline input to the actual input. This gives a per-feature importance score, so it qualifies.",
-        "Principal Component Analysis is a dimensionality reduction technique that finds directions of maximum variance in the data. It does not explain individual predictions or attribute importance to features, so it is wrong. Attention Mechanisms produce weights over tokens, but these are not formal per-feature attributions and are not the standard feature-attribution technique here, so they are not selected. The correct options are Shapley Values and Integrated Gradients."
-      ]
+      "steps": []
     }
   }
 }

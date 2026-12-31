@@ -397,42 +397,20 @@
     },
     "ms4003-2024-t2-endterm-an-q393": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "c"
       ],
-      "optionIds": [
-        "a"
-      ],
-      "steps": [
-        "In a SHAP waterfall plot, the bar at the bottom is the base value, which SHAP defines as the expected model output over the background (training) data.",
-        "Each feature's SHAP value then pushes the prediction up or down from this base value, so the plot runs from the base value to the final prediction f(x).",
-        "The option 'overall importance of each feature' describes feature importance rankings, not the starting point, so it is wrong. The options about the model's output without contributions and the prediction before adding contributions both describe the starting point loosely, but the precise meaning of that starting point is the average prediction of the model.",
-        "So the initial value is the average prediction of the model, which is option a."
-      ]
+      "steps": []
     },
     "ms4003-2024-t2-endterm-an-q411": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "14.59",
-      "value": "1458.8",
-      "steps": [
-        "The price-earnings ratio is the market price per share divided by the earnings per share (net income divided by number of shares outstanding), and it is then multiplied by 100 to express it as a percentage.",
-        "With a par value of ₹1 per share, the common stock of ₹1,06,800 means 1,06,800 shares are outstanding. So EPS = 39,900 / 1,06,800, which is about ₹0.3736 per share.",
-        "P/E = 5.45 / 0.3736 = 5.45 × 1,06,800 / 39,900 = 5,82,060 / 39,900 ≈ 14.588 times. Expressed as a percentage, this is about 1458.8%. The sales, assets and retained earnings are not needed."
-      ]
+      "value": "14.59",
+      "steps": []
     },
     "ms4003-2024-t2-endterm-an-q414": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "112865",
-      "value": "-112866",
-      "steps": [
-        "Use the present value formulas: a perpetuity of C per year at rate r is worth C/r today, and a 2-year annuity of C per year is worth C/(1+r) + C/(1+r)^2.",
-        "Sully's perpetuity: 40,000 / 0.065 = 615,384.62.",
-        "Jake's 2-year payments of 4,00,000 a year: 400,000/1.065 + 400,000/1.065^2 = 375,586.85 + 352,663.64 = 728,250.49.",
-        "Sully's payments are worth 615,384.62 - 728,250.49 = -112,865.87, so Sully's are actually worth about 1,12,866 less, and Jake's are worth 1,12,866 more. Sully's payments are not worth more under the question as written."
-      ]
+      "value": "112865",
+      "steps": []
     }
   }
 }

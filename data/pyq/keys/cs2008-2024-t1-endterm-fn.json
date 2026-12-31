@@ -297,21 +297,13 @@
     },
     "cs2008-2024-t1-endterm-fn-q262": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b"
       ],
-      "optionIds": [
-        "c"
-      ],
-      "steps": [
-        "Agglomerative clustering is bottom-up: every point starts as its own cluster, and the closest pair of clusters is merged repeatedly until the desired number of clusters remains. Think about what happens to a point that is far from all others.",
-        "An outlier is far from every other point, so it is not close enough to merge with any group early on. It stays as a singleton or a very small cluster while the dense groups merge among themselves.",
-        "Option c, that it creates separate clusters for outliers, is the correct answer. Option a is wrong because the algorithm does not ignore points, option b is wrong because outliers are not assigned to the nearest cluster by design, and option d is wrong because no removal step happens."
-      ]
+      "steps": []
     },
     "cs2008-2024-t1-endterm-fn-q271": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-reverified",
       "override": true,
       "officialKey": [
         "a",
@@ -325,9 +317,10 @@
         "d"
       ],
       "steps": [
-        "Think about what SGD does across iterations: each step uses one or a few samples, so the training error is noisy and tracked over iterations, and stopping rules such as tol decide when training halts.",
-        "Option b is true: each extra iteration costs more computation time, so more iterations means more time. Option d is true: because the updates are noisy, the training error can go up as well as down and need not decrease at every step.",
-        "Option c is true: tol is a stopping criterion. Training stops once the improvement in the error falls below tol, so it limits how many iterations are performed. Option a is false: more iterations do not reduce the fluctuations in training error, since the noise in each SGD step persists. Option e is false because at least one of the other options is correct. The correct options are b, c and d."
+        "More iterations mean more updates, so more computation time (true).",
+        "tol stops training early when improvement is below tolerance, so it limits iterations (true).",
+        "SGD uses noisy single-sample gradients, so training error can go up and down (true).",
+        "More iterations do not reduce fluctuations; that is false. Answer: b, c, d."
       ]
     },
     "cs2008-2024-t1-endterm-fn-q251": {

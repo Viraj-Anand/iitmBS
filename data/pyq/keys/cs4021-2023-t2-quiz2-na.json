@@ -163,19 +163,10 @@
     },
     "cs4021-2023-t2-quiz2-na-q223": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "To show a problem is NP-complete, you need two things: it lies in NP, and a known NP-complete problem such as 3SAT reduces to it (so it is at least as hard). Since P is assumed not equal to NP, a polynomial-time algorithm for it cannot exist, which rules out the claim that it is easy.",
-        "The option saying it is solvable in polynomial time is wrong: that would make the problem in P, and under the assumption P is not NP it would then not be NP-complete for a different reason. It also contradicts the fact that the problem is hard, and in any case the question asks whether it is NP-complete, which is what the reduction direction decides.",
-        "The option claiming we reduce ALL-or-NOTHING-3SAT to 3SAT goes the wrong way. Such a reduction would only show the new problem is no harder than 3SAT, which does not establish NP-hardness.",
-        "The correct direction is to reduce 3SAT to ALL-or-NOTHING-3SAT, which shows the new problem is NP-hard. Together with membership in NP (guess an assignment and check each clause), this makes it NP-complete, so the answer is the option stating yes because 3SAT reduces to it."
-      ]
+      "steps": []
     }
   }
 }

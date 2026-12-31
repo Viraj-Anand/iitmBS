@@ -191,100 +191,47 @@
     },
     "se2001-2022-t2-endterm-an-q459": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "6",
-      "value": "5",
-      "steps": [
-        "The key is how the arithmetic test (( $i % 2 )) behaves: it succeeds (exit status 0) only when its value is nonzero, so the kill runs only when i is odd. When i is even, the test fails and kill is skipped.",
-        "Each pass starts sleep 100 in the background, so it is the most recent job. For odd i (1, 3, 5, 7, 9, 11), kill % immediately terminates that just-started sleep, which leaves no sleep running from those passes. That accounts for 6 killed sleeps.",
-        "For even i (2, 4, 6, 8, 10), the kill is skipped, so those sleeps keep running. The 11 iterations give 5 surviving sleep processes, so the answer is 5."
-      ]
+      "value": "6",
+      "steps": []
     },
     "se2001-2022-t2-endterm-an-q457": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b",
         "d",
         "e",
         "f"
       ],
-      "optionIds": [
-        "d",
-        "e",
-        "f"
-      ],
-      "steps": [
-        "In an ls -li listing, files with the same inode number are hard links to the same data, and a file whose entry is a symbolic link shows an arrow pointing to its target.",
-        "Entry d is a symbolic link (type l, shown as d -> c), and its target c is in the current directory, so d qualifies. Entries e and f both have inode 18748823, so they are hard links to each other, and both are in the current directory, so both qualify.",
-        "Entries a and c have link counts of 3 and 5, but no other entry in this listing shares their inode numbers. Their other links must lie outside the current directory, which the question rules out, so they are not selected. Entry b has a unique inode and link count 1, so it is not linked.",
-        "The files that are soft or hard links within the current directory are d, e and f."
-      ]
+      "steps": []
     },
     "se2001-2022-t2-endterm-an-q449": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "a",
-        "c",
-        "d",
-        "e"
-      ],
       "optionIds": [
         "a",
         "c",
         "d",
         "e"
       ],
-      "steps": [
-        "A plain > redirection replaces a file's whole content, while >> appends to the end, and touch only updates the timestamp; the shell also refuses to write to a file that lacks write permission for the user.",
-        "Check the permissions first: config.sh is -rwxr--r-- so its owner can write to it, but start.sh is -r-xr--r-- and has no write bit for anyone, so writing to start.sh fails with Permission denied (unless the user is root).",
-        "Option b, cat start.sh > config.sh, is allowed (config.sh is writable) and replaces all of config.sh, so it is excluded. Option c, cat config.sh > start.sh, would replace start.sh, but the write is refused, so start.sh is not overwritten and it stays in the answer.",
-        "Option a, touch config.sh, only updates the timestamp and leaves the content alone. Options d and e use >> to append, which never overwrites the existing content, so they stay in the answer. The commands that do not overwrite the complete file are a, c, d and e."
-      ]
+      "steps": []
     },
     "se2001-2022-t2-endterm-an-q462": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "a",
-        "d",
-        "f"
-      ],
       "optionIds": [
         "a",
-        "c",
         "d",
         "f"
       ],
-      "steps": [
-        "A bare command name runs only if its file is found in a PATH directory, while ./name runs a file in the current directory and bash name runs a file even without execute permission, provided the file exists and is readable.",
-        "The first two chmod/mv/cp lines change things: script3.sh is moved out of the current directory into /home/commands, and script1.sh becomes 777 (executable) in the current directory, with a copy sent to /home/bin/. Script2.sh is unchanged at 744, so its owner can execute it.",
-        "Typing script3.sh works because /home/commands is in PATH, so it is found there with mode 777, and bash script3.sh fails because the file is no longer in the current directory. Typing script1.sh fails because the current directory is not in PATH, while ./script1.sh and bash script1.sh both work.",
-        "So the commands that run successfully from the current directory are script3.sh, ./script1.sh, ./script2.sh and bash script1.sh, which are options a, c, d and f."
-      ]
+      "steps": []
     },
     "se2001-2022-t2-endterm-an-q463": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "c",
         "d",
         "g",
         "i"
       ],
-      "optionIds": [
-        "c",
-        "d",
-        "g",
-        "h"
-      ],
-      "steps": [
-        "Each regex is judged by whether every line it matches satisfies at least one of the four criteria. Unanchored patterns, unescaped dots, and patterns that match a longer or different string than the criterion allows are the usual reasons for rejection.",
-        "Option d, \\b[Aa][Aa]\\b, matches only the whole words AA, aa, Aa and aA, and rejects AAA or Aaa because the word boundaries require exactly two characters. Option g, ^[0-9][0-9]+$, matches only lines made entirely of digits, so it satisfies the first criterion. Option h, ^10.\\.$, matches only lines that start with 1 (never 0) and end with a dot, so it satisfies the fourth criterion.",
-        "Option c, ^[^0].*\\.$, matches lines that do not start with the digit 0 and end with a dot, which is exactly the fourth criterion. So it is correct.",
-        "Rejected: option a (aa|Aa|aA|AA with no anchors) also matches AAA inside a longer word. Option e (10.$) does not require a dot at the end. Option f (^[0-9]+ with no end anchor) allows non-digit characters after the leading digits. Options b and i match three-character words, not the two-character words required by the third criterion."
-      ]
+      "steps": []
     }
   }
 }

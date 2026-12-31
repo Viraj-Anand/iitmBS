@@ -289,19 +289,10 @@
     },
     "cs2001-2022-t3-endterm-an-q259": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b"
       ],
-      "optionIds": [
-        "a"
-      ],
-      "steps": [
-        "A 3-order B tree allows at most 2 keys per node, so a node splits when it gets a third key: the middle key moves up to the parent.",
-        "Building the tree in the given order gives, after 9 is inserted, a root split that leaves 50 as the root with 21 on the left and 63 on the right. Inserting 76 then overflows the node holding 76, 92, 97, so 92 moves up into the node with 63.",
-        "The final tree has root [50], left node [21] with leaves [4,9] and [27], and right node [63,92] with leaves [52], [76], [97].",
-        "So the non-leaf keys are 21, 50, 63 and 92. Option a gives 21, 50, 63 and is the closest match, but it omits 92, so none of the options lists all the non-leaf keys exactly. Option b has 89, which never appears, option c has 4, which is a leaf key, and option d lists only leaf keys."
-      ]
+      "steps": []
     }
   }
 }

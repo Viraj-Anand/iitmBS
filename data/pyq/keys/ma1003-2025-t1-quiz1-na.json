@@ -177,20 +177,12 @@
     },
     "ma1003-2025-t1-quiz1-na-q103": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "b",
         "c"
       ],
-      "optionIds": [
-        "c"
-      ],
-      "steps": [
-        "A set of matrices spans W2 only if every matrix in the set lies in W2 and the set generates all of W2. Here W2 is the set of 2x2 matrices [a b; c d] with a + b = 0 and c + d = 0, which has dimension 2.",
-        "Checking the matrices: B6 = [1 -1; 0 0] and B7 = [0 0; 1 -1] both satisfy a + b = 0 and c + d = 0, so both lie in W2. B1, B2, B3, B4 and B5 each fail one of the two conditions (for example B1 has a + b = 1 and B3 has c + d = 1), so they are not in W2 and any set containing them cannot span W2.",
-        "B6 and B7 are linearly independent, since neither is a scalar multiple of the other. Two independent vectors in a 2-dimensional space span it, so {B6, B7} spans W2. Only the set in option c is correct."
-      ]
+      "steps": []
     }
   }
 }

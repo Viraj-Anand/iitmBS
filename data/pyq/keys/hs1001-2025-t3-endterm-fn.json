@@ -645,18 +645,10 @@
     },
     "hs1001-2025-t3-endterm-fn-q16": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "c"
       ],
-      "optionIds": [
-        "a"
-      ],
-      "steps": [
-        "Choose the article based on the sound of the word that follows the blank, not its spelling: use 'a' before a consonant sound and 'an' before a vowel sound.",
-        "The blank comes before 'peaceful moment'. 'Peaceful' begins with the consonant sound /p/, so the indefinite article 'a' fits, and 'an' would be wrong.",
-        "'The' is also wrong here because the sentence introduces this moment for the first time rather than pointing back to a known one. So the answer is A: 'a'."
-      ]
+      "steps": []
     },
     "hs1001-2025-t3-endterm-fn-q48": {
       "model": "claude-reverified",
@@ -671,19 +663,15 @@
       ]
     },
     "hs1001-2025-t3-endterm-fn-q34": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "model": "claude-reverified",
+      "optionIds": [
         "c"
       ],
-      "optionIds": [
-        "b"
-      ],
       "steps": [
-        "A good restructuring keeps the original meaning: the missing walkway is the single cause, and it produces two effects, reduced accessibility and a safety risk. Check each option against that.",
-        "Option c keeps both verbs but drops the emphatic 'not only ... but also' pattern, so it is a weaker rewrite. Option a and option d reverse the framing into passive 'are caused by' or 'due to' constructions, which are grammatically correct but read more awkwardly than necessary.",
-        "Option b turns the absence into a plain statement, A well-maintained walkway is absent, and joins the two effects with 'causing both safety risks and diminished accessibility'. This keeps the cause and both effects with no change in meaning, and reads most naturally.",
-        "So the most appropriate restructuring is option b."
+        "The original says the absence both reduces accessibility and poses a safety risk, with the absence as the cause.",
+        "Option c keeps the cause as subject and both effects, in the same order.",
+        "Options a, b and d change emphasis or word order and introduce passive or awkward structure.",
+        "Answer: c"
       ]
     }
   }

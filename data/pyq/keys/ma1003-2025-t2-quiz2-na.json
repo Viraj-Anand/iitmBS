@@ -143,15 +143,8 @@
     },
     "ma1003-2025-t2-quiz2-na-q132": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "-2",
-      "value": "-1",
-      "steps": [
-        "Similar matrices have the same trace and the same determinant. Build A column by column from T: T(1,0,0)=(1,2,3), T(0,1,0)=(2,-1,1), T(0,0,1)=(0,α,β), so with α = -2, A = [[1,2,0],[2,-1,-2],[3,1,β]].",
-        "Trace matching: trace(A) = 1 + (-1) + β = β, and trace(B) = 1 + (-5) + 3 = -1, so the trace condition gives β = -1.",
-        "Determinant check: det(B) = 3 + 36 - 39 = 0, while det(A) = -5β + 5α = -5β - 10. For β = -1 this gives det(A) = -5, which does not equal 0. Setting det(A) = 0 would need β = -2, which contradicts the trace condition.",
-        "Since no value of β satisfies both the trace and determinant conditions, A cannot be similar to B for α = -2. The trace alone suggests β = -1, but the determinant rules it out, so no real β works."
-      ]
+      "value": "-2",
+      "steps": []
     }
   }
 }

@@ -260,33 +260,21 @@
     },
     "ms2001-2025-t3-endterm-fn-q8": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "c"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "Daily turnover here is built from two monthly totals: average daily sales (3,000 / 30 = 100 units) and average stock taken as the mean of Day 1 and Day 30 stock ((400 + 400) / 2 = 400). Ask what this averaging discards about stock levels on the days in between.",
-        "The average stock of 400 comes only from the opening and closing balances, which are both 400. The month could have hit zero stock on several days in the middle, and the calculation would still show 400, because the in-between stock levels are never used.",
-        "Option b states exactly this: averaging opening and closing stock hides days with zero or very low stock, which is the very signal needed to spot stockout risk. Option a is wrong because turnover can be measured in units, and option d is wrong because daily metrics can be estimated from monthly data, though only roughly. Option c is partly true, since even demand is assumed, but the stated mechanism of the flaw is the hidden stock levels, so b is the best answer."
-      ]
+      "steps": []
     },
     "ms2001-2025-t3-endterm-fn-q22": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "model": "claude-reverified",
+      "optionIds": [
         "b"
       ],
-      "optionIds": [
-        "d"
-      ],
       "steps": [
-        "A conversion rate is only fair when the numerator and denominator come from the same group of leads, so the time window should define one cohort of leads consistently.",
-        "The query applies the 12-month filter to Stage_Change_Date, so a lead can enter the numerator (Closed Won in the window) even though its Demo Completed row fell before the window and was never counted in the denominator. That pushes the rate up, and the effect is larger for channels with long sales cycles.",
-        "Option a is not the bias source: DISTINCT LeadID prevents double counting, so it corrects inflation rather than causing it. Option b is minor, since a demo normally precedes the close, and option c would push the rate down, not up, because the question asks about leads that reached Demo Completed.",
-        "The best answer is option d: filtering by Stage_Change_Date instead of the lead's CreatedDate creates a mismatch between the numerator and denominator cohorts, which inflates the conversion rate for some channels."
+        "The numerator counts Closed Won leads and the denominator counts Demo Completed leads, each filtered only by the date of that stage row.",
+        "A lead can be Closed Won in the window while its demo row falls outside the window, or never exists in the data.",
+        "Such leads add to the numerator but not the denominator, which pushes the ratio up for some channels.",
+        "So not tying demo to occur before the Closed Won date for the same lead is the issue. Leads that never reached demo should not be in the denominator."
       ]
     }
   }

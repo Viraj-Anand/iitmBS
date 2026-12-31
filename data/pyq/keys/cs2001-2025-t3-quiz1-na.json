@@ -139,40 +139,19 @@
     },
     "cs2001-2025-t3-quiz1-na-q265": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "c",
         "d"
       ],
-      "optionIds": [
-        "a",
-        "d"
-      ],
-      "steps": [
-        "The target query needs student names joined through Enrollment to Student (on SId) and to Course (on CId), filtered by CName = 'DBMS' and Term = 3, with duplicates removed. Any option that omits either join condition or does not tie the output name to the joined student is wrong.",
-        "Option a uses two natural joins: Student joins Enrollment on SId and Enrollment joins Course on CId, since those are the only shared attribute names. It then applies the DBMS and Term 3 filters and selects DISTINCT name, which matches the target (treating Term as the same type in both places).",
-        "Option b takes a plain Cartesian product of Student, Course and Enrollment with no join conditions. It would return every student's name whenever any DBMS enrollment exists in Term 3, so it is not equivalent.",
-        "Option c is a tuple relational calculus expression whose output variable t is never tied to the student's name (there is no t.Name = s.Name condition), so it does not return the names. It is not equivalent as written.",
-        "Option d is a domain relational calculus expression. Its Student tuple <x, y, z> makes y the Name, the Course condition fixes CName = 'DBMS', the Enrollment condition fixes Term = 3, and x = n and a = o enforce the SId and CId joins. So it returns exactly the distinct names, and a and d are the correct options."
-      ]
+      "steps": []
     },
     "cs2001-2025-t3-quiz1-na-q272": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "b"
-      ],
       "optionIds": [
         "b"
       ],
-      "steps": [
-        "A correct CREATE TABLE for Teams must match the schema in Figure 3: Team_id is a string(100) primary key, Team_name and Coach are string(100), and ICC_ranking is an integer, with no extra foreign keys that the diagram does not show.",
-        "Option b matches this exactly: Team_id varchar(100) PRIMARY KEY, Team_name varchar(100), Coach varchar(100), ICC_ranking int.",
-        "Option a is wrong because Team_id is defined twice (once as the primary key and again in the foreign key clause), and its reference to Points_table runs the wrong way, since the diagram links Points_table.Team_id to Teams.Team_id.",
-        "Option c creates a table with the same columns but drops the PRIMARY KEY on Team_id, so it does not match the schema. Option d uses UNIQUE instead of PRIMARY KEY, uses the foreign key syntax without the FOREIGN KEY keyword, and points at Players(Team_id), which is not a key of Players.",
-        "Only option b is the correct query for creating Teams."
-      ]
+      "steps": []
     }
   }
 }

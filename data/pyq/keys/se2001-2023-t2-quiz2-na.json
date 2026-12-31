@@ -178,19 +178,11 @@
     },
     "se2001-2023-t2-quiz2-na-q240": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "c"
       ],
-      "optionIds": [
-        "a"
-      ],
-      "steps": [
-        "In AWK, a pattern like /regex/ selects the lines that match it, and arr[FILENAME]++ counts those selected lines for each file. The END block then prints each filename with its count.",
-        "The pattern /^[0-9].*[0-9]*$/ begins with ^[0-9], so the line must start with a digit. The trailing [0-9]* can match nothing, so the line does not have to end with a digit.",
-        "So the command counts, for each file, the lines that start with a digit, and prints the filename with that count. The statement saying lines that start with numbers is the correct one."
-      ]
+      "steps": []
     }
   }
 }

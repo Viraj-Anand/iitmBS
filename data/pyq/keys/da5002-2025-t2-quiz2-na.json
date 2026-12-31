@@ -153,34 +153,17 @@
     },
     "da5002-2025-t2-quiz2-na-q206": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "d"
-      ],
       "optionIds": [
         "d"
       ],
-      "steps": [
-        "In DDPM ancestral sampling, each reverse step draws x_{t-1} from a Gaussian with mean mu(x_t, t) and standard deviation sigma_t, written as x_{t-1} = mu(x_t, t) + sigma_t z with z drawn from N(0, I). The question is why z is switched off at the last step.",
-        "At the final step (t = 0, i.e. the last reverse step to the clean image), the sample is taken to be the predicted mean, which is the best reconstruction of the data. Dropping z here means the output is treated as deterministic, rather than being a random draw from the posterior.",
-        "Adding fresh Gaussian noise at that last step would perturb the predicted clean image and corrupt the final output, so it is omitted. Each of the three stated reasons describes this same design choice, so all of them are correct."
-      ]
+      "steps": []
     },
     "da5002-2025-t2-quiz2-na-q208": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "c"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "sqrt_alpha_cumprod is a 1D tensor of length T, and t holds one time index per image. Indexing it with t gives a 1D tensor of shape [batch_size], which cannot broadcast against x_0 of shape [batch_size, C, H, W] without an explicit reshape.",
-        "The gather-only option (sqrt_alpha_cumprod.gather(0, t)) returns the right values but still has shape [batch_size], so it does not fix the broadcasting bug. The embedding option fails because F.embedding expects a 2D weight matrix, not a 1D schedule.",
-        "Indexing with [t] and then calling .view(-1, 1, 1, 1) gives shape [batch_size, 1, 1, 1], which broadcasts correctly over the image dimensions. The reshape is a view, so it adds no extra memory beyond the small batch-sized index result.",
-        "The option [t][:, None, None, None] gives the same shape, but the explicit view(-1, 1, 1, 1) is the clearest correct and memory-light choice, so option b is the answer."
-      ]
+      "steps": []
     }
   }
 }

@@ -259,38 +259,19 @@
     },
     "ma1003-2025-t2-endterm-fn-q319": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b",
         "d",
         "e"
       ],
-      "optionIds": [
-        "b",
-        "d"
-      ],
-      "steps": [
-        "Recall that for a 2 x 2 orthogonal matrix A we have A^T A = I, so taking determinants gives det(A)^2 = 1, and checking closure means testing whether the defining equation A^T A = I still holds for the new matrix.",
-        "Option a is false: if A = B = I, then A + B = 2I, and (2I)^T(2I) = 4I, which is not I, so the sum is not orthogonal. Option c is false: taking c = 0 gives the zero matrix, which is not orthogonal.",
-        "Option b is true: for A, B in O(2), (AB)^T(AB) = B^T A^T A B = B^T B = I, so AB is orthogonal. Option d is true: det(A)^2 = det(A^T A) = det(I) = 1, so det(A) = 1 or -1.",
-        "Option e is false: a rotation has determinant 1 while a reflection has determinant -1, so the two kinds of elements cannot be matched by a determinant-preserving relation such as similarity. So the correct options are b and d."
-      ]
+      "steps": []
     },
     "ma1003-2025-t2-endterm-fn-q336": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "d"
-      ],
-      "steps": [
-        "The Hessian test classifies a critical point using the Hessian matrix: if its determinant is positive and the diagonal entries are positive it is a local minimum, if the determinant is positive and they are negative it is a local maximum, if the determinant is negative it is a saddle point, and if the determinant is zero the test gives no conclusion.",
-        "Here the function is phi(x) = ||Ax - b||^2, whose Hessian is a constant multiple of A^T A. Computing A^T A for the columns (1,1,1), (1,-1,0), (2,0,1) gives the matrix [[3,0,3],[0,2,2],[3,2,5]].",
-        "The determinant of this matrix is 3(2*5 - 2*2) - 0 + 3(0*2 - 2*3) = 18 - 18 = 0. This is consistent with the columns of A being linearly dependent, since the third column equals the first plus the second... more precisely (1,1,1) + (1,-1,0) - (2,0,1) = 0.",
-        "Because the Hessian determinant is zero, the second-derivative test cannot decide whether the critical point is a minimum, maximum or saddle. So the correct conclusion is that the Hessian test is inconclusive, which is option d, and the other three options are ruled out."
-      ]
+      "steps": []
     }
   }
 }

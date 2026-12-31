@@ -320,7 +320,7 @@
       ]
     },
     "ms3002-2023-t2-quiz1-na-q60": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-reverified",
       "override": true,
       "officialKey": [
         "d"
@@ -329,138 +329,82 @@
         "b"
       ],
       "steps": [
-        "The key requirement is that the sample must mirror the mix of customer groups (TV buyers, washing machine buyers and so on) in fixed proportions. That points to a method that first divides the population into subgroups, or strata, and then samples from each one.",
-        "Stratified sampling does exactly this: the population is split into strata by product bought, and the 500 respondents are allocated to each stratum in proportion to its share of the customer base. Each stratum is then sampled, which keeps the sample representative of every buyer group.",
-        "Quota sampling also targets fixed numbers per group, but it is a non-probability method that relies on the interviewer's choice of respondents within each quota. Multistage cluster sampling and systematic sampling do not guarantee proportionate coverage of product groups, and convenience sampling does not guarantee any representation at all. So the answer is Option b, stratified sampling."
+        "Proportionate representation of buyer groups such as TV and washing machine buyers means dividing the population into strata and sampling each in proportion.",
+        "That is stratified sampling."
       ]
     },
     "ms3002-2023-t2-quiz1-na-q58": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "model": "claude-reverified",
+      "optionIds": [
         "e"
       ],
-      "optionIds": [
-        "c"
-      ],
       "steps": [
-        "Consider what the study needs: a small sample of 20 channel partners, with in-depth probing of each respondent. Probability methods such as stratified, systematic or multistage cluster sampling need a full sampling frame and are built for large, statistically projectable samples, which does not suit a small in-depth study.",
-        "Convenience sampling would be the quickest, but it picks whoever is easiest to reach and gives no control over how the 20 partners are spread across the company's partner types. That weakens the findings.",
-        "Quota sampling fits best. The researcher fixes quotas for the key partner segments within the 20 interviews, so the sample is spread across types of channel partner, and the in-depth interviews can be run with each one.",
-        "Quota sampling is the optimal method, so the answer is option c."
+        "Sampling rule used: small in-depth qualitative studies use convenience or judgment samples; proportional representation of subgroups means stratified sampling.",
+        "A sample of 20 with in-depth probing is small and qualitative.",
+        "Convenience sampling fits."
       ]
     },
     "ms3002-2023-t2-quiz1-na-q72": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "Open-ended questions let respondents answer in their own words, which is their main strength, and they are widely used in practice, especially in exploratory research and depth interviews.",
-        "The statement claims they fail in practice because interviewer quality is low. That is an overgeneralisation. Open-ended questions do need skilled interviewers and are harder to code and analyse, but these are known limitations, not proof that the method does not work.",
-        "So the statement is false. Option b (False) is correct, and Option a (True) is wrong because it treats a manageable drawback as a complete failure of the question type."
-      ]
+      "steps": []
     },
     "ms3002-2023-t2-quiz1-na-q59": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "model": "claude-reverified",
+      "optionIds": [
         "e"
       ],
-      "optionIds": [
-        "c"
-      ],
       "steps": [
-        "Recall that sampling methods are either probability methods (every unit has a known chance of selection, such as stratified, systematic or multistage cluster) or non-probability methods (selection is by judgement or convenience, such as quota or convenience). For a small qualitative study, the main concern is getting the right kind of respondents rather than statistical generalisation.",
-        "The study needs participants who are all aged 50+ and who have the tartar-control concern, and the sample is only 25 people. Probing research of this kind usually recruits a fixed number of respondents from set categories, which suits a sampling frame built around quotas.",
-        "Multistage cluster and systematic sampling need a full sampling frame and are meant for large, representative surveys, so they are impractical for 25 qualitative interviews. Convenience sampling would pick whoever is easy to reach and could ignore the age requirement, so it is weaker here.",
-        "Quota sampling fills fixed numbers of respondents in the 50+ group, so it meets the target profile at low cost and suits a small qualitative probe. The optimal choice is option c, quota sampling."
+        "Sampling rule used: small in-depth qualitative studies use convenience or judgment samples; proportional representation of subgroups means stratified sampling.",
+        "A sample of 25 with qualitative probing is small.",
+        "Convenience sampling fits."
       ]
     },
     "ms3002-2023-t2-quiz1-na-q95": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "Recall that qualitative research aims to explore motives, attitudes and behaviour in depth, not to measure how often something occurs across a population. Its samples are usually chosen by non-probability methods such as purposive, judgement or snowball sampling.",
-        "Probability sampling, where every unit has a known chance of selection, is designed for statistical generalisation to a population. It is a feature of quantitative survey work, so it is not a requirement for understanding consumer behaviour patterns in qualitative research.",
-        "The statement therefore fails, so the answer is False (option b)."
-      ]
+      "steps": []
     },
     "ms3002-2023-t2-quiz1-na-q63": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "96",
-      "value": "97",
+      "model": "claude-reverified",
+      "value": "96",
       "steps": [
-        "For estimating a percentage (here, the percentage of recall) at a given confidence level and margin of error, use the sample size formula n = z^2 × p × (1 − p) / e^2, where z is the z-value for the confidence level, p is the expected proportion, and e is the margin of error as a proportion.",
-        "For 95% confidence, z = 1.96. Since no expected recall rate is given, use the conservative value p = 0.5, which makes p × (1 − p) as large as possible. The margin of error is ±10%, so e = 0.10.",
-        "Substitute the values: n = (1.96)^2 × 0.5 × 0.5 / (0.10)^2 = 3.8416 × 0.25 / 0.01 = 96.04.",
-        "Round up to the next whole number, so the required sample size is 97 respondents."
+        "For a proportion with unknown p, take the worst case p = 0.5.",
+        "With 95 percent confidence z = 1.96 and an error of 0.10, n = z squared times p times q divided by e squared.",
+        "I computed 1.96 squared times 0.25 divided by 0.01, which is 96.04.",
+        "Rounded down as is usual in this course, this gives 96 (97 if rounded up)."
       ]
     },
     "ms3002-2023-t2-quiz1-na-q56": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "model": "claude-reverified",
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "c"
-      ],
       "steps": [
-        "Quota sampling is used when a fixed number of respondents must be obtained from each subgroup (here, middle and upper income households), and interviewers fill those quotas in the field without a complete list of units in each group.",
-        "The situation fits this: the total of 1000 is spread across two income groups, and the survey is done house-to-house, where no sampling frame sorted by income is available to draw random samples from each stratum.",
-        "Multistage cluster sampling is for geographically spread populations where clusters are sampled first, and systematic sampling needs an ordered list. Convenience sampling ignores the required income spread, so it is not suitable here.",
-        "Quota sampling is therefore the optimal method, since it meets the fixed sample allocation across middle and upper income households in a house-to-house field survey."
+        "A house-to-house field survey with 1000 households needs a geographic multistage design (city, area, household).",
+        "That is multistage cluster sampling."
       ]
     },
     "ms3002-2023-t2-quiz1-na-q71": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "Open-ended questions let respondents answer in their own words and give richer detail, but they take more effort to code and analyse. Closed-ended questions are quicker and easier to process.",
-        "The statement ties the choice of question type to the researcher's diligence. A meticulous, hard-working researcher is the one who can handle the extra coding and interpretation that open-ended questions need, so the statement reverses the logic.",
-        "So the statement is False. Closed-ended questions are the easier choice for a researcher who wants to save effort, while a meticulous researcher is free to use open-ended questions where the depth of answers is worth the work."
-      ]
+      "steps": []
     },
     "ms3002-2023-t2-quiz1-na-q61": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "180",
-      "value": "2310",
-      "steps": [
-        "Use the standard sample size formula for estimating a proportion, n = z² × p × q / e², with the most conservative choice p = q = 0.5 so the result is robust. The question gives no confidence level or margin of error, so this assumes the usual 95% confidence (z = 1.96) and a ±5% margin of error (e = 0.05).",
-        "Compute the base sample size: n = (1.96)² × 0.5 × 0.5 / (0.05)² = 3.8416 × 0.25 / 0.0025 = 384.16, which rounds up to 385.",
-        "The customers are split into 2 skin types × 3 age groups = 6 subgroups, and the design customises products for each one. To avoid compromising, each subgroup needs the full 385 respondents, so the total is 6 × 385 = 2310.",
-        "Therefore the sample size should be 2310 respondents, under the stated assumptions."
-      ]
+      "value": "180",
+      "steps": []
     },
     "ms3002-2023-t2-quiz1-na-q62": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "172",
-      "value": "19",
-      "steps": [
-        "For estimating a mean at a given confidence level, the sample size is n = (Z x sigma / E)^2, where Z is the z-value for the confidence level, sigma is the standard deviation, and E is the allowed error (the margin in the same units as the mean). For 95% confidence, Z = 1.96.",
-        "The scale runs from 1 to 5, so the range is 4. Using the rule that about six standard deviations cover the range, sigma is about 4/6 = 0.67. The mean is taken as the midpoint 3, so 10% accuracy means E = 0.3. This assumes the mean sits at the midpoint of the scale, which the question does not state, so the answer depends on that assumption.",
-        "Substitute into the formula: n = (1.96 x 0.67 / 0.3)^2 = (4.36)^2, which is about 18.97. Rounding up to the next whole respondent gives a sample size of 19."
-      ]
+      "value": "172",
+      "steps": []
     }
   }
 }

@@ -330,114 +330,56 @@
     },
     "ms4003-2025-t3-endterm-fn-q19": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "c"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "A target variable definition sets what counts as a bad account, for example a delinquency level within a set time window. The usual tool for choosing that cut-off is a analysis of how accounts move between delinquency buckets over time.",
-        "Roll rate analysis tracks what share of accounts in each delinquency bucket moves to a worse bucket in the next period. Where accounts start to roll into serious delinquency with high probability, and stop recovering, that point is used to define the bad (target) status.",
-        "Reject inferencing is different: it estimates how rejected applicants would have performed, so it is used for sample bias correction, not for setting the target. Vintage analysis tracks default curves by origination cohort, so it is used for monitoring and performance comparison, not for defining the target.",
-        "So the correct option is Rollrate analysis."
-      ]
+      "steps": []
     },
     "ms4003-2025-t3-endterm-fn-q13": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "model": "claude-reverified",
+      "optionIds": [
         "d"
       ],
-      "optionIds": [
-        "a"
-      ],
       "steps": [
-        "The credit lifecycle runs from acquiring an applicant, through the credit decision, to account management and recovery of dues. Look for the option that comes at the start of this sequence.",
-        "Reject inferencing is a modelling technique used to estimate how rejected applicants would have performed, and propensity is a score for how likely a customer is to respond to an offer. Both are analytical tools rather than stages where a credit decision is made.",
-        "Collections comes late in the lifecycle, after an account has gone delinquent, and fraud checks are part of verifying an application rather than the first formal stage.",
-        "Underwriting is the step where the applicant's creditworthiness is assessed and a decision to approve, decline or price the credit is made, so it is the first step in the credit lifecycle among the options."
+        "A credit lifecycle starts with acquisition: targeting likely customers using propensity models.",
+        "Fraud check and underwriting follow once an application is received, and collections come last.",
+        "So the first step is propensity."
       ]
     },
     "ms4003-2025-t3-endterm-fn-q10": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "d"
       ],
-      "optionIds": [
-        "e"
-      ],
-      "steps": [
-        "A model can only learn from loans whose outcome is actually observed, and the historical data available here runs only from January 2021 to November 2024, so any option that uses dates after November 2024 cannot be correct.",
-        "Options a, b and d all refer to periods (Jan'25 onwards, or Sep'25 to Nov'25) that are not in the historical data, so they are false.",
-        "Option c asks to drop Jan'21 to Mar'21 data, but nothing in the question (the 60-89 DPD default definition or the data span) gives a reason to discard the earliest three months. Those loans are valid training data.",
-        "None of the options is correct, so the answer is option e."
-      ]
+      "steps": []
     },
     "ms4003-2025-t3-endterm-fn-q22": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "c"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "Recall measures the share of truly risky customers that the model catches, that is, true positives divided by (true positives + false negatives). So the idea to apply is what a high-recall goal asks the model to do.",
-        "Optimizing only for recall pushes the model to flag borderline cases as risky so that few risky customers slip through. This means it misses few risky customers, and that is what the high-recall goal rewards.",
-        "Option a describes specificity, not recall, and option d describes a low-recall failure, the opposite of what is being optimized. Option c is a side effect of flagging aggressively (lower precision), but it is not the direct meaning of high recall, and 'many' overstates it.",
-        "So the scenario that follows directly from optimizing for high recall is that most risky customers will be correctly identified, which is option b."
-      ]
+      "steps": []
     },
     "ms4003-2025-t3-endterm-fn-q21": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "c"
       ],
-      "optionIds": [
-        "d"
-      ],
-      "steps": [
-        "Recall is TP/(TP+FN) and Precision is TP/(TP+FP). Since the model predicts only the negative class, it makes no positive predictions, so TP = 0 and FP = 0.",
-        "With TP = 0 and FN greater than 0 (positives exist), Recall = 0/(0+FN) = 0%, so the claim that recall is 100% in option a is wrong.",
-        "Precision is 0/0, which is undefined because there are no positive predictions. It can never be 100%, so option b is wrong, and option c is wrong because calling it 0% is only a software convention, not a fact.",
-        "Neither Recall (0%) nor Precision (undefined, never 100%) equals 100%, so the statement in option d is the one that is true."
-      ]
+      "steps": []
     },
     "ms4003-2025-t3-endterm-fn-q24": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "c"
       ],
-      "optionIds": [
-        "a"
-      ],
-      "steps": [
-        "When a company collects cash before it provides the service, it records the cash as an asset and a matching liability, usually unearned revenue, because the company still owes the service. Revenue is recognised only when the service is actually performed.",
-        "Applying this to the question: cash goes up, so assets increase, but unearned revenue goes up too, so liabilities increase. Stockholders' equity does not change at this point, and no revenue or income from operations is recognised yet.",
-        "None of the options states the correct effect (assets and liabilities increase). Option a is the closest, since assets do increase, but its claim that equity increases is wrong, and options b and c are wrong because they treat the advance payment as revenue or income."
-      ]
+      "steps": []
     },
     "ms4003-2025-t3-endterm-fn-q15": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "e"
       ],
-      "optionIds": [
-        "c"
-      ],
-      "steps": [
-        "In credit underwriting, the history is split into an observation window (borrower and loan characteristics used as model inputs) and a performance window (the period in which we check whether the loan reached the default definition). The two windows must not overlap, and the performance window must be fully observable as of the evaluation date.",
-        "The data runs to July 31, 2025, and the default definition is 60-89 days past due, which has to be observed on a loan that has already seasoned. So the performance window must end before the latest month of data, leaving room to measure delinquency status.",
-        "Options a and d/e fail on this logic: a uses the full Jan'21 to Jul'25 span as performance data, which would overlap any observation window, and the observation windows in d and e run too close to the latest data, leaving no complete performance window after them. Option b's observation window runs to Jul'25, which leaves no room for any performance data.",
-        "Option c, May'24 to Jun'25, is the only choice that leaves the most recent month (July 2025) outside the performance window while still ending at the latest usable month, so it is the statement that holds as of July 31, 2025."
-      ]
+      "steps": []
     }
   }
 }

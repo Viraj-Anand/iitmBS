@@ -229,21 +229,11 @@
     },
     "cs3004-2022-t3-endterm-an-q67": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "c",
         "d"
       ],
-      "optionIds": [
-        "b",
-        "e"
-      ],
-      "steps": [
-        "Dropout with dropout probability p means each neuron is dropped (switched off) independently with probability p during training, so the kept fraction is 1 - p, and at inference no neurons are dropped, but each weight is scaled by the keep probability 1 - p so the expected activations match training.",
-        "Applying this with p = 0.75: during each training iteration about 75% of neurons are dropped, so option b is correct. Option c is wrong because it says 25% are dropped, which is the keep rate, not the drop rate, and b and c cannot both hold.",
-        "Option a is wrong because dropout does not remove weights permanently and is not applied at inference; the network at test time uses all its weights, just scaled. Option d is wrong because the scaling factor is 1 - p = 0.25, not p = 0.75.",
-        "Option e is correct: each weight is multiplied by 1 - p during inference. Option f is wrong because dropout is routinely combined with other regularizers such as L2 weight decay, early stopping and data augmentation. So the correct statements are b and e."
-      ]
+      "steps": []
     }
   }
 }

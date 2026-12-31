@@ -118,22 +118,12 @@
     },
     "ma1003-2024-t2-quiz1-na-q150": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "c",
         "d"
       ],
-      "optionIds": [
-        "a",
-        "d"
-      ],
-      "steps": [
-        "Ax = b is consistent for every b in R^n exactly when the columns of A span R^n, which for a square matrix means A has rank n, i.e. A is invertible. So the right conditions are the ones that force full rank.",
-        "Option a is true: a diagonal matrix with non-zero diagonal entries has determinant equal to the product of those entries, which is non-zero, so A is invertible. Option d is true: a reduced row echelon form with no zero rows has a pivot in every row, so the rank is n.",
-        "Option b is false: column dependence does not force full rank, since A could still have fewer than n independent columns and miss some b. Option c is false: it only gives consistency for one specific b, not for every b.",
-        "Option e is false: having at least n-1 independent rows only gives rank n-1 or n. A matrix of rank n-1 (for example one with a zero row in its echelon form) can fail to be consistent for some b."
-      ]
+      "steps": []
     }
   }
 }

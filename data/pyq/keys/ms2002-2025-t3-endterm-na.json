@@ -282,114 +282,53 @@
     },
     "ms2002-2025-t3-endterm-na-q4": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "d"
       ],
-      "optionIds": [
-        "c"
-      ],
-      "steps": [
-        "A pie chart is a circular chart that shows how the parts of one whole are proportioned, so it suits data where the complete set and each share of it matter.",
-        "Outliers are individual extreme values, and a pie chart cannot show them clearly, so option a is wrong. Trends over time are better shown with a line chart, so option b is also wrong.",
-        "Option c fits because a pie chart presents the entire data set as one whole divided into slices, so it is the best choice when the whole data needs to be shown. Option d is therefore not needed."
-      ]
+      "steps": []
     },
     "ms2002-2025-t3-endterm-na-q19": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "3",
-      "value": "6",
-      "steps": [
-        "Each constraint in the primal (in standard maximisation form, with all constraints of type less than or equal to) gives one decision variable in the dual, so the count of dual variables equals the count of primal constraints.",
-        "The primal decision variables are the numbers of Phone, TV and Mouse to produce. The constraints are the machine-hour capacity limits, one for each of the six operations: Welding, Drilling, Cutting, Soldering, Cleaning and Inspection. That gives six primal constraints, while the three product variables only give three dual constraints.",
-        "So the dual has 6 decision variables, one for each operation's capacity constraint, and 3 constraints, one for each product."
-      ]
+      "value": "3",
+      "steps": []
     },
     "ms2002-2025-t3-endterm-na-q30": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "4.8325",
-      "value": "2.667",
-      "steps": [
-        "In this dummy-variable regression, each gearbox coefficient is measured against the base level (AMT). The part worth of a gearbox is its coefficient, so the change from DSG to AT is the AT coefficient minus the DSG coefficient.",
-        "From Figure-6, the AT Gearbox coefficient is 4.833 (exactly 29/6) and the DSG Gearbox coefficient is 2.167 (exactly 13/6).",
-        "The difference is 4.8333... minus 2.1667..., which equals 16/6 = 2.6667. Rounded to three decimal places, the part worth of upgrading from DSG to AT is 2.667."
-      ]
+      "value": "4.8325",
+      "steps": []
     },
     "ms2002-2025-t3-endterm-na-q34": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "6968.725",
-      "value": "5575.0000",
-      "steps": [
-        "The dual variables of the business unit constraints are the weights (lambdas) that build the efficient reference point for business unit 3. Only units 2 and 5 have non-zero weights, so the target for unit 3 is 0.45 times unit 2 plus 0.35 times unit 5.",
-        "Output 1 of unit 2 is 8500 and output 1 of unit 5 is 5000. The projected Output 1 for unit 3 is 0.45 x 8500 + 0.35 x 5000 = 3825 + 1750.",
-        "So the projected Output 1 for business unit 3 is 5575, which is 5575.0000 to four decimal places."
-      ]
+      "value": "6968.725",
+      "steps": []
     },
     "ms2002-2025-t3-endterm-na-q35": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "23.5",
-      "value": "18.8000",
-      "steps": [
-        "In DEA, the non-zero dual variables of the envelopment model are the weights (lambdas) on the peer units that form the benchmark for the unit being evaluated. Here only BU 2 (0.45) and BU 5 (0.35) have non-zero weights, so they alone build the target for BU 3.",
-        "The target value of Output 2 is the weighted sum of the peers' Output 2 values: 0.45 × 20 + 0.35 × 28.",
-        "This gives 9 + 9.8 = 18.8, so the target Output 2 for HCU 3 is 18.8000."
-      ]
+      "value": "23.5",
+      "steps": []
     },
     "ms2002-2025-t3-endterm-na-q22": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "d",
         "e"
       ],
-      "optionIds": [
-        "e"
-      ],
-      "steps": [
-        "In the canonical form of a maximisation primal (maximise c'x subject to Ax ≤ b, x ≥ 0), the dual is minimise b'y, so the dual objective coefficients are the right-hand-side capacities b of the primal constraints, not the profits.",
-        "Each operation's capacity is (number of machines) × 16 hours × 60 minutes, since the table is in minutes. That gives welding 3 × 960 = 2880, drilling 10 × 960 = 9600, cutting 4 × 960 = 3840, soldering 6 × 960 = 5760, cleaning 3 × 960 = 2880 and inspection 2 × 960 = 1920.",
-        "The profits 300, 700 and 200 are primal objective coefficients, so they become right-hand sides of the dual constraints, not dual objective coefficients. The values 16 and 10 are an hour count and a machine count, and 4800 matches no capacity.",
-        "Of the listed options, only 2880 appears as a primal right-hand side (welding capacity, and also cleaning capacity). So the answer is option e only."
-      ]
+      "steps": []
     },
     "ms2002-2025-t3-endterm-na-q20": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "2",
-      "value": "5",
-      "steps": [
-        "Write the primal as maximise 300P + 700T + 200M, subject to one machine-time constraint per operation (each machine-day gives 16 x 60 = 960 minutes), with P, T, M >= 0. In canonical form every constraint is a less-than-or-equal inequality, so the dual has one variable per operation, and a dual variable is zero whenever its primal constraint has slack.",
-        "Capacities in minutes: Welding 3 x 960 = 2880, Drilling 10 x 960 = 9600, Cutting 4 x 960 = 3840, Soldering 6 x 960 = 5760, Cleaning 3 x 960 = 2880, Inspection 2 x 960 = 1920.",
-        "Usage at 64 Phones, 100 TVs and 300 Mice: Welding 512 + 2000 + 300 = 2812 (slack 68), Drilling 1920 + 1700 + 4500 = 8120 (slack 1480), Cutting 128 + 2400 + 900 = 3428 (slack 412), Soldering 2944 + 2200 + 600 = 5744 (slack 16), Cleaning 960 + 1200 + 600 = 2760 (slack 120), Inspection 320 + 700 + 900 = 1920 (no slack).",
-        "Five operations have slack, so by complementary slackness their dual values are 0. Only the inspection constraint is fully used, so its dual value can be non-zero. The number of dual variables equal to 0 is therefore 5."
-      ]
+      "value": "2",
+      "steps": []
     },
     "ms2002-2025-t3-endterm-na-q32": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "25.895",
-      "value": "0.00",
-      "steps": [
-        "Customer weightage (relative importance) of an attribute is its utility range divided by the sum of the utility ranges of all attributes in the model. Each attribute's range is the largest minus the smallest part-worth, with the base level counted as 0.",
-        "The regression in Figure-6 has only five dummy variables: Maruti, Skoda, 11 Inch Tough Screen, AT Gearbox and DSG Gearbox. These cover the Brand, Infotainment and Gearbox attributes (18 = 3 x 2 x 3 full-factorial profiles). No Engine variable appears anywhere in the output.",
-        "Because Engine has no coefficient in the model, it does not vary across the profiles that were rated. Its part-worth range is therefore zero, so its share of the total utility range is 0 out of 9.0 (the total from the other attributes: Brand 1.833 + Infotainment 2.333 + Gearbox 4.833).",
-        "So the weightage given to Engine is 0.00%."
-      ]
+      "value": "25.895",
+      "steps": []
     },
     "ms2002-2025-t3-endterm-na-q16": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "1.15",
-      "value": "1.38",
-      "steps": [
-        "With two independent variables, each VIF equals 1/(1 - R^2), where R^2 comes from regressing one independent variable on the other. Model-4 is that regression, so its R^2 gives the VIF.",
-        "Model-1 has total df 14, so there are 15 observations. Model-4 has one predictor, so its regression df is 1 and residual df is 13. Regression SS = 248.4 x 1 = 248.4, and residual SS = 50.56 x 13 = 657.28.",
-        "Total SS = 248.4 + 657.28 = 905.68, so R^2 = 248.4 / 905.68 = 0.2743. Then VIF = 1 / (1 - 0.2743) = 1 / 0.7257 = 1.378, which rounds to 1.38."
-      ]
+      "value": "1.15",
+      "steps": []
     }
   }
 }

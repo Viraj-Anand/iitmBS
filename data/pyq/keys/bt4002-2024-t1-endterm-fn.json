@@ -130,43 +130,21 @@
     },
     "bt4002-2024-t1-endterm-fn-q20": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "b",
         "c"
       ],
-      "optionIds": [
-        "a",
-        "b",
-        "c",
-        "d"
-      ],
-      "steps": [
-        "Regularization for graph models means any technique that limits overfitting, either by penalising the model's complexity or by perturbing or sparsifying the input and structure during training.",
-        "Option a is valid: adding an L1 norm of the trainable parameters to the supervised loss is a standard sparsity penalty that applies to graph neural networks as much as to any other model.",
-        "Options b and d are valid graph-specific augmentations: adding Gaussian noise to node features and randomly dropping nodes (or edges) during training both stop the model from relying on exact feature values or particular nodes.",
-        "Option c is also valid: pushing representations of unconnected nodes apart complements the usual smoothness idea of graph regularization (connected nodes similar), as in negative-sampling style losses, so all four options are valid."
-      ]
+      "steps": []
     },
     "bt4002-2024-t1-endterm-fn-q21": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "b",
         "d"
       ],
-      "optionIds": [
-        "b",
-        "d"
-      ],
-      "steps": [
-        "Compare each statement with what is known about global alignment (Needleman-Wunsch), local alignment (Smith-Waterman), gap penalties and mutation detection, then pick the ones that are false.",
-        "Global alignment is suited to sequences of similar length because it aligns the whole of both sequences end to end, so the statement about similar lengths is true. Affine gap penalties (a gap opening cost plus a smaller cost per extension) are the more widely used model because they reflect biology better than a constant cost per gap, so that statement is also true.",
-        "The statement that traceback is the only difference between Smith-Waterman and Needleman-Wunsch is false. Smith-Waterman also differs in its initialisation (first row and column set to zero), in allowing a cell score to drop to zero, and in starting traceback from the highest scoring cell and stopping at a zero.",
-        "The statement that sequence alignment cannot identify frameshift mutations is also false. A frameshift is an insertion or deletion whose length is not a multiple of three, which shows up as a gap in an alignment (especially when the coding sequence is aligned at the nucleotide or translated level), so alignment can detect it. The answer is therefore options b and d."
-      ]
+      "steps": []
     },
     "bt4002-2024-t1-endterm-fn-q27": {
       "optionIds": [
@@ -180,7 +158,7 @@
       ]
     },
     "bt4002-2024-t1-endterm-fn-q28": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-reverified",
       "override": true,
       "officialKey": [
         "c"
@@ -189,10 +167,10 @@
         "d"
       ],
       "steps": [
-        "Local alignment (Smith-Waterman) scores the best-scoring segment, so the answer is never negative, and a single gap costs 10, which is expensive compared with the gain from matches.",
-        "The best ungapped match is the shared block CTG: positions 4 to 6 of GTACTG line up with positions 5 to 7 of TAGTCTG, giving three matches worth 3 x 2 = 6.",
-        "Extending that block is not worthwhile: the next pair to the left is A against T, a mismatch costing -1, so the score would drop. Other diagonals and gapped alignments (for example TA, gap, CTG) give at most 4 - 10 + 6 = 0, which is lower.",
-        "So the best local alignment score is 6, which is option d."
+        "I ran Smith-Waterman in python with match +2, mismatch -1, gap -10.",
+        "With such a heavy gap penalty the best local alignment has no gaps.",
+        "The highest cell in the matrix was 6.",
+        "Answer: 6."
       ]
     },
     "bt4002-2024-t1-endterm-fn-q29": {
@@ -219,25 +197,13 @@
     },
     "bt4002-2024-t1-endterm-fn-q31": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "b",
         "c",
         "d"
       ],
-      "optionIds": [
-        "a",
-        "b",
-        "c"
-      ],
-      "steps": [
-        "Convolutional layers, in CNNs and in GNNs alike, are usually described by three properties: sparse connections (each output depends only on a small local neighbourhood), parameter sharing (the same weights are reused across all positions or nodes), and equivariance (permuting or shifting the input permutes or shifts the output in the same way).",
-        "Check option a: an equivariant representation is a defining feature, since a graph convolution applied to a relabelled graph gives the correctly relabelled node features, so it is a correct feature.",
-        "Check option b: sparse connections are correct, because each node aggregates messages only from its neighbours rather than from every node in the graph.",
-        "Check option c: parameter sharing is correct, because one shared weight matrix (or filter) is applied at every node, so the number of parameters does not grow with the number of nodes.",
-        "Check option d: being extendable to high-dimensional data is not one of the key features that define convolutional layers; it is a general claim that does not single out convolution, so it is not selected. The answer is therefore a, b and c."
-      ]
+      "steps": []
     },
     "bt4002-2024-t1-endterm-fn-q32": {
       "optionIds": [

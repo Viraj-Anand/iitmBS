@@ -142,72 +142,33 @@
     },
     "ms2002-2024-t2-quiz1-na-q77": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "770",
-      "value": "270.00",
-      "steps": [
-        "Use the law of total probability: the share of students in Level-2 is the sum, over the three programmes, of (share of students in that programme) times (share of that programme's students who are in Level-2).",
-        "Level-2 shares by programme: IITM BSc Program 45%, IITM NPTEL Analytics Certification 30%, and A Random Dude Certification 0%, since its students are 25% Level-1 and the rest Level-3, leaving nothing for Level-2.",
-        "Enrolment shares: BSc 40%, NPTEL 30%, and A Random Dude the remaining 30%. So the overall Level-2 share is 0.40 x 0.45 + 0.30 x 0.30 + 0.30 x 0 = 0.18 + 0.09 + 0 = 0.27.",
-        "For 1000 students, the number in Level-2 is 0.27 x 1000 = 270, which is 270.00 when written to two decimal places."
-      ]
+      "value": "770",
+      "steps": []
     },
     "ms2002-2024-t2-quiz1-na-q66": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "22",
-      "value": "5.00",
-      "steps": [
-        "If a distribution is uniform, every bin has the same expected count, so the expected frequency per bin is the total sample size divided by the number of bins.",
-        "The sample has 20 water purifiers and the data is binned into 4 groups (Low, Medium, High and Excellent Life), so each bin gets 20 / 4 = 5 expected filters.",
-        "So under a uniform distribution the expected frequency in any given bin is 5.00."
-      ]
+      "value": "22",
+      "steps": []
     },
     "ms2002-2024-t2-quiz1-na-q68": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "1",
-      "value": "3",
-      "steps": [
-        "The test is a chi-square goodness-of-fit test on the binned counts. Its degrees of freedom are the number of bins minus 1, minus one for each parameter estimated from the data.",
-        "There are 4 bins (Low, Medium, High and Excellent Life). Under a uniform distribution across these bins, each bin is expected to hold 20/4 = 5 of the 20 filters.",
-        "A uniform distribution over these bins has no parameters that must be estimated from the sample, so nothing is subtracted beyond the 1. The degrees of freedom are 4 - 1 = 3, which is the answer; the tempting value of 1 would only apply if two parameters were estimated from the data."
-      ]
+      "value": "1",
+      "steps": []
     },
     "ms2002-2024-t2-quiz1-na-q73": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b",
         "h"
       ],
-      "optionIds": [
-        "a",
-        "b",
-        "c",
-        "d"
-      ],
-      "steps": [
-        "Both goodness-of-fit tests here are chi-square tests on the four bins (Low, Medium, High, Excellent). With 4 bins and no parameters estimated (mean 60 and standard deviation 24 are given), the degrees of freedom are 4 - 1 = 3, so the 5% critical value is 7.815. Reject the null hypothesis when the calculated statistic exceeds the critical value.",
-        "The common statistic of 8.79 is greater than 7.815, so the null hypothesis is rejected at the 5% significance level for both the uniform and the normal distribution. The life of the RO filter is therefore not uniformly distributed and not normally distributed.",
-        "Options a, b, c and d state these rejections, with and without the phrase 'at the specified significance level', so all four are correct. Options e to h say the null hypothesis is not rejected, which contradicts 8.79 > 7.815, so they are wrong."
-      ]
+      "steps": []
     },
     "ms2002-2024-t2-quiz1-na-q65": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "d"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "A pattern over time for several groups is best shown with a line chart, which puts months on the horizontal axis and draws one line per team so the rises and falls can be followed month by month.",
-        "The aim here is team-wise pattern across the 12 months, so the chart must keep the month sequence visible for each team. A pie chart shows only one yearly total per team and loses the monthly pattern entirely.",
-        "The line chart in the second option plots each team's monthly values correctly (for example Team-A runs 12, 11, 6, 5, 5, 9, 11, 6, 16, 9, 8, 12), with months on the x-axis and one coloured line per team, so it shows the team-wise monthly pattern directly. The clustered bar charts can show the same values but are cluttered and make the trend harder to follow, and the team-grouped version with twelve series per team is the hardest to read over time.",
-        "The line chart is the best-suited graph for this aim."
-      ]
+      "steps": []
     }
   }
 }

@@ -149,24 +149,12 @@
     },
     "cs3004-2023-t3-endterm-an-q86": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "c",
-        "d",
-        "e"
-      ],
       "optionIds": [
-        "b",
         "c",
         "d",
         "e"
       ],
-      "steps": [
-        "The requirement is a per-parameter (local) adaptive learning rate, where each weight's step size is scaled by its own gradient history: large past gradients (steep direction) shrink the step and small gradients (gentle direction) enlarge it.",
-        "GD with an exponentially decaying scheduler and SGD with line search fail the requirement. The scheduler applies one global rate to all parameters and only shrinks it over time, and line search picks one global step size per iteration.",
-        "AdaGrad, RMSProp, Adam and NADAM all keep a running record of squared gradients for each parameter and divide the learning rate by its square root. This gives each parameter its own rate that adapts from one iteration to the next.",
-        "So the algorithms that satisfy the team's requirements are AdaGrad, AdaM, NADAM and RMSProp, which are options b, c, d and e."
-      ]
+      "steps": []
     }
   }
 }

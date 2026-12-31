@@ -227,68 +227,38 @@
     },
     "ms4001-2025-t3-endterm-an-q19": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "c"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "In dynamic programming, each stage has a set of alternatives, which are the decisions available at that stage. The state carries the information passed from one stage to the next.",
-        "Here the stages are the weeks. The state entering a week is the number of workers available at the end of the previous week, so that option describes the state, not the choice.",
-        "The decision made in each week is how many new workers to hire, and this choice together with the carried-over workforce sets the labour available that week and its cost.",
-        "So the alternatives in a stage are the number of new hires in a week, which is option b."
-      ]
+      "steps": []
     },
     "ms4001-2025-t3-endterm-an-q16": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "model": "claude-reverified",
+      "optionIds": [
         "a",
         "b",
         "c",
         "d"
       ],
-      "optionIds": [
-        "a",
-        "b",
-        "c"
-      ],
       "steps": [
-        "Distribution network structure decides where facilities are located, how many there are, and how products flow between them. Think about which cost categories these design choices change.",
-        "Changing the number and location of facilities alters facilities and handling costs, and it changes inventory levels (more sites means more safety stock, while fewer sites allow pooling). It also changes the distances goods travel, which drives transportation cost.",
-        "Information cost is driven by IT systems and data sharing, not by the physical network layout, and price is a market outcome rather than a supply chain cost. So the costs affected are inventory, transportation, and facilities and handling."
+        "Network structure decides how many facilities exist and where they are.",
+        "That changes inventory, transportation and facilities and handling costs.",
+        "It also changes information cost, since more nodes need more coordination and visibility systems.",
+        "Price is set by the market and strategy, not directly by network structure. Answer: inventory, transportation, facilities and handling, information."
       ]
     },
     "ms4001-2025-t3-endterm-an-q14": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b",
         "c"
       ],
-      "optionIds": [
-        "b",
-        "d"
-      ],
-      "steps": [
-        "The Vehicle Routing Problem extends the Travelling Salesman Problem with extra real-world constraints, such as vehicle capacity, maximum route length or distance, multiple vehicles and a depot. So for each option, ask whether TSP already has it.",
-        "Subtour elimination is needed in both problems. A TSP tour must be a single cycle through all cities, so subtour constraints appear in TSP as well as in VRP, which means option a is not the answer.",
-        "A specific starting point is not a distinguishing feature. A TSP tour is a closed cycle, so the starting city is arbitrary, and the usual formulation does not add a depot constraint beyond what VRP also has, so option c is not the answer.",
-        "Capacity restrictions (option b) are a defining feature of VRP that TSP does not have, since TSP has no vehicle load limits. Distance travelled restrictions (option d) are likewise a VRP constraint that TSP does not consider, since TSP only minimises total tour length with no per-route limit. So the answer is b and d."
-      ]
+      "steps": []
     },
     "ms4001-2025-t3-endterm-an-q20": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "8",
-      "value": "800",
-      "steps": [
-        "In this dynamic programme the state is the number of workers on hand at the start of a week. Each week the workforce must at least meet that week's requirement, extra workers cost 300 each per week, and any hiring costs 400 plus 200 per hired worker.",
-        "Stage 5 is the last week, which needs 6 workers. With 4 workers on hand, the contractor must hire at least 2 more, so there is no excess-labour cost to consider.",
-        "Hiring exactly 2 workers costs 400 + 2 × 200 = 800. Hiring more would only add cost, so the minimum cost at Stage 5 when the state is 4 is 800."
-      ]
+      "value": "8",
+      "steps": []
     }
   }
 }

@@ -369,7 +369,7 @@
       ]
     },
     "da5006-2025-t1-quiz2-na-q253": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-reverified",
       "override": true,
       "officialKey": [
         "b"
@@ -378,10 +378,10 @@
         "d"
       ],
       "steps": [
-        "Exploding gradients are controlled by clipping the gradient norm, and vanishing gradients are reduced by gated architectures such as LSTM, which keep a near-constant error flow through the cell state. Check each listed technique against these two remedies.",
-        "Statement 1 is correct: gradient clipping caps the size of the gradient before each update, which stops exploding gradients. Statement 3 is correct: LSTM's gates let gradients flow across many time steps without shrinking, which mitigates vanishing gradients.",
-        "Statement 2 is wrong: ReLU does not stop vanishing gradients in general, and sigmoid is the activation that causes vanishing gradients (its derivative is at most 0.25), so it cannot be used as the remedy. Statement 4 is wrong: data augmentation such as reversing the input sequence changes the training data, not the gradient dynamics, so it does not control the gradient problem.",
-        "Only statements 1 and 3 are valid, which matches the option stating only 1 and 3."
+        "Gradient clipping controls exploding gradients, and LSTM controls vanishing gradients, so 1 and 3 are right.",
+        "ReLU and sigmoid do not control these as stated; sigmoid worsens vanishing, so 2 is wrong.",
+        "Data augmentation such as reversing the sequence is not a gradient control technique, so 4 is wrong.",
+        "Answer: only 1 and 3."
       ]
     },
     "da5006-2025-t1-quiz2-na-q265": {

@@ -148,37 +148,18 @@
     },
     "ma1002-2023-t3-quiz2-na-q38": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "d"
       ],
-      "optionIds": [
-        "b",
-        "d"
-      ],
-      "steps": [
-        "Two questions to settle here: whether the people are picked all at once or one after another, and whether a person can be picked again. In seating problems, each seat is filled in turn, and once a person sits down they cannot be chosen again.",
-        "The 8 people are assigned to seats one at a time around the table, so the selection does not happen simultaneously. That rules out option a.",
-        "Each person can occupy only one seat, so a person who has already been selected is removed from the pool. The selection is therefore without replacement, which makes option d correct and option c (with replacement) wrong.",
-        "The correct options are b (selection not simultaneous) and d (without replacement)."
-      ]
+      "steps": []
     },
     "ma1002-2023-t3-quiz2-na-q47": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "Both variables are categorical, so the question is about independence. Test it with a chi-square test of independence, using expected count = (row total x column total) / grand total.",
-        "Row totals are 60 (Favourable), 40 (Ambivalent), 40 (Unfavourable), column totals are 35 (Female) and 105 (Male), and the grand total is 140. The expected counts are 15, 10, 10 for females and 45, 30, 30 for males.",
-        "The chi-square statistic is (5^2/15) + (5^2/10) + (5^2/45) + (5^2/30) = about 5.56 with 2 degrees of freedom, giving a p-value of about 0.062. This is above 0.05, so there is not enough evidence at the 5% level to say reaction and gender are associated. The correct statement is that reaction is not associated with gender.",
-        "The scatter plot is wrong because it is for two numerical variables, and a bar chart suits categorical data. The correlation coefficient is wrong because it does not apply to nominal categories and is not close to 1 here."
-      ]
+      "steps": []
     }
   }
 }

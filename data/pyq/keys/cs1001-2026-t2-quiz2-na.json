@@ -142,31 +142,15 @@
     },
     "cs1001-2026-t2-quiz2-na-q15": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "63",
-      "value": "72",
-      "steps": [
-        "Work through modify on L = [5, 8, 3, 10, 7, 4]: each odd element gets 3 added, each even element is halved and increments count. Since arrays are passed by reference, L is changed in place.",
-        "Tracing the loop: 5 is odd so it becomes 8; 8 is even so it becomes 4 (count 1); 3 becomes 6; 10 becomes 5 (count 2); 7 becomes 10; 4 becomes 2 (count 3). So modify returns C = 3 and L is now [8, 4, 6, 5, 10, 2].",
-        "calculate(L, 3) adds A[i] * 3 for the odd positions i = 1, 3, 5 only, since i increases by 2. Those elements are 8, 6 and 10.",
-        "The sum is 8*3 + 6*3 + 10*3 = 24 + 18 + 30 = 72, so the final value of S is 72."
-      ]
+      "value": "63",
+      "steps": []
     },
     "cs1001-2026-t2-quiz2-na-q2": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "The attachment shows sample tables (Scores, Words, Library, Olympics) and a Shopping Bills set, with labels such as 'Three sample cards out of 30' and sample rows marked by dots, so it is illustrative material.",
-        "Option a claims the data is useful and mentioned above, but nothing in the attachment states a task or evaluation that depends on it, so this claim does not identify the attachment's purpose.",
-        "Option b says the attachment is only a reference and not for evaluation. This fits the sample-style presentation, where the tables show structure and examples rather than graded input.",
-        "So the statement that the data attachment is just for reference and not for evaluation is the correct choice, option b."
-      ]
+      "steps": []
     }
   }
 }

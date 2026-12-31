@@ -106,7 +106,7 @@
       ]
     },
     "cs2006-2022-t3-endterm-an-q331": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-reverified",
       "override": true,
       "officialKey": [
         "b",
@@ -118,10 +118,11 @@
         "d"
       ],
       "steps": [
-        "Recall the scaling terms: horizontal scaling (scaling out) adds more copies of the application behind a load balancer, vertical scaling (scaling up) adds more resources to one server, diagonal scaling combines both, and horizontal partitioning (sharding) splits a table's rows across tables with the same structure.",
-        "Option a is false because scaling out is not always the right choice when traffic grows; the best choice depends on the bottleneck, cost and architecture, so the word 'always' makes it wrong. Option b is true: horizontal scaling clones the application and a load balancer spreads the incoming requests across the copies.",
-        "Option c is true: horizontal partitioning divides a table by rows into several tables that each keep the same columns. Option d is true: diagonal scaling mixes the two approaches, so cloning the application and then upgrading the individual servers fits the definition.",
-        "So the true statements are b, c and d, and only a is false."
+        "Scaling out is not always the best choice, so the first is false.",
+        "Horizontal scaling clones the app behind a load balancer, which is true.",
+        "Horizontal partitioning splits a table's rows into tables of the same structure, which is true.",
+        "Diagonal scaling is a mix of cloning and scaling up, which is true.",
+        "Answer: b, c, d."
       ]
     },
     "cs2006-2022-t3-endterm-an-q332": {

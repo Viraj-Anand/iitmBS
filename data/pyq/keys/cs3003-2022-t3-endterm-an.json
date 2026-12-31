@@ -209,18 +209,10 @@
     },
     "cs3003-2022-t3-endterm-an-q40": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "c"
       ],
-      "optionIds": [
-        "a"
-      ],
-      "steps": [
-        "Depth First Iterative Deepening runs depth-limited depth-first search with limits 0, 1, 2, and so on, so the first limit that reaches a goal gives the shallowest goal. Optimality depends on whether the search can discard a node that it has already reached by a different, possibly shorter, path.",
-        "If the search keeps closed nodes and skips any node already closed, a node first reached by a longer path can block the shorter path within the same depth limit. The search can then miss the shallow goal and return a deeper, non-optimal solution, so the options that inspect closed nodes are not safe.",
-        "If the search inspects only new nodes, meaning it never revisits nodes on the current path and does not prune nodes reached by another route, every depth limit explores all paths up to that depth. The shallowest goal is therefore found first, so the answer is: when it inspects only new nodes."
-      ]
+      "steps": []
     }
   }
 }

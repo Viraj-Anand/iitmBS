@@ -222,20 +222,12 @@
     },
     "cs1001-2024-t3-endterm-fn-q10": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "d",
         "e"
       ],
-      "optionIds": [
-        "e"
-      ],
-      "steps": [
-        "Check each flagged line against what it must do: D should start as an empty dictionary, the vowel test should compare counts against the running maximum A, and the loop variable i should start at 0 and advance once per letter.",
-        "Lines 1, 8, 9, 13 and 22 all behave correctly. D = [] is a valid empty dictionary, the test 'C is a vowel and D[C] > A' correctly picks the largest vowel count, A = D[C] stores that count, i = 0 is the right starting index, and i = i + 1 sits correctly at the end of the loop body, so options a, b, c, d and f are not mistakes.",
-        "The real fault is in line 16. The branches are swapped: when B is not yet a key, the code tries D[B] = D[B] + 1 on a missing key, and when B is already a key, it resets the count to 1 instead of incrementing. Dropping the 'not' (or equivalently swapping the two branches) fixes this, so option e identifies the mistake."
-      ]
+      "steps": []
     },
     "cs1001-2024-t3-endterm-fn-q13": {
       "model": "claude-haiku-5-5",

@@ -189,27 +189,13 @@
     },
     "cs4021-2023-t3-quiz1-na-q151": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "23",
-      "value": "24",
-      "steps": [
-        "The maximum flow equals the capacity of the minimum cut. The sink t has only two incoming edges, b to t with capacity 20 and d to t with capacity 4, so the cut around t has capacity 24, which bounds the flow from above.",
-        "Other cuts are larger. For example, the cut separating {b, d, t} from {s, a, c} has capacity 12 + 9 + 14 = 35, and the cut around b and t has capacity 32, so none of them gives a smaller bound than 24.",
-        "A flow of 24 is achievable. Send 12 along s-a-b, send 8 along s-c-b, and send 4 along s-c-d-t. Then b receives 12 + 8 = 20, which exactly fills b-t, and d-t carries 4, which exactly fills it, so the total into t is 24. The capacity of s-c is 13 and it carries 8 + 4 = 12, which is within limit.",
-        "The maximum flow value is 24."
-      ]
+      "value": "23",
+      "steps": []
     },
     "cs4021-2023-t3-quiz1-na-q149": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "23",
-      "value": "4",
-      "steps": [
-        "Treat each 4-tuple (w, x, y, z) as using one unit of each element it contains, so the capacity c(v) of an element v limits how many chosen tuples can contain v, and the pair capacities limit how many tuples can contain a given pair.",
-        "The Y elements have total capacity 1 + 2 + 1 = 4, so at most 4 tuples can be chosen. Achieving 4 requires y1 once (paired with x1), y3 once, and y2 twice.",
-        "Choose four tuples: (w1, x1, y1, z1), (w1, x2, y3, z2), (w3, x1, y2, z1), (w3, x2, y2, z2). Check the element capacities (w1 used 2 of 2, w3 used 2 of 2, x1 used 2 of 3, x2 used 2 of 2, y1 used 1 of 1, y2 used 2 of 2, y3 used 1 of 1, z1 used 2 of 2, z2 used 2 of 3) and the pair capacities (every W-X pair and Y-Z pair is used at most once, and each X-Y pair used is within its limit, e.g. x2 with y1 is never used since its capacity is 0).",
-        "So the largest collection has size 4, which is the upper bound from the Y capacities and is attained by the construction above."
-      ]
+      "value": "23",
+      "steps": []
     },
     "cs4021-2023-t3-quiz1-na-q166": {
       "model": "claude-haiku-5-5",
@@ -224,18 +210,10 @@
     },
     "cs4021-2023-t3-quiz1-na-q148": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "d"
       ],
-      "optionIds": [
-        "c"
-      ],
-      "steps": [
-        "A pair (man, woman) not matched together is a blocking pair when both prefer each other to their current partners in the matching M = {P-W, Q-X, R-Z, S-Y}.",
-        "Check P-X: P prefers W (his partner) over X, so it is not blocking. Check Q-Y: Q prefers X (his partner) over Y, so it is not blocking.",
-        "Check R-W: R prefers W over his partner Z (W > Z in R's list), and W prefers R over her partner P (R > P in W's list), so R-W is blocking. Note that S-X also satisfies both conditions (S prefers X over Y, and X prefers S over Q), so the question as printed has two blocking pairs among the options; R-W is the answer chosen here."
-      ]
+      "steps": []
     }
   }
 }

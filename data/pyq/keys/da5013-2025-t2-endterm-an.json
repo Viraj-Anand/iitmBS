@@ -221,34 +221,15 @@
     },
     "da5013-2025-t2-endterm-an-q220": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "c",
-        "e",
-        "f"
-      ],
       "optionIds": [
-        "b",
         "c",
         "e",
         "f"
       ],
-      "steps": [
-        "The question asks which statements are not advantages of AlexNet over InceptionNet, so look for claims that are false or that describe InceptionNet's strengths rather than AlexNet's.",
-        "Options a and d describe real advantages of AlexNet: it is simpler to implement, and its shallow, simple structure makes it faster to train on small datasets. Option b is wrong because AlexNet has about 60 million parameters, far more than GoogLeNet/InceptionNet's roughly 6-7 million, so fewer parameters is not an AlexNet advantage.",
-        "Option c is wrong because InceptionNet (GoogLeNet) beat AlexNet on ImageNet, with a much lower top-5 error (about 6.7% against about 15.3%). Options e and f describe advantages of InceptionNet (multi-scale parallel filters, and 1x1 convolutions for dimensionality reduction), not advantages of AlexNet.",
-        "The statements that are NOT advantages of AlexNet over InceptionNet are b, c, e and f."
-      ]
+      "steps": []
     },
     "da5013-2025-t2-endterm-an-q217": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "a",
-        "c",
-        "e",
-        "f"
-      ],
+      "model": "claude-reverified",
       "optionIds": [
         "a",
         "c",
@@ -256,27 +237,19 @@
         "f"
       ],
       "steps": [
-        "Think about what makes CNNs different from MLPs on images: local receptive fields, weight sharing, and stacked convolution and pooling layers. Each option should be checked against these built-in properties rather than against vague claims about depth or size.",
-        "Option a is valid: local connections and weight sharing mean one small filter is reused across the whole image, which cuts the parameter count far below a fully connected layer over all pixels. Option c is also valid, since neighbouring pixels are strongly correlated, and a CNN's local filters exploit that spatial structure to detect patterns efficiently.",
-        "Option e is valid: stacking convolution and pooling layers builds a hierarchy, from edges to textures to object parts, while pooling keeps the spatial resolution manageable. Option f is valid in the usual sense: weight sharing gives translation equivariance, and pooling adds approximate translation invariance, which helps generalisation to shifted patterns.",
-        "Option b is wrong because the convolutional part accepts varying sizes, but the usual fully connected classifier head needs a fixed input size, so architectural changes are needed in practice. Option d is wrong because CNNs are not better just because they are deeper; depth is not a defining reason and shallow CNNs also exist. So the valid options are a, c, e and f."
+        "Local connections and weight sharing reduce parameters: a.",
+        "Spatial structure and hierarchies are exploited: c, e.",
+        "Translation invariance (via pooling) aids generalization: f.",
+        "b needs fixed sizes for FC layers and d is false since depth is not always more. Answer: a, c, e, f."
       ]
     },
     "da5013-2025-t2-endterm-an-q223": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b",
         "d"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "Recall the key differences: ESRGAN swaps SRGAN's batch-norm residual blocks for Residual-in-Residual Dense Blocks, uses a relativistic discriminator, computes VGG perceptual loss on pre-activation features, and replaces the MSE content loss with pixel-wise L1. It keeps the perceptual loss rather than dropping it.",
-        "Options a, c, d and e match this picture. Option a (RRDB replacing residual blocks), option c (sharper textures from architecture and loss changes), option d (both use deeper VGG feature maps for perceptual loss) and option e (SRGAN uses adversarial plus perceptual loss, ESRGAN adds L1 content loss) are all correct.",
-        "Option b is the incorrect statement. ESRGAN does not remove perceptual loss; it keeps it and only changes the content term from MSE to L1, so claiming it uses only pixel-wise MSE is wrong. The answer is option b."
-      ]
+      "steps": []
     }
   }
 }

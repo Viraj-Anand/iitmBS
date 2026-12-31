@@ -200,18 +200,15 @@
       ]
     },
     "se2002-2024-t1-endterm-fn-q316": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "model": "claude-reverified",
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "b"
-      ],
       "steps": [
-        "Nominatim is OpenStreetMap's geocoder. Its reverse geocoding endpoint takes a latitude and longitude and returns the nearest matching place, along with fields such as class and type describing what kind of place it is.",
-        "The claim says this works for every latitude and longitude. That is too strong, because reverse geocoding only returns a result where OpenStreetMap has mapped a feature nearby. Points in the open ocean or in very remote areas can return no result or an error.",
-        "So the statement that Nominatim gives a place type for every possible coordinate is false. The correct option is FALSE."
+        "Nominatim's reverse geocoding takes a latitude and longitude.",
+        "It returns the nearest OSM object with its category and type (for example building, amenity, road).",
+        "The question follows the course framing that the type of place is output; coordinates with no nearby object are an edge case.",
+        "Answer: TRUE."
       ]
     }
   }

@@ -295,23 +295,12 @@
     },
     "ma1003-2023-t3-endterm-fn-q149": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "b",
-        "c",
-        "e"
-      ],
       "optionIds": [
         "b",
         "c",
         "e"
       ],
-      "steps": [
-        "For a surface z = f(x, y), the tangent plane at (a, b) is z = f(a, b) + f_x(a, b)(x - a) + f_y(a, b)(y - b), and the best linear approximation L_f is the same expression. Here f_x = 3x^2 + 4xy - 2 and f_y = 2x^2 + 2y + 1.",
-        "At (1, -1): f = -2, f_x = -3, f_y = 1, so the tangent plane is z = -3x + y + 2, which rearranges to 3x - y + z - 2 = 0. This matches option b; option a (z = 3x - y - 2) gives -2 at (1, -1) only if 3 + 1 - 2 = -2, which is false, so a is wrong.",
-        "At (1, 1): f = 4, f_x = 5, f_y = 5, so L_f(x, y) = 5x + 5y - 6, matching option c. Option d (x - 5y + 6) uses the wrong partial derivatives, so it is wrong.",
-        "The two tangent planes have normals (3, -1, 1) and (-5, -5, 1). They are not parallel, so they meet in a whole line, which contains infinitely many points. Option e is correct and option f (only one point) is wrong."
-      ]
+      "steps": []
     }
   }
 }

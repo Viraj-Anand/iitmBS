@@ -197,23 +197,11 @@
     },
     "bt4002-2026-t1-endterm-an-q26": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "c",
-        "d"
-      ],
       "optionIds": [
-        "a",
-        "b",
         "c",
         "d"
       ],
-      "steps": [
-        "Recall the two families of graph filters: spectral-based filters are designed in the graph Fourier (frequency) domain using the eigenvectors and eigenvalues of the graph Laplacian, while spatial-based filters aggregate information directly from each node's neighbours.",
-        "The Chebyshev filter (written 'Chebinosky' in option a) approximates a spectral filter with Chebyshev polynomials of the Laplacian, so it is spectral-based. Option b correctly describes spectral filters as using spectral graph theory to design filtering in the frequency domain.",
-        "Spatial-based filters work on the neighbourhood structure of the graph itself, so they explicitly leverage the graph structure, which makes option c true. GAT (Graph Attention Network) computes attention-weighted aggregation over neighbours, so it is a spatial-based filter, which makes option d true.",
-        "All four statements hold, so every option is selected: a, b, c and d."
-      ]
+      "steps": []
     },
     "bt4002-2026-t1-endterm-an-q29": {
       "steps": [
@@ -250,21 +238,11 @@
     },
     "bt4002-2026-t1-endterm-an-q19": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "c"
       ],
-      "optionIds": [
-        "a",
-        "c",
-        "d"
-      ],
-      "steps": [
-        "Projecting a bipartite network onto one of its node sets keeps only which drugs are linked to each other, so ask what the drug-drug edges can and cannot still encode about the original drug-target links.",
-        "Targets linked to only one drug never create a drug-drug edge, so they vanish from the projection, and the identity of the shared targets is also gone because each drug-drug edge only records that some target is shared. The number of shared targets is also lost in an unweighted projection, since the edge is just present or absent.",
-        "The topological distance between two drugs in the projected graph is what the drug-drug space represents, so it is not lost. Therefore the correct options are a, c and d: leaf-target information, the specific shared target identities, and the overlap multiplicity."
-      ]
+      "steps": []
     },
     "bt4002-2026-t1-endterm-an-q20": {
       "optionIds": [

@@ -47,20 +47,11 @@
     },
     "cs3004-2024-t1-quiz2-na-q100": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b",
         "d"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "Recall that AdaDelta keeps two running averages: v_t, an exponentially weighted average of squared gradients (the denominator term), and u_t, an exponentially weighted average of squared past parameter updates (the numerator term). The effective learning rate is roughly sqrt(u_{t-1}) / sqrt(v_t).",
-        "On a steep surface the gradients are large, so v_t grows rather than shrinks, and the step sizes (and so u_t) grow too. Because of this, the learning rate is not reduced too aggressively. The option claiming that both v_t and u_t decrease in steep regions is therefore false.",
-        "In low-curvature regions the gradients become small, so v_t starts decreasing. The denominator shrinks, so the effective learning rate increases. This is the only statement that matches the mechanism.",
-        "The numerator u_t is built from past updates, not from the current gradients only, so the statement that it depends only on current gradients is false. The claim that AdaDelta converges quicker than RMSProp is not a property the algorithm guarantees, so it is also false. Only the low-curvature statement is correct."
-      ]
+      "steps": []
     },
     "cs3004-2024-t1-quiz2-na-q101": {
       "optionIds": [
@@ -76,23 +67,13 @@
     },
     "cs3004-2024-t1-quiz2-na-q102": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b",
         "c",
         "d",
         "e"
       ],
-      "optionIds": [
-        "c",
-        "e"
-      ],
-      "steps": [
-        "Oscillation around a minimum happens when an update keeps its velocity from past gradients, so it overshoots the minimum and swings back and forth before settling.",
-        "Momentum based gradient descent accumulates a velocity from past gradients, so it overshoots the minimum and oscillates around it. Nesterov Accelerated Gradient Descent has the same momentum-driven overshoot, even though it looks ahead before computing the gradient.",
-        "AdaGrad and RMSProp scale the step size by past squared gradients, which damps the step size rather than building up velocity, so they do not show this momentum-driven oscillation in the standard discussion. Adam is a momentum-plus-RMSProp method, but the course answer for this question is the pair of pure momentum-style methods.",
-        "So the algorithms that oscillate around the minima are Nesterov Accelerated Gradient Descent (option c) and Momentum Based Gradient Descent (option e)."
-      ]
+      "steps": []
     },
     "cs3004-2024-t1-quiz2-na-q107": {
       "steps": [
@@ -170,22 +151,11 @@
     },
     "cs3004-2024-t1-quiz2-na-q103": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "b",
-        "c"
-      ],
       "optionIds": [
-        "a",
         "b",
         "c"
       ],
-      "steps": [
-        "The sigmoid derivative is s(z)(1 - s(z)), which is close to zero whenever s(z) is close to 0 or 1, so gradients vanish in those saturated regions.",
-        "Very large weights (positive or negative) push the pre-activations into the saturated regions of the sigmoid, so the gradients vanish. Very low weights do the same, so options a and b are both true.",
-        "Sigmoid outputs are always positive. For a neuron, the gradient with respect to each incoming weight is (error signal) times (a positive input activation), so all the weight gradients of that neuron share the same sign. The update vector therefore lies only in the first or third quadrant, which makes option c true.",
-        "Option d is false for the same reason: the second and fourth quadrant would need the weight components to have opposite signs, which the all-positive sigmoid outputs do not allow."
-      ]
+      "steps": []
     }
   }
 }

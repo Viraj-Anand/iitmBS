@@ -3,22 +3,12 @@
   "questions": {
     "cs3003-2024-t3-quiz1-na-q35": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "b",
         "c"
       ],
-      "optionIds": [
-        "b",
-        "c"
-      ],
-      "steps": [
-        "An algorithm is complete if it is guaranteed to find a solution whenever one exists, in a finite state space with a systematic search that keeps track of visited states.",
-        "Breadth-First Search is complete: it explores states level by level, so it reaches any solution at a finite depth. Best-First Search with a closed list is also complete on a finite state space, because it keeps expanding untried states until it reaches a goal.",
-        "Depth-First Search is not complete in general: it can dive down an infinite or cyclic branch forever and never backtrack to the branch that contains the solution. Hill Climbing is not complete either: it only moves to better neighbours, so it can stop at a local maximum or plateau that is not a goal.",
-        "So the options that are complete are Breadth-First Search and Best-First Search."
-      ]
+      "steps": []
     },
     "cs3003-2024-t3-quiz1-na-q37": {
       "optionIds": [
@@ -183,19 +173,10 @@
     },
     "cs3003-2024-t3-quiz1-na-q34": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "The sign is an instruction, not a report of past events, so the question is whether any option can be read directly from what it says.",
-        "The sign tells the reader to ask for printed graph sheets for pages 1 to 4. This means the sheets are available on request and are not handed out automatically.",
-        "Nothing on the sign says whether the sheets were actually given to anyone, or whether graph sheets were used. Option a (provided) and option c (did not use them) cannot be confirmed from the sign.",
-        "The closest match is option b, that printed graph sheets were not provided, since the sign implies they must be requested. This is an inference, not something the sign states outright, so no option is a clean fit."
-      ]
+      "steps": []
     }
   }
 }

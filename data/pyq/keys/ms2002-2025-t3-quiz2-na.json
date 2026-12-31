@@ -129,106 +129,54 @@
     },
     "ms2002-2025-t3-quiz2-na-q270": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "126",
-      "value": "18",
-      "steps": [
-        "The defaulter is the negative class, so the positive class is the non-defaulter. A true positive is an applicant who is actually a non-defaulter and is predicted as a non-defaulter.",
-        "The sample has 200 applicants, 30% of which are non-defaulters, so there are 60 actual non-defaulters and 140 actual defaulters.",
-        "The system flags 70% of the 60 actual non-defaulters as defaulters, which is 42 applicants. The remaining 60 - 42 = 18 actual non-defaulters are correctly predicted as non-defaulters.",
-        "So the number of True Positives is 18. (For reference, the 10% of defaulters wrongly passed as non-defaulters, 14 people, are false positives, not true positives.)"
-      ]
+      "value": "126",
+      "steps": []
     },
     "ms2002-2025-t3-quiz2-na-q272": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "18",
-      "value": "126",
-      "steps": [
-        "Defaulters are the negative class, so a True Negative is an actual defaulter that the ADDS also flags as a defaulter.",
-        "The sample has 200 applications with 30% non-defaulters, so there are 60 non-defaulters and 140 actual defaulters.",
-        "The ADDS wrongly labels 10% of the actual defaulters as non-defaulters, which is 14 applicants. The remaining 90% of 140 defaulters are correctly flagged as defaulters.",
-        "True Negatives = 140 - 14 = 126."
-      ]
+      "value": "18",
+      "steps": []
     },
     "ms2002-2025-t3-quiz2-na-q275": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "30",
-      "value": "90.00",
-      "steps": [
-        "Specificity is the share of actual negatives that the model correctly labels as negative. Here the negative class is the defaulter, so specificity = (defaulters correctly flagged as defaulters) / (all actual defaulters).",
-        "The sample has 200 applicants with 30% non-defaulters, so 60 non-defaulters and 140 defaulters. The system labels 10% of actual defaulters as non-defaulters, which is 0.10 × 140 = 14 defaulters missed. So 140 − 14 = 126 defaulters are correctly flagged.",
-        "Specificity = 126 / 140 = 0.90, which is 90%. The 70% figure applies to non-defaulters and is not used here."
-      ]
+      "value": "30",
+      "steps": []
     },
     "ms2002-2025-t3-quiz2-na-q285": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "a",
-        "b",
-        "c"
-      ],
+      "model": "claude-reverified",
       "optionIds": [
         "a",
         "b",
         "c"
       ],
       "steps": [
-        "Logistic regression models the probability of a categorical outcome, so think about what kind of response it is built for, and what it actually estimates (probabilities, or log-odds which give odds).",
-        "Option a is correct: the basic logistic regression predicts a binary (yes/no, 0/1) outcome. Option c is correct: the model is linear in the log-odds, so exponentiating its coefficients gives the odds of the event occurring.",
-        "Option b is also applicable: the multinomial (multi-class) extension of logistic regression predicts a category among three or more classes. Option d is wrong, since predicting a continuous response is the job of linear regression, not logistic regression, and option e is wrong because some options do apply.",
-        "So the answer is a, b and c."
+        "Logistic regression models the probability of a binary outcome, so a applies.",
+        "Its log-odds are linear in the predictors, so it predicts odds of an event, so c applies.",
+        "Extended to multinomial form it handles multi-class output, so b applies.",
+        "It does not predict a continuous response; that is linear regression. Answer: a, b, c."
       ]
     },
     "ms2002-2025-t3-quiz2-na-q276": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "90",
-      "value": "30.00",
-      "steps": [
-        "Sensitivity is the share of actual positives that the model correctly flags. The passage makes defaulters the negative class, so the positive class is Non-Defaulters, and sensitivity = TP / (TP + FN) over actual non-defaulters.",
-        "The sample has 200 applicants, 30% non-defaulters, so 60 are non-defaulters and 140 are defaulters. Of the 60 non-defaulters, 70% are wrongly flagged as defaulters, which is 42 false negatives, leaving 18 correctly identified as non-defaulters (true positives).",
-        "Sensitivity = 18 / (18 + 42) = 18 / 60 = 0.30, which is 30.00%. The tempting answer 90% is the specificity (defaulters correctly caught, 126/140), not the sensitivity under this class convention."
-      ]
+      "value": "90",
+      "steps": []
     },
     "ms2002-2025-t3-quiz2-na-q277": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "d"
       ],
-      "optionIds": [
-        "c"
-      ],
-      "steps": [
-        "Recall for a class is the share of that class's actual members the system catches. The manual inspection's recall for defaulters is given directly as 85%, so the ADDS defaulter recall can be compared with it. Precision and non-defaulter figures for manual inspection cannot be worked out from the passage, since its 85% figure comes only from a batch of defaulters.",
-        "In the sample of 200, 30% are non-defaulters (60) and 70% are defaulters (140). The ADDS catches 90% of actual defaulters (10% of 140 are missed, so 126 are caught), which gives a defaulter recall of 126/140 = 90%.",
-        "Since 90% is higher than the manual inspection's 85%, ADDS catches more defaulters, so it should be implemented. Its defaulter precision is 126/168 = 75%, but there is no manual precision figure to compare against, so options a and b cannot be confirmed. The non-defaulter figures (precision 18/32 = 56.25%, recall 18/60 = 30%) also have no manual baseline, so options e to h cannot be confirmed either. Only option c is supported."
-      ]
+      "steps": []
     },
     "ms2002-2025-t3-quiz2-na-q281": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "2",
-      "value": "1.00",
-      "steps": [
-        "A binding constraint is one that holds with equality at the given point, meaning its slack or surplus is zero. So list every constraint (budget, the five minimum purchase limits, the Apples versus Bananas-plus-Guavas rule, Bananas at least Guavas, Oranges equal to Mangoes, and the 8000-piece cap) and check each one at the given quantities.",
-        "The budget used is 40(700) + 12(500) + 52(500) + 2(800) + 10(600) = Rs. 67,600, well under Rs. 2,00,000, so it is not binding. The minimums are all met with room to spare (Apples 700 vs 100, Oranges 500 vs 70, Mangoes 500 vs 60, Bananas 800 vs 200, Guavas 600 vs 100), so none of those is binding. Bananas (800) exceed Guavas (600), and the total of 3,100 pieces is below 8,000, so neither of those is binding.",
-        "The only constraint that holds with equality is Oranges = Mangoes, since both equal 500. The Apples rule would need Apples of at least 1.3 x (800 + 600) = 1,820, but 700 Apples is below that, so the point violates it and it cannot count as binding. This leaves exactly one binding constraint."
-      ]
+      "value": "2",
+      "steps": []
     },
     "ms2002-2025-t3-quiz2-na-q287": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "17301",
-      "value": "17386.56",
-      "steps": [
-        "A constant elasticity demand curve has the form Q = A × P^b, where A is the constant and b is the (negative) elasticity. Two points give b from ln(Q2/Q1) = b × ln(P2/P1).",
-        "Here ln(2500/4400) = ln(25/44) ≈ -0.56531 and ln(250/50) = ln 5 ≈ 1.60944, so b ≈ -0.56531 / 1.60944 ≈ -0.35125, i.e. elasticity about 0.35125.",
-        "Substitute one point to find A: A = Q1 / P1^b = 4400 / 50^(-0.35125) = 4400 × 50^0.35125. Since 50^0.35125 ≈ 3.95149, A ≈ 4400 × 3.95149 ≈ 17386.56. This constant is the value to enter, about 17386.56."
-      ]
+      "value": "17301",
+      "steps": []
     }
   }
 }

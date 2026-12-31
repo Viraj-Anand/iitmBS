@@ -190,31 +190,15 @@
     },
     "cs1002-2025-t2-endterm-an-q38": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "5",
-      "value": "4",
-      "steps": [
-        "The file is first created with 6 lines, each written as \"LineN\\n\", so every line is 6 characters long. Line 1 occupies positions 0 to 5, line 2 positions 6 to 11, line 3 positions 12 to 17, and line 4 positions 18 to 23.",
-        "The overwrite function opens the file in \"r+\" mode, which writes over existing bytes without truncating the rest of the file. It seeks to position 21, which is inside line 4, and writes \"OVERWRITTEN_TEXT\\n\" there. That is 17 characters, so it runs from position 21 to position 37.",
-        "Positions 18 to 20 of line 4 ('Lin') are kept, and everything from position 21 onward is replaced by the new text. The overwritten text covers the rest of line 4 and all of lines 5 and 6, so those two lines are destroyed rather than kept.",
-        "The resulting file therefore contains Line1, Line2, Line3, and LinOVERWRITTEN_TEXT, which is 4 newline-terminated lines in total."
-      ]
+      "value": "5",
+      "steps": []
     },
     "cs1002-2025-t2-endterm-an-q39": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b"
       ],
-      "optionIds": [
-        "c"
-      ],
-      "steps": [
-        "The file is written with lines like Line1\\n, each 6 characters long, so Line1 occupies positions 0-5, Line2 positions 6-11, Line3 positions 12-17, and Line4 positions 18-23.",
-        "overwrite_some_text seeks to position 21, which is the 'e' in Line4, and writes OVERWRITTEN_TEXT\\n over the file from there. This keeps 'Lin' from Line4 and replaces the rest, so the file becomes Line1, Line2, Line3, then LinOVERWRITTEN_TEXT. The original Line5 and Line6 are lost.",
-        "random_access_read seeks to position 10, which is inside Line2, and reads the rest of that line. The remaining lines are then Line3 and LinOVERWRITTEN_TEXT, which print after stripping the newline.",
-        "So the printed output is Line 3 followed by LinOVERWRITTEN_TEXT. This matches option c, while options a and b wrongly include 'e 6' and option d shows the unmodified six lines."
-      ]
+      "steps": []
     }
   }
 }

@@ -165,19 +165,10 @@
     },
     "da5013-2025-t1-quiz2-na-q185": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "c"
       ],
-      "optionIds": [
-        "a"
-      ],
-      "steps": [
-        "Recall that Wav2Vec2Processor is a wrapper that bundles two components: a feature extractor for the raw audio and a tokenizer for the text labels. So the question is about which component handles the text side and why it is used on its own.",
-        "Option c is wrong because the Processor is not limited to speech; it actually contains a text tokenizer for the transcripts. Option d is wrong because the Processor and the CTC tokenizer are not interchangeable, since the Processor also handles audio, while the tokenizer only maps characters to token IDs and decodes them.",
-        "Option b is wrong because the tokenizer is tied to the CTC setup (character vocabulary, blank/pad token, decoding of CTC output), not to Transformer architectures in general.",
-        "Option a is the best of the given choices: using the Wav2Vec2CTCTokenizer directly gives more control over the tokenization of the text labels, such as the character vocabulary and CTC-specific decoding, without the audio-processing part of the Processor."
-      ]
+      "steps": []
     }
   }
 }

@@ -431,18 +431,15 @@
       ]
     },
     "se2002-2026-t2-endterm-fn-q5": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "c"
-      ],
+      "model": "claude-reverified",
       "optionIds": [
         "c"
       ],
       "steps": [
-        "A deletion can only be inferred when a run has covered the whole source, so an item missing from a run counts as deleted only if that run was complete.",
-        "Tonight's scraper stopped after page 60 of 100, so pages 61 to 100 were never looked at. Items on those pages were not seen, but that says nothing about whether they still exist.",
-        "The integrity error is therefore marking every unseen item as deleted. Option c is correct: prior state should be kept, because incomplete coverage cannot show that unseen items have disappeared. Option a states the flawed assumption that the run was a complete snapshot, and options b and d do not describe the error."
+        "The scraper only reached page 60 of 100, so 40 pages were never checked.",
+        "Items not seen tonight may simply be on the unfetched pages, so absence proves nothing.",
+        "Marking them deleted is the error; the safe choice is to keep prior state and not infer deletions from partial coverage.",
+        "Answer: preserve prior state."
       ]
     }
   }

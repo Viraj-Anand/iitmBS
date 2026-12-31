@@ -335,7 +335,7 @@
       ]
     },
     "se2002-2025-t1-endterm-fn-q291": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-reverified",
       "override": true,
       "officialKey": [
         "a",
@@ -347,10 +347,10 @@
         "d"
       ],
       "steps": [
-        "Split the requirement into two parts: performing spatial operations such as buffering on geometries, and showing the results on an interactive map. Pick the libraries that cover each part.",
-        "Shapely provides geometry objects and operations, including buffer(), so it can compute buffers directly. GeoPandas builds on Shapely, offers buffer() on GeoDataFrames and GeoSeries, and can also draw interactive maps with explore().",
-        "Folium builds interactive Leaflet maps for displaying geographic data, so it fits the visualisation part. Matplotlib makes static plots and does not give an interactive map, so it is the one option that does not fit.",
-        "The suitable libraries are Geopandas, Folium and Shapely, which is options a, b and d."
+        "Shapely provides geometric operations such as buffer.",
+        "Geopandas applies these operations to whole geospatial tables.",
+        "Folium renders results on interactive Leaflet maps.",
+        "Matplotlib only makes static plots and has no spatial operations, so it is not the best fit. Answer: Geopandas, Folium, Shapely."
       ]
     }
   }

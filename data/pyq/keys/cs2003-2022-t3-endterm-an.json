@@ -362,20 +362,11 @@
     },
     "cs2003-2022-t3-endterm-an-q77": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "d"
       ],
-      "optionIds": [
-        "d"
-      ],
-      "steps": [
-        "Compare the two running-time formulas directly: T_A(N) = 2N^2 + 9 and T_B(N) = N^3. Check their values at a few points to see where one is larger than the other.",
-        "At N = 0, 1, 2 the values are A = 9, 11, 17 and B = 0, 1, 8, so A is slower on that part of the range. At N = 3 both give 27, so they are equal there, which makes the statement that A is slower across the whole closed interval [0, 3] false, and B is never slower than A on [0, 3].",
-        "For N > 3, B is slower, not faster: at N = 4, A = 41 and B = 64, and N^3 - 2N^2 - 9 stays positive beyond 3. So the claim that B is faster than A for all N > 3 is false.",
-        "Only option d is true: at N = 3, T_A = 2(9) + 9 = 27 and T_B = 27, so the two times are the same."
-      ]
+      "steps": []
     }
   }
 }

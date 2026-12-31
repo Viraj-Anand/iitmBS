@@ -226,50 +226,24 @@
     },
     "se2001-2022-t2-endterm-fn-q359": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "5",
-      "value": "6",
-      "steps": [
-        "Each pass starts a background sleep, then runs the arithmetic test (( $i % 2 )). That test succeeds (exit 0) when i is odd, so kill % is skipped; it fails (exit 1) when i is even, so kill % runs and kills the most recent background job, which is the sleep just started.",
-        "So every even i (2, 4, 6, 8, 10) has its sleep killed right after it starts, and only the sleeps for odd i survive.",
-        "The odd values of i from 1 to 11 are 1, 3, 5, 7, 9 and 11, which is 6 values, so 6 sleep processes remain active at the end of the loop."
-      ]
+      "value": "5",
+      "steps": []
     },
     "se2001-2022-t2-endterm-fn-q348": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "b"
       ],
-      "optionIds": [
-        "a",
-        "b",
-        "d"
-      ],
-      "steps": [
-        "A command counts as a way to get the IP address if it prints the network interface addresses of the machine, or prints the machine's own IP addresses directly. 'give ip' is not a bash command at all, so it can be ruled out straight away.",
-        "Running 'ifconfig -a' lists every network interface with its inet address, and 'ip add' (the same as 'ip address show') lists each interface with its inet address. Both show the machine's LAN IP.",
-        "Running 'hostname -I' prints the machine's IP addresses directly, so it also gives the answer.",
-        "So the correct options are: ifconfig -a, ip add, and hostname -I."
-      ]
+      "steps": []
     },
     "se2001-2022-t2-endterm-fn-q362": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "d"
       ],
-      "optionIds": [
-        "a"
-      ],
-      "steps": [
-        "The N command appends the next input line to the pattern space with a newline between them, so the pair of lines can then be edited together by one s command that replaces that newline with a colon.",
-        "Option a, sed 'N; s/\\n/:/' myfile, does this for every pair: name:Divya, location:New Delhi, occupation:Teacher and education-status:Master of Education, which matches the expected output. Since the file has an even number of lines, no line is left unpaired.",
-        "Option b replaces the letter N with a colon, so it changes nothing useful. Option c runs s/\\n/:/ without N, so the pattern space never holds a newline and the file prints unchanged. Option d appends colons to odd lines and then looks for a newline followed by a space, which never occurs, so the lines stay split. Option e is not valid sed syntax (a space and N after the s flags), and the substitution would have no newline to match anyway.",
-        "Only option a gives the required output."
-      ]
+      "steps": []
     }
   }
 }

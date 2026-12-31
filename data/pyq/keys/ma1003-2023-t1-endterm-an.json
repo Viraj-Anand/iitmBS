@@ -229,33 +229,16 @@
     },
     "ma1003-2023-t1-endterm-an-q14": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "1314161719",
       "value": "1314161719",
-      "steps": [
-        "A tangent plane to the graph z = f(x, y) at a point exists exactly when f is differentiable there. So the right options are the consequences of differentiability at that point, and the wrong ones are facts that do not follow from it, such as global extrema or saddle points.",
-        "Differentiability at a point gives the gradient there (13), and it makes the directional derivative exist in every direction (14). It also makes the first order partial derivatives exist (16), since they are the directional derivatives along the coordinate axes.",
-        "Differentiability is itself the condition (17), and it implies continuity, so the limit of f at that point exists and equals the function value (19).",
-        "Options such as rank 2, saddle point, global maximum or minimum, and orthonormal columns do not follow from the existence of a tangent plane. The answer is therefore options 13, 14, 16, 17 and 19, which gives 1314161719."
-      ]
+      "steps": []
     },
     "ma1003-2023-t1-endterm-an-q5": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "c"
       ],
-      "optionIds": [
-        "c",
-        "d"
-      ],
-      "steps": [
-        "Find the images of the domain basis vectors. Under T, diag(a, b) maps to (a+b, 4a-5b), so diag(1,0) maps to (1, 4) and diag(0,2) maps to (2, -10). Writing these as columns gives A = [[1, 2], [4, -10]] with respect to the standard basis of R^2.",
-        "To get B, write each image in the basis {(1,-1), (1,1)}. Solving x(1,-1) + y(1,1) = (1,4) gives x = -3/2, y = 5/2. Solving it for (2,-10) gives x = 6, y = -4. So B = [[-3/2, 6], [5/2, -4]].",
-        "Compute det B = (-3/2)(-4) - (6)(5/2) = 6 - 15 = -9, which is nonzero. So B is invertible, its rank is 2 (not 1), and its nullity is 0.",
-        "Similar matrices must have the same trace. Trace A = 1 + (-10) = -9, but trace B = -3/2 - 4 = -11/2, so A and B are not similar. Hence the statements that A is similar to B is false and that A is not similar to B is true. The correct options are the nullity of B is 0 and A is not similar to B."
-      ]
+      "steps": []
     },
     "ma1003-2023-t1-endterm-an-q12": {
       "model": "claude-sonnet-5-6",

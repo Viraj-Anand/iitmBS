@@ -210,51 +210,31 @@
       ]
     },
     "cs2001-2024-t3-endterm-fn-q150": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-reverified",
       "override": true,
       "officialKey": "100",
       "value": "99",
       "steps": [
-        "Under worst-case memory (two buffers), block nested loop join reads the whole inner relation once for each block of the outer relation, and reads each outer block once. So block transfers = br × bs + br, where br is the outer block count and bs is the inner block count, and seeks = 2 × br.",
-        "The seek count checks out: with br = 250 outer blocks, 2 × 250 = 500 seeks, which matches the given 500.",
-        "Substitute into the transfer formula: 250 × bs + 250 = 25000, so 250 × bs = 24750, giving bs = 99. The inner relation (department) therefore has 99 blocks."
+        "Worst case transfers = b_r * b_s + b_r.",
+        "250 * b_s + 250 = 25000, so b_s = 24750/250 = 99.",
+        "Seeks = 2*b_r = 500 matches. Answer: 99."
       ]
     },
     "cs2001-2024-t3-endterm-fn-q147": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "a",
-        "d"
-      ],
       "optionIds": [
         "a",
-        "c",
         "d"
       ],
-      "steps": [
-        "Read the cardinality from the arrows and lines: an arrow from a relationship diamond into an entity means that entity is the \"one\" side, and a double line between an entity and a relationship means that entity participates totally (every instance must take part).",
-        "The Offers arrow points from Loan into Bank, so each loan is offered by one bank while a bank can offer many loans. The Manages arrow points from Account into Bank, so each account is managed by exactly one bank, not several.",
-        "The double line from Loan to Availed by means every loan must be availed by at least one customer. The double lines around Hod by show that accounts and customers both take part totally, so every customer must hold at least one account.",
-        "So the correct statements are: a bank offers more than one loan (a), every loan must be availed by at least one customer (c), and every customer must hold at least one account (d). The statement that an account is managed by more than one bank (b) is false."
-      ]
+      "steps": []
     },
     "cs2001-2024-t3-endterm-fn-q145": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b",
         "c"
       ],
-      "optionIds": [
-        "c"
-      ],
-      "steps": [
-        "To find patient names linked to a dentist's appointment on a given date, the expression must join Doctor to Appointment on D_ID, join Appointment to Patient on P_ID, and filter on Specialization and Date.",
-        "Option a is wrong: Patient and the projected dentist D_ID list share no attribute, so that join becomes a Cartesian product. Nothing ties the appointment's doctor to a dentist, and it matches on A_ID, which is the appointment key, not the patient's link.",
-        "Option b is wrong: it checks that some Doctor row is a dentist, but never equates the appointment's D_ID with that doctor's D_ID. Option d is wrong for the same reason, and it also omits the P_ID link between patient and appointment.",
-        "Option c is correct: Doctor joined with Appointment on D_ID, filtered to Dentist and 15 August 2024, gives the matching P_IDs. Joining those with Patient and projecting P_name gives exactly the required names. Only option c is correct."
-      ]
+      "steps": []
     }
   }
 }

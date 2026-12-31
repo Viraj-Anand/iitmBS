@@ -199,33 +199,17 @@
     },
     "cs4022-2024-t1-quiz2-na-q202": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "d"
-      ],
-      "steps": [
-        "Recall what wait() does in the parent: the parent blocks until one of its child processes terminates, and a process blocked this way is in the waiting state.",
-        "After fork(), the parent takes the branch where pid > 0 and calls wait(). The child takes the else branch and runs execlp(\"ls\", ...), so the child is still running and has not exited.",
-        "Because the child has not terminated, the parent stays blocked inside wait(). It is therefore in the Waiting state, not Running, not Terminated (it is still alive), and the best match among the options is Waiting."
-      ]
+      "steps": []
     },
     "cs4022-2024-t1-quiz2-na-q207": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "d"
       ],
-      "optionIds": [
-        "c"
-      ],
-      "steps": [
-        "Each readelf option shows a different part of an ELF file: -h prints the ELF file header, -l prints the program headers, and -S prints the section headers.",
-        "The linker view of an ELF file is organised into sections, so Linker view matches readelf -S (option 3). The executable view is organised into segments described by program headers, so Executable view matches readelf -l (option 1).",
-        "The ELF header is the fixed header at the start of the file, which is shown by readelf -h (option 2). So a-3, b-1, c-2, which is the third option."
-      ]
+      "steps": []
     }
   }
 }

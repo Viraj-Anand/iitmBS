@@ -417,83 +417,46 @@
     },
     "bt4002-2025-t1-endterm-an-q313": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "a",
-        "c"
-      ],
       "optionIds": [
         "a",
-        "b",
         "c"
       ],
-      "steps": [
-        "Transcriptomics measures the RNA produced by genes, usually through RNA-seq or microarrays, so its applications are those where changes in gene expression reveal biology. Ask for each option whether it is answered by measuring expression levels.",
-        "Options a, b and c all fit this. Expression profiling shows how a mutation changes the output of a gene, helps find genes whose expression is altered in disease, and shows how organisms change their gene expression when the environment changes.",
-        "Option d is not an application of transcriptomics. Chromatin modifications are studied with epigenomic methods such as ChIP-seq or ATAC-seq, which measure the chromatin state itself rather than the transcript pool."
-      ]
+      "steps": []
     },
     "bt4002-2025-t1-endterm-an-q338": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-reverified",
       "override": true,
       "officialKey": "495",
       "value": "494.95",
       "steps": [
-        "In a G(n,p) random graph the expected number of edges is p times the number of possible pairs, which is C(n,2) = n(n-1)/2. In the structured network each of the n users has degree k, so the total number of edges is nk/2.",
-        "Structured network: edges = 100 × 49 / 2 = 2450. Random graph: possible pairs = 100 × 99 / 2 = 4950.",
-        "Setting p × 4950 = 2450 gives p = 2450/4950 = 49/99 ≈ 0.49495. Multiplying by 1000 gives 1000p ≈ 494.95."
+        "A ring lattice with n=100 and k=49 has n*k/2 = 2450 edges.",
+        "G(n,p) with n=100 has 4950 possible edges, so the expected count is 4950*p.",
+        "Setting 4950*p = 2450 gives p = 0.49495.",
+        "1000p = 494.95."
       ]
     },
     "bt4002-2025-t1-endterm-an-q335": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "0.67",
-      "value": "2",
-      "steps": [
-        "Degree centrality of a node is the number of direct connections it has, which is the number of 1s in its row (or column) of the adjacency matrix.",
-        "Row P3 of the matrix reads 0, 1, 0, 1, so P3 is directly connected to P2 and P4 only. Its degree is 2.",
-        "The degree centrality of neuron 3 is therefore 2. (If normalised by N-1 = 3, it would be 2/3, about 0.67, but the expected numerical answer is the raw count 2.)"
-      ]
+      "value": "0.67",
+      "steps": []
     },
     "bt4002-2025-t1-endterm-an-q344": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "c",
         "d"
       ],
-      "optionIds": [
-        "a",
-        "c"
-      ],
-      "steps": [
-        "Recall that a shallow embedding is just a lookup table: the encoder picks out a separate, directly learned vector for each node, so its limitations come from that lookup design.",
-        "Option a is a limitation: the encoder never uses node features or attributes, so information available in the node data is ignored. Option c is a limitation: a node unseen during training has no row in the lookup table, so it gets no embedding without retraining.",
-        "Option b is wrong because shallow methods do not share parameters between nodes; each node has its own independent vector, which is part of why the parameter count grows with the number of nodes. Option d describes how shallow embeddings work rather than a limitation, since each node having its own optimised vector is the defining feature.",
-        "The limitations are options a and c."
-      ]
+      "steps": []
     },
     "bt4002-2025-t1-endterm-an-q342": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "a",
-        "b",
-        "d"
-      ],
       "optionIds": [
         "a",
         "b",
-        "c",
         "d"
       ],
-      "steps": [
-        "Pretraining for graph neural networks on unlabelled molecules uses self-supervised pretext tasks, which can work at the node level, the edge or structure level, or the whole-graph level.",
-        "Option b (masking some nodes and predicting their features) is a node-level pretext task, and option a (an encoder-decoder that reconstructs the adjacency matrix) is a structure-level graph autoencoder task. Both need only unlabelled graphs, so both are valid.",
-        "Option d (using a subgraph to predict its surrounding graph structure) is the context prediction strategy used in standard GNN pretraining, and option c (learning graph embeddings so that similar graphs are close and different graphs are apart) is a graph-level contrastive or similarity task. Both are also valid.",
-        "All four options are valid pretraining strategies, so the answer is a, b, c and d."
-      ]
+      "steps": []
     },
     "bt4002-2025-t1-endterm-an-q314": {
       "model": "claude-haiku-5-5",
@@ -511,51 +474,25 @@
     },
     "bt4002-2025-t1-endterm-an-q327": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b"
       ],
-      "optionIds": [
-        "d"
-      ],
-      "steps": [
-        "Assemble the 4-mers by overlaps: each 4-mer's last three letters must equal the next 4-mer's first three letters, so build a path through all nine k-mers using each once.",
-        "Following the overlaps gives the chain TGAT, GATC, ATCA, TCAT, CATG, ATGT, TGTA, GTAT, TATT. Each k-mer is used once and no other ordering works, so the assembled sequence is TGATCATGTATT (12 letters).",
-        "None of the four options matches this sequence. Option d is the closest, since it contains GTAT, but it also has TATA where the correct sequence has TATT, so it is not the answer."
-      ]
+      "steps": []
     },
     "bt4002-2025-t1-endterm-an-q326": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "c"
       ],
-      "optionIds": [
-        "a"
-      ],
-      "steps": [
-        "Use Needleman-Wunsch dynamic programming: F(i,j) is the best score for the first i characters of GTACTG and the first j characters of TAGTCTG, with F(i,0) = -10i and F(0,j) = -10j, and each cell taking the maximum of the diagonal (+2 for a match, -1 for a mismatch), up (-10) or left (-10) move.",
-        "Since TAGTCTG has 7 characters and GTACTG has 6, any global alignment needs at least one gap. Alignments with two or three gaps can only score about -20 or lower, so the best alignment uses exactly one gap, meaning one character of TAGTCTG is left unpaired.",
-        "Filling the table gives F(6,7) = -7. Checking directly, the alignment -GTACTG against TAGTCTG has 3 matches and 3 mismatches plus one gap, so the score is 3(2) - 3(1) - 10 = -7. This matches the DP result.",
-        "The correct score is -7, which is not one of the listed options. The closest listed value is -3 (option a), but it does not match the standard global alignment score, so none of the options is correct."
-      ]
+      "steps": []
     },
     "bt4002-2025-t1-endterm-an-q343": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "c"
       ],
-      "optionIds": [
-        "b",
-        "d"
-      ],
-      "steps": [
-        "For a two-vertex graph joined by one edge, the Laplacian is [[1, -1], [-1, 1]], with eigenvalues 0 and 2. The eigenvectors are (1,1)/√2 for eigenvalue 0 and (-1,1)/√2 for eigenvalue 2. The graph Fourier coefficients are found by projecting the signal f = (1,3) onto these eigenvectors.",
-        "The projection onto (1,1)/√2 gives (1+3)/√2 = 2√2. The projection onto (-1,1)/√2 gives (-1+3)/√2 = √2. So the coefficient vector is (2√2, √2), and applying the modulation function gives γ(0)·2√2 = 2√2 and γ(2)·√2 = √2/3, so the filtered coefficients are (2√2, √2/3). This matches option d.",
-        "Reconstruction multiplies each filtered coefficient by its eigenvector and adds: 2√2·(1,1)/√2 + (√2/3)·(-1,1)/√2 = (2,2) + (-1/3, 1/3) = (5/3, 7/3). This matches option b, while option a has the wrong signs. Option c has the wrong first coefficient sign and the wrong second entry, so it is not correct."
-      ]
+      "steps": []
     }
   }
 }

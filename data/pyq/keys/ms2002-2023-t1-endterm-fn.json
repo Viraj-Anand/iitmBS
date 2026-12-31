@@ -240,51 +240,32 @@
       ]
     },
     "ms2002-2023-t1-endterm-fn-q355": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-reverified",
       "override": true,
       "officialKey": "0.42",
       "value": "0.38",
       "steps": [
-        "In a path model, the total effect of one variable on another is its direct effect plus all indirect effects, where each indirect effect through a mediator is the product of the path coefficients along that route.",
-        "The direct effect of price on sales is 0.3. The indirect effect through quantity is 0.2 × 0.2 = 0.04, since price affects quantity by 0.2 and quantity affects sales by 0.2.",
-        "The indirect effect through rating score is 0.1 × 0.4 = 0.04, since price affects rating score by 0.1 and rating score affects sales by 0.4. No other routes are given, so there are no further indirect effects.",
-        "Total effect of price on sales = 0.3 + 0.04 + 0.04 = 0.38."
+        "Total effect = direct effect + indirect effects.",
+        "Direct effect of price on sales is 0.3.",
+        "Via quantity: 0.2 x 0.2 = 0.04. Via rating score: 0.1 x 0.4 = 0.04.",
+        "Total = 0.3 + 0.04 + 0.04 = 0.38."
       ]
     },
     "ms2002-2023-t1-endterm-fn-q354": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "d"
       ],
-      "optionIds": [
-        "a"
-      ],
-      "steps": [
-        "The linear programming approach to conjoint analysis is built on ordinal consumer preferences: it finds part-worths that satisfy the ordering of the observed choices, typically from pairwise comparisons or rankings.",
-        "Ratings are metric (interval-type) scores, which are normally analysed with regression rather than an LP that only enforces ordering constraints, so ratings data is the unsuitable input.",
-        "Pairwise comparison data fits the LP method directly, because each comparison becomes a constraint that one profile's total utility must exceed the other's. Continuous or categorical attribute values are both handled by assigning utilities to the attribute levels, so neither makes the LP approach unsuitable.",
-        "Therefore the only option that is unsuitable is a, Consumer Choice Data is Ratings."
-      ]
+      "steps": []
     },
     "ms2002-2023-t1-endterm-fn-q353": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "b",
-        "d"
-      ],
       "optionIds": [
         "b",
-        "c",
         "d"
       ],
-      "steps": [
-        "In the DEA multiplier LP for unit 2, the weights are chosen so that no unit's weighted output/input ratio exceeds 1. Any unit whose ratio equals 1 under these weights therefore has an efficiency that cannot be above 1 when its own LP is solved, so it must be efficient.",
-        "Business unit 3 and business unit 6 both reach a ratio of exactly 1 under unit 2's optimal weights. Their own optimal efficiencies are at least 1 (achieved with those weights) and at most 1 (the feasibility constraint), so both are efficient. This makes 'Business unit 3 will be efficient' and 'Business unit 6 will be efficient' correct, while 'Business unit 3 may be inefficient' is wrong.",
-        "Business unit 7 is not mentioned in the constraint results, and nothing in the given information forces it to be efficient. So it may be inefficient, which makes that statement correct."
-      ]
+      "steps": []
     }
   }
 }

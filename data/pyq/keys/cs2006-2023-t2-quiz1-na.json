@@ -176,20 +176,11 @@
     },
     "cs2006-2023-t2-quiz1-na-q152": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b",
         "d"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "To pick out one specific element in JavaScript, use its unique id with document.getElementById, which returns the single element carrying that id. Class names are shared by several elements, and the correct method for those is getElementsByClassName (plural), which returns a collection.",
-        "Statement 1 is the paragraph with id \"id1\" and text Content A, while the paragraph with id \"id2\" (Content B) is Statement 2. So getElementById(\"id2\") returns the wrong paragraph.",
-        "The two options written as getElementByClassName are misspelled: the real method is getElementsByClassName. As written they are calls to a method that does not exist, so they would throw an error even though the [0] index would be right with the correct spelling.",
-        "Only document.getElementById(\"id1\") correctly accesses the paragraph at Statement 1, so option b is the only correct answer."
-      ]
+      "steps": []
     }
   }
 }

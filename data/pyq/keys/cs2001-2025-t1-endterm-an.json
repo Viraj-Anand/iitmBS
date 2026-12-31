@@ -208,27 +208,13 @@
     },
     "cs2001-2025-t1-endterm-an-q14": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "21",
-      "value": "10256",
-      "steps": [
-        "Count the sectors first: 1024 KB = 1024 × 1024 bytes, and each sector holds 512 bytes, so the file occupies 2048 sectors.",
-        "One revolution at 30,000 rpm takes 60000/30000 = 2 ms. Since the sectors are non-consecutive, each sector needs its own seek (4 ms) and an average rotational latency of half a revolution (1 ms).",
-        "Transfer time for one sector is one-256th of a revolution, i.e. 2/256 = 0.0078125 ms. So each sector costs 4 + 1 + 0.0078125 = 5.0078125 ms in total.",
-        "Total time = 2048 × 5.0078125 = 10256 ms."
-      ]
+      "value": "21",
+      "steps": []
     },
     "cs2001-2025-t1-endterm-an-q19": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "2200",
-      "value": "1300",
-      "steps": [
-        "Recovery works by redoing the committed transactions and undoing the uncommitted ones. Here T0 and T2 have commit records, so they are winners; T1 has no commit record, so it is a loser that must be undone.",
-        "Redo the updates of the committed transactions in log order. C ends at 1000 (T2 writes it last), and D is first set to 200 by T2 before T1 changes it.",
-        "Undo T1 backwards using the old values in its log records. A is restored to 500 (the old value of its last write, record 11), B is restored to 800, and D is restored to 1000 (the old value of record 13).",
-        "The final values are A = 500, B = 800, C = 1000 and D = 1000, so A + B + C - D = 500 + 800 + 1000 - 1000 = 1300."
-      ]
+      "value": "2200",
+      "steps": []
     }
   }
 }

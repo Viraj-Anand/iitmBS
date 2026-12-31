@@ -285,21 +285,11 @@
     },
     "cs2008-2023-t1-endterm-fn-q277": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b",
         "d"
       ],
-      "optionIds": [
-        "b",
-        "c"
-      ],
-      "steps": [
-        "Radius Neighbors Classifier does not fix a number of neighbours like k-NN does. Instead it takes every training sample lying within a given radius of the query point and lets those neighbours vote on the label.",
-        "So the statement that all neighbours inside the radius are used is correct, while the claim that only 5 neighbours are used is wrong because the count is set by the radius, not by a fixed k of 5.",
-        "Because every neighbour inside the radius gets an equal vote, a noisy or outlying training point that falls inside the radius can pull the vote toward a wrong label. The classifier is therefore sensitive to outliers, and the statement that it is not sensitive to outliers is wrong.",
-        "The correct options are b (all neighbours within the radius are used) and c (it is sensitive to outliers)."
-      ]
+      "steps": []
     }
   }
 }

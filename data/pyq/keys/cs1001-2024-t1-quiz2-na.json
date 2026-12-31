@@ -165,20 +165,11 @@
     },
     "cs1001-2024-t1-quiz2-na-q15": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "d"
       ],
-      "optionIds": [
-        "c"
-      ],
-      "steps": [
-        "The pseudocode builds the unique list by keeping the first publisher, then appending each later name only when it differs from the name just before it. Each line has to be checked for the right starting value, the right comparison, and the right list operation.",
-        "Line 2 is wrong: prev should start as first(Publisher), not last(Publisher). With the last name as the starting value, a list such as [A, B, B] would skip the first B, because it equals the last name, and the unique list would miss it. Line 2 is not one of the listed options, so this error cannot be selected.",
-        "Line 5 is wrong in its list operation: uniqueList ++ x joins a list with a single value x. Line 1 writes [first(Publisher)] as a list, so the new name should be added as the list [x], giving uniqueList ++ [x].",
-        "Lines 3, 4, 6 and 8 are fine: the loop runs over rest(Publisher), the comparison x != prev is correct, the braces match, and the closing brace on line 8 ends the loop. Option f is not correct because line 2 and line 5 have errors. Among the listed options, the only valid choice is the error in line 5."
-      ]
+      "steps": []
     }
   }
 }

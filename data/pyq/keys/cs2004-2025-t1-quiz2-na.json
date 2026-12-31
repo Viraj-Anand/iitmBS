@@ -138,39 +138,26 @@
       ]
     },
     "cs2004-2025-t1-quiz2-na-q70": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "a",
-        "b",
-        "d"
-      ],
+      "model": "claude-reverified",
       "optionIds": [
         "a",
         "b",
         "d"
       ],
       "steps": [
-        "Schur's Theorem says that every square complex matrix A can be written as A = UTU* with U unitary and T upper triangular. So the question is which claims agree with this statement and its consequences.",
-        "Option a is true, since this is exactly the statement of the theorem: the matrix is unitarily similar to an upper triangular matrix. Option b is also true, because the diagonal of T consists of the eigenvalues of A, counted with multiplicity, since similar matrices share eigenvalues.",
-        "Option c is false. Repeated eigenvalues do not block the theorem, because the triangular form exists for every square matrix, whether or not its eigenvalues repeat. Option d is true as well, since unitary similarity and eigenvalues are only defined for square matrices, so the theorem only applies to square matrices."
+        "Schur's theorem: every square complex matrix is unitarily similar to an upper triangular matrix.",
+        "The diagonal of that triangular form holds the eigenvalues.",
+        "Repeated eigenvalues do not stop this, so the third option is false.",
+        "The last option is true: the theorem applies to square matrices (eigenvalues exist over the complex numbers).",
+        "Answer: a, b, d."
       ]
     },
     "cs2004-2025-t1-quiz2-na-q67": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "d"
-      ],
       "optionIds": [
         "d"
       ],
-      "steps": [
-        "Schur's theorem says any square complex matrix can be written as U T U* with U unitary and T upper triangular, and the eigenvalues of A appear on the diagonal of T.",
-        "The eigenvalues of A are 1 and 3, since A is already upper triangular with diagonal entries 1 and 3. So the Schur form must have 1 and 3 on its diagonal, in some order.",
-        "Options b and c fail because their diagonals are not 1 and 3 (b has 3,0,1,0 and c is lower triangular). Option a is just A itself, which is one special case, but the Schur form in general is [[1, x], [0, 3]] with an off-diagonal entry x that depends on the unitary U.",
-        "Option d, [[1, x], [0, 3]] for some complex x, describes exactly this family of upper triangular forms, so it is the correct answer."
-      ]
+      "steps": []
     }
   }
 }

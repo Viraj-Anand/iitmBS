@@ -229,18 +229,10 @@
     },
     "cs2008-2024-t3-quiz2-na-q135": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b"
       ],
-      "optionIds": [
-        "d"
-      ],
-      "steps": [
-        "Recall that warm_start=True makes a model keep its learned coefficients from a previous fit() call and continue from them, instead of starting from scratch. Perceptron is a subclass of SGDClassifier, so it accepts this parameter without error.",
-        "The code calls clf.fit(X_train, y_train) only once. There is no earlier training session for the model to resume from, so the first fit starts from zero-initialised parameters exactly as it would with warm_start=False.",
-        "So the warm-start setting makes no difference here, and the code runs normally with no error and no reset behaviour to describe. The correct choice is that warm_start=True has no effect in this case."
-      ]
+      "steps": []
     }
   }
 }

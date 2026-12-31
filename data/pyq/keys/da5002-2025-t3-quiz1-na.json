@@ -205,18 +205,10 @@
     },
     "da5002-2025-t3-quiz1-na-q244": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "d"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "For an f-divergence, D_f(P||Q) = sum over i of Q_i times f(P_i/Q_i). With f(u) = u log u, the Q_i cancel inside the term, so D_f(P||Q) = sum over i of P_i times log(P_i/Q_i).",
-        "Taking log as base 10 (the reading that matches the options): the first term is 0.6 times log10(0.6/0.22) = 0.6 times 0.4357, which is about 0.2615. The second term is 0.7 times log10(0.7/0.76) = 0.7 times (-0.0357), which is about -0.0250.",
-        "Adding the two terms gives about 0.2615 - 0.0250 = 0.236, which rounds to 0.24. Natural log would give about 0.544, which is not among the options, so the base-10 reading is the intended one."
-      ]
+      "steps": []
     }
   }
 }

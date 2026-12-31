@@ -351,57 +351,28 @@
     },
     "cs2006-2025-t2-endterm-an-q116": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "b",
         "c"
       ],
-      "optionIds": [
-        "a",
-        "c"
-      ],
-      "steps": [
-        "Vuex separates state changes into two kinds: mutations, which are the only place state is actually changed and must run synchronously, and actions, which can hold asynchronous work such as API calls and then commit mutations.",
-        "Option a is true: actions are designed to handle asynchronous operations, for example waiting on a fetch call before committing the result. Option c is true: mutations are the one place where state is modified directly, and they are committed from actions or components.",
-        "Option d is false: mutations must be synchronous so that devtools can record each state change reliably, so asynchronous work belongs in actions. Option b is false because the word 'only' is wrong: actions are the recommended place for API calls, but any JavaScript code, including a mutation, can technically call fetch.",
-        "So the correct options are a and c."
-      ]
+      "steps": []
     },
     "cs2006-2025-t2-endterm-an-q128": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b",
         "d"
       ],
-      "optionIds": [
-        "d"
-      ],
-      "steps": [
-        "The key facts are how Vue Router's history methods work: router.push() adds a new history entry, router.replace() swaps the current entry without adding one, and router.go(n) moves n steps through the existing history.",
-        "Option c is wrong because router.replace() does not add a new entry to the browser history; it overwrites the current one. Option d is correct because router.go(-1) moves back one entry, which is the previous page in the history.",
-        "Options a and b depend on the route definitions and the navigateOne() code from the previous question, which are not shown here, so they cannot be confirmed from this question alone. Based on the statements that can be checked, the correct answer is only option d."
-      ]
+      "steps": []
     },
     "cs2006-2025-t2-endterm-an-q120": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "c",
-        "d"
-      ],
       "optionIds": [
-        "b",
         "c",
         "d"
       ],
-      "steps": [
-        "Vue computed properties are called with the component instance as this, so a regular function can read this.showCompleted and this.tasks. Arrow functions do not get their own this, so using one as the computed getter would break that access. Reactivity comes from Vue tracking the reactive data that a computed reads.",
-        "The filter callback in filteredTasks only reads task.status and never uses this, so an arrow function there would behave exactly the same. The claim that it would break is false. The reduce callback in completedCount is also fine either way.",
-        "When markComplete runs, it finds the task in this.tasks and sets its status to 'complete' on the reactive object. Because filteredTasks and completedCount both read task.status, Vue recalculates both, so the list filter and the Total Completed count update on their own.",
-        "The click handler passes only task.id, which is enough for markComplete to look up the task and change its reactive status, so the handler does not break reactivity. The true statements are therefore b, c and d. Option a is false because an arrow function would work fine as the filter callback."
-      ]
+      "steps": []
     }
   }
 }

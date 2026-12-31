@@ -197,34 +197,17 @@
     },
     "cs4022-2024-t2-quiz1-na-q19": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b"
       ],
-      "optionIds": [
-        "a"
-      ],
-      "steps": [
-        "The number of frames equals the physical memory size divided by the frame size, and the frame size equals the page size.",
-        "Here 64 MB = 2^26 bytes and the page size 4 KB = 2^12 bytes, so the number of frames is 2^26 / 2^12 = 2^14, which is 16384 frames.",
-        "Option a, which reads 2^14 frames, is the only option matching this value; option b (2^12), option c (2^18) and option d (no value) are wrong."
-      ]
+      "steps": []
     },
     "cs4022-2024-t2-quiz1-na-q2": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "The key question is which RISC-V register records privilege mode around a trap such as a system call, and whether it holds the current mode or the previous one.",
-        "When an ecall raises a trap, the hardware saves the mode the processor was running in before the trap into the MPP field of mstatus (MPP = Machine Previous Privilege). The mret instruction later uses that field to return to the old mode.",
-        "So mstatus holds the previous mode, not the current mode. The processor's current privilege level is tracked by the hardware itself and is not simply stored in mstatus, so the statement 'stores the current mode of operation' is wrong.",
-        "Therefore the correct option is FALSE (option b)."
-      ]
+      "steps": []
     }
   }
 }

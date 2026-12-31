@@ -134,35 +134,23 @@
       ]
     },
     "ms4001-2022-t3-quiz1-fn-q9": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "model": "claude-reverified",
+      "optionIds": [
         "b"
       ],
-      "optionIds": [
-        "d"
-      ],
       "steps": [
-        "Recall that the choice of distance measure changes the shape of the objective function being minimised. Euclidean (L2) distance gives a smooth, strictly convex objective, while Manhattan or metropolitan (L1) distance gives a piecewise linear objective.",
-        "A strictly convex objective has a unique minimiser when the problem is well posed, so Euclidean distance gives a single point optimal solution. This makes option a's claim correct.",
-        "A piecewise linear L1 objective can be flat along an edge of the feasible region, so several points tie for the minimum. The optimal set is then a range (segment or region) of solutions, so the metropolitan claim in option b is also correct.",
-        "Both statements hold, so the answer is option d, not option c."
+        "With the metropolitan (rectilinear) distance the objective is piecewise linear, so the optimum can be a range of points.",
+        "Answer: the option stating metropolitan gives a range."
       ]
     },
     "ms4001-2022-t3-quiz1-fn-q8": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "model": "claude-reverified",
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "d"
-      ],
       "steps": [
-        "Recall how the choice of distance measure affects uniqueness of the optimum: the Euclidean distance is strictly convex (it is a round, smooth norm), whereas the Manhattan-type (city block) metric is piecewise linear, so its optimal set can be flat and contain many points.",
-        "With the Euclidean measure, the objective has a single lowest point, so the optimal solution is a single point. This makes the statement that Euclidean gives a single point optimal solution correct, which rules out option c.",
-        "With the Manhattan (rectilinear) metric, the objective is flat along certain directions, so ties occur and the optimal solution is a range of points rather than one point. This makes the statement about the metropolitan (Manhattan) metric correct.",
-        "Since both statements are correct, the answer is the option stating that both are correct. Option a is incomplete and option b alone ignores the Euclidean part, so option d is the correct choice."
+        "With Euclidean distance the objective is strictly convex, giving a single optimal point.",
+        "Answer: the option stating Euclidean gives a single point."
       ]
     }
   }

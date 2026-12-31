@@ -216,90 +216,41 @@
     },
     "da5006-2024-t1-quiz2-na-q173": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "0.9",
-      "value": "0.8",
-      "steps": [
-        "Use the definition of KL divergence for two Bernoulli distributions: KL(P||Q) = p log(p/q) + (1-p) log((1-p)/(1-q)), where p = 0.9 and q = 0.1.",
-        "Substitute the values: 0.9 log(0.9/0.1) + 0.1 log(0.1/0.9) = 0.9 log(9) + 0.1 log(1/9) = 0.9 log(9) - 0.1 log(9).",
-        "Combine the terms: (0.9 - 0.1) log(9) = 0.8 log(9), so KL(P||Q) = 0.8 × log(9), which gives c = 0.8 with d = 9."
-      ]
+      "value": "0.9",
+      "steps": []
     },
     "da5006-2024-t1-quiz2-na-q154": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "d"
       ],
-      "optionIds": [
-        "a"
-      ],
-      "steps": [
-        "A vanilla GAN is unconditional: its generator maps a random noise vector z to a sample x, and training pushes the generated samples to match the real data distribution, so the only distribution it models (implicitly) is the marginal p(x) of the inputs.",
-        "Option p(x) is therefore correct. Option p(x|y) is not modeled because a vanilla GAN receives no label, so it cannot be conditioned on y; that needs a conditional GAN. Option p(x, y) is also not modeled, since no joint distribution over labels and inputs is learned.",
-        "Option p(y|x) is a discriminative (classification) distribution. The discriminator in a vanilla GAN only outputs the probability that an input is real or generated, not a label distribution, so p(y|x) is not modeled.",
-        "Only option a, p(x), is correct."
-      ]
+      "steps": []
     },
     "da5006-2024-t1-quiz2-na-q150": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "a",
-        "b",
-        "c"
-      ],
-      "steps": [
-        "Grad-CAM needs no retraining. It takes the gradients of a class score with respect to the last convolutional feature maps of an already trained CNN, and it weights the maps by these gradients to form a heatmap. It can therefore be applied directly to an existing network.",
-        "Option a is not a property of Grad-CAM. The channel weights are the global average of the gradients over all spatial positions, so every pixel is included in the computation rather than only the important ones. The pixels that matter are highlighted through the weighted sum of the feature maps, not by filtering the gradients.",
-        "Option b is not a property of Grad-CAM, because it works directly on the given CNN and does not need retraining. Option c is not a property either, because Grad-CAM tends to highlight only the most discriminative part of an object, so it is not reliable for finding multiple instances under occlusion. Option d is a property Grad-CAM does exhibit, since it localizes objects using only image-level class labels, without any position annotations.",
-        "The properties not exhibited by Grad-CAM are a, b and c."
-      ]
+      "steps": []
     },
     "da5006-2024-t1-quiz2-na-q151": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "b"
       ],
-      "optionIds": [
-        "a",
-        "b",
-        "d"
-      ],
-      "steps": [
-        "Visualization methods for CNNs fall into groups: those that show learned weights (filter or kernel views), those that find inputs which strongly drive a neuron (activation maximization), and those that project high-dimensional features into a few dimensions for plotting.",
-        "Filter visualization is correct: the learned weights of the convolutional filters, usually of the first layer, are displayed as small images. Activation maximization is also correct: it finds the input pattern or image region that maximally excites a chosen neuron, typically by gradient ascent on the input.",
-        "PCA is correct as a visualization aid: it reduces the dimensionality of feature maps or feature vectors to two or three components so they can be plotted and inspected.",
-        "Kernel visualization is the wrong statement: it means looking at the filter values after training, not observing them during training. So the correct options are a, b and d."
-      ]
+      "steps": []
     },
     "da5006-2024-t1-quiz2-na-q174": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "8",
-      "value": "9",
-      "steps": [
-        "The KL divergence between two distributions on outcomes 0 and 1 is KL(P||Q) = sum over x of P(x) log(P(x)/Q(x)), where P(1) = 0.9, P(0) = 0.1 and Q(1) = 0.1, Q(0) = 0.9.",
-        "Substituting the values gives KL(P||Q) = 0.9 log(0.9/0.1) + 0.1 log(0.1/0.9) = 0.9 log 9 − 0.1 log 9, since 0.9/0.1 = 9 and 0.1/0.9 = 1/9.",
-        "Combining the terms gives KL(P||Q) = 0.8 log 9, so in the form c × log(d) we have c = 0.8 and d = 9."
-      ]
+      "value": "8",
+      "steps": []
     },
     "da5006-2024-t1-quiz2-na-q176": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "0.5",
       "value": "0.5",
-      "steps": [
-        "Recall that in the GAN minimax game the discriminator D(.) outputs the probability that its input is a real sample, and training ends at the equilibrium where the generator's distribution matches the real data distribution.",
-        "At that equilibrium the optimal discriminator is D(x) = p_data(x) / (p_data(x) + p_g(x)). Since p_g equals p_data, this ratio becomes p_data / (2 p_data) for every input.",
-        "So the discriminator cannot tell real samples from generated ones, and after successful training it outputs 0.5 for every input, meaning it is no better than a random guess."
-      ]
+      "steps": []
     }
   }
 }

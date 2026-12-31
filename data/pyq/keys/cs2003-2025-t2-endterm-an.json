@@ -327,70 +327,34 @@
     },
     "cs2003-2025-t2-endterm-an-q45": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b"
       ],
-      "optionIds": [
-        "a"
-      ],
-      "steps": [
-        "A git push only succeeds when the remote branch has no commits that your local branch lacks. If the remote has new commits, Git refuses the push and asks you to integrate them first.",
-        "Your teammate pushed before you ran git push, so the remote now has a commit your local branch does not have. Your git commit still succeeds locally, but the git push is refused.",
-        "So the most likely outcome is the option saying your push will be rejected because the remote branch is ahead of your local branch. The other options are wrong: git push does not merge automatically, and git status does not reveal a conflict that only appears during a pull or merge."
-      ]
+      "steps": []
     },
     "cs2003-2025-t2-endterm-an-q51": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "c",
         "d"
       ],
-      "optionIds": [
-        "d"
-      ],
-      "steps": [
-        "The output shows exactly one test was selected and passed, with three deselected. So the right command must select only one of the four tests in math_tests.py, using pytest's -m marker expression.",
-        "Only test_complex_calculation carries both the slow and integration markers. The expression \"slow and integration\" selects just that test, and it passes because divide(multiply(6, 7), 2) equals 21.0. The other three are deselected, which matches the output.",
-        "The other commands select the wrong number of tests. -m unit and -m integration each select two tests (2 passed, 2 deselected), and -m \"not slow\" selects three tests (3 passed, 1 deselected). Only the \"slow and integration\" command gives 1 passed, 3 deselected."
-      ]
+      "steps": []
     },
     "cs2003-2025-t2-endterm-an-q46": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b"
       ],
-      "optionIds": [
-        "c"
-      ],
-      "steps": [
-        "Flask looks for templates only in the folder given by template_folder. Here that is custom_templates/, so the templates/ and views/ folders are never searched.",
-        "The / route asks for home.html, which exists only in templates/, so it fails with TemplateNotFound. The /dashboard route asks for dashboard.html, which sits in views/, so it also fails.",
-        "The /admin route asks for admin/login.html and the /profile route asks for user/profile.html. Both exist under custom_templates/, so they render correctly. The option saying / and /dashboard fail with TemplateNotFound while /admin and /profile work is the correct one."
-      ]
+      "steps": []
     },
     "cs2003-2025-t2-endterm-an-q54": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "c",
-        "d",
-        "e"
-      ],
       "optionIds": [
-        "b",
         "c",
         "d",
         "e"
       ],
-      "steps": [
-        "In the /search route, the query must be non-empty and at least min characters long, otherwise the app aborts with 422 \"Unprocessable Entity: Query too short\". Otherwise it returns a list of courses whose names contain the query (case-insensitive), or \"No courses found\" if none match.",
-        "Option a is wrong: with q= the query is an empty string, so the check \"not query\" is true and the app returns the 422 error, not \"No courses found\". Option e is correct: with no q, the query is None, so the same 422 error is raised.",
-        "Option b is correct: \"system\" has 6 characters, which is less than min=10, so the 422 error is raised. Option d is correct: \"python\" matches no course name, so the app returns \"<p>No courses found</p>\" (min=0 does not block it).",
-        "Option c is correct: \"DATA\" has 4 characters, which is not less than min=4, and it matches \"Database Systems\" and \"Data Structures\" case-insensitively, giving a list with those two items."
-      ]
+      "steps": []
     }
   }
 }

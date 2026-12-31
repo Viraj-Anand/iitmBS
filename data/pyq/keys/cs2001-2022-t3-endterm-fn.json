@@ -293,19 +293,10 @@
     },
     "cs2001-2022-t3-endterm-fn-q264": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "d"
       ],
-      "optionIds": [
-        "a"
-      ],
-      "steps": [
-        "Two inserts will be rejected by constraints: the CHECK (age > 18) constraint and the UNIQUE constraint on name. Check each INSERT against these before reading the final table.",
-        "Statements 2, 3 and 4 satisfy all constraints: roll numbers 1, 2 and 3 have ages 20, 21 and 22, which are above 18, and the names Hemanta, Asim and Samir are all distinct.",
-        "Statement 5 tries to insert age 18, which violates CHECK (age > 18), so that row is rejected. Statement 6 tries to insert the name 'Asim' again, which violates UNIQUE because 'Asim' already exists from statement 3, so that row is also rejected.",
-        "The table therefore holds only roll numbers 1, 2 and 3, so SELECT roll_no returns 1, 2 and 3. This matches option a."
-      ]
+      "steps": []
     }
   }
 }

@@ -172,15 +172,16 @@
       ]
     },
     "cs3004-2024-t1-endterm-an-q59": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-reverified",
       "override": true,
       "officialKey": "41612",
       "value": "2206560",
       "steps": [
-        "Count weights only, since there are no bias terms and pooling layers have no parameters. A conv layer has (kernel height × kernel width × input channels) × number of filters weights, and a dense layer has (inputs × neurons) weights.",
-        "Conv1 has 3×3×3 × 24 = 648 weights. Its output is 82×82×24 (84−3+1), and pooling gives 41×41×24.",
-        "Conv2 has 4×4×24 × 56 = 21504 weights. Its output is 38×38×56 (41−4+1), and pooling gives 19×19×56, which flattens to 20216 values.",
-        "The 108-neuron dense layer has 20216 × 108 = 2183328 weights, and the 10-neuron output layer has 108 × 10 = 1080 weights. Adding everything gives 648 + 21504 + 2183328 + 1080 = 2206560 parameters."
+        "Conv1: 3*3*3*24 = 648. Size 84 -> 82 -> pool 41.",
+        "Conv2: 4*4*24*56 = 21504. Size 41 -> 38 -> pool 19.",
+        "Flatten 19*19*56 = 20216; FC1 = 20216*108 = 2183328.",
+        "Output = 108*10 = 1080.",
+        "Total = 648+21504+2183328+1080 = 2206560."
       ]
     }
   }

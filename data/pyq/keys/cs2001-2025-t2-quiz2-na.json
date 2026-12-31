@@ -142,20 +142,11 @@
     },
     "cs2001-2025-t2-quiz2-na-q182": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b",
         "d"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "For an injection to return every row, the WHERE clause must be true for every row of course, whatever the credits value. An AND with a false-for-some-rows condition filters rows out, while an OR with an always-true condition keeps them all.",
-        "Option a (credits = 4 AND 'a' = 'a') reduces to credits = 4, so it returns only the rows with 4 credits. Option c (credits = 4 AND credits = credits) also reduces to credits = 4, so it is also restricted.",
-        "Option b (credits = 4 OR 1 = 1) is always true because 1 = 1 holds for every row, so it returns the whole table. Option d (credits = 4 OR credits = credits) is not reliable: credits = credits evaluates to NULL, not true, for any row where credits is NULL, and those rows would be dropped since the schema does not forbid NULL credits.",
-        "Only option b retrieves all rows of the course table, so the answer is b alone."
-      ]
+      "steps": []
     },
     "cs2001-2025-t2-quiz2-na-q183": {
       "model": "claude-reverified",

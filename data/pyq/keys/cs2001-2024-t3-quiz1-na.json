@@ -154,20 +154,11 @@
     },
     "cs2001-2024-t3-quiz1-na-q98": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b",
         "c"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "The SQL query returns the names of players whose team_id matches the team_id of the team named 'BCCI', so the output must be the player's name (Virat and Rohit) and nothing else.",
-        "Option a is wrong because its output variable x is never tied to any player's name, so x is unconstrained. Option d is wrong because it outputs b, which is the team name fixed to 'BCCI', not player names.",
-        "Option c looks right in its join condition (a = m links team_id), but its output o is rebound by the inner existential quantifier ∃m, n, o, p, so the head variable o is never linked to the player's name. It therefore does not return player names.",
-        "Option b joins players and team on team_id, restricts to team name 'BCCI', and requires x.name = p.name, so it returns exactly the player names that the SQL query returns. Only option b is equivalent."
-      ]
+      "steps": []
     }
   }
 }

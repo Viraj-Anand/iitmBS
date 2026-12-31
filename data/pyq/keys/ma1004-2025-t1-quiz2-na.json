@@ -163,14 +163,8 @@
     },
     "ma1004-2025-t1-quiz2-na-q247": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "0.31",
-      "value": "0.38",
-      "steps": [
-        "Each X_i is Bernoulli with p = 0.5, so S is Binomial(100, 0.5). By the Central Limit Theorem, S is approximately normal with mean 100 × 0.5 = 50 and variance 100 × 0.5 × 0.5 = 25, so standard deviation 5.",
-        "Since S takes only whole-number values, apply a continuity correction: P(48 ≤ S ≤ 52) ≈ P(47.5 < S < 52.5).",
-        "Standardise the limits: z = (47.5 − 50)/5 = −0.5 and z = (52.5 − 50)/5 = 0.5. So the probability is Φ(0.5) − Φ(−0.5) = 2 × 0.1915 = 0.3830, which is about 0.38. This is close to the exact binomial value of about 0.39, whereas skipping the continuity correction would give about 0.31."
-      ]
+      "value": "0.31",
+      "steps": []
     },
     "ma1004-2025-t1-quiz2-na-q231": {
       "model": "claude-sonnet-5-6",

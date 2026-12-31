@@ -248,14 +248,8 @@
     },
     "cs2007-2023-t1-endterm-fn-q115": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "0",
-      "value": "-1",
-      "steps": [
-        "For a hard-margin SVM, complementary slackness says alpha_i * (y_i(w*·x_i + b*) - 1) = 0 for every training point, so alpha_i can be positive only if the point lies exactly on the margin, and the bias b* must be known to check this.",
-        "Compute the score w*·x = (1)(1) + (0)(-5) + (-1)(-3) + (2)(0) = 1 + 0 + 3 + 0 = 4. Since y = 1, the margin condition would require 4 + b* = 1, which gives b* = -3 if alpha* is positive. The bias is not given, so this condition cannot be used to fix b*.",
-        "Also, w* = sum over all points of alpha_i y_i x_i, and the other training points and their multipliers are not given, so a single point's alpha* cannot be pinned down from w* alone. With b* unknown, alpha* could be 0 (point strictly outside the margin, when 4 + b* > 1) or positive (point on the margin, when b* = -3), so its value is not determined. The answer is -1."
-      ]
+      "value": "0",
+      "steps": []
     }
   }
 }

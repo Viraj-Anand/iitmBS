@@ -155,37 +155,23 @@
       ]
     },
     "ms2002-2023-t1-quiz2-an-q211": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "model": "claude-reverified",
+      "optionIds": [
         "c",
         "d"
       ],
-      "optionIds": [
-        "c"
-      ],
       "steps": [
-        "Recall that the dual has one variable for each primal constraint and one constraint for each primal decision variable. Here the primal has 3 decision variables and 2 constraints, so the dual has 2 decision variables (y1, y2) and 3 constraints.",
-        "So the claim that the dual has three decision variables (option a) is wrong, while the claim that it has two decision variables (option c) is right.",
-        "Complementary slackness says that a non-binding constraint must have a zero dual variable. Since the first constraint is not binding, y1 = 0. But a binding constraint can have a zero or a non-zero dual value, so the second dual variable y2 is not forced to be zero (option b) or non-zero (option d).",
-        "Therefore only option c is correct."
+        "The dual has one variable per primal constraint, so two variables, not three.",
+        "By complementary slackness a non-binding constraint has dual value zero.",
+        "The binding second constraint can have a non-zero dual value, so the zero option is wrong."
       ]
     },
     "ms2002-2023-t1-quiz2-an-q210": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "e"
-      ],
-      "steps": [
-        "Latent demand is the demand that exists in the market but cannot be served, because it lies beyond what the business can actually supply. On a demand-response curve it is the area under the curve for quantities above the available or identified maximum quantity.",
-        "Option e matches this. Quantity increased beyond the identified maximum quantity is exactly the part of demand that cannot be met, so the area under the curve there is latent demand.",
-        "Option a is wrong because cutting the price below the optimal price adds quantity that the business can still sell at the lower price; it is a revenue trade-off, not unserved demand. Options b and d are wrong because raising the price or reducing quantity below the optimum gives lost sales, not latent demand. Option c is wrong because it concerns the optimal price moving, not quantity beyond the maximum.",
-        "Only option e is correct."
-      ]
+      "steps": []
     }
   }
 }

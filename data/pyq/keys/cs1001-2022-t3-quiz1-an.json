@@ -181,18 +181,10 @@
     },
     "cs1001-2022-t3-quiz1-an-q16": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "c"
       ],
-      "optionIds": [
-        "a"
-      ],
-      "steps": [
-        "The outer loop takes each player's first row X and moves every row with the same name into Table 2, so after the inner loop Table 2 holds all medal rows of one player. The procedure doSomething, from the previous question, turns those rows into one value diff, which is that player's year gap.",
-        "The variable max keeps the largest diff seen so far. When diff is greater than max, max is replaced and count is reset to 1. When diff equals max, count goes up by 1, so count tracks how many players share the current maximum.",
-        "Because every player has at least two medals and no two medals fall in the same year, each diff is a real year gap, so the loop finds the largest gap across all players. The gap is the one between the first and second medal, so count ends as the number of players with the maximum year gap between first and second medal."
-      ]
+      "steps": []
     }
   }
 }

@@ -210,7 +210,7 @@
       ]
     },
     "ms2001-2025-t1-endterm-fn-q266": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-reverified",
       "override": true,
       "officialKey": [
         "a",
@@ -220,9 +220,11 @@
         "b"
       ],
       "steps": [
-        "SUBTOTAL takes a function number that selects the calculation, such as SUM, AVERAGE, COUNT or MAX, so it is not limited to sums. Its key feature is that rows hidden by a filter are left out of the result.",
-        "Option a is wrong because SUBTOTAL is not limited to sums, and it does ignore filtered rows. Option c is wrong because the rows it skips are the ones hidden by filters, not the ones hidden manually.",
-        "Option d is wrong because SUBTOTAL only works on the visible rows of the range it is given, so hidden filtered rows do not count. Only option b describes SUBTOTAL correctly: it performs many calculations and ignores rows hidden by filters."
+        "SUBTOTAL takes a function number, so it can do sum, average, count, max, min and more, not only sum.",
+        "It always leaves out rows hidden by a filter, which is its main use.",
+        "The option about only manually hidden rows is wrong, since filtered rows are always excluded.",
+        "The option about any worksheet regardless of visibility is wrong, since it works on the given range and skips filtered rows.",
+        "Answer: only the statement about various calculations while ignoring filtered rows."
       ]
     }
   }

@@ -193,19 +193,10 @@
     },
     "da5006-2024-t1-quiz1-na-q161": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "d"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "SIFT produces a 128-dimensional descriptor, while SURF's standard descriptor is 64-dimensional, and SURF is known to perform well with these lower-dimensional descriptors. So the statement about descriptors below 128 dimensions performing well is true.",
-        "SURF was designed to be about three times faster than SIFT, mainly because it uses integral images for fast box-filter approximations of the Gaussian derivatives. The claim that SURF is 3 times faster and uses integral image and box filter is therefore true.",
-        "Both SIFT and SURF are widely regarded as robust detectors and descriptors that handle scale, rotation, translation and illumination changes, so the first statement is the accepted general claim. The option describing blur invariance here is a generalisation that is not the problem.",
-        "The statement that SURF is better than SIFT in rotation invariance, blur and warp transform is the false one. SIFT is generally the more rotation-robust method, while SURF's advantage is speed, so the claim reverses the usual comparison."
-      ]
+      "steps": []
     }
   }
 }

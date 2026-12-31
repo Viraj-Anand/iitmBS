@@ -277,14 +277,14 @@
       ]
     },
     "ms2002-2023-t2-endterm-fn-q348": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-reverified",
       "override": true,
       "officialKey": "19",
       "value": "8.7",
       "steps": [
-        "In DEA, the projected (benchmark) level of any input for an inefficient DMU is the weighted sum of the same input over its reference units, where the weights are the peer (lambda) values of those reference units.",
-        "The reference units of DMU 1 are DMU 2 (weight 0.65) and DMU 5 (weight 0.35). The second number in each input tuple is input 2, so DMU 2 has input 2 = 8 and DMU 5 has input 2 = 10.",
-        "Required input 2 for DMU 1 = 0.65 x 8 + 0.35 x 10 = 5.2 + 3.5 = 8.7. The required level of input 2 for DMU 1 is 8.7."
+        "Required input 2 for DMU 1 is the weighted sum of the reference DMUs' input 2.",
+        "0.65 x 8 = 5.2 and 0.35 x 10 = 3.5.",
+        "Sum = 8.7."
       ]
     }
   }

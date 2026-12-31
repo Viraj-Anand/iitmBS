@@ -78,7 +78,7 @@
       ]
     },
     "cs2006-2022-t2-endterm-an-q247": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-reverified",
       "override": true,
       "officialKey": [
         "b",
@@ -90,10 +90,11 @@
         "d"
       ],
       "steps": [
-        "Recall how each mechanism works: server-sent events (SSE) are a push channel over ordinary HTTP, webhooks are server-to-server push callbacks, and short polling is the client repeatedly asking the server for updates.",
-        "Option a is false: SSE needs only a standard HTTP connection held open by the server, and it does not require service workers on the client. Option b is false: a webhook pushes messages to a registered URL when an event happens; it does not pull them.",
-        "Option c is true: a message broker decouples producers from consumers and lets many consumers share the work, which scales better than direct point-to-point connections. Option d is false: webhooks push data when an event occurs, whereas short polling has the client pull at fixed intervals, so they differ in direction and efficiency.",
-        "The false statements are a, b and d."
+        "Server-sent events do not need service workers, so the first is false.",
+        "A webhook is a push from the application to a callback URL, not a pull, so the second is false.",
+        "A message broker decouples producers and consumers and helps scalability, so the third is true.",
+        "Webhooks push events while short polling repeatedly asks, so they differ and the last is false.",
+        "False statements: a, b, d."
       ]
     },
     "cs2006-2022-t2-endterm-an-q248": {

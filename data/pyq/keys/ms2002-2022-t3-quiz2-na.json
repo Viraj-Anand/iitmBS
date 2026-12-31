@@ -116,7 +116,7 @@
       ]
     },
     "ms2002-2022-t3-quiz2-na-q260": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-reverified",
       "override": true,
       "officialKey": [
         "b",
@@ -126,27 +126,18 @@
         "c"
       ],
       "steps": [
-        "Revenue is R = p × q, and its response to price is given by marginal revenue, MR = p(1 − 1/|ε|), where |ε| is the magnitude of price elasticity. The sign of MR tells us whether a price rise or a price cut increases revenue.",
-        "For inelastic demand (|ε| < 1), 1/|ε| is greater than 1, so MR is negative. Revenue therefore rises when price is raised, which means cutting price towards zero (option a) lowers revenue and is wrong, while raising prices (option c) is right.",
-        "For elastic demand (|ε| > 1), 1/|ε| is less than 1, so MR is positive. Revenue rises when price is cut, so raising prices (option d) is wrong. Option b is also wrong because the word 'only' is false: any price cut raises revenue, not just a cut to near zero.",
-        "Only option c is correct: for inelastic demand (ε < 1), revenue can be increased by simply increasing prices."
+        "Revenue is price times demand; with inelastic demand, a price rise cuts quantity proportionally less, so revenue rises, making c true.",
+        "Setting price near zero for inelastic demand would lower revenue, so a is false.",
+        "For elastic demand, raising price lowers revenue, so d is false.",
+        "b is false because for elastic demand revenue rises by cutting price, but not only by pushing it to zero. Answer: c."
       ]
     },
     "ms2002-2022-t3-quiz2-na-q254": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "c"
       ],
-      "optionIds": [
-        "a"
-      ],
-      "steps": [
-        "Adjusted R-squared = 1 - (1 - R2)(n - 1)/(n - k - 1). Adding a variable raises adjusted R-squared only if the new variable adds more explanatory power than it costs in degrees of freedom, so compare the old and new adjusted values.",
-        "With the original 4 variables, n = 40 and R2 = 0.74: adjusted R2 = 1 - 0.26 x 39/35 = 1 - 0.2897 = 0.710. After adding the variable (k = 5), the adjusted R2 rises to 0.745.",
-        "The rise is consistent: with k = 5, 1 - R2new = 0.255 x 34/39 = 0.2223, so R2new = 0.7777, which is above 0.74 and below 1. So there is no calculation error, and option c is wrong.",
-        "Because adjusted R2 went up from about 0.710 to 0.745, the new explanatory variable adds real explanatory power, so it is significant. Option a (Yes) is the answer. Option b is wrong because a rise in adjusted R2 would not happen for an insignificant variable."
-      ]
+      "steps": []
     },
     "ms2002-2022-t3-quiz2-na-q255": {
       "model": "claude-reverified",

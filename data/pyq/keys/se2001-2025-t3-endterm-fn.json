@@ -199,54 +199,26 @@
     },
     "se2001-2025-t3-endterm-fn-q8": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "b"
       ],
-      "optionIds": [
-        "a",
-        "b",
-        "c"
-      ],
-      "steps": [
-        "The file has five lines. Bob and David use .org and must be dropped, while alice@example.com, charlie@mail.net and eve@service.com must remain. A correct command must keep only lines ending in .com or .net, or drop .org lines first and then keep lines containing @.",
-        "Option a anchors the whole line to a valid-looking address pattern that ends in .com or .net. This keeps alice, charlie and eve and rejects both .org lines, so it is correct.",
-        "Option b matches any line containing @ that ends in .com or .net. The two .org lines fail this end check, so only alice, charlie and eve are printed, so it is correct. Option c first removes every line ending in .org with grep -v, then keeps the remaining lines that contain @. This gives the same three lines, so it is correct.",
-        "Option d is wrong because egrep (extended regex) does not support the Perl-style negative lookahead (?!org). The pattern does not work as intended and prints nothing useful, so it is not a valid answer. The correct options are a, b and c."
-      ]
+      "steps": []
     },
     "se2001-2025-t3-endterm-fn-q16": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b"
       ],
-      "optionIds": [
-        "c"
-      ],
-      "steps": [
-        "When a variable is unset, $DEBUG expands to an empty string, and the shell does not create or assign it automatically.",
-        "So the test becomes [ \"\" -eq 1 ]. An empty string is not an integer, so the test fails (it reports an 'integer expression expected' message on stderr and returns a non-zero status), and the then-branch is skipped.",
-        "Because the condition is false, the echo never runs, and the script simply reaches fi and ends normally. The output is that the script prints nothing to standard output, which is option c. Option a is wrong because the echo is never reached, option b is wrong because the script does not exit with an error, and option d is wrong because the script never assigns DEBUG."
-      ]
+      "steps": []
     },
     "se2001-2025-t3-endterm-fn-q2": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "b"
       ],
-      "optionIds": [
-        "a"
-      ],
-      "steps": [
-        "A gzip-compressed tar archive is made with tar using -z (gzip) together with -c (create) and -f (archive name). The archive path and the files to include must both be given correctly.",
-        "Option a is correct: tar -czf backup/logs.tar.gz current/* creates backup/logs.tar.gz, compressed, containing system.log and kernel.log from current. Option b fails because -C current is given with no file operand after it, so tar has nothing to archive and refuses to create an empty archive.",
-        "Option c is wrong because it puts the archive inside current and archives the backup folder instead. Option d is wrong because gzip -c only compresses the files into one gzip stream; it does not produce a tar archive, so the result is not logs.tar.gz as a tar archive.",
-        "Only option a achieves the required result."
-      ]
+      "steps": []
     }
   }
 }

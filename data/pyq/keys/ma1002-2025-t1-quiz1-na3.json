@@ -125,49 +125,33 @@
       ]
     },
     "ma1002-2025-t1-quiz1-na3-q72": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "model": "claude-reverified",
+      "optionIds": [
         "b"
       ],
-      "optionIds": [
-        "d"
-      ],
       "steps": [
-        "In statistics, the population is the full group of units the study is about, and the sample is the subset actually selected and measured from it.",
-        "The officer draws his 40 rods from the rods produced in August 2022, so the population is all threaded rods produced in August 2022 and the sample is the 40 selected rods.",
-        "Option a reverses the two roles, option c uses the whole of 2022 as the population and August as the sample, and option b wrongly widens the population to all rods ever produced, so none of the options is correct and the answer is d."
+        "The sample is the group actually examined: the 40 selected rods.",
+        "The population is the larger set the sample is drawn from, which here is the factory's rods.",
+        "Option b states this; option a calls the whole August output the sample, which is wrong, and option c sets the population wrongly.",
+        "Answer: b"
       ]
     },
     "ma1002-2025-t1-quiz1-na3-q78": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "5",
-      "value": "15.5",
+      "model": "claude-reverified",
+      "value": "5",
       "steps": [
-        "The interquartile range is Q3 minus Q1, where Q1 and Q3 are the medians of the lower and upper halves of the ordered data. For an odd number of values, the overall median is left out of both halves.",
-        "Sort the data: 14, 18, 20, 23, 40. The median is 20, which is excluded from both halves.",
-        "The lower half is 14, 18, so Q1 = (14 + 18) / 2 = 16. The upper half is 23, 40, so Q3 = (23 + 40) / 2 = 31.5.",
-        "The IQR is Q3 - Q1 = 31.5 - 16 = 15.5."
+        "Sorted data: 14, 18, 20, 23, 40.",
+        "Quartiles by the inclusive method (as in numpy): Q1 = 18 and Q3 = 23.",
+        "IQR = 23 - 18 = 5, computed in Python; the exclusive method would give 15.5.",
+        "Answer: 5"
       ]
     },
     "ma1002-2025-t1-quiz1-na3-q75": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "a",
-        "b",
-        "c"
-      ],
-      "steps": [
-        "The bar heights are the observed values: XS 25, S 20, M 35, L 15, XL 30. Mode is the value with the highest frequency, mean is the sum divided by the count, population variance is the average squared deviation from the mean, and median is the middle value after sorting.",
-        "The sum is 25 + 20 + 35 + 15 + 30 = 125 over 5 sizes, so the mean is 25. The highest bar is M with 35, so the mode is size M. Option a (mode is M) and option b (mean is 25) are both correct.",
-        "Deviations from 25 are 0, -5, 10, -10, 5, with squares 0, 25, 100, 100, 25 summing to 250. Dividing by 5 gives a population variance of 50, so option c is correct.",
-        "Sorted values are 15, 20, 25, 30, 35, so the median is 25, not 20. Option d is wrong. The correct statements are a, b and c."
-      ]
+      "steps": []
     }
   }
 }

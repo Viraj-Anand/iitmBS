@@ -157,58 +157,27 @@
     },
     "se2001-2024-t1-quiz1-na-q250": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b"
       ],
-      "optionIds": [
-        "a"
-      ],
-      "steps": [
-        "Inside $(( )) arithmetic, Bash treats a variable name as its numeric value, and a variable whose value is not a number is taken as 0.",
-        "So in c=$((a + b)), a is 'test', which counts as 0, and b is 10, so c becomes 0 + 10 = 10.",
-        "Next, d=$((a + c)) uses a again as 0 and c as 10, so d becomes 0 + 10 = 10. The text 'test1010' would only appear if the values were joined as strings, which arithmetic expansion never does, and no error occurs.",
-        "Therefore echo $d prints 10, which is option a."
-      ]
+      "steps": []
     },
     "se2001-2024-t1-quiz1-na-q243": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "c",
         "e"
       ],
-      "optionIds": [
-        "d",
-        "e"
-      ],
-      "steps": [
-        "A process is suspended (stopped) when it receives a stop signal such as SIGSTOP or SIGTSTP. Ctrl+C, Ctrl+D and Ctrl+Z only act on the foreground job, and the kill command can send any signal to a PID.",
-        "The sleep process was started with &, so it runs in the background with PID 344. Ctrl+C sends SIGINT, which terminates it rather than suspending it, and Ctrl+D just sends end-of-file to the terminal, so neither suspends it. Ctrl+Z only signals the foreground job, so it does not touch the background sleep.",
-        "kill STOP 344 sends SIGSTOP to PID 344, which is the sleep process, and SIGSTOP suspends it. kill -20 344 sends signal number 20, which the kill -L table lists as SIGTSTP, and that also suspends it.",
-        "So the commands that suspend the sleep process are kill STOP 344 and kill -20 344."
-      ]
+      "steps": []
     },
     "se2001-2024-t1-quiz1-na-q247": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "b",
         "c"
       ],
-      "optionIds": [
-        "a",
-        "b",
-        "c",
-        "d"
-      ],
-      "steps": [
-        "The files in both directories are the names that appear in dir1 and in dir2, which here are file1 to file5. A command is correct if it prints exactly those five names.",
-        "Options a and b write one directory's listing to a file called pat, then use grep -f pat to match the other directory's listing against those names. Each name in dir1 or dir2 matches only its own pattern, so file6 and file7 are not printed and the output is file1 to file5.",
-        "Options c and d loop over the files of one directory and echo the basename only when the same name exists as a regular file in dir2 (for c) or dir1 (for d, where the loop runs over dir2 files). Both print file1 to file5.",
-        "All four commands print the same five common files, so every option is correct. The only difference is that a and b leave a temporary file pat in the current directory, which does not change the printed output."
-      ]
+      "steps": []
     }
   }
 }

@@ -123,69 +123,32 @@
     },
     "ms2002-2023-t2-quiz1-na-q222": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "d"
-      ],
       "optionIds": [
-        "b",
         "d"
       ],
-      "steps": [
-        "A distribution is symmetric if its probability curve (or pmf) is a mirror image about some centre, so its mean, median and mode coincide and its shape is balanced on both sides.",
-        "The standard normal distribution is symmetric about 0, and the uniform distribution between -1 and +1 is symmetric about 0 since every point has the same density and the interval is centred at 0. Both are therefore excluded.",
-        "The Poisson distribution is skewed to the right for every value of its mean, so it is never symmetric. The binomial distribution is skewed in general, and it is symmetric only in the special case p = 0.5, so it is not symmetric in general and is also selected.",
-        "The distributions that are not symmetric are the standard binomial distribution and the Poisson distribution, so the answer is options b and d."
-      ]
+      "steps": []
     },
     "ms2002-2023-t2-quiz1-na-q228": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "4",
-      "value": "9",
-      "steps": [
-        "The test is a chi-square goodness-of-fit test checking whether the win margins follow the uniform distribution U[1,10]. For this test, degrees of freedom equal the number of categories minus 1, minus any parameters estimated from the data.",
-        "The possible win margins are the whole numbers 1 to 10, so there are 10 categories. The uniform distribution U[1,10] is fully specified in advance, so no parameters are estimated from Table-1. Estimating a parameter would reduce the degrees of freedom, which is not the case here.",
-        "Degrees of freedom = 10 - 1 - 0 = 9."
-      ]
+      "value": "4",
+      "steps": []
     },
     "ms2002-2023-t2-quiz1-na-q234": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "b"
-      ],
       "optionIds": [
         "b"
       ],
-      "steps": [
-        "Price elasticity of demand measures the percentage change in quantity demanded divided by the percentage change in price. If the absolute value is less than 1, demand is inelastic; if greater than 1, it is elastic.",
-        "The price rises from Rs 10 to Rs 15, a change of 5/10 = 50% (or 5/12.5 = 40% using the midpoint method). Quantity falls from 100 to 80, a change of -20% (or -20/90 = -22.2% using the midpoint method).",
-        "The elasticity is about 0.4 (or about 0.56 using the midpoint method). Both are less than 1 in absolute value, so demand for Butter Milk is inelastic. Elasticity alone does not establish that it is a necessity or a luxury, and it does not match the elastic option, so only the inelastic statement is correct."
-      ]
+      "steps": []
     },
     "ms2002-2023-t2-quiz1-na-q230": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "0.755",
-      "value": "0.8",
-      "steps": [
-        "The p-value is the smallest significance level at which the test rejects its null hypothesis. A test rejects the null when the significance level is at least as large as the p-value, so the minimum level needed is the p-value itself.",
-        "Here the p-value is 0.75, so the test only rejects the null hypothesis (that the sample comes from U[1,10]) at significance levels of 0.75 or higher. Taking the 0.75 threshold and rounding to one decimal place gives 0.8. The answer depends on reading the question as asking for the smallest level at which the test's conclusion holds.",
-        "Therefore the minimum level of significance is 0.8."
-      ]
+      "value": "0.755",
+      "steps": []
     },
     "ms2002-2023-t2-quiz1-na-q227": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "2.1",
-      "value": "0.3",
-      "steps": [
-        "The win margins are tested against the uniform distribution U[1,10] with a Kolmogorov-Smirnov goodness-of-fit test, which compares the empirical CDF of the sample with the hypothesised CDF F(x) = (x - 1)/9 for 1 ≤ x ≤ 10.",
-        "Sorted observed margins are 3, 4, 5, 6, 7 (n = 5). The hypothesised CDF values are F(3) = 2/9 ≈ 0.222, F(4) ≈ 0.333, F(5) ≈ 0.444, F(6) ≈ 0.556, F(7) ≈ 0.667.",
-        "The empirical CDF after each point is 0.2, 0.4, 0.6, 0.8, 1.0. The largest upward gap is D+ = max(i/n - F(x_i)) = 1.0 - 0.667 = 0.333, and the largest downward gap is D- = max(F(x_i) - (i-1)/n) = 0.222.",
-        "The test statistic is D = max(D+, D-) = 0.333, which rounds to 0.3."
-      ]
+      "value": "2.1",
+      "steps": []
     }
   }
 }

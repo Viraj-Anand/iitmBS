@@ -13,35 +13,17 @@
     },
     "da5001-2023-t3-endterm-an-q182": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "c"
       ],
-      "optionIds": [
-        "e"
-      ],
-      "steps": [
-        "Kafka scales throughput mainly through partitions, since each partition can be written and read in parallel and the partitions of a topic are spread across the brokers. The cheapest first step is one that adds parallelism without buying hardware or rewriting code.",
-        "Here the topic has 10 partitions spread over only 2 brokers, so the input velocity is limited by how many partitions can be served in parallel. Raising the partition count of this same topic lets more producers and consumers work at once and spreads the load across both brokers, and it needs only an administrator command.",
-        "Adding disks or memory to the brokers does not increase the number of partitions that can be processed in parallel, and adding brokers works but costs the most. Creating new topics and rerouting data changes the application, which needs developer effort and is not as cheap as a partition change.",
-        "So the answer is the option that doubles the number of partitions for the single existing topic, which is the least costly way to scale Kafka first."
-      ]
+      "steps": []
     },
     "da5001-2023-t3-endterm-an-q183": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "e"
       ],
-      "optionIds": [
-        "a"
-      ],
-      "steps": [
-        "Key idea: the weekly sum is tied to business time, which is defined by the company's working week. In the old setup the week closed on Thursday, and the sum ran on the first morning after the weekend, Sunday 3AM Middle East time. Event time (when each sale happened) and operational time (when the job runs) are separate concepts.",
-        "After the move to India, the working week is Monday to Friday with Saturday and Sunday as the weekend. The last day of the week is therefore Friday, and its sales are computed at 1AM Saturday India time, which is before the weekly sum.",
-        "The first business morning after the week closes is Monday, so the final weekly sum should run at Monday 3AM India time. Leadership's report at Monday 9AM India time is still served by the 8AM Monday run.",
-        "So the business time for the final weekly sum changes to Monday 3AM India time instead of Sunday 3AM Middle East time. The answer is option a; the other options are wrong because the week definition changed (so business time changed), event time did not, and the pipeline does not need a full rewrite."
-      ]
+      "steps": []
     },
     "da5001-2023-t3-endterm-an-q184": {
       "optionIds": [
@@ -85,18 +67,10 @@
     },
     "da5001-2023-t3-endterm-an-q188": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "d"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "The goal has three constraints: lower the cost, keep recall (so false negatives do not rise), and keep execution time close to the current roughly 3 seconds. The right move is to shrink the model that already has the best recall, then check that recall has not dropped.",
-        "Option a swaps in a different pre-compressed model without any guarantee that its recall matches the current best model, so it risks more false negatives. Option c only removes Spark overhead on the same GPU, so it does not cut cost significantly and gives up the scaling that Spark provides. Option d moves to CPUs and retrains from scratch, which is costly and would likely lose the recall the current model already has.",
-        "Option b compresses the best-recall model only as much as needed to meet the time target, so it keeps the model's strengths. Measuring recall after compression confirms that false negatives have not increased, which satisfies all three constraints."
-      ]
+      "steps": []
     },
     "da5001-2023-t3-endterm-an-q190": {
       "model": "claude-haiku-5-5",
@@ -218,19 +192,10 @@
     },
     "da5001-2023-t3-endterm-an-q202": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "d"
-      ],
       "optionIds": [
         "d"
       ],
-      "steps": [
-        "The business needs near-real-time results from files that keep arriving in GCS, so the job must become a streaming job with a windowed aggregation rather than a once-a-day batch run. Dataflow is Google's managed streaming engine and can read new files from GCS as they land, so it fits this need better than a cluster you have to run yourself.",
-        "Option a is wrong because running the same batch code every 5 minutes still reads the whole day's data each time, and changing the schedule later would still need someone to edit it. Option b keeps the job on Dataproc, which means someone must manage the cluster and changing the window still means a code change.",
-        "Option c adds a Cloud Function and Pub/Sub that are not needed, since the files already arrive in GCS and Dataflow can read them directly. That extra plumbing makes the design more complicated without any benefit.",
-        "Option d is the best choice: a 5-minute window on a streaming pipeline gives approximate per-customer totals at least every 5 minutes, and running it as a managed Dataflow job lets the business leader start, stop or adjust the window setting herself without involving you."
-      ]
+      "steps": []
     },
     "da5001-2023-t3-endterm-an-q203": {
       "optionIds": [

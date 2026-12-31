@@ -28,21 +28,12 @@
     },
     "cs3004-2024-t3-quiz2-na-q75": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "b",
         "c"
       ],
-      "optionIds": [
-        "a",
-        "b"
-      ],
-      "steps": [
-        "The vanishing gradient problem happens when an activation function saturates, so its derivative becomes close to zero for large positive or negative inputs. Back-propagated gradients then shrink layer by layer.",
-        "Logistic sigmoid squashes its input into (0, 1), and its derivative is at most 0.25 and falls towards zero for large |x|. Tanh also saturates at -1 and +1, with derivative 1 - tanh^2(x) that vanishes for large |x|. So both are prone to vanishing gradients.",
-        "ReLU, Leaky ReLU, GELU and Maxout do not saturate in the positive region. ReLU and Leaky ReLU have a constant derivative of 1 for positive inputs, GELU's derivative tends to 1 for large positive inputs, and Maxout is piecewise linear. So they are not prone to this problem in the same way."
-      ]
+      "steps": []
     },
     "cs3004-2024-t3-quiz2-na-q76": {
       "optionIds": [

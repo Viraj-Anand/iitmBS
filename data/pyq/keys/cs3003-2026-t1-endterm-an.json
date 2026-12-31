@@ -266,39 +266,24 @@
     },
     "cs3003-2026-t1-endterm-an-q20": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "b"
       ],
-      "optionIds": [
-        "c"
-      ],
-      "steps": [
-        "In STRIPS planning, the ordering (a then b) is feasible only if pre(a) holds in the current state and pre(b) still holds after a has been applied, so a must not delete anything b needs. Both orderings must work, so each condition has to be checked for a counterexample.",
-        "Option a is not sufficient. Take pre(a) = {P} and pre(b) = {P}, but let a delete P. With P true in the state, (b then a) is feasible, but (a then b) fails because P is gone before b needs it.",
-        "Option b is not sufficient either. Take a with empty preconditions and del-effects {P}, and b with pre(b) = {P} and del-effects {P}. Then (b then a) can be feasible while (a then b) fails, because a removes P before b can use it.",
-        "None of the listed conditions guarantees that both orderings are feasible, so the answer is option c."
-      ]
+      "steps": []
     },
     "cs3003-2026-t1-endterm-an-q6": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "b",
-        "c",
-        "d"
-      ],
+      "model": "claude-reverified",
       "optionIds": [
         "b",
         "c",
         "d"
       ],
       "steps": [
-        "The key condition is that the heuristic cannot be trusted, since its admissibility or consistency is unknown. So the correct algorithms must find the optimal path using only the path costs, without relying on any heuristic.",
-        "Breadth First Search is optimal when all edge costs are equal, as they are here (unit costs), because it expands nodes in order of depth. Dijkstra's algorithm is optimal for any non-negative edge costs and also does not use the heuristic. Branch and Bound search, which expands partial paths in order of cost so far and prunes the rest, also finds the optimal path without a heuristic.",
-        "Depth First Search goes deep first and can return a long or non-optimal path, so it is not suitable. A* and WA* for any w depend on the heuristic being admissible (and for WA* with w greater than 1, optimality is lost entirely), so with unknown heuristic properties they are not guaranteed to be optimal. Sparse Memory Graph Search also relies on heuristic properties, so it cannot be guaranteed here.",
-        "The algorithms guaranteed to find the optimal path are Breadth First Search (b), Dijkstra's algorithm (c) and Branch and Bound Search (d)."
+        "With unit costs, breadth first search finds the optimal path.",
+        "Dijkstra is optimal for non-negative costs; branch and bound over a finite space is optimal.",
+        "DFS is not optimal. A*, WA* and SMGS need an admissible or consistent heuristic (WA* is only bounded suboptimal), unknown here.",
+        "Answer: b, c, d."
       ]
     }
   }

@@ -155,22 +155,12 @@
     },
     "ma1003-2024-t3-quiz1-na-q113": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "b",
         "d"
       ],
-      "optionIds": [
-        "a",
-        "d"
-      ],
-      "steps": [
-        "Recall that det(AB) = det(A)det(B), and that a square matrix has a unique solution to Ax = 0 exactly when it is invertible, which happens exactly when its determinant is non-zero.",
-        "Option a is correct: AB = 0 gives det(A)det(B) = det(0) = 0, and since a product of real numbers is zero only if one factor is zero, at least one of A or B has determinant 0. Option d is correct: a unique solution of Ax = 0 means only the trivial solution, so A is invertible and det(A) is non-zero.",
-        "Option b is wrong: A - αI = 0 means A = αI with det(A) = α^n. For even n this is never negative, but it is zero when α = 0 (A is the zero matrix), so det(A) is not always positive.",
-        "Option c is wrong: the matrix [[0, 1], [1, 0]] has all diagonal entries zero but determinant 0*0 - 1*1 = -1, which is not zero. So a and d are the correct options."
-      ]
+      "steps": []
     }
   }
 }

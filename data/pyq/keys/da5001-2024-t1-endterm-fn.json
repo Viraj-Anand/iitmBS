@@ -53,19 +53,10 @@
     },
     "da5001-2024-t1-endterm-fn-q171": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "d"
-      ],
-      "steps": [
-        "Each record is a line, and every field is written as key:value, so the keys are part of each line. A scalable approach reads the file as plain text lines and parses each line itself, instead of relying on a CSV reader that expects a header row and plain values.",
-        "Option a is wrong because RFC 4180 CSV expects a header and plain values, not key:value pairs, so read_csv() would give wrong columns. Option b is wrong because renaming the file does not change its contents, so the structure stays the same.",
-        "Option c is wrong because the structure is fully determined: split each line on the comma to get the pairs, then split each pair on the colon to get the key and value. Option d does this in Spark, splitting on the comma first and then pairing up the column names and values, which scales with big data.",
-        "So the correct choice is option d: read the lines with PySpark, split on the comma, and gather the column names and values into an RDD for further processing."
-      ]
+      "steps": []
     },
     "da5001-2024-t1-endterm-fn-q172": {
       "steps": [
@@ -87,18 +78,10 @@
     },
     "da5001-2024-t1-endterm-fn-q174": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b"
       ],
-      "optionIds": [
-        "e"
-      ],
-      "steps": [
-        "Kafka's parallelism comes from partitions: each partition is an independent unit that brokers store and that a consumer in a group reads, so a topic's throughput is capped by how many partitions it has. Before paying for hardware, check whether the topic has enough partitions to spread the load.",
-        "The topic has only 10 partitions, so at most 10 consumers in the group can read in parallel, and producers can only write to those partitions. Increasing the partition count is a configuration change made by an administrator, so it needs no new hardware and no change to the streaming application.",
-        "Among the choices, doubling the partitions of this topic is the cheapest first step because it only needs administrator effort, while adding disks, memory or brokers costs money and creating new topics requires rewriting the application. Hence the answer is the option that doubles the number of partitions for the single topic."
-      ]
+      "steps": []
     },
     "da5001-2024-t1-endterm-fn-q175": {
       "model": "claude-haiku-5-5",
@@ -214,19 +197,10 @@
     },
     "da5001-2024-t1-endterm-fn-q186": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "c"
       ],
-      "optionIds": [
-        "d"
-      ],
-      "steps": [
-        "A nightly batch job cannot meet a 5-minute freshness need, so the pipeline has to run continuously as a streaming job that aggregates purchases over time windows.",
-        "The files land in GCS one at a time, so a Cloud Function can react to each new object and publish it to Pub/Sub. That gives the streaming pipeline a proper event source instead of relying on a directory scan.",
-        "Dataflow is Google's managed streaming runner for this. It supports fixed 5-minute windowed aggregation per customer, and a Dataflow job can be started and reconfigured by a non-engineer through its launch parameters. Options a and b keep the batch or Dataproc-based setup and do not give her that control. Option c skips the event source step.",
-        "Option d is the only choice that combines all of these: Cloud Function to Pub/Sub, a windowed streaming job, the move to Dataflow, and Pub/Sub as the source."
-      ]
+      "steps": []
     },
     "da5001-2024-t1-endterm-fn-q187": {
       "optionIds": [
@@ -308,22 +282,12 @@
     },
     "da5001-2024-t1-endterm-fn-q194": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b",
         "d",
         "e"
       ],
-      "optionIds": [
-        "b",
-        "d"
-      ],
-      "steps": [
-        "The problem is a bad cardinality estimate. Spark's cost based optimizer picks join and aggregation strategies from table and column statistics, so the fix is to give it accurate statistics and make sure it uses them.",
-        "Turning on the cost based optimizer (option b) lets Spark use those statistics to choose a better plan. Running ANALYZE TABLE on all tables (option d) computes the column statistics, such as the number of distinct values, so the estimate of a million keys instead of 10 can be learned.",
-        "Creating external tables (option a) only changes where the data is stored and who manages it, so it does not change the estimates. Partitioning on the aggregate key (option c) does not fix the estimate and can create many small partitions for a key with a million values. Caching (option e) only helps when data is reused, and it does not change the bad plan for the culprit step.",
-        "The actions that improve performance are option b (ensure cost based optimizer is ON) and option d (run ANALYZE on all tables)."
-      ]
+      "steps": []
     },
     "da5001-2024-t1-endterm-fn-q195": {
       "optionIds": [

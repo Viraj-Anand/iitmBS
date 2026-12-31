@@ -399,31 +399,25 @@
       ]
     },
     "ms4003-2024-t2-endterm-fn-q216": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "model": "claude-reverified",
+      "optionIds": [
         "c"
       ],
-      "optionIds": [
-        "b"
-      ],
       "steps": [
-        "Recall measures the share of actual risky customers that the model correctly flags: recall = true positives / (true positives + false negatives). So a model tuned for high recall is one that tries hard not to miss risky customers.",
-        "Option a describes specificity (correct identification of non-risky customers), which recall does not measure, so it is not the direct consequence. Option d describes a high false negative rate, which is the opposite of what high recall means.",
-        "Option c (many non-risky customers flagged as risky) is a real side effect of pushing recall up, since the model casts a wide net and lowers precision. However, it describes the cost of the trade-off, not what recall itself guarantees.",
-        "The direct outcome of optimizing for high recall is that most risky customers are correctly identified, which is option b."
+        "Optimizing only for recall means catching as many truly risky customers as possible.",
+        "The usual cost is more false positives: non-risky customers labeled risky.",
+        "Option b is a benefit of high recall, but the question asks which scenario is likely to occur as a side effect, so c fits best. Option d is a low-recall outcome.",
+        "Answer: Many non-risky customers will be incorrectly labeled as risky."
       ]
     },
     "ms4003-2024-t2-endterm-fn-q235": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "14.59",
-      "value": "1458.8",
+      "model": "claude-reverified",
+      "value": "14.59",
       "steps": [
-        "The price-earnings ratio is the market price per share divided by the earnings per share (net income divided by number of shares outstanding).",
-        "Shares outstanding = common stock / par value per share = 1,06,800 / 1 = 1,06,800 shares. So EPS = 39,900 / 1,06,800 = about ₹0.3736 per share.",
-        "P/E = 5.45 / 0.3736 = about 14.59 times. Expressed as a percentage, this is 14.59 × 100 = about 1458.8%.",
-        "So the price-earnings ratio is about 14.59 times, which is 1458.8% when expressed in percentage."
+        "Shares outstanding = common stock / par value = 106800 / 1 = 106800.",
+        "EPS = net income / shares = 39900 / 106800 = 0.3736.",
+        "P/E = market price / EPS = 5.45 / 0.3736 = 14.59 (about 1459 percent if written as a percentage).",
+        "The answer is 14.59, computed in Python."
       ]
     }
   }

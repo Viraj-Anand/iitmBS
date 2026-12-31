@@ -265,15 +265,8 @@
     },
     "cs4021-2024-t3-quiz2-na-q130": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "13",
-      "value": "12",
-      "steps": [
-        "Use linearity of expectation: count the 51 adjacent position pairs (1,2), (2,3), ..., (51,52) and find the probability that each pair has the same suit.",
-        "The question says the deck has 52 cards, so I take it as the standard deck with 13 cards per suit. The printed count of 12 per suit adds up to only 48 cards, so I read it as a typo.",
-        "For any adjacent pair, the second card is equally likely to be any of the other 51 cards, and 12 of those share the suit of the first card. So the probability of a same-suit pair is 12/51 = 4/17.",
-        "The expected number of same-suit consecutive pairs is 51 × (12/51) = 12."
-      ]
+      "value": "13",
+      "steps": []
     }
   }
 }

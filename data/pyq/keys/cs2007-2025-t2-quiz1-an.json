@@ -125,20 +125,11 @@
     },
     "cs2007-2025-t2-quiz1-an-q135": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "d"
       ],
-      "optionIds": [
-        "a"
-      ],
-      "steps": [
-        "Linear regression with squared error has a convex loss surface, so it has no local minima that are not also global minima. Gradient descent with a suitable learning rate therefore converges to the global minimum, which makes the first option true.",
-        "The second option is false for the same reason: a convex loss cannot have a local minimum that is not global, so gradient descent cannot get stuck at one.",
-        "Stochastic gradient descent updates on one example (or a mini-batch) at a time, so with a fixed learning rate its iterates keep fluctuating around the minimum rather than being guaranteed to settle exactly at the global minimum. The third option is therefore false.",
-        "The fourth option is misleading because it talks about converging to a local minimum, which does not arise separately in linear regression. Stochastic gradient descent is also usually not faster in iterations, since its per-step noise typically needs more steps, so the comparison does not make the statement true. Only the first option holds."
-      ]
+      "steps": []
     }
   }
 }

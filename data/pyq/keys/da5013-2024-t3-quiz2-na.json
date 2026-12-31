@@ -125,19 +125,10 @@
     },
     "da5013-2024-t3-quiz2-na-q182": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "Speaker diarization answers the question of who spoke when, so the model must give frame-level or segment-level representations of the audio that can separate different voices over time.",
-        "Whisper and GPT-3 are not designed for this. Whisper is a speech recognition model that outputs text with time stamps but no speaker identity, and GPT-3 is a text-only language model that never sees audio.",
-        "SpeechT5 is a unified encoder-decoder for speech and text tasks such as text-to-speech and speech translation. Its speaker embeddings are used to control voice in synthesis, not to split a recording by speaker.",
-        "Wav2Vec is a self-supervised speech encoder that learns frame-level acoustic representations from raw audio. These representations can be fed to a clustering or segmentation step to find speaker change points, so Wav2Vec is the option that can produce diarization segments."
-      ]
+      "steps": []
     }
   }
 }

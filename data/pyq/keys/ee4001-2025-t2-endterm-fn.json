@@ -3,18 +3,10 @@
   "questions": {
     "ee4001-2025-t2-endterm-fn-q189": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "c"
-      ],
-      "steps": [
-        "Self-supervised pretraining learns general speech representations from unlabeled audio, and fine-tuning then adapts those representations with the small labeled set. This combines the large unlabeled data with the labeled data, which is what usually gives the best generalization.",
-        "Option A trains only on the 100 labeled hours, so it cannot use the 1000 unlabeled hours and generalizes poorly. Option B turns unlabeled audio into cluster IDs, which are noisy pseudo-labels and a much weaker signal than learned representations. Option D trains a text-only language model, which never learns the acoustic side of speech.",
-        "Option C, pretraining on the 1000 unlabeled hours with self-supervised objectives and then fine-tuning on the 100 labeled hours, is the best choice."
-      ]
+      "steps": []
     }
   }
 }

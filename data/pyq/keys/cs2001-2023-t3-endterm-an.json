@@ -209,34 +209,16 @@
     },
     "cs2001-2023-t3-endterm-an-q17": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "4",
-      "value": "20",
-      "steps": [
-        "A schedule is conflict serializable exactly when its precedence graph is acyclic, and the conflict-equivalent serial schedules are the topological orders of that graph. So first find the conflicting pairs of operations on the same item, where at least one is a write and the two come from different transactions.",
-        "In S, R1(A) comes before W3(A), giving T1 before T3. R1(C) comes before W4(C), giving T1 before T4. W4(D) comes before W3(D), giving T4 before T3. W3(B) has no conflicting partner, and T2 and T5 have no operations at all.",
-        "The precedence graph has edges T1 to T3, T1 to T4 and T4 to T3. It has no cycle, so S is conflict serializable, and the only order of T1, T3, T4 that works is T1, T4, T3.",
-        "T2 and T5 have no operations, so they can be placed anywhere in a serial order without changing conflicts. Counting all 5! = 120 serial orders of T1 to T5 and keeping only those where T1, T4, T3 appear in that relative order gives 120 / 3! = 20 conflict-equivalent serial schedules."
-      ]
+      "value": "4",
+      "steps": []
     },
     "cs2001-2023-t3-endterm-an-q18": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "b",
-        "c"
-      ],
       "optionIds": [
-        "a",
         "b",
         "c"
       ],
-      "steps": [
-        "In an ER diagram, an arrow from a relationship to an entity means that each instance of the other side relates to at most one instance of that entity, and a double line means total participation. Use these rules to read the Advisor and Has relationships.",
-        "The Advisor relationship is many-to-one (arrow at Managers) with total participation on the Employees side, so Advisor can be merged into the Employees table. The weak entity Dependents, identified through Has (arrow at Managers, total participation on Dependents), can be merged with Has. So the diagram needs only 3 tables: Managers, Employees and Dependents.",
-        "Managers has only a single line to Advisor and to Has, so participation is partial. A manager need not advise any employee, and need not have any dependent. So the claims that every manager has a dependent and that every manager advises some employee are false.",
-        "The arrow from Has to Managers means each dependent is linked to at most one manager, so the claim that a dependent is related to at most one manager is true and is not an incorrect statement. The incorrect statements are a, b and c."
-      ]
+      "steps": []
     }
   }
 }

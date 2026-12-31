@@ -465,58 +465,37 @@
       ]
     },
     "se2002-2022-t3-endterm-an-q134": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "model": "claude-reverified",
+      "optionIds": [
         "a",
         "b",
         "c"
       ],
-      "optionIds": [
-        "a",
-        "b",
-        "d"
-      ],
       "steps": [
-        "ComicGen is a tool that turns text into comics, so the test is whether each option describes something it actually does: generating characters, customising them, and producing a comic from typed input, versus connecting to other software.",
-        "Option a is correct because ComicGen can create comic characters. Option b is correct because it lets you customise characters and set their emotions and poses. Option d is correct because you type in your data story and receive a comic in return.",
-        "Option c is wrong because ComicGen is a standalone generator. It is not described as something that plugs into Google Sheets or Excel, so that claim is not a capability of the tool.",
-        "The correct options are a, b and d."
+        "This is a recall question about course material; I did not run any computation.",
+        "Comicgen creates comic characters, offers customisation of emotion and pose, and can be integrated with Sheets or Excel.",
+        "It does not generate a comic from a typed story, so that option is wrong.",
+        "Answer: first three options."
       ]
     },
     "se2002-2022-t3-endterm-an-q108": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "model": "claude-reverified",
+      "optionIds": [
         "c"
       ],
-      "optionIds": [
-        "d"
-      ],
       "steps": [
-        "The Azure Machine Learning add-in for Excel sends worksheet data to a deployed model and writes back the model's predictions, so the question is which two prediction fields it returns.",
-        "A classification model deployed in Azure ML returns a predicted label for each row, which is the class the model assigns, and a score, which is the model's confidence or probability for that prediction.",
-        "Options a and b are wrong because percentage and sentiment are not the standard output fields of this add-in, and option c is wrong because sentiment is not one of its standard outputs. Option d matches the label and score pair.",
-        "The two outputs are Score and Labels, option d."
+        "This is a recall question about course material; I did not run any computation.",
+        "The Excel Azure Machine Learning text analytics plugin returns a sentiment label and a score for each text, as I recall from the course.",
+        "Answer: Sentiment, Score."
       ]
     },
     "se2002-2022-t3-endterm-an-q135": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "c"
       ],
-      "optionIds": [
-        "b",
-        "c"
-      ],
-      "steps": [
-        "scikit-network is a Python library for machine learning and analysis on graphs, so the right options describe what graph tools are used for, such as studying networks of nodes and edges.",
-        "Option c is correct: the package is built to handle large graphs efficiently, using sparse matrix representations.",
-        "Option b is correct: social network analysis is a standard graph problem, such as finding influential users or communities, and the package provides functions for it.",
-        "Option a is wrong because diagnosing faults in a computer network is a networking or systems task, not something scikit-network is designed for. Option d is wrong because the package analyses graph data and does not help a person grow their social network. So the correct sentences are b and c."
-      ]
+      "steps": []
     }
   }
 }

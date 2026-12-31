@@ -106,43 +106,22 @@
     },
     "da5013-2025-t2-quiz2-na-q341": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "c",
         "d"
       ],
-      "optionIds": [
-        "a"
-      ],
-      "steps": [
-        "A data collator pads each batch to a rectangular tensor, but padded positions must be handled so they do not affect the loss. For ASR with CTC, padded label IDs are set to -100, which the CTC loss ignores.",
-        "Option a is correct: the CTC collator replaces padded label IDs with -100 so they are excluded from the CTC loss. Option b is wrong because the TTS collator also masks padded label positions with -100 (using the decoder attention mask) before the spectrogram loss.",
-        "Option d is wrong because the TTS collator pads text input_ids and target spectrogram labels, not input_values. Option e is wrong because speaker embeddings are precomputed per example and the collator only stacks them, rather than generating them.",
-        "Option c is wrong because the collator does not adjust spectrogram lengths to a multiple of the reduction factor; that is handled by the model configuration. So only option a is correct."
-      ]
+      "steps": []
     },
     "da5013-2025-t2-quiz2-na-q349": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "b",
         "c",
         "e"
       ],
-      "optionIds": [
-        "a",
-        "c",
-        "e"
-      ],
-      "steps": [
-        "Work through each statement against the TrainingArguments: evaluation_strategy and eval_steps control when evaluation happens, save_total_limit and load_best_model_at_end control checkpoint retention, warmup_steps and the default linear scheduler control the learning rate, and fp16 controls mixed precision.",
-        "Statement a is true: evaluation_strategy=\"steps\" with eval_steps=500 runs evaluation on the validation set every 500 training steps. Statement e is true: fp16=True enables mixed-precision training, which usually speeds up training on GPUs with Tensor Cores.",
-        "Statement c is true: warmup_steps=1000 ramps the learning rate linearly from 0 to 1e-4 over the first 1000 steps, and the default lr_scheduler_type (linear) then decays it linearly.",
-        "Statement b is false: save_total_limit=2 keeps at most two checkpoints in the output directory, but the final best model is loaded into memory and is not an extra saved checkpoint. Statement d is false: the total step count depends on rounding, the 7 epochs, gradient accumulation and the number of GPUs, so it is not exactly (num_train_samples / 8) * 7.",
-        "The definitively true statements are a, c and e."
-      ]
+      "steps": []
     }
   }
 }

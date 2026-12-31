@@ -163,20 +163,10 @@
     },
     "ma1001-2025-t1-quiz2-na-q182": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "c"
       ],
-      "optionIds": [
-        "c",
-        "d"
-      ],
-      "steps": [
-        "A function is one-one if different inputs give different outputs, and onto if every real number is an output. The statements about one-one and onto should be checked directly against these definitions.",
-        "Statement a fails: since sqrt(x^2) = |x|, f(x) = -x^2 + |x| has maximum value 1/4 (at x = 1/2) and tends to minus infinity, so its range is (-infinity, 1/4], not all of R. Statement b fails: x^2 - 5x + 6 = 0 at both x = 2 and x = 3, so it is not one-one.",
-        "Statement c is correct: e^(x+5) is strictly increasing, so it is one-one. Statement d is also correct: an invertible function is a bijection, and its inverse is also a bijection, so f^(-1) is one-one.",
-        "So the correct options are c and d, both of which are true statements."
-      ]
+      "steps": []
     }
   }
 }

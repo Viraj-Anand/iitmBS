@@ -336,67 +336,33 @@
     },
     "cs2003-2023-t2-endterm-an-q148": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "343343",
       "value": "343343",
-      "steps": [
-        "The request.args dictionary holds the query string values as text, so val['num'] is the string '343', not the number 343. The code checks for an empty string, then checks isalpha() to reject letters, and otherwise adds the two values.",
-        "For ?num=343, val['num'] is '343', which is not empty, and '343'.isalpha() is False because it contains digits only. So the code takes the else branch.",
-        "In the else branch, out = '343' + '343'. Both operands are strings, so + joins them into '343343' rather than adding them to get 686. The page returns the f-string <h1>343343</h1>, so the output is <h1>343343</h1>, shown as the heading 343343."
-      ]
+      "steps": []
     },
     "cs2003-2023-t2-endterm-an-q121": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "c"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "The summary shows exactly one test ran and passed, while the other two were deselected, so the chosen command must select only the test carrying one marker. The -m option selects tests by marker name, so the answer depends on which marker's test passes.",
-        "With the correct logic, square(x) adds x to sum, x times, which gives x squared. So square(11) returns 121, and testcase_1 passes.",
-        "square(8) returns 64, not 8, and square(5) returns 25, not 36, so testcase_2 and testcase_3 fail. Only testcase_1, marked marker1, passes, which matches the one passed and two deselected in the summary.",
-        "Running pytest test_file.py -m marker1 therefore selects only testcase_1, and it passes. Option b is the command that gives this outcome."
-      ]
+      "steps": []
     },
     "cs2003-2023-t2-endterm-an-q136": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b",
         "d"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "In flask_restful, api.add_resource(Resource, url1, url2, ...) maps a class to one or more URLs, and any variable part of a URL (like <int:todo_id>) is passed to the matching method as a keyword argument.",
-        "The get method needs todo_id as a parameter, so it must be reachable through a URL that contains <int:todo_id>, such as \"/api/<int:todo_id>\". The put method takes no parameters and reads todo_id from request.args, so it must be reachable through a URL with no variable part, such as \"/api\".",
-        "Option a maps only \"/api\", so get would fail for lack of todo_id. Option c maps only \"/api/<int:todo_id>\", so put would receive an unexpected keyword argument and fail. Option d uses \"/<int:todo_id>\" instead of \"/api/<int:todo_id>\", which is the wrong path for get.",
-        "Only option b maps both needed URLs to TodoSimple: \"/api/<int:todo_id>\" for get and \"/api\" for put."
-      ]
+      "steps": []
     },
     "cs2003-2023-t2-endterm-an-q138": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "b",
         "c",
         "d"
       ],
-      "optionIds": [
-        "a",
-        "b",
-        "d"
-      ],
-      "steps": [
-        "In Python, logging is configured by calling logging.basicConfig() on the imported logging module. It accepts keyword arguments such as filename, level and format, and the level can be any standard constant such as DEBUG or NOTSET.",
-        "Option a calls logging.basicConfig with filename='debug.log', level=logging.DEBUG and a valid format string using asctime, levelname, name, threadName and message, so it is correct. Option b is also correct because logging.NOTSET is a valid level constant, and the same format string is valid even with the f prefix since it contains no braces. Option d is correct because filename alone is a valid argument to basicConfig.",
-        "Option c is wrong because it calls logging(...) directly, but the logging module is not callable; the configuration function must be called as logging.basicConfig(...). So the correct options are a, b and d."
-      ]
+      "steps": []
     }
   }
 }

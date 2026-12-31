@@ -365,18 +365,15 @@
       ]
     },
     "ms3034-2024-t3-endterm-fn-q304": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "b"
-      ],
+      "model": "claude-reverified",
       "optionIds": [
         "b"
       ],
       "steps": [
-        "The real exchange rate is the nominal exchange rate multiplied by the domestic price level and divided by the foreign price level. Here the nominal rate is 80 RUB per USD, so the US (home) deflator goes in the numerator and the Russian (foreign) deflator in the denominator.",
-        "Real rate = 80 x (105 / 110) = 8400 / 110, which is about 76.36. Check: one US basket costs 105 USD, or 8400 RUB, and one Russian basket costs 110 RUB, so a US basket buys about 76.36 Russian baskets.",
-        "The answer is 76.36. The tempting 83.81 comes from inverting the price ratio (80 x 110 / 105), which is the wrong way round for this convention."
+        "Real exchange rate = nominal rate x home price level / foreign price level.",
+        "Nominal rate is 80 RUB per USD, home deflator 105, foreign deflator 110.",
+        "80 x 105 / 110 = 76.36 (computed in python).",
+        "Answer is 76.36."
       ]
     }
   }

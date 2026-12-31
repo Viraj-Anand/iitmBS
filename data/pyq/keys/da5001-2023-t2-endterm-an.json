@@ -76,50 +76,24 @@
     },
     "da5001-2023-t2-endterm-an-q156": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "d"
       ],
-      "optionIds": [
-        "c"
-      ],
-      "steps": [
-        "The key requirements are near real-time results (at least every 5 minutes) on continuously arriving files, and the ability for the business user to change the window herself. That calls for a streaming design with a streaming source, not a daily batch job rerun more often.",
-        "Running the same batch code every 5 minutes (option a) does not satisfy the requirement that she can change the window without involving you, and it still processes files as batches rather than as a stream. Keeping Dataproc with Spark Streaming and handing her the execution (option b) leaves her to manage a cluster, which is not a practical way for her to manage the job.",
-        "Dataflow is Google's managed streaming service, so she can run and adjust the job without you. Option d moves to Dataflow but reads the files straight from GCS, which is not a native streaming source there. Option c fixes this by using a Cloud Function to publish each new per-minute file to Pub/Sub and pointing the Dataflow job at Pub/Sub, and it uses a 5-minute window that she can change.",
-        "Option c is the best choice: it combines a Pub/Sub streaming source, a 5-minute streaming window, and a managed Dataflow job that she can run and adjust herself."
-      ]
+      "steps": []
     },
     "da5001-2023-t2-endterm-an-q157": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "c"
       ],
-      "optionIds": [
-        "e"
-      ],
-      "steps": [
-        "Kafka scales throughput mainly through partitions, since each partition can be written and read in parallel and partitions are spread across the brokers. So the cheapest first fix is usually to add partitions to the overloaded topic, rather than buying hardware.",
-        "Here the topic has 10 partitions spread over only 2 brokers, so the input velocity is limited by how the topic is divided, not by the disk or memory of the brokers. Doubling the partitions to 20 lets the load spread more evenly across both brokers and gives the consumers more parallel units to work on.",
-        "Option e is the right first step: doubling the partitions of this one topic is done by an administrator with a single configuration change, and it needs no new hardware and no change to the streaming application. The other options either add hardware (a, c, b, which cost more) or require developers to rewrite the application to publish to several topics (d), so they are not the first, minimal-cost choice."
-      ]
+      "steps": []
     },
     "da5001-2023-t2-endterm-an-q158": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "e"
       ],
-      "optionIds": [
-        "a"
-      ],
-      "steps": [
-        "Business time is the calendar moment a computation is meant to represent, while event time is when each sale actually happened and operational time is when the pipeline runs. Only the business time needs changing when the reporting week is redefined.",
-        "The Middle East week ran Sunday to Thursday, so the weekly sum was taken at Sunday 3AM. After the move to India, the week is Monday to Friday with Saturday and Sunday as the weekend, so the week ends on Friday and the business boundary moves.",
-        "Each day's sales still happen at the same moments and are still computed at 1AM the following day, so event time is unchanged. The final weekly sum should now be tied to Monday 3AM India time, and the Sunday 8AM run should be moved so it still finishes before the 9AM leadership report.",
-        "Option a is therefore correct: only the business time of the final weekly sum changes, from Sunday 3AM Middle East time to Monday 3AM India time. Rewriting the whole pipeline (b) is unnecessary, and leaving it unchanged (c) would sum the wrong days."
-      ]
+      "steps": []
     },
     "da5001-2023-t2-endterm-an-q159": {
       "optionIds": [
@@ -163,18 +137,10 @@
     },
     "da5001-2023-t2-endterm-an-q163": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "d"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "The constraints pull in three directions: cut cost, keep recall (so false negatives do not rise), and keep execution time close to the current 3 seconds. A good answer must be checked against all three, not just cost.",
-        "Option a is risky because a ready-made compressed model is not tuned to this data, so its recall is unknown and could be worse. Option c keeps the same GPU hardware, so it does little to cut cost, and a single-threaded app loses the throughput that Spark gives. Option d means training a new pipeline, which is expensive, and CPU inference of a deep learning model is unlikely to stay near 3 seconds.",
-        "Option b starts from the model with the best recall and compresses it only as much as needed to fit the time budget. Cost falls because the model needs less compute, and measuring recall after compression checks that false negatives have not increased. This is the only option that tackles all three constraints directly."
-      ]
+      "steps": []
     },
     "da5001-2023-t2-endterm-an-q165": {
       "model": "claude-haiku-5-5",

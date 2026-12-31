@@ -211,39 +211,18 @@
     },
     "se2001-2022-t2-quiz2-na-q260": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "c"
       ],
-      "optionIds": [
-        "d"
-      ],
-      "steps": [
-        "The key checks are whether runAll.sh skips itself, whether it handles names with spaces or tabs, and whether the run command works. The script must not run itself, or it recurses forever.",
-        "Options a, b, c, e and f each fail one of these checks. Option a matches every file, including runAll.sh, and never excludes it, so it recurses forever. Options b and e use unquoted $name, which breaks on names with spaces. Options c, e and f compare against a path that never matches runAll.sh's own name, or compare against a bare string, so runAll.sh runs itself again.",
-        "Option d is the only one that works. It quotes \"$name\" so spaces and tabs are safe, it loops over ./*.sh so the names match $0 when run as ./runAll.sh, and it skips runAll.sh itself. The chmod u+x command gives runAll.sh execute permission so that ./runAll.sh works, and the loop runs each .sh script with bash even if that script lacks execute permission.",
-        "Option d is the correct answer."
-      ]
+      "steps": []
     },
     "se2001-2022-t2-quiz2-na-q256": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b",
         "c"
       ],
-      "optionIds": [
-        "a",
-        "d",
-        "e",
-        "f"
-      ],
-      "steps": [
-        "Use grep -v (or egrep -v) with a pattern that matches lines starting with #, ' or //. In egrep the alternation is a plain |, while in grep (basic regular expressions) the alternation must be written as \\| to work as an OR.",
-        "Options a and e use egrep with plain | between the three anchored patterns ^#, ^' and ^// (written as \\/\\/ or //), so each branch only matches at the start of a line and the OR works correctly.",
-        "Options d and f use grep with \\| between the same three anchored branches, which is the correct basic-regex way to write the OR, so they also select the right lines.",
-        "Options b and c break the pattern: a stray extra alternative such as \\|\\/ matches any slash anywhere, and c uses \\| inside egrep where it becomes a literal pipe, so they do not select the correct lines. Hence a, d, e and f are the answers."
-      ]
+      "steps": []
     }
   }
 }

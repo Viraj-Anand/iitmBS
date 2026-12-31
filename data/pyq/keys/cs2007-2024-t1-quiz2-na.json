@@ -153,22 +153,12 @@
     },
     "cs2007-2024-t1-quiz2-na-q204": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "b",
         "d"
       ],
-      "optionIds": [
-        "b",
-        "d"
-      ],
-      "steps": [
-        "Check each statement against how decision trees and k-NN actually work: a split only has value if it produces a useful partition, and k-NN is a lazy learner that stores the data and uses it at prediction time.",
-        "Option b is true because k-NN predicts a test point by finding its k nearest training points, so the training dataset must be available at prediction time. Option d is true because the maximum depth is a hyperparameter that is normally tuned with cross validation.",
-        "Option a is false because information gain is not guaranteed to be higher for a question labelled as \"better\"; the statement does not hold always. Option c is false because a threshold question f_k <= theta can send every point to one side if theta is below (or at/above) all values, giving an empty set.",
-        "Option e is false because a maximum depth that is too low causes underfitting, not overfitting; overfitting happens when the tree is allowed to grow too deep. So the true statements are b and d."
-      ]
+      "steps": []
     }
   }
 }

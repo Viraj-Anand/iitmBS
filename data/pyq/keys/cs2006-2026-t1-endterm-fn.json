@@ -353,7 +353,7 @@
       ]
     },
     "cs2006-2026-t1-endterm-fn-q17": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-reverified",
       "override": true,
       "officialKey": [
         "b",
@@ -364,27 +364,19 @@
         "d"
       ],
       "steps": [
-        "Client-side routing lets the browser swap views in the page using JavaScript, so the server does not have to send a fresh HTML document for every navigation. Ask which options describe that effect.",
-        "Option b is correct: after the first load, route changes need few or no server requests, which reduces load on the backend. Option d is correct: the view changes without a full page reload, so transitions feel seamless.",
-        "Option a is wrong because client-side navigation is usually faster, not slower, since no new page has to be fetched and rendered from the server. Option c is wrong because content rendered by JavaScript is not indexed by default, so SEO is typically weaker than with server-side rendering. The correct options are b and d."
+        "Client-side routing swaps views in the browser using JavaScript, so no full page reload is needed.",
+        "Rendering moves to the client, so the backend serves less HTML and load drops.",
+        "Navigation is faster, not slower, and SPAs are by default worse for SEO because content is rendered by JavaScript.",
+        "Answer: b and d."
       ]
     },
     "cs2006-2026-t1-endterm-fn-q18": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b",
         "c"
       ],
-      "optionIds": [
-        "a",
-        "c"
-      ],
-      "steps": [
-        "Cookies are sent by the browser with every matching HTTP request, so their size adds to the data transferred on each request. Keep this in mind when judging the performance statements.",
-        "Option a is correct: large cookies increase request size and slow down page loading, so cookie size can impact website performance. Option b is wrong because it denies this effect.",
-        "Cookies set for example.com are, by default, sent to its subdomains such as static.example.com, which is why static assets are often served from a cookieless domain. So option c is correct and option d is wrong."
-      ]
+      "steps": []
     }
   }
 }

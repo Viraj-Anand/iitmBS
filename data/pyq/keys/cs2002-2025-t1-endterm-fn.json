@@ -196,7 +196,7 @@
       ]
     },
     "cs2002-2025-t1-endterm-fn-q245": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-reverified",
       "override": true,
       "officialKey": [
         "b",
@@ -206,10 +206,9 @@
         "d"
       ],
       "steps": [
-        "Dynamic programming speeds up a recursive solution by storing the answers to sub-problems (by memoization or tabulation) so each one is solved only once, at the cost of extra memory.",
-        "Option a is wrong because the time complexity goes down, not up, while the space goes up. Option c is wrong for the same reason: it reduces time, and it usually does not reduce space.",
-        "Option b is wrong because dynamic programming does not inherently replace recursion with iteration. Memoised recursion can still hit a stack overflow on deep inputs, so the claim that there are no stack overflow errors is false.",
-        "Only option d is true: dynamic programming avoids computing sub-problems more than once, because every answer is stored and reused."
+        "Dynamic programming stores sub-problem results so each is computed once (d true).",
+        "It reduces time complexity, usually at the cost of more space, so a and c are false.",
+        "Recursive top-down DP (memoization) can still overflow the stack, so b is false. Answer: d."
       ]
     }
   }

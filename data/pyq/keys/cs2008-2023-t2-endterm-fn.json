@@ -261,19 +261,10 @@
     },
     "cs2008-2023-t2-endterm-fn-q242": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "c"
-      ],
-      "steps": [
-        "Linkage methods differ in how they measure the distance between two clusters. Single linkage uses the closest pair of points, complete linkage uses the farthest pair, average linkage uses the mean of all pairwise distances, and Ward's linkage merges clusters to minimise the increase in within-cluster variance.",
-        "Geographic locations form natural, often irregular or elongated regions, where nearby points are connected through a chain of neighbours. Ward's linkage assumes compact, roughly spherical clusters and is designed for Euclidean distances on feature values, so it fits this data less well.",
-        "Complete linkage tends to split long, stretched regions into compact pieces because it looks at the farthest pair, and average linkage blurs boundaries between neighbouring areas. Single linkage follows the chain of nearby points, so it is the most suitable choice here.",
-        "So the most appropriate linkage method is Single Linkage (option c)."
-      ]
+      "steps": []
     }
   }
 }

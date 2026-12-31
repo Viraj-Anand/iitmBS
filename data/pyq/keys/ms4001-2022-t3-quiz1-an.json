@@ -134,7 +134,7 @@
       ]
     },
     "ms4001-2022-t3-quiz1-an-q7": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-reverified",
       "override": true,
       "officialKey": [
         "d"
@@ -143,40 +143,28 @@
         "e"
       ],
       "steps": [
-        "Industry 4.0 is the name given to a national manufacturing strategy, so the question is asking which country launched that strategy.",
-        "The term was introduced in Germany in 2011 as part of a German government high-tech strategy, and it was publicised at the Hannover Messe trade fair. Japan, the United States, Russia and the United Kingdom are not the origin of the term.",
-        "Since Germany is not among options a to d, the correct choice is e, None of these."
+        "Industry 4.0 originated in Germany, announced at the 2011 Hannover Fair.",
+        "Germany is not among the listed countries, so the answer is none of these."
       ]
     },
     "ms4001-2022-t3-quiz1-an-q11": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "model": "claude-reverified",
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "d"
-      ],
       "steps": [
-        "Think about the shape of the distance measure: the optimal solution in a compromise (distance-to-ideal) approach is the feasible point closest to the ideal point, and whether it is unique depends on whether the distance function is strictly convex.",
-        "The Euclidean distance is the square root of a sum of squares, which is strictly convex, so the closest feasible point is unique and the optimum is a single point.",
-        "The metropolitan (city-block, L1 or Manhattan) distance is piecewise linear with flat faces, so several feasible points can tie for the same minimum distance, giving a range of optimal solutions.",
-        "Both statements are true, so the correct choice is the one saying both are correct."
+        "With Euclidean distance the objective is strictly convex, giving a single optimal point.",
+        "Answer: the option stating Euclidean gives a single point."
       ]
     },
     "ms4001-2022-t3-quiz1-an-q12": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "model": "claude-reverified",
+      "optionIds": [
         "b"
       ],
-      "optionIds": [
-        "d"
-      ],
       "steps": [
-        "The key idea is that the distance measure used to combine the goals changes how many optimal solutions can appear. Euclidean distance squares the deviations, so the objective is strictly convex and its minimum is normally a single point.",
-        "The metropolitan (city-block or Manhattan) distance adds the absolute deviations instead. This objective is piecewise linear, so it can be minimised along a whole segment or face of the feasible region, giving a range of optimal solutions rather than one point.",
-        "Both statements in option d are therefore correct: Euclidean distance gives a single point optimal solution, and metropolitan distance gives a range. Option a alone is incomplete, option b alone omits the Euclidean part, and option c wrongly rejects both claims."
+        "With the metropolitan (rectilinear) distance the objective is piecewise linear, so the optimum can be a range of points.",
+        "Answer: the option stating metropolitan gives a range."
       ]
     }
   }

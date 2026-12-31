@@ -133,72 +133,33 @@
     },
     "da5004-2024-t3-quiz1-na-q279": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "32000",
-      "value": "80000",
-      "steps": [
-        "The embedding layer is a lookup table with one row per vocabulary token and one column per embedding dimension, so its parameter count is vocabulary size times d_embed. The model has a source embedding and a target embedding.",
-        "The source embedding has |V_s| × d_embed = 500 × 64 = 32,000 parameters.",
-        "The target embedding has |V_t| × d_embed = 750 × 64 = 48,000 parameters.",
-        "Adding both gives 32,000 + 48,000 = 80,000 parameters in the embedding layers in total."
-      ]
+      "value": "32000",
+      "steps": []
     },
     "da5004-2024-t3-quiz1-na-q284": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "12.5",
-      "value": "10.276",
-      "steps": [
-        "Layer normalization normalizes each sample across its own features, so each column of X is normalized separately using its mean and population standard deviation (divide by 3, not 2).",
-        "Column 1 is (1, 4, -3) with mean 2/3 and variance (1/9 + 100/9 + 121/9)/3 = 74/9, so sigma_1 = sqrt(74)/3 ≈ 2.8674. Column 2 is (2, 7, 5) with mean 14/3 and variance 114/27 = 38/9, so sigma_2 = sqrt(38)/3 ≈ 2.0548.",
-        "Column 3 is (3, 11, -2) with mean 4 and squared deviations 1, 49, 36 summing to 86, so variance 86/3 and sigma_3 = sqrt(86/3) ≈ 5.3541. The epsilon of 10^-6 changes these values negligibly.",
-        "Adding the three standard deviations gives sigma_1 + sigma_2 + sigma_3 ≈ 2.8674 + 2.0548 + 5.3541 ≈ 10.276."
-      ]
+      "value": "12.5",
+      "steps": []
     },
     "da5004-2024-t3-quiz1-na-q288": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "-1",
-      "value": "0.6406",
-      "steps": [
-        "Top-k sampling keeps only the k most probable next words, then renormalises their probabilities so they sum to 1. Here k = 3, and the relevant distribution is the zeroth row of the matrix, since the only input is [start].",
-        "In the zeroth row, the vocabulary order gives seismology the 6th entry, 0.41. The three largest entries are 0.41 (seismology), 0.14 (ground) and 0.09 (is), which sum to 0.64.",
-        "Renormalising over these three words gives P(seismology | [start]) = 0.41 / 0.64 = 0.6406, approximately 0.64."
-      ]
+      "value": "-1",
+      "steps": []
     },
     "da5004-2024-t3-quiz1-na-q283": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "9",
-      "value": "7.243",
-      "steps": [
-        "Batch normalization normalizes each feature (each row of X) across the 3 samples, using the mean and the population variance (divide by 3), with sigma = sqrt(variance + epsilon).",
-        "Row 1 (1, 2, 3): mean 2, variance 2/3, so sigma1 = sqrt(0.666667 + 0.000001) ≈ 0.816497. Row 2 (4, 7, 11): mean 22/3, variance 8.2222, so sigma2 ≈ 2.867442. Row 3 (-3, 5, -2): mean 0, variance 38/3 = 12.6667, so sigma3 ≈ 3.559026.",
-        "Adding the three standard deviations gives 0.816497 + 2.867442 + 3.559026 ≈ 7.243. The answer is about 7.243."
-      ]
+      "value": "9",
+      "steps": []
     },
     "da5004-2024-t3-quiz1-na-q287": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "-1",
-      "value": "0.00042312",
-      "steps": [
-        "The probability of a sentence under a GPT model is the product of the conditional probabilities of each token given the tokens before it. Row 0 of the matrix is the distribution after [start], and each later row is the distribution after the previous tokens, so the four words each read their probability from the row for their position.",
-        "Using the vocabulary order (start, breaking, ground, a, is, seismology, study, experience, earthquake, [end]): P(seismology | [start]) is row 0, column 6, which is 0.41. P(is | seismology) is row 1, column 5, which is 0.43. P(earthquake | seismology is) is row 2, column 9, which is 0.04. P(study | seismology is earthquake) is row 3, column 7, which is 0.06.",
-        "Multiply the four values: 0.41 x 0.43 x 0.04 x 0.06 = 0.00042312."
-      ]
+      "value": "-1",
+      "steps": []
     },
     "da5004-2024-t3-quiz1-na-q286": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "1.6",
-      "value": "1.637",
-      "steps": [
-        "The probability of a sentence under a GPT model is the product of the conditional probabilities of each token given the tokens before it, starting from [start]. Row 0 is conditioned on [start], row 1 on the first word, and so on.",
-        "Reading the matrix, the needed factors are: seismology given [start] = 0.41 (row 0); is given seismology = 0.43 (row 1); a given seismology is = 0.29 (row 2); ground given ... a = 0.48 (row 3); breaking given ... ground = 0.29 (row 4); experience given ... breaking = 0.23 (row 5).",
-        "These are also the greedy choices at each row (the highest value in each row), so the greedy output really is 'seismology is a ground breaking experience'.",
-        "Multiply: p = 0.41 x 0.43 x 0.29 x 0.48 x 0.29 x 0.23 = 0.00163688 (approximately), so 1000 x p is about 1.637."
-      ]
+      "value": "1.6",
+      "steps": []
     },
     "da5004-2024-t3-quiz1-na-q274": {
       "model": "claude-sonnet-5-6",

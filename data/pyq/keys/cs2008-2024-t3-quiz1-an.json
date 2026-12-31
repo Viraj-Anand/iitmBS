@@ -163,24 +163,12 @@
     },
     "cs2008-2024-t3-quiz1-an-q37": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "b",
         "c"
       ],
-      "optionIds": [
-        "a",
-        "b",
-        "c",
-        "d"
-      ],
-      "steps": [
-        "A missing-value strategy is valid if it either fills each gap with a plausible value (imputation) or removes the incomplete records, so check each option against those two approaches.",
-        "Filling with the mean or median of the column is the standard simple imputation method, and predicting the missing entries from the other features with a model (for example regression or k-NN) is a standard model-based imputation method. Both are valid, so options a and c are correct.",
-        "Deleting rows with missing values (listwise deletion) is a common way of handling missing data, although it can discard useful information when many rows are affected, so option b is also a valid strategy. Filling gaps with random values (random or stochastic imputation) is a recognised technique too, though it is usually used with care, so option d is also valid.",
-        "All four options are valid strategies for handling missing values, so the answer is a, b, c and d."
-      ]
+      "steps": []
     }
   }
 }

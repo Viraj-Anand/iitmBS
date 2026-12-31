@@ -93,7 +93,7 @@
       ]
     },
     "ma1002-2023-t2-quiz2-na-q9": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-reverified",
       "override": true,
       "officialKey": [
         "c"
@@ -102,9 +102,10 @@
         "a"
       ],
       "steps": [
-        "Treat the five stripes as a row of five positions, where each stripe takes one of the colours and neighbouring stripes must differ. Since the question says 'some or all' colours, any colour may be used, so the count is the number of such colour sequences.",
-        "The first stripe can be coloured in 4 ways. Each later stripe can be any colour except the one used on the stripe just before it, so it has 3 choices.",
-        "Total = 4 x 3 x 3 x 3 x 3 = 4 x 3^4 = 324, which matches option a. The other options do not fit this count (243 would be 3^5, which ignores the adjacency rule correctly only if colours could repeat next to each other, and the other numbers match no valid count)."
+        "The first stripe can be any of 4 colours.",
+        "Each later stripe must differ from the one before, so it has 3 choices.",
+        "Total = 4 x 3^4 = 324, computed in Python.",
+        "Answer: a"
       ]
     }
   }

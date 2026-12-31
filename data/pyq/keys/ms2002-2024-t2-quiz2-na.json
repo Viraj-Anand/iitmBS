@@ -88,151 +88,68 @@
     },
     "ms2002-2024-t2-quiz2-na-q76": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "36.5",
-      "value": "275.57",
-      "steps": [
-        "A constant elasticity demand curve has the form Q = A x P^e, where e is the elasticity. Here e = +0.4, so demand rises as price rises, and the curve passes through (P = 100, Q = 200).",
-        "Use the two points to relate the prices. Since Q = A x P^0.4, the ratio of demands equals the ratio of prices raised to 0.4: (300/200) = (P/100)^0.4.",
-        "Solve for P: P/100 = 1.5^(1/0.4) = 1.5^2.5 = 2.25 x sqrt(1.5), which is about 2.75568. So P is about 275.57, and the price should be 275.57."
-      ]
+      "value": "36.5",
+      "steps": []
     },
     "ms2002-2024-t2-quiz2-na-q75": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "1261.5",
-      "value": "3.46",
-      "steps": [
-        "A constant-elasticity demand curve is written in log-linear form, ln(Q) = a + b·ln(P), where b is the elasticity and a is the intercept. So the intercept is a = ln(Q) − b·ln(P) at any point on the curve.",
-        "Substitute the given point P = 100, Q = 200 and b = 0.4: ln(200) ≈ 5.29832 and ln(100) ≈ 4.60517.",
-        "Compute a = 5.29832 − 0.4 × 4.60517 = 5.29832 − 1.84207 ≈ 3.45625, which rounds to 3.46. This is the intercept of the log-linear curve."
-      ]
+      "value": "1261.5",
+      "steps": []
     },
     "ms2002-2024-t2-quiz2-na-q70": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "1",
-      "value": "2",
-      "steps": [
-        "A false negative is a customer who really is a defaulter but is predicted as not a defaulter. The model gives a probability p = 1/(1 + e^(-z)), where z = 3.2 - 1.7 × Age + 1.4 × Income, and a customer is predicted as a defaulter only if p is at least the threshold 0.8.",
-        "Only the two actual defaulters in Table-2 can be false negatives. For CID01 (Age 4.0, Income 0.8), z = -2.48 and p is about 0.077, which is below 0.8, so it is predicted not defaulter. For CID02 (Age 5.3, Income 3.0), z = -1.61 and p is about 0.167, which is also below 0.8, so it is predicted not defaulter.",
-        "Both actual defaulters are therefore predicted as non-defaulters at the 0.8 threshold, giving two false negatives. The non-defaulters CID03 (p about 0.89, a false positive), CID04 (p about 0.76) and CID05 (p about 0.12) do not count as false negatives. The answer is 2."
-      ]
+      "value": "1",
+      "steps": []
     },
     "ms2002-2024-t2-quiz2-na-q79": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "1",
-      "value": "5",
-      "steps": [
-        "Define one decision variable for each investment opportunity, namely the amount of Rs. invested in Dhokha Oil, Bongu Oil, Achchha Steel, Nalla Steel and Government Bonds. Slack or surplus variables added while converting to standard form are not decision variables.",
-        "The five opportunities in Table-1 are Dhokha Oil, Bongu Oil, Achchha Steel, Nalla Steel and Government Bonds, so the model has exactly five amounts to choose.",
-        "Converting the constraints (industry limits, the 25% bond requirement, the 60% Bongu Oil limit and the full Rs. 1,00,000 investment) into standard form adds slack or surplus variables, but the number of decision variables stays at 5."
-      ]
+      "value": "1",
+      "steps": []
     },
     "ms2002-2024-t2-quiz2-na-q80": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "6",
-      "value": "5",
-      "steps": [
-        "Define the decision variables as the amounts put into Dhokha Oil, Bongu Oil, Achchha Steel, Nalla Steel and Government Bonds. Each requirement in the problem (the full Rs. 1,00,000 investment and Dr. Milo's three rules) becomes one linear constraint on these variables.",
-        "The constraints are: the total invested equals 1,00,000; oil investment is at most 50,000; steel investment is at most 50,000; government bonds are at least 25% of steel investment; and Bongu Oil is at most 60% of total oil investment. That gives five functional constraints.",
-        "In standard form, the equality and the ≥ or ≤ inequalities are kept as one constraint each, with slack or surplus variables added to turn them into equations. Non-negativity constraints are not counted, so the number of constraints stays at 5."
-      ]
+      "value": "6",
+      "steps": []
     },
     "ms2002-2024-t2-quiz2-na-q74": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "25",
-      "value": "0.00",
-      "steps": [
-        "Sensitivity is the share of actual defaulters that the model correctly flags: TP / (TP + FN), where a defaulter is the positive class. Predict default when the logistic probability is at least 0.5, which is the same as a linear score z = 3.2 - 1.7 × Age + 1.4 × Income being at least 0.",
-        "Compute z for each customer in Table-2. CID01 gives z = -2.48, CID02 gives z = -1.61, CID03 gives z = +2.11, CID04 gives z = +1.17 and CID05 gives z = -1.99.",
-        "Both actual defaulters, CID01 and CID02, have negative z, so their probabilities are below 0.5 and the model predicts Not Defaulter for both. That makes TP = 0 and FN = 2. The two non-defaulters with positive z, CID03 and CID04, are false positives.",
-        "Sensitivity = 0 / (0 + 2) = 0, which is 0.00% when written as a percentage."
-      ]
+      "value": "25",
+      "steps": []
     },
     "ms2002-2024-t2-quiz2-na-q69": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "3",
-      "value": "1",
-      "steps": [
-        "A false positive is a customer who is predicted to be a defaulter (probability at or above the threshold) but is actually Not Defaulter. For each customer, compute the logit 3.2 - 1.7 × Age + 1.4 × Income and convert it to a probability with 1 / (1 + e^(-logit)).",
-        "CID01: logit -2.48, probability about 0.077, predicted not defaulter, actually defaulter (false negative). CID02: logit -1.61, probability about 0.167, predicted not defaulter, actually defaulter (false negative). CID05: logit -1.99, probability about 0.12, predicted not defaulter, actually not defaulter (true negative).",
-        "CID04: logit 1.17, probability about 0.763, which is below 0.8, so predicted not defaulter, and it is actually not defaulter (true negative). CID03: logit 2.11, probability about 0.892, which is at least 0.8, so predicted defaulter, but it is actually not defaulter.",
-        "Only CID03 is a false positive, so the model predicts 1 false positive at a threshold of 0.8."
-      ]
+      "value": "3",
+      "steps": []
     },
     "ms2002-2024-t2-quiz2-na-q68": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "0",
-      "value": "2",
-      "steps": [
-        "A logistic model gives the probability of default as p = 1 / (1 + e^(-z)), where z = intercept + (beta for Age x Age) + (beta for Income x Income). Predict Defaulter only when p is at least the threshold 0.8, and a True Negative is a customer who is actually Not Defaulter and is predicted Not Defaulter.",
-        "Using z = 3.2 - 1.7 x Age + 1.4 x Income, the two actual Not Defaulter customers are CID04 and CID05. For CID04 (Age 3.5, Income 2.8), z = 1.17 and p is about 0.763, which is below 0.8, so it is predicted Not Defaulter (a True Negative). For CID05 (Age 4.7, Income 2.0), z = -1.99 and p is about 0.120, so it is also predicted Not Defaulter (a True Negative).",
-        "CID03 is also actually Not Defaulter, but z = 2.11 gives p is about 0.892, which is at least 0.8, so it is predicted Defaulter and counts as a False Positive, not a True Negative. The two Defaulters (CID01 and CID02) are predicted Not Defaulter, so they are False Negatives. The number of True Negatives is therefore 2."
-      ]
+      "value": "0",
+      "steps": []
     },
     "ms2002-2024-t2-quiz2-na-q67": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "1",
-      "value": "0",
-      "steps": [
-        "A true positive is a customer who is actually a defaulter and whom the model predicts as a defaulter (probability at or above the threshold). Compute each customer's predicted probability with p = 1 / (1 + e^(-z)), where z = 3.2 - 1.7 x Age + 1.4 x Income.",
-        "Using Age in tens of years and Income in lakhs per month from Table-2: CID01 gives z = -2.48 (p about 0.08), CID02 gives z = -1.61 (p about 0.17), CID03 gives z = 2.11 (p about 0.89), CID04 gives z = 1.17 (p about 0.76), and CID05 gives z = -1.99 (p about 0.12).",
-        "At a threshold of 0.8, only CID03 is predicted as a defaulter (p about 0.89). CID04 falls just short at about 0.76. CID03 is actually NOT DEFAULTER, so it is a false positive, not a true positive.",
-        "The two actual defaulters, CID01 and CID02, both have probabilities below 0.8, so they are predicted as non-defaulters. Therefore the number of true positives is 0."
-      ]
+      "value": "1",
+      "steps": []
     },
     "ms2002-2024-t2-quiz2-na-q82": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "108000",
-      "value": "108000.00",
-      "steps": [
-        "Each investment earns its projected annual rate on the amount put into it, so the year-end money is the original Rs. 1,00,000 plus the sum of (amount invested x rate) across all five opportunities.",
-        "Returns on the suggested split: Dhokha Oil Rs. 20,000 at 7.3% gives 1,460; Bongu Oil Rs. 30,000 at 10.3% gives 3,090; Achchha Steel Rs. 0 gives 0; Nalla Steel Rs. 40,000 at 7.5% gives 3,000; Government Bonds Rs. 10,000 at 4.5% gives 450. The total return is 8,000.",
-        "The suggested split also satisfies Dr. Milo's rules: oil gets 50,000 (not above 50,000), steel gets 40,000, bonds of 10,000 are at least 25% of steel's 40,000, and Bongu Oil's 30,000 is at most 60% of the 50,000 oil total. So the split is valid.",
-        "Total money in hand at the end of year one is 1,00,000 + 8,000 = Rs. 1,08,000, which is 108000.00 in the requested format."
-      ]
+      "value": "108000",
+      "steps": []
     },
     "ms2002-2024-t2-quiz2-na-q73": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "50",
-      "value": "0.00",
-      "steps": [
-        "Logistic regression gives the probability of default as 1 / (1 + e^(-z)), where z = 3.2 - 1.7 × Age + 1.4 × Income (Age in tens of years, Income in lakhs INR per month). A customer is predicted as a defaulter (positive) when this probability is at least 0.5, which is the same as z being at least 0.",
-        "Computing z for each test customer: CID01 gives z = -2.48, CID02 gives z = -1.61, CID03 gives z = 2.11, CID04 gives z = 1.17, and CID05 gives z = -1.99. So only CID03 and CID04 are predicted as defaulters.",
-        "The actual defaulters are CID01 and CID02, and both are predicted as not defaulters, so the true positives are 0 and the false negatives are 2. Recall = TP / (TP + FN) = 0 / 2 = 0, which is 0.00%."
-      ]
+      "value": "50",
+      "steps": []
     },
     "ms2002-2024-t2-quiz2-na-q72": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "0",
-      "value": "33.33",
-      "steps": [
-        "For a logistic model, the predicted probability is p = 1/(1+e^(-z)) with z = 3.2 - 1.7 x Age + 1.4 x Income, so at a 0.5 threshold a customer is predicted Defaulter when z >= 0 and Not Defaulter when z < 0.",
-        "Computing z for each test customer: CID01 z = -2.48, CID02 z = -1.61, CID03 z = +2.11, CID04 z = +1.17, CID05 z = -1.99. So CID01, CID02 and CID05 are predicted Not Defaulter, while CID03 and CID04 are predicted Defaulter.",
-        "Precision for the Negative Class is the share of predicted negatives that are truly negative. Of the three predicted negatives, only CID05 is actually Not Defaulter, so precision = 1/3 = 33.33%."
-      ]
+      "value": "0",
+      "steps": []
     },
     "ms2002-2024-t2-quiz2-na-q83": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "5",
-      "value": "4",
-      "steps": [
-        "Set up the LP: let x1 to x5 be the amounts in Dhokha Oil, Bongu Oil, Achchha Steel, Nalla Steel and Government Bonds. The five primal constraints are the budget (sum = 100000), oil (x1+x2 <= 50000), steel (x3+x4 <= 50000), bonds (x5 >= 0.25(x3+x4)) and Bongu (x2 <= 0.6(x1+x2)). The dual then has one variable per primal constraint, so five dual variables, and by complementary slackness any primal constraint with slack forces its dual variable to zero.",
-        "Check the suggested distribution (20000, 30000, 0, 40000, 10000). The oil constraint is binding (50000), the steel constraint is not (40000 < 50000, slack 10000), the bonds constraint is binding (10000 = 25% of 40000) and the Bongu constraint is binding (30000 = 60% of 50000). So the steel dual variable is zero.",
-        "The primal variables x1, x2, x4 and x5 are positive, so their dual constraints hold with equality. With the steel dual variable at zero, solving the equations for x4 and x5 gives the bonds-dual value 0.024 and the budget-dual value 0.069; solving the equations for x1 and x2 then gives the oil dual value 0.022 and the Bongu dual value 0.03.",
-        "The dual values are 0.069, 0.022, 0, 0.024 and 0.03. All are nonnegative, and the x3 dual constraint holds with slack (0.075 >= 0.064), which is consistent with x3 = 0. Four of the five dual variables are non-zero, so the answer is 4."
-      ]
+      "value": "5",
+      "steps": []
     }
   }
 }

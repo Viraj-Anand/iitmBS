@@ -185,23 +185,12 @@
     },
     "cs2006-2025-t2-quiz2-na-q78": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "c",
         "d"
       ],
-      "optionIds": [
-        "a",
-        "b",
-        "d"
-      ],
-      "steps": [
-        "In Vuex, component state is read through a computed property returning this.$store.state, and changes must go through a mutation (via commit) or an action (via dispatch), never through a direct method call on the store or the component.",
-        "CODE 1 should be return this.$store.state.score; which reads the score from the store so the template displays it. CODE 2 should be this.$store.commit('increaseScore'); which runs the synchronous mutation that adds 5 immediately. The option this.increaseScore() is wrong because the component has no increaseScore method, and the store object has no such method either.",
-        "CODE 3 should be this.$store.dispatch('increaseScoreAsync'); which runs the action that waits 1 second and then commits the mutation. The option this.$store.increaseScoreAsync() is wrong because the store has no such method; actions are only triggered with dispatch.",
-        "So the correct options are a (CODE 1), b (CODE 2) and d (CODE 3)."
-      ]
+      "steps": []
     }
   }
 }

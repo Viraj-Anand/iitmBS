@@ -102,44 +102,23 @@
     },
     "se2001-2024-t1-quiz2-na-q253": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "a",
-        "b",
-        "c"
-      ],
       "optionIds": [
         "a",
         "b",
         "c"
       ],
-      "steps": [
-        "A file's sole content is its own name exactly when the output of cat, which strips trailing newlines inside $( ), equals the file name, so each script must compare the two and print only the matching files.",
-        "Options a and b are correct. Option a loops over 1 to 100 and echoes $i.txt when the cat output equals $i.txt. Option b loops over *.txt and echoes the cat output, which is the file name when the comparison holds.",
-        "Option c is also correct. It reads each name from ls into i, tests whether the content of $i equals $i, and echoes $i when it does. Option d is wrong because its test uses != and so prints the files whose content is not their name, the opposite of what is asked, and sh does not support the [[ ]] syntax anyway.",
-        "The correct options are a, b and c."
-      ]
+      "steps": []
     },
     "se2001-2024-t1-quiz2-na-q258": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "c"
       ],
-      "optionIds": [
-        "d"
-      ],
-      "steps": [
-        "The command N reads the next line into the pattern space, so N;N;N gathers four consecutive lines together. Then s/\\n/X/ replaces the first newline only (no g flag), which joins just the first two lines and leaves the others on their own lines.",
-        "With N;N;N;s/\\n/.../ each cycle starts at lines 1, 5, 9, 13 and joins that line with the next one (1-2, 5-6, 9-10, 13-14), while lines 3, 4, 7, 8, 11, 12 stay separate. That is exactly the required pattern.",
-        "The commands with only two N's (options a and c) work on groups of three lines, so they do not produce 1-2, 5-6, 9-10 and so on. Option a also has no -i and only joins pairs, which is the wrong grouping.",
-        "Option b also merges correctly, but it joins the lines with a plain space. Since the file is tab-separated, the cleanup should join the lines with a tab, which is what option d does, so option d is the correct choice."
-      ]
+      "steps": []
     },
     "se2001-2024-t1-quiz2-na-q254": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "b",
         "c",
@@ -151,56 +130,27 @@
         "k",
         "l"
       ],
-      "optionIds": [
-        "a",
-        "j"
-      ],
-      "steps": [
-        "The target is exactly the files 70.txt through 99.txt, so a correct command must match all 30 of those names and must not match 80.txt to 89.txt or 100.txt. Brace expansion and a for loop over a numeric range both produce exact names, while wildcards or patterns such as 7*, 8*, 9* or [789][0-9] also catch the 80s.",
-        "Option a, rm {70..99}.txt, is correct: bash expands the braces into 70.txt, 71.txt, ..., 99.txt before rm runs, and it removes exactly the required files. Option j, for i in {70..99}; do rm $i.txt; done, is also correct because the loop removes each of those same 30 names.",
-        "The other options fail. Option b only covers 70 to 79, and options c, d, e and h also remove the 80s. Options f and g are regex filters that either include 80 to 89 or match nothing. Option i uses escaped pipes, which match nothing in grep -E. Options k and l compare strings like 70.txt as numbers, which fails, so nothing gets removed."
-      ]
+      "steps": []
     },
     "se2001-2024-t1-quiz2-na-q256": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "b",
-        "f",
-        "g",
-        "h"
-      ],
       "optionIds": [
-        "a",
         "b",
         "f",
         "g",
         "h"
       ],
-      "steps": [
-        "Each line of /etc/passwd has seven colon-separated fields, with the UID in field 3 and the shell in field 7. A regular user needs UID above 999 and a shell ending in bash, so a correct command must test both conditions and avoid matching 3-digit UIDs.",
-        "The sed options a and b match a single-character field, a colon, then 4 or more digits (the UID), then a colon and a shell containing bash. Option a prints the whole matching line, and option b pipes it to cut -d: -f1 to print only the usernames. Both list the regular users.",
-        "Options c and d use [[:digit:]]{3}, which only matches exactly 3-digit UIDs (100 to 999). That selects system users, not regular ones, so both are wrong.",
-        "Option e uses awk without -F or a BEGIN FS setting, so awk splits on whitespace. The fields $3 and $7 are empty, so nothing is printed. Options f, g and h set the colon as the field separator (directly, through tr to tabs, or through BEGIN{FS=\":\"}), and then the test $3 > 999 with $7 matching bash prints the usernames correctly. The answer is a, b, f, g and h."
-      ]
+      "steps": []
     },
     "se2001-2024-t1-quiz2-na-q251": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "b",
         "c",
         "d"
       ],
-      "optionIds": [
-        "a"
-      ],
-      "steps": [
-        "To rename a file, use mv (move), which changes the name. cp only makes a copy and leaves the original file behind, and a rename must produce the new name exactly, so the new name must be built from the number alone, not from the old full name.",
-        "Option a loops over the numbers 1 to 100 and runs mv $i.txt $i.md each time, so 1.txt becomes 1.md, 2.txt becomes 2.md, and so on up to 100.txt becoming 100.md. This gives exactly the required result.",
-        "Option b uses cp, which keeps the .txt files and only adds .md copies, so it does not rename anything. Options c and d both append .md to the full old name, so 1.txt becomes 1.txt.md rather than 1.md. Only option a is correct."
-      ]
+      "steps": []
     }
   }
 }

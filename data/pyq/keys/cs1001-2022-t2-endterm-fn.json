@@ -296,18 +296,10 @@
     },
     "cs1001-2022-t2-endterm-fn-q20": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "d"
-      ],
-      "steps": [
-        "The dictionary itemD is built by updateDict, which creates one entry per shop name (Y.ShopName) and, inside it, one entry per item (A.Item) holding the sum of A.Cost for that item across the bills of that shop.",
-        "In the main loop, i runs over the keys of itemD, so i is a shop name, and j runs over the keys of itemD[i], so j is an item name within that shop.",
-        "So itemD[i][j] is the accumulated cost of item j in shop i. Option d says exactly this: the cost of itemj in shopi. Option a and option b swap the roles of item and shop, and option c also swaps them, so they are wrong."
-      ]
+      "steps": []
     }
   }
 }

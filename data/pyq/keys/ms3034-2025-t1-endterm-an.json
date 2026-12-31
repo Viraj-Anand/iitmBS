@@ -391,7 +391,7 @@
       ]
     },
     "ms3034-2025-t1-endterm-an-q69": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-reverified",
       "override": true,
       "officialKey": [
         "a",
@@ -405,10 +405,11 @@
         "c"
       ],
       "steps": [
-        "Covariance equals correlation times the two standard deviations, and a 50/50 portfolio has expected return equal to the weighted average of the two expected returns. The portfolio standard deviation uses the two-asset variance formula: w1^2 s1^2 + w2^2 s2^2 + 2 w1 w2 Cov.",
-        "Covariance = 0.8 x 0.20 x 0.25 = 0.04, which is 4% in decimal form, so the covariance statement holds. Expected return of the 50/50 portfolio = 0.5 x 14% + 0.5 x 18% = 16%, so that statement holds too.",
-        "Portfolio variance = 0.25 x 0.04 + 0.25 x 0.0625 + 2 x 0.25 x 0.25 x 0.04 = 0.01 + 0.015625 + 0.02 = 0.045625. Its square root is about 0.2136, i.e. 21.36%, so the standard deviation statement is correct.",
-        "For a 15% expected return, solve w x 14 + (1 - w) x 18 = 15, which gives w = 0.75 in security A and 0.25 in security B. The statement with 25% in A and 75% in B is therefore wrong, because the weights are reversed. The correct answers are a, b and c."
+        "Covariance = 0.8 x 0.20 x 0.25 = 0.04 = 4%, so a is right.",
+        "Half-half expected return = 0.5x14 + 0.5x18 = 16%, so b is right.",
+        "Variance = 0.25x0.04 + 0.25x0.0625 + 2x0.25x0.04 = 0.045625, standard deviation 21.36%, so c is right.",
+        "For 15% return, weight in A w solves 14w + 18(1-w) = 15, giving w = 75% in A and 25% in B, the reverse of d, so d is wrong.",
+        "Answer: a, b, c."
       ]
     }
   }

@@ -174,22 +174,12 @@
     },
     "se2001-2023-t1-endterm-an-q250": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "c",
         "d"
       ],
-      "optionIds": [
-        "a",
-        "c"
-      ],
-      "steps": [
-        "The fields in file.csv are separated by commas, so the command needs comma as the input field separator (FS), either set with -F, or in a BEGIN block. The expected output also has a blank line after each record, so each record must end with two newlines in total.",
-        "Option a uses -F, to split on commas and prints each record as $1:$2:$3 followed by an extra \\n inside the string. Together with the default newline this gives a blank line after every record, so it matches.",
-        "Option c sets FS to comma, OFS to colon and ORS to \\n\\n, so each printed record is followed by a blank line. This also matches the expected output.",
-        "Options b and d do not match. Option b sets ORS to a single newline, so the blank lines are missing. Option d never sets FS to comma, so the whole line stays in $1 and $2 and $3 are empty. Only a and c produce the expected output."
-      ]
+      "steps": []
     }
   }
 }

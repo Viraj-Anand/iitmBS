@@ -345,56 +345,27 @@
     },
     "cs2003-2023-t2-endterm-fn-q115": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "c",
         "d"
       ],
-      "optionIds": [
-        "c"
-      ],
-      "steps": [
-        "In flask_restful, Api.add_resource(Resource, *urls) attaches one or more URL rules to a resource class, and any variable part of a URL such as <int:todo_id> is passed to the matching HTTP method as a keyword argument.",
-        "The get method needs a todo_id argument, so it must be reachable through a URL that contains <int:todo_id>, such as /api/<int:todo_id>. The put method takes no arguments and reads todo_id from request.args, so it must be reachable through the plain /api URL.",
-        "Option a only maps /api, so get has no todo_id to receive. Option b maps only /api/<int:todo_id>, so put is never reached through a URL that fits it. Option d uses the wrong path, /<int:todo_id>, and does not map /api at all.",
-        "Option c registers both /api/<int:todo_id> and /api on TodoSimple, which covers both methods, so it is the statement that correctly maps the resource URLs."
-      ]
+      "steps": []
     },
     "cs2003-2023-t2-endterm-fn-q113": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "b"
       ],
-      "optionIds": [
-        "a",
-        "b",
-        "d"
-      ],
-      "steps": [
-        "The route is '/home/<path:directory>', and the path converter accepts slashes, so 'directory' is everything after '/home/' in the URL path. The query string (the part after '?') is not part of it. The app returns the Data Science welcome only when the text 'ML' appears in that path, and otherwise aborts with 404, which shows 'Sorry, No course found!'.",
-        "Option a: the path is 'course/data_science'. It does not contain 'ML' (the ML in '?course=ML' is in the query string, which is ignored), so the 404 handler runs and 'Sorry, No course found!' is shown. This option is correct.",
-        "Option b: the path is 'course/data_science_ML', which contains 'ML', so the welcome message 'Welcome to online course on Data Science!' is returned. This option is correct.",
-        "Option c: the path is 'course/programming', which does not contain 'ML', so the app returns 404 and shows 'Sorry, No course found!', not a Programming welcome. This option is wrong. Option d: the path is 'course/DBMS', which does not contain 'ML' (the 'Data_structures' is only in the query string), so the 404 message is shown. This option is correct. Answer: a, b and d."
-      ]
+      "steps": []
     },
     "cs2003-2023-t2-endterm-fn-q127": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "d"
       ],
-      "optionIds": [
-        "c",
-        "d"
-      ],
-      "steps": [
-        "In an entity-relationship diagram, the symbol at each end of a line gives the cardinality: a crow's foot means many, a single bar means exactly one, and a circle would mean zero allowed.",
-        "The crow's foot is at the Salary_Slip end, so one employee can have many salary slips. The crow's foot has no circle, so an employee must have at least one slip. The bar at the Employee end means every salary slip must be linked to exactly one employee.",
-        "Option a is wrong because an employee cannot exist without at least one salary slip. Option b is wrong because a salary slip cannot exist without an employee. Options c and d are the statements the diagram supports."
-      ]
+      "steps": []
     }
   }
 }

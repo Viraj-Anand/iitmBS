@@ -133,23 +133,12 @@
     },
     "cs3004-2023-t1-endterm-fn-q120": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "d",
-        "e",
-        "g"
-      ],
       "optionIds": [
-        "c",
         "d",
         "e",
         "g"
       ],
-      "steps": [
-        "The rows of the co-occurrence matrix correspond to the words in the vocabulary, so the number of rows must equal the number of distinct words in the corpus.",
-        "Counting distinct words across both sentences (lowercasing 'In' and 'in'): in, science, if, you, know, what, are, doing, should, not, be, it, engineering, do. That gives 14 distinct words, so the matrix must have 14 rows.",
-        "The columns hold the context, which is not tied to the vocabulary size in the same way, so any column count is allowed. Options with 14 rows are 14 × 32, 14 × 14, 14 × 13 and 14 × 7; the options with 32, 13 or 7 rows (32 × 32, 32 × 14, 13 × 14, 7 × 14) are invalid."
-      ]
+      "steps": []
     }
   }
 }

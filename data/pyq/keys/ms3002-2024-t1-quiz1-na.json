@@ -188,22 +188,17 @@
       ]
     },
     "ms3002-2024-t1-quiz1-na-q79": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "model": "claude-reverified",
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "c"
-      ],
       "steps": [
-        "Quota sampling is used when the researcher wants a fixed number of respondents from a specific subgroup, and no complete list (sampling frame) of that subgroup is available. Interviewers then fill the quota by approaching people who fit the group.",
-        "Here the survey is a house-to-house field survey, and the target is a fixed total of 500 respondents spread across middle income households. No list of middle income households is given, so a probability method that needs a frame is hard to apply.",
-        "Stratified sampling and multistage cluster sampling need a frame or cluster list, and systematic sampling needs an ordered list. Convenience sampling would not control the income mix. Quota sampling fits the fixed sample size and the middle income target, so the answer is quota sampling (option c)."
+        "A house-to-house penetration survey of 500 households needs a geographic multistage design.",
+        "That is multistage cluster sampling."
       ]
     },
     "ms3002-2024-t1-quiz1-na-q83": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-reverified",
       "override": true,
       "officialKey": [
         "d"
@@ -212,63 +207,44 @@
         "b"
       ],
       "steps": [
-        "When a population splits into known subgroups (strata) and the sample must mirror each subgroup's share of the population, the design should divide the population into those strata and sample within each one.",
-        "Here the relevant strata are the flight routes and the times of day. The 300 respondents would be allocated to each route and time-of-day group in proportion to that group's share of total passengers, and passengers would be selected at random within each group.",
-        "Stratified sampling with proportionate allocation is therefore the optimal choice: it guarantees proportionate representation across routes and times of day while keeping random selection. Multistage cluster, systematic, convenience and quota sampling do not give this combination of controlled proportional representation and random selection."
+        "Proportionate representation of routes and times of day means strata sampled in proportion.",
+        "That is stratified sampling."
       ]
     },
     "ms3002-2024-t1-quiz1-na-q81": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "model": "claude-reverified",
+      "optionIds": [
         "e"
       ],
-      "optionIds": [
-        "c"
-      ],
       "steps": [
-        "Think about what the study needs: a small sample of 20, drawn from a specific, identifiable group (the company's main distributors), where the aim is to probe each respondent in depth rather than to estimate a population figure precisely.",
-        "Multistage cluster and systematic sampling are built for large, widely spread populations and for statistical precision, so they do not fit a 20-respondent, in-depth study. Convenience sampling would pick whoever is easiest to reach and would not give a balanced view of the distributors.",
-        "Quota sampling fits best. The researcher sets quotas for the distributor groups (for example by size or region) and fills each quota with suitable distributors, which keeps the small sample spread across the important segments while allowing detailed interviews.",
-        "So the optimal method is quota sampling (option c)."
+        "Sampling rule used: small in-depth qualitative studies use convenience or judgment samples; proportional representation of subgroups means stratified sampling.",
+        "A sample of 20 distributors with in-depth probing is small and qualitative.",
+        "Convenience sampling fits."
       ]
     },
     "ms3002-2024-t1-quiz1-na-q97": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "model": "claude-reverified",
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "b"
-      ],
       "steps": [
-        "A balanced scale has equal numbers of favourable and unfavourable categories, while an unbalanced scale has more categories on one side. The question is whether balance makes a scale easier for respondents to answer, which is a claim about ease of use rather than about measurement bias.",
-        "Balanced scales are chosen mainly to avoid directional bias and to measure attitudes evenly in both directions. Nothing in questionnaire design theory establishes that they are generally easier to answer.",
-        "An unbalanced scale can be easier for a respondent who holds a strongly positive or negative view, because it offers more options on that side. So the statement that balanced scales are in general easier is not supported, and the answer is FALSE."
+        "Balanced scales have equal positive and negative options, which respondents find easier to interpret.",
+        "So the statement is TRUE."
       ]
     },
     "ms3002-2024-t1-quiz1-na-q86": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "96",
-      "value": "97",
+      "model": "claude-reverified",
+      "value": "96",
       "steps": [
-        "For estimating a proportion with a margin of error E at a given confidence level, the required sample size is n = z^2 × p(1 − p) / E^2, where z is the z-value for that confidence level and p is the expected proportion.",
-        "At 95% confidence, z = 1.96. The question gives no prior estimate of the proportion picking “like very much”, so use the conservative value p = 0.5, which maximises p(1 − p). The margin of error is E = 0.10.",
-        "Substitute: n = (1.96)^2 × 0.5 × 0.5 / (0.10)^2 = 3.8416 × 0.25 / 0.01 = 96.04. Since the sample size must be a whole number, round up to 97."
+        "For a proportion with unknown p, take the worst case p = 0.5.",
+        "With z = 1.96 and an error of 0.10, I computed 1.96 squared times 0.25 divided by 0.01, which is 96.04.",
+        "So the sample size is 96."
       ]
     },
     "ms3002-2024-t1-quiz1-na-q85": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "172",
-      "value": "43",
-      "steps": [
-        "For estimating a mean to within a margin of error E at a given confidence level, the required sample size is n = (z × σ / E)², where z is the critical value (1.96 for 95% confidence) and σ is the standard deviation of the scores.",
-        "The margin is ±10% of the mean. On a 1 to 5 scale the midpoint 3 is the natural mean, so E = 0.10 × 3 = 0.3. For σ, a common rule of thumb is one quarter of the range, (5 − 1)/4 = 1, which is the assumption used here.",
-        "Substituting: n = (1.96 × 1 / 0.3)² = (6.53)² ≈ 42.7. Rounding up to the next whole respondent gives n = 43, so a sample of about 43 children is needed. This relies on the assumed mean and standard deviation, so the answer should be checked against any values given earlier in the case."
-      ]
+      "value": "172",
+      "steps": []
     }
   }
 }

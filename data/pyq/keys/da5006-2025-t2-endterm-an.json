@@ -456,7 +456,7 @@
       ]
     },
     "da5006-2025-t2-endterm-an-q101": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-reverified",
       "override": true,
       "officialKey": [
         "b",
@@ -466,14 +466,15 @@
         "b"
       ],
       "steps": [
-        "Check each statement against what the regularisation, early stopping, dropout and McCulloch-Pitts ideas actually say, since this is a select-all-that-apply question.",
-        "Option a is false: the weight change criterion stops training when the change in weights between epochs falls below a threshold, not when the error stops dropping. Option c is false: at test time dropout scales activations by the keep probability (1 - p), not by p, and the usual scheme is that the nodes dropped are a fraction p during training.",
-        "Option d is false: a single McCulloch-Pitts neuron is a linear threshold unit, so it can model AND, OR, NOR and NAND, but it cannot represent XOR because XOR is not linearly separable.",
-        "Option b is true: the L1 norm penalty pushes many weights exactly to zero, giving sparse weights, whereas the L2 norm only shrinks weights towards zero without making most of them zero. So the answer is option b only."
+        "L1 regularisation drives weights to exactly zero, giving more sparsity than L2, so b is true.",
+        "Weight change criterion checks weight changes, not error, so a is false.",
+        "Dropout scales activations by keep probability (1-p), not p, so c is false.",
+        "A single McCulloch-Pitts neuron cannot model XOR, so d is false.",
+        "Answer: b."
       ]
     },
     "da5006-2025-t2-endterm-an-q100": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-reverified",
       "override": true,
       "officialKey": [
         "c"
@@ -483,45 +484,28 @@
         "c"
       ],
       "steps": [
-        "CLIP is trained contrastively on image-text pairs: within a batch, each image should match its own caption and not the others, using a similarity matrix of cosine similarities between image and text embeddings.",
-        "Option a is true: this contrastive objective is implemented as a symmetric cross-entropy loss over the scaled similarity matrix, applied in both the image-to-text and text-to-image directions. Option c is also true, since training pushes up the cosine similarity of matching text-image pairs while pushing down the non-matching ones.",
-        "Option b is false because CLIP learns from natural language captions paired with images, not from class labels. Option d is false because CLIP uses no pretext tasks such as rotation prediction or inpainting; its signal is image-text matching.",
-        "Option e is false because CLIP can classify images zero-shot by comparing an image embedding with text embeddings of class prompts, so finetuning is not required. The correct options are a and c."
+        "CLIP is trained with a symmetric contrastive cross-entropy loss over image-text similarities, so a is true.",
+        "It maximises cosine similarity for matching pairs, so c is true.",
+        "It uses natural-language captions, not class labels, so b is false.",
+        "It does not use rotation or inpainting pretext tasks, so d is false.",
+        "It works zero-shot without fine-tuning, so e is false.",
+        "Answer: a, c."
       ]
     },
     "da5006-2025-t2-endterm-an-q126": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "0.99",
-      "value": "1.00",
-      "steps": [
-        "The neuron first computes the weighted sum plus bias, z = w1*x1 + w2*x2 + w3*x3 + w4*x4 + b, and then applies the activation function to it. For Sigmoid, the output is 1 / (1 + exp(-z)), which is always between 0 and 1.",
-        "Here the weighted sum is 0.02*4 + 0.8*(-5) + 0.01*(-7) + 2.5*10 + 5.0 = 0.08 - 4 - 0.07 + 25 + 5 = 26.01, so the pre-activation value is 26.01.",
-        "Sigmoid(26.01) = 1 / (1 + exp(-26.01)). Since exp(-26.01) is about 5 x 10^-12, which is negligible, the output is essentially 1, i.e. 1.00 to 2 decimal places."
-      ]
+      "value": "0.99",
+      "steps": []
     },
     "da5006-2025-t2-endterm-an-q125": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "6",
       "value": "6",
-      "steps": [
-        "In BLIP, the image-grounded text decoder is the branch that ends in the language modelling (LM) output and starts from the [Decoder] token, while the image-grounded text encoder ends in the ITM output.",
-        "The rightmost column ends in LM and takes the [Decoder] start token (box 9) as its input, so it is the image-grounded text decoder. Its causal self-attention is box 3, and the cross-attention that attends to the image features sits in the orange box 6, directly below the Add & Norm that feeds the LM output.",
-        "The column with output 11 is the image-grounded text encoder (its input is the [Encode] token, box 2), so its cross-attention box 4 belongs to a different branch and is not the answer.",
-        "Therefore the Image Grounded Text Decoder Cross Attention is box 6."
-      ]
+      "steps": []
     },
     "da5006-2025-t2-endterm-an-q115": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "1",
-      "value": "5",
-      "steps": [
-        "In BLIP, each text-side Transformer block has a self-attention sub-layer that lets tokens attend to each other, followed by Add & Norm and, where present, cross-attention to image features and a Feed Forward layer.",
-        "The figure has several self-attention boxes: box 5 (red, bi-directional self-attention in the unimodal text encoder), box 7 (red, self-attention in the image-grounded text encoder) and box 3 (green, causal self-attention in the text decoder). Boxes 4 and 6 are cross-attention, since they take the image features from the image encoder.",
-        "Taking the plain bi-directional self-attention of the unimodal text encoder, the answer is box 5. Boxes 7 and 3 are also self-attention layers, but they belong to the other two text blocks, so the blank is filled with 5."
-      ]
+      "value": "1",
+      "steps": []
     }
   }
 }

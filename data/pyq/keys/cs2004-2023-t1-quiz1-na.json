@@ -158,7 +158,7 @@
       ]
     },
     "cs2004-2023-t1-quiz1-na-q122": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-reverified",
       "override": true,
       "officialKey": [
         "a",
@@ -170,10 +170,10 @@
         "c"
       ],
       "steps": [
-        "A classification problem assigns each input to one of a fixed set of discrete labels, such as spam or not spam, or belonging to a person or not. Predicting a continuous numeric value is regression, and learning from labelled examples is supervised learning.",
-        "Option a is true: email spam detection assigns each email to one of two classes, spam or not spam. Option c is also true: deciding whether handwriting belongs to a particular person is a yes or no label learned from past labelled data.",
-        "Option b is false: a house price is a continuous number, so predicting it from previous data is a regression problem, not classification. Option d is false: estimating the probability that a poem was written by Shakespeare uses past labelled examples (known authorship), so it is supervised learning, not unsupervised.",
-        "The true statements are a and c."
+        "Spam detection and identifying whether handwriting belongs to a person both predict a discrete label, so they are classification.",
+        "Predicting a house price is regression, not classification.",
+        "Finding the probability a poem is by Shakespeare uses labeled data, so it is supervised, not unsupervised.",
+        "Answer: a and c."
       ]
     }
   }

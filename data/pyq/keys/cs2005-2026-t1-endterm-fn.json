@@ -254,18 +254,10 @@
     },
     "cs2005-2026-t1-endterm-fn-q21": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "c"
       ],
-      "optionIds": [
-        "a"
-      ],
-      "steps": [
-        "The frame uses the default BorderLayout, so each add call must name a region (North, South, Center, East or West). Work out which panel holds the 'To:' row and which holds the 'From:' row from the constructor comments.",
-        "pnlLbl holds lblFrom and txtFrom (the 'From:' row), and pnlTxt holds lblTo and txtTo (the 'To:' row). In the GUI, the 'To:' row appears at the top, the 'From:' row in the middle, and the Book Ticket button at the bottom.",
-        "So pnlTxt must go to North (top), pnlLbl must go to Center (the remaining middle space), and pnlBtn must go to South (bottom). Option a, with pnlLbl in Center, pnlTxt in North and pnlBtn in South, gives exactly that layout. Options b, c and d each put the 'From:' row or the button in the wrong region."
-      ]
+      "steps": []
     }
   }
 }

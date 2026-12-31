@@ -115,38 +115,18 @@
     },
     "ma1001-2024-t2-quiz1-na4-q11": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "d"
-      ],
       "optionIds": [
         "d"
       ],
-      "steps": [
-        "The Y-intercept of p1(x) = (x^2 - 4x + 3)(x^2 - bx + c) is p1(0) = 3c, so the given point (0, 3) forces c = 1. The condition p2(-1) = 0 is what fixes b, and it turns out to matter only for the other polynomial, not for the Y-intercept.",
-        "With c = 1 and b = 2 (from p2(-1) = 0, which gives c = b - 1), the polynomial becomes p1(x) = (x - 1)(x - 3)(x - 1)^2 = (x - 1)^3 (x - 3). Its degree is 4 with positive leading coefficient, so it rises on both ends.",
-        "The zeros are x = 1 (odd multiplicity 3, so the graph flattens and crosses there) and x = 3 (simple zero). The value at x = 0 is positive (3), the graph is negative between 1 and 3, and positive for x > 3. Figure 1 and Figure 2 have a zero at x = -1, which p1 does not have, and Figure 3 has a negative Y-intercept, so they are ruled out.",
-        "Figure 4 has Y-intercept 3, a flat zero at x = 1, a dip below the axis between 1 and 3, and crosses upward at x = 3, with both ends going up. So Figure 4 is the graph of p1(x), which is option d."
-      ]
+      "steps": []
     },
     "ma1001-2024-t2-quiz1-na4-q10": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "b",
-        "c"
-      ],
       "optionIds": [
-        "a",
         "b",
         "c"
       ],
-      "steps": [
-        "Read the roots from the graph. The curve crosses the x-axis at -1, 1 and 2 with a flat, odd-type crossing, and touches at 0. A root's multiplicity controls how flat the graph is there, so a flat crossing at -1 and at 1 points to the same odd multiplicity (3).",
-        "Check the end behaviour. The curve goes down to -infinity on the left and up to +infinity on the right, so the polynomial has odd degree with positive leading coefficient. After x = 2 the graph rises steeply and keeps rising, so p(x) is increasing on (2, infinity) and tends to infinity as x tends to infinity.",
-        "Count the turning points, which are the places where the graph changes from rising to falling or the reverse. These are the peak near -0.5, the trough at 0, the peak near 0.4 and the trough near 1.5, giving 4 in total. The flat spots at -1, 1 and 2 are not turning points, so the claim of 5 is false.",
-        "So options a, b and c are correct, and option d is wrong because the graph has only 4 turning points."
-      ]
+      "steps": []
     }
   }
 }

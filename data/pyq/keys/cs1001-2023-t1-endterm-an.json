@@ -283,22 +283,12 @@
     },
     "cs1001-2023-t1-endterm-an-q192": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "c",
         "d"
       ],
-      "optionIds": [
-        "c",
-        "d"
-      ],
-      "steps": [
-        "Each customer must appear exactly once, so the procedure should add a customer's name only when that name is not already in S, and checkMember must correctly report whether a name is present in the list.",
-        "Line 7 is wrong: it adds X.ShopName to S instead of the customer's name, so the returned list would contain shop names rather than customers. The initialisation S = {} at line 2 is fine, since an empty collection is the right starting point, and the condition at line 6 correctly skips names already present.",
-        "Line 16 is wrong: present is set to True before the search, so checkMember would always return True and no customer would ever be added. It should start as False and only become True when the name is found at line 19, which is already correct.",
-        "So the mistakes are at line 7 (option c) and line 16 (option d). Options a, b and e are not correct answers."
-      ]
+      "steps": []
     }
   }
 }

@@ -161,20 +161,11 @@
     },
     "se2001-2023-t1-quiz1-na-q257": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "d"
       ],
-      "optionIds": [
-        "a"
-      ],
-      "steps": [
-        "The loop reads pattern.txt one line at a time and echoes each line to the screen, so the net effect is to print the file's contents to standard output.",
-        "Option a, cat pattern.txt, also prints the file's contents to standard output, so it matches the script's behaviour.",
-        "Option b (cat pattern.txt | cat > pattern.txt) writes to the file instead of printing it, and the truncating redirect can empty the file before it is read. Option c (cat > pattern.txt) reads from the keyboard and writes to the file, so neither prints the file. Option d (grep . pattern.txt) drops blank lines, which the loop keeps as empty echoes.",
-        "Only option a gives the same output as the script, so a is the only correct choice."
-      ]
+      "steps": []
     }
   }
 }

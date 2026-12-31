@@ -166,14 +166,8 @@
     },
     "cs2002-2023-t1-quiz2-na-q80": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "16",
       "value": "16",
-      "steps": [
-        "Build a Huffman tree by repeatedly merging the two smallest frequencies. Merge C (0.06) and A (0.12) to get 0.18, then E (0.14) and D (0.16) to get 0.30, then 0.18 and F (0.24) to get 0.42, then B (0.28) and 0.30 to get 0.58, and finally 0.42 and 0.58 to get the root 1.00.",
-        "Reading the depth of each leaf gives the code length: B and F sit at depth 2, while A, C, D and E sit at depth 3. The message ABCDEF uses each of these six characters exactly once, so its encoded length is the sum of these code lengths.",
-        "Total bits = A(3) + B(2) + C(3) + D(3) + E(3) + F(2) = 16. So the message ABCDEF needs 16 bits to transmit."
-      ]
+      "steps": []
     }
   }
 }

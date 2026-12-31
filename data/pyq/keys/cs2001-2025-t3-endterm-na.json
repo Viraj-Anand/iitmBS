@@ -190,67 +190,32 @@
     },
     "cs2001-2025-t3-endterm-na-q15": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "d"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "In a multilevel index, each level above the first has about (blocks in the level below) divided by the blocking factor blocks, so the number of blocks shrinks by a factor of 30 at each step up until a single root block remains.",
-        "Working up from L1 with 24300000 blocks: L2 = 24300000 / 30 = 810000, L3 = 810000 / 30 = 27000, L4 = 27000 / 30 = 900, L5 = 900 / 30 = 30, and L6 = 30 / 30 = 1. So L6 is the single root block, which matches the six levels given.",
-        "To find a record, the search reads one block at each of the 6 index levels and then one data block that holds the record, giving 6 + 1 = 7 block accesses. The option 7 is therefore correct, while 6 counts only the index levels and forgets the final data block."
-      ]
+      "steps": []
     },
     "cs2001-2025-t3-endterm-na-q4": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "d"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "To decide lossless join, build a chase tableau with one row per fragment (M1 = ABCD, M2 = AEFG, M3 = CDE), apply the functional dependencies to equate symbols, and check whether any row becomes all distinguished. To decide dependency preservation, check whether each FD (especially C -> F) can be derived from the projections of the FDs onto M1, M2 and M3.",
-        "Chase result: A -> E equates E in the M1 row with the M2 row, which makes E distinguished. C -> F then equates F across the M1 and M3 rows, and EF -> G then makes G distinguished in every row. The M1 row ends up fully distinguished, so the decomposition is lossless.",
-        "Dependency check: AB -> CD is inside M1, A -> E and EF -> G are inside M2, and D -> B is inside M1, so these are preserved. But C -> F is not contained in any fragment. Starting from C, the closure using only the fragments gives just C (M1 and M3 contain no FD that adds F), so C -> F is lost.",
-        "So the decomposition is lossless but not dependency preserving, which is option b."
-      ]
+      "steps": []
     },
     "cs2001-2025-t3-endterm-na-q9": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b",
         "c"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "Match each SQL query to an expression by checking the attributes it returns, its filter conditions, and whether it uses NOT IN (a set difference or a negation).",
-        "Query 2 (p_id of passengers with NOT IN bookings) is the set difference of all passenger ids minus the ids that appear in passengers joined with bookings, which is expression c. Expression d lacks the negation, so it returns passengers who do have bookings, and it is wrong.",
-        "Query 3 returns p_id and gender for passengers on Indigo flights dated after 2025-05-10, joined through bookings. Expression e has all three join conditions, the Indigo filter and the date filter, so it matches. Expression f has no join conditions between flights, bookings and passengers, so it is wrong.",
-        "Query 1 returns f_id and f_name for flights with source Delhi and destination Mumbai. Expression a (projection of a selection on flights) is a direct match, and expression b (a TRC version) is also logically equivalent, so the RA choice a is the one used in option b. Therefore the best answer is option b: 1-a, 2-c, 3-e."
-      ]
+      "steps": []
     },
     "cs2001-2025-t3-endterm-na-q7": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b"
       ],
-      "optionIds": [
-        "d"
-      ],
-      "steps": [
-        "Work out each expression by joining Student and Course on roll_no, then projecting roll_no. Keep in mind that Student has roll_no r1 to r5, and Course has roll_no r1, r2, r3, r4, r8.",
-        "The natural join on roll_no matches r1, r2, r3 and r4, which gives 4 rows, so expression 1 gives 4. Option d is the only choice that pairs expression 1 with 4.",
-        "The outer joins keep unmatched rows. Expression 3 keeps the Course row r8 (not in Student), and expression 4 keeps the Student row r5 (not in Course), so their roll_no counts are 5 and 6. Option d pairs expression 3 with 5 and expression 4 with 6, which matches the full outer join giving 6 distinct roll_no values.",
-        "The answer is option d: 1-d, 2-b, 3-c, 4-e."
-      ]
+      "steps": []
     }
   }
 }

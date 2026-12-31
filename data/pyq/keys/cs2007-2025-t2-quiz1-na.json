@@ -145,35 +145,18 @@
     },
     "cs2007-2025-t2-quiz1-na-q135": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "d"
       ],
-      "optionIds": [
-        "a"
-      ],
-      "steps": [
-        "Linear regression with squared error has a convex loss surface, which has no local minima that are not also global minima.",
-        "So gradient descent, with a suitable learning rate, reaches the global minimum, which makes the statement that it converges to the global minimum true. The claim that it converges to a local minimum that is not global is false, because no such point exists for this loss.",
-        "Stochastic gradient descent updates on noisy single-sample gradients, so with a fixed step size it only fluctuates near the minimum and is not guaranteed to converge to it. The claim that it always reaches the global minimum is therefore false, and the claim that gradient descent needs fewer iterations than SGD is also not supported, since SGD typically needs more iterations.",
-        "Only the first option, that gradient descent converges to a global minimum, is correct."
-      ]
+      "steps": []
     },
     "cs2007-2025-t2-quiz1-na-q130": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "b"
-      ],
       "optionIds": [
         "b"
       ],
-      "steps": [
-        "K-means alternates between assigning points to the nearest centre and recomputing the centres. Each step can only keep or lower the objective F, so the recorded values never increase, and the algorithm has converged once F stops changing from one iteration to the next.",
-        "The recorded values are 800, 500, 400, 400, 400. They drop at iterations 2 and 3, and then stay at 400 from iteration 3 onward, so the first iteration where no further decrease occurs is iteration 3.",
-        "Iteration 4 and iteration 5 also show 400, but these are only repeats of a value already reached, so the algorithm first converges at iteration 3, which is option b."
-      ]
+      "steps": []
     }
   }
 }

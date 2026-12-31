@@ -260,21 +260,11 @@
     },
     "cs2005-2023-t1-endterm-fn-q96": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b",
         "c"
       ],
-      "optionIds": [
-        "b",
-        "d"
-      ],
-      "steps": [
-        "Collections.sort with a Comparator puts elements in the order where compare(x, y) < 0 means x comes first. The expected output lists people from oldest (Indra, 76) to youngest (Rikki, 26), so the sort must be descending by age.",
-        "A descending comparator must return a negative value when the first person is older. Subtracting the first age from the second, b.getAge() - a.getAge(), does this, so the comparator must be written with b first.",
-        "Option a (a.getAge() - b.getAge()) and option c (a.getAge() - b.getAge() with typed parameters) both sort ascending, giving Rikki 26 first, so they are wrong. Options b and d both compute b.getAge() - a.getAge(), once as an expression and once inside a block with an explicit return, so both produce the required order.",
-        "The correct options are b and d."
-      ]
+      "steps": []
     }
   }
 }

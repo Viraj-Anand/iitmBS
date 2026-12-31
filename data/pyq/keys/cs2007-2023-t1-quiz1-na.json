@@ -218,47 +218,27 @@
     },
     "cs2007-2023-t1-quiz1-na-q188": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "2",
-      "value": "1",
-      "steps": [
-        "In the first iteration of k-means, each point is assigned to the cluster whose current mean is nearest. The initial means are μ1 = -15, μ2 = 0 and μ3 = 5.",
-        "The seven points are -15, -10, 0, 5, 15, 20 and 25. Assigning each to its nearest mean gives: -15 and -10 go to cluster 1; 0 goes to cluster 2; 5, 15, 20 and 25 go to cluster 3. The boundary between μ2 and μ3 is 2.5, so no point between 0 and 5 other than 0 itself exists to switch clusters.",
-        "Only the point at 0 is closer to μ2 = 0 than to any other mean, so cluster 2 contains exactly one point after the first iteration."
-      ]
+      "value": "2",
+      "steps": []
     },
     "cs2007-2023-t1-quiz1-na-q178": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "a",
-        "c",
-        "e"
-      ],
+      "model": "claude-reverified",
       "optionIds": [
         "a",
         "c",
         "e"
       ],
       "steps": [
-        "Lloyd's algorithm alternates two steps: reassign each point to its nearest mean, then recompute each mean as the centroid of its cluster. Each step can only lower or keep the same k-means objective, and it lowers it strictly whenever a point actually changes cluster.",
-        "Because the objective strictly drops whenever the partition changes, a partition can never return to an earlier configuration (that would force the objective to return to an earlier value, which is impossible). So option a is correct, and option c is correct for reassignments that move at least one point.",
-        "Options d and f are wrong. Reassigning to the nearest mean never increases the objective, and the number of iterations is not tied to k; it depends on the data and is not k in general.",
-        "Option b is wrong: if a point x moves from cluster A to cluster B, then x is strictly closer to B's mean than to A's mean, so x cannot equal A's mean, and removing it changes A's mean (and adding it changes B's mean). Option e is correct because the objective is determined by the partition, so a change in the objective means the partition changed.",
-        "The correct statements are a, c and e."
+        "Each reassignment to a strictly closer mean lowers the objective, so a partition can never repeat.",
+        "If at least one point moves, the means must change, so b is false.",
+        "The objective strictly reduces, so d is false; if the objective changes the partition must have changed.",
+        "Convergence needs not exactly k iterations, so f is false. Answer: a, c, e."
       ]
     },
     "cs2007-2023-t1-quiz1-na-q189": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "2",
-      "value": "3",
-      "steps": [
-        "Points are -15, -10, 0, 5, 15, 20, 25, with initial means -15, 0 and 5. In k-means, each iteration assigns every point to its nearest mean and then recomputes each mean as the average of its cluster, repeating until the assignments stop changing.",
-        "Iteration 1: -15 and -10 go to the first cluster, 0 alone to the second, and 5, 15, 20, 25 to the third. The new means are -12.5, 0 and 16.25.",
-        "Iteration 2: with those means, 0 and 5 move to the second cluster and 15, 20, 25 form the third. The new means are -12.5, 2.5 and 20.",
-        "Iteration 3: the nearest-mean assignments are again {-15, -10}, {0, 5}, {15, 20, 25}, so nothing changes and the algorithm has converged after 3 iterations."
-      ]
+      "value": "2",
+      "steps": []
     }
   }
 }

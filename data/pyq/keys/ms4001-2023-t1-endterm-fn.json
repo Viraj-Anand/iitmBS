@@ -209,42 +209,22 @@
     },
     "ms4001-2023-t1-endterm-fn-q23": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b",
         "c",
         "d"
       ],
-      "optionIds": [
-        "b",
-        "d"
-      ],
-      "steps": [
-        "Compare what the Vehicle Routing Problem adds on top of the Travelling Salesman Problem. VRP extends TSP by using several vehicles, each with limits such as capacity, and serving customers from a depot.",
-        "Subtour elimination is needed in both problems. Without it, the solver could return several disconnected cycles instead of one tour, so it is not unique to VRP and is not the answer.",
-        "A specific starting point is not what separates them. A TSP tour is a cycle, so the start city can be any city, and the depot in VRP is a feature of the routing setup rather than a clear TSP-only difference.",
-        "The two features that VRP has and TSP lacks are capacity restrictions on the vehicles and multiple salesmen (multiple vehicles). So the correct options are b and d."
-      ]
+      "steps": []
     },
     "ms4001-2023-t1-endterm-fn-q7": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "b",
         "c",
         "d"
       ],
-      "optionIds": [
-        "a",
-        "b",
-        "d"
-      ],
-      "steps": [
-        "The order-up-to level is the target stock a site should hold after reordering. It is built from expected demand over the protection period (lead time plus review period) plus a buffer of safety stock.",
-        "The sales forecast gives the expected demand that the target must cover. The lead time sets how long that demand must be covered, so it is also an input. Safety stock is the buffer added on top of that expected demand, so it is an input too.",
-        "On-hand inventory is not used to calculate the order-up-to level. It is used afterwards, when you compare the target with current stock to decide how much to order (order quantity = order-up-to level minus on-hand minus on-order). So the correct inputs are the sales forecast, lead time and safety stock: options a, b and d."
-      ]
+      "steps": []
     }
   }
 }

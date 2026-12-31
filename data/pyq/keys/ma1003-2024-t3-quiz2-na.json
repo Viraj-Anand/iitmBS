@@ -158,31 +158,15 @@
     },
     "ma1003-2024-t3-quiz2-na-q95": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "45",
       "value": "45",
-      "steps": [
-        "The angle between two vectors u and v in R^3 comes from cos(theta) = (u . v) / (|u| |v|), where u . v is the standard dot product and |u| is the length of u.",
-        "For k = 0, u2 = (1/√2, 0, -1/√2) and u3 = (1/√6, 0, 0). Their dot product is (1/√2)(1/√6) = 1/√12 = 1/(2√3), which is not zero, so the vectors are not orthogonal.",
-        "The lengths are |u2| = √(1/2 + 1/2) = 1 and |u3| = √(1/6) = 1/√6. So cos(theta) = (1/(2√3)) / (1/√6) = √6/(2√3) = √2/2.",
-        "Since cos(theta) = √2/2 with theta between 0 and 180 degrees, theta = 45 degrees."
-      ]
+      "steps": []
     },
     "ma1003-2024-t3-quiz2-na-q96": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "c"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "A linear map T: R^n to R^m is bijective exactly when it is both injective and surjective, which for a square-type situation means it is an isomorphism; a condition that forces both properties is what we need.",
-        "Option a is not enough: the zero map from R^2 to R^2 has m = n but is neither injective nor surjective. Option d is not enough either: rank(T) = m only gives surjectivity, and injectivity would also need n = m (rank-nullity then forces the kernel to be zero).",
-        "Option b works. If T sends a basis of R^n to a basis of R^m, the basis has n vectors and the target basis has m vectors, so n = m. The images of the basis vectors are linearly independent, so T is injective, and they span R^m, so T is surjective. Hence T is bijective.",
-        "Option c is essentially a restatement of bijectivity (the matrix is invertible exactly when T is bijective) rather than an independent guarantee, so the clear answer is option b: T maps a basis of R^n to a basis of R^m."
-      ]
+      "steps": []
     }
   }
 }

@@ -154,19 +154,11 @@
     },
     "cs1002-2022-t3-quiz1-an-q101": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "d"
       ],
-      "optionIds": [
-        "a"
-      ],
-      "steps": [
-        "The input is split into words, and the output must print the words in reverse order, with the first word (index 0) printed last and without a trailing space. A loop over the indices must therefore run from n-1 down to 1 with a space after each word, and then the first word is printed on its own.",
-        "Option a does this: range(n - 1, 0, -1) visits indices 6 down to 1 for the seven-word example, printing 'python in code to how know ' with a space after each, and then print(words[0]) adds 'i' and a newline. The result is 'python in code to how know i', which matches the example.",
-        "Option b uses range(n - 1, -2, -1), which also includes index -1 (the last word again), so it prints an extra 'python '. Option c uses range(n - 1, -1, -1), which includes index 0 in the loop, so 'i' is printed twice. Option d never calls input(), so sentence is undefined and it also loops over the wrong range, so it fails."
-      ]
+      "steps": []
     }
   }
 }

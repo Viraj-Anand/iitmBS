@@ -255,18 +255,10 @@
     },
     "cs2008-2023-t2-quiz1-na-q191": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "c"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "Splitting a dataset into a train set and a test set does not by itself improve the model's performance on unseen data. Its purpose is to estimate how well the model will generalise to unseen data, so Statement 1 is false.",
-        "The test set must be kept aside and must not be used for training, tuning or any decisions made during learning. Otherwise it stops being an unbiased estimate of performance on unseen data, so Statement 2 is true.",
-        "Statement 1 is false and Statement 2 is true, which matches the option saying exactly that. The options claiming Statement 1 is true, that both are true, or that both are false are therefore wrong."
-      ]
+      "steps": []
     },
     "cs2008-2023-t2-quiz1-na-q186": {
       "model": "claude-reverified",
@@ -284,18 +276,10 @@
     },
     "cs2008-2023-t2-quiz1-na-q194": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b"
       ],
-      "optionIds": [
-        "a"
-      ],
-      "steps": [
-        "With warm_start=True, calling fit again on the same SGDRegressor does not reset the model. It starts from the coefficients (coef_ and intercept_) learned in the previous call, and it trains on whatever data is passed in.",
-        "Applying this to the code: the second call to model.fit(X_train_new, y_train_new) starts from the weights learned on [[0, 0], [1, 1]] and then runs SGD updates using the new points [[2, 2], [3, 3]] with targets [2, 3]. No error is raised, and the old weights are not discarded.",
-        "Option d describes warm_start=False (the default), where the weights are reset. Option c is wrong because sklearn does not raise an error for a second fit. Option b is wrong because the previous weights are kept as the starting point. Option a keeps the idea of continuing from the previous weights but wrongly says the new data is ignored, which is false. So the correct behaviour is not exactly stated, and a is the closest option."
-      ]
+      "steps": []
     }
   }
 }

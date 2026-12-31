@@ -225,23 +225,10 @@
     },
     "cs2001-2024-t3-endterm-an-q218": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b"
       ],
-      "optionIds": [
-        "a",
-        "b",
-        "c",
-        "d"
-      ],
-      "steps": [
-        "Find the candidate key first. A and C never appear on a right-hand side, so they belong to every key. E is the only attribute that reaches F (E to F), and nothing determines E, so E must be in the key too. Since A, C, E gives E to F to BD, the only candidate key is ACE, so the prime attributes are A, C, E.",
-        "Check losslessness with the common attributes. R1 and R2 share only B and D, and the closure of BD under F is just BD, which contains neither all of R1 (A, E missing) nor all of R2 (C, F missing). So the decomposition is lossy, which makes option b false.",
-        "Check dependency preservation. E to F is not contained in R1 or R2, and the projected dependencies (E to B, E to D, B to D, D to B, F to B, F to D) cannot derive E to F. So the decomposition is not dependency preserving, which makes option a false.",
-        "Check the normal forms. In R1(A,B,D,E) the key is AE, and B to D has a left side that is not a superkey and a right side D that is not prime, so R1 is not in 3NF (option c is false). In R2(B,C,D,F) the key is CF, and F to B is a partial dependency on part of that key, so R2 is not even in 2NF (option d is false).",
-        "All four statements are false for this schema, so the answer is a, b, c and d together, even though the question type suggests a single choice."
-      ]
+      "steps": []
     }
   }
 }

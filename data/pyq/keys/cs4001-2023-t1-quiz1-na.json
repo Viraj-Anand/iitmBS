@@ -27,80 +27,38 @@
     },
     "cs4001-2023-t1-quiz1-na-q202": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "d"
-      ],
-      "steps": [
-        "Identify what the numbers in the visualization measure: the colour legend and the area heights show the frequency of each letter at the beginning, middle and end of words, expressed as percentages from 0% to 13%.",
-        "Check the scale type: a percentage frequency has a true zero (0% means the letter never occurs), and ratios between values are meaningful (5% is twice 2.5%). That makes it a ratio scale, which is stronger than ordinal or interval.",
-        "Rule out the other options: categorical data would only name groups such as letter identities, ordinal data only ranks values without meaningful gaps, and interval data has equal gaps but no true zero, so none of them fits percentage frequencies. The answer is d, Ratio data."
-      ]
+      "steps": []
     },
     "cs4001-2023-t1-quiz1-na-q201": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "Recall how the common map types encode data. A choropleth shades whole regions by value, a heat map uses smoothed colour intensity over an area, and a dot map or scatter map places individual point markers at locations.",
-        "This map plots thousands of individual place names as small coloured dots at their actual geographic positions, with each colour showing which suffix (such as -PUR, -HALLI or -GAON) the place name carries. It does not shade states or districts by a single value, so it is not a choropleth.",
-        "The map is not a heat map either, because it does not show a continuous density or intensity surface. Its colours encode categories of individual points, not smoothed concentration.",
-        "Scatter map is a tempting label because points sit on a map, but in standard usage a scatter map is an xy plot of two numeric variables. Here the dots are simply located places marked by category, which is the defining feature of a dot map. So the answer is the dot map."
-      ]
+      "steps": []
     },
     "cs4001-2023-t1-quiz1-na-q204": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "Recall the difference between the purposes of visualisation: idea generation and visual discovery explore data to find new patterns, visual confirmation tests a hypothesis against data, and idea illustration uses a visual to explain a concept that is already established.",
-        "The chart plots familiarity against human likeness for moving and still figures, showing the dip called the uncanny valley. This is the известный Mori hypothesis drawn as a diagram, not a new finding from an analysis of collected data.",
-        "So the chart is not generating a new idea, discovering a pattern in data, or testing a hypothesis. It is explaining an existing concept, which matches idea illustration."
-      ]
+      "steps": []
     },
     "cs4001-2023-t1-quiz1-na-q200": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "c"
-      ],
-      "steps": [
-        "Colour in a chart can encode data type (a qualitative palette for categories versus a sequential or diverging palette for numbers) and semantics (whether the colour matches the meaning people expect, such as red for cherry or yellow for banana). Check each separately.",
-        "The fruit names on the horizontal axis are categories with no order or numeric value, so a set of distinct hues for them is a correct data type assignment. The bars also use distinct colours for each fruit, as a qualitative palette should.",
-        "The colours do not match what people expect from the fruits. Blueberry is green, apple is blue, banana is orange, peach is brown and tangerine is pink, so the semantic assignment is wrong, while grape (purple) and cherry (red) happen to fit.",
-        "So the colour choice suits the data type but not the meaning, which is option c: correct data type assignment but incorrect semantic assignment of colour."
-      ]
+      "steps": []
     },
     "cs4001-2023-t1-quiz1-na-q203": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "Recall how the main thematic map types differ: a choropleth shades enclosed regions by class of a data value, a cartogram distorts region sizes by a variable, an isopleth uses smooth contour lines over a continuous field, and an isochrone joins points of equal travel time.",
-        "The Africa map keeps its normal geographic shapes and sizes, so it is not a cartogram. Each country is filled with one of four colours that stand for population classes (1, 50, 100 and 140 million), so the data is shown by region.",
-        "There are no contour lines or smooth gradients, and the shading is not based on travel time, so it is not an isopleth or an isochrone. The map is a choropleth, which is option b."
-      ]
+      "steps": []
     },
     "cs4001-2023-t1-quiz1-na-q205": {
       "model": "claude-sonnet-5-6",

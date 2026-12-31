@@ -215,32 +215,16 @@
     },
     "cs3004-2022-t3-endterm-fn-q70": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "c",
-        "d"
-      ],
       "optionIds": [
         "c",
         "d"
       ],
-      "steps": [
-        "Dropout as in Srivastava et al. treats p as the probability of keeping a unit, so with p = 0.75 each neuron is kept with probability 0.75 and dropped with probability 0.25 in each training iteration.",
-        "Under this convention, option c is correct: about 25% of neurons are dropped at each iteration. Option b is wrong because it swaps the two numbers, since 75% is the keep rate, not the drop rate.",
-        "Option a is wrong because dropout removes neurons, not weights, and only during training. At inference all neurons are active, and the outgoing weights are scaled by p, so option d (multiplication by p) is correct and option e (multiplication by 1 - p) is wrong.",
-        "Option f is wrong because dropout is routinely combined with other regularizers such as L2 weight decay, and it is compatible with SGD training. The correct statements are c and d."
-      ]
+      "steps": []
     },
     "cs3004-2022-t3-endterm-fn-q80": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "259648",
       "value": "259648",
-      "steps": [
-        "A convolutional layer has one 3D filter per output channel, and each filter has (kernel height × kernel width × input depth) weights plus one bias. The number of output channels is 64, so the total is 64 × (13 × 13 × input depth + 1).",
-        "The input is written as 250 × 250 × 3 × 8, so the depth seen by each kernel is 3 × 8 = 24 channels. Each filter therefore has 13 × 13 × 24 = 4056 weights.",
-        "Adding the bias gives 4057 parameters per filter, and multiplying by the 64 filters gives 64 × 4057 = 259648 parameters in total."
-      ]
+      "steps": []
     }
   }
 }

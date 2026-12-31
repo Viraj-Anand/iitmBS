@@ -137,7 +137,7 @@
       ]
     },
     "cs2007-2023-t3-endterm-fn-q170": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-reverified",
       "override": true,
       "officialKey": [
         "c",
@@ -149,10 +149,10 @@
         "e"
       ],
       "steps": [
-        "Recall the bias-variance picture: overfitting means low bias and high variance, while underfitting means high bias and low variance. Weak learners are simple models that tend to have high bias, so they underfit rather than overfit.",
-        "Option a is wrong because overfitting models have low bias and high variance, not high bias and low variance. Option b is wrong because underfitting models have high bias and low variance, the reverse of what it says. Option c is wrong because weak learners tend to underfit (high bias), not overfit.",
-        "Option d is correct: bagging averages estimators to reduce variance, so if all the estimators perform almost the same (they are highly correlated), combining them adds little or no benefit. Option e is correct: the trees in a random forest are built independently on bootstrap samples, so they can be trained in parallel, which speeds up training.",
-        "So the correct statements are d and e."
+        "Overfitting means low bias and high variance; underfitting means high bias and low variance, so a and b are wrong.",
+        "Weak learners underfit, they do not overfit, so c is wrong; random forest uses deep trees.",
+        "If the estimators perform almost identically, averaging them gives little gain, so d is true.",
+        "Random forest trees are independent and can be trained in parallel, so e is true. Answer: d, e."
       ]
     }
   }

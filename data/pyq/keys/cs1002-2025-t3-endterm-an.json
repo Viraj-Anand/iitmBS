@@ -189,15 +189,13 @@
       ]
     },
     "cs1002-2025-t3-endterm-an-q11": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "-3",
+      "model": "claude-reverified",
       "value": "-3",
       "steps": [
-        "The function returns the value of the left half minus the value of the right half, where each half is computed recursively. Note that the right half is L[mid+1:], so the middle element is skipped.",
-        "For nums = [1,2,3,4,5], mid = 2. The left half is [1,2] and the right half is L[3:] = [4,5], because the element 3 at index 2 is dropped.",
-        "split_sum([1,2]): mid = 1, left = split_sum([1]) = 1, right = split_sum([]) = 0, so the result is 1 - 0 = 1. split_sum([4,5]): mid = 1, left = split_sum([4]) = 4, right = split_sum([]) = 0, so the result is 4.",
-        "The top-level call returns 1 - 4 = -3, so the program prints -3."
+        "split_sum([1,2,3,4,5]): mid=2, left=split_sum([1,2]), right=split_sum([4,5]) because index 2 is skipped.",
+        "split_sum([1,2]): mid=1, left=1, right=split_sum([])=0, giving 1.",
+        "split_sum([4,5]): left=4, right=0, giving 4.",
+        "Result: 1 - 4 = -3."
       ]
     }
   }

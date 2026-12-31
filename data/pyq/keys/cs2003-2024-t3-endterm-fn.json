@@ -341,48 +341,24 @@
     },
     "cs2003-2024-t3-endterm-fn-q205": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b"
       ],
-      "optionIds": [
-        "d"
-      ],
-      "steps": [
-        "Flask matches a URL against its route patterns using the path only, so the part after the question mark (the query string) is not used to pick the route.",
-        "The only route is \"/<genre>\", which needs a non-empty path segment after the slash. The requested URL http://127.0.0.1:5000?genre=action has the path \"/\" with the query string genre=action, so no route matches and Flask shows a 404 Not Found page.",
-        "The list [\"Spider man1\", \"Batman\"] would only appear for http://127.0.0.1:5000/action, which is a different URL. Option a, [5, 3], and option c, [\"Sam Raimi\", \"Matt Reeves\"], are not returned by doSomething at all, since it returns movie names. So none of the listed outputs is shown, and the answer is the last option."
-      ]
+      "steps": []
     },
     "cs2003-2024-t3-endterm-fn-q204": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "c"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "The route \"/<genre>\" captures whatever follows the slash in the URL, and doSomething(g) returns the list of movie names whose first field (the genre) equals g.",
-        "For /thriller, the genre is \"thriller\", and the only movie with that genre is Joker (its record is [\"thriller\", 4, \"Todd Philips\"]), so the page shows [Joker]. The /action URL would show Spider man1 and Batman, and /comedy would show only Ted, so both are wrong.",
-        "The URL with ?genre=thriller puts the value in a query string, not in the path, so it does not match \"/<genre>\" and gives a 404 at the root path. Therefore only http://127.0.0.1:5000/thriller displays [Joker]."
-      ]
+      "steps": []
     },
     "cs2003-2024-t3-endterm-fn-q208": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b"
       ],
-      "optionIds": [
-        "c"
-      ],
-      "steps": [
-        "Look at the order of operations inside the post method: the code loops through items and checks whether an item with the same name already exists, and only after that does it read the JSON body and access data['price'].",
-        "When the name already exists, item_exists becomes True and the method returns immediately with make_response(jsonify({'message': 'Item already exists'}), 400). The line data['price'] is never reached, so the missing price field causes no error.",
-        "So the server returns a 400 status code with the message \"Item already exists\". Option c is correct. Option a is wrong because the item is not added and no 201 is returned, option b is wrong because no KeyError is raised, and option d is wrong because the code never returns a 404 for a POST."
-      ]
+      "steps": []
     }
   }
 }

@@ -387,19 +387,10 @@
     },
     "se2002-2025-t2-endterm-fn-q362": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "c"
       ],
-      "optionIds": [
-        "a"
-      ],
-      "steps": [
-        "To find unique values in one column with low memory use, pick the method that works directly on the Series and returns only the distinct values, without building a copy of the data or a Python-level collection of all 50,000 entries.",
-        "Option a, df['treatment'].unique().tolist(), uses a hash-based lookup on the column and returns just the distinct treatment values as an array, which is then converted to a short Python list. It creates no intermediate DataFrame.",
-        "Option b, list(set(df['treatment'])), iterates over all 50,000 values in plain Python and builds a set of Python objects, which is slower and uses more memory. Option c makes a full de-duplicated copy of the Series, and option d builds a groupby object with per-group counts, which adds overhead that is not needed just to list unique values.",
-        "So the most memory-efficient choice is option a: df['treatment'].unique().tolist()."
-      ]
+      "steps": []
     }
   }
 }

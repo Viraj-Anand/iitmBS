@@ -266,41 +266,25 @@
       ]
     },
     "cs3003-2026-t1-endterm-fn-q6": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "model": "claude-reverified",
+      "optionIds": [
         "c",
         "d"
       ],
-      "optionIds": [
-        "c",
-        "d",
-        "g"
-      ],
       "steps": [
-        "An algorithm that is guaranteed to return an optimal path here must not depend on the heuristic being admissible or consistent, since its properties are unknown. Uninformed methods that track the true cost of paths, or a method designed to be optimal for any heuristic on a finite graph, qualify.",
-        "Depth First Search and Breadth First Search are ruled out. DFS can return a long, costly path first, and BFS only finds shortest paths when every edge costs the same, which is not the case with general edge costs.",
-        "A* and WA* for any w rely on the heuristic being admissible (for A*, and for WA* with w = 1) to guarantee optimality. Since the heuristic's properties are unknown, they cannot be trusted for optimality, and WA* with w > 1 is not optimal in general.",
-        "Dijkstra's algorithm and Branch and Bound Search both work with the true path costs and need no heuristic. With non-negative edge costs on a finite graph they always return the optimal path, so options c and d are correct.",
-        "Sparse Memory Graph Search is designed to find the optimal path on a finite state space with arbitrary edge costs, without needing the heuristic to have any special property, so option g is also correct. The answer is c, d and g."
+        "BFS is optimal only for unit costs, so it fails here.",
+        "Dijkstra works for non-negative costs and branch and bound over a finite space is optimal.",
+        "DFS is not optimal; A*, WA* and SMGS rely on heuristic properties that are unknown.",
+        "Answer: c, d."
       ]
     },
     "cs3003-2026-t1-endterm-fn-q20": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "b"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "Two orderings of actions give different outcomes only when they conflict on the same proposition, meaning one action adds a proposition that the other deletes. Since both orderings are feasible, the preconditions are already met, so the only thing that can change the final state is the order of add and delete effects on the same proposition.",
-        "Option b: if P is in add-effects(a) and in del-effects(b), then 'a then b' adds P and then deletes it, so P is absent at the end. 'b then a' deletes P and then adds it, so P is present. The two outcomes differ, so this condition works.",
-        "Option a: P is a precondition of a and Q is a delete effect of b. If P and Q are different propositions, nothing links the two actions' effects, so both orderings reach the same state. The condition does not create a difference, so it is not selected.",
-        "Since option b alone produces different outcomes and option a does not, the answer is option b only, and 'none of these' is wrong."
-      ]
+      "steps": []
     },
     "cs3003-2026-t1-endterm-fn-q2": {
       "model": "claude-sonnet-5-6",

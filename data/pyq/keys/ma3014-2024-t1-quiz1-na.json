@@ -91,33 +91,21 @@
     },
     "ma3014-2024-t1-quiz1-na-q109": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "The image is a reference sheet of standard PDFs and PMFs (Binomial, Geometric, Uniform, Poisson, Normal, Gamma, Beta, Cauchy, chi-square, t). It is provided so the student can look up formulas while working other problems.",
-        "The sheet itself contains no computation or scored question. So the choice is about its status: whether it is only a reference to consult or something that gets evaluated.",
-        "Option a only says the useful data is mentioned above. That is true of the sheet's contents but does not say how it is used in the exam.",
-        "Option b says the attachment is just for reference and not for evaluation. This matches what the sheet is: formulas to consult, with no marks attached to it, so b is the correct option."
-      ]
+      "steps": []
     },
     "ma3014-2024-t1-quiz1-na-q112": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "c"
-      ],
+      "model": "claude-reverified",
       "optionIds": [
         "c"
       ],
       "steps": [
-        "Accept-Reject works for any target density that can be bounded by a constant times an easy proposal density, so check whether that is possible for Beta(2, 0.5), whose density is proportional to x(1-x)^(-1/2) on (0,1).",
-        "Take the proposal Beta(1, 0.5), whose density is proportional to (1-x)^(-1/2) and which is easy to sample by inverting its CDF. The ratio of the target to the proposal is proportional to x, which is at most 1 on (0,1), so the Accept-Reject bound holds and the method works.",
-        "Box-Muller only produces standard normal variates from pairs of uniforms, so it does not directly generate Beta variates. Plain ratio of uniforms is also unreliable here because the Beta(2, 0.5) density is unbounded at 1, so its acceptance region is unbounded and the standard bounding-box version fails. So the answer is Accept-Reject, option c."
+        "Beta(2, 0.5) has density proportional to x(1-x)^(-0.5), which is unbounded near x = 1.",
+        "Ratio of uniforms needs a bounded density, so it does not work directly.",
+        "Box-Muller only generates normal variables.",
+        "Accept-reject with a suitable proposal works. Answer: accept-reject."
       ]
     }
   }

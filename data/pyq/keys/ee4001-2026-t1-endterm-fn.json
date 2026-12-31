@@ -92,174 +92,80 @@
     },
     "ee4001-2026-t1-endterm-fn-q7": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "In a flattened AR scheme, every codebook layer of every frame is emitted as its own token, so the total sequence length is the number of frames multiplied by the number of RVQ layers.",
-        "At 50 Hz, a 5-second clip has 5 x 50 = 250 frames.",
-        "Each frame carries 4 RVQ tokens (one per codebook), so the sequence is 250 x 4 = 1000 tokens. The option 250 counts only frames and ignores the 4 layers, while 5000 wrongly multiplies by an extra factor.",
-        "The correct answer is 1000 tokens, option (b)."
-      ]
+      "steps": []
     },
     "ee4001-2026-t1-endterm-fn-q4": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "c"
-      ],
-      "steps": [
-        "The key idea is where each model gets its prediction targets. Wav2Vec 2.0 quantizes its own latent speech features online during training, using a Gumbel-softmax product quantizer, while HuBERT builds its targets offline by clustering acoustic features.",
-        "Tempting wrong options: HuBERT does not use labeled phonemes, since its targets are unsupervised cluster IDs. Online quantization is the Wav2Vec 2.0 approach, not HuBERT's, so option (b) reverses the difference. Option (d) is also wrong because HuBERT, like Wav2Vec 2.0, applies masking to the input and predicts the masked frames.",
-        "HuBERT's targets come from offline k-means clustering, first on MFCC features and later on hidden representations of an earlier model iteration. So the answer is option (c), which uses offline clustering such as k-means."
-      ]
+      "steps": []
     },
     "ee4001-2026-t1-endterm-fn-q5": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "Speech tokenizers such as HuBERT-based units first assign each short frame of audio to a cluster ID, so one sound can be spread across many consecutive frames.",
-        "Deduplication merges consecutive frames that share the same cluster ID into a single token, which removes these repeated runs. It does not clean the audio, change the vocabulary size, or create the discrete IDs, since clustering already does that.",
-        "The correct option is (b): deduplication accounts for a speech unit such as a vowel lasting several frames (roughly 70 to 100 ms) and mapping to the same cluster ID across them."
-      ]
+      "steps": []
     },
     "ee4001-2026-t1-endterm-fn-q9": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "In CELP (Code Excited Linear Prediction), the speech is modelled as a linear prediction filter driven by an excitation signal, and the encoder searches a stored table of candidate excitation vectors to find the one that best reconstructs the prediction residual.",
-        "The codebook index is simply the position of that chosen vector in the stored table, so it identifies which excitation signal was selected. It does not describe the vocal tract shape (that is carried by the LPC coefficients), the speaker's loudness, or the phoneme duration.",
-        "Therefore the codebook index represents the index of a pre-defined excitation signal that best matches the residual, which is option (b)."
-      ]
+      "steps": []
     },
     "ee4001-2026-t1-endterm-fn-q3": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "The number of samples in a frame is the sampling rate multiplied by the frame duration in seconds.",
-        "A 10-millisecond frame lasts 0.01 seconds, since 1 millisecond is 0.001 seconds.",
-        "At 16,000 samples per second, a 0.01-second frame holds 16000 x 0.01 = 160 samples. None of the listed options is a number, so the value 160 does not appear among the choices; the closest option is the skip option, which does not answer the question."
-      ]
+      "steps": []
     },
     "ee4001-2026-t1-endterm-fn-q14": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "c"
-      ],
-      "steps": [
-        "Pure text (a transcript) keeps the words that were said, but it drops the acoustic signal: pitch, rhythm, loudness, voice quality and other cues carried by the sound itself.",
-        "The literal words spoken are kept in the transcript, and the grammatical structure and the language are still visible in the written words. So options (a), (b) and (d) are not the main losses.",
-        "What the text cannot carry is who is speaking (speaker identity) and how they feel (emotion), since both live in the voice characteristics and prosody. So the answer is the question's option (c), speaker identity and emotion."
-      ]
+      "steps": []
     },
     "ee4001-2026-t1-endterm-fn-q12": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "c"
-      ],
-      "steps": [
-        "A prediction task is trivial when the answer is already largely contained in the input. So think about how similar a speech frame is to the frame that comes just before it.",
-        "Speech is quasi-stationary over short intervals, so frames only about 10 ms apart share almost the same spectral envelope and energy. The current frame therefore already gives most of the information needed to predict the next one.",
-        "The correct choice is (c): closely occurring frames 10 ms apart are highly correlated, so copying or extrapolating the previous frame predicts the next one well. The other options are wrong: speech is structured rather than random, the sample rate is not the reason, and next-token prediction is used for audio as well as text."
-      ]
+      "steps": []
     },
     "ee4001-2026-t1-endterm-fn-q8": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "d"
-      ],
-      "steps": [
-        "The loop starts with text and ends with text, so the right measure must compare the recovered text with the original text. Measures that compare audio or spectrograms, or that score fluency alone, do not directly test whether the words survived the round trip.",
-        "SNR of the reconstructed audio measures how much noise is in the waveform. It says nothing about whether the transcribed words match the original, so it is wrong here.",
-        "Cosine similarity between mel-spectrograms compares acoustic features of the audio. Two audio clips can look similar on this measure while the transcribed words are wrong, so it does not measure text accuracy.",
-        "Perplexity of the reconstructed text under a language model measures how predictable the text is. Fluent but wrong text can still have low perplexity, so it does not measure accuracy against the original.",
-        "Word Error Rate compares the original and reconstructed text word by word, counting substitutions, deletions and insertions divided by the number of reference words. It is the standard measure of text reconstruction accuracy in a TTS-then-ASR loop, so the answer is Word Error Rate (option d)."
-      ]
+      "steps": []
     },
     "ee4001-2026-t1-endterm-fn-q15": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "SUPERB (Speech processing Universal PERformance Benchmark) checks how well one pretrained speech representation model transfers to many different speech tasks, using only small task-specific heads on top of frozen features.",
-        "Its tasks cover content, speaker, paralinguistic and semantic areas, such as phoneme recognition, speaker identification, emotion recognition and intent classification, so it is not limited to automatic speech recognition as option (a) claims.",
-        "Option (c), the physical hardware used for training, and option (d), text-only LLM performance, are not what SUPERB measures.",
-        "The correct answer is option (b): self-supervised models evaluated across multiple speech tasks."
-      ]
+      "steps": []
     },
     "ee4001-2026-t1-endterm-fn-q10": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "Residual VQ (RVQ) quantises in stages: each stage quantises the error left by the previous stage, so the number of codebook entries grows additively with the number of stages, while the number of distinct reconstruction vectors grows multiplicatively.",
-        "Plain VQ with a single codebook needs one entry per reconstruction vector, so reaching the same precision as a multi-stage RVQ in high dimensions requires a codebook that is exponentially larger. This is the mathematical advantage of RVQ, and it matches option (b) in its intended sense, namely that RVQ gets the precision with far fewer stored entries than VQ needs.",
-        "Option (a) is wrong because RVQ still has to search for the closest centroid at every stage. Option (c) is wrong because quantisation is lossy, so the reconstruction is generally not identical to the original. Option (d) is unrelated to vector quantisation, since activation functions have nothing to do with the RVQ advantage.",
-        "The answer is option (b). Its wording is garbled, with the entry counts reversed as written, so the intended comparison is that VQ needs a very large codebook while RVQ needs only about K times N entries."
-      ]
+      "steps": []
     },
     "ee4001-2026-t1-endterm-fn-q11": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "The key idea is which task depends on who is speaking rather than on what is said. Speaker verification must decide whether a voice matches a claimed identity, so it relies on voice characteristics such as timbre and pitch.",
-        "ASR, TTS and MT are built to be speaker-independent or to work on text. ASR is trained on many speakers so that the same sentence is still recognised, TTS produces speech rather than analysing a speaker, and MT works only on text.",
-        "Two speakers with identical accents and the same sentence remove the accent and content cues, so the only remaining difference is the speaker's voice. That is exactly what speaker verification has to separate, so it is the system most likely to fail, which is the Speaker Verification option of the original question.",
-        "None of the options listed on this page is actually Speaker Verification. They are answer-status statements, so the best choice shown is b, and it does not match the correct answer by content."
-      ]
+      "steps": []
     }
   }
 }

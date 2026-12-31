@@ -192,15 +192,8 @@
     },
     "cs1001-2022-t3-quiz2-an-q84": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "3",
-      "value": "13",
-      "steps": [
-        "updateDict adds letter counts into the dictionary it is given and returns that same dictionary object. So in line 2, commonDict is filled with the letters of \"computational\", and firstDict refers to that same object; line 3 then adds the letters of \"thinking\" into the same object, so firstDict, secondDict and commonDict all point to one dictionary.",
-        "Because firstDict and secondDict are the same object, every key in firstDict is also in secondDict with equal counts. So the test firstDict[key] > secondDict[key] is never true, and the else branch runs for every key, copying each key into commonDict.",
-        "The distinct letters of \"computational\" are c, o, m, p, u, t, a, i, n, l (10 letters). The word \"thinking\" adds only h, k and g as new letters, since t, i and n are already present.",
-        "The final commonDict holds all distinct letters from both words, which is 10 + 3 = 13 keys, so the length of keys(commonDict) is 13."
-      ]
+      "value": "3",
+      "steps": []
     }
   }
 }

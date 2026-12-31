@@ -235,7 +235,7 @@
       ]
     },
     "da5007-2023-t3-endterm-an-q151": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-reverified",
       "override": true,
       "officialKey": [
         "a"
@@ -244,85 +244,52 @@
         "b"
       ],
       "steps": [
-        "Recall the two properties used to classify these methods: bootstrapping means updating an estimate using other current estimates, and a backup is full when it averages over all possible next states (using a model), or sample when it uses one sampled transition.",
-        "Dynamic programming bootstraps and uses full backups, since it sweeps over all successor states using the known model. Monte Carlo does not bootstrap, because it waits for the complete return, and it uses sample backups, since it follows one sampled episode.",
-        "Temporal-difference learning bootstraps, because it updates from the current estimate of the next state, and it uses sample backups, since it uses one sampled transition. The tempting options fail because they give DP as sampling, MC as bootstrapping, or TD as full backups.",
-        "So the matching is DP: bootstraps, full backups; MC: does not bootstrap, sample backups; TD: bootstraps, sample backups, which is option b."
+        "DP bootstraps and uses full backups over all successors.",
+        "MC does not bootstrap and uses sample backups.",
+        "TD bootstraps and uses sample backups. Answer: b."
       ]
     },
     "da5007-2023-t3-endterm-an-q150": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-reverified",
       "override": true,
       "officialKey": [
         "b"
       ],
       "optionIds": [
-        "b"
+        "a"
       ],
       "steps": [
-        "Exploration in RL means trying actions that are not currently known to be best, so the agent can discover better options. The question is whether the stated reason actually explains why this is needed.",
-        "The assertion is true: exploration is important, because an agent that only exploits its current best estimate may never find better actions.",
-        "The reason is also true: when rewards are stochastic, an action that gave a high reward once may give a lower reward next time, so one sample cannot be trusted. This is a fact about noise in rewards.",
-        "But this noise is not the core reason for exploring. Exploration is needed even with deterministic rewards, because untried actions may be better. So the reason is true but does not correctly explain the assertion, which makes option b correct."
+        "Assertion: exploration is important for RL agents. True.",
+        "Reason: with stochastic rewards, an action that paid well once may pay less next time, so a single sample is unreliable. True.",
+        "That is exactly why the agent must keep trying actions to estimate their true values, so the reason explains the assertion. Answer: a. Reasoned only, no code run."
       ]
     },
     "da5007-2023-t3-endterm-an-q170": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "c",
         "e"
       ],
-      "optionIds": [
-        "a",
-        "d",
-        "e"
-      ],
-      "steps": [
-        "A3C (Asynchronous Advantage Actor-Critic) runs several worker learners at the same time, each in its own copy of the environment, and they update a shared global network asynchronously. So the statements to check are about parallelism, the size of each worker's gradient update, and the kind of TD error used.",
-        "Option a is correct because A3C uses parallel processing across workers. Option b is wrong because the workers run asynchronously in parallel, not sequentially.",
-        "Option c is wrong because nothing in A3C forces each learner to make only small gradient updates. Option d is correct because each learner's update can be small or large, depending on the size of its advantage and its rollout.",
-        "Option e is correct because A3C estimates the advantage using n-step TD errors (n-step returns minus the value estimate) to update the policy parameters. Option f is therefore wrong, since at least one of the other options holds."
-      ]
+      "steps": []
     },
     "da5007-2023-t3-endterm-an-q172": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "c",
         "d"
       ],
-      "optionIds": [
-        "a",
-        "c"
-      ],
-      "steps": [
-        "Generalized policy iteration (GPI) is the general idea of interleaving policy evaluation (moving the value estimate toward the current policy's value) and policy improvement (making the policy greedy with respect to that value), with the two processes allowed to be partial or asynchronous.",
-        "Policy iteration fully evaluates the policy before each improvement step, so it is a GPI. Value iteration performs only one sweep of evaluation before each greedy improvement, which is a truncated form of the same interleaving, so it is also a GPI and the claim that it is not is false. Asynchronous DP updates states in any order while still alternating evaluation and improvement, so it is also a GPI.",
-        "The guarantee in option d does not hold in general: a GPI scheme only ensures convergence to an optimal policy when the evaluation and improvement processes are arranged so that they converge (for example, improvements keep working against a value estimate that is driven to the right fixed point). Being a GPI alone does not guarantee optimality, so option d is false.",
-        "The correct statements are a (asynchronous DP is a type of GPI) and c (policy iteration is a type of GPI). Option b is false because value iteration is a GPI, and option d is false because being a GPI does not by itself guarantee convergence to an optimal policy."
-      ]
+      "steps": []
     },
     "da5007-2023-t3-endterm-an-q175": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "b",
         "c"
       ],
-      "optionIds": [
-        "a",
-        "c"
-      ],
-      "steps": [
-        "Recall the options framework: a Markov option has a policy that depends only on the current state, while a semi-Markov option's policy may depend on the history of states and actions since the option began. So the Markov options are the special case with the restricted policy, and the semi-Markov class is the more general one.",
-        "Option a is correct, since the policy of a Markov option is a function of the current state only. Option c is correct, since a semi-Markov option's policy can use everything that happened since the option was initiated.",
-        "Option b is misleading. It describes only the restricted Markov case, while the defining feature of a semi-Markov option is that its policy is allowed to depend on history, so it is not the right characterisation.",
-        "Option d is reversed. Every Markov option is a semi-Markov option, not the other way round, so a semi-Markov option is not always a Markov option. The correct answers are a and c."
-      ]
+      "steps": []
     },
     "da5007-2023-t3-endterm-an-q149": {
       "model": "claude-sonnet-5-6",

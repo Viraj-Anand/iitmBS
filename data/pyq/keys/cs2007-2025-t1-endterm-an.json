@@ -181,20 +181,11 @@
     },
     "cs2007-2025-t1-endterm-an-q162": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b",
         "e"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "The perceptron starts at w = [0 0] and updates w by adding y·x whenever a point is misclassified, meaning y·(w·x) ≤ 0 (a score of zero counts as a mistake). Cycle through the points in order and check each one.",
-        "Point 1 (x = [1 1], y = +1) gives w·x = 0, a mistake, so w becomes [1 1]. Point 2 (x = [1 −1], y = −1) then gives w·x = 0, a mistake, so w becomes [0 2]. Point 3 (x = [−1 0], y = −1) gives w·x = 0, a mistake, so w becomes [1 2].",
-        "With w = [1 2], one full pass is now correct: point 1 scores 3 (+1 correct), point 2 scores −1 (−1 correct), point 3 scores −1 (−1 correct). So the algorithm converges with w = [1 2]ᵀ, which makes option b true and options a, c and d false.",
-        "For the new point [2 −1], w·x = 2 − 2 = 0, so the point lies on the decision boundary and the model's label is not determined. Therefore neither option e nor option f is true, and the only correct statement is option b."
-      ]
+      "steps": []
     }
   }
 }

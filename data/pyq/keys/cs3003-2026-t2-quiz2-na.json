@@ -123,7 +123,7 @@
       ]
     },
     "cs3003-2026-t2-quiz2-na-q14": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-reverified",
       "override": true,
       "officialKey": [
         "a"
@@ -132,9 +132,9 @@
         "b"
       ],
       "steps": [
-        "Sussman Anomaly is a blocks-world problem built to show that a planner which works on one goal at a time, and finishes it before starting the next, can get stuck.",
-        "Goal Stack Planning pushes goals onto a stack and works through them in a fixed sequence, so it does not interleave the subgoals. In the Sussman Anomaly, achieving one goal first (for example, stacking C on A) then undoing it to achieve the other leads to a plan that is not consistent with the other goal.",
-        "So the Goal Stack Planning algorithm, as presented in the lecture, cannot solve the Sussman Anomaly without interleaving subgoals. The answer is No, not Yes."
+        "Plain goal stack planning handles subgoals one at a time and undoes earlier ones.",
+        "On the Sussman anomaly it fails to find an optimal or even correct plan without interleaving.",
+        "Answer: no."
       ]
     }
   }

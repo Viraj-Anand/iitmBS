@@ -175,35 +175,21 @@
     },
     "ms2002-2023-t1-quiz2-na-q210": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "e"
-      ],
-      "steps": [
-        "Latent demand is demand that exists in the market but cannot be served, because it lies beyond a capacity or availability limit on the demand-response curve.",
-        "Options a and b are price changes around the optimal price, and option d is a quantity cut below the optimal quantity. None of these describes demand that exists but goes unserved.",
-        "Option c is a price ceiling issue, not a quantity area on the curve, so it does not give latent demand.",
-        "Option e is the area on the curve where quantity is pushed beyond the identified maximum quantity. That area is the latent demand that cannot be met."
-      ]
+      "steps": []
     },
     "ms2002-2023-t1-quiz2-na-q211": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "model": "claude-reverified",
+      "optionIds": [
         "c",
         "d"
       ],
-      "optionIds": [
-        "c"
-      ],
       "steps": [
-        "The dual of a maximisation primal with less-than-or-equal constraints has one dual variable per primal constraint and one dual constraint per primal decision variable. So the number of dual variables equals the number of primal constraints, and the number of dual constraints equals the number of primal variables.",
-        "Here the primal has two constraints, so the dual has two decision variables, one for each constraint, and three dual constraints, one for each of the three primal variables. That makes the statement that the dual has two decision variables correct, and the statement that it has three decision variables (the option with three) wrong.",
-        "Complementary slackness says that a constraint with slack (LHS < RHS) must have a zero dual value. So the dual variable for the first constraint is zero, but nothing forces the dual variable for the binding second constraint to be zero or non-zero. It can be zero in a degenerate case, so neither the claim that it is zero nor the claim that it is non-zero is always correct.",
-        "Only the statement that there are two decision variables in the dual formulation is correct."
+        "The dual has one variable per primal constraint, so two variables, not three.",
+        "By complementary slackness a non-binding constraint has dual value zero.",
+        "The binding second constraint can have a non-zero dual value, so the zero option is wrong."
       ]
     }
   }

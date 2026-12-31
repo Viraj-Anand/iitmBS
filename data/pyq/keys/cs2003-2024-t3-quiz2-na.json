@@ -170,38 +170,19 @@
     },
     "cs2003-2024-t3-quiz2-na-q62": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "d"
-      ],
       "optionIds": [
         "d"
       ],
-      "steps": [
-        "The two terms here are redundancy and replication. Redundancy means keeping extra copies of data mainly for fault tolerance, while replication means copying data across servers, which is what spreads read load and improves performance.",
-        "Statement 1 is false because it gives redundancy the purpose of improving performance and reducing server load. Those are the benefits of replication, so the terms are swapped.",
-        "Statement 2 is false because it credits replication with ensuring data is not lost if a copy is destroyed. That protection comes from redundancy, which is the idea the statement is describing, so the term is again misattributed.",
-        "Both statements are false, so the correct option is d."
-      ]
+      "steps": []
     },
     "cs2003-2024-t3-quiz2-na-q55": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "b",
         "d"
       ],
-      "optionIds": [
-        "a",
-        "b",
-        "c"
-      ],
-      "steps": [
-        "The root route \"/\" builds a = [i for i in range(11)], which is 0 to 10, and joins them with \", \". The route \"/numbers/<int:n>\" builds range(n + 1), so the output for n is 0 up to n, and the int converter means any integer in the URL matches the route.",
-        "For the home page, the output is 0, 1, 2, ..., 10, so the statement showing this for http://127.0.0.1:5000/ is true. For /numbers/5, range(6) gives 0 to 5, so the statement showing 0, 1, 2, 3, 4, 5 is also true.",
-        "For /numbers/7, range(8) gives 0 to 7, so the statement showing 0, 1, 2, 3, 4, 5, 6, 7 is true. The statement saying Not Found is false, because the int converter matches 7 and the route returns a value rather than a 404 error. So options a, b and c are true, and d is false."
-      ]
+      "steps": []
     }
   }
 }

@@ -256,64 +256,30 @@
     },
     "cs3003-2025-t2-endterm-an-q99": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "f"
       ],
-      "optionIds": [
-        "e"
-      ],
-      "steps": [
-        "Recency ranks the conflict set by how recent the matched working memory elements are, so first list every rule whose full left-hand side matches the working memory.",
-        "Sorting the WMEs into the alpha nodes: 104 and 106 (both part = alternator) reach A8, 105 (source = wind) reaches A7, and 102 (type liquid) reaches A11. 107 is CD-nozzle, not nozzle, so it reaches no part = nozzle node, and 101 reaches A13 (type solid) only.",
-        "The only complete matches are: R2 Generator with the single WME 104, R2 Generator with the single WME 106, and R1 Windmill joining 105 and 104 on the shared item N48. The Liquid-Fuel-Rocket, Solid-Fuel-Rocket, Rocket, Turbine and Watermill rules each lack a required partner WME.",
-        "Under recency, the Generator token containing WME 106 is the most recent, because its newest element (106) is later than the newest element of the Windmill token (105). So the Generator rule fires with WME 106, which is the option (Generator, 106)."
-      ]
+      "steps": []
     },
     "cs3003-2025-t2-endterm-an-q87": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "366",
-      "value": "378",
-      "steps": [
-        "In a branch and bound tour search, a node's cost is a lower bound, and a complete tour is found at the node where all the edges needed for a tour have been fixed. The optimal tour is the one the algorithm discovers at that point, so its cost is the cost shown at that discovered node.",
-        "The node that completes a tour is e1, reached through AC, BD, not-CD and then BC. Together with the implied edge AD, these form the tour A-C-B-D-A, which uses AC, BC, BD and AD and avoids CD.",
-        "The other leaves are pruned or cannot be the optimum: e2 (403), d1 (382), d6 (382), c4 (387), d3 (500) and d4 (516) all cost at least 378, so they are no better than e1. The node d5 (366) is still open and is the only unexplored node with a lower bound below 378, but the premise says the optimal tour is discovered at this point, which is e1.",
-        "So the cost of the optimal tour is 378, the cost shown at node e1."
-      ]
+      "value": "366",
+      "steps": []
     },
     "cs3003-2025-t2-endterm-an-q88": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "5",
-      "value": "4",
-      "steps": [
-        "Every edge label in the tree (AC, BD, CD, BC and their negations) involves only the cities A, B, C and D, so the instance has at least four cities. A tour needs one edge per city, so the cities named in the tree bound the count from below.",
-        "The path from the root to the leaf e1 fixes three edges: AC, BD and BC, with CD excluded. These form the path A-C-B-D, and a tour on these cities must close with the edge DA, so it is a complete four-city tour with cost 378.",
-        "A tour with five or more cities would need more than the three edges fixed on that path, yet e1 is a leaf where the tour is discovered. The leaf d1 (AC, BD, CD) likewise closes into a four-city tour, which is consistent with exactly four cities.",
-        "So the number of cities is 4."
-      ]
+      "value": "5",
+      "steps": []
     },
     "cs3003-2025-t2-endterm-an-q97": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "c",
         "d",
         "e",
         "f"
       ],
-      "optionIds": [
-        "c",
-        "d",
-        "e"
-      ],
-      "steps": [
-        "In a Rete network, a rule is in the conflict set when every condition has a matching WME whose variable bindings agree, so each rule's tuple lists the matching WME timestamps. First sort each WME into the alpha nodes: 104 and 106 (BoM, part alternator) go to A8; 105 (Energy, source wind) goes to A7; 107 (BoM, part CD-nozzle) matches no alpha node because CD-nozzle is not nozzle; 102 (Fuel, type liquid) goes to A11; 101 (Fuel, type solid) goes to A13; 103 has no type, so it reaches no type node.",
-        "R1 (Windmill) joins A7 and A8 on the same item. WMEs 105 and 104 both have item N48, so (Windmill, 105, 104) is in the conflict set. Option c is correct.",
-        "R2 (Generator) hangs directly off A8. Both 104 and 106 sit in A8, so (Generator, 104) and (Generator, 106) are both in the conflict set. Options d and e are correct.",
-        "R6 (Liquid Fuel Rocket) and R8 (Solid Fuel Rocket) need a nozzle WME in A12, and R7 (Rocket) also hangs off A12. No WME has part nozzle, because 107 says CD-nozzle, so B4, B5 and R7 never fire. Options a, b and f are wrong. The conflict set therefore contains (Windmill, 105, 104), (Generator, 104) and (Generator, 106), which are options c, d and e."
-      ]
+      "steps": []
     },
     "cs3003-2025-t2-endterm-an-q79": {
       "model": "claude-sonnet-5-6",

@@ -163,18 +163,10 @@
     },
     "cs2005-2025-t1-quiz1-na-q103": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "c"
       ],
-      "optionIds": [
-        "a"
-      ],
-      "steps": [
-        "In Java, when a class inherits the same default method from more than one interface path, the default from the most specific sub-interface wins over the one in its super-interface.",
-        "Here Mammal extends Animal and overrides sound() with its own default, and Dog implements Mammal. So Dog inherits Mammal's sound(), which is more specific than Animal's sound(). There is no conflict, so LINE 2 is not ambiguous.",
-        "LINE 1 is legal because Dog implements Animal indirectly through Mammal, so an Animal reference can hold a Dog object. At runtime obj.sound() prints \"Mammal making sound\" and obj.eat() prints \"Dog eating\", which matches option a."
-      ]
+      "steps": []
     }
   }
 }

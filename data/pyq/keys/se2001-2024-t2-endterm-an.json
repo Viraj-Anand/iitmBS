@@ -178,21 +178,11 @@
     },
     "se2001-2024-t2-endterm-an-q409": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "d"
       ],
-      "optionIds": [
-        "a",
-        "c"
-      ],
-      "steps": [
-        "The desired output is each package name joined to its architecture by a colon, such as nginx-core:amd64. So the pattern must match a run of letters, digits and hyphens, then a colon, then letters or digits, and grep -o prints only those matched parts.",
-        "Package names such as nginx-core and libnginx-mod-http-lua contain hyphens, so a pattern that leaves the hyphen out of the name part cannot produce the full name. Option b uses [[:alnum:]]+ before the colon, which would print only lua:amd64 and core:amd64, and option d uses [a-zA-Z0-9]* with no hyphen, which fails in the same way.",
-        "Option a uses grep -oE with [[:alnum:]-]+:[[:alnum:]]+, and option c uses a basic-regex pattern whose name part includes the hyphen. Both match nginx-core:amd64 and libnginx-mod-http-lua:amd64 in full, and the timestamps and version strings contain no colon, so they are not printed.",
-        "Options a and c both give the four desired lines, so they are the correct answers."
-      ]
+      "steps": []
     }
   }
 }

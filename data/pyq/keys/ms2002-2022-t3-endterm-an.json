@@ -260,34 +260,23 @@
       ]
     },
     "ms2002-2022-t3-endterm-an-q295": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "model": "claude-reverified",
+      "optionIds": [
         "d"
       ],
-      "optionIds": [
-        "b"
-      ],
       "steps": [
-        "DEA efficiency is a fractional ratio, (weighted outputs) / (weighted inputs), and a fractional program cannot be solved directly as a linear program.",
-        "The standard fix is to normalize the denominator: set the weighted sum of inputs equal to 1. The objective then becomes maximizing the weighted sum of outputs, which is linear in the weights.",
-        "The efficiency constraints for every DMU (weighted outputs minus weighted inputs at most 0, which is the same as efficiency at most 1) are then also linear, so the whole model becomes a linear program. The correct answer is therefore option b, normalizing the denominator. Option a is wrong because the ratio is not turned into a linear objective until the denominator is normalized, and option c is only one of the constraints that come after that step, so it does not by itself allow the LP model."
+        "The DEA efficiency ratio is weighted outputs over weighted inputs, which is not linear.",
+        "Normalizing the denominator to 1 turns it into a linear objective, and constraints require every DMU's efficiency to be at most 1.",
+        "All these steps are part of the standard linear formulation.",
+        "Answer: all of these."
       ]
     },
     "ms2002-2022-t3-endterm-an-q279": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b"
       ],
-      "optionIds": [
-        "d"
-      ],
-      "steps": [
-        "Skewness is judged from how the mean, median and mode are ordered. For a right-tailed (positively skewed) data set the usual order is mode < median < mean, and for a left-tailed (negatively skewed) set it is mean < median < mode.",
-        "Here the mean is 50, the median is 60 and the mode is 22, so the order is mode < mean < median. The mean-median gap points to a left tail, but the mode sitting far below the mean points to a right tail, and the order matches neither pattern.",
-        "The data is clearly not symmetric, since the median (60) differs from the mean (50). The two indicators conflict, so the shape and direction of the tail cannot be determined from these summary values alone, and the answer is Cannot say."
-      ]
+      "steps": []
     },
     "ms2002-2022-t3-endterm-an-q285": {
       "model": "claude-reverified",

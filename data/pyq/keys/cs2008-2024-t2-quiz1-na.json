@@ -250,33 +250,17 @@
     },
     "cs2008-2024-t2-quiz1-na-q144": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "e"
       ],
-      "optionIds": [
-        "c"
-      ],
-      "steps": [
-        "Compare each pair using only the coordinates present in both points, then scale the squared sum up by (total number of features) / (number of features compared), as sklearn's nan_euclidean_distances does.",
-        "Points 1 and 3 share only the last coordinate (1 vs 10), so the squared difference is 81, scaled by 4/1 to give 324, a distance of 18. Points 2 and 3 share only the last coordinate (5 vs 10), giving 10. Points 1 and 2 share coordinates 3 and 4 (differences 1 and -4), giving about 5.83. Points 0 and 1 give about 4.32, and points 0 and 2 give about 1.15.",
-        "The largest distance is between points 1 and 3, so the answer is option c. The ranking is the same even without scaling (9 for points 1 and 3, against 5 for points 2 and 3), so the answer does not depend on the scaling choice."
-      ]
+      "steps": []
     },
     "cs2008-2024-t2-quiz1-na-q153": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "ShuffleSplit with test_size=0.3 on 10 samples gives 3 test indices and 7 training indices in every split, and each split's train and test sets are disjoint and together cover all 10 rows.",
-        "Option a fails because its training sets have 8 indices and its test sets have 2. Options c and d fail because their training sets have 6 and 5 indices respectively.",
-        "Option b matches the required sizes: each training set has 7 indices and each test set has 3, and the three splits are valid shuffles of the 10 rows, so it is a possible output."
-      ]
+      "steps": []
     }
   }
 }

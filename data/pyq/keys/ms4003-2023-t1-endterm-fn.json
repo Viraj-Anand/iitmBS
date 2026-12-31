@@ -389,49 +389,29 @@
     },
     "ms4003-2023-t1-endterm-fn-q166": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "c"
       ],
-      "optionIds": [
-        "a"
-      ],
-      "steps": [
-        "PSI (Population Stability Index) measures how much the distribution of the model's input or score data has shifted from the data the model was trained on. The usual rule of thumb is: below 0.1 means no meaningful shift, 0.1 to 0.25 means a moderate shift that calls for monitoring, and above 0.25 means a major shift that calls for action such as retraining or replacing the model.",
-        "A PSI of 0.13 falls in the moderate band, so the population has changed a little but not enough to make the model unusable. Retiring the model, or building a replacement, is only justified at the major-shift level above 0.25.",
-        "The option claiming performance is deteriorating is not supported, because PSI measures distribution shift, not accuracy. Collecting more data or running A/B tests are also not triggered by this value alone.",
-        "So CSK should continue using the same model while monitoring the drift closely. The answer is: Continue with the same model."
-      ]
+      "steps": []
     },
     "ms4003-2023-t1-endterm-fn-q167": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "Days past due (DPD) is measured from the earliest due date that is still unpaid, so the bucket depends on the oldest open instalment, not on the total number of missed instalments in the history.",
-        "Joey paid the 5th instalment but has not paid the 6th. The 6th is therefore his only open, overdue instalment, and it is one monthly instalment overdue, which is about 30 days past due.",
-        "The 3 missed instalments in the last 6 months are past history and do not add to the current DPD, so they do not move him into a higher bucket.",
-        "Joey falls into the 30-59 DPD bucket, which is option b."
-      ]
+      "steps": []
     },
     "ms4003-2023-t1-endterm-fn-q169": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "model": "claude-reverified",
+      "optionIds": [
         "d"
       ],
-      "optionIds": [
-        "b"
-      ],
       "steps": [
-        "Convert the fraud rate to a count: 20 basis points is 0.20%, so on about 1 million transactions a day there are roughly 2,000 fraudulent transactions. The 99.9% accuracy is then applied to these frauds to estimate how many the model catches.",
-        "Taking the 99.9% detection rate on the 2,000 frauds, the model catches about 1,998 frauds a day. At INR 10 loss per fraud, that is a daily saving of about INR 19,980, which matches option c but is only a one-day figure.",
-        "Scale the daily saving to a year: 19,980 × 360 gives about INR 7.2M (about 7.3M with 365 days). The annual figure is therefore option b, and option c is the daily amount, not the annual one."
+        "Fraud rate 20 BPS is 0.2 percent of 1 million transactions, so about 2000 frauds a day, costing INR 20,000 a day.",
+        "Accuracy of 99.9 percent only says that about 1000 transactions a day are misclassified.",
+        "It does not say how many of the frauds were caught, since that needs recall or the confusion matrix.",
+        "Without that, annual savings cannot be computed uniquely.",
+        "Answer: Insufficient information."
       ]
     }
   }

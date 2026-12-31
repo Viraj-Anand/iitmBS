@@ -155,14 +155,8 @@
     },
     "cs2007-2023-t2-quiz2-na-q171": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "0.5",
-      "value": "0.25",
-      "steps": [
-        "The Bayes classifier predicts the class with the larger value of P(y) times the class-conditional density f(x|y). Here P(y=1) = P(y=-1) = 0.5, so the decision depends only on which density is larger at each x.",
-        "On [0,2) only the y=1 density (1/4) is nonzero, so the classifier predicts +1 there and never errs, because no y=-1 points lie in that region. On [2,4] the y=-1 density is 1/2 and the y=1 density is 1/4, so the classifier predicts -1 there.",
-        "The only errors come from y=+1 points falling in [2,4]. Their probability is 0.5 × (1/4) × 2 = 0.25, so the training (Bayes) error is 0.25."
-      ]
+      "value": "0.5",
+      "steps": []
     },
     "cs2007-2023-t2-quiz2-na-q169": {
       "model": "claude-sonnet-5-6",

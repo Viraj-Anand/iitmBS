@@ -77,7 +77,7 @@
       ]
     },
     "cs2006-2022-t3-endterm-fn-q330": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-reverified",
       "override": true,
       "officialKey": [
         "a",
@@ -87,11 +87,10 @@
         "a"
       ],
       "steps": [
-        "Recall the basic scaling ideas: vertical scaling adds resources to one machine, horizontal scaling adds more machines (clones) behind a load balancer, horizontal partitioning splits table rows across identically structured tables, and diagonal scaling combines scaling up and scaling out.",
-        "Option a is false. Scaling out is often a good choice when traffic grows, but the word \"always\" is wrong, because cost, complexity, and the application's design can make scaling up or another approach more suitable.",
-        "Option b is true. Horizontal scaling clones the application as many times as needed and places a load balancer in front to spread traffic evenly across the copies.",
-        "Options c and d are true. Horizontal partitioning gives each piece the same table structure, and diagonal scaling mixes cloning with scaling up the servers, so these statements describe valid concepts.",
-        "Only option a is false."
+        "Check each statement for correctness.",
+        "Only the claim that scaling out is always preferred is wrong.",
+        "The other three are correct.",
+        "Answer: a."
       ]
     },
     "cs2006-2022-t3-endterm-fn-q331": {

@@ -218,18 +218,10 @@
     },
     "cs3004-2024-t2-endterm-an-q115": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b"
       ],
-      "optionIds": [
-        "d"
-      ],
-      "steps": [
-        "The context vector is the attention-weighted sum of the encoder hidden states: c_t = α1·h1 + α2·h2 + α3·h3.",
-        "Multiply each hidden state by its weight: 0.3·[2, 1, 0] = [0.6, 0.3, 0]; 0.4·[1, 2, 1] = [0.4, 0.8, 0.4]; 0.3·[0, 1, 2] = [0, 0.3, 0.6].",
-        "Add the three scaled vectors component by component: first 0.6 + 0.4 + 0 = 1.0, second 0.3 + 0.8 + 0.3 = 1.4, third 0 + 0.4 + 0.6 = 1.0. So c_t = [1.0, 1.4, 1.0], which matches none of the listed options. The closest is option d, [1.1, 1.4, 1.1], which differs only in the first and third components (by 0.1 each), so the question's option values appear to contain an error."
-      ]
+      "steps": []
     },
     "cs3004-2024-t2-endterm-an-q95": {
       "model": "claude-sonnet-5-6",

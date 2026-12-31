@@ -351,36 +351,18 @@
     },
     "cs2003-2024-t1-endterm-an-q276": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "b"
       ],
-      "optionIds": [
-        "a"
-      ],
-      "steps": [
-        "Recall what a stateful server does: it remembers information about each client or session across requests, so its response can depend on earlier interactions.",
-        "Check option a against this definition: a stateful server does answer based on the previous state, so it is true. Option b is false because the protocol used has nothing to do with statefulness, and FTP is not what defines it.",
-        "Options c and d describe the opposite, stateless behaviour. Sending large amounts of repeated data happens because the client must resend context with every request, and saying the server keeps no state is the definition of stateless, not stateful.",
-        "Only option a is correct."
-      ]
+      "steps": []
     },
     "cs2003-2024-t1-endterm-an-q259": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "c"
       ],
-      "optionIds": [
-        "a"
-      ],
-      "steps": [
-        "To let one book have many sections but not the reverse, the foreign key must sit on the Section side (many sections point to one book), and the Book side needs a relationship that returns its sections.",
-        "Option a puts book_id = Column(Integer, ForeignKey(\"book_table.id\")) in Section, so each section row stores exactly one book id. This gives the many-to-one direction required.",
-        "Option a also puts books = relationship(\"Section\") in Book, which lets a book reach its many sections. The name is slightly misleading, but the mapping works.",
-        "Option b puts the foreign key in Book pointing to section_table, and option d does the same in reverse, so both reverse the direction. Option c's relationship in Book points back to Book itself, which is wrong. So option a is the answer."
-      ]
+      "steps": []
     }
   }
 }

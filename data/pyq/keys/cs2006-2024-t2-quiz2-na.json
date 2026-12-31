@@ -164,18 +164,10 @@
     },
     "cs2006-2024-t2-quiz2-na-q106": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "c"
       ],
-      "optionIds": [
-        "d"
-      ],
-      "steps": [
-        "Using apply(obj2, ...) sets this to obj2 when obj1.secondFunc runs, so the first console.log(this.first) prints the value stored in obj2, not the one in obj1.",
-        "The body then calls this.secondFunc(), which now means obj2.secondFunc. That function has the same body, so it prints this.first again and calls this.secondFunc() once more.",
-        "Because obj2.secondFunc calls itself with no stopping condition, the calls never end. The program keeps repeating (printing Hello 2) until the call stack overflows, so the correct answer is that it runs into an infinite loop, not Hello 1 or a single Hello 2."
-      ]
+      "steps": []
     },
     "cs2006-2024-t2-quiz2-na-q109": {
       "optionIds": [

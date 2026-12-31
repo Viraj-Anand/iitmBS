@@ -210,30 +210,16 @@
     },
     "cs2001-2023-t3-endterm-fn-q21": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "72000",
-      "value": "90000",
-      "steps": [
-        "The LIKE pattern '%i%' matches any dept_name containing the letter i (LIKE is case-sensitive in PostgreSQL), and ORDER BY salary DESC sorts the matching salaries from highest to lowest. cursor.fetchmany(1) then returns only the first row of that sorted result.",
-        "Departments containing 'i' are Comp. Sci. (65000), Finance (90000), Music (40000), History (60000), Physics (87000) and Biology (72000). Elec. Eng. has no 'i', so the 80000 row is excluded, and Srinivasan, Wu, Mozart and the others are checked the same way.",
-        "Sorted in descending order the salaries are 90000, 87000, 72000, 65000, 60000, 40000, so fetchmany(1) gives the single row 90000. The loop prints that one value, so the output is 90000."
-      ]
+      "value": "72000",
+      "steps": []
     },
     "cs2001-2023-t3-endterm-fn-q19": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "d"
       ],
-      "optionIds": [
-        "d"
-      ],
-      "steps": [
-        "The average condition is per opposition, so it must be checked on each group after grouping, which means HAVING AVG(runs) > 50 with GROUP BY opposition. Aggregates cannot appear in a WHERE clause, and a filter on the overall average is not the same as a filter on each opposition's average.",
-        "Option a puts AVG(runs) > 50 in the WHERE clause as a check on the whole table (the overall average is about 69.5, so it is always true). It never checks each opposition's average, so it is wrong. Option b puts AVG(runs) in WHERE, which is invalid SQL, and option c has AVG(runs) in WHERE with no GROUP BY, which is also invalid.",
-        "Option d filters rows with 4s > (sum of 6s), which is 9 in this table, leaving the Sri Lanka row (11 fours) and the South Africa row (10 fours). It then groups by opposition and keeps only groups with AVG(runs) > 50 using HAVING, so it is the only correct query."
-      ]
+      "steps": []
     }
   }
 }

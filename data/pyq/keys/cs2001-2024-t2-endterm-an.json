@@ -184,30 +184,15 @@
     },
     "cs2001-2024-t2-endterm-an-q213": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b"
       ],
-      "optionIds": [
-        "a"
-      ],
-      "steps": [
-        "Under the basic timestamp ordering protocol, a read of X by Ti is rejected if TS(Ti) is less than the write timestamp of X, and a write of X by Ti is rejected if TS(Ti) is less than the read timestamp or the write timestamp of X. Otherwise the operation runs and the timestamps of X are updated.",
-        "Checking option b (T1=21, T2=31, T3=26, T4=16): W2(A) with TS 31 sets the write timestamp of A to 31, so the later W3(A) with TS 26 is rejected. Option c (T1=16, T2=21, T3=26, T4=31) fails because R4(A) with TS 31 sets the read timestamp of A to 31, so W2(A) with TS 21 is rejected. Option d (T1=21, T2=26, T3=16, T4=31) fails because W2(A) with TS 26 sets the write timestamp of A to 26, so W3(A) with TS 16 is rejected.",
-        "Option a (T1=21, T2=26, T3=31, T4=16) passes every operation in order: R1(B), R4(A), W2(A), W3(C), R1(B), W2(A), W3(A), W4(D), R2(D) and R1(D) are all accepted. So the timestamp ordering 21, 26, 31, 16 is the one that lets the schedule S execute."
-      ]
+      "steps": []
     },
     "cs2001-2024-t2-endterm-an-q227": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "30",
-      "value": "60",
-      "steps": [
-        "In the worst case of block nested loop join, only one block is buffered for each relation, so the outer relation is read once and every inner block is read once for each outer block. The block transfer count is therefore br + br * bs, where br is the number of outer blocks and bs is the number of inner blocks.",
-        "Substitute the given values: br = 500 and total block transfers = 30500. This gives 500 + 500 * bs = 30500.",
-        "Subtract 500 from both sides to get 500 * bs = 30000, so bs = 60. The seeks figure (2000) does not match the usual worst-case seek formula, so the block transfer count is the value used here.",
-        "The number of blocks in the inner relation, department, is 60."
-      ]
+      "value": "30",
+      "steps": []
     },
     "cs2001-2024-t2-endterm-an-q219": {
       "model": "claude-haiku-5-5",
@@ -225,37 +210,18 @@
     },
     "cs2001-2024-t2-endterm-an-q208": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "c"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "Each entity set becomes one table, and a relationship set becomes its own table unless a functional (arrow) constraint lets it be merged into another table. Here the entities are Student, Book and Author.",
-        "Reads links Student and Book with no arrow, so it is many-to-many and needs its own table. Writes has an arrow pointing to Author, so each book has one author, and Writes can be folded into the Book table through its Author-ID attribute.",
-        "That gives Student, Book, Author and Reads, so the total is 4 tables. Option b is correct."
-      ]
+      "steps": []
     },
     "cs2001-2024-t2-endterm-an-q220": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "a",
-        "d"
-      ],
       "optionIds": [
         "a",
         "d"
       ],
-      "steps": [
-        "Work out what the query must return: students who have a hostel allocation to a hostel other than Krishna, so each query must link Students, Hostel_Allocation and Hostels and filter on H_Name <> 'Krishna'.",
-        "Option a joins Students to Hostel_Allocation and then to Hostels, keeping only rows whose hostel name is not Krishna, so it returns the StudentID and Name of students allotted some other hostel. This is correct.",
-        "Option d uses nested subqueries: the innermost query picks the hostel whose name is not Krishna, the middle query picks the students allotted that hostel, and the outer query returns their StudentID and Name. This is also correct.",
-        "Option b compares StudentID with HostelID, which are different kinds of values, so it does not test the hostel at all and is wrong. Option c uses Hostels.H_Name without joining the Hostels table, so it is a syntax error and is wrong.",
-        "Options a and d are the answer."
-      ]
+      "steps": []
     }
   }
 }

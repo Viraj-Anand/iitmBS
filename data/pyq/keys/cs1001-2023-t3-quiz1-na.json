@@ -168,19 +168,10 @@
     },
     "cs1001-2023-t3-quiz1-na-q14": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b"
       ],
-      "optionIds": [
-        "a"
-      ],
-      "steps": [
-        "The first pseudocode moves the first word of each sentence into Table 2, because i is reset to 0 after every word ending with a full stop. So Table 2 holds IIT, Anyone, There, There, The, Learners, The.",
-        "The second pseudocode takes the first remaining row Y and compares it with every later row Z in Table 2, and the inner loop empties Table 2 on each pass. Each pass then refills Table 2 with the non-matching words, and count is updated whenever a match is found.",
-        "Tracing the passes: IIT, Anyone and Learners each give count 0. The first There gives count 1 and sets countMax = 1, occurMax = There. The later The gives count 1 (not more than 1), and since count is greater than or equal to countMax it overwrites occurMax with The.",
-        "So at the end countMax = 1 and occurMax = The, which is option a."
-      ]
+      "steps": []
     }
   }
 }

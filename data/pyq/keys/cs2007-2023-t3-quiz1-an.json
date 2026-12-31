@@ -82,21 +82,13 @@
     },
     "cs2007-2023-t3-quiz1-an-q176": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "c"
       ],
-      "optionIds": [
-        "d"
-      ],
-      "steps": [
-        "In k-means++, each new centre is picked at random with probability proportional to D(x)^2, where D(x) is the distance from point x to its nearest existing centre. So the point with the largest squared distance from the first centre has the highest chance of being picked.",
-        "With (2, 2) as the first centre, the Manhattan distances are: (3, 3) gives 2, (4, 4) gives 4, (10, 10) gives 16, (12, 12) gives 20, and (13, 13) gives 22.",
-        "Squaring these gives 4, 16, 256, 400 and 484. The largest value is 484, for (13, 13), so (13, 13) has the highest probability of being chosen as the second cluster mean."
-      ]
+      "steps": []
     },
     "cs2007-2023-t3-quiz1-an-q177": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-reverified",
       "override": true,
       "officialKey": [
         "b"
@@ -105,9 +97,9 @@
         "a"
       ],
       "steps": [
-        "The Euclidean distance between two 2D points is the square root of the sum of the squared differences in x and y. Since the square root does not change which distance is smallest, it is enough to compare the squared distances.",
-        "From (-5, 10) to (3, 3): the differences are -8 and 7, giving 64 + 49 = 113. From (-5, 10) to (10, 10): the differences are -15 and 0, giving 225. From (-5, 10) to (12, 12): the differences are -17 and -2, giving 289 + 4 = 293.",
-        "The smallest squared distance is 113, to the mean (3, 3). So the new point (-5, 10) is closest to (3, 3), which is option a. The tempting choice (10, 10) has the same y-coordinate but is farther away at a distance of 15 versus about 10.63."
+        "Squared distance from (-5,10) to (3,3) is 64+49=113.",
+        "To (10,10) it is 225+0=225; to (12,12) it is 289+4=293.",
+        "The smallest is (3,3). Answer: (3, 3)."
       ]
     },
     "cs2007-2023-t3-quiz1-an-q172": {

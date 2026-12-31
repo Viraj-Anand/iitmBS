@@ -145,14 +145,14 @@
       ]
     },
     "cs3005-2024-t1-quiz1-na-q69": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-reverified",
       "override": true,
       "officialKey": "6",
       "value": "7",
       "steps": [
-        "To find the minimum number of bits, count the distinct characters first, then find the smallest n with 2^n at least that count.",
-        "The set has 26 uppercase letters, 26 lowercase letters and 10 digits, which is 62 characters. Adding space, comma and full stop gives 65 characters in total.",
-        "With 6 bits there are only 2^6 = 64 distinct patterns, one short of 65, so 6 bits are not enough. With 7 bits there are 2^7 = 128 patterns, which is enough, so the answer is 7 bits."
+        "Count characters: 26 + 26 + 10 + 3 = 65.",
+        "Need 2^n >= 65, and 2^6 = 64 is too small.",
+        "So 7 bits."
       ]
     }
   }

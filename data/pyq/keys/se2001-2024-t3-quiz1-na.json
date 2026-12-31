@@ -132,55 +132,27 @@
     },
     "se2001-2024-t3-quiz1-na-q143": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "a",
-        "b"
-      ],
       "optionIds": [
         "a",
         "b"
       ],
-      "steps": [
-        "SSH stores each server's host key in ~/.ssh/known_hosts and compares it with the key the server presents. This warning appears when the key presented does not match the stored one, so the cause is a change in the key or in which key the host name or IP maps to.",
-        "A changed SSH host key on the remote VM, for example after the server is reinstalled or its keys are regenerated, produces exactly this mismatch, so the statement that the host key has changed is a likely cause.",
-        "If the IP address now belongs to a different machine with a different host key, the stored entry for that address no longer matches, so this is also a likely cause. A server that is simply down would give a connection timeout or refusal, not a key-mismatch warning, so the server-down option is wrong. A corrupted known_hosts file would normally produce a format error rather than this message, so it is the weaker choice and is not selected."
-      ]
+      "steps": []
     },
     "se2001-2024-t3-quiz1-na-q140": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "c"
       ],
-      "optionIds": [
-        "a"
-      ],
-      "steps": [
-        "In the shell, a trailing & runs a command in the background, and $! holds the PID of the most recent background job. The value must be copied into a variable right after each background launch, before another job starts.",
-        "Option a does exactly this: command1 & sets $! to command1's PID, which is saved in PID1 before command2 is started with & and its PID saved in PID2. Then echo prints both values correctly.",
-        "Option b is wrong because $! is overwritten by the second background job, so only command2's PID is available and PID for command1 is lost. Option c is wrong because the && joins the commands into a background list, so the variable assignments happen in a subshell and the main shell ends up with empty or wrong values. Option d is wrong because &; is a syntax error in the shell.",
-        "Only option a runs both commands in the background and correctly prints both PIDs."
-      ]
+      "steps": []
     },
     "se2001-2024-t3-quiz1-na-q145": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "b"
       ],
-      "optionIds": [
-        "b",
-        "c"
-      ],
-      "steps": [
-        "The required mode is 750: owner rwx (7), group r-x (5), others none (0). The command must create data and data/backup, apply 750 to data, and then verify with ls -ld.",
-        "Options a and d create the tree with mkdir -p, but chmod 750 is applied only to data/backup, so the data directory keeps its default permissions. They fail the requirement.",
-        "Option b uses mkdir -p data/backup and then chmod -R 750 data, which sets 750 on data and its subdirectory backup. Option c uses mkdir data data/backup, which works because mkdir creates operands in order, so data exists before data/backup is made. Its chmod -R 750 data and the ls -ld check then also succeed.",
-        "So the commands that create the tree, set 750 on data and verify it are options b and c."
-      ]
+      "steps": []
     },
     "se2001-2024-t3-quiz1-na-q138": {
       "model": "claude-haiku-5-5",

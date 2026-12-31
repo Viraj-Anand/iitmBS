@@ -160,18 +160,10 @@
     },
     "ma1002-2022-t2-endterm-an-q64": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "d"
       ],
-      "optionIds": [
-        "c"
-      ],
-      "steps": [
-        "X counts the adjacent pairs in the three tosses where a head is immediately followed by a tail, so the possible pairs are positions (1,2) and (2,3). Each adjacent pair is HT with probability 1/2 times 1/2 = 1/4.",
-        "Listing all 8 equally likely outcomes: HHH gives 0, HHT gives 1, HTH gives 1, HTT gives 1, THH gives 0, THT gives 1, TTH gives 0, TTT gives 0. So X takes value 1 in 4 outcomes and 0 otherwise, with total count 4 across the outcomes.",
-        "The expected value is the average of X over the 8 outcomes, which is (0+1+1+1+0+1+0+0)/8 = 4/8 = 1/2. This equals 2 × 1/4 by linearity of expectation, and it matches option c, 4/8."
-      ]
+      "steps": []
     }
   }
 }

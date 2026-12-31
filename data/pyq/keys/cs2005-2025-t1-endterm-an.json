@@ -258,22 +258,11 @@
     },
     "cs2005-2025-t1-endterm-an-q119": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "c"
       ],
-      "optionIds": [
-        "a",
-        "c",
-        "d"
-      ],
-      "steps": [
-        "Each button sends the same ActionEvent to actionPerformed, so the code must tell the two buttons apart. It can do this by the action command string (set with setActionCommand) or by comparing the event source with the button object itself.",
-        "Options a and d compare e.getActionCommand() with \"TakeToken\" and \"CancelToken\". These are the exact strings set with setActionCommand, so the right label text is shown for each button. Option c compares e.getSource() with the button objects btnTakeToken and btnCancelToken, which also works.",
-        "Option b compares e.getSource(), which is a JButton object, with the String \"TakeToken\". An object and a String are never equal, so no branch runs and the label never changes. Option b is wrong.",
-        "So options a, c and d all produce the required label text, \"Token issued. Please wait.\" for Take Token and \"Token canceled.\" for Cancel Token. The answer is a, c and d."
-      ]
+      "steps": []
     }
   }
 }

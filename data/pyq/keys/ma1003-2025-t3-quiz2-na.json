@@ -124,21 +124,11 @@
     },
     "ma1003-2025-t3-quiz2-na-q217": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b",
         "c"
       ],
-      "optionIds": [
-        "b",
-        "d"
-      ],
-      "steps": [
-        "A map from R^3 to R^2 is linear exactly when each component is a linear form in x, y, z, that is, a constant times x plus a constant times y plus a constant times z with no constant term. Here the first component is k^2 x and the second is sqrt(k)(y + z), and sqrt(k) is just a fixed number for each k, so both components are linear for every non-negative integer k.",
-        "Option a is false: T is linear for every non-negative integer k, not only for k = 2. Option c is false: for k = 0 the map becomes T(x, y, z) = (0, 0), the zero map, which is linear.",
-        "For k = 1, T(x, y, z) = (x, y + z). The null space needs x = 0 and y + z = 0, so the vectors are (0, t, -t) for real t, which is the span of (0, 1, -1). So {(0, 1, -1)} is a basis, and option b is correct.",
-        "For k = 4, T(x, y, z) = (16x, 2(y + z)), which is linear, so option d is correct. The correct options are b and d."
-      ]
+      "steps": []
     }
   }
 }

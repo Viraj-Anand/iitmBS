@@ -159,39 +159,19 @@
     },
     "se2001-2023-t1-endterm-fn-q249": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b",
         "c",
         "d"
       ],
-      "optionIds": [
-        "b",
-        "d"
-      ],
-      "steps": [
-        "Number the groups in the order their opening brackets appear: group 1 is the outer bracket, group 2 is the (.) in the first alternative, group 3 is the (.) in the second alternative, group 4 and group 5 are the two (.) in the third alternative. A backreference like \\2 repeats whatever group 2 matched.",
-        "The first alternative (.)\\2 matches a character followed by the same character, so it matches a 2-character palindrome such as aa. The second alternative (.)\\3 does the same thing, again matching a 2-character palindrome such as bb.",
-        "The third alternative (.)(.)\\5\\4 matches two characters, then the second one again, then the first one again, so it matches a 4-character palindrome such as abba. Every alternative needs at least 2 characters, so a 1-character or 3-character string can never match.",
-        "Therefore the regex matches 2-character palindromes and 4-character palindromes only. The correct options are b (2 character palindrome) and d (4 character palindrome), while a (1 character) and c (3 character) are wrong."
-      ]
+      "steps": []
     },
     "se2001-2023-t1-endterm-fn-q241": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "a",
-        "d"
-      ],
-      "steps": [
-        "Setting -F, makes the comma the input field separator, so $1 is the name and $2 is the phone number on each line of file.csv. The expected output puts each name and phone number on its own line, so the print statement needs a newline between the two fields.",
-        "Writing print $1\"\\n\"$2 joins the name, a newline and the phone number with no space between them. The output record separator stays at its default newline, which then ends each record, giving Sahni, 151-8534, Mahajan, 1-548-689-8736, Rana, 1-528-385-7783 as required.",
-        "Options b and c fail. In b, print $1 $2 concatenates the fields with no separator, giving Sahni151-8534 on one line. In c, print $1,$2 uses the default space as OFS, giving Sahni 151-8534 on one line.",
-        "The correct answers are the two identical commands, a and d: awk -F, '{print $1\"\\n\"$2}' file.csv. Both produce the expected six-line output."
-      ]
+      "steps": []
     }
   }
 }

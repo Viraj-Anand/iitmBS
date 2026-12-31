@@ -160,33 +160,17 @@
     },
     "cs3031-2025-t3-endterm-fn-q5": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "Recall what each circuit does: a decoder takes an n-bit code and activates exactly one of 2^n outputs, while a multiplexer selects one of many data inputs onto a single output, and the circuit that reverses a multiplexer is the demultiplexer.",
-        "Look at the direction of the mapping: a multiplexer has many inputs and one output, so its inverse must take one input and route it to many outputs, which is the demultiplexer's job. A decoder is built from the same kind of logic as a demultiplexer (with the data line tied high or treated as an enable), so it is closely related to, but not the inverse of, the multiplexer.",
-        "The standard textbook pairing is that an encoder is the inverse of a decoder, and a demultiplexer is the inverse of a multiplexer. So the claim that a decoder performs the inverse operation of a multiplexer is not the correct statement, and the answer is False."
-      ]
+      "steps": []
     },
     "cs3031-2025-t3-endterm-fn-q4": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "a"
-      ],
       "optionIds": [
         "a"
       ],
-      "steps": [
-        "In 4-bit two's complement, the leftmost bit has weight -8 and the other bits have their usual weights of 4, 2 and 1. So a pattern is read as its unsigned value minus 16 when the top bit is 1.",
-        "The pattern 1010 has its top bit set, so its value is 8 + 2 = 10 unsigned, and in 4-bit two's complement it is 10 - 16 = -6. The statement is therefore True, meaning 1010 is the 4-bit two's complement representation of -6.",
-        "Taking the two's complement of 1010 as an operation gives 0110, which is +6, not -6. So the statement only holds when it is read as 'the 4-bit pattern 1010 represents -6', which is the intended meaning. Option a (True) is the answer."
-      ]
+      "steps": []
     }
   }
 }

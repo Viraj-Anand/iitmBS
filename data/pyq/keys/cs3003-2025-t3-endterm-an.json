@@ -216,14 +216,7 @@
       ]
     },
     "cs3003-2025-t3-endterm-an-q19": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "a",
-        "b",
-        "c",
-        "d"
-      ],
+      "model": "claude-reverified",
       "optionIds": [
         "a",
         "b",
@@ -231,10 +224,9 @@
         "d"
       ],
       "steps": [
-        "In GraphPlan, two actions in the same layer are mutex if they have inconsistent effects (one adds what the other deletes), interference (one deletes a precondition of the other), or competing needs (their preconditions are mutex).",
-        "Option a is competing needs: if a precondition of a and a precondition of b are mutex, then a and b are mutex.",
-        "Options c and d are interference and inconsistent effects: P in pre(a) with P in del-effects(b) means b deletes a precondition of a, and P in add-effects(a) with P in del-effects(b) means the effects are inconsistent. Both make a and b mutex.",
-        "Option b also makes a and b mutex: since P is in del-effects(a) and in pre(b), a deletes a precondition of b, which is interference. So all four conditions are valid, and the answer is a, b, c and d."
+        "Mutex actions arise from competing needs (mutex preconditions), interference (one deletes the other's precondition) and inconsistent effects (one adds what the other deletes).",
+        "a is competing needs, b and c are interference, d is inconsistent effects.",
+        "Answer: all four."
       ]
     }
   }

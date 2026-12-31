@@ -271,18 +271,10 @@
     },
     "cs2008-2024-t1-quiz1-na-q195": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b"
       ],
-      "optionIds": [
-        "c"
-      ],
-      "steps": [
-        "A step slice like 1::2 on the column axis picks every second column starting from index 1, which gives the odd-indexed columns (indices 1, 3, 5, 7: age, parch, class, alive).",
-        "Option a, df.iloc[1:2], selects row 1 rather than columns. Option b, df.iloc[:,1:2], takes only column 1 (age) because the stop 2 excludes column 3. Option d, df.loc[:,1:2], uses label-based selection on column names, so integer positions do not pick the odd columns.",
-        "Option c, df[:,1::2], is the only option that uses the step 1::2 on the column axis, so it is the one that selects the odd-indexed columns. Note that plain df[...] indexing with a tuple is not valid pandas syntax, so the intended form would be df.iloc[:,1::2]."
-      ]
+      "steps": []
     }
   }
 }

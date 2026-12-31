@@ -303,19 +303,10 @@
     },
     "da5006-2024-t2-endterm-an-q252": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "d"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "Grad-CAM++ was proposed as an improvement over Grad-CAM. Its key idea is to replace the plain global average of gradients with pixel-wise weights, so the explanation handles multiple instances and occlusion better and does not suppress objects with a small spatial footprint.",
-        "Statement (ii) is true: Grad-CAM++ computes a weighted average of pixel-wise gradients, with weights derived from higher-order gradients, which keeps activations from objects with a lesser spatial footprint from being suppressed.",
-        "Statement (i) is false as a claim about Grad-CAM. The better handling of occlusion and multiple instances of the same object is the improvement Grad-CAM++ introduced over Grad-CAM, not something Grad-CAM itself overcame.",
-        "Only statement (ii) holds, so the correct option is the one saying only statement (ii) is True."
-      ]
+      "steps": []
     }
   }
 }

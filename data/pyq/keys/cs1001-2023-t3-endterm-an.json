@@ -230,34 +230,17 @@
     },
     "cs1001-2023-t3-endterm-an-q2": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "a"
-      ],
       "optionIds": [
         "a"
       ],
-      "steps": [
-        "Look at what each attached dataset is: Scores, Words, Library, Olympics and Shopping Bills. Ask whether the questions in this set are meant to be answered by working with these tables.",
-        "The sample cards and tables show full records (for example, Scores has Mathematics, Physics, Chemistry and Total columns, and Shopping Bills has Item, Qty, Price and Cost), so they are the source data a question would be computed from.",
-        "So the statement that the data is useful and has been mentioned above is the correct one, while the claim that the attachment is only for reference and not for evaluation is wrong, because these datasets are used to evaluate answers."
-      ]
+      "steps": []
     },
     "cs1001-2023-t3-endterm-an-q9": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "c"
-      ],
-      "steps": [
-        "The matrix cell A[x][y] is filled from the items dictionary: for every item i, every pair of customers (j, k) and every customer h in items[i] is examined, and h is appended to A[j][k] when h differs from j and k and is not already there.",
-        "So A[x][y] gets a customer h only when x, y and h all appear together in the same item's customer list. That means h shares an item with x and also shares an item with y.",
-        "Option a is wrong because it talks about items x and y did not buy, and option b is wrong because it requires exactly the same items. Option d is wrong because it describes items bought by either x or y, not items bought by both.",
-        "Option c matches: A[x][y] is the list of customers who bought at least one item in common with both customer x and customer y."
-      ]
+      "steps": []
     }
   }
 }

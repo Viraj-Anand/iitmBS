@@ -72,7 +72,7 @@
       ]
     },
     "cs3001-2024-t3-endterm-an-q10": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-reverified",
       "override": true,
       "officialKey": [
         "b"
@@ -81,9 +81,9 @@
         "c"
       ],
       "steps": [
-        "Recall that some software metrics are computed purely from counts of tokens in the program, such as operators and operands, rather than from its control-flow graph or line counts.",
-        "Cyclomatic Complexity is based on the number of independent paths through the control-flow graph (decision points), so it does not count operands and operations. Raw Metrics such as lines of code and comment counts also do not use operand and operator counts, so the Halstead option is the one that fits this description.",
-        "Halstead's Metrics are defined from the number of distinct operators, distinct operands, and their total occurrences, and they use these to estimate program length, volume, difficulty and effort. Since 'All of these' is wrong because two of the options do not fit, the answer is Halstead's Metrics."
+        "Halstead's metrics are computed from counts of operators and operands.",
+        "Cyclomatic complexity counts decision paths.",
+        "Answer: Halstead's Metrics."
       ]
     },
     "cs3001-2024-t3-endterm-an-q11": {

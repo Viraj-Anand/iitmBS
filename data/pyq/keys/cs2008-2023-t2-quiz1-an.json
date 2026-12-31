@@ -187,19 +187,10 @@
     },
     "cs2008-2023-t2-quiz1-an-q191": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "c"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "Recall the purpose of a train-test split: the test set is held out so that we can estimate how well a model generalises to unseen data. The split is an evaluation tool and does not by itself improve the model's performance.",
-        "Statement 1 says the split is done to obtain better performance on unseen data. That is the wrong reason: the split measures unseen-data performance honestly, it does not raise it, so Statement 1 is False.",
-        "Statement 2 says the test set should not be used for learning, observations or information while training. This is the core rule of holding out a test set, since using it during training would make the performance estimate optimistic, so Statement 2 is True.",
-        "Statement 1 is False and Statement 2 is True, which matches the option where Statement 1 is False and Statement 2 is True."
-      ]
+      "steps": []
     }
   }
 }

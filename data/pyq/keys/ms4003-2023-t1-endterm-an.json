@@ -380,7 +380,7 @@
       ]
     },
     "ms4003-2023-t1-endterm-an-q206": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-reverified",
       "override": true,
       "officialKey": [
         "d"
@@ -389,13 +389,14 @@
         "c"
       ],
       "steps": [
-        "Text normalisation techniques reduce a word to a base form. One of them chops word endings using fixed rules without checking a dictionary, and the result is not always a real word.",
-        "The change from \"industries\" to \"industri\" removes the \"es\" ending and turns the \"ies\" into \"i\", which is a rule-based suffix cut. Tokenization only splits text into tokens, and stop word removal only drops common words like \"the\" or \"is\", so neither changes the spelling of a word.",
-        "Lemmatization would have returned the proper dictionary word \"industry\", so it does not fit. The rule-based suffix chopping that gives \"industri\" is stemming."
+        "Industries became Industri: the suffix was chopped off by a rule and the result is not a dictionary word.",
+        "Tokenization splits text and stop word removal drops common words, so neither fits.",
+        "Lemmatization would return a valid word such as industry.",
+        "Answer: Stemming."
       ]
     },
     "ms4003-2023-t1-endterm-an-q226": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-reverified",
       "override": true,
       "officialKey": [
         "a"
@@ -404,42 +405,24 @@
         "c"
       ],
       "steps": [
-        "Term Frequency (TF) of a word in a document is the number of times that word appears in that document. Count the occurrences of the word \"company\" in each document separately.",
-        "D1 = \"Lets change the logo of the company.\" The word \"company\" appears once in D1.",
-        "D2 = \"The investors don't like if the logo of the company is changed as logo plays a key role in brand recognition.\" The word \"company\" also appears once in D2, so its TF is 1 in each document. The options 2 and 3 overcount it, and 0 wrongly ignores the word that is clearly present.",
-        "So the Term Frequency of \"company\" is 1 for both D1 and D2, which is option c."
+        "Count occurrences of company in each document: D1 has it once (the company), D2 has it once (the company).",
+        "So the TF is 1 for both documents.",
+        "Answer: 1."
       ]
     },
     "ms4003-2023-t1-endterm-an-q215": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b"
       ],
-      "optionIds": [
-        "c"
-      ],
-      "steps": [
-        "Days past due (DPD) is counted from the oldest unpaid instalment, and each missed monthly instalment adds roughly 30 days of delinquency.",
-        "Joey missed the 5th and 6th month instalments, so the 5th instalment has been unpaid for about two monthly cycles, which is about 60 days past due.",
-        "About 60 days falls in the 60-89 DPD bucket, so the answer is 60-89 DPD. The 0-29 and 30-59 buckets are too early for two missed instalments, and the 90+ buckets would need three or more missed instalments."
-      ]
+      "steps": []
     },
     "ms4003-2023-t1-endterm-an-q214": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b"
       ],
-      "optionIds": [
-        "d"
-      ],
-      "steps": [
-        "The Population Stability Index (PSI) measures how much the distribution of the model's input data has shifted between the training period and the current period. Common rules of thumb are below 0.1 for no meaningful shift, 0.1 to 0.25 for a moderate shift that needs investigation, and above 0.25 for a major shift.",
-        "A PSI of 0.23 falls in the moderate band. It signals that the IPL 2023 conditions (ground, weather, team and time inputs) have drifted somewhat from the past data the model was trained on. It does not by itself show that the model's predictions are wrong, and PSI does not measure performance.",
-        "Retiring the model immediately or building a whole new model is too drastic for a moderate shift, and the option claiming performance is deteriorating is not supported by PSI alone. Simply continuing without checking ignores the drift. A/B testing is for comparing two live versions, which is not the immediate need here.",
-        "The sensible next step is to collect more recent data from the 2023 season to find out what has changed and whether the model needs recalibration, so the answer is: Collect more data."
-      ]
+      "steps": []
     }
   }
 }

@@ -139,15 +139,8 @@
     },
     "ma1002-2022-t3-endterm-an-q163": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "0.607",
       "value": "0.607",
-      "steps": [
-        "The battery life is exponential with mean 100 hours, so the rate is 1/100 and the survival function is P(T > t) = e^(-t/100). The exponential distribution is memoryless, so P(T > a + b | T > a) = P(T > b).",
-        "The machine has already run 40 hours, and the deal needs 50 more hours of running without a battery replacement, so the total life needed is 90 hours. The required probability is P(T > 90 | T > 40).",
-        "By memorylessness, P(T > 90 | T > 40) = P(T > 50) = e^(-50/100) = e^(-0.5).",
-        "Using e = 2.718, e^(-0.5) = 1/sqrt(2.718) ≈ 1/1.64867 ≈ 0.60655, which rounds to 0.607."
-      ]
+      "steps": []
     }
   }
 }

@@ -84,7 +84,7 @@
       ]
     },
     "bt4002-2023-t1-quiz1-na-q150": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-reverified",
       "override": true,
       "officialKey": [
         "b"
@@ -93,9 +93,9 @@
         "a"
       ],
       "steps": [
-        "In an Erdos-Renyi network G(n,p), each node can link to the other n-1 nodes, each with probability p, so the average degree is k = p(n-1).",
-        "To match the average degree of the network to the target k = 3 with n = 25, use p = k/(n-1) = 3/(25-1) = 3/24.",
-        "This gives p = 0.125, which is option a. The other values do not match: 0.25 and 0.40 and 0.50 would give average degrees of 6, 9.6 and 12, far above 3."
+        "A regular lattice with n=25 and k=3 has n*k/2 = 37.5 edges, an average degree of 3.",
+        "An Erdos-Renyi graph has average degree p*(n-1), so p = 3/24 = 0.125.",
+        "Answer: 0.125."
       ]
     },
     "bt4002-2023-t1-quiz1-na-q151": {
@@ -233,22 +233,12 @@
     },
     "bt4002-2023-t1-quiz1-na-q165": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "b",
         "c"
       ],
-      "optionIds": [
-        "a",
-        "b"
-      ],
-      "steps": [
-        "Count the inputs each random graph model needs. An Erdos-Renyi graph G(n, p) is generated from the number of nodes n and the edge probability p, so it needs 2 parameters, and option a is true.",
-        "A Watts-Strogatz graph starts from a ring where each node joins its k nearest neighbours, then rewires edges with probability beta. It needs n, k and beta, which is 3 parameters, so option b is true.",
-        "A power-law graph is described by its degree exponent and the number of nodes, which is at least 2 inputs. Saying it needs only 1 parameter, as option c does, is not correct, so option c is false.",
-        "Since options a and b are true, the statement that neither of them is correct (option d) is false. The correct selection is a and b."
-      ]
+      "steps": []
     },
     "bt4002-2023-t1-quiz1-na-q166": {
       "optionIds": [

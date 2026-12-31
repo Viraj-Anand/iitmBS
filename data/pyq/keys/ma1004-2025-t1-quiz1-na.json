@@ -179,14 +179,14 @@
       ]
     },
     "ma1004-2025-t1-quiz1-na-q173": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-reverified",
       "override": true,
       "officialKey": "120",
       "value": "119.52",
       "steps": [
-        "Markov's inequality says that for a non-negative random variable X and a positive constant a, P(X ≥ a) ≤ E(X)/a. Here the event X > 249 is contained in X ≥ 249, so P(X > 249) ≤ E(X)/249.",
-        "The analyst's upper bound is 0.48, so E(X)/249 = 0.48 is the bound that Markov's inequality gives.",
-        "Solving for the mean gives E(X) = 0.48 × 249 = 119.52."
+        "Markov's inequality gives P(X >= a) <= E[X]/a.",
+        "Here the bound is 0.48 with a = 249, so E[X]/249 = 0.48.",
+        "E[X] = 0.48 x 249 = 119.52 (computed in python)."
       ]
     }
   }

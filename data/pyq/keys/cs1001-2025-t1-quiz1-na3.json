@@ -141,19 +141,11 @@
     },
     "cs1001-2025-t1-quiz1-na3-q66": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b",
         "d"
       ],
-      "optionIds": [
-        "d"
-      ],
-      "steps": [
-        "A starts at 101, which is above any possible mark, so A can be lowered by comparing each row's Chemistry mark with A using the less-than test. The fragment must check that the row is a male student from Vellore before it updates A.",
-        "Option a uses greater-than, so it would keep the highest mark rather than the lowest. Option c has the same greater-than problem. Option b uses the lowercase \"vellore\", which does not match the city name \"Vellore\" in the dataset, so no row would ever be selected.",
-        "Option d checks that the gender is not 'F' and that the city is \"Vellore\", then updates A only when X.Chemistry is less than A. This keeps the smallest Chemistry mark among the Vellore students who are not female, which is the male students in a dataset with only M and F, so option d is the correct fragment."
-      ]
+      "steps": []
     }
   }
 }

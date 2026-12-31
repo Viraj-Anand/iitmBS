@@ -171,48 +171,29 @@
       ]
     },
     "ms2002-2025-t1-quiz2-na-q244": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "model": "claude-reverified",
+      "optionIds": [
         "c",
         "d"
       ],
-      "optionIds": [
-        "c"
-      ],
       "steps": [
-        "Recall how the dual is built from the primal: each primal constraint gets one dual variable, and each primal decision variable gets one dual constraint. Here the primal has two less-than-or-equal constraints and three non-negative variables, so the dual has two decision variables and three constraints.",
-        "So the statement that the dual has three decision variables is wrong, because the count of dual decision variables equals the number of primal constraints, which is two. The statement that the dual has two decision variables is correct.",
-        "Complementary slackness says a non-binding primal constraint must have a zero dual variable. The first constraint is not binding, so its dual variable is zero. The second constraint is binding, but that only allows its dual variable to be zero or non-zero, so neither 'zero' nor 'non-zero' can be asserted for it. Only the statement about two dual decision variables is correct."
+        "The primal has two constraints, so the dual has two variables.",
+        "The second constraint is binding, so its dual variable can be non-zero.",
+        "The first constraint is slack, so its dual variable is zero.",
+        "Answer: c, d."
       ]
     },
     "ms2002-2025-t1-quiz2-na-q243": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "e"
-      ],
-      "steps": [
-        "Latent demand is demand that exists in the market but cannot be served, because the quantity the customers want is more than what the seller can supply or is allowed to sell.",
-        "Changing the price away from the optimal price (lowering it or raising it) changes revenue or volume, but it does not create a separate area of unserved demand on the curve.",
-        "Reducing quantity below the optimal quantity just means selling less, and raising the optimal price beyond the maximum available price is a pricing constraint, not an unserved-demand area.",
-        "So the only option that gives latent demand is increasing quantity beyond the identified maximum quantity: the part of the demand curve beyond that maximum is the demand that cannot be met."
-      ]
+      "steps": []
     },
     "ms2002-2025-t1-quiz2-na-q247": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "2",
-      "value": "5",
-      "steps": [
-        "Write the primal in standard form with slack variables s1, s2, s3 for leather, sewing and polishing. The dual then has one variable for each of the three resource constraints (y1, y2, y3) and one surplus variable for each of the six primal columns (x1, x2, x3, s1, s2, s3), giving six dual variables in total. Complementary slackness says a dual variable is zero whenever its matching primal variable is positive.",
-        "Check the given plan (10 purses, 15 shoes, 2 backpacks) against the resources. Leather uses 20 + 15 + 6 = 41 of 42, so the leather slack s1 = 1 is positive. Sewing uses 20 + 15 + 4 = 39 of 40, so the sewing slack s2 = 1 is positive. Polishing uses 10 + 30 + 2 = 42 of 42, so s3 = 0.",
-        "Because s1 and s2 are positive, their dual variables y1 and y2 must be 0. Because x1, x2 and x3 are all positive, their dual surplus variables must be 0, which gives three more zeros. The dual variable y3 for polishing is not forced to zero because that constraint is tight.",
-        "Counting the zeros gives y1 = 0, y2 = 0 and three surplus variables equal to 0, so the answer is 5."
-      ]
+      "value": "2",
+      "steps": []
     }
   }
 }

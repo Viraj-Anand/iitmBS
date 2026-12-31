@@ -148,22 +148,12 @@
     },
     "cs2007-2024-t3-quiz2-na-q121": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "d",
         "e"
       ],
-      "optionIds": [
-        "d",
-        "e"
-      ],
-      "steps": [
-        "Check each statement against what we know about decision trees and k-NN: a question's usefulness is judged by its information gain, a k-NN prediction uses stored training points, and tree depth is a hyperparameter tuned on validation data, while a shallow tree has high bias.",
-        "The first statement is false: a question described as better does not always have a larger information gain, so the ranking cannot be guaranteed. The second is false: k-NN stores the training data and needs it to find the k nearest neighbours at prediction time.",
-        "The third is false: a split f_k <= theta can leave one side empty when theta is below (or at/above) all feature values, so it does not always give two non-empty sets.",
-        "The fourth is true: the maximum depth is a hyperparameter and is normally selected with cross validation. The fifth is true: a depth that is too small gives a shallow tree that cannot capture the pattern, so it underfits. The correct options are d and e."
-      ]
+      "steps": []
     }
   }
 }

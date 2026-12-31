@@ -138,32 +138,24 @@
       ]
     },
     "cs3004-2023-t1-endterm-an-q122": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-reverified",
       "override": true,
       "officialKey": "16000",
       "value": "8000",
       "steps": [
-        "Each mini-batch gradient step updates the network parameters once, so the total number of updates equals the number of mini-batches processed across all epochs.",
-        "Batches per epoch = 25600 samples / 32 samples per batch = 800 batches, since 25600 divides evenly by 32.",
-        "Over 10 epochs the number of updates is 800 batches per epoch times 10 epochs = 8000. The optimizer (Nesterov or otherwise) and the loss function do not change this count."
+        "Batches per epoch = 25600/32 = 800.",
+        "Each mini-batch causes one parameter update.",
+        "Over 10 epochs: 800*10 = 8000."
       ]
     },
     "cs3004-2023-t1-endterm-an-q125": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "d",
         "e",
         "g"
       ],
-      "optionIds": [
-        "d"
-      ],
-      "steps": [
-        "A co-occurrence matrix has one row and one column for each distinct word, so both dimensions depend on the vocabulary size. Count the distinct words in the corpus (ignoring case).",
-        "The first sentence has 12 distinct words: in, science, if, you, know, what, are, doing, should, not, be, it. The second sentence adds only two new words, engineering and do, and reuses the rest.",
-        "The vocabulary therefore has 14 words, so the rows and the context columns both number 14. Only 14 × 14 matches; 32 × 32, 32 × 14, 14 × 32, 14 × 13, 13 × 14, 14 × 7 and 7 × 14 do not."
-      ]
+      "steps": []
     }
   }
 }

@@ -104,7 +104,7 @@
       ]
     },
     "ms2001-2023-t2-quiz1-na-q216": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-reverified",
       "override": true,
       "officialKey": [
         "d"
@@ -113,9 +113,10 @@
         "b"
       ],
       "steps": [
-        "The current ratio measures short-term liquidity. It is found by dividing total current assets by total current liabilities. Inventory is not subtracted in this ratio; that adjustment belongs to the quick ratio.",
-        "Here current assets are $800,000 and current liabilities are $400,000, so the ratio is 800,000 / 400,000. The $200,000 inventory figure is not needed and should not be removed from current assets.",
-        "The current ratio is 2, which matches option b (2)."
+        "Current ratio = current assets divided by current liabilities.",
+        "800000 / 400000 = 2.0 (checked in python).",
+        "Inventory is already inside current assets, so it is not subtracted (that would be the quick ratio).",
+        "Answer: 2."
       ]
     }
   }

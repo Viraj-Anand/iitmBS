@@ -164,21 +164,11 @@
     },
     "se2001-2023-t2-endterm-an-q240": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "d"
       ],
-      "optionIds": [
-        "b",
-        "d"
-      ],
-      "steps": [
-        "Map the 15 characters of a GSTIN onto a pattern: 2 digits, 3 letters, a status letter from TFHPIC, 1 letter, 4 digits, 1 letter, 1 digit (entity number), the literal Z, then a checksum digit. A GSTIN is written in capital letters only, so the best pattern must allow uppercase letters and nothing else.",
-        "Check the structure of each option against this layout. Options a, b, c and d all have the same 15-character shape: 2 digits, 3 letters, one of TFHPIC, a letter, 4 digits, a letter, a digit, a letter, and a digit, so none of them is ruled out by length or position.",
-        "Options a and c use letter classes that also accept lowercase letters ([A-Za-z] and [:alpha:]), so they would match text that is not a valid GSTIN. Options b and d use uppercase-only classes ([A-Z] and [:upper:]), which match exactly the all-capital format described in the note.",
-        "So the most appropriate expressions are option b, written with [A-Z] ranges, and option d, written with [:upper:] classes. Both are the correct answer."
-      ]
+      "steps": []
     }
   }
 }

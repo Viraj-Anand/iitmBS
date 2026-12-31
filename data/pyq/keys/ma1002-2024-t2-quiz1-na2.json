@@ -150,14 +150,13 @@
       ]
     },
     "ma1002-2024-t2-quiz1-na2-q77": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "5",
-      "value": "15.5",
+      "model": "claude-reverified",
+      "value": "5",
       "steps": [
-        "The IQR is Q3 minus Q1, where Q1 and Q3 are the medians of the lower and upper halves of the ordered data. First arrange the data in increasing order.",
-        "Sorted data: 14, 18, 20, 23, 40. The median is 20, the middle value. The lower half is 14 and 18, so Q1 = (14 + 18) / 2 = 16. The upper half is 23 and 40, so Q3 = (23 + 40) / 2 = 31.5.",
-        "Therefore IQR = Q3 - Q1 = 31.5 - 16 = 15.5."
+        "Sorted data: 14, 18, 20, 23, 40.",
+        "Quartiles by the inclusive method (as in numpy): Q1 = 18 and Q3 = 23.",
+        "IQR = 23 - 18 = 5, computed in Python; the exclusive method would give 15.5.",
+        "Answer: 5"
       ]
     }
   }

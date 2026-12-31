@@ -346,56 +346,27 @@
     },
     "cs2003-2025-t1-endterm-an-q75": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "c"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "Classify a relationship by counting how many records on each side can be linked: one-to-one, one-to-many, or many-to-many.",
-        "Each student stays in only one hostel, so a student links to a single hostel. A hostel accommodates multiple students, so one hostel links to many students. Many-to-many is ruled out because a student cannot belong to several hostels, and one-to-one is ruled out because a hostel holds many students.",
-        "This one-hostel-to-many-students pattern is a One-to-Many relationship, with the hostel as the 'one' side. Read from the student's side, the same link is Many-to-One, but the standard framing is One-to-Many.",
-        "The answer is One-to-Many (option b)."
-      ]
+      "steps": []
     },
     "cs2003-2025-t1-endterm-an-q70": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "b",
         "c",
         "d"
       ],
-      "optionIds": [
-        "b",
-        "c",
-        "d"
-      ],
-      "steps": [
-        "Look at where each part of the signup behaviour happens: the HTML form is returned as a string by the Flask view, and the checks run in Python on the request data. Decide which of these is done in the browser and which on the server.",
-        "The GET branch returns the complete HTML form from the Python function, so the page markup is produced on the server (server-side rendering). The form also carries required and minlength=\"8\" attributes, which make the browser block bad input before submission, so frontend validation is present.",
-        "The POST branch checks request.form for a missing username, a missing password and a password shorter than 8 characters, redirecting back to signup on failure. These checks run on the server, so backend validation is used, and a dynamic welcome message is returned only after they pass.",
-        "The option claiming the signup page is dynamically generated is not the best fit: the form's HTML is fixed text with no data inserted into it, so it is not built dynamically from data. So the correct options are b, c and d."
-      ]
+      "steps": []
     },
     "cs2003-2025-t1-endterm-an-q62": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "The expression x % y gives the remainder when x is divided by y, and an assert statement passes only when its condition is True, so each test passes or fails depending on whether the remainder equals 0.",
-        "For test_one, do_something(10, 5) returns 10 % 5 = 0, so the condition 0 == 0 is True and test_one passes.",
-        "For test_two, do_something(32, 5) returns 32 % 5 = 2, so the condition 2 == 0 is False. The assertion fails and pytest shows the custom message 'Is 5 factor of 32' as an AssertionError, giving 1 failed and 1 passed.",
-        "The correct output is option b: test_two is reported as FAILED with the AssertionError 'Is 5 factor of 32', and the summary reads '1 failed, 1 passed'. Option a is wrong because test_two does not pass, option c is wrong because test_one passes, and option d is wrong because test_one is not reported as failing for 10 and only one failure exists."
-      ]
+      "steps": []
     }
   }
 }

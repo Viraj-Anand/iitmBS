@@ -139,35 +139,17 @@
     },
     "ma1003-2023-t1-quiz1-na-q11": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "d"
       ],
-      "optionIds": [
-        "a"
-      ],
-      "steps": [
-        "To test closure, check whether the result of each operation still lies in the set V_α, which requires the middle coordinate to stay equal to the fixed number α.",
-        "For addition, (x1, α, y1) + (x2, α, y2) = (x1 + x2, α, y1 + y2). The middle coordinate is still α, so V_α is closed under addition.",
-        "For scalar multiplication, c(x, α, y) = (cx, cα, cy). The middle coordinate becomes cα, which equals α only when c = 1. For example, with c = 2 or c = 0 the result has middle coordinate 2α or 0, not α, so it leaves V_α. Hence V_α is not closed under scalar multiplication.",
-        "So V_α is closed under addition but not under scalar multiplication, which is exactly the statement in the first option."
-      ]
+      "steps": []
     },
     "ma1003-2023-t1-quiz1-na-q6": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "d"
       ],
-      "optionIds": [
-        "c"
-      ],
-      "steps": [
-        "Since MN = NM, the matrices M and N commute, so the condition M^2 = N^4 can be satisfied by many different pairs. Testing a family of commuting diagonal matrices is enough to see which option is right.",
-        "Take N = diag(a1, a2, a3) and M = diag(m1, m2, m3). The condition M^2 = N^4 means each mi = ±ai^2. The condition M ≠ N^2 holds as soon as one entry has mi = -ai^2 (for example a1 = 1, m1 = 1 and a2 = 1, m2 = -1).",
-        "Then det(M + MN) = det(M) det(I + N) = product of mi(1 + ai). With a2 = 1, m2 = -1 the factor is -2, and the remaining factors are a1^2(1 + a1) and a3^2(1 + a3) with m = +a^2. The cubic a^3 + a^2 takes every real value, so by choosing a3 suitably the determinant can be any real number, for example by fixing a1 = 1 and solving a3^2(1 + a3) = t/(-4) for any target t.",
-        "So det(M + MN) is not restricted to 1/22, not always negative, and not always 0, which rules out options a and b. Since it can take any real value, option c is correct."
-      ]
+      "steps": []
     }
   }
 }

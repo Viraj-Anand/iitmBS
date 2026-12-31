@@ -178,7 +178,7 @@
       ]
     },
     "cs2007-2025-t2-endterm-an-q179": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-reverified",
       "override": true,
       "officialKey": [
         "c",
@@ -190,10 +190,10 @@
         "d"
       ],
       "steps": [
-        "Recall how a decision tree grows: it repeatedly picks the best split on a feature and threshold (or category) by a purity measure such as Gini or entropy, and overfitting comes from growing the tree too deep, not too shallow.",
-        "Option a is false: a tree that is too shallow underfits, and overfitting happens when the maximum depth is set too large. Option b is true: the algorithm evaluates every feature and picks the best split, so the order of the columns in the dataset does not change the result.",
-        "Option c is true: the greedy splitting makes trees unstable, so small changes in the training data can change the chosen splits and the resulting structure. Option d is true: numerical features are split by thresholds and categorical features are split by category groups, so both types are supported.",
-        "The true statements are b, c and d. Option a is the only one that is wrong."
+        "Too shallow a tree underfits; overfitting comes from excessive depth, so a is false.",
+        "Splits are chosen by impurity over all features, so feature order does not matter.",
+        "Small data changes can change the chosen splits and the whole tree.",
+        "Trees handle numerical and categorical features. Answer: b, c, d."
       ]
     }
   }

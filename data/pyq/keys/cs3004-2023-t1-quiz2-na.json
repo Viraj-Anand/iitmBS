@@ -153,25 +153,13 @@
     },
     "cs3004-2023-t1-quiz2-na-q114": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b",
         "c",
         "e",
         "f"
       ],
-      "optionIds": [
-        "a",
-        "b",
-        "c",
-        "e"
-      ],
-      "steps": [
-        "Vanishing gradients happen because the sigmoid's derivative is at most 0.25, so backpropagated gradients shrink multiplicatively with depth. Useful remedies either use activations with larger or non-saturating derivatives, give better-initialised layers, or give gradients a shortcut path.",
-        "Tanh (a) has a derivative up to 1 and is zero-centred, and GELU (b) is non-saturating for positive inputs, so both keep gradients from shrinking as quickly as sigmoid. Residual connections (e) add identity shortcuts that let gradients flow past many layers unchanged.",
-        "Unsupervised layerwise pretraining (c), as in stacked autoencoders or deep belief networks, gives each layer a good initial set of weights before end-to-end supervised fine-tuning, which is a recognised way to ease vanishing gradients.",
-        "Supervised layer-by-layer training with sigmoids (d) still uses the saturating sigmoid, so the gradient problem remains. Constraining weights with regularisation (f) such as L2 keeps weights small, which makes sigmoid derivatives and gradients even smaller, so it worsens the problem. The answer is a, b, c and e."
-      ]
+      "steps": []
     }
   }
 }

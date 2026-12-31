@@ -13,18 +13,10 @@
     },
     "da5001-2023-t2-quiz2-na-q144": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "Divide-and-conquer means splitting a problem into smaller independent sub-problems, solving each one separately, and then combining the partial results.",
-        "In the MapReduce model, the Map step splits the input into independent pieces that are processed in parallel, which is the divide part, while the Reduce step combines the partial outputs into the final result, which is the conquer part.",
-        "Spark, Hadoop and MapReduce are software frameworks or platforms that implement this paradigm, so pairing them does not name the paradigm itself. The pair Map and Reduce names the two operations that carry out the divide and combine steps, so the answer is the option Map and Reduce."
-      ]
+      "steps": []
     },
     "da5001-2023-t2-quiz2-na-q145": {
       "optionIds": [
@@ -49,19 +41,10 @@
     },
     "da5001-2023-t2-quiz2-na-q147": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "d"
-      ],
       "optionIds": [
         "d"
       ],
-      "steps": [
-        "Sorting 1 petabyte is only fast if the work is spread across all 10 machines in parallel and no single machine has to hold or scan the whole data set, so the method should use parallel local sorting followed by merging.",
-        "Option a fails because the master would have to merge the whole 1 petabyte through one machine, which is a bottleneck and cannot fit in its memory. Option b fails because hashing scatters keys without preserving order, so it does not produce a sorted file, and giving each of billions of lines its own machine is impossible with 10 machines.",
-        "Option c fails because finding the Nth largest value and repeating it for every line S times means scanning the petabyte file over and over, which is far too slow.",
-        "Option d works best: each machine sorts its own share with a memory-limited mergesort (external sort on disk, in parallel), and then the sorted runs are merged in pairs across machines, so the heavy work is done in parallel and the merges are spread out. This is the most likely to finish soonest in practice."
-      ]
+      "steps": []
     },
     "da5001-2023-t2-quiz2-na-q148": {
       "optionIds": [

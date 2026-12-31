@@ -148,21 +148,12 @@
     },
     "da5013-2025-t3-quiz1-na-q89": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b",
         "c",
         "d"
       ],
-      "optionIds": [
-        "b",
-        "c"
-      ],
-      "steps": [
-        "Estimate the memory needed. In 32-bit precision a 7B model needs about 28 GB for weights, 28 GB for gradients and 56 GB for Adam's two states, roughly 112 GB in total, far above the 24 GB GPU. The fix must cut the weight, gradient and optimizer memory, not just the batch or learning rate.",
-        "Increasing the learning rate changes only the update size, not memory use. Gradient accumulation only simulates a larger batch, but the batch size is already 1, so the memory peak does not drop. Switching to SGD removes the Adam states, but the fp32 weights and gradients alone still need about 56 GB, so it does not make the run fit by itself.",
-        "LoRA freezes the base model and trains only small low-rank adapters, which shrinks gradient and optimizer memory to a tiny fraction. Quantization (8-bit or 4-bit) stores the frozen base weights in far fewer bits, shrinking the 28 GB weight footprint (to about 3.5 GB at 4-bit). Together these (as in QLoRA) bring the run within 24 GB, so options b and c are the correct answers."
-      ]
+      "steps": []
     }
   }
 }

@@ -215,72 +215,39 @@
     },
     "ms4001-2026-t1-endterm-an-q4": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "30",
-      "value": "70",
-      "steps": [
-        "Use Littlewood's rule: keep protecting seats for business travellers until the chance that business demand exceeds the protection level equals the economy fare divided by the business fare, which is 2500/7500 = 1/3.",
-        "Business demand is uniform on 10 to 40, so P(D > y) = (40 - y)/30. Setting (40 - y)/30 = 1/3 gives y = 30, so 30 seats are protected for business travellers.",
-        "The booking limit for economy passengers is the total capacity minus the protected business seats, which is 100 - 30 = 70 seats."
-      ]
+      "value": "30",
+      "steps": []
     },
     "ms4001-2026-t1-endterm-an-q5": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "70",
-      "value": "30",
-      "steps": [
-        "The protection level is the number of seats kept back for the higher-fare (business) class, found with Littlewood's rule: protect y seats so that the probability that business demand exceeds y equals the economy fare divided by the business fare.",
-        "Here that ratio is 2500 / 7500 = 1/3. Business demand is uniform between 10 and 40, so P(demand > y) = (40 - y) / 30.",
-        "Setting (40 - y) / 30 = 1/3 gives 40 - y = 10, so y = 30. The protection level is therefore 30 seats for business passengers, leaving 70 seats open to economy."
-      ]
+      "value": "70",
+      "steps": []
     },
     "ms4001-2026-t1-endterm-an-q10": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "5773.5",
-      "value": "3464",
-      "steps": [
-        "The Economic Order Quantity is the order size that minimises total inventory cost, given by EOQ = sqrt(2 x D x S / H), where D is annual demand, S is the ordering cost per order and H is the carrying cost per unit per year.",
-        "Here D = 24,000 kg, S = ₹500 per order and H = ₹2 per kg per year. So 2 x D x S = 2 x 24,000 x 500 = 24,000,000, and dividing by H = 2 gives 12,000,000.",
-        "Taking the square root gives EOQ = sqrt(12,000,000), which is about 3464.1 kg. Rahul should order roughly 3,464 kg of tea leaves each time."
-      ]
+      "value": "5773.5",
+      "steps": []
     },
     "ms4001-2026-t1-endterm-an-q9": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b"
       ],
-      "optionIds": [
-        "a"
-      ],
-      "steps": [
-        "In a dynamic programming formulation, a stage is one of the layers the problem is divided into, and each stage is solved using the states of the previous stage.",
-        "In the egg dropping DP, the table is built with one row per number of eggs and one column per number of floors. The number of floors is the quantity whose value changes within each row, so it is the state, not the stage.",
-        "The number of eggs on hand is the quantity that is reduced when an egg breaks, so each stage corresponds to a count of eggs. The number of eggs that broke is not a stage, since it is only an outcome of a drop.",
-        "So a stage is defined by the number of eggs on hand, which is option a."
-      ]
+      "steps": []
     },
     "ms4001-2026-t1-endterm-an-q15": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "model": "claude-reverified",
+      "optionIds": [
         "a",
         "b",
         "c",
         "d"
       ],
-      "optionIds": [
-        "a",
-        "b",
-        "c"
-      ],
       "steps": [
-        "Recall that the distribution network structure (how many facilities there are, where they sit, and which markets they serve) is a supply chain design decision. Its effects show up in the cost categories that depend on physical locations and flows of goods.",
-        "Inventory costs are affected, because fewer or more central warehouses change how much safety stock and cycle stock must be held. Transportation costs are affected, because the distances, lane structure and shipment sizes between facilities and customers change with the network.",
-        "Facilities and handling costs are affected, because the number, size and location of warehouses and distribution centres directly determine fixed facility costs and material handling costs. Information is not a cost that the network structure directly changes, and price is not a supply chain cost category at all, so options d and e are wrong.",
-        "The correct options are a (Inventory), b (Transportation) and c (Facilities and handling)."
+        "Network structure decides how many facilities exist and where they are.",
+        "That changes inventory, transportation and facilities and handling costs.",
+        "It also changes information cost, since more nodes need more coordination and visibility systems.",
+        "Price is set by the market and strategy, not directly by network structure. Answer: inventory, transportation, facilities and handling, information."
       ]
     }
   }

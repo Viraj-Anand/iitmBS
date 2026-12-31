@@ -203,7 +203,7 @@
       ]
     },
     "ms2001-2022-t3-endterm-an-q139": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-reverified",
       "override": true,
       "officialKey": [
         "c"
@@ -212,72 +212,49 @@
         "d"
       ],
       "steps": [
-        "Recall that the slope of a demand curve is the change in price divided by the change in quantity, so its numerical value depends on how each of those two quantities is measured.",
-        "Changing the unit of quantity (say, from units to dozens) changes the size of each quantity change, and changing the unit of price (say, from rupees to dollars) changes the size of each price change. Both effects alter the slope, so option a (quantity units only) and option b (price units only) are each incomplete.",
-        "Option c is wrong because the slope is not unit-free; only the elasticity, which uses percentage changes, is free of units. The slope therefore depends on both the quantity units and the price units, which is option d."
+        "Price elasticity is a ratio of percentage changes, so it has no units.",
+        "The slope of the demand curve is change in price divided by change in quantity.",
+        "Changing the units of price or of quantity rescales the slope, so it depends on both.",
+        "Answer: the units used to measure quantity and price."
       ]
     },
     "ms2001-2022-t3-endterm-an-q144": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "b"
-      ],
       "optionIds": [
-        "a",
         "b"
       ],
-      "steps": [
-        "Think about which costs and results move with the number of units sold. Cost of goods sold is the cost of the units actually sold, so it rises with sales volume. Fixed costs stay the same whatever the volume, so they do not change.",
-        "Profit rises with sales volume as long as each extra laptop sold brings in more revenue than its variable cost, which is the normal case. So more sales means more profit.",
-        "Closing inventory moves the other way: if sales go up while stock is not replenished by the same amount, more units leave the warehouse and closing inventory falls. It does not increase with sales."
-      ]
+      "steps": []
     },
     "ms2001-2022-t3-endterm-an-q143": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "model": "claude-reverified",
+      "optionIds": [
         "a",
         "c"
       ],
-      "optionIds": [
-        "a"
-      ],
       "steps": [
-        "Average Days of Inventory measures how long stock sits in the warehouse before it sells, so it is read as the opposite of demand speed: a large value means stock is moving slowly.",
-        "A high-demand product sells quickly, so its stock turns over fast and its days of inventory is low. That makes option b wrong.",
-        "If replenishment from the Mother Distribution Center lags behind the sales at the receiving DC, stock runs down and days of inventory falls, so option c is the opposite of what a high value signals.",
-        "A high value means stock is sitting too long, which points to inventory that is difficult to sell, so option a is correct. Option d about return orders is not the standard meaning of a high Average Days of Inventory, so only option a applies."
+        "Average days of inventory is how many days stock sits before it is sold.",
+        "A high value means stock moves slowly, so it is hard to sell, and it can also mean replenishment is outpacing sales.",
+        "A heavy flow of sales or many returns would lower or not directly raise the figure, so those are wrong.",
+        "Answer: the first and third options."
       ]
     },
     "ms2001-2022-t3-endterm-an-q154": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "e"
       ],
-      "optionIds": [
-        "a"
-      ],
-      "steps": [
-        "Net margin is what is left of revenue after all costs are taken out, so it rises when revenue goes up and falls when any cost goes up.",
-        "Revenue is the only item in the list that is added to net margin, so an increase in Revenue raises the net margin.",
-        "Direct Material Cost, Direct Labour Cost and Shipping Cost are all costs deducted from revenue, so an increase in any of them lowers the net margin, and Insufficient Information is not needed because the rule is clear. The only correct option is Revenue."
-      ]
+      "steps": []
     },
     "ms2001-2022-t3-endterm-an-q157": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "model": "claude-reverified",
+      "optionIds": [
         "b"
       ],
-      "optionIds": [
-        "e"
-      ],
       "steps": [
-        "Scheduled maintenance is planned downtime, so it is normally taken out of Planned Production Time rather than counted as Lost Time. Check which OEE inputs that change would touch.",
-        "Run Time = Planned Production Time minus Lost Time. Removing the two maintenance shifts from Planned Production Time leaves Lost Time unchanged, so Run Time is unchanged.",
-        "Availability = Run Time / Planned Production Time is not necessarily changed, because the planned time and run time are reduced together. Performance uses Total Count, Run Time and Ideal Run Rate, which are all unaffected. Quality uses only Good Count and Total Count, which are also unaffected, so none of availability, performance or quality is certainly affected."
+        "Scheduled maintenance is planned downtime, which cuts the time the machine is available to run.",
+        "That lowers availability.",
+        "Performance and quality concern speed and defects while running, so they are not certain to change.",
+        "Answer: only availability."
       ]
     }
   }

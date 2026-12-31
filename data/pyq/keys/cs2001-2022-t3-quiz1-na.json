@@ -161,34 +161,17 @@
     },
     "cs2001-2022-t3-quiz1-na-q65": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "a"
-      ],
       "optionIds": [
         "a"
       ],
-      "steps": [
-        "This is a cover notice rather than a subject question. It asks you to confirm, against your hall ticket, that this paper is the subject you registered to write.",
-        "The paper is headed Diploma Level: Database Management Systems, so the only check needed is whether that matches a subject on your hall ticket. The notice says to check the section at the top for your registered subjects if it does not match.",
-        "Taking the paper as the DBMS exam you are scheduled for, the confirmation is affirmative, so the answer is YES."
-      ]
+      "steps": []
     },
     "cs2001-2022-t3-quiz1-na-q74": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "d"
       ],
-      "optionIds": [
-        "c"
-      ],
-      "steps": [
-        "Look at the constraints: manages is 1:1, and both Manager and Department have total participation (double lines). Under these conditions the relationship is best captured by one merged relation holding all attributes of both entities.",
-        "The merged relation needs to hold mgr_num, mgr_name, dept_num and dept_name in one table. Options a and b either leave out dept_num entirely or keep two separate tables with no link, so the manages relationship is lost.",
-        "Option d also merges correctly, but it makes (mgr_num, dept_num) a composite key. Since mgr_num alone identifies each row, that key is not minimal, so it is not the correct primary key.",
-        "Option c merges all four attributes into Mgr_dept with mgr_num alone as the primary key. This is the correct relational schema."
-      ]
+      "steps": []
     }
   }
 }

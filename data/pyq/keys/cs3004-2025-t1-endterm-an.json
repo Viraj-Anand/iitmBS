@@ -317,14 +317,8 @@
     },
     "cs3004-2025-t1-endterm-an-q224": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "0.25",
-      "value": "1.00",
-      "steps": [
-        "In CBOW the input is built only from the context word embeddings (columns of the word matrix), and the true label's embedding enters the loss only through the context matrix. So a gradient step on the word embedding of the target word only changes it if that word appears in the input.",
-        "Here the sample is context \"two\" with target \"three\". The forward pass uses only the word-matrix column for \"two\", which is (1, 1). The column for \"three\" in W_word, which is (1, 2), does not appear anywhere in the loss, so its gradient is zero.",
-        "Hence one gradient descent step with eta = 1 leaves the word embedding of \"three\" unchanged at (a, b) = (1, 2), so b - a = 2 - 1 = 1.00."
-      ]
+      "value": "0.25",
+      "steps": []
     }
   }
 }

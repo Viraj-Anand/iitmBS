@@ -238,19 +238,10 @@
     },
     "se2001-2022-t2-quiz1-na-q264": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "c"
       ],
-      "optionIds": [
-        "d"
-      ],
-      "steps": [
-        "Read each option as a pattern: a quantifier like * or ? makes a separator optional, and + makes it required, while a plain hyphen or colon must appear exactly once.",
-        "The first two sample strings use the extended form with hyphens and colons (ending in +00:00 or Z), and the third uses the basic form with no separators (20220506T130056Z). Options a and c use * and ? on the separators, so they also accept the basic form and match all three strings, which rules them out.",
-        "Option b uses + on the separators, so it needs at least one hyphen or colon. That rejects the basic form, but it is an unnecessary and less precise way of writing the extended form.",
-        "Option d uses exact hyphens and colons with the Z or +00:00 suffix. It matches the two extended-format strings and rejects the basic-format string 20220506T130056Z, so it is the correct choice."
-      ]
+      "steps": []
     }
   }
 }

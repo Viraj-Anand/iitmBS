@@ -465,33 +465,17 @@
     },
     "cs4021-2024-t3-endterm-fn-q157": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "The vertex cover LP minimises the sum of x_v over all vertices, subject to x_u + x_v >= 1 for every edge (u, v) and x_v >= 0.",
-        "G is the 4-cycle a-b, b-d, d-c, c-a. Adding the four edge constraints gives 2(x_a + x_b + x_c + x_d) >= 4, so the sum of all x_v is at least 2 for any feasible solution.",
-        "Setting every vertex to 1/2 is feasible and gives total 2, so the LP optimum is exactly 2 and cannot be less than 2. The statement is false, so option b is correct."
-      ]
+      "steps": []
     },
     "cs4021-2024-t3-endterm-fn-q185": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "b"
-      ],
       "optionIds": [
         "b"
       ],
-      "steps": [
-        "The statement claims DISJOINT CLUSTER VERTEX DELETION is NP-hard, so the task is to decide whether the given input structure makes it hard or tractable. The key is that the input already supplies a set S of k+1 vertices whose removal leaves a cluster graph, and the solution T must avoid S.",
-        "Because G - S is already a cluster graph, every induced P3 (path on three vertices) in G must use a vertex of S, and the vertices of S are the only ones whose adjacency to the cluster graph G - S can be inconsistent. The restriction that T avoids S and has size at most k limits the search to choices built from a constant number of vertices of S, so the problem can be solved by a bounded search rather than by an unbounded general search.",
-        "So the problem is not NP-hard under the usual assumption P is not equal to NP. The statement is therefore False, and option b is the correct choice."
-      ]
+      "steps": []
     },
     "cs4021-2024-t3-endterm-fn-q164": {
       "model": "claude-haiku-5-5",

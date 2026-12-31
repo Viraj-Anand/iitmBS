@@ -155,19 +155,10 @@
     },
     "cs2004-2025-t2-quiz2-na-q66": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "c"
-      ],
-      "steps": [
-        "Compute the mean of the data points first, then centre each point by subtracting it. The covariance matrix is the average of the outer products of the centred points, and its eigenvalues are then found from the trace and determinant.",
-        "The mean of (1,2), (3,4), (5,6) is (3,4). The centred points are (-2,-2), (0,0) and (2,2). Each non-zero centred point contributes [[4,4],[4,4]], so the sum of outer products is [[8,8],[8,8]].",
-        "Dividing by N = 3 gives the covariance matrix [[8/3, 8/3], [8/3, 8/3]]. Its trace is 16/3 and its determinant is 0, so the eigenvalues are 16/3 and 0. This uses the 1/N convention, which matches option c; the 1/(N-1) convention would give 8 and 0 instead.",
-        "The eigenvalues are λ1 = 16/3 and λ2 = 0, which is option c."
-      ]
+      "steps": []
     }
   }
 }

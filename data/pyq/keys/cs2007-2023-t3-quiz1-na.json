@@ -102,21 +102,13 @@
     },
     "cs2007-2023-t3-quiz1-na-q176": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "c"
       ],
-      "optionIds": [
-        "d"
-      ],
-      "steps": [
-        "In k-means++, each new center is picked with probability proportional to D(x)^2, where D(x) is the distance from point x to its nearest existing center. So the point with the largest squared distance from (2, 2) has the highest chance.",
-        "Using Manhattan distance from (2, 2): (3, 3) gives 2, (4, 4) gives 4, (10, 10) gives 16, (12, 12) gives 20, and (13, 13) gives 22.",
-        "Squaring these gives 4, 16, 256, 400 and 484. The largest is 484 for (13, 13), so (13, 13) has the highest probability of being chosen as the second cluster mean."
-      ]
+      "steps": []
     },
     "cs2007-2023-t3-quiz1-na-q177": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-reverified",
       "override": true,
       "officialKey": [
         "b"
@@ -125,37 +117,22 @@
         "a"
       ],
       "steps": [
-        "Euclidean distance between two points is the square root of the sum of squared differences in each coordinate. Since the square root does not change which mean is nearest, it is enough to compare squared distances.",
-        "From (-5, 10) to (3, 3): the differences are 8 and 7, so the squared distance is 64 + 49 = 113.",
-        "From (-5, 10) to (10, 10): the differences are 15 and 0, so the squared distance is 225. From (-5, 10) to (12, 12): the differences are 17 and 2, so the squared distance is 289 + 4 = 293.",
-        "The smallest squared distance is 113, to the mean (3, 3). So the point (-5, 10) is closest to (3, 3), which is option a, and option d does not apply."
+        "Squared distance from (-5,10) to (3,3) is 64+49=113.",
+        "To (10,10) it is 225+0=225; to (12,12) it is 289+4=293.",
+        "The smallest is (3,3). Answer: (3, 3)."
       ]
     },
     "cs2007-2023-t3-quiz1-na-q175": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "0.25",
-      "value": "0.32",
-      "steps": [
-        "A Beta(a, b) prior combined with binomial data (x successes out of n trials) gives a Beta(a + x, b + n - x) posterior, and the posterior mean is (a + x) / (a + b + n).",
-        "Here the prior is Beta(3, 4), and the data are 15 conversions out of 50 users, so there are 15 successes and 35 failures.",
-        "The posterior is Beta(3 + 15, 4 + 35) = Beta(18, 39). Its mean is 18 / (18 + 39) = 18/57 ≈ 0.3158, which is 0.32 to two decimals."
-      ]
+      "value": "0.25",
+      "steps": []
     },
     "cs2007-2023-t3-quiz1-na-q179": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "e"
-      ],
-      "steps": [
-        "Let v be an eigenvector of K = X^T X with eigenvalue λ, so K v = λ v. Test whether u = X v is an eigenvector of C = (1/n) X X^T.",
-        "Compute C u = (1/n) X X^T X v = (1/n) X (K v) = (λ/n) X v = (λ/n) u. So u = X v is an eigenvector of C, which means multiplying by X does the transformation.",
-        "The transpose X^T goes the other way (it maps eigenvectors of C to eigenvectors of K), and the inverses X^-1, C^-1 and K^-1 are not the right map. So the answer is X itself."
-      ]
+      "steps": []
     }
   }
 }

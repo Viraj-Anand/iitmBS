@@ -257,33 +257,21 @@
     },
     "ms2001-2025-t3-endterm-an-q19": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "c"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "The key idea is that an average hides variation. A daily metric is only useful for spotting stockouts if the daily stock and sales values themselves are visible, not just a summary of the whole month.",
-        "The manager's formula uses only the total units sold (3,000 / 30 = 100 per day) and the average of two endpoint stock levels ((400 + 400) / 2 = 400). Both figures are monthly or endpoint summaries, so no single day's stock level enters the calculation.",
-        "Because the data gives stock only on Day 1 and Day 30, a day when stock fell to zero or near zero in the middle of the month would leave the result unchanged at about 0.25. The smoothing hides exactly the stockout days the manager wants to find, so option b is the correct answer. Option a is wrong because the units-versus-COGS choice is not the core flaw, and option d is wrong because daily figures can be estimated from monthly data, just not reliably enough to detect stockouts."
-      ]
+      "steps": []
     },
     "ms2001-2025-t3-endterm-an-q3": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "model": "claude-reverified",
+      "optionIds": [
         "b"
       ],
-      "optionIds": [
-        "d"
-      ],
       "steps": [
-        "The conversion rate is Closed Won leads divided by Demo Completed leads, so the cohort used for the numerator and the denominator has to be defined the same way. A time window applied to a stage-change date can split a lead's history across the window boundary.",
-        "The query applies the last-12-month filter to Stage_Change_Date in the Opportunities table. A lead whose demo happened before the window but whose Closed Won happened inside it is counted in the numerator but never in the denominator.",
-        "That mismatch inflates the numerator relative to the denominator. The effect is larger for channels with long sales cycles, so their conversion rates are pushed upward, while the correct approach is to define the cohort by Lead CreatedDate (or by a lead's own demo date) for both stages.",
-        "The other options do not produce this upward bias: DISTINCT LeadID removes duplicate counting, leaving out leads that never reached demo does not inflate a Demo-to-Won rate, and the demo-before-won ordering is a secondary check rather than the main source of the bias."
+        "The numerator counts Closed Won leads and the denominator counts Demo Completed leads, each filtered only by the date of that stage row.",
+        "A lead can be Closed Won in the window while its demo row falls outside the window, or never exists in the data.",
+        "Such leads add to the numerator but not the denominator, which pushes the ratio up for some channels.",
+        "So not tying demo to occur before the Closed Won date for the same lead is the issue. Leads that never reached demo should not be in the denominator."
       ]
     }
   }

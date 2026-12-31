@@ -114,21 +114,13 @@
     },
     "bt4002-2026-t1-quiz2-na-q16": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "d"
       ],
-      "optionIds": [
-        "b"
-      ],
-      "steps": [
-        "The nodes of an overlap graph are the k-mers (reads) themselves, so count the 4-mers cut from the string, one per starting position, and check whether any repeat.",
-        "The string CAAACTACCACGGATACA has 18 characters, so taking every 4-character window gives 18 - 4 + 1 = 15 windows: CAAA, AAAC, AACT, ACTA, CTAC, TACC, ACCA, CCAC, CACG, ACGG, CGGA, GGAT, GATA, ATAC, TACA.",
-        "All 15 of these 4-mers are distinct, so none is merged or dropped. The overlap graph therefore has 15 nodes, which matches option b; the other options (13, 14, 16) do not match the count of windows."
-      ]
+      "steps": []
     },
     "bt4002-2026-t1-quiz2-na-q18": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-reverified",
       "override": true,
       "officialKey": [
         "b"
@@ -137,10 +129,10 @@
         "d"
       ],
       "steps": [
-        "The k-mers have length 4, so the original sequence is built by overlapping 4-mers: each next 4-mer shares its first three letters with the previous one's last three. Checking each option's 4-mers against the given list of 17 is the way to decide.",
-        "Option a (CAAACTACCACGGATACAGC) produces the 4-mers ACAG and CAGC, which are not in the list. It also misses ACAC and CACC, so it is wrong.",
-        "Option b (CTATGCCGTAGGCGGTACTAA) contains CTAT, which is not in the list, and option c (ATCGGTACAACGGTTA) contains ATCG, which is also not in the list. Both are wrong.",
-        "Option d (CAAACTACCACGGATACACC) gives the 4-mers CAAA, AAAC, AACT, ACTA, CTAC, TACC, ACCA, CCAC, CACG, ACGG, CGGA, GGAT, GATA, ATAC, TACA, ACAC, CACC. These are exactly the 17 given k-mers with no extras, so the answer is CAAACTACCACGGATACACC."
+        "Generate all 4-mers of each candidate and compare with the given 17 k-mers.",
+        "CAAACTACCACGGATACACC gives exactly the same set of 17 k-mers.",
+        "The other candidate gives extra k-mers (CAGC, ACAG) and misses ACAC and CACC, and the remaining ones are different sequences.",
+        "Answer: CAAACTACCACGGATACACC."
       ]
     },
     "bt4002-2026-t1-quiz2-na-q19": {
@@ -166,21 +158,11 @@
     },
     "bt4002-2026-t1-quiz2-na-q21": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "c",
         "d"
       ],
-      "optionIds": [
-        "c",
-        "d",
-        "e"
-      ],
-      "steps": [
-        "The Metabolic Support Index for A measures the fraction of A's stuck reactions that become unstuck because of B. So MSI is 0 exactly when B relieves none of A's stuck reactions, or when A has no stuck reactions to relieve in the first place.",
-        "Option c is correct: if the number of stuck reactions in A is unchanged in the presence of B, then B relieves none of them, so MSI is 0. Option d is correct: with no stuck reactions in A initially, there is nothing to relieve, so MSI is 0 (the index is taken as 0 in this case).",
-        "Option e is also correct: if no metabolites are exchanged, B cannot supply A with anything, so A's stuck reactions cannot be relieved and MSI is 0. Option a is wrong because relieving all of A's stuck reactions gives MSI = 1, not 0, unless A had none to begin with (which is already covered by d). Option b is wrong because it concerns B's stuck reactions, not A's MSI."
-      ]
+      "steps": []
     },
     "bt4002-2026-t1-quiz2-na-q22": {
       "optionIds": [
@@ -195,23 +177,12 @@
     },
     "bt4002-2026-t1-quiz2-na-q24": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "a",
-        "b",
-        "c"
-      ],
       "optionIds": [
         "a",
         "b",
         "c"
       ],
-      "steps": [
-        "Each sequence is a node, and an edge exists only when two sequences align with a score above the threshold. So adding a new sequence means deciding, for each existing node, whether it gets an edge to the new one.",
-        "Inserting a new node into a graph that already has n nodes means comparing the new sequence against each of those n nodes, so it needs n comparisons. The statement that it is a node-level task also holds, since the work is about placing one node and its edges, not recomputing the whole graph.",
-        "If every alignment has the same score and that score is above the threshold, every pair of nodes gets an edge, so the graph is complete. This is true.",
-        "Nothing forces the graph to split into exactly two connected components. Depending on the sequences and the threshold, it could be one component, several components, or any other number, so the claim of exactly two is false. The correct options are a, b and c."
-      ]
+      "steps": []
     },
     "bt4002-2026-t1-quiz2-na-q25": {
       "optionIds": [
@@ -226,24 +197,12 @@
     },
     "bt4002-2026-t1-quiz2-na-q26": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "b",
         "c"
       ],
-      "optionIds": [
-        "a",
-        "b",
-        "c",
-        "d"
-      ],
-      "steps": [
-        "Genome assembly rebuilds a genome from many short sequencing reads, often using overlap or de Bruijn graphs, so any problem in the reads or the graph makes the assembly harder.",
-        "Erroneous reads are a challenge because sequencing machines make base-calling mistakes, which create false k-mers or wrong overlaps that must be corrected or filtered.",
-        "Large volumes of data are a challenge because a human-scale genome produces billions of reads, which demands heavy memory, computation and storage.",
-        "Duplicate sequences (repeats) are a challenge because identical stretches in different places make the graph ambiguous, and an incomplete graph arises when low coverage or repeat collapse leaves gaps or broken paths. So all four options are genuine challenges."
-      ]
+      "steps": []
     },
     "bt4002-2026-t1-quiz2-na-q27": {
       "optionIds": [

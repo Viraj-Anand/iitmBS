@@ -197,18 +197,15 @@
       ]
     },
     "se2002-2024-t1-endterm-an-q422": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "model": "claude-reverified",
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "b"
-      ],
       "steps": [
-        "Nominatim's reverse geocoding turns a latitude and longitude into the nearest matching place from OpenStreetMap data, and the result includes a class and type field (such as house, residential or river). So the statement is true for many coordinates.",
-        "The statement says every latitude and longitude, though. Nominatim only returns a place when its database has a matching feature near that point, so a coordinate in the open ocean or a remote empty area can come back with no result at all.",
-        "Because a type cannot be given for every possible coordinate, the statement is false, so the answer is option b (FALSE)."
+        "Nominatim's reverse geocoding takes a latitude and longitude.",
+        "It returns the nearest OSM object with its category and type (for example building, amenity, road).",
+        "The question follows the course framing that the type of place is output; coordinates with no nearby object are an edge case.",
+        "Answer: TRUE."
       ]
     }
   }

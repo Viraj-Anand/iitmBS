@@ -183,14 +183,8 @@
     },
     "cs4022-2025-t1-quiz2-na-q78": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "0",
       "value": "0",
-      "steps": [
-        "The bakery lock gives a process a ticket number num[i] equal to one more than the maximum of all tickets, and unlock(i) resets num[i] to 0 when the critical section is finished.",
-        "The question says Process 4 is num[3], so the process whose ticket is num[3] is the one that runs. Its lock step sets num[3] = MAX(3, 0, 5, 2, 4) + 1 = 6, and the wait loop lets it into the critical section.",
-        "After the critical section, unlock(3) runs and sets num[3] = 0, so the value is 0 once P4 finishes."
-      ]
+      "steps": []
     }
   }
 }

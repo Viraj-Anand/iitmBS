@@ -222,14 +222,8 @@
     },
     "cs3003-2025-t3-endterm-fn-q8": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": "2",
-      "value": "4",
-      "steps": [
-        "Alpha-Beta prunes the remaining children of a MIN node once its value falls to or below alpha, where alpha is the best value already secured by MAX ancestors. Here the path is root 2 (MAX), 14 (MIN), 4 (MAX), 10 (MIN), N (MAX), so N is a child of the MIN node with current value 10, and its siblings are that node's other children.",
-        "The MAX ancestors on the path are the root (2) and the depth-2 node (4), so alpha for the MIN node holding 10 is max(2, 4) = 4. A cutoff of N's siblings happens when N's eval drops the MIN node's value to alpha or below, i.e. N must be at most 4.",
-        "Among the allowed even values, the cutoff threshold is N = 4. Any value at or below 4 would also trigger the cutoff, but 4 is the value at the threshold where alpha equals the MIN node's value, so the answer is 4."
-      ]
+      "value": "2",
+      "steps": []
     }
   }
 }

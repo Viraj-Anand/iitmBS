@@ -213,55 +213,25 @@
     },
     "cs1001-2025-t1-endterm-an-q11": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "d"
-      ],
       "optionIds": [
-        "b",
-        "c",
         "d"
       ],
-      "steps": [
-        "The functions last, init, rest and length work on the stored values: last gives the final item, init gives everything except the final item, rest gives everything except the first item, and length counts items (for a dictionary, the number of keys).",
-        "Option a is wrong: last(D[\"x\"]) is 30, but init(D[\"y\"]) is the list [5, 15], not a number, so adding it gives a type error rather than 35. Option c is right: D[\"z\"] has two keys, \"a\" and \"b\", so length returns 2.",
-        "Option d is right: rest(D[\"x\"]) is [20, 30], and its last item is 30. Option b is right: init(D[\"z\"]) removes the last key-value pair (\"b\": 200) from the dictionary, leaving only \"a\": 100.",
-        "So the correct options are b, c and d."
-      ]
+      "steps": []
     },
     "cs1001-2025-t1-endterm-an-q8": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "b"
       ],
-      "optionIds": [
-        "a",
-        "b",
-        "c"
-      ],
-      "steps": [
-        "Trace how the two lists are built: inList collects [word, part of speech] pairs for every row whose part of speech is not 'adjective', and inList is only added to outList when a row's word ends with a full stop.",
-        "Because inList is reset to an empty list whenever start is True, and start becomes True right after a word ending in a full stop, each block of rows between full stops forms one sentence. So each element of outList is one sentence's inList.",
-        "Therefore outList is a list of lists, and each inner list holds the word and part of speech pairs for one sentence with the adjectives left out. Options a, b and c all match this description.",
-        "Option d is wrong because outList does not keep the adjectives at all: rows with part of speech 'adjective' are skipped when filling inList, so the list never contains only adjectives."
-      ]
+      "steps": []
     },
     "cs1001-2025-t1-endterm-an-q15": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "d"
-      ],
-      "steps": [
-        "The dictionary itemD is built by updateDict, which first creates one entry per shop name (D[Y.ShopName]) and then, for each item A in that bill, stores the running total of A.Cost under D[ShopName][A.Item].",
-        "In the second part of the pseudocode, i loops over keys(itemD), so i is a shop name, and j loops over keys(itemD[i]), so j is an item name within that shop.",
-        "So itemD[i][j] holds the total of all costs recorded for item j at shop i, which is the cost of item j in shop i. It is a sum of costs, not revenue, and the shop and item are not swapped."
-      ]
+      "steps": []
     }
   }
 }

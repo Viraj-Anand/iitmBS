@@ -25,7 +25,7 @@
       ]
     },
     "cs2001-2026-t1-endterm-fn-q14": {
-      "model": "claude-haiku-5-5",
+      "model": "claude-reverified",
       "override": true,
       "officialKey": [
         "a",
@@ -37,11 +37,10 @@
         "c"
       ],
       "steps": [
-        "Recall the RAID definitions: RAID 0 is pure striping, RAID 1 is mirroring, RAID 3 is bit-interleaved striping with a dedicated parity disk, and RAID 4 is block-interleaved striping with a dedicated parity disk.",
-        "Option a is correct: RAID 0 spreads data across disks in stripes but keeps no redundant or parity information, so a single disk failure loses data.",
-        "Option b is correct: RAID 1 keeps two identical copies of the data on two different disks, which gives redundancy at the cost of half the capacity.",
-        "Option c is correct in the usual textbook (Silberschatz-style) definition: RAID 3 uses bit-level striping with one dedicated parity disk.",
-        "Option d is wrong: in RAID 4 the parity is stored on one dedicated disk, not distributed. That single parity disk becomes a bottleneck for writes, so write performance is low. Distributed parity is the feature of RAID 5, not RAID 4."
+        "RAID 0 is striping only, no redundancy: true.",
+        "RAID 1 mirrors on two disks: true.",
+        "RAID 3 is bit-level striping with dedicated parity: true.",
+        "RAID 4 uses a dedicated parity disk, which makes writes slow; distributed parity is RAID 5, so d is false. Answer: a, b, c."
       ]
     },
     "cs2001-2026-t1-endterm-fn-q17": {

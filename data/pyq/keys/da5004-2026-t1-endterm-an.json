@@ -177,23 +177,12 @@
     },
     "da5004-2026-t1-endterm-an-q19": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "a",
         "b",
         "d"
       ],
-      "optionIds": [
-        "a",
-        "c",
-        "d"
-      ],
-      "steps": [
-        "Gradual unfreezing (as in ULMFiT) starts by training only the top, task-specific layers and then unfreezes lower layers one at a time, so the order runs from top to bottom. Multi-task learning can cause negative transfer, so it does not help every task equally.",
-        "Option a is correct: gradual unfreezing moves from the task-specific top layers toward the input layers. Option d is also correct: by changing the pre-trained weights slowly, gradual unfreezing reduces the catastrophic forgetting of pre-trained representations.",
-        "Option b is wrong because multi-task learning in T5 does not improve every task uniformly; some tasks can lose performance when they share the model with others. Option c is correct: the T5 study found that multi-task pre-training followed by task-specific fine-tuning generally does better than multi-task training alone.",
-        "The correct options are a, c and d."
-      ]
+      "steps": []
     }
   }
 }

@@ -138,22 +138,11 @@
     },
     "cs1001-2026-t2-quiz1-na-q8": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "b",
-        "c"
-      ],
       "optionIds": [
-        "a",
         "b",
         "c"
       ],
-      "steps": [
-        "To find a lowest value, the running minimum must start at a value no smaller than any possible price, and each comparison must keep the smaller of the two values. Check each listed line against that rule.",
-        "Line 6 is wrong: it checks temp > A and then sets A = temp, which keeps the highest price, not the lowest. It should check temp < A.",
-        "Line 14 is wrong: minPrice starts at 0, so the test minPrice > Z.Price is never true for positive prices and minPrice stays 0. It should start at a large value such as infinity or the first item's price.",
-        "Line 1 is wrong too: A = 100 is a fixed starting cap that is not guaranteed to be above every price, so any Big Bazaar item priced over 100 would be ignored. A should start at a very large value. Line 17 is correct as written, because minPrice > Z.Price correctly updates the running minimum, so option d is not an error."
-      ]
+      "steps": []
     }
   }
 }

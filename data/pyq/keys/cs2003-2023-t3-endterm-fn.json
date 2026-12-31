@@ -367,19 +367,10 @@
     },
     "cs2003-2023-t3-endterm-fn-q79": {
       "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "optionIds": [
         "b"
       ],
-      "optionIds": [
-        "c"
-      ],
-      "steps": [
-        "The curl request has no genre in its body or query string, so the genre value must come from the URL path or from the parser. Option a and option b use a variable named genre that is not defined in the function (only a movie parameter in b), so they would raise an error and return a 500 status instead of 200 OK.",
-        "Option d returns the whole args dictionary, which contains both the movie and genre keys, so it does not return the genre only.",
-        "Option c calls parser.parse_args() and returns only the key 'Genre' with the value args['genre']. This returns just the genre field and completes without an error, giving status 200 OK.",
-        "So option c is the correct choice for the POST-FUNCTION slot. Note that all four options define get rather than post, which is a mismatch with the POST request in the curl command, but among the given choices only c returns the genre only with status 200 OK."
-      ]
+      "steps": []
     }
   }
 }

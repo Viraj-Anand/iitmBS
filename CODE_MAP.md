@@ -39,7 +39,7 @@ Where everything lives, and which file to edit for a given change. Paths are fro
 | Official PYQ keys that the published papers lack | `data/pyq/official-keys.json` (read from the exam PDFs), put into `public/pyq/official-keys.json` by `scripts/pyq/prepare-catalog.mjs`, applied in `src/lib/pyq/key-fixes.ts` |
 | PYQ leaderboard | `src/components/pyq/leaderboard.tsx` (screen), `supabase/migrations/0040_…sql` (the ranking query) |
 | Scientific calculator | `src/components/sci-calculator.tsx`, `src/lib/sci-calc.ts` |
-| Notes pages (the static HTML notes) | `notes/<course>/`, built by `notes/_engine/` |
+| Notes pages (the static HTML notes) | `notes/<course code>/`, built by `notes/_engine/`. `was` in `data/notes.json` is a short name used before; its old addresses still work |
 | Visitor counter | `src/components/site-chrome.tsx` (sends), `supabase/migrations/0003_stats.sql` (counts) |
 
 ## Folder by folder

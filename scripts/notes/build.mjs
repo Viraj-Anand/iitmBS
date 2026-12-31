@@ -150,6 +150,23 @@ const stampTime = (dir) => {
     }
   }
 };
+for (const { was } of sets) if (was) fs.rmSync(path.join(OUT, was), { recursive: true, force: true });
 stampTime(OUT);
 // How often each week is asked in past papers, added to the built pages.
 injectHotspots({ root: ROOT, out: OUT, sets });
+
+// Notes that had a short name before (`was` in data/notes.json): every old address opens the same page and place at the new one.
+let moved = 0;
+for (const { slug, was } of sets) {
+  if (!was) continue;
+  for (const file of files(path.join(OUT, slug)).filter((name) => path.basename(name) === "index.html")) {
+    const page = path.relative(path.join(OUT, slug), path.dirname(file)).split(path.sep).filter(Boolean).map((part) => `${part}/`).join("");
+    const to = `${BASE}/notes/${slug}/${page}`;
+    const old = path.join(OUT, was, page);
+    fs.mkdirSync(old, { recursive: true });
+    fs.writeFileSync(path.join(old, "index.html"), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>This page has moved</title><meta name="robots" content="noindex"><link rel="canonical" href="${SITE}/notes/${slug}/${page}">`
+      + `<script>location.replace(${JSON.stringify(to)}+location.search+location.hash)</script><noscript><meta http-equiv="refresh" content="0;url=${to}"></noscript></head><body><p>This page has moved to <a href="${to}">its new address</a>.</p></body></html>\n`);
+    moved++;
+  }
+}
+console.log(`notes: ${moved} old addresses lead to the new ones`);

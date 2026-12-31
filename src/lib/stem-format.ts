@@ -39,8 +39,22 @@ function findRun(text: string, s: Scheme, maxItems: number): Hit[] {
   return hits;
 }
 
+function bullets(text: string): string | null {
+  const parts = text.split(/\s*[•●▪]\s*/);
+  if (parts.length < 3) return null;
+  const lead = parts[0].trim();
+  const items = parts.slice(1).map((x) => x.trim());
+  if (items.some((x) => !x)) return null;
+  const lastParts = items[items.length - 1].split(TAIL);
+  let tail = "";
+  if (lastParts.length > 1) { items[items.length - 1] = lastParts[0].trim(); tail = lastParts.slice(1).join(" ").trim(); }
+  return `${lead ? `<p>${esc(lead)}</p>` : ""}<ul class="stem-list">${items.map((it) => `<li><span class="stem-mk">•</span><span>${esc(it)}</span></li>`).join("")}</ul>${tail ? `<p>${esc(tail)}</p>` : ""}`;
+}
+
 function block(text: string): string {
   text = text.trim();
+  const b = bullets(text);
+  if (b) return b;
   for (let si = 0; si < SCHEMES.length; si++) {
     const s = SCHEMES[si];
     const hits = findRun(text, s, si === 6 ? ASSERT_MAX : 10);

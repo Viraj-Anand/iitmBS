@@ -883,7 +883,7 @@ function QuestionBlock({ paper, question, response, mode, revealed, hints = 0, b
       )}
       {question.origin && !readOnly && <p className="-mt-2 mb-3 text-xs text-muted">from {question.origin.label}</p>}
       <div className="relative">
-        {passage && <div data-draw-part="passage" className="mb-4 rounded-xl border border-line bg-surface p-4 text-sm leading-6" dangerouslySetInnerHTML={{ __html: passage.html || passage.stemHtml || "" }} />}
+        {passage && <div data-draw-part="passage" className="mb-4 rounded-xl border border-line bg-surface p-4 text-sm leading-6" dangerouslySetInnerHTML={{ __html: formatStem(passage.html || passage.stemHtml || "") }} />}
         {question.stemContent ? (
           <div data-draw-part="question"><PositionedContent zoom blocks={question.stemContent} /></div>
         ) : (

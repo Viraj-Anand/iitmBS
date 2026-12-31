@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { MessageCircle, X } from "lucide-react";
 import { browserClient } from "@/lib/supabase";
 import { useCompanion } from "./companion-provider";
@@ -15,10 +15,14 @@ const KINDS = [
     note: "Only the site team sees this.", thanks: "Thanks! The site team will read it." },
 ] as const;
 
+const REPORT = "companion-report";
+/** Opens the feedback box on "Problem", from a link or button anywhere on the site. */
+export const openReport = () => window.dispatchEvent(new Event(REPORT));
+
 /** Floating "Feedback" button, open on every page. Signed-in users can leave
- * one short note of each kind; it re-submits (edits) on a second send. */
+ * one note of praise (a second send changes it) and several problems and suggestions. */
 export function FeedbackWidget() {
-  const { user } = useCompanion();
+  const { user, signIn, enabled } = useCompanion();
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const [kind, setKind] = useState<(typeof KINDS)[number]["id"]>("praise");
@@ -27,7 +31,22 @@ export function FeedbackWidget() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState("");
 
+  const field = useRef<HTMLTextAreaElement>(null);
+  const [asked, setAsked] = useState(0);
+
   const chosen = KINDS.find((k) => k.id === kind)!;
+
+  useEffect(() => {
+    const report = () => {
+      setKind("problem");
+      setStatus((now) => (now === "sending" ? now : "idle"));
+      setOpen(true);
+      setAsked((count) => count + 1);
+    };
+    window.addEventListener(REPORT, report);
+    return () => window.removeEventListener(REPORT, report);
+  }, []);
+  useEffect(() => { if (asked) field.current?.focus({ preventScroll: true }); }, [asked]);
 
   useEffect(() => {
     if (!open) return;
@@ -48,11 +67,11 @@ export function FeedbackWidget() {
   }
 
   // It would cover the message box there.
-  if (/^\/chat\/?$/.test(path)) return null;
+  if (!open && /^\/chat\/?$/.test(path)) return null;
   return (
     <div className="fixed bottom-4 right-4 z-40 sm:bottom-6 sm:right-6">
       {open && (
-        <div className="mb-3 w-[min(90vw,22rem)] rounded-2xl border border-line bg-surface p-4 shadow-[0_28px_60px_-28px_var(--shadow)]">
+        <div role="dialog" aria-label="Share feedback" className="mb-3 w-[min(90vw,22rem)] rounded-2xl border border-line bg-surface p-4 shadow-[0_28px_60px_-28px_var(--shadow)]">
           <div className="flex items-center justify-between gap-2">
             <h2 className="text-base font-medium text-heading">Share feedback</h2>
             <button type="button" aria-label="Close" onClick={() => setOpen(false)} className="rounded-full p-1 text-muted hover:bg-hover hover:text-ink">
@@ -60,7 +79,10 @@ export function FeedbackWidget() {
             </button>
           </div>
           {!user ? (
-            <p className="mt-2 text-sm text-muted">Sign in to send praise, a problem or a suggestion.</p>
+            <div className="mt-2 text-sm text-muted">
+              <p>Sign in to send praise, a problem or a suggestion.</p>
+              {enabled && <button type="button" onClick={signIn} className="mt-3 min-h-10 rounded-full bg-accent px-4" style={{ color: "var(--on-accent)" }}>Sign in with Google</button>}
+            </div>
           ) : status === "sent" ? (
             <p className="mt-2 text-sm text-muted">{chosen.thanks}</p>
           ) : (
@@ -83,6 +105,7 @@ export function FeedbackWidget() {
                 className="w-full rounded-lg border border-line bg-canvas px-3 py-2 text-sm outline-none focus:border-accent/50"
               />
               <textarea
+                ref={field}
                 value={body}
                 onChange={(e) => setBody(e.target.value)}
                 placeholder={chosen.placeholder}

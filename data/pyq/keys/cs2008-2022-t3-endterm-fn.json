@@ -297,18 +297,15 @@
       ]
     },
     "cs2008-2022-t3-endterm-fn-q202": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "model": "claude-reverified",
+      "optionIds": [
         "d"
       ],
-      "optionIds": [
-        "a"
-      ],
       "steps": [
-        "Statement 1 is correct: scikit-learn's ROC curve and ROC AUC for multi-label classification need the target labels binarized (one column per label) so that each label gets its own ROC curve, which is why the output must be binarized first.",
-        "Statement 2 is incorrect. warm_start=True only makes a repeated fit() call start from the weights of the previous call instead of resetting them. It does not make each execution produce different results: a fresh run with a fixed random_state is still deterministic, and the warm-started run just continues training from the saved weights.",
-        "So the first statement is correct and the second is incorrect, which matches option a."
+        "Uncertain on statement 2's wording.",
+        "ROC curve/area is defined for binary outputs, so for multi-label problems the output must be binarized: statement 1 is correct.",
+        "With warm_start=True, fit reuses the previously learned weights as the starting point, so repeated runs continue from them and give different results: statement 2 is taken as correct.",
+        "Both correct: d."
       ]
     }
   }

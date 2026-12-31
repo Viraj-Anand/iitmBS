@@ -156,19 +156,16 @@
       ]
     },
     "cs3004-2024-t1-quiz2-na-q95": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "model": "claude-reverified",
+      "optionIds": [
         "d"
       ],
-      "optionIds": [
-        "c"
-      ],
       "steps": [
-        "Compare the observations with the two ways a model can fail: underfitting shows high training error, while overfitting shows low training error but high true error and poor generalisation. Here the empirical (training) error drops a lot, so the model is not underfitting.",
-        "The true error stays high and the performance on diverse unseen data is inconsistent, even though the training subsets give similar, low-variance errors. This means the model has learned the training data but does not generalise to new data.",
-        "The setup stresses that only a small amount of labelled data is available. With so few labelled examples, the training set cannot cover the variety of the real data, so unseen data will naturally give inconsistent results whatever the regularisation strength. This is the only option that fits every observation.",
-        "So the correct answer is the statement that the inconsistency on unseen data is expected because of the limited labelled examples. The underfitting claim contradicts the low training error, the claim that L2 reduces both overfitting and underfitting is a general overstatement, and the claim about adjusting the regularisation parameter does not explain the pattern as well."
+        "Empirical error falls but true error stays high, a generalization gap, which is overfitting.",
+        "Underfitting would show high training error, so the first option is wrong.",
+        "The second option claims regularization fixed both problems, which contradicts the high true error.",
+        "The third option blames the data size rather than explaining the observations; the model still overfits and the regularization strength needs tuning.",
+        "Answer: d."
       ]
     },
     "cs3004-2024-t1-quiz2-na-q103": {

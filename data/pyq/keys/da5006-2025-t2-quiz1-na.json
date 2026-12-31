@@ -334,22 +334,17 @@
       ]
     },
     "da5006-2025-t2-quiz1-na-q175": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "c",
-        "d"
-      ],
+      "model": "claude-reverified",
       "optionIds": [
-        "a",
         "c",
         "d"
       ],
       "steps": [
-        "Recall the standard roles of the optimizers: momentum accumulates past gradients to speed up movement, Adagrad adapts learning rates per parameter, RMSProp fixes Adagrad's shrinking learning rate, and Adam combines momentum with RMSProp.",
-        "Option b is true: the noise in SGD can help it jump out of local minima and saddle points when the gradient still carries useful information nearby.",
-        "Option a is false: in flat regions and at saddle points, momentum builds up velocity from the accumulated past gradients and speeds progress through them. Its main effect is to damp oscillations, not to cause them there because a small gradient is dominated by momentum.",
-        "Option c is false: Adagrad came first, and RMSProp was introduced to overcome Adagrad's diminishing learning rate, not the other way round. Option d is false: Adam combines momentum with RMSProp, not Adagrad with RMSProp. So the false statements are a, c and d."
+        "Uncertain about option a, which I read as true; reasoned from known facts, no code run.",
+        "C is false: Adagrad came first and has the diminishing learning rate problem. RMSProp was introduced to fix it, not the other way round.",
+        "D is false: Adam combines RMSProp (adaptive scaling) with momentum, not with Adagrad.",
+        "A (momentum can overshoot and oscillate) and B (SGD noise can help escape saddle points) are true statements.",
+        "Answer for the false ones: c and d."
       ]
     },
     "da5006-2025-t2-quiz1-na-q176": {

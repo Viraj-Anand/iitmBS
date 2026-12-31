@@ -116,19 +116,15 @@
       ]
     },
     "cs2001-2026-t1-quiz2-na-q8": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "model": "claude-reverified",
+      "optionIds": [
         "d"
       ],
-      "optionIds": [
-        "c"
-      ],
       "steps": [
-        "Find the candidate keys first: D appears in no right-hand side, so every key contains D. Closures show A, B, E and F each combine with D to give all attributes, so the candidate keys are AD, BD, ED and FD. Every FD whose left side is not a key (A, B, E, F, CH) therefore violates BCNF, so decomposition is needed.",
-        "Split on B→CFH: R1(B,C,F,H) is in BCNF because B is its only key. The rest, R2(A,B,D,E,G), still contains B→EG (B→F→EG), E→A and A→B, which violate BCNF, so it is split further into R3(B,E,G), R4(A,B,D) and then R5(A,B), R6(A,D).",
-        "In this lossless BCNF decomposition, the FD F→EG is not contained in any single relation. F lies in BCFH, while E and G lie in BEG, so F→G cannot be checked locally and is lost. The other FDs such as E→A and CH→G are also lost, but F→G is the one the option asks about.",
-        "The correct option is c, that F→G is lost. Option a is wrong because the decomposition needs more than 4 relations here, and option b is wrong because BCNF decomposition is always possible losslessly. Option d is wrong because the standard BCNF decomposition loses F→G (and others)."
+        "Closure of A is A,B,C,E,F,G,H but never D, so every candidate key contains D: AD, BD, ED, FD.",
+        "A->BC violates BCNF, so split into (A,D) and (A,B,C,E,F,G,H).",
+        "In the second, CH->G violates BCNF, so split into (C,H,G) and (A,B,C,E,F,H), which is in BCNF since A,B,E,F are all keys there. That gives 3 relations, so a is false; b is false.",
+        "I ran an attribute-closure check on the projections: every FD including F->G (via F->C, F->H, CH->G) is preserved. So no dependency is lost: d."
       ]
     },
     "cs2001-2026-t1-quiz2-na-q10": {

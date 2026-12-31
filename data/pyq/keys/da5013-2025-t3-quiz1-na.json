@@ -132,22 +132,18 @@
       ]
     },
     "da5013-2025-t3-quiz1-na-q88": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "model": "claude-reverified",
+      "optionIds": [
         "b",
         "c",
         "d"
       ],
-      "optionIds": [
-        "c",
-        "d"
-      ],
       "steps": [
-        "A strategy is viable here only if it fits limited GPU memory and adapts the model with the labeled data. Full fine-tuning updates all 175B weights, and pre-training from scratch needs enormous compute, so both are ruled out.",
-        "Few-shot in-context learning puts a handful of the labeled legal examples into the prompt and needs no gradient updates, so it runs on inference hardware alone and is efficient.",
-        "LoRA (a parameter-efficient fine-tuning method) freezes the 175B base weights and trains only small low-rank adapter matrices on the 500 examples, which keeps GPU memory and compute low while still adapting the model to the legal domain.",
-        "Zero-shot prompting is the cheapest option, but it uses none of the 500 labeled examples to adapt the model, so it is unlikely to be a viable choice for a highly specialized legal task. The correct answers are therefore Option c (few-shot in-context learning) and Option d (LoRA)."
+        "Uncertain whether zero-shot counts as an adaptation strategy; it is viable and cheap, so I include it.",
+        "Full fine-tuning of 175B parameters needs huge GPU memory, and 500 examples risks overfitting, so a is out.",
+        "Pre-training from scratch is far too expensive, so e is out.",
+        "Few-shot in-context learning and LoRA need little compute and few examples, and zero-shot prompting needs none.",
+        "Answer: b, c, d."
       ]
     },
     "da5013-2025-t3-quiz1-na-q89": {

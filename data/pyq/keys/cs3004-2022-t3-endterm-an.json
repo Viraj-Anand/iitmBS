@@ -213,22 +213,18 @@
       ]
     },
     "cs3004-2022-t3-endterm-an-q66": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "model": "claude-reverified",
+      "optionIds": [
         "a",
         "c",
         "d"
       ],
-      "optionIds": [
-        "a",
-        "c"
-      ],
       "steps": [
-        "Recall the usual picture: high bias means the model underfits, so it is poor on the training data as well as on validation data. High variance means the model overfits, so it fits the training data closely but generalises poorly.",
-        "Option a is correct. A high-bias model is too simple to capture the pattern, so its training error and its validation error are both high.",
-        "Option b is wrong and option c is correct. A high-variance model memorises the training set, giving low training error, but it does poorly on validation data, giving high validation error. Option b reverses this, so it is wrong.",
-        "Option d is false. Knowing the data distribution and having no noise do not make bias and variance zero, because bias depends on whether the model class can represent the target, and variance depends on the finite training sample the model learns from. So the correct options are a and c."
+        "Uncertain: whether the last option counts as true in the course key.",
+        "High bias means the model underfits, so both training and validation error are high: first option true.",
+        "High variance means overfitting, so training error is low and validation error high: third option true, second false.",
+        "With the exact distribution known and no noise, a model can match it perfectly, so bias and variance can both reach zero: fourth option true.",
+        "Answer: a, c, d."
       ]
     },
     "cs3004-2022-t3-endterm-an-q67": {

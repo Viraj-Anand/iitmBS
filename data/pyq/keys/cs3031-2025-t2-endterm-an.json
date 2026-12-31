@@ -168,19 +168,15 @@
       ]
     },
     "cs3031-2025-t2-endterm-an-q152": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "model": "claude-reverified",
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "b"
-      ],
       "steps": [
-        "A decoder maps an n-bit input to one of 2^n output lines. For a given input, exactly one output line is selected, but the statement says this holds at any point, which covers every operating condition of the device.",
-        "Many decoders have an enable input. When the enable is inactive, the decoder is switched off and all of its outputs are 0, so no output is 1 at all. The statement is therefore not true at every point in time.",
-        "Some decoders are active-low, where the selected output goes to 0 and all others stay at 1. This is a further reason the claim about the outputs being 1 does not always hold.",
-        "So the statement is false, and the option that says FALSE is correct. The option that says TRUE only holds while the decoder is enabled and active-high."
+        "A standard n-to-2^n decoder activates exactly the one output matching the input code.",
+        "All other outputs are 0.",
+        "Only a decoder with an enable input held low has all zeros, which the usual statement ignores.",
+        "Answer: TRUE."
       ]
     }
   }

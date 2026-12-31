@@ -246,18 +246,14 @@
       ]
     },
     "da5006-2024-t2-quiz1-na-q85": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "model": "claude-reverified",
+      "optionIds": [
         "b"
       ],
-      "optionIds": [
-        "a"
-      ],
       "steps": [
-        "Recall how the bilateral filter weights its neighbours. Each neighbour gets a weight that is the product of a spatial Gaussian (distance from the centre pixel) and a range Gaussian (difference in intensity from the centre pixel).",
-        "The range Gaussian makes neighbours with a large intensity difference get a very small weight, but that weight is never set to zero. So every neighbour still contributes to the weighted average, and no pixel is hard-rejected by a threshold.",
-        "Therefore the statement that bilateral filtering does not reject pixels whose values differ too much from the centre value is true. The FALSE option is wrong because it would only be correct if the filter used a hard cut-off that discards such pixels, which it does not."
+        "Bilateral filtering weights neighbours by both spatial distance and intensity difference.",
+        "Pixels whose values differ too much from the centre get near-zero weight, so they are effectively rejected.",
+        "The statement is false."
       ]
     }
   }

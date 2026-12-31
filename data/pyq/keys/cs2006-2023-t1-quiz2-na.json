@@ -178,19 +178,17 @@
       ]
     },
     "cs2006-2023-t1-quiz2-na-q147": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "model": "claude-reverified",
+      "optionIds": [
         "b",
         "c"
       ],
-      "optionIds": [
-        "c"
-      ],
       "steps": [
-        "Recall how a promise chain works: a chain can contain any number of then blocks, and catch and finally are attached to the chain to handle errors and cleanup. Check each statement against that behaviour.",
-        "A chain can have several then blocks, so the statement that it may consist of a number of then blocks is true. The finally block is placed at the end of the chain and runs whatever the outcome, so those statements are also true.",
-        "A catch block does not need a then block before it. For example, somePromise.catch(handler) is valid on its own, so the statement that every catch must be preceded by a then is false. The answer is only the statement about catch needing a preceding then."
+        "A chain can have many then blocks, so the first is true.",
+        "A finally block can be followed by more then blocks, so the second is false.",
+        "A catch can follow the promise directly, so the third is false.",
+        "finally always runs, so the last is true.",
+        "False: b, c."
       ]
     }
   }

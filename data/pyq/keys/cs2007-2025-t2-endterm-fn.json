@@ -170,21 +170,15 @@
       ]
     },
     "cs2007-2025-t2-endterm-fn-q160": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
-        "a",
-        "c"
-      ],
+      "model": "claude-reverified",
       "optionIds": [
         "a",
-        "b",
         "c"
       ],
       "steps": [
-        "Lloyd's algorithm alternates two steps: assign each point to its nearest mean, then recompute each cluster's mean. Each step can only lower or keep the k-means objective (sum of squared distances to assigned means), so whether a partition can repeat depends on whether the objective strictly drops when points move.",
-        "Option a is correct: if at least one point is reassigned, the objective strictly decreases, so the algorithm cannot return to an earlier partition. It only stops when no point changes cluster. Option c is correct for the same reason: once points are reassigned, the objective after the reassignment is strictly smaller. Option d is wrong because the objective decreases, not increases.",
-        "Option b is correct: after a reassignment the recomputed means can coincide (for example, several clusters ending up with the same centroid, which is possible when points lie symmetrically around a common centre). So the means can be the same, even though a point moved."
+        "Each reassignment strictly lowers the objective, so partitions never repeat.",
+        "Means must change when a point moves, so b is false.",
+        "The objective strictly decreases, so c is true and d is false. Answer: a, c."
       ]
     }
   }

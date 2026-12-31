@@ -269,22 +269,17 @@
       ]
     },
     "cs2008-2023-t2-quiz1-na-q186": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "model": "claude-reverified",
+      "optionIds": [
         "a",
         "b",
         "d"
       ],
-      "optionIds": [
-        "a",
-        "d"
-      ],
       "steps": [
-        "Scaling with the mean and variance (standardisation) is sensitive to extreme values, because outliers pull the mean and inflate the variance, so the scaled data can be distorted.",
-        "Option a is correct for that reason. Option b is wrong about the order: RFE fits the model on all features first, drops the least important feature(s), then refits, repeating until the target number of features remains. Option c is wrong because sklearn pipelines can include feature selection steps such as SelectKBest or RFE.",
-        "Option d is correct: calling fit() again on a standard estimator reinitialises it and trains from scratch on the newly passed data, overwriting the previous learned parameters (warm_start is an exception only when explicitly enabled).",
-        "So the correct options are a and d."
+        "Mean and variance are affected by outliers, so a is true.",
+        "RFE removes the least important features repeatedly, so b is true.",
+        "A pipeline can include feature selection, so c is false.",
+        "Calling fit again retrains from scratch, so d is true. Answer: a, b, d."
       ]
     },
     "cs2008-2023-t2-quiz1-na-q194": {

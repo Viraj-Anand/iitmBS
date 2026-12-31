@@ -277,18 +277,14 @@
       ]
     },
     "cs2001-2022-t3-endterm-an-q250": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "model": "claude-reverified",
+      "optionIds": [
         "b"
       ],
-      "optionIds": [
-        "a"
-      ],
       "steps": [
-        "RAID-1 is mirroring: every disk holds a full copy of the same data, so the usable capacity equals the capacity of a single disk, no matter how many copies there are.",
-        "With four disks of 1 TB each, the total raw capacity is 4 TB, but the usable capacity is only 1 TB, since all four disks hold identical data.",
-        "So the effective utilization is 1 TB out of 4 TB, which is 25%. The 50% option would apply only to a two-disk mirror, and 75% and 100% are not possible for mirroring."
+        "RAID-1 mirrors every disk.",
+        "Four disks of 1 TB hold 2 TB of unique data.",
+        "Effective use is 2/4 = 50%."
       ]
     },
     "cs2001-2022-t3-endterm-an-q259": {

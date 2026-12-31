@@ -163,19 +163,13 @@
       ]
     },
     "cs3031-2023-t3-endterm-fn-q6": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "model": "claude-reverified",
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "b"
-      ],
       "steps": [
-        "A decoder maps each input combination to one output line, and whether a line is 1 or 0 depends on the decoder's enable input and its logic polarity.",
-        "The statement says exactly one output is 1 at every instant. That holds only while the decoder is enabled and has a valid input, which is the normal operating case.",
-        "When the enable input is inactive, a standard decoder drives all of its outputs to 0, so there is no single 1 output. Active-low decoders are also not guaranteed to show a single 1 at every moment.",
-        "Because the statement is claimed to hold at any point, the disabled case breaks it, so the statement is FALSE (option b)."
+        "A decoder activates exactly one output line for each input combination.",
+        "All other outputs are 0. The statement is true."
       ]
     },
     "cs3031-2023-t3-endterm-fn-q8": {

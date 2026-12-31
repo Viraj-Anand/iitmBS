@@ -236,19 +236,16 @@
       ]
     },
     "cs1001-2026-t1-endterm-fn-q11": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "model": "claude-reverified",
+      "optionIds": [
         "b",
         "c"
       ],
-      "optionIds": [
-        "b"
-      ],
       "steps": [
-        "A dictionary key can be any immutable value, such as an integer, a tuple or a string, so a key is not always a string. Option a is therefore false.",
-        "Two different keys can hold equal or different values, since nothing in a dictionary forces them to match. So when a != b, D[a] == D[b] may or may not hold, which makes option b true.",
-        "Options c and d are wrong. Option c fails when a and b are the same key, because then a != b is False. Option d fails because rest([3, 4, 7]) returns everything except the first element, giving [4, 7], not [3, 4]."
+        "Keys can be numbers or other immutable values, so a is false.",
+        "Different keys may hold equal values, so D[a]==D[b] may or may not be true: b is true.",
+        "Keys in a dictionary are unique, so two different keys always satisfy a != b: c is true.",
+        "rest of [3,4,7] is [4,7], not [3,4], so d is false (and b is unquoted there). Answer: b, c."
       ]
     }
   }

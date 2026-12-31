@@ -457,7 +457,7 @@ export function Footer({ inline = false }: { inline?: boolean }) {
         <div className="flex flex-wrap items-baseline gap-x-3">
           <p className="font-serif text-base leading-none text-ink">IITMBS</p>
           <span className="rounded-full border border-accent/35 bg-accent/10 px-2 py-px text-[9px] font-medium uppercase leading-4 tracking-[.14em] text-accent">Unofficial Site</span>
-          <p className="text-xs text-muted">Built and kept by Vikash & <a href="https://vivek-k1.github.io" target="_blank" rel="noreferrer" className="text-accent underline underline-offset-2 hover:no-underline">Vivek</a> 🧑🏼‍💻</p>
+          <p className="text-xs text-muted">Built and kept by Vikash & <a href="https://vivek-k1.github.io" target="_blank" rel="noreferrer" className="text-accent underline underline-offset-2 hover:no-underline">Vivek..🧑🏼‍💻</a></p>
         </div>
         <nav className="-ml-2 mt-1 flex flex-wrap gap-x-0.5" aria-label="Site">
           {FOOTER_LINKS.map((item) => {
@@ -479,7 +479,7 @@ export function Footer({ inline = false }: { inline?: boolean }) {
             <div>
               <p className="font-serif text-xl leading-none text-heading">IITMBS</p>
               <span className="mt-1.5 inline-block rounded-full border border-accent/35 bg-accent/10 px-2.5 py-px text-[10px] font-medium uppercase leading-4 tracking-[.14em] text-accent">Unofficial Site</span>
-              <p className="mt-1 text-xs text-muted">Built and kept by Vikash & <a href="https://vivek-k1.github.io" target="_blank" rel="noreferrer" className="text-accent underline underline-offset-2 hover:no-underline">Vivek</a> 🧑🏼‍💻</p>
+              <p className="mt-1 text-xs text-muted">Built and kept by Vikash & <a href="https://vivek-k1.github.io" target="_blank" rel="noreferrer" className="text-accent underline underline-offset-2 hover:no-underline">Vivek..🧑🏼‍💻</a></p>
                 </div>
             {totals && (
               <div className="flex gap-2">

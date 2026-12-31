@@ -4,7 +4,7 @@ import { LISTS_KEY as LISTS, MISTAKES_KEY } from "./collect";
 
 const ATTEMPT = "companion-pyq-attempt-";
 const BEST = "companion-pyq-best-";
-const OWNER = "companion-pyq-owner";
+export const OWNER = "companion-pyq-owner";
 export const PYQ_SYNC_EVENT = "companion-pyq-synced";
 /** Unfinished attempts kept in the account; older ones stay on the device only. */
 const MAX_ATTEMPTS = 25;

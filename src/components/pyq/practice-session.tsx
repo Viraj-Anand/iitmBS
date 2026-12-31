@@ -10,6 +10,7 @@ import { SciCalculator } from "../sci-calculator";
 import type { CheatSheets } from "@/lib/notes";
 import { noteUrl } from "../notes/use-last-read";
 import { pyqAsset } from "@/lib/pyq/assets";
+import { syncGuestScores } from "@/lib/pyq/guest-board";
 import { applyKeyFixes, keyText } from "@/lib/pyq/key-fixes";
 import { loadPractice, sourcePaperId, touchLists, updateMistakes } from "@/lib/pyq/collect";
 import { deleteDrawings, questionKey, redoDrawing, setActiveDrawing, undoDrawing, type Brush } from "@/lib/pyq/drawings";
@@ -365,6 +366,7 @@ export function PracticeSession({ paperId, card, fresh = false, startAt = "", ch
     setPhase("review");
     persist(true);
     void syncPyq(cloud, student?.id);
+    void syncGuestScores(cloud, !!student);
   }
 
   function changeMode(next: Mode) {

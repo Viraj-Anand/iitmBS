@@ -301,7 +301,7 @@ async (page) => {
     const [freshPage] = await Promise.all([
       fresh.p.waitForResponse((response) =>
         response.request().isNavigationRequest() && new URL(response.url()).pathname === myCourses),
-      fresh.p.getByRole("navigation", { name: "Site" }).getByRole("link", { name: "Grades and planner", exact: true }).click(),
+      fresh.p.getByRole("navigation", { name: "Site" }).getByRole("link", { name: "Planner", exact: true }).click(),
     ])
     if (freshPage.headers()["x-companion-test-release"] !== "new") fail("My Courses served stale HTML on the first online visit")
     await val(mark(fresh.p), "55")

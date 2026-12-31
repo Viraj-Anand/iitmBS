@@ -13,6 +13,7 @@ import { AvatarIcon } from "./avatar";
 import type { SearchCourse } from "@/lib/types";
 import { indexText, lectureMatches, matchesQuery, norm } from "@/lib/search";
 import { browserClient } from "@/lib/supabase";
+import { visitorId } from "@/lib/visitor";
 import { formatHm, startPyqTimer } from "@/lib/pyq-time";
 
 // Grades and planner is one page with three tabs, each at its own address.
@@ -23,6 +24,7 @@ const MAIN = [
   { href: "/courses", label: "Courses" },
   { href: "/practice", label: "PYQs" },
   { href: "/chat", label: "Chat" },
+  { href: "/leaderboard", label: "Leaderboard" },
 ];
 const RESOURCES = [
   { href: "/tools/my-term", label: "Grades and planner", note: "This term, marks you need, degree plan" },
@@ -314,6 +316,7 @@ export function CommandPalette() {
       { href: STUDIES[1], label: "Grades", words: "Grade calculator score marks" },
       { href: STUDIES[2], label: "Degree plan", words: "Degree planner CGPA credits" },
       { ...MAIN[2], words: "Student chat" },
+      { ...MAIN[3], words: "Ranking rank top marks PYQ" },
       ...RESOURCES.slice(1),
       { href: "/account", label: "Account" },
     ];
@@ -391,23 +394,10 @@ export function CommandPalette() {
   );
 }
 
-function visitorId() {
-  const key = "companion-visitor";
-  try {
-    const existing = localStorage.getItem(key) || "";
-    if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(existing)) return existing;
-    const id = crypto.randomUUID();
-    localStorage.setItem(key, id);
-    return id;
-  } catch {
-    return "";
-  }
-}
-
 const FOOTER_LINKS = [
   { href: "/", label: "Home" },
-  ...MAIN,
-  // Shorter here, and About is only in the menu.
+  // Shorter here; About and the leaderboard are only in the menu.
+  ...MAIN.slice(0, 3),
   ...RESOURCES.filter((item) => item.href !== "/about/updates").map((item) => (item.href === STUDIES[0] ? { ...item, label: "Planner" } : item)),
 ];
 const DISCLAIMER = "This site is for reference only and may contain errors. Please report any you find, and check the official IITM pages for dates, rules and grades.";

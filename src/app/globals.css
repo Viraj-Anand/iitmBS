@@ -640,3 +640,21 @@ dialog.glass-menu { background: color-mix(in srgb, var(--surface) 95%, transpare
 .stem-list li{display:grid;grid-template-columns:2.6rem 1fr;gap:.25rem;align-items:baseline}
 .stem-mk{font-weight:600;color:var(--accent,#8a1c2f);white-space:nowrap}
 .stem-h{margin:.7rem 0 .15rem;font-weight:600}
+
+/* Leaderboard: the first three stand on steps of different heights, first in the middle. */
+.board-podium { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 0.5rem; max-width: 44rem; margin: 3.5rem auto 1.25rem; }
+.board-step { --metal: #a9692f; display: flex; flex-direction: column; align-items: center; min-width: 0; text-align: center; }
+.board-step[data-place="1"] { --metal: #d4a017; order: 2; }
+.board-step[data-place="2"] { --metal: #8b95a1; order: 1; }
+.board-step[data-place="3"] { order: 3; }
+.board-face { position: relative; display: inline-flex; border-radius: 999px; box-shadow: 0 0 0 3px var(--canvas), 0 0 0 6px var(--metal); }
+.board-crown { position: absolute; bottom: 100%; left: 50%; width: 1.75rem; height: 1.75rem; margin-bottom: 0.35rem; transform: translateX(-50%); color: var(--metal); fill: color-mix(in srgb, var(--metal) 45%, transparent); }
+.board-block { display: block; width: 100%; margin-top: 0.75rem; padding: 1rem 0.5rem; border: 1px solid var(--line); border-top: 4px solid var(--metal); border-radius: 14px 14px 0 0; background: linear-gradient(to bottom, color-mix(in srgb, var(--metal) 16%, var(--surface)), var(--surface)); }
+.board-step[data-place="1"] .board-block { padding-bottom: 4rem; }
+.board-step[data-place="2"] .board-block { padding-bottom: 2.25rem; }
+.board-podium .board-step:only-child { grid-column: 2; }
+@media (prefers-reduced-motion: no-preference) {
+  .board-block { animation: board-rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; transform-origin: bottom; }
+  .board-step[data-place="1"] .board-block { animation-delay: 0.12s; }
+}
+@keyframes board-rise { from { opacity: 0; transform: translateY(1rem); } }

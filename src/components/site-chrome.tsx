@@ -407,8 +407,10 @@ function visitorId() {
 const FOOTER_LINKS = [
   { href: "/", label: "Home" },
   ...MAIN,
-  ...RESOURCES,
+  // Shorter here, and About is only in the menu.
+  ...RESOURCES.filter((item) => item.href !== "/about/updates").map((item) => (item.href === STUDIES[0] ? { ...item, label: "Planner" } : item)),
 ];
+const DISCLAIMER = "This site is for reference only and may contain errors. Please report any you find, and check the official IITM pages for dates, rules and grades.";
 
 /** The course a page is about: a course page, or its papers and sessions in PYQ. The database counts a visitor once per course and day. */
 function courseOf(path: string) {
@@ -475,6 +477,7 @@ export function Footer({ inline = false }: { inline?: boolean }) {
             );
           })}
         </nav>
+        <p className="mt-1.5 border-t border-line pt-1.5 text-xs text-muted">{DISCLAIMER}</p>
       </div>
     </footer>
     ) : (
@@ -499,7 +502,7 @@ export function Footer({ inline = false }: { inline?: boolean }) {
               </div>
             )}
           </div>
-          <nav className="-mx-2 grid grid-cols-2 gap-x-1 gap-y-0.5 sm:grid-cols-3 md:grid-cols-[repeat(5,auto)] lg:shrink-0" aria-label="Site">
+          <nav className="-mx-2 grid grid-cols-2 gap-x-1 gap-y-0.5 sm:grid-cols-[repeat(4,auto)] lg:shrink-0" aria-label="Site">
             {FOOTER_LINKS.map((item) => {
               const on = footerCurrent(path, item.href);
               return (
@@ -508,6 +511,7 @@ export function Footer({ inline = false }: { inline?: boolean }) {
             })}
           </nav>
         </div>
+        <p className="mt-3 border-t border-line pt-3 text-xs text-muted max-sm:pr-14">{DISCLAIMER}</p>
       </div>
     </footer>
     )

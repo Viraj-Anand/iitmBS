@@ -29,7 +29,7 @@ const RESOURCES = [
   { href: "/about/links", label: "Important links", note: "IITM pages, forms and portals" },
   { href: "/tools/nptel", label: "NPTEL courses", note: "Courses you can take for credits" },
   { href: "/scam-alert", label: "Scam alert", note: "Spot fake internship and course mails" },
-  { href: "/about/updates", label: "Updates and contributors", note: "What is new, and who helped" },
+  { href: "/about/updates", label: "About", note: "Updates, contributors, how to help" },
 ];
 // Text links with a thin line on the bar's lower edge: accent for the open page, grey on hover.
 const NAV_LINK = "relative flex h-full items-center gap-1 whitespace-nowrap px-3.5 text-[15px] transition-colors after:absolute after:inset-x-3.5 after:-bottom-px after:h-0.5 after:origin-center after:rounded-full after:transition-transform motion-reduce:after:transition-none";
@@ -500,7 +500,7 @@ export function Footer({ inline = false }: { inline?: boolean }) {
               </div>
             )}
           </div>
-          <nav className="-mx-2 grid grid-cols-2 gap-x-1 gap-y-0.5 sm:grid-cols-3 md:grid-cols-5 lg:w-[38rem]" aria-label="Site">
+          <nav className="-mx-2 grid grid-cols-2 gap-x-1 gap-y-0.5 sm:grid-cols-3 md:grid-cols-[repeat(5,auto)] lg:shrink-0" aria-label="Site">
             {FOOTER_LINKS.map((item) => {
               const on = footerCurrent(path, item.href);
               return (

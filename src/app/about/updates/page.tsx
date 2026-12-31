@@ -1,10 +1,11 @@
 import { loadUpdates, summaryMap } from "@/lib/content";
 import { UpdatesList } from "@/components/updates-list";
-import { Contributors } from "@/components/contributors";
-import { PageHeading, SectionLinks } from "@/components/page-heading";
+import { Contribute, Contributors } from "@/components/contributors";
+import { PageHeading } from "@/components/page-heading";
+import { PageTabs } from "@/components/page-tabs";
 
 export const metadata = {
-  title: "Updates and contributors",
+  title: "About",
   description: "Site changes, new study resources and the people who made IITMBS, the free study companion for the IIT Madras BS degree.",
 };
 
@@ -22,16 +23,12 @@ export default function UpdatesPage() {
   }));
   return (
     <div>
-      <PageHeading title="Updates and contributors" description="What is new on this site, and the people who made it possible." />
-      <SectionLinks label="On this page" items={[
-        { href: "#updates", label: "Updates" },
-        { href: "#contributors", label: "Contributors" },
-        { href: "#contribute", label: "Contribute" },
+      <PageHeading title="About IITMBS" description="What is new on this site, who made it possible, and how you can help." />
+      <PageTabs label="About" tabs={[
+        { id: "updates", label: "Updates", content: <UpdatesList notes={notes} stems={stems} /> },
+        { id: "contributors", label: "Contributors", content: <Contributors /> },
+        { id: "contribute", label: "Contribute", content: <Contribute /> },
       ]} />
-      <div id="updates" className="mt-5 scroll-mt-24">
-        <UpdatesList notes={notes} stems={stems} />
-      </div>
-      <Contributors />
     </div>
   );
 }

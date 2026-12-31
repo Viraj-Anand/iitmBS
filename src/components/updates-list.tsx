@@ -23,7 +23,7 @@ export function UpdatesList({ notes, stems }: { notes: Note[]; stems: Record<str
 
   return (
     <>
-      <div aria-label="Update filters" role="group" className="flex flex-wrap gap-2 border-y border-line py-2">
+      <div aria-label="Update filters" role="group" className="flex flex-wrap gap-2">
         {FILTERS.map(([id, label]) => (
           <button key={id} type="button" onClick={() => setFilter(id)} aria-pressed={filter === id}
             className={`rounded-full border px-3 py-1 text-sm ${filter === id ? "border-accent bg-accent/15 text-accent" : "border-line bg-surface text-muted hover:bg-hover hover:text-ink"}`}>{label}</button>

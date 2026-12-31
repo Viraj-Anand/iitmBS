@@ -19,3 +19,13 @@ export function readyWeeks(data: CourseWeeks, ready: Set<string>): CourseWeeks {
 export function weekLabel(data: CourseWeeks, week: string) {
   return data.titles[week] ? `Week ${week} (${data.titles[week]})` : `Week ${week}`;
 }
+
+/** Question id to the cheat sheet row (topic id in the notes) it is about. Made by scripts/pyq/cheat-anchors.mjs. */
+export async function loadCheatAnchors(code: string): Promise<Record<string, string> | null> {
+  if (!/^[A-Z0-9]+$/.test(code)) return null;
+  try {
+    return (await import(`../../../data/pyq/cheat-anchor/${code}.json`)).default as Record<string, string>;
+  } catch {
+    return null;
+  }
+}

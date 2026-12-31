@@ -26,6 +26,7 @@ const CSS = `<style id="hot-css">
 .hot .note{margin-top:8px;font-size:13px}
 .imp{display:inline-block;margin-left:10px;padding:1px 9px;border-radius:99px;background:var(--ot);color:var(--o);font:600 11px/20px "Plex Sans",sans-serif;letter-spacing:.04em;text-transform:uppercase;vertical-align:middle;white-space:nowrap}
 .imp.v{background:var(--o);color:var(--bg)}
+.csr:target{outline:3px solid var(--o);outline-offset:2px;border-radius:8px;background:var(--ot);scroll-margin-top:72px}
 @media print{.hot{display:none}}
 </style>`;
 
@@ -148,6 +149,15 @@ export function injectHotspots({ root, out, sets }) {
       if (!w) continue;
       const ids = [...new Set(read(file).weeks[week] || [])];
       for (const { slug: chapter } of list) {
+        const cheatPage = path.join(dir, `${chapter}-cheat`, "index.html");
+        if (fs.existsSync(cheatPage)) { // cheat sheet rows get an id so a question can open on its row
+          const c = fs.readFileSync(cheatPage, "utf8");
+          if (!c.includes('id="r-')) {
+            const seen = new Set();
+            const d = c.replace(/<div class="csr">(<div class="csn"><a href="[^"#]*#([^"]+)">)/g, (m, rest, anchor) => (seen.has(anchor) ? m : (seen.add(anchor), `<div class="csr" id="r-${anchor}">${rest}`)));
+            fs.writeFileSync(cheatPage, d.replace(/<style id="hot-css">[\s\S]*?<\/style>\n?/, "").replace("</head>", () => `${CSS}\n</head>`));
+          }
+        }
         const page = path.join(dir, chapter, "index.html");
         if (!fs.existsSync(page)) continue;
         let html = fs.readFileSync(page, "utf8"), next = html;

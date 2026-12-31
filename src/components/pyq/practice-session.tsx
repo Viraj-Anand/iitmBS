@@ -15,7 +15,7 @@ import { deleteDrawings, questionKey, redoDrawing, setActiveDrawing, undoDrawing
 import { syncPyq } from "@/lib/pyq/sync";
 import { gradeQuestion, hasResponse, nextStatus, roundMarks, takesText } from "@/lib/pyq/grade";
 import { mathHtml } from "@/lib/pyq/math";
-import { loadWeeks, weekLabel } from "@/lib/pyq/weeks";
+import { loadCheatAnchors, loadWeeks, weekLabel } from "@/lib/pyq/weeks";
 import { useCompanion } from "../companion-provider";
 import { DialogActions, MoreMenu, PracticeDialog, type MenuItem } from "./practice-dialogs";
 import {
@@ -114,9 +114,11 @@ export function PracticeSession({ paperId, card, fresh = false, startAt = "", ch
   const [draw, setDraw] = useState(false);
   const cheatSet = paper ? cheats?.[paper.code] : undefined;
   const [weekIds, setWeekIds] = useState<Record<string, string[]> | null>(null);
+  const [cheatRows, setCheatRows] = useState<Record<string, string> | null>(null);
   useEffect(() => {
     if (!paper || !cheatSet) return;
     let live = true;
+    void loadCheatAnchors(paper.code).then((data) => { if (live && data) setCheatRows(data); });
     void loadWeeks(paper.code).then((data) => { if (live && data) setWeekIds(data.weeks); });
     return () => { live = false; };
   }, [paper, cheatSet]);
@@ -556,7 +558,7 @@ export function PracticeSession({ paperId, card, fresh = false, startAt = "", ch
             </div>
             {mode === "learn" && <button type="button" className={`min-h-9 rounded-full border px-3 text-xs ${scroll ? "border-accent bg-accent/10" : "border-line hover:bg-hover"}`} onClick={() => setScroll((value) => !value)}>{scroll ? "One question" : "Reading view"}</button>}
             {mode === "learn" && <button type="button" aria-pressed={draw} aria-label="Draw on the question" title="Draw on the question (D)" className={`${scroll ? "" : "max-sm:hidden"} inline-flex min-h-9 min-w-9 items-center justify-center gap-1.5 rounded-full border text-xs sm:px-3 ${draw ? "border-accent bg-accent text-on-accent" : "border-line hover:bg-hover"}`} onClick={() => setDraw((on) => !on)}><Pencil aria-hidden="true" className="size-3.5" /><span className="max-sm:hidden">Draw</span></button>}
-            {mode === "learn" && cheatSet && <a href={noteUrl(cheatSet.slug, cheatWeek && cheatSet.weeks.includes(cheatWeek) ? `week-${cheatWeek}-cheat` : "")} target="_blank" rel="noopener" title="Open the cheat sheet for this question's week in a new tab" className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-full border border-line px-3 text-xs hover:bg-hover"><ClipboardList aria-hidden="true" className="size-3.5" /><span>Cheat sheet</span></a>}
+            {mode === "learn" && cheatSet && <a href={noteUrl(cheatSet.slug, cheatWeek && cheatSet.weeks.includes(cheatWeek) ? `week-${cheatWeek}-cheat` : "") + (cheatWeek && question && cheatRows?.[question.questionId] && cheatSet.weeks.includes(cheatWeek) ? `#r-${cheatRows[question.questionId]}` : "")} target="_blank" rel="noopener" title="Open the cheat sheet in a new tab, on the topic of this question when we can tell" className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-full border border-line px-3 text-xs hover:bg-hover"><ClipboardList aria-hidden="true" className="size-3.5" /><span>Cheat sheet</span></a>}
             {mode === "cbt" && <Clock remain={remain} deadline={deadline} paused={paused} onPause={togglePause} onExpire={submit} />}
             {mode === "cbt" && <button type="button" className="hidden min-h-9 rounded-full border border-line px-3 text-xs text-muted hover:bg-hover sm:block" onClick={() => setDialog("clock")}>Reset</button>}
           </div>

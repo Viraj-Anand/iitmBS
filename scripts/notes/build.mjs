@@ -7,6 +7,7 @@ import crypto from "crypto";
 import fs from "fs";
 import { createRequire } from "module";
 import path from "path";
+import { injectHotspots } from "./hotspots.mjs";
 
 const ROOT = process.cwd();
 const SRC = path.join(ROOT, "notes");
@@ -150,3 +151,5 @@ const stampTime = (dir) => {
   }
 };
 stampTime(OUT);
+// How often each week is asked in past papers, added to the built pages.
+injectHotspots({ root: ROOT, out: OUT, sets });

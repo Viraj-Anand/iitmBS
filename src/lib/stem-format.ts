@@ -61,8 +61,10 @@ function block(text: string): string {
   for (let si = 0; si < SCHEMES.length; si++) {
     const s = SCHEMES[si];
     const hits = findRun(text, s, s.label(0) === "Assertion:" ? ASSERT_MAX : 10);
-    if (hits.length < s.min || hits[0].idx !== 0) continue;
+    if (hits.length === 0 || hits[0].idx !== 0) continue;
     const lead = text.slice(0, hits[0].at).trim();
+    // Two items are enough when the sentence before them introduces a list ("...True or False: 1. ... 2. ...").
+    if (hits.length < (/[:?]$/.test(lead) ? 2 : s.min)) continue;
     // Items that come before the first marker must be a lead sentence, not a stray "I." or "A." inside prose.
     const items = hits.map((h, k) => text.slice(h.end, k + 1 < hits.length ? hits[k + 1].at : undefined).trim());
     let tail = "";

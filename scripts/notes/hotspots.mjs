@@ -46,8 +46,9 @@ function questionText(root, code) {
   return map;
 }
 /** Adds an "Imp" tag to h2/h3 headings that many of this week's past questions are about. */
-function markHeadings(html, ids, texts) {
-  const total = ids.length;
+function markHeadings(html, ids, texts, saved, key) {
+  const total = texts.size ? ids.length : (saved[key] || {}).__total || ids.length;
+  if (texts.size) (saved[key] = saved[key] || {}).__total = ids.length;
   if (total < 20) return html;
   const start = html.indexOf("<main");
   if (start < 0) return html;
@@ -57,7 +58,8 @@ function markHeadings(html, ids, texts) {
     if (!title || SKIP.test(title)) return all;
     const st = tokens(title);
     if (!st.length) return all;
-    const n = ids.filter((id) => { const t = texts.get(id) || ""; return st.every((x) => t.includes(x)); }).length;
+    const n = texts.size ? ids.filter((id) => { const t = texts.get(id) || ""; return st.every((x) => t.includes(x)); }).length : (saved[key] || {})[title] || 0;
+    if (texts.size) (saved[key] = saved[key] || {})[title] = n;
     const share = n / total;
     const level = n >= 20 && share >= 0.15 ? "v" : n >= 5 && share >= 0.07 ? "" : null;
     if (level === null) return all;
@@ -117,6 +119,9 @@ function chapterLine(w, stats, code, up) {
 
 export function injectHotspots({ root, out, sets }) {
   let landing = 0, chapters = 0, topics = 0;
+  // Counts are kept in data/notes-topics.json: the question text is not in git, so a clean build reads them from there.
+  const savedFile = path.join(root, "data", "notes-topics.json");
+  const saved = fs.existsSync(savedFile) ? read(savedFile) : {};
   for (const { slug, code } of sets) {
     const file = path.join(root, "data", "pyq", "weeks", `${code.toUpperCase()}.json`);
     const dir = path.join(out, slug);
@@ -147,10 +152,11 @@ export function injectHotspots({ root, out, sets }) {
         if (!fs.existsSync(page)) continue;
         let html = fs.readFileSync(page, "utf8"), next = html;
         if (!next.includes('class="hot"')) { next = next.replace(/(<main id="content">[\s\S]*?<\/h1>)/, (m) => `${m}\n${chapterLine(w, stats, code, "../../../")}`); if (next !== html) chapters++; }
-        if (!next.includes('class="imp')) { const marked = markHeadings(next, ids, texts); if (marked !== next) { next = marked; topics += (marked.match(/class="imp/g) || []).length; } }
+        if (!next.includes('class="imp')) { const marked = markHeadings(next, ids, texts, (saved[slug] = saved[slug] || {}), chapter); if (marked !== next) { next = marked; topics += (marked.match(/class="imp/g) || []).length; } }
         if (next !== html) fs.writeFileSync(page, next.replace(/<style id="hot-css">[\s\S]*?<\/style>\n?/, "").replace("</head>", () => `${CSS}\n</head>`));
       }
     }
   }
+  if (topics) fs.writeFileSync(savedFile, JSON.stringify(saved, null, 1) + "\n");
   console.log(`notes: PYQ frequency added to ${landing} landing pages and ${chapters} chapters, ${topics} topics marked important`);
 }

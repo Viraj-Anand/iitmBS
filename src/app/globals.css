@@ -634,3 +634,9 @@ dialog.glass-menu { background: color-mix(in srgb, var(--surface) 95%, transpare
 .math sup { vertical-align: .45em; }
 .math sub { vertical-align: -.25em; }
 .math-root { border-top: 1px solid currentColor; padding: 0 .12em; margin-left: .02em; }
+
+/* Question stems split into lists (see src/lib/stem-format.ts). */
+.stem-list{list-style:none;margin:.35rem 0 .6rem;padding:0;display:grid;gap:.35rem}
+.stem-list li{display:grid;grid-template-columns:2.6rem 1fr;gap:.25rem;align-items:baseline}
+.stem-mk{font-weight:600;color:var(--accent,#8a1c2f);white-space:nowrap}
+.stem-h{margin:.7rem 0 .15rem;font-weight:600}

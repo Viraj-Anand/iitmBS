@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { formatStem } from "@/lib/stem-format";
 import Link from "next/link";
 import { Bookmark, Check, ChevronLeft, ClipboardList, Flag, Lightbulb, NotebookPen, Pencil, Sparkles, X } from "lucide-react";
 import { memo, useCallback, useEffect, useMemo, useRef, useState, type MutableRefObject, type SyntheticEvent } from "react";
@@ -887,7 +888,7 @@ function QuestionBlock({ paper, question, response, mode, revealed, hints = 0, b
           <div data-draw-part="question"><PositionedContent zoom blocks={question.stemContent} /></div>
         ) : (
           <div data-draw-part="question">
-            {question.stemHtml && <div className="leading-7" dangerouslySetInnerHTML={{ __html: question.stemHtml }} />}
+            {question.stemHtml && <div className="leading-7" dangerouslySetInnerHTML={{ __html: formatStem(question.stemHtml) }} />}
             {question.stemFigures.map((src) => <Figure key={src} src={src} className="mt-3 max-w-full rounded-md bg-white p-3" />)}
           </div>
         )}

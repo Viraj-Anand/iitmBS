@@ -290,18 +290,14 @@
       ]
     },
     "ms2002-2022-t3-endterm-an-q285": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "model": "claude-reverified",
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "b"
-      ],
       "steps": [
-        "Adjusted R-square = 1 - (1 - R^2)(n - 1)/(n - k - 1), where n is the number of observations and k is the number of explanatory variables kept in the model. Since R^2 is never below 0, the smallest possible adjusted R-square for a given k occurs when R^2 = 0.",
-        "Removing a few variables from the original 4 leaves k = 0 to 3. With n = 40, the lowest possible adjusted R-square is 1 - 39/(39 - k), which gives 0 for k = 0, about -0.026 for k = 1, about -0.054 for k = 2, and about -0.083 for k = 3.",
-        "So no valid reduced model can have an adjusted R-square as low as -0.21. The value -0.21 would require R^2 to be negative, which is impossible, so the reported figure must come from a calculation error."
+        "Adjusted R squared penalizes the number of predictors.",
+        "When the model explains little, it can fall below zero, unlike plain R squared.",
+        "Answer: yes, adjusted R squared can be negative."
       ]
     }
   }

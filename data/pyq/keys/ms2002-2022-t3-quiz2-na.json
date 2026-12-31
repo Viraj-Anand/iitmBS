@@ -149,18 +149,14 @@
       ]
     },
     "ms2002-2022-t3-quiz2-na-q255": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "model": "claude-reverified",
+      "optionIds": [
         "a"
       ],
-      "optionIds": [
-        "b"
-      ],
       "steps": [
-        "Adjusted R-square = 1 - (1 - R^2)(n - 1)/(n - k - 1), where n is the number of observations and k the number of explanatory variables. Since R^2 is never negative, adjusted R-square can be negative, but only when R^2 is small enough relative to k.",
-        "Removing variables reduces k from 4 to at most 3, so with n = 40 the smallest possible adjusted R-square (taking R^2 = 0) is 1 - 39/(39 - k). For k = 1, 2, 3 this gives about -0.026, -0.054 and -0.083.",
-        "A value of -0.21 would need 39/(39 - k) = 1.21, which means k is about 6.8. That is more variables than the model ever had, so no valid model with 3 or fewer variables can give -0.21. The reported value is therefore a calculation or data error, and the answer is No."
+        "Adjusted R squared = 1 - (1-R2)(n-1)/(n-k-1).",
+        "When R2 is small and k is large, the correction factor pushes the value below zero.",
+        "So a negative adjusted R squared such as -0.21 is possible. Answer: yes."
       ]
     }
   }

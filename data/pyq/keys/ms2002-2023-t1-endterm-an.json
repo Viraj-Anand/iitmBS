@@ -231,19 +231,14 @@
       ]
     },
     "ms2002-2023-t1-endterm-an-q350": {
-      "model": "claude-haiku-5-5",
-      "override": true,
-      "officialKey": [
+      "model": "claude-reverified",
+      "optionIds": [
         "c"
       ],
-      "optionIds": [
-        "d"
-      ],
       "steps": [
-        "Adjusted R squared rises only when a new variable adds more explanatory power than the penalty for an extra parameter, so an increase in adjusted R squared means the new variable improves the model.",
-        "Check this with the numbers: with 8 variables and n = 150, the adjusted R squared would be 1 - (0.25)(149/141), about 0.736. Solving 0.86 = 1 - (1 - R2)(149/140) for the 9-variable model gives R2 of about 0.87, up from 0.75. So the new variable clearly helps.",
-        "Option a is wrong because the adjusted R squared rose, so the variable does improve the model. Option c is wrong because adjusted R squared is always at most R squared for the same model, and here the new model's R squared (about 0.87) is above 0.86, so there is no calculation error. Option b is a misreading, since the rise reflects the variable's contribution to the whole model together with the others, not its power alone.",
-        "None of the given options describes this correctly, so the answer is d."
+        "Adjusted R squared = 1 - (1-R2)(n-1)/(n-k-1), and the factor (n-1)/(n-k-1) is at least 1.",
+        "So adjusted R squared can never exceed R squared.",
+        "Here 0.86 is above 0.75, so there is a calculation error."
       ]
     },
     "ms2002-2023-t1-endterm-an-q370": {

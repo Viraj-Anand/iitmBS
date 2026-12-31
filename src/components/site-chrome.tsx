@@ -10,7 +10,6 @@ import { THEMES, useTheme, type Theme } from "./theme-provider";
 import { useCompanion } from "./companion-provider";
 import { useInbox } from "@/lib/use-inbox";
 import { AvatarIcon } from "./avatar";
-import { openReport } from "./feedback-widget";
 import type { SearchCourse } from "@/lib/types";
 import { indexText, lectureMatches, matchesQuery, norm } from "@/lib/search";
 import { browserClient } from "@/lib/supabase";
@@ -475,7 +474,6 @@ export function Footer({ inline = false }: { inline?: boolean }) {
               <SiteLink key={item.href} href={item.href} className={`whitespace-nowrap rounded-md px-2 py-1 text-xs ${on ? "bg-accent/15 font-medium text-accent" : "text-ink hover:bg-hover"}`} aria-current={on ? "page" : undefined}>{item.label}</SiteLink>
             );
           })}
-          <button type="button" onClick={openReport} className="whitespace-nowrap rounded-md px-2 py-1 text-xs text-ink hover:bg-hover">Report an issue</button>
         </nav>
       </div>
     </footer>
@@ -508,7 +506,6 @@ export function Footer({ inline = false }: { inline?: boolean }) {
                 <SiteLink key={item.href} href={item.href} className={`whitespace-nowrap rounded-md px-2.5 py-1 text-sm ${on ? "bg-accent/15 font-medium text-accent" : "text-ink hover:bg-hover"}`} aria-current={on ? "page" : undefined}>{item.label}</SiteLink>
               );
             })}
-            <button type="button" onClick={openReport} className="whitespace-nowrap rounded-md px-2.5 py-1 text-left text-sm text-ink hover:bg-hover">Report an issue</button>
           </nav>
         </div>
       </div>

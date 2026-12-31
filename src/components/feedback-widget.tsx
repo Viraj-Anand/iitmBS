@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { MessageCircle, X } from "lucide-react";
 import { browserClient } from "@/lib/supabase";
 import { useCompanion } from "./companion-provider";
@@ -15,10 +15,6 @@ const KINDS = [
     note: "Only the site team sees this.", thanks: "Thanks! The site team will read it." },
 ] as const;
 
-const REPORT = "companion-report";
-/** Opens the feedback box on "Problem", from a link or button anywhere on the site. */
-export const openReport = () => window.dispatchEvent(new Event(REPORT));
-
 /** Floating "Feedback" button, open on every page. Signed-in users can leave
  * one note of praise (a second send changes it) and several problems and suggestions. */
 export function FeedbackWidget() {
@@ -31,22 +27,8 @@ export function FeedbackWidget() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState("");
 
-  const field = useRef<HTMLTextAreaElement>(null);
-  const [asked, setAsked] = useState(0);
 
   const chosen = KINDS.find((k) => k.id === kind)!;
-
-  useEffect(() => {
-    const report = () => {
-      setKind("problem");
-      setStatus((now) => (now === "sending" ? now : "idle"));
-      setOpen(true);
-      setAsked((count) => count + 1);
-    };
-    window.addEventListener(REPORT, report);
-    return () => window.removeEventListener(REPORT, report);
-  }, []);
-  useEffect(() => { if (asked) field.current?.focus({ preventScroll: true }); }, [asked]);
 
   useEffect(() => {
     if (!open) return;
@@ -67,7 +49,7 @@ export function FeedbackWidget() {
   }
 
   // It would cover the message box there.
-  if (!open && /^\/chat\/?$/.test(path)) return null;
+  if (/^\/chat\/?$/.test(path)) return null;
   return (
     <div className="fixed bottom-4 right-4 z-40 sm:bottom-6 sm:right-6">
       {open && (
@@ -105,7 +87,6 @@ export function FeedbackWidget() {
                 className="w-full rounded-lg border border-line bg-canvas px-3 py-2 text-sm outline-none focus:border-accent/50"
               />
               <textarea
-                ref={field}
                 value={body}
                 onChange={(e) => setBody(e.target.value)}
                 placeholder={chosen.placeholder}

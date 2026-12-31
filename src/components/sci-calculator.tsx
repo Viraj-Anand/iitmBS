@@ -17,9 +17,8 @@ const KEYS: Key[][] = [
   [{ label: "0", put: "0" }, { label: ".", put: "." }, { label: "×10ˣ", put: "e", tone: "fn" }, { label: "%", put: "%", tone: "op" }, { label: "=", run: "equals", tone: "go" }],
 ];
 
-/** A scientific calculator that floats over the page. Type on the keyboard or press the keys. */
-export function SciCalculator({ className = "bottom-4 left-4", panelClassName = `${className} max-h-[calc(100dvh-2rem)]` }: { className?: string; /** Where the open calculator sits, with a max-h that keeps it on the screen. */ panelClassName?: string }) {
-  const [open, setOpen] = useState(false);
+/** A scientific calculator that floats over the page. Type on the keyboard or press the keys. It keeps its numbers while closed. */
+export function SciCalculator({ open, onClose, className }: { open: boolean; onClose: () => void; /** Where it sits, with a max-h that keeps it on the screen. */ className: string }) {
   const [text, setText] = useState("");
   const [result, setResult] = useState("");
   const [trail, setTrail] = useState("");
@@ -56,21 +55,15 @@ export function SciCalculator({ className = "bottom-4 left-4", panelClassName = 
     else { const v = result && !error ? Number(result) : current(); if (!Number.isNaN(v)) setMemory(memory + (action === "mplus" ? v : -v)); }
   };
 
-  if (!open) {
-    return (
-      <button type="button" onClick={() => setOpen(true)} aria-label="Open the scientific calculator" title="Scientific calculator" className={`fixed z-40 inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-surface px-3.5 text-sm text-ink shadow-lg hover:bg-hover print:hidden ${className}`}>
-        <Calculator className="size-4 text-accent" aria-hidden /><span className="max-sm:hidden">Calculator</span>
-      </button>
-    );
-  }
+  if (!open) return null;
   return (
-    <div role="dialog" aria-label="Scientific calculator" onKeyDown={(event) => { event.stopPropagation(); if (event.key === "Escape") setOpen(false); }}
-      className={`fixed z-[60] w-[min(20rem,calc(100vw-1.5rem))] overflow-y-auto overscroll-contain rounded-2xl border border-line bg-surface px-3 pb-3 text-ink shadow-2xl print:hidden ${panelClassName}`}>
+    <div role="dialog" aria-label="Scientific calculator" onKeyDown={(event) => { event.stopPropagation(); if (event.key === "Escape") onClose(); }}
+      className={`fixed z-[60] w-[min(20rem,calc(100vw-1.5rem))] overflow-y-auto overscroll-contain rounded-2xl border border-line bg-surface px-3 pb-3 text-ink shadow-2xl print:hidden ${className}`}>
       <div className="sticky top-0 z-10 -mx-3 flex items-center justify-between gap-2 bg-surface px-3 py-2">
         <p className="flex items-center gap-1.5 text-sm font-medium"><Calculator className="size-4 text-accent" aria-hidden /> Calculator</p>
         <div className="flex items-center gap-1.5">
           <button type="button" aria-pressed={degrees} onClick={() => setDegrees(!degrees)} className="min-h-8 rounded-full border border-line px-2.5 text-xs hover:bg-hover" title="Angles for sin, cos and tan">{degrees ? "DEG" : "RAD"}</button>
-          <button type="button" onClick={() => setOpen(false)} aria-label="Close the calculator" className="grid size-8 place-items-center rounded-full hover:bg-hover"><X className="size-4" aria-hidden /></button>
+          <button type="button" onClick={() => onClose()} aria-label="Close the calculator" className="grid size-8 place-items-center rounded-full hover:bg-hover"><X className="size-4" aria-hidden /></button>
         </div>
       </div>
       <div className="rounded-xl border border-line bg-canvas px-3 py-2 text-right">

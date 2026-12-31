@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { ArrowUpRight, BadgeCheck } from "lucide-react";
+import { BadgeCheck } from "lucide-react";
 import type { LinkDirectoryItem } from "@/lib/types";
 import { PageHeading, SectionLinks } from "./page-heading";
 import { ResourceStatus } from "./resource-status";
@@ -44,7 +44,6 @@ function LinkRow({ item }: { item: LinkDirectoryItem }) {
       <div className="flex shrink-0 items-center gap-2 pt-0.5">
         {item.src === "student" && <span className="text-[11px] leading-5 text-muted">Student-run</span>}
         {primary && <ResourceStatus url={primary.url} auth={primary.auth ?? item.auth} short />}
-        {primary && <ArrowUpRight aria-hidden="true" className="size-4 text-muted group-hover:text-accent" />}
       </div>
     </li>
   );

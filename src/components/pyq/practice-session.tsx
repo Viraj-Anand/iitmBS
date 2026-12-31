@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { formatStem } from "@/lib/stem-format";
 import Link from "next/link";
-import { Bookmark, Check, ChevronLeft, ClipboardList, Flag, Lightbulb, NotebookPen, Pencil, Sparkles, X } from "lucide-react";
+import { Bookmark, Calculator, Check, ChevronLeft, ClipboardList, Flag, Lightbulb, NotebookPen, Pencil, Sparkles, X } from "lucide-react";
 import { memo, useCallback, useEffect, useMemo, useRef, useState, type MutableRefObject, type SyntheticEvent } from "react";
 import { goBack } from "@/lib/go-back";
 import { SciCalculator } from "../sci-calculator";
@@ -104,6 +104,7 @@ export function PracticeSession({ paperId, card, fresh = false, startAt = "", ch
   const [missing, setMissing] = useState(false);
   const [mode, setMode] = useState<Mode>("learn");
   const [scroll, setScroll] = useState(false);
+  const [calculator, setCalculator] = useState(false);
   const [phase, setPhase] = useState<Phase>("exam");
   const [index, setIndex] = useState(0);
   const [responses, setResponses] = useState<Record<string, ResponseValue>>({});
@@ -545,23 +546,24 @@ export function PracticeSession({ paperId, card, fresh = false, startAt = "", ch
       const button = (event.target as HTMLElement).closest("button");
       if (event.detail > 0 && button && !button.matches("[data-option], [aria-haspopup]")) button.blur();
     }}>
-      {phase === "exam" && <SciCalculator className="bottom-40 right-3 sm:bottom-24 lg:bottom-[4.5rem] lg:right-4" panelClassName="bottom-20 left-3 max-h-[calc(100dvh-5.5rem)] sm:bottom-4 sm:max-h-[calc(100dvh-1.5rem)] lg:bottom-[4.5rem] lg:left-auto lg:right-2 lg:max-h-[calc(100dvh-5rem)] lg:w-[17rem]" />}
+      {phase === "exam" && <SciCalculator open={calculator} onClose={() => setCalculator(false)} className="bottom-20 left-3 max-h-[calc(100dvh-5.5rem)] sm:bottom-auto sm:left-auto sm:right-3 sm:top-28 sm:max-h-[calc(100dvh-12rem)] lg:right-2 lg:top-16 lg:max-h-[calc(100dvh-9rem)] lg:w-[17rem]" />}
       <header className="relative z-20 flex shrink-0 flex-wrap items-center gap-x-2 gap-y-1 border-b border-line bg-surface px-3 py-1.5 sm:px-4">
         <Link href={papersHref} onClick={(event) => { persist(); goBack(event); }} className="-ml-1.5 inline-flex min-h-10 shrink-0 items-center gap-0.5 rounded-full border border-line pl-2 pr-3 text-sm text-ink hover:bg-hover"><ChevronLeft aria-hidden="true" className="size-4" />Back</Link>
         <p className="min-w-0 flex-1 truncate text-sm"><span className="font-medium">{paper.code}</span> · {examLabel(paper.examType)} · {paper.term}{paper.slot && paper.slot !== "NA" ? ` ${slotLabel(paper.slot)}` : ""}</p>
         <button type="button" className="hidden min-h-9 rounded-full border border-line px-3 text-xs hover:bg-hover sm:block" onClick={() => setDialog("restart")}>Start again</button>
         {phase === "exam" && (
-          <div className="order-last flex w-full items-center justify-between gap-2 sm:order-none sm:w-auto">
+          <div className="order-last flex w-full items-center justify-between gap-1.5 sm:order-none sm:w-auto sm:gap-2">
             <div role="group" aria-label="Practice mode" className="flex rounded-full border border-line bg-canvas p-0.5 text-xs">
               {(["cbt", "learn"] as const).map((item) => (
                 <button key={item} type="button" aria-pressed={mode === item} onClick={() => changeMode(item)}
                   title={item === "cbt" ? "Timed, answers shown after you submit" : "Untimed, with hints and answers"}
-                  className={`min-h-9 rounded-full px-3 ${mode === item ? "bg-accent text-on-accent" : "text-muted hover:text-ink"}`}>{item === "cbt" ? "CBT mode" : "Learning mode"}</button>
+                  className={`min-h-9 rounded-full px-3 ${mode === item ? "bg-accent text-on-accent" : "text-muted hover:text-ink"}`} aria-label={item === "cbt" ? "CBT mode" : "Learning mode"}>{item === "cbt" ? "CBT" : "Learning"}<span className="max-sm:hidden"> mode</span></button>
               ))}
             </div>
-            {mode === "learn" && <button type="button" className={`min-h-9 rounded-full border px-3 text-xs ${scroll ? "border-accent bg-accent/10" : "border-line hover:bg-hover"}`} onClick={() => setScroll((value) => !value)}>{scroll ? "One question" : "Reading view"}</button>}
+            {mode === "learn" && <button type="button" className={`min-h-9 rounded-full border px-3 text-xs ${scroll ? "border-accent bg-accent/10" : "border-line hover:bg-hover"}`} onClick={() => setScroll((value) => !value)} aria-label={scroll ? "One question" : "Reading view"}>{scroll ? <>One<span className="max-sm:hidden"> question</span></> : <>Reading<span className="max-sm:hidden"> view</span></>}</button>}
             {mode === "learn" && <button type="button" aria-pressed={draw} aria-label="Draw on the question" title="Draw on the question (D)" className={`${scroll ? "" : "max-sm:hidden"} inline-flex min-h-9 min-w-9 items-center justify-center gap-1.5 rounded-full border text-xs sm:px-3 ${draw ? "border-accent bg-accent text-on-accent" : "border-line hover:bg-hover"}`} onClick={() => setDraw((on) => !on)}><Pencil aria-hidden="true" className="size-3.5" /><span className="max-sm:hidden">Draw</span></button>}
-            {mode === "learn" && cheatSet && <a href={noteUrl(cheatSet.slug, cheatWeek && cheatSet.weeks.includes(cheatWeek) ? `week-${cheatWeek}-cheat` : "") + (cheatWeek && question && cheatRows?.[question.questionId] && cheatSet.weeks.includes(cheatWeek) ? `#r-${cheatRows[question.questionId]}` : "")} target="_blank" rel="noopener" title="Open the cheat sheet in a new tab, on the topic of this question when we can tell" className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-full border border-line px-3 text-xs hover:bg-hover"><ClipboardList aria-hidden="true" className="size-3.5" /><span>Cheat sheet</span></a>}
+            {mode === "learn" && cheatSet && <a href={noteUrl(cheatSet.slug, cheatWeek && cheatSet.weeks.includes(cheatWeek) ? `week-${cheatWeek}-cheat` : "") + (cheatWeek && question && cheatRows?.[question.questionId] && cheatSet.weeks.includes(cheatWeek) ? `#r-${cheatRows[question.questionId]}` : "")} target="_blank" rel="noopener" title="Open the cheat sheet in a new tab, on the topic of this question when we can tell" className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-full border border-line px-3 text-xs hover:bg-hover"><ClipboardList aria-hidden="true" className="size-3.5 max-sm:hidden" /><span className="whitespace-nowrap">Cheat sheet</span></a>}
+            <button type="button" aria-pressed={calculator} aria-label="Calculator" title="Scientific calculator" className={`inline-flex min-h-9 min-w-9 items-center justify-center gap-1.5 rounded-full border text-xs sm:px-3 ${calculator ? "border-accent bg-accent/10" : "border-line hover:bg-hover"}`} onClick={() => setCalculator((open) => !open)}><Calculator aria-hidden="true" className="size-3.5" /><span className="max-sm:hidden">Calculator</span></button>
             {mode === "cbt" && <Clock remain={remain} deadline={deadline} paused={paused} onPause={togglePause} onExpire={submit} />}
             {mode === "cbt" && <button type="button" className="hidden min-h-9 rounded-full border border-line px-3 text-xs text-muted hover:bg-hover sm:block" onClick={() => setDialog("clock")}>Reset</button>}
           </div>

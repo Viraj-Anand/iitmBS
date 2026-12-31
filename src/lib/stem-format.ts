@@ -15,14 +15,17 @@ type Scheme = { min: number; mark: (i: number) => RegExp; label: (i: number) => 
 const SCHEMES: Scheme[] = [
   { min: 2, mark: (i) => new RegExp(`(?:^|(?<=\\s))${LETTERS[i]}[.)]\\s+(?=\\S)`), label: (i) => `${LETTERS[i]}.` },
   { min: 2, mark: (i) => new RegExp(`(?:^|(?<=\\s))${ROMAN[i]}[.)]\\s+(?=\\S)`), label: (i) => `${ROMAN[i]}.` },
+  { min: 2, mark: (i) => new RegExp(`(?:^|(?<=\\s))${LOWER_ROMAN[i]}[.)]\\s+(?=\\S)`), label: (i) => `${LOWER_ROMAN[i]}.` },
   { min: 2, mark: (i) => new RegExp(`(?:^|(?<=\\s))\\(${LOWER_ROMAN[i]}\\)\\s+(?=\\S)`), label: (i) => `(${LOWER_ROMAN[i]})` },
   { min: 2, mark: (i) => new RegExp(`(?:^|(?<=\\s))\\(${LETTERS[i].toLowerCase()}\\)\\s+(?=\\S)`), label: (i) => `(${LETTERS[i].toLowerCase()})` },
+  { min: 3, mark: (i) => new RegExp(`(?:^|(?<=\\s))${LETTERS[i].toLowerCase()}[.)]\\s+(?=\\S)`), label: (i) => `${LETTERS[i].toLowerCase()}.` },
+  { min: 3, mark: (i) => new RegExp(`(?:^|(?<=\\s))\\(${i + 1}\\)\\s+(?=\\S)`), label: (i) => `(${i + 1})` },
   { min: 3, mark: (i) => new RegExp(`(?:^|(?<=\\s))${i + 1}[.)]\\s+(?=[A-Za-z(])`), label: (i) => `${i + 1}.` },
   { min: 2, mark: (i) => new RegExp(`(?:^|(?<=\\s))Statement\\s*${i + 1}\\s*[:.)]\\s*`), label: (i) => `Statement ${i + 1}:` },
   { min: 2, mark: (i) => new RegExp(`(?:^|(?<=\\s))(?:${["Assertion(?:\\s*\\(A\\))?", "Reason(?:\\s*\\(R\\))?"][i]})\\s*[:.)-]\\s*`), label: (i) => ["Assertion:", "Reason:"][i] },
 ];
 const ASSERT_MAX = 2;
-const TAIL = /(?:(?<=[.?:!])\s+(?=(?:Choose|Which|Select|Identify|What|Find|Based on|Using|Pick|Arrange|Determine|Match the|How many|Is |Are |Mark |Give |Evaluate|Compute|Calculate)\b))|(?:\s+(?=(?:Select|Choose) the (?:correct|right)\b))/;
+const TAIL = /(?:(?<=[.?:!])\s+(?=(?:Choose|Which|Select|Identify|What|Find|Based on|Using|Pick|Arrange|Determine|Match the|How many|Is |Are |Mark |Give |Evaluate|Compute|Calculate)\b))|(?:\s+(?=(?:Select|Choose) the (?:correct|right)\b))|(?:\s+(?=(?:According to|Based on|Which of the following|Which one|Identify the|What is the)\b))/;
 const HEAD = /(?:\s+(?=(?:List\s*(?:1|2|I|II)|Column\s*(?:A|B|I|II)|Group\s*(?:1|2|A|B))\s*\())|(?<=[.:?!])\s+(?=(?:List\s*(?:1|2|I|II)\b|Column\s*(?:A|B|I|II)\b|Group\s*(?:1|2|A|B)\b|(?:Commands|Outputs|Models|Options|Terms|Definitions|Concepts|Descriptions?|Items|Functions|Matches|Topics)\s*:))/;
 
 type Hit = { at: number; end: number; idx: number };
@@ -57,7 +60,7 @@ function block(text: string): string {
   if (b) return b;
   for (let si = 0; si < SCHEMES.length; si++) {
     const s = SCHEMES[si];
-    const hits = findRun(text, s, si === 6 ? ASSERT_MAX : 10);
+    const hits = findRun(text, s, s.label(0) === "Assertion:" ? ASSERT_MAX : 10);
     if (hits.length < s.min || hits[0].idx !== 0) continue;
     const lead = text.slice(0, hits[0].at).trim();
     // Items that come before the first marker must be a lead sentence, not a stray "I." or "A." inside prose.

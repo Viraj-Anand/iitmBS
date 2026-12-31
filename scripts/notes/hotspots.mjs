@@ -24,8 +24,48 @@ const CSS = `<style id="hot-css">
 .hot li .t{grid-column:1 / -1;margin-top:-4px;font-size:14px;color:var(--ink)}
 .hot a{color:var(--a)}
 .hot .note{margin-top:8px;font-size:13px}
+.imp{display:inline-block;margin-left:10px;padding:1px 9px;border-radius:99px;background:var(--ot);color:var(--o);font:600 11px/20px "Plex Sans",sans-serif;letter-spacing:.04em;text-transform:uppercase;vertical-align:middle;white-space:nowrap}
+.imp.v{background:var(--o);color:var(--bg)}
 @media print{.hot{display:none}}
 </style>`;
+
+// ---- topic level: mark headings whose subject shows up often in the week's past questions ----
+const strip = (h) => String(h || "").replace(/<[^>]+>/g, " ").replace(/&[a-z#0-9]+;/g, " ").toLowerCase();
+const STOP = new Set("the and for with from that this into are how what when your you its not use using about over under one two all can has have why via".split(" "));
+const stem = (w) => w.slice(0, Math.max(4, w.length - 2));
+const tokens = (s) => s.split(/[^a-z0-9]+/).filter((w) => w.length > 2 && !STOP.has(w)).map(stem);
+const SKIP = /cheat|self-check|calculate|understand|summary|recap/;
+const paperTexts = new Map();
+function questionText(root, code) {
+  if (paperTexts.has(code)) return paperTexts.get(code);
+  const map = new Map(), dir = path.join(root, "public", "pyq", "papers");
+  if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir).filter((f) => f.startsWith(code.toLowerCase() + "-"))) {
+    for (const q of read(path.join(dir, f)).questions || []) map.set(q.questionId, strip(q.stemHtml) + " " + Object.values(q.options || {}).map((o) => strip(o && o.html ? o.html : o)).join(" "));
+  }
+  paperTexts.set(code, map);
+  return map;
+}
+/** Adds an "Imp" tag to h2/h3 headings that many of this week's past questions are about. */
+function markHeadings(html, ids, texts) {
+  const total = ids.length;
+  if (total < 20) return html;
+  const start = html.indexOf("<main");
+  if (start < 0) return html;
+  const body = html.slice(start).replace(/<h([23])([^>]*)>([\s\S]*?)<\/h\1>/g, (all, lvl, attrs, inner) => {
+    const en = /<span class='en'>([\s\S]*?)<\/span>/.exec(inner);
+    const title = strip(en ? en[1] : inner).trim();
+    if (!title || SKIP.test(title)) return all;
+    const st = tokens(title);
+    if (!st.length) return all;
+    const n = ids.filter((id) => { const t = texts.get(id) || ""; return st.every((x) => t.includes(x)); }).length;
+    const share = n / total;
+    const level = n >= 20 && share >= 0.15 ? "v" : n >= 5 && share >= 0.07 ? "" : null;
+    if (level === null) return all;
+    const label = level ? "Very important" : "Important";
+    return `<h${lvl}${attrs}>${inner}<span class="imp ${level}" title="${n} of ${total} past questions from this week are about this topic">${label}</span></h${lvl}>`;
+  });
+  return html.slice(0, start) + body;
+}
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 const read = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
@@ -76,7 +116,7 @@ function chapterLine(w, stats, code, up) {
 }
 
 export function injectHotspots({ root, out, sets }) {
-  let landing = 0, chapters = 0;
+  let landing = 0, chapters = 0, topics = 0;
   for (const { slug, code } of sets) {
     const file = path.join(root, "data", "pyq", "weeks", `${code.toUpperCase()}.json`);
     const dir = path.join(out, slug);
@@ -90,20 +130,27 @@ export function injectHotspots({ root, out, sets }) {
       if (html.includes('class="hot"')) return false;
       const next = fn(html);
       if (next === html) return false;
-      fs.writeFileSync(page, next.includes('id="hot-css"') ? next : next.replace("</head>", () => `${CSS}\n</head>`));
+      fs.writeFileSync(page, next.replace(/<style id="hot-css">[\s\S]*?<\/style>\n?/, "").replace("</head>", () => `${CSS}\n</head>`));
       return true;
     };
     // Landing page, above the list of chapters.
     if (edit(path.join(dir, "index.html"), (html) => (html.includes('<section id="chapters"') ? html.replace('<section id="chapters"', () => `${landingPanel(stats, code, "../../")}\n<section id="chapters"`) : html))) landing++;
     // Each chapter that belongs to a week.
     const weeks = read(path.join(dir, "chapters.json")).weeks || {};
+    const texts = questionText(root, code);
     for (const [week, list] of Object.entries(weeks)) {
       const w = byWeek.get(Number(week));
       if (!w) continue;
+      const ids = [...new Set(read(file).weeks[week] || [])];
       for (const { slug: chapter } of list) {
-        if (edit(path.join(dir, chapter, "index.html"), (html) => html.replace(/(<main id="content">[\s\S]*?<\/h1>)/, (m) => `${m}\n${chapterLine(w, stats, code, "../../../")}`))) chapters++;
+        const page = path.join(dir, chapter, "index.html");
+        if (!fs.existsSync(page)) continue;
+        let html = fs.readFileSync(page, "utf8"), next = html;
+        if (!next.includes('class="hot"')) { next = next.replace(/(<main id="content">[\s\S]*?<\/h1>)/, (m) => `${m}\n${chapterLine(w, stats, code, "../../../")}`); if (next !== html) chapters++; }
+        if (!next.includes('class="imp')) { const marked = markHeadings(next, ids, texts); if (marked !== next) { next = marked; topics += (marked.match(/class="imp/g) || []).length; } }
+        if (next !== html) fs.writeFileSync(page, next.replace(/<style id="hot-css">[\s\S]*?<\/style>\n?/, "").replace("</head>", () => `${CSS}\n</head>`));
       }
     }
   }
-  console.log(`notes: PYQ frequency added to ${landing} landing pages and ${chapters} chapters`);
+  console.log(`notes: PYQ frequency added to ${landing} landing pages and ${chapters} chapters, ${topics} topics marked important`);
 }

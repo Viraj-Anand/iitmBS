@@ -10,6 +10,7 @@ import { SciCalculator } from "../sci-calculator";
 import type { CheatSheets } from "@/lib/notes";
 import { noteUrl } from "../notes/use-last-read";
 import { pyqAsset } from "@/lib/pyq/assets";
+import { applyKeyFixes } from "@/lib/pyq/key-fixes";
 import { loadPractice, sourcePaperId, touchLists, updateMistakes } from "@/lib/pyq/collect";
 import { deleteDrawings, questionKey, redoDrawing, setActiveDrawing, undoDrawing, type Brush } from "@/lib/pyq/drawings";
 import { syncPyq } from "@/lib/pyq/sync";
@@ -94,6 +95,7 @@ const isNote = (step: { html?: string }) => /^\s*(<p>)?\s*Note:/i.test(step.html
 function answerKeyLabel(source?: string) {
   if (source === "official") return "Official key";
   if (source === "generated") return "Generated practice key";
+  if (source === "reviewed") return "Key corrected by moderators";
   return "Answer key";
 }
 
@@ -181,6 +183,7 @@ export function PracticeSession({ paperId, card, fresh = false, startAt = "", ch
     let stop = false;
     const kept = freshStart.current ? null : readJson<Saved | null>(attemptKey(paperId), null);
     loadPractice(paperId, Object.keys(kept?.responses || {}))
+      .then((loaded) => loaded ? applyKeyFixes(loaded) : loaded)
       .then((data) => {
         if (!data?.questions.some((item) => !item.skipFromScore)) throw new Error("missing");
         if (stop) return;

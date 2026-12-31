@@ -30,6 +30,7 @@ Where everything lives, and which file to edit for a given change. Paths are fro
 | Chat message bar, messages, photos, PDFs | `src/components/chat/chat-room.tsx` |
 | Chat rooms (which rooms exist) | `src/lib/chat-rooms.ts` |
 | Chat moderator buttons (hide, mute, rename, show ID) | `src/components/chat/chat-moderate.tsx` |
+| Approving a PYQ answer-key report fixes the key at once (AI writes the new solution) | `supabase/functions/approve-suggestion/index.ts`, table `pyq_key_fixes` (migration 0041), applied in `src/lib/pyq/key-fixes.ts` |
 | Moderator page, people search and rename | `src/components/moderate-panel.tsx`, `moderate-people.tsx`, `rename-user.tsx` |
 | Avatars (picker, 2D face, 3D portraits) | `src/components/avatar-picker.tsx`, `avatar.tsx`, `human-avatar.tsx`, `src/lib/avatars.ts`, `src/lib/human-avatar.ts` |
 | The 3D portrait pictures | put images in `avatars-source/`, run `npm run avatars:build` (writes `public/avatars3d/`) |

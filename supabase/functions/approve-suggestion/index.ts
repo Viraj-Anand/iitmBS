@@ -3,7 +3,10 @@
 // (for a new resource), or into a GitHub issue (broken link / correction,
 // which need human judgement rather than a mechanical file edit).
 //
-// Secrets (supabase secrets set ...): GITHUB_TOKEN, GITHUB_REPO ("owner/repo").
+// A "PYQ answer key is wrong" report is different: approving it fixes the key at once. The AI turns
+// the student's suggested answer into option ids and writes a new solution (public.pyq_key_fixes).
+//
+// Secrets (supabase secrets set ...): GITHUB_TOKEN, GITHUB_REPO ("owner/repo"), ANTHROPIC_API_KEY (key fixes).
 // The caller's JWT is verified and their moderator role re-checked here, on
 // the server; the client-side check in moderate-panel.tsx is cosmetic only.
 
@@ -52,6 +55,80 @@ function b64decode(s: string): string {
   );
 }
 
+const PYQ_BASE = (Deno.env.get("PYQ_DATA_URL") || "https://iitmbs-pyq-cdn.iitmbs.workers.dev").replace(/\/$/, "");
+const MODEL = "claude-haiku-5-5";
+
+const plain = (html?: string) => String(html || "")
+  .replace(/<br\s*\/?>|<\/(p|div|li|tr|pre|h\d)>/g, "\n").replace(/<sup>(.*?)<\/sup>/g, "^($1)").replace(/<sub>(.*?)<\/sub>/g, "_($1)").replace(/<[^>]+>/g, "")
+  .replace(/&nbsp;/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&").trim();
+
+type Q = {
+  questionId: string; type: string; parentId?: string; stemHtml?: string;
+  options?: { id: string; html?: string }[];
+  answer?: { optionIds?: string[]; value?: string; source?: string } | null;
+};
+
+/** Reads the report, sets the new key and writes a solution for it. Returns a note for the moderator. */
+async function fixKey(
+  admin: ReturnType<typeof createClient>, uid: string, sug: { id: string; payload: Record<string, string> },
+): Promise<{ ok: true; note: string } | { ok: false; status: number; error: string }> {
+  const apiKey = Deno.env.get("ANTHROPIC_API_KEY")?.trim();
+  if (!apiKey) return { ok: false, status: 500, error: "ANTHROPIC_API_KEY secret is not set" };
+  const desc = String(sug.payload?.desc || "");
+  const id = desc.match(/Question ([a-z0-9-]+-q\d+)\./i)?.[1] || "";
+  const suggested = desc.split("Suggested answer:")[1]?.trim().slice(0, 400) || "";
+  const label = String(sug.payload?.label || "");
+  const wantsKey = /answer key is wrong/i.test(label);
+  if (!id) return { ok: false, status: 400, error: "Could not find the question id in this report" };
+  if (wantsKey && !suggested) return { ok: false, status: 400, error: "This report has no suggested answer. Reject it or ask the student for one." };
+  const paperId = id.replace(/-q\d+$/, "");
+  const res = await fetch(`${PYQ_BASE}/papers/${paperId}.json`);
+  if (!res.ok) return { ok: false, status: 502, error: "Could not load the paper" };
+  const paper = await res.json() as { questions: Q[]; passages?: { id: string; html?: string; stemHtml?: string }[] };
+  const q = paper.questions.find((item) => item.questionId === id);
+  if (!q) return { ok: false, status: 404, error: "Question not found in its paper" };
+  const passage = paper.passages?.find((item) => item.id === q.parentId);
+  const options = (q.options || []).map((o) => `(${o.id}) ${plain(o.html)}`).join("\n");
+  const current = q.answer ? (q.answer.optionIds?.join(", ") || q.answer.value || "") : "none";
+  const prompt = [
+    `Past exam question.\n${plain(passage?.html || passage?.stemHtml)}\n${plain(q.stemHtml)}`,
+    options && `Options:\n${options}`,
+    `Type: ${q.type}. Current key: ${current}.`,
+    wantsKey ? `A student says the correct answer is: ${suggested}. A moderator approved this correction.` : "A student says the solution is wrong.",
+    `Student's note: ${desc.slice(0, 600)}`,
+    "Reply with JSON only: {\"answer\": <for mcq/msq an array of option ids in lower case, for nat a string>, \"agrees\": <true if you independently reach the answer the student suggested>, \"steps\": [<3 to 6 short plain-text solution steps that lead to the answer, no Markdown or LaTeX>]}.",
+    wantsKey ? "Use the student's suggested answer as the answer. Set agrees to false if your own working gives something else, and still write steps for the suggested answer only if they hold; otherwise explain the working you did in steps." : "Keep the current key unless the working shows it is wrong.",
+  ].filter(Boolean).join("\n\n");
+  const ai = await fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: { "content-type": "application/json", "x-api-key": apiKey, "anthropic-version": "2023-06-01" },
+    body: JSON.stringify({ model: MODEL, max_tokens: 900, thinking: { type: "disabled" }, messages: [{ role: "user", content: prompt }] }),
+  });
+  const body = await ai.json().catch(() => null);
+  if (!ai.ok) return { ok: false, status: 502, error: "The AI could not write the solution just now. Try again." };
+  const text = (body?.content || []).filter((part: { type?: string }) => part.type === "text").map((part: { text?: string }) => part.text).join("");
+  let out: { answer?: unknown; agrees?: boolean; steps?: unknown };
+  try { out = JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1)); } catch { return { ok: false, status: 502, error: "The AI reply could not be read. Try again." }; }
+  const steps = (Array.isArray(out.steps) ? out.steps : []).map((step) => String(step).slice(0, 500)).filter(Boolean).slice(0, 8);
+  const known = new Set((q.options || []).map((o) => o.id.toLowerCase()));
+  let optionIds: string[] | null = null;
+  let value: string | null = null;
+  if (q.type === "nat") value = String(Array.isArray(out.answer) ? out.answer[0] : out.answer ?? "").trim() || null;
+  else optionIds = [...new Set((Array.isArray(out.answer) ? out.answer : [out.answer]).map((x) => String(x).toLowerCase().trim()))].filter((x) => known.has(x));
+  if (!steps.length || (q.type === "nat" ? !value : !optionIds?.length)) return { ok: false, status: 502, error: "The AI did not give a usable answer. Try again." };
+  if (q.type === "mcq" && optionIds!.length !== 1) return { ok: false, status: 502, error: "The AI gave more than one option for a single-answer question. Try again." };
+  if (!wantsKey) { // keep the current key, only the solution is new
+    optionIds = q.answer?.optionIds || optionIds; value = q.answer?.value ?? value;
+  }
+  const { error } = await admin.from("pyq_key_fixes").upsert({
+    question_id: id, paper_id: paperId, option_ids: optionIds, value, steps, suggestion_id: sug.id,
+    approved_by: uid, ai_agrees: out.agrees ?? null, updated_at: new Date().toISOString(),
+  });
+  if (error) return { ok: false, status: 500, error: "Could not save the fix. Has migration 0041 been run? " + error.message };
+  const shown = optionIds?.join(", ") || value;
+  return { ok: true, note: `Key set to ${shown} with a new solution.${out.agrees === false ? " The AI disagrees with this answer. Check the new solution." : ""}` };
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return reply(405, { error: "POST only" });
@@ -60,7 +137,6 @@ Deno.serve(async (req) => {
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
   const ghToken = Deno.env.get("GITHUB_TOKEN");
   const ghRepo = Deno.env.get("GITHUB_REPO");
-  if (!ghToken || !ghRepo) return reply(500, { error: "GITHUB_TOKEN / GITHUB_REPO secrets not set" });
 
   // 1. who is calling, and are they a moderator?
   const auth = req.headers.get("Authorization") || "";
@@ -86,6 +162,14 @@ Deno.serve(async (req) => {
   const { data: sug } = await admin.from("suggestions").select("*").eq("id", suggestionId).single();
   if (!sug) return reply(404, { error: "suggestion not found" });
   if (sug.status !== "pending") return reply(409, { error: `already ${sug.status}` });
+
+  if (sug.kind === "correction" && /^PYQ (answer key|solution) is wrong/i.test(String(sug.payload?.label || ""))) {
+    const fixed = await fixKey(admin, uid, sug);
+    if (!fixed.ok) return reply(fixed.status, { error: fixed.error });
+    await admin.from("suggestions").update({ status: "approved", reviewer_id: uid, review_note: fixed.note }).eq("id", suggestionId);
+    return reply(200, { ok: true, note: fixed.note });
+  }
+  if (!ghToken || !ghRepo) return reply(500, { error: "GITHUB_TOKEN / GITHUB_REPO secrets not set" });
 
   const stem = String(sug.course_code || "").toLowerCase();
   if (!/^[a-z0-9]+$/.test(stem)) return reply(400, { error: "bad course code" });

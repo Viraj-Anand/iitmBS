@@ -169,7 +169,7 @@ export function ModeratePanel({ courseNames, feedback }: { courseNames: Record<s
         });
         const body = await response.json();
         if (!response.ok) throw new Error(body.error || response.statusText);
-        setNote("Report approved.");
+        setNote(body.note ? `Report approved. ${body.note}` : "Report approved.");
       }
       setVersion((previous) => previous + 1);
     } catch (error) {

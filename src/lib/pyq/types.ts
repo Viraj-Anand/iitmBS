@@ -48,7 +48,9 @@ export type PyqQuestion = {
   stemFigures: string[];
   stemContent?: PyqContentBlock[];
   options: PyqOption[];
-  answer: { kind: string; value?: string; optionIds?: string[]; tolerance?: number; source?: string } | null;
+  answer: { kind: string; value?: string; optionIds?: string[]; tolerance?: number; source?: string; /** Other typed answers the key also takes. */ accepted?: { value: string; tolerance: number }[] } | null;
+  /** Set only when the official key is known and `answer` is different. */
+  officialAnswer?: { value?: string; optionIds?: string[] };
   solution: { status: "official" | "reviewed" | "generated" | "missing" | string; steps: { html?: string }[] };
   /** Set on mixed and review sets: where the question comes from. */
   origin?: { qNumber: string; label: string };

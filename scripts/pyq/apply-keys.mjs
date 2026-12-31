@@ -23,6 +23,7 @@ function applyOverlay(overlay) {
     const question = paper.questions.find((item) => item.questionId === questionId);
     if (!question || question.skipFromScore) continue;
     const official = question.answer?.source === "official";
+    const before = JSON.stringify(question.answer?.optionIds ?? question.answer?.value);
     // A corrected key replaces the official answer, which is kept as officialKey in the overlay.
     const overridden = official && key.override === true && (key.optionIds?.length || key.value != null);
     if (overridden) {
@@ -47,6 +48,8 @@ function applyOverlay(overlay) {
     }
     const steps = (key.steps || []).filter(Boolean).map((step) => ({ html: `<p>${escapeHtml(step)}</p>` }));
     if (steps.length) question.solution = { status: official && !overridden ? "reviewed" : "generated", steps };
+    // Without new steps, the old ones would still explain the old answer.
+    else if (question.answer && before !== JSON.stringify(question.answer.optionIds ?? question.answer.value)) question.solution = { status: "missing", steps: [] };
     if (question.answer || steps.length) applied += 1;
   }
   fs.writeFileSync(paperPath, JSON.stringify(paper));

@@ -10,7 +10,7 @@ import { SciCalculator } from "../sci-calculator";
 import type { CheatSheets } from "@/lib/notes";
 import { noteUrl } from "../notes/use-last-read";
 import { pyqAsset } from "@/lib/pyq/assets";
-import { applyKeyFixes } from "@/lib/pyq/key-fixes";
+import { applyKeyFixes, keyText } from "@/lib/pyq/key-fixes";
 import { loadPractice, sourcePaperId, touchLists, updateMistakes } from "@/lib/pyq/collect";
 import { deleteDrawings, questionKey, redoDrawing, setActiveDrawing, undoDrawing, type Brush } from "@/lib/pyq/drawings";
 import { syncPyq } from "@/lib/pyq/sync";
@@ -957,6 +957,8 @@ function QuestionBlock({ paper, question, response, mode, revealed, hints = 0, b
               : <>Answer: <strong>{optionNames(question.answer?.optionIds)}</strong></>}</p>
             {grade.keyed && <p className="text-xs text-muted sm:ml-auto">{answerKeyLabel(question.answer?.source)}{answered ? ` · ${grade.earned} / ${grade.max} marks` : ""}</p>}
           </div>
+          {!!question.answer?.accepted?.length && <p className="mt-1 text-muted [overflow-wrap:anywhere]">Also accepted: {question.answer.accepted.map((other) => other.value).join(" or ")}</p>}
+          {question.officialAnswer && <p className="mt-1 text-muted">Official key: <strong>{keyText(question.officialAnswer)}</strong>. {question.answer?.source === "reviewed" ? "A moderator changed it after a report." : "We got a different answer when we solved it again."}</p>}
           <Solution question={question} code={paper.code} />
         </div>
       )}

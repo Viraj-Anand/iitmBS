@@ -36,6 +36,7 @@ Where everything lives, and which file to edit for a given change. Paths are fro
 | The 3D portrait pictures | put images in `avatars-source/`, run `npm run avatars:build` (writes `public/avatars3d/`) |
 | Account page: notifications, reports, avatar | `src/components/account-panel.tsx`, `account-inbox.tsx`, `report-thread.tsx` |
 | PYQ practice screens | `src/components/pyq/*` |
+| Official PYQ keys that the published papers lack | `data/pyq/official-keys.json` (read from the exam PDFs), put into `public/pyq/official-keys.json` by `scripts/pyq/prepare-catalog.mjs`, applied in `src/lib/pyq/key-fixes.ts` |
 | PYQ leaderboard | `src/components/pyq/leaderboard.tsx` (screen), `supabase/migrations/0040_…sql` (the ranking query) |
 | Scientific calculator | `src/components/sci-calculator.tsx`, `src/lib/sci-calc.ts` |
 | Notes pages (the static HTML notes) | `notes/<course>/`, built by `notes/_engine/` |

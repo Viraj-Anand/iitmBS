@@ -61,7 +61,9 @@ export function gradeQuestion(question: PyqQuestion, response: ResponseValue | u
   const answer = question.answer;
   if (!answer) return { keyed: false, earned: 0, max, correct: false, partial: false };
   if (question.type === "nat" && answer.value) {
-    const correct = (takesText(question) ? textEqual : natEqual)(response?.nat || "", answer.value, answer.tolerance || 0);
+    const same = takesText(question) ? textEqual : natEqual;
+    const correct = same(response?.nat || "", answer.value, answer.tolerance || 0)
+      || (answer.accepted || []).some((other) => same(response?.nat || "", other.value, other.tolerance));
     return { keyed: true, earned: correct ? max : 0, max, correct, partial: false };
   }
   const expected = new Set(answer.optionIds || []);

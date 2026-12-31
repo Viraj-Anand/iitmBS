@@ -6,6 +6,7 @@ import { config } from "@/lib/config";
 import { PageHeading } from "./page-heading";
 import { clampPage, Pager } from "./pager";
 import { ReportThread } from "./report-thread";
+import { ReportKey } from "./pyq/report-key";
 import { RenameUser } from "./rename-user";
 import { ModeratePeople } from "./moderate-people";
 
@@ -254,6 +255,7 @@ export function ModeratePanel({ courseNames, feedback }: { courseNames: Record<s
                 </p>
                 {isWebLink(row.payload.url) && <a href={row.payload.url} className="break-all text-accent" target="_blank" rel="noreferrer">{row.payload.url}</a>}
                 {row.payload.desc && <p className="text-muted">{row.payload.desc}</p>}
+                {row.payload.label?.startsWith("PYQ ") && <ReportKey key={row.id + version} desc={row.payload.desc} />}
                 {isWebLink(row.pr_url ?? undefined) && <a href={row.pr_url ?? undefined} className="ml-2 text-accent" target="_blank" rel="noreferrer">Open GitHub item</a>}
               </div>
               <div className="flex w-full flex-wrap items-center gap-2">

@@ -153,7 +153,7 @@ export function LeaderboardPage({ names }: { names: Record<string, string> }) {
     setMessage("");
     const { error } = await client.from("profiles").update({ leaderboard_name: next.name || null, leaderboard_hidden: next.hidden }).eq("id", userId);
     setSaving(false);
-    if (error) { setMessage("Could not save. Try again."); return; }
+    if (error) { setMessage(error.code === "P0001" ? error.message : "Could not save. Try again."); return; }
     setMine(next);
     setMessage("Saved.");
     void load(course);
@@ -180,7 +180,7 @@ export function LeaderboardPage({ names }: { names: Record<string, string> }) {
   return (
     <>
       <PageHeading title="Leaderboard" description="Marks from the best attempt at each past paper you submit, and from the notes quizzes." />
-      <div role="group" aria-label="Course" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:px-0">
+      <div role="group" aria-label="Course" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0">
         <button type="button" aria-pressed={course === ""} className={chip(course === "")} onClick={() => choose("")}>All courses</button>
         {active.map((item) => <button key={item.code} type="button" aria-pressed={course === item.code} title={names[item.code]} className={chip(course === item.code)} onClick={() => choose(item.code)}>{item.code}</button>)}
       </div>
@@ -212,7 +212,7 @@ export function LeaderboardPage({ names }: { names: Record<string, string> }) {
             <label htmlFor="leaderboard-name" className="font-medium">Your name here</label>
             <p className="mt-0.5 text-muted">Anyone can see this list. Without a name you appear as &quot;Student&quot; and a code, with no avatar.</p>
             <div className="mt-2 flex max-w-sm gap-2">
-              <input id="leaderboard-name" value={name} onChange={(event) => { setName(event.target.value); setMessage(""); }} maxLength={40} placeholder="Student and a code" className="min-h-10 min-w-0 flex-1 rounded-full border border-line bg-canvas px-4" />
+              <input id="leaderboard-name" value={name} onChange={(event) => { setName(event.target.value); setMessage(""); }} maxLength={24} placeholder="Student and a code" className="min-h-10 min-w-0 flex-1 rounded-full border border-line bg-canvas px-4" />
               <button disabled={saving || typed === mine.name} className="shrink-0 rounded-full bg-accent px-4 text-on-accent disabled:opacity-50">Save</button>
             </div>
             <label className="mt-3 flex min-h-8 items-center gap-2">

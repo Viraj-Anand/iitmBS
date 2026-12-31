@@ -102,6 +102,8 @@ async (page) => {
       ({ authKey, session, legacyGuest, term }) => {
         if (!sessionStorage.getItem("test-seeded")) {
           if (session) localStorage.setItem(authKey, JSON.stringify(session))
+          // The leaderboard name question would cover the paper.
+          localStorage.setItem("companion-board-asked", session?.user?.id || "guest")
           if (legacyGuest) {
             localStorage.setItem("companion-enroll-" + term, JSON.stringify(["CS1002"]))
             localStorage.setItem("companion-scores-" + term + "-CS1002", JSON.stringify({ Qz1: 47 }))
@@ -557,6 +559,8 @@ async (page) => {
     await p.setViewportSize({ width: 320, height: 780 })
     await p.clock.install()
     await visit(p, "/practice/session/?paper=" + practiceId, "Question 1")
+    // This account has not been asked for a leaderboard name yet; it is asked once.
+    await p.getByRole("dialog", { name: "Choose your leaderboard name" }).getByRole("button", { name: "Skip", exact: true }).click()
     const clock = p.getByLabel("Time remaining")
     if (await clock.count()) fail("A new paper did not open in learning mode")
     await p.getByRole("button", { name: "CBT mode", exact: true }).click()

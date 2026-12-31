@@ -19,6 +19,7 @@ import { gradeQuestion, hasResponse, nextStatus, roundMarks, takesText } from "@
 import { mathHtml } from "@/lib/pyq/math";
 import { loadCheatAnchors, loadWeeks, weekLabel } from "@/lib/pyq/weeks";
 import { useCompanion } from "../companion-provider";
+import { LeaderboardAsk } from "./leaderboard-ask";
 import { DialogActions, MoreMenu, PracticeDialog, type MenuItem } from "./practice-dialogs";
 import {
   BOOKMARKS_KEY,
@@ -617,6 +618,7 @@ export function PracticeSession({ paperId, card, fresh = false, startAt = "", ch
           <Palette beside={!sheetQuestion} open={palette} questions={scored} responses={responses} current={question?.questionId || ""} onPick={pick} onSubmit={() => setDialog("submit")} />
         </div>
       )}
+      {phase === "exam" && mode === "learn" && <LeaderboardAsk />}
       <PracticeDialog open={dialog === "submit"} title={"Submit this exam?"} onClose={() => setDialog(null)}>
         <dl className="mt-3 grid grid-cols-3 gap-2 text-center">
           {([["Answered", answered], ["Not answered", scored.length - answered], ["Marked", marked]] as const).map(([label, count]) => (

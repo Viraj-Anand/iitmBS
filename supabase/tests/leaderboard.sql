@@ -36,5 +36,14 @@ select t.ok((leaderboard('CS2001', t.v(1)) #>> '{me,name}') = 'Asha', 'signed in
 select t.ok(not save_guest_scores(t.v(1), '{"cs2001-2023-t3-quiz1-na": {"earned": 1, "max": 50}}'), 'signed-in people are not saved as guests');
 select forget_guest_scores(t.v(1));
 select t.ok((leaderboard('CS2001') ->> 'people')::int = 2, 'a guest can be taken off');
+
+-- names (0044)
+select t.login(2);
+update profiles set leaderboard_name = '  Ravi   K ' where id = t.uid(2);
+select t.ok((select leaderboard_name from profiles where id = t.uid(2)) = 'Ravi K', 'spaces are tidied');
+select t.fails(format('update profiles set leaderboard_name = %L where id = t.uid(2)', x), m) from (values
+  ('asha', 'taken'), ('Guest 9b03de', 'taken'), ('4dm1n', 'starting with a letter'), ('IITM team', 'site team'), ('Ravi 98765', 'roll number'), ('ab', '3 to 24')) v(x, m);
+update profiles set leaderboard_name = '' where id = t.uid(2);
+select t.ok((select leaderboard_name from profiles where id = t.uid(2)) is null, 'an empty name means none');
 reset role; select t.login(null);
 select 'LEADERBOARD PAGE TESTS PASSED';

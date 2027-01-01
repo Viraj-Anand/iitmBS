@@ -1,5 +1,11 @@
 # IITMBS
 
+## Screenshots
+
+![Homepage](public/screenshots/Homepage.png)
+![Courses Page](public/screenshots/course.png)
+
+
 A study companion for the IIT Madras BS in Data Science and Applications.
 
 This repository is the **Next.js** app (static export). The old multi-page HTML site has been replaced.

@@ -308,13 +308,14 @@ const PROMISES = ["Past papers with solutions", "Week wise questions", "Lectures
 /** What the site has, one line at a time under the heading. Screen readers get the whole list at once. */
 function Promises() {
   const [at, setAt] = useState(0);
+  const [paused, setPaused] = useState(false);
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = window.setInterval(() => { if (!document.hidden) setAt((n) => (n + 1) % PROMISES.length); }, 2600);
+    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(() => { if (!document.hidden) setAt((n) => (n + 1) % PROMISES.length); }, 6000);
     return () => window.clearInterval(id);
-  }, []);
+  }, [paused]);
   return (
-    <p className="mt-3 text-lg leading-snug text-muted sm:text-xl lg:mt-5">
+    <p className="mt-3 text-lg leading-snug text-muted sm:text-xl lg:mt-5" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
       <span className="sr-only">{PROMISES.join(", ")}</span>
       <span aria-hidden="true" key={at} className="promise-in inline-block text-accent">{PROMISES[at]}</span>
     </p>
